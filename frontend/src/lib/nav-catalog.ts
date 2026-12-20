@@ -3,12 +3,13 @@ import "server-only";
 import { CERT_VENDORS, OTHER_VENDOR, certVendorOf } from "@/lib/cert-vendors";
 import type { LearnColumn, LearnLink } from "@/lib/site-menu";
 import { PUBLIC_DATA_TAG } from "@/lib/public-cache";
+import { courseTotals, itemSummary } from "@/lib/course-items";
 
 /** `GET /api/public/nav-catalog` (backend routes/nav_catalog.py). */
 export type NavCatalog = {
   course_count: number;
   practice_lab_course_count: number;
-  popular_courses: { id: string; title: string; slug: string; image_url: string | null; lesson_count: number }[];
+  popular_courses: { id: string; title: string; slug: string; image_url: string | null; lesson_count: number; lab_count?: number; quiz_count?: number }[];
   categories: { id: string; name: string; slug: string; course_count: number }[];
   career_track_count: number;
   career_tracks: NavTrack[];
@@ -83,7 +84,7 @@ export function learnColumns(catalog: NavCatalog | null, { premiumEnabled = fals
         : (c?.popular_courses ?? []).map((course) => ({
             label: course.title,
             href: `/courses/${course.slug}`,
-            summary: plural(course.lesson_count, "lesson"),
+            summary: itemSummary(courseTotals(course)) || plural(course.lesson_count, "lesson"),
             image: course.image_url,
             seed: course.id, // same seed as its card on /courses
           }))),

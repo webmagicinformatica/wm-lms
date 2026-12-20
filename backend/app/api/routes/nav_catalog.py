@@ -25,6 +25,7 @@ from app.models.mock_test import MockTestPack
 from app.models.taxonomy import Category
 from app.schemas.nav_catalog import NavCatalogRead, NavCategory, NavCertification, NavCourse, NavTrack
 from app.services.enrollment_stats import learning_path_learner_counts
+from app.services.course_progress import loaded_course_totals
 
 router = APIRouter(prefix="/api", tags=["site-content"])
 
@@ -124,7 +125,11 @@ async def _load(db: AsyncSession) -> NavCatalogRead:
             .group_by(Course.id)
             .order_by(enrolled.desc(), Course.created_at.desc())
             .limit(TOP_COURSES)
-            .options(selectinload(Course.sections).selectinload(Section.lesson_links))
+            .options(
+                selectinload(Course.sections).selectinload(Section.lesson_links),
+                selectinload(Course.sections).selectinload(Section.quiz_links),
+                selectinload(Course.lab_attachments),
+            )
         )
     )
 
@@ -182,7 +187,7 @@ async def _load(db: AsyncSession) -> NavCatalogRead:
                 title=c.title,
                 slug=c.slug,
                 image_url=c.thumbnail_url,
-                lesson_count=sum(len(s.lesson_links) for s in c.sections),
+                **_item_counts(c),
             )
             for c in popular
         ],
@@ -196,6 +201,11 @@ async def _load(db: AsyncSession) -> NavCatalogRead:
         certifications=certifications,
         mock_test_count=len(with_mocks),
     )
+
+
+def _item_counts(course: Course) -> dict[str, int]:
+    totals = loaded_course_totals(course)
+    return {"lesson_count": totals.lessons, "lab_count": totals.labs, "quiz_count": totals.quizzes}
 
 
 @router.get("/public/nav-catalog", response_model=NavCatalogRead)

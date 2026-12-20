@@ -41,6 +41,8 @@ from app.schemas.student_dashboard import (
 )
 from app.services.milestone import count_completed_courses, count_earned_certificates
 from app.services.enrollment import ensure_premium_enrollment
+from app.services.course_progress import ItemCounts, completed_counts, course_totals, last_studied
+from app.services.course_progress import percent as progress_percent
 
 router = APIRouter(prefix="/api/student", tags=["student-dashboard"])
 
@@ -55,16 +57,6 @@ def _zone(tz: str | None) -> tuple[str, ZoneInfo]:
         return (tz, ZoneInfo(tz)) if tz else (DEFAULT_TZ, ZoneInfo(DEFAULT_TZ))
     except (ZoneInfoNotFoundError, ValueError):
         return DEFAULT_TZ, ZoneInfo(DEFAULT_TZ)
-
-
-async def _lesson_totals(db: AsyncSession, course_ids: list[UUID]) -> dict[UUID, int]:
-    rows = await db.execute(
-        select(Section.course_id, func.count(func.distinct(SectionLesson.lesson_id)))
-        .join(SectionLesson, SectionLesson.section_id == Section.id)
-        .where(Section.course_id.in_(course_ids))
-        .group_by(Section.course_id)
-    )
-    return dict(rows.all())
 
 
 async def _duration_totals(db: AsyncSession, course_ids: list[UUID]) -> dict[UUID, int]:
@@ -91,24 +83,6 @@ async def _duration_totals(db: AsyncSession, course_ids: list[UUID]) -> dict[UUI
         for course_id, seconds in (await db.execute(query)).all():
             totals[course_id] = totals.get(course_id, 0) + int(seconds or 0)
     return totals
-
-
-async def _completed_totals(
-    db: AsyncSession, user_id: UUID, course_ids: list[UUID]
-) -> dict[UUID, tuple[int, datetime | None]]:
-    rows = await db.execute(
-        select(
-            Section.course_id,
-            func.count(func.distinct(LessonProgress.lesson_id)),
-            func.max(LessonProgress.completed_at),
-        )
-        .select_from(LessonProgress)
-        .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-        .join(Section, Section.id == SectionLesson.section_id)
-        .where(LessonProgress.user_id == user_id, Section.course_id.in_(course_ids))
-        .group_by(Section.course_id)
-    )
-    return {course_id: (count, last) for course_id, count, last in rows.all()}
 
 
 def _not_completed_by(user_id: UUID):
@@ -153,15 +127,17 @@ async def list_my_enrollment_summaries(
     if not rows:
         return []
     course_ids = [course.id for _, course, _ in rows]
-    totals = await _lesson_totals(db, course_ids)
+    totals = await course_totals(db, course_ids)
     durations = await _duration_totals(db, course_ids)
-    completed = await _completed_totals(db, user.id, course_ids)
+    # P10-25: lessons, labs and passed quizzes all count (services/course_progress.py).
+    completed = await completed_counts(db, user.id, course_ids)
+    latest = await last_studied(db, user.id, course_ids)
     next_lessons = await _next_lessons(db, user.id, course_ids)
 
     summaries: list[StudentEnrollmentSummary] = []
     for enrollment, course, category_name in rows:
-        lesson_count = totals.get(course.id, 0)
-        completed_count, last_activity = completed.get(course.id, (0, None))
+        total = totals.get(course.id, ItemCounts())
+        done = completed.get(course.id, ItemCounts())
         next_lesson = next_lessons.get(course.id)
         summaries.append(
             StudentEnrollmentSummary(
@@ -175,11 +151,15 @@ async def list_my_enrollment_summaries(
                 category_name=category_name,
                 status=enrollment.status,
                 enrolled_at=enrollment.enrolled_at,
-                lesson_count=lesson_count,
+                lesson_count=total.lessons,
+                lab_count=total.labs,
+                quiz_count=total.quizzes,
                 total_duration_seconds=durations.get(course.id, 0),
-                completed_count=completed_count,
-                percent=min(100.0, round(completed_count / lesson_count * 100, 1)) if lesson_count else 0.0,
-                last_activity_at=last_activity,
+                completed_count=done.lessons,
+                completed_labs=done.labs,
+                completed_quizzes=done.quizzes,
+                percent=progress_percent(done.total, total.total),
+                last_activity_at=latest.get(course.id),
                 next_lesson_id=next_lesson[0] if next_lesson else None,
                 next_lesson_title=next_lesson[1] if next_lesson else None,
                 next_section_title=next_lesson[2] if next_lesson else None,
@@ -464,7 +444,7 @@ async def list_my_recommendations(
             reason = "Popular with learners" if popularity.get(course.id) else "New in the catalog"
             picked.append((course, reason))
 
-    totals = await _lesson_totals(db, [c.id for c, _ in picked])
+    totals = await course_totals(db, [c.id for c, _ in picked])
     return [
         CourseRecommendation(
             course_id=course.id,
@@ -472,7 +452,9 @@ async def list_my_recommendations(
             title=course.title,
             thumbnail_url=course.thumbnail_url,
             category_name=course.category.name if course.category else None,
-            lesson_count=totals.get(course.id, 0),
+            lesson_count=totals.get(course.id, ItemCounts()).lessons,
+            lab_count=totals.get(course.id, ItemCounts()).labs,
+            quiz_count=totals.get(course.id, ItemCounts()).quizzes,
             reason=reason,
         )
         for course, reason in picked
@@ -533,14 +515,14 @@ async def list_my_tracks(
         )
     )
     course_ids = list({i.course_id for _, _, items in tracks for i in items})
-    totals = await _lesson_totals(db, course_ids) if course_ids else {}
-    done_counts = await _completed_totals(db, user.id, list(enrolled)) if enrolled else {}
+    totals = await course_totals(db, course_ids) if course_ids else {}
+    done_counts = await completed_counts(db, user.id, list(enrolled)) if enrolled else {}
 
     def course_row(item) -> TrackCourse:
         c = item.course
-        total = totals.get(c.id, 0)
-        done = done_counts.get(c.id, (0, None))[0]
-        pct = 100.0 if c.id in certified else (min(100.0, round(done / total * 100, 1)) if total else 0.0)
+        total = totals.get(c.id, ItemCounts()).total
+        done = done_counts.get(c.id, ItemCounts()).total
+        pct = 100.0 if c.id in certified else progress_percent(done, total)
         if pct >= 100:
             state = "done"
         elif c.id in enrolled:

@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { Tool } from "@/lib/types";
 import { ToolAvatar } from "@/components/ui/tool-icon";
 import { ChevronLeftIcon, ChevronRightIcon, PlayCircleIcon } from "@/components/ui/icons";
+import { itemSummary } from "@/lib/course-items";
 
 export type RailCourse = {
   id: string;
@@ -16,6 +17,9 @@ export type RailCourse = {
   category: string;
   thumbnailUrl: string | null;
   lessonCount: number;
+  /** Hands-on labs (P10-26): they take real time too. */
+  labCount?: number;
+  quizCount?: number;
   hours: number;
   free: boolean;
   tools: Tool[];
@@ -77,7 +81,8 @@ function CourseCard({ course, index }: { course: RailCourse; index: number }) {
         <p className="line-clamp-2 text-sm text-muted">{course.summary}</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-xs text-muted">
           <span>
-            {course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}
+            {itemSummary({ lessons: course.lessonCount, labs: course.labCount ?? 0, quizzes: course.quizCount ?? 0 }) ||
+              `${course.lessonCount} lessons`}
             {course.hours > 0 && <> &middot; {course.hours} h</>}
           </span>
           <span className="flex -space-x-1">

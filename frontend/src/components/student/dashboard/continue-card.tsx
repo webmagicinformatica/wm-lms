@@ -7,6 +7,7 @@ import { continueHref, lessonHref } from "@/lib/student";
 import type { CourseRecommendation, StudentEnrollmentSummary, UpNextLesson } from "@/lib/types";
 
 import { BTN_GHOST, BTN_PRIMARY, CARD, FOCUS, ProgressRing, SeeAllLink, plural } from "./ui";
+import { progressSummary, summaryCounts } from "@/lib/course-items";
 
 function lessonKind(lesson: UpNextLesson) {
   const kind = lesson.type === "VIDEO" ? "Video" : "Reading";
@@ -36,7 +37,7 @@ export function ContinueCard({
   // up-next[0] is the lesson Resume opens; the rest are what follows it.
   const current = upNext?.[0];
   const following = upNext?.slice(1, 3) ?? [];
-  const started = course.completed_count > 0;
+  const started = course.percent > 0;
   return (
     <section aria-labelledby="continue-heading" className={`${CARD} relative flex flex-col overflow-hidden`}>
       <Glow />
@@ -78,22 +79,24 @@ export function ContinueCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-[min(100%,18rem)] flex-1 items-center gap-3">
             <ProgressRing percent={course.percent} size={56} stroke={5} label={`${course.title} progress`} />
             <div className="flex flex-col">
               <span className="text-sm font-semibold text-foreground">
                 {course.percent >= 100 ? "Complete" : `${Math.round(course.percent)}% complete`}
               </span>
               <span className="text-xs text-muted">
-                {course.completed_count} of {plural(course.lesson_count, "lesson")} done
+                {/* Lessons, labs and quizzes (P10-26). */}
+                {progressSummary(summaryCounts(course).done, summaryCounts(course).total) ||
+                  `${course.completed_count} of ${plural(course.lesson_count, "lesson")} done`}
               </span>
             </div>
           </div>
-          <div className="flex flex-col gap-2.5 min-[420px]:flex-row">
+          <div className="flex w-full flex-col gap-2.5 min-[420px]:w-auto min-[420px]:flex-row [&>a]:whitespace-nowrap">
             <Link href={continueHref(course)} className={`${BTN_PRIMARY} px-6`}>
               <PlayCircleIcon className="h-4 w-4" />
-              {started ? "Resume lesson" : "Start course"}
+              {!started ? "Start course" : course.next_lesson_id ? "Resume lesson" : "Continue course"}
             </Link>
             <Link href={`/courses/${course.slug}`} className={BTN_GHOST}>
               Course outline

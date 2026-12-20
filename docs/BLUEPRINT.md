@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 28** · 20 Dec 2026
+**Version 29** · 20 Dec 2026
 
 ## 1. What we're building
 
@@ -773,6 +773,30 @@ structured … reusability is something we should consider", plus the 19 Dec rev
   4. 10i.
   5. 10j starts once `wm-content` exists.
 
+### P10-22 Labs and quizzes count toward progress · improved before building (v29)
+
+Owner (20 Dec): "we are just counting lessons, not labs… the labs are lab guide plus videos which people need
+time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26 (decision row P10-27).
+
+- **What was there:** only lessons had a completion record (`LessonProgress`). Labs had no "done" at all, quizzes
+  counted nowhere, so "2/4 done" in the learn sidebar, every card's "N lessons", course %, milestones and
+  certificates ignored labs and quizzes. Course hours already included lab and quiz time.
+- **Improved:**
+  - **One progress rule, one place** (`services/course_progress.py`): a course's items are its distinct lessons,
+    its attached labs (sectioned or "Additional labs") and its section quizzes. Done means: lesson marked
+    complete, lab marked done (new `LabProgress`), quiz passed in a real attempt (a practice run doesn't count,
+    since it can reveal answers). Course % and "complete" use done ÷ all items. Every place that counted lessons
+    (enrolments, dashboard, My Courses, paths and certification tracks, admin learner view, instructor student
+    list, milestones, certificates) calls this service instead of its own query.
+  - **Mark lab done:** the lab page gets the same "Complete and continue" bar as lessons; the sidebar ticks labs
+    and passed quizzes; a section header counts all its items ("3/6 done").
+  - **Certificates:** a course needs all of its items for a certificate from now on. Certificates already issued
+    stay valid; nothing is revoked. Marking a lab done or passing a quiz can now issue the certificate.
+  - **Counts read split:** cards and course pages say "12 lessons · 5 labs · 3 quizzes" (zero parts left out);
+    progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
+- **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
+  unchanged; already-issued certificates are untouched.
+
 ### Course build: Linux: Zero to Pro (`linux-for-beginners`) · improved before building (v26)
 
 Owner (19 Dec): "a new course with its content development e2e", in its own session, written by Claude (the API
@@ -851,6 +875,7 @@ Pro" (CB1-xx).
 | 14 Dec | **Short labs (P9-28):** labs were too long (25-90 minutes, one at the end of each section). The owner teaches lesson, lab, one or two lessons, lab: each lab 10-15 minutes (never over 20), placed right after the lesson it practises (`after_lesson`), and a section's labs build on each other toward the same goal. The generator writes them this way; the 7 written courses had their labs split by Claude in the session (the API was at its limit). |
 | 15 Dec | **Azure Foundation labs first (P9-29..31):** before anything else, Azure Foundation's labs are split into short labs and recorded with English and Hindi narration. Its old long labs are **deleted** when replaced (few learners; owner OK). Lab videos need site support (pipeline upload and a Hindi track for labs). |
 | 19 Dec | **Content library (Phase 10):** a new private repo `wm-content` holds lessons, labs, quizzes, course lists and the generator. The website repo and image carry code only, and content changes don't re-deploy the site. Video scripts are copied automatically into the public renderer. A lesson shared by several courses is one lesson with one video. |
+| 20 Dec | **Labs and quizzes count toward progress** (P10-27): a course is done when every lesson, lab and quiz is done (quiz = passed real attempt). Certificates need all items from now on; issued ones stay. Labs get a "Complete and continue" button like lessons. Counts read split ("12 lessons · 5 labs · 3 quizzes"). |
 | 19 Dec | Labs get a **Mark lab done** button and count toward progress and certificates. The **AI course studio is retired**. The public renderer history keeps the VM name; new commits must not add it. The lab recording VM stays as it is. The remaining ~50 courses are written **both** by a daily Claude session and by the generator when the API limit allows. |
 
 ## 4. How we work

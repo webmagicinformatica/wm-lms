@@ -1,8 +1,9 @@
 from datetime import datetime, timezone
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -30,6 +31,7 @@ from app.models.course import (
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
+from app.models.lab_progress import LabProgress
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
@@ -63,6 +65,7 @@ from app.schemas.quiz import (
     QuizSubmitResult,
 )
 from app.services.certificate import check_and_issue_for_course
+from app.services.course_progress import completed_ids
 from app.services.rewards import award_progress_rewards
 from app.services.enrollment_stats import course_enrollment_counts
 from app.services.enrollment import ensure_premium_enrollment
@@ -211,19 +214,8 @@ async def get_catalog_course(
 
     average_rating, rating_count = (await _course_rating_map(db, [course.id])).get(course.id, (None, 0))
 
-    completed_lesson_ids: set[UUID] = set()
-    if user is not None:
-        lesson_ids = [link.lesson_id for section in course.sections for link in section.lesson_links]
-        if lesson_ids:
-            completed_lesson_ids = set(
-                await db.scalars(
-                    select(LessonProgress.lesson_id).where(
-                        LessonProgress.user_id == user.id, LessonProgress.lesson_id.in_(lesson_ids)
-                    )
-                )
-            )
-
-    detail = CourseCatalogDetail.from_course(course, average_rating, rating_count, completed_lesson_ids)
+    done = await completed_ids(db, user.id, course) if user is not None else None
+    detail = CourseCatalogDetail.from_course(course, average_rating, rating_count, done)
     detail.enrollment_count = (await course_enrollment_counts(db, [course.id])).get(course.id, 0)
     return detail
 
@@ -288,8 +280,11 @@ async def get_lab_content(
     link = await authorize_lab_access(db, lab, course_id, user)
     await touch_activity(db, user)
 
+    completed = user is not None and (
+        await db.scalar(select(LabProgress.id).where(LabProgress.lab_id == lab_id, LabProgress.user_id == user.id))
+    ) is not None
     return LabPublicRead.from_lab(
-        lab, section_id=link.section_id if link else None, order=link.order if link else 0
+        lab, section_id=link.section_id if link else None, order=link.order if link else 0, completed=completed
     )
 
 
@@ -403,32 +398,78 @@ async def set_lesson_progress(
         await db.delete(existing)
 
     await db.commit()
-    if payload.completed and course_id is not None:
-        # A subscriber learning a course gets it in My Learning (Phase 9a).
-        course = await db.get(Course, course_id)
-        if course is not None:
-            await ensure_premium_enrollment(db, user, course)
-
-    issued_certificates = []
-    awarded_milestones = []
-    if payload.completed and course_id is not None:
-        issued_certificates = await check_and_issue_for_course(db, user, course_id)
-        # Lesson completion (and any certificate it just issued) can only
-        # move milestone counters; quiz-based achievements are awarded on
-        # quiz submission.
-        awarded_milestones = (
-            await award_progress_rewards(db, user, achievements=False)
-        ).milestones
-        # A Premium member who just finished the course gets a push to add
-        # its skills to their CV (checked in the background, once per course).
-        course_progress_saved(user.id, course_id)
-
+    issued_certificates, awarded_milestones = (
+        await _after_item_done(db, user, course_id) if payload.completed and course_id is not None else ([], [])
+    )
     return LessonProgressRead(
         completed=payload.completed,
         certificates_issued=[CertificateRead.from_certificate(c) for c in issued_certificates],
         milestones_awarded=[
             MilestoneStudentRead.from_milestone(a.milestone, a) for a in awarded_milestones
         ],
+    )
+
+
+async def _quiz_in_course(db: AsyncSession, quiz_id: UUID, course_id: UUID) -> bool:
+    return (
+        await db.scalar(
+            select(SectionQuiz.id)
+            .join(Section, Section.id == SectionQuiz.section_id)
+            .where(SectionQuiz.quiz_id == quiz_id, Section.course_id == course_id)
+            .limit(1)
+        )
+    ) is not None
+
+
+async def _after_item_done(db: AsyncSession, user: User, course_id: UUID) -> tuple[list, list]:
+    """After a lesson or lab is marked done, or a quiz passed, in `course_id` (P10-25: all three count): the
+    course lands in a subscriber's My Learning, a certificate is issued if the course is now complete, milestone
+    counters move, and a Premium member who just finished gets the "add these skills to your CV" push."""
+    course = await db.get(Course, course_id)
+    if course is not None:
+        # A subscriber learning a course gets it in My Learning (Phase 9a).
+        await ensure_premium_enrollment(db, user, course)
+    issued_certificates = await check_and_issue_for_course(db, user, course_id)
+    # Quiz-based achievements are awarded on quiz submission, not here.
+    awarded_milestones = (await award_progress_rewards(db, user, achievements=False)).milestones
+    course_progress_saved(user.id, course_id)
+    return issued_certificates, awarded_milestones
+
+
+@router.put("/labs/{lab_id}/progress", response_model=LessonProgressRead)
+async def set_lab_progress(
+    lab_id: UUID,
+    payload: LessonProgressUpdate,
+    course_id: UUID = Query(description="Which course this lab is being done through"),
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> LessonProgressRead:
+    """P10-22: mark a lab done (or not), like a lesson. Same access gate as the lab's content."""
+    lab = await db.get(Lab, lab_id)
+    if lab is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
+    link = await authorize_lab_access(db, lab, course_id, user)
+    if link is None:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This lab isn't part of that course")
+
+    if payload.completed:
+        # Two quick clicks may race: the second insert is a no-op instead of a unique-constraint error.
+        await db.execute(
+            pg_insert(LabProgress)
+            .values(id=uuid4(), user_id=user.id, lab_id=lab_id)
+            .on_conflict_do_nothing(constraint="uq_lab_progress_user_lab")
+        )
+    else:
+        await db.execute(delete(LabProgress).where(LabProgress.lab_id == lab_id, LabProgress.user_id == user.id))
+    await db.commit()
+
+    issued_certificates, awarded_milestones = (
+        await _after_item_done(db, user, course_id) if payload.completed else ([], [])
+    )
+    return LessonProgressRead(
+        completed=payload.completed,
+        certificates_issued=[CertificateRead.from_certificate(c) for c in issued_certificates],
+        milestones_awarded=[MilestoneStudentRead.from_milestone(a.milestone, a) for a in awarded_milestones],
     )
 
 
@@ -673,12 +714,17 @@ async def submit_quiz(
     passed = total > 0 and (score / total) >= PASS_THRESHOLD
 
     awarded_achievements = []
+    issued_certificates: list = []
+    awarded_milestones: list = []
     if user is not None:
+        # Only a course the quiz is really part of (a preview quiz is open with any course_id, and an unknown id
+        # would break the attempt's foreign key).
+        in_course = course_id is not None and await _quiz_in_course(db, quiz.id, course_id)
         db.add(
             QuizAttempt(
                 quiz_id=quiz.id,
                 user_id=user.id,
-                course_id=course_id,
+                course_id=course_id if in_course else None,
                 is_practice=payload.is_practice,
                 score=score,
                 total=total,
@@ -691,6 +737,10 @@ async def submit_quiz(
             awarded_achievements = (
                 await award_progress_rewards(db, user, milestones=False)
             ).achievements
+        if passed and not payload.is_practice and in_course:
+            # P10-25: a passed quiz is a done course item, like a lesson or lab. Only for a course the quiz is
+            # really part of (a preview quiz is open with any course_id).
+            issued_certificates, awarded_milestones = await _after_item_done(db, user, course_id)
 
     return QuizSubmitResult(
         score=score,
@@ -700,4 +750,6 @@ async def submit_quiz(
         achievements_awarded=[
             AchievementStudentRead.from_achievement(a.achievement, a) for a in awarded_achievements
         ],
+        certificates_issued=[CertificateRead.from_certificate(c) for c in issued_certificates],
+        milestones_awarded=[MilestoneStudentRead.from_milestone(a.milestone, a) for a in awarded_milestones],
     )

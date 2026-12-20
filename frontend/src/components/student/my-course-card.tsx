@@ -4,6 +4,7 @@ import { Certificate, StudentEnrollmentSummary } from "@/lib/types";
 import { formatDuration, formatRelativeDate } from "@/lib/format";
 import { CourseBanner } from "@/components/course-banner";
 import { CheckCircleIcon, ClockIcon, DownloadIcon, SparkleIcon } from "@/components/ui/icons";
+import { countWord, progressSummary, summaryCounts } from "@/lib/course-items";
 
 const ctaBase =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
@@ -78,7 +79,11 @@ export function MyCourseCard({
 
         <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted">
           <span>
-            {enrollment.completed_count} / {enrollment.lesson_count} lesson{enrollment.lesson_count === 1 ? "" : "s"}
+            {/* Lessons, labs and quizzes (P10-26). */}
+            {(() => {
+              const { done, total } = summaryCounts(enrollment);
+              return progressSummary(done, total) || countWord(0, "lesson");
+            })()}
           </span>
           {duration && (
             <span className="flex items-center gap-1">

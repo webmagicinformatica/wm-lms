@@ -78,7 +78,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const facts = [
     lessons > 0 ? `${lessons} ${lessons === 1 ? "lesson" : "lessons"}` : null,
     hours > 0 ? (hasVideo ? `${hours} h of video` : `${hours} h of reading`) : null,
-    course && course.labs.length > 0 ? "Hands-on labs" : null,
+    course && course.labs.length > 0 ? `${course.labs.length} hands-on lab${course.labs.length === 1 ? "" : "s"}` : null,
     "Certificate",
   ].filter(Boolean) as string[];
 

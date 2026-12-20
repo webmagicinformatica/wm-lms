@@ -56,14 +56,20 @@ import {
   plural,
   prepCourseFor,
 } from "@/components/learning-path/path-helpers";
+import { courseDone, courseTotals, itemPercent, itemSummary, totalItems } from "@/lib/course-items";
 
 type CourseProgress = { status: "complete" | "in_progress" | "not_started"; percent: number };
 
-function courseProgress(completedLessonCount: number | null, lessonCount: number): CourseProgress | null {
-  if (completedLessonCount === null) return null;
-  if (lessonCount === 0 || completedLessonCount === 0) return { status: "not_started", percent: 0 };
-  if (completedLessonCount >= lessonCount) return { status: "complete", percent: 100 };
-  return { status: "in_progress", percent: Math.round((completedLessonCount / lessonCount) * 100) };
+/** Lessons, labs and quizzes all count (P10-25). */
+function courseProgress(course: LearningPathCourseCatalogItem): CourseProgress | null {
+  const done = courseDone(course);
+  if (done === null) return null;
+  const total = courseTotals(course);
+  const doneN = totalItems(done);
+  const totalN = totalItems(total);
+  if (totalN === 0 || doneN === 0) return { status: "not_started", percent: 0 };
+  if (doneN >= totalN) return { status: "complete", percent: 100 };
+  return { status: "in_progress", percent: itemPercent(done, total) };
 }
 
 function certSubline(cert: Tool, prefix = ""): string | null {
@@ -118,19 +124,19 @@ export default async function LearningPathDetailPage({
   // progress or "start here" -- they can't be taken yet.
   const available = path.courses.filter((c) => !c.coming_soon);
   const comingSoonCount = path.courses.length - available.length;
-  const totalLessons = available.reduce((sum, c) => sum + c.lesson_count, 0);
+  const allItems = available.reduce((sum, c) => sum + totalItems(courseTotals(c)), 0);
   const availableDuration = formatDuration(available.reduce((sum, c) => sum + c.total_duration_seconds, 0));
   const labCount = available.reduce((sum, c) => sum + c.lab_count, 0);
   const quizCount = available.reduce((sum, c) => sum + c.quiz_count, 0);
   const certificateCourses = path.courses.filter((c) => c.certificate_enabled).length;
 
   const progressByCourse = new Map(
-    available.map((c) => [c.id, courseProgress(c.completed_lesson_count, c.lesson_count)]),
+    available.map((c) => [c.id, courseProgress(c)]),
   );
   const loggedIn = session !== null;
   const hasProgressCard = loggedIn && available.length > 0;
-  const completedLessons = available.reduce((sum, c) => sum + (c.completed_lesson_count ?? 0), 0);
-  const overallPercent = hasProgressCard && totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+  const doneItems = available.reduce((sum, c) => sum + totalItems(courseDone(c) ?? { lessons: 0, labs: 0, quizzes: 0 }), 0);
+  const overallPercent = hasProgressCard && allItems > 0 ? Math.round((doneItems / allItems) * 100) : 0;
   const progressValues = [...progressByCourse.values()];
   const completedCourses = progressValues.filter((p) => p?.status === "complete").length;
   const inProgressCourses = progressValues.filter((p) => p?.status === "in_progress").length;
@@ -162,7 +168,7 @@ export default async function LearningPathDetailPage({
     available.find((c) => progressByCourse.get(c.id)?.status === "in_progress") ??
     available.find((c) => progressByCourse.get(c.id)?.status !== "complete") ??
     available[0];
-  const hasStarted = completedLessons > 0;
+  const hasStarted = doneItems > 0;
   const anyFreeAvailable = available.some(isFree);
   let primaryCta: { href: string; label: string; short: string } | null = null;
   if (!loggedIn) {
@@ -288,7 +294,7 @@ export default async function LearningPathDetailPage({
       const cert = path.certs.find((c) => prepCourseFor(c, path.courses)?.id === course.id);
       parts.push(cert?.level);
     } else {
-      parts.push(formatDuration(course.total_duration_seconds), plural(course.lesson_count, "lesson"));
+      parts.push(formatDuration(course.total_duration_seconds), itemSummary(courseTotals(course)) || plural(course.lesson_count, "lesson"));
     }
     return parts.filter(Boolean).join(" · ");
   }

@@ -95,6 +95,11 @@ class AdminEnrollmentDetail(BaseModel):
     enrolled_at: datetime
     completed_lessons: int
     total_lessons: int
+    # P10-25: percent counts lessons, labs and passed quizzes together.
+    completed_labs: int = 0
+    total_labs: int = 0
+    completed_quizzes: int = 0
+    total_quizzes: int = 0
     percent: float
 
 

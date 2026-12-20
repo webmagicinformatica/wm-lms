@@ -6,6 +6,7 @@ import { continueHref } from "@/lib/student";
 import type { CourseRecommendation, StudentEnrollmentSummary } from "@/lib/types";
 
 import { CARD, FOCUS, ProgressBar, SectionHeader, plural } from "./ui";
+import { courseTotals, itemSummary } from "@/lib/course-items";
 
 // Fill the row whatever the count (the API returns up to 4). A single
 // suggestion gets a "Browse the catalog" tile beside it.
@@ -32,8 +33,10 @@ function InProgressRow({ course }: { course: StudentEnrollmentSummary }) {
           </span>
           <span className="truncate text-xs text-muted">
             {course.next_lesson_title
-              ? `${course.completed_count > 0 ? "Next" : "Start"}: ${course.next_lesson_title}`
-              : "All lessons complete"}
+              ? `${course.percent > 0 ? "Next" : "Start"}: ${course.next_lesson_title}`
+              : course.percent >= 100
+                ? "Course complete"
+                : "Lessons done · finish the labs and quizzes"}
           </span>
         </span>
         <ChevronRightIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
@@ -57,7 +60,7 @@ function RecommendationRow({ rec }: { rec: CourseRecommendation }) {
           <span className="truncate text-xs font-medium text-muted">{rec.reason}</span>
           <span className="line-clamp-2 text-sm font-semibold leading-snug text-foreground">{rec.title}</span>
           <span className="truncate text-xs text-muted">
-            {plural(rec.lesson_count, "lesson")}
+            {itemSummary(courseTotals(rec)) || plural(rec.lesson_count, "lesson")}
             {rec.category_name ? ` · ${rec.category_name}` : ""}
           </span>
         </span>
@@ -87,7 +90,7 @@ function RecommendationCard({ rec, wide }: { rec: CourseRecommendation; wide: bo
           <span className="text-xs font-medium text-muted">{rec.reason}</span>
           <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-foreground">{rec.title}</span>
           <span className="mt-auto pt-1 text-xs text-muted">
-            {plural(rec.lesson_count, "lesson")}
+            {itemSummary(courseTotals(rec)) || plural(rec.lesson_count, "lesson")}
             {rec.category_name ? ` · ${rec.category_name}` : ""}
           </span>
         </span>

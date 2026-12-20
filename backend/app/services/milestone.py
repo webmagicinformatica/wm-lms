@@ -6,30 +6,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.models.certificate import Certificate, CertificateStatus
-from app.models.course import Section, SectionLesson
 from app.models.learning_path import LearningPath, LearningPathCourse
-from app.models.lesson_progress import LessonProgress
 from app.models.milestone import Milestone, MilestoneAward, MilestoneAwardStatus, MilestoneTriggerType
 from app.models.points_ledger import PointsLedgerSourceType
 from app.models.user import User
 from app.services.certificate import is_course_complete
+from app.services.course_progress import touched_course_ids
 from app.services.points_ledger import reverse_ledger_entries_for_milestone_award, write_ledger_entry
 
 
 async def count_completed_courses(db: AsyncSession, user_id: UUID) -> int:
-    """Lifetime count of distinct courses the user has 100% completed, using
-    the same LessonProgress join shape as certificate.py's backfill to find
-    which courses to check."""
-    course_ids = set(
-        await db.scalars(
-            select(Section.course_id)
-            .select_from(LessonProgress)
-            .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-            .join(Section, Section.id == SectionLesson.section_id)
-            .where(LessonProgress.user_id == user_id)
-            .distinct()
-        )
-    )
+    """Lifetime count of distinct courses the user has 100% completed (every lesson, lab and quiz,
+    services/course_progress.py), checking only courses they have done something in."""
+    course_ids = await touched_course_ids(db, user_id)
     count = 0
     for course_id in course_ids:
         if await is_course_complete(db, user_id, course_id):

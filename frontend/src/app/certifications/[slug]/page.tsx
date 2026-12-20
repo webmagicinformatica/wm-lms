@@ -51,16 +51,23 @@ import {
   plural,
   textProvider,
 } from "@/components/learning-path/path-helpers";
+import { courseDone, courseTotals, itemPercent, itemSummary, totalItems } from "@/lib/course-items";
+import type { LearningPathCourseCatalogItem } from "@/lib/types";
 
 // Mockups: Certification.dc.html (desktop) and CertificationMobile.dc.html.
 
 type CourseProgress = { status: "complete" | "in_progress" | "not_started"; percent: number };
 
-function courseProgress(completedLessonCount: number | null, lessonCount: number): CourseProgress | null {
-  if (completedLessonCount === null) return null;
-  if (lessonCount === 0 || completedLessonCount === 0) return { status: "not_started", percent: 0 };
-  if (completedLessonCount >= lessonCount) return { status: "complete", percent: 100 };
-  return { status: "in_progress", percent: Math.round((completedLessonCount / lessonCount) * 100) };
+/** Lessons, labs and quizzes all count (P10-25). */
+function courseProgress(course: LearningPathCourseCatalogItem): CourseProgress | null {
+  const done = courseDone(course);
+  if (done === null) return null;
+  const total = courseTotals(course);
+  const doneN = totalItems(done);
+  const totalN = totalItems(total);
+  if (totalN === 0 || doneN === 0) return { status: "not_started", percent: 0 };
+  if (doneN >= totalN) return { status: "complete", percent: 100 };
+  return { status: "in_progress", percent: itemPercent(done, total) };
 }
 
 const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -220,18 +227,18 @@ export default async function CertificationDetailPage({
   const quizCount = available.reduce((sum, c) => sum + c.quiz_count, 0);
   const labCount = available.reduce((sum, c) => sum + c.lab_count, 0);
   const certificateCourses = courses.filter((c) => c.certificate_enabled).length;
-  const progressByCourse = new Map(available.map((c) => [c.id, courseProgress(c.completed_lesson_count, c.lesson_count)]));
-  const totalLessons = available.reduce((sum, c) => sum + c.lesson_count, 0);
-  const completedLessons = available.reduce((sum, c) => sum + (c.completed_lesson_count ?? 0), 0);
+  const progressByCourse = new Map(available.map((c) => [c.id, courseProgress(c)]));
+  const allItems = available.reduce((sum, c) => sum + totalItems(courseTotals(c)), 0);
+  const doneItems = available.reduce((sum, c) => sum + totalItems(courseDone(c) ?? { lessons: 0, labs: 0, quizzes: 0 }), 0);
   const hasProgressCard = loggedIn && available.length > 0;
-  const overallPercent = hasProgressCard && totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+  const overallPercent = hasProgressCard && allItems > 0 ? Math.round((doneItems / allItems) * 100) : 0;
   const progressValues = [...progressByCourse.values()];
   const completedCourses = progressValues.filter((p) => p?.status === "complete").length;
   const inProgressCourses = progressValues.filter((p) => p?.status === "in_progress").length;
   const notStartedCourses = available.length - completedCourses - inProgressCourses;
 
   // --- Primary call to action ---
-  const hasStarted = completedLessons > 0;
+  const hasStarted = doneItems > 0;
   const nextCourse =
     available.find((c) => progressByCourse.get(c.id)?.status === "in_progress") ??
     available.find((c) => progressByCourse.get(c.id)?.status !== "complete") ??
@@ -363,7 +370,7 @@ export default async function CertificationDetailPage({
   function courseMeta(course: CertificationCourseCatalogItem): string {
     const parts: (string | null | undefined)[] = [course.instructor_display_name];
     if (course.coming_soon) parts.push("coming soon");
-    else parts.push(formatDuration(course.total_duration_seconds), course.lesson_count ? plural(course.lesson_count, "lesson") : null);
+    else parts.push(formatDuration(course.total_duration_seconds), itemSummary(courseTotals(course)) || null);
     return parts.filter(Boolean).join(" · ");
   }
 
@@ -772,7 +779,7 @@ export default async function CertificationDetailPage({
                   const desc = stripHtml(course.description);
                   const meta = course.coming_soon
                     ? null
-                    : [formatDuration(course.total_duration_seconds), course.lesson_count ? plural(course.lesson_count, "lesson") : null]
+                    : [formatDuration(course.total_duration_seconds), itemSummary(courseTotals(course)) || null]
                         .filter(Boolean)
                         .join(" · ");
                   return (

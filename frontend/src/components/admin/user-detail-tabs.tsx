@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { formatDate } from "@/components/admin/user-format";
+import { progressSummary } from "@/lib/course-items";
 
 function formatDateTime(value: string | null) {
   if (!value) return "—";
@@ -117,7 +118,10 @@ export function EnrollmentsCard({ user }: { user: AdminUserDetail }) {
                   <td className="py-2 pr-3">
                     <Bar percent={e.percent} />
                     <span className="text-xs text-muted">
-                      {e.completed_lessons}/{e.total_lessons} lessons
+                      {progressSummary(
+                        { lessons: e.completed_lessons, labs: e.completed_labs ?? 0, quizzes: e.completed_quizzes ?? 0 },
+                        { lessons: e.total_lessons, labs: e.total_labs ?? 0, quizzes: e.total_quizzes ?? 0 },
+                      ) || "No lessons yet"}
                     </span>
                   </td>
                   <td className="whitespace-nowrap py-2 pr-3 text-xs">{formatDate(e.enrolled_at)}</td>

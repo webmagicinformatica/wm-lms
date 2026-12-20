@@ -44,6 +44,7 @@ from sqlalchemy.orm import selectinload
 from app.database import AsyncSessionLocal
 from app.models.course import Course, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment, Lab, LabResource
+from app.models.lab_progress import LabProgress
 from app.scripts.import_course_outline import write_questions
 from app.services.content_keys import keyed, lab_key, labs_with_video
 from app.services.storage import upload_bytes
@@ -241,6 +242,10 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
             print(f"note: {len(course.lab_attachments) - len(keep)} labs of the course are not in labs.json; left as they are")
             stats["labs not in the files, left as they are"] = len(course.lab_attachments) - len(keep)
         with_video = await labs_with_video(db, [a.lab_id for a in gone])
+        # P10-22: a lab learners marked done is detached, never deleted (its lab_progress rows would cascade away).
+        done_labs = set(
+            await db.scalars(select(LabProgress.lab_id).where(LabProgress.lab_id.in_([a.lab_id for a in gone])).distinct())
+        ) if gone else set()
         stats["labs deleted"] = 0
         for attachment in gone:
             lab_id, title = attachment.lab_id, attachment.lab.title
@@ -249,6 +254,10 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
             if lab_id in with_video:
                 print(f"warning: lab {title!r} ({lab_id}) is not in labs.json but has a video: detached from the course, not deleted")
                 stats["labs with a video detached (kept)"] = stats.get("labs with a video detached (kept)", 0) + 1
+                continue
+            if lab_id in done_labs:
+                print(f"warning: lab {title!r} ({lab_id}) is not in labs.json but learners marked it done: detached, not deleted")
+                stats["labs with learner progress detached (kept)"] = stats.get("labs with learner progress detached (kept)", 0) + 1
                 continue
             if await db.scalar(select(CourseLabAttachment.id).where(CourseLabAttachment.lab_id == lab_id).limit(1)) is None:
                 await db.execute(delete(LabResource).where(LabResource.lab_id == lab_id))

@@ -114,10 +114,13 @@ class LabPublicRead(BaseModel):
     video_tracks: list[VideoTrackRead] = []
     simulator: str | None = None
     resources: list[LabResourcePublicRead] = []
+    # P10-22: the caller marked this lab done (False when logged out or not computed).
+    completed: bool = False
 
     @classmethod
-    def from_attachment(cls, attachment: CourseLabAttachment) -> "LabPublicRead":
+    def from_attachment(cls, attachment: CourseLabAttachment, completed: bool = False) -> "LabPublicRead":
         return cls(
+            completed=completed,
             id=attachment.lab.id,
             section_id=attachment.section_id,
             order=attachment.order,
@@ -130,7 +133,9 @@ class LabPublicRead(BaseModel):
         )
 
     @classmethod
-    def from_lab(cls, lab: Lab, section_id: UUID | None = None, order: int = 0) -> "LabPublicRead":
+    def from_lab(
+        cls, lab: Lab, section_id: UUID | None = None, order: int = 0, completed: bool = False
+    ) -> "LabPublicRead":
         """Used by get_lab_content, where the caller is already authorized to
         see the full body/resources. lab.resources must be eager-loaded.
         The lab's own pipeline walkthrough gets short-lived read links."""
@@ -139,6 +144,7 @@ class LabPublicRead(BaseModel):
         own = lab.video_provider == LabVideoProvider.S3 and pipeline_lab_video_blob(lab.video_url, lab.id) is not None
         tracks = [t for t in lab.video_tracks if pipeline_lab_video_blob(t.video_url, lab.id)] if own else []
         return cls(
+            completed=completed,
             id=lab.id,
             section_id=section_id,
             order=order,

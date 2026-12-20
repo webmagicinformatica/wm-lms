@@ -5,6 +5,7 @@ import { BookOpenIcon, ChevronRightIcon, QuizIcon, RouteIcon } from "@/component
 import type { CourseRecommendation } from "@/lib/types";
 
 import { CARD, FOCUS, plural } from "./ui";
+import { courseTotals, itemSummary } from "@/lib/course-items";
 
 const STEPS = [
   {
@@ -98,7 +99,7 @@ export function WelcomeCard({
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="line-clamp-1 text-sm font-semibold text-foreground">{rec.title}</span>
                     <span className="truncate text-xs text-muted">
-                      {plural(rec.lesson_count, "lesson")}
+                      {itemSummary(courseTotals(rec)) || plural(rec.lesson_count, "lesson")}
                       {rec.category_name ? ` · ${rec.category_name}` : ""}
                     </span>
                   </span>

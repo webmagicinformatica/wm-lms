@@ -32,7 +32,8 @@ from app.schemas.certification import (
 )
 from app.schemas.course import ReorderItem
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
-from app.services.catalog_course_items import completed_lesson_counts, path_course_item
+from app.services.catalog_course_items import path_course_item
+from app.services.course_progress import ItemCounts, completed_counts
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 from app.services.enrollment_stats import certification_learner_counts
 
@@ -318,14 +319,14 @@ async def get_certification_catalog(
         for item in sorted(certification.items, key=lambda i: i.order)
         if item.course.status in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
     ]
-    completed_counts = (
-        await completed_lesson_counts(db, user.id, [item.course.id for item in published_items])
+    done_by_course = (
+        await completed_counts(db, user.id, [item.course.id for item in published_items])
         if user is not None
         else {}
     )
     courses: list[CertificationCourseCatalogItem] = []
     for item in published_items:
-        base = path_course_item(item, completed_counts.get(item.course.id, 0) if user is not None else None)
+        base = path_course_item(item, done_by_course.get(item.course.id, ItemCounts()) if user is not None else None)
         question_count = 0
         if not base.coming_soon:
             quizzes = {link.quiz.id: link.quiz for section in item.course.sections for link in section.quiz_links}

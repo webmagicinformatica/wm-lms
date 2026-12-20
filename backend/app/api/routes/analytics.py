@@ -3,14 +3,17 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import and_, func, select
+from sqlalchemy import and_, func, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
 from app.database import get_db
-from app.models.course import Course, Section, SectionLesson
+from app.models.course import Course, Section, SectionLesson, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentStatus
+from app.models.lab import CourseLabAttachment
+from app.models.lab_progress import LabProgress
 from app.models.lesson_progress import LessonProgress
+from app.models.quiz_attempt import QuizAttempt
 from app.models.taxonomy import Category
 from app.models.user import Role, User
 from app.schemas.analytics import (
@@ -81,30 +84,57 @@ async def admin_analytics_summary(
     total_enrollments = await db.scalar(select(func.count(Enrollment.id))) or 0
 
     # Completion is computed entirely in SQL: per active enrollment, compare
-    # the lessons the student has completed in that course against the
+    # the items (lessons, labs, quizzes) the student has done in that course against the
     # course's lesson count, then aggregate per course. This used to load
     # every active enrollment row (and every per-user progress count) into
     # Python, which grows linearly with the student base.
     now = datetime.now(timezone.utc)
     at_risk_cutoff = now - timedelta(days=14)
-    lessons_per_course = (
-        select(Section.course_id.label("course_id"), func.count(func.distinct(SectionLesson.lesson_id)).label("total"))
+    # P10-25: a course's items are its lessons, labs and section quizzes; done means lesson completed, lab
+    # marked done, quiz passed in a real attempt (services/course_progress.py). Each part counts distinct ids.
+    item_parts = union_all(
+        select(Section.course_id.label("course_id"), func.count(func.distinct(SectionLesson.lesson_id)).label("n"))
         .join(SectionLesson, SectionLesson.section_id == Section.id)
-        .group_by(Section.course_id)
+        .group_by(Section.course_id),
+        select(CourseLabAttachment.course_id, func.count(func.distinct(CourseLabAttachment.lab_id)))
+        .group_by(CourseLabAttachment.course_id),
+        select(Section.course_id, func.count(func.distinct(SectionQuiz.quiz_id)))
+        .join(SectionQuiz, SectionQuiz.section_id == Section.id)
+        .group_by(Section.course_id),
+    ).subquery()
+    lessons_per_course = (
+        select(item_parts.c.course_id.label("course_id"), func.sum(item_parts.c.n).label("total"))
+        .group_by(item_parts.c.course_id)
         .subquery()
     )
-    progress_per_user_course = (
+    done_parts = union_all(
         select(
             LessonProgress.user_id.label("user_id"),
             Section.course_id.label("course_id"),
-            # Distinct lesson ids: a lesson linked into two sections of
-            # one course would otherwise count twice.
-            func.count(func.distinct(LessonProgress.lesson_id)).label("done"),
+            func.count(func.distinct(LessonProgress.lesson_id)).label("n"),
         )
         .select_from(LessonProgress)
         .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
         .join(Section, Section.id == SectionLesson.section_id)
-        .group_by(LessonProgress.user_id, Section.course_id)
+        .group_by(LessonProgress.user_id, Section.course_id),
+        select(LabProgress.user_id, CourseLabAttachment.course_id, func.count(func.distinct(LabProgress.lab_id)))
+        .select_from(LabProgress)
+        .join(CourseLabAttachment, CourseLabAttachment.lab_id == LabProgress.lab_id)
+        .group_by(LabProgress.user_id, CourseLabAttachment.course_id),
+        select(QuizAttempt.user_id, Section.course_id, func.count(func.distinct(QuizAttempt.quiz_id)))
+        .select_from(QuizAttempt)
+        .join(SectionQuiz, SectionQuiz.quiz_id == QuizAttempt.quiz_id)
+        .join(Section, Section.id == SectionQuiz.section_id)
+        .where(QuizAttempt.passed.is_(True), QuizAttempt.is_practice.is_(False))
+        .group_by(QuizAttempt.user_id, Section.course_id),
+    ).subquery()
+    progress_per_user_course = (
+        select(
+            done_parts.c.user_id.label("user_id"),
+            done_parts.c.course_id.label("course_id"),
+            func.sum(done_parts.c.n).label("done"),
+        )
+        .group_by(done_parts.c.user_id, done_parts.c.course_id)
         .subquery()
     )
     done = func.coalesce(progress_per_user_course.c.done, 0)
@@ -115,7 +145,7 @@ async def admin_analytics_summary(
                 Enrollment.course_id,
                 func.count(Enrollment.id),
                 func.count(Enrollment.id).filter(is_completed),
-                # "At risk": enrolled 14+ days ago and no lesson completed yet.
+                # "At risk": enrolled 14+ days ago and nothing done yet.
                 func.count(Enrollment.id).filter(Enrollment.enrolled_at <= at_risk_cutoff, done == 0),
             )
             .outerjoin(lessons_per_course, lessons_per_course.c.course_id == Enrollment.course_id)

@@ -155,6 +155,8 @@ export default async function HomePage() {
       category: c.category?.name ?? "Course",
       thumbnailUrl: c.thumbnail_url,
       lessonCount: c.lesson_count,
+      labCount: c.lab_count ?? 0,
+      quizCount: c.quiz_count ?? 0,
       hours: Math.round(c.total_duration_seconds / 3600),
       free: effectivePrice(c.price, features) === 0,
       tools: [...c.tools, ...c.certs],

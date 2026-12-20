@@ -66,6 +66,7 @@ from app.models.lead_form import LeadFieldType, LeadForm, LeadFormField, LeadSub
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
+from app.models.lab_progress import LabProgress
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.course_review import CourseReview, CourseReviewStatus
@@ -239,6 +240,7 @@ __all__ = [
     "CourseReview",
     "CourseReviewStatus",
     "LessonProgress",
+    "LabProgress",
     "ContactMessage",
     "SmtpSettings",
     "SmtpProvider",
