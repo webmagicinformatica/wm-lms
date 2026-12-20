@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 20 Dec 2026 (Tool icons)
+
+- The "Apply course images" workflow now also sets tool icons: `ops/tool-icons/<tool-slug>.svg` is uploaded to
+  Blob storage and set as that tool's icon (tools only, not certifications), with the old value printed first as a
+  backup. It fixes the 21 tools on the Linux, GitHub exam-prep and DevSecOps pages that showed a plain letter.
+
 ## 20 Dec 2026 (Course prices and launches by script)
 
 - New admin script `set_course_price_and_publish`: sets prices and publishes Coming-soon courses with the usual
