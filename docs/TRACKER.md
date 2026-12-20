@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 169 | 7 | 14 | 24 |
+| 170 | 7 | 13 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -21,10 +21,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - `wm-content` exists (P10-10, wm-content #1): 326 lessons, 259 labs, 8 courses; its tools rebuild today's
     bundles byte for byte. The site's content import API and token are live (P10-11 part 1, #194; body cap #195).
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
-    added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). Next: P10-13 renderer sync (one job per lesson and course).
+    added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
-  (wm-content #5, #6), still Coming soon. Left: videos after P10-13 (CB1-09) and the owner's publish (CB1-10).
+  (wm-content #5, #6), still Coming soon. Left: videos, queued 20 Dec and rendering (CB1-09), and the owner's publish (CB1-10).
 - **Video pipeline + own player (8d/8e, 13 Dec):**
   - Claude writes, the renderer's daily GitHub run renders 30 a day into Blob, and the site's own player plays them.
     YouTube is off.
@@ -166,7 +166,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-09 | todo | Port the Curriculum workflow (the generator in GitHub Actions, removed from wm-lms in #201) to `wm-content`, writing into the library layout; it needs `ANTHROPIC_API_KEY` in wm-content (Y-29) | Content | Claude |
 | P10-12 | done | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs). The importer shares by key and merges keyless copies (video kept; learner records block; published courses lose no rows); a shared lesson's length is the library's (15 overrides removed in wm-content); labs are per course, nothing to share | Backend | Claude (#202, #203; wm-content #7) |
 | P10-14 | done | Owner decision Y-35 (20 Dec): **leave the 145 shared lessons that have a video on both copies as they are**; each course keeps its own copy and video, nothing is merged or deleted. New shared lessons are one row (P10-12), so this doesn't grow | Decision | You |
-| P10-13 | in_progress | 10e: `wm-content` → renderer script sync (`jobs/lessons/<key>.json`, PR); the renderer plans from course lists | Renderer + content | Claude |
+| P10-13 | done | 10e: `wm-content` → renderer script sync. Kept the renderer's layout (`jobs/<slug>/<nnn>-<lesson_id>.json` + `.hi.json`; BLUEPRINT v28 says why); wm-content `tools/renderer_sync.py` + workflow "Sync to renderer" (after each import on main or by hand) writes jobs only for lessons without their videos (`/ids` now says what each lesson has), one job per lesson id, holds kept, one renderer PR, never forced; renderer code runs in a job with no secrets. First run: Linux queued (renderer #42); re-runs make no PR. Report `testing/p10-13-renderer-sync.md`. Claims still by `claim_video_lessons` until P10-20 | Renderer + content | Claude (#207, #208, #209; wm-content #8, #9; renderer #42, #43) |
 | P10-20 | todo | 10f: upload without claims; `rerender` input that replaces the pipeline's own video at any age; reconcile state with the LMS; Kokoro from Blob everywhere | Renderer + backend | Claude |
 | P10-21 | todo | 10g: generated lab cards; `state/labs.json`; lab script schema; retries and masking in publish; one concurrency group per lab | Renderer | Claude |
 | P10-22 | todo | 10g: Mark lab done (`LabProgress`); labs count toward progress and certificates | Full stack | Claude |
@@ -193,7 +193,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | CB1-06 | done | Validate 0 errors and 0 warnings, unit tests, `build-bundle`, renderer `validate-jobs --strict`; three independent reviews (sections 1–5, 6–10, Hindi), all findings fixed (`testing/cb1-linux-zero-to-pro.md`) | Quality | Claude |
 | CB1-07 | done | Merged and imported (wm-content #5); manual-only `replace` added to the import (wm-content #6); dry run found no learner records in the way, so the replace removed the 6 old sections, 25 placeholder lessons and 1 quiz after a Blob backup | Content | Claude |
 | CB1-08 | done | Live check of the course page on desktop and iPhone 13, with no horizontal scroll and no console errors. Lessons and labs are locked while Coming soon, so their stored HTML was checked inside the live page (`testing/cb1-linux-zero-to-pro.md`) | Quality | Claude |
-| CB1-09 | todo | Videos: all 38 English and Hindi scripts are ready and valid; rendering waits on the renderer sync (P10-13), which writes the job files (no hand-written jobs). `core-security.01` is shared with another course until P10-12 | Renderer | Claude |
+| CB1-09 | in_progress | Videos: the renderer sync wrote the jobs (renderer #42, 20 Dec): 37 English + 37 Hindi in `jobs/linux-for-beginners/`, and the Hindi job for the shared `core-security.01` (its English video exists) next to its job in the DevSecOps folder; 37 lessons claimed (7 days, run 50563384056). Not held: the voices and format were approved (P9-13) and the plan puts no approval step before Linux videos. The daily run renders 30 a day: English first, then Hindi; about 3 days. Then: check the videos on the site, and re-claim if any lapse | Renderer | Claude |
 | CB1-10 | blocked | Publish the course (checklist in "Waiting on you") | Publishing | You |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)

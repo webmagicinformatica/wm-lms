@@ -618,6 +618,13 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
   run then renders 30 a day, English first, then Hindi once the English video is in Blob.
 - Not here: re-rendering a lesson that has its video (P10-20 adds `rerender`), deleting job files of lessons
   that got their video another way (they are left; the daily run records them as skipped).
+- **Workflow shape (security):** three jobs. `ids` holds `LMS_CONTENT_TOKEN`, finds the open sync PR and packs only
+  what the sync reads; `sync` runs the renderer's code (`validate-jobs`) with `permissions: {}`, no secrets, plain
+  clones and no caches; `publish` holds `RENDERER_TOKEN`, runs no renderer code or git hooks, and copies only job
+  files and `jobs/order.txt` into a fresh clone. Keys with no keyed lesson under a course (Azure Foundation's
+  lessons, the 145 Y-35 copies) are counted in one note per course; they all have their videos.
+- **First run (20 Dec):** renderer #42 queued Linux: Zero to Pro (37 English, 37 Hindi, and the Hindi job of the
+  shared `core-security.01` next to its job in the DevSecOps folder); 37 lessons claimed; re-runs open no PR.
 
 ### Lesson, lab and course HTML is cleaned on save (P10-01, 19 Dec)
 
