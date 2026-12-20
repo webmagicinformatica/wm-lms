@@ -752,7 +752,7 @@ export function QuizPlayer({
   // Question beside its navigator/facts when the content area is wide
   // enough (container query), stacked below that.
   return (
-    <div className="@container">
+    <div className="@container [overflow-wrap:anywhere]">
       <div className="grid grid-cols-1 items-start gap-6 @4xl:grid-cols-[minmax(0,860px)_minmax(300px,360px)] @4xl:justify-between">
         <div className="min-w-0">{main}</div>
         <aside aria-label="Quiz details" className="min-w-0 @4xl:sticky @4xl:top-20">

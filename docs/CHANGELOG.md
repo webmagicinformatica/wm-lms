@@ -2,6 +2,11 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 20 Dec 2026 (Long inline code wraps on phones)
+
+- Long inline code and link text in lessons, labs and quizzes (paths, URLs, OIDC subjects) now wraps instead of
+  making the page wider than a phone screen. Code blocks still scroll sideways as before.
+
 ## 20 Dec 2026 (Tool icons)
 
 - The "Apply course images" workflow now also sets tool icons: `ops/tool-icons/<tool-slug>.svg` is uploaded to
