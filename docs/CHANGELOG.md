@@ -6,7 +6,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 - The "Apply course images" workflow now also sets tool icons: `ops/tool-icons/<tool-slug>.svg` is uploaded to
   Blob storage and set as that tool's icon (tools only, not certifications), with the old value printed first as a
-  backup. It fixes the 21 tools on the Linux, GitHub exam-prep and DevSecOps pages that showed a plain letter.
+  backup. It fixes the 21 tools on the Linux, GitHub exam-prep and DevSecOps pages that showed a plain letter (#215, #216).
 
 ## 20 Dec 2026 (Course prices and launches by script)
 
