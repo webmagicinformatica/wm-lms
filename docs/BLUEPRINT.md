@@ -793,6 +793,7 @@ Pro" (CB1-xx).
 
 | Date | Decision |
 |---|---|
+| 20 Dec | **The 145 two-video shared-lesson copies stay as they are** (Y-35): each course keeps its own copy and video; only copies without a second video are merged (P10-12). |
 | 19 Dec | **Published courses update from wm-content by "safe auto-update"**: the content token also updates Published courses (Azure Foundation included), in place only: no `replace`, nothing removed, learner records untouched; removals from a live course are a manual admin job. Draft and archived courses stay refused. |
 | 13 Dec | **The curriculum generator and the master copy of outlines and lessons live in the private wm-lms repo** (`tools/curriculum`, `curriculum/`, its own Curriculum workflow and `ANTHROPIC_API_KEY` secret); the public renderer gets only job files and the `hold` switch. |
 | 13 Dec | **Pilot import replaces** the old CI/CD with GitHub Actions content (`import_course_outline --replace`, backup first); the refusal when learner records point at old items stays. |

@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 168 | 6 | 16 | 25 |
+| 169 | 6 | 15 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -52,7 +52,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-35 | **Decide: 145 shared lessons have two videos** (P10-12, 19 Dec). In the 6 Git/GitHub/DevSecOps courses, each course's copy of a shared library lesson got its own rendered video, so the importer kept both (its rule). Options: **(a)** keep the video of the lesson that holds the key (the first course imported with it), relink the other courses to it, delete the extra rows and their Blob videos (recommended: one video, one Hindi track, one fix); **(b)** keep the newest video of each pair instead; **(c)** leave them as they are. None of these courses has learners on those copies yet (all Coming soon). Then Claude does P10-14 | Tell Claude |
 | CB1-10 | **Publish Linux: Zero to Pro** (written and imported, Coming soon; report `testing/cb1-linux-zero-to-pro.md`). Checklist: (1) decide whether to publish now with notes, labs and quizzes, or wait for the videos (CB1-09, after P10-13); (2) read the course page and a few lessons, labs and quizzes on the site as admin; (3) Admin → Courses → Linux: Zero to Pro: tick the free previews you want (e.g. the first lesson and the first lab), check the cover and price/plan; (4) set the status to **Published**; waitlist sign-ups get the launch notice; (5) tell Claude, who opens a preview lesson and lab on desktop and phone and confirms the Codespace `sudo runuser` step | Admin |
 | Y-29 | **Claude API key for course writing** (P9-21; the generator moved to `wm-content`, P10-09): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
@@ -166,7 +165,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-08 | done | Decision (owner, 19 Dec): published courses update from `wm-content` by "safe auto-update" (add and edit only, never remove, learner records untouched); Azure Foundation too | Decision | You |
 | P10-09 | todo | Port the Curriculum workflow (the generator in GitHub Actions, removed from wm-lms in #201) to `wm-content`, writing into the library layout; it needs `ANTHROPIC_API_KEY` in wm-content (Y-29) | Content | Claude |
 | P10-12 | done | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs). The importer shares by key and merges keyless copies (video kept; learner records block; published courses lose no rows); a shared lesson's length is the library's (15 overrides removed in wm-content); labs are per course, nothing to share | Backend | Claude (#202, #203; wm-content #7) |
-| P10-14 | todo | After Y-35: merge the 145 shared lessons that have a video on both copies (keep the chosen video, relink, delete the extra rows and blobs, after a backup); the importer already reports them as `lesson copies not merged (both have a video)` | Backend | Claude |
+| P10-14 | done | Owner decision Y-35 (20 Dec): **leave the 145 shared lessons that have a video on both copies as they are**; each course keeps its own copy and video, nothing is merged or deleted. New shared lessons are one row (P10-12), so this doesn't grow | Decision | You |
 | P10-13 | todo | 10e: `wm-content` → renderer script sync (`jobs/lessons/<key>.json`, PR); the renderer plans from course lists | Renderer + content | Claude |
 | P10-20 | todo | 10f: upload without claims; `rerender` input that replaces the pipeline's own video at any age; reconcile state with the LMS; Kokoro from Blob everywhere | Renderer + backend | Claude |
 | P10-21 | todo | 10g: generated lab cards; `state/labs.json`; lab script schema; retries and masking in publish; one concurrency group per lab | Renderer | Claude |
