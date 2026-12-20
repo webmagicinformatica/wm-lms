@@ -7,11 +7,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **Lesson video scripts now reach the video renderer by themselves.** When a course's lessons are loaded into the
   site from `wm-content`, its English and Hindi scripts become the renderer's job files in one pull request, only
   for lessons that still need a video; nothing is written by hand and unchanged scripts change nothing
-  (wm-content #PR_C, renderer #PR_R).
+  (wm-content #8, #9; renderer #42).
 - The content library's lesson-id list (`/ids`) also says which lessons already have their English video, a Hindi
-  track and a pipeline claim (#PR_L).
-- **Linux: Zero to Pro is queued for its videos**: 38 English and 38 Hindi jobs, rendered by the daily run (still
-  Coming soon; publishing stays with the owner).
+  track and a pipeline claim (#208).
+- **Linux: Zero to Pro is queued for its videos**: 37 English and 38 Hindi videos (one lesson, shared with the
+  DevSecOps course, already has its English video), rendered 30 a day by the daily run over about three days. The
+  course stays Coming soon; publishing stays with the owner.
 
 ## 19 Dec 2026 (One lesson, many courses, P10-12)
 
