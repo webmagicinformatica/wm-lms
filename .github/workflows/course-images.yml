@@ -5,6 +5,7 @@ name: Apply course images
 #   ops/learning-path-images/<learning-path-slug>.jpg|png
 #   ops/certification-images/<certification-slug>.jpg|png
 #   ops/blog-images/<blog-post-slug>.jpg|png
+#   ops/tool-icons/<tool-slug>.svg   (sets icon_url on the Tool of kind TOOL)
 # Each file is uploaded to Azure Blob Storage with the backend's own storage
 # code, then the item with that slug is pointed at it. The previous URL is
 # printed first, so the job log doubles as a backup (paste an old URL back in
@@ -12,9 +13,14 @@ name: Apply course images
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Only this folder (course-images, learning-path-images, certification-images, blog-images or tool-icons); empty for all"
+        required: false
+        default: ""
   push:
     branches: ["claude/**"]
-    paths: ["ops/course-images/**", "ops/learning-path-images/**", "ops/certification-images/**", "ops/blog-images/**"]
+    paths: ["ops/course-images/**", "ops/learning-path-images/**", "ops/certification-images/**", "ops/blog-images/**", "ops/tool-icons/**"]
 
 permissions:
   contents: read
@@ -32,18 +38,21 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          source: "ops/course-images/*,ops/learning-path-images/*,ops/certification-images/*,ops/blog-images/*"
+          source: "ops/course-images/*,ops/learning-path-images/*,ops/certification-images/*,ops/blog-images/*,ops/tool-icons/*"
           target: /tmp/wm-course-images/
           strip_components: 1
           rm: true
 
       - name: Upload and set course pictures
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          ONLY: ${{ inputs.only }}
         with:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
           command_timeout: 5m
+          envs: ONLY
           script: |
             set -e
             cd /opt/wm-lms
@@ -51,40 +60,53 @@ jobs:
             CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
             docker exec "$CID" rm -rf /tmp/course-images
             docker cp /tmp/wm-course-images "$CID":/tmp/course-images
-            docker exec -i "$CID" python - <<'PY'
-            import asyncio, hashlib, pathlib
+            case "${ONLY:-}" in ""|course-images|learning-path-images|certification-images|blog-images|tool-icons) ;; *) echo "unknown folder: $ONLY"; exit 1 ;; esac
+            docker exec -i -e ONLY="${ONLY:-}" "$CID" python - <<'PY'
+            import asyncio, hashlib, os, pathlib
             from sqlalchemy import select
             from app.database import AsyncSessionLocal
             from app.models.blog import BlogPost
             from app.models.certification import Certification
             from app.models.course import Course
             from app.models.learning_path import LearningPath
+            from app.models.taxonomy import Tool, ToolKind
             from app.services.storage import upload_bytes
 
-            TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
-            KINDS = {"course-images": Course, "learning-path-images": LearningPath, "certification-images": Certification, "blog-images": BlogPost}
+            PICTURES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
+            # folder -> (model, column to set, allowed file types, extra filter)
+            KINDS = {
+                "course-images": (Course, "thumbnail_url", PICTURES, None),
+                "learning-path-images": (LearningPath, "thumbnail_url", PICTURES, None),
+                "certification-images": (Certification, "thumbnail_url", PICTURES, None),
+                "blog-images": (BlogPost, "thumbnail_url", PICTURES, None),
+                "tool-icons": (Tool, "icon_url", {".svg": "image/svg+xml"}, Tool.kind == ToolKind.TOOL),
+            }
 
             async def main():
                 root = pathlib.Path("/tmp/course-images")
                 async with AsyncSessionLocal() as db:
-                    for folder, model in KINDS.items():
-                        if not (root / folder).is_dir():
+                    only = os.environ.get("ONLY", "")
+                    for folder, (model, column, types, extra) in KINDS.items():
+                        if (only and folder != only) or not (root / folder).is_dir():
                             continue
                         print(f"== {folder}")
-                        for path in sorted(p for p in (root / folder).iterdir() if p.suffix.lower() in TYPES):
+                        for path in sorted(p for p in (root / folder).iterdir() if p.suffix.lower() in types):
                             slug = path.stem
-                            item = await db.scalar(select(model).where(model.slug == slug))
+                            query = select(model).where(model.slug == slug)
+                            if extra is not None:
+                                query = query.where(extra)
+                            item = await db.scalar(query)
                             if item is None:
                                 print(f"SKIP {slug}: no {model.__name__} with this slug")
                                 continue
                             data = path.read_bytes()
                             digest = hashlib.sha256(data).hexdigest()[:10]
-                            url = upload_bytes(f"{folder}/{slug}-{digest}{path.suffix.lower()}", data, TYPES[path.suffix.lower()])
-                            print(f"BACKUP {slug}: {item.thumbnail_url}")
-                            if item.thumbnail_url == url:
+                            url = upload_bytes(f"{folder}/{slug}-{digest}{path.suffix.lower()}", data, types[path.suffix.lower()])
+                            print(f"BACKUP {slug}: {getattr(item, column)}")
+                            if getattr(item, column) == url:
                                 print(f"SAME   {slug}: already set")
                                 continue
-                            item.thumbnail_url = url
+                            setattr(item, column, url)
                             await db.commit()
                             print(f"SET    {slug}: {url}")
 

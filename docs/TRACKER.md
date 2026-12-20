@@ -194,6 +194,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | CB1-09 | done | Videos: all 38 English and 38 Hindi rendered and attached on 20 Dec (renderer jobs from #42; three daily runs: one by hand at 03:36 UTC, the 06:34 scheduled run, and one by hand at 07:05 UTC for the last 15 Hindi). The shared `core-security.01` English video came from DevSecOps | Content | Claude (renderer #42) |
 | CB1-10 | in_progress | Set prices and publish the 8 courses whose lessons all have videos, with the launch email (CB1-11); waits on the platform session's price-and-publish admin script; then a live check of a lesson and a lab on desktop and phone | Publishing | Claude |
 | CB1-11 | done | Decision (owner, 20 Dec): publish every course whose lessons all have videos, with lab videos to follow (replaces Y-33); prices ₹99 / ₹129 / ₹149 by size, Azure Foundation ₹129, AI at Work ₹59. The 8 courses were found with the read-only "Video report" workflow (wm-content #10, #11) and an import dry run | Decision | You |
+| CB1-12 | in_progress | Tool icons: 21 tools (Linux, GH-200/300/500/900, DevSecOps pages) showed a plain letter. SVGs in `ops/tool-icons/` (#215); the "Apply course images" workflow now sets `Tool.icon_url` from them (TOOL kind only, old value printed first) and takes an `only` folder input | Content + ops | Claude |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
 
