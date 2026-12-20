@@ -51,6 +51,14 @@ const COURSES = [
     accent: "#60a5fa",
   },
   {
+    slug: "aws-foundation",
+    glow: "#f59e0b", glow2: "#14b8a6",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ea7a00)", mark: g("cloud", "#fff") },
+    tiles: [colored(icon("amazonec2"), "#FF9900"), colored(icon("amazons3"), "#569A31"), colored(icon("amazonrds"), "#527FFF"),
+      colored(icon("awslambda"), "#FF9900"), colored(icon("amazoniam"), "#DD344C"), colored(icon("amazoncloudwatch"), "#FF4F8B")],
+    accent: "#fbbf24",
+  },
+  {
     slug: "terraform-associate-004-prep",
     glow: "#844fba", glow2: "#22d3ee",
     centre: { bg: "linear-gradient(145deg,#a274db,#6a3aa6)", mark: colored(icon("terraform"), "#fff") },
