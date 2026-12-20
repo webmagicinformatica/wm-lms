@@ -16,8 +16,10 @@ pytestmark = pytest.mark.skipif(not os.environ.get("TEST_DATABASE_URL"), reason=
 def test_parse_rejects_bad_items():
     from app.scripts.set_course_price_and_publish import parse
 
-    assert parse(["a:99", "b:129.50:publish"]) == [("a", Decimal("99"), False), ("b", Decimal("129.50"), True)]
-    for bad in (["a"], ["a:x"], ["a:-1"], ["a:1.234"], ["a:99:go"], [":99"], ["a:1", "a:2"], ["a:nan"]):
+    assert parse("a 99 b 129.50 publish c 0".split()) == [
+        ("a", Decimal("99"), False), ("b", Decimal("129.50"), True), ("c", Decimal("0"), False)]
+    for bad in ("a", "a x", "a -1", "a 1.234", "publish 5", "a 1 a 2", "a nan", "a 99 go"):
+        bad = bad.split()
         with pytest.raises(SystemExit):
             parse(bad)
 
