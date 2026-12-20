@@ -501,8 +501,10 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
   2. Lessons are claimed (`POST /api/video-pipeline/claim`, which holds a lesson for 7 days). **A lesson must be
      claimed before its video can upload.**
   3. A job file per lesson is committed to the renderer: `jobs/<course-slug>/<nnn>-<lesson_id>.json`, with the
-     format in that repo's `docs/script-guide.md`. Add the course slug to `jobs/order.txt`. `node src/cli.js
-     validate-jobs --strict` must pass.
+     format in that repo's `docs/script-guide.md`, and the course slug is in `jobs/order.txt`. `node src/cli.js
+     validate-jobs --strict` must pass. **Since P10-13 (20 Dec) nobody writes these by hand:** wm-content's
+     workflow **Sync to renderer** writes them from the library's scripts (below) and opens one renderer PR;
+     merging it queues the jobs.
   4. The renderer's **daily** workflow runs at 01:17 UTC (6:47 am IST). It can also be started by hand from
      Actions → daily → Run workflow, with an optional `limit`.
   5. For each job, the daily run:
@@ -579,9 +581,43 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 - **Gotchas:**
   - Cloudflare blocks Python's default user agent on the API (error 1010). Use `curl` or set a User-Agent.
   - A 409 "Claim this lesson first" means the claim lapsed. Claim again and the next run picks the lesson up.
-  - Job files written by `tools.curriculum assign-ids` are not claimed: run the admin script
-    `claim_video_lessons <slug> …` (Actions → run-course-script) before the daily run, and again if a claim lapses.
+  - Job files written by the renderer sync (and, before it, `tools.curriculum assign-ids`) are not claimed: run the
+    admin script `claim_video_lessons <slug> …` (Actions → run-course-script) before the daily run, and again if a
+    claim lapses. The sync's PR text names the courses that need it. P10-20 drops claims for uploads.
   - The renderer treats only "already has a video" as a skip.
+
+### Renderer sync: scripts reach the renderer by themselves (P10-13, 20 Dec)
+
+wm-content's workflow **Sync to renderer** (`.github/workflows/renderer-sync.yml`, tool `tools/renderer_sync.py`)
+turns `lessons/<key>/video.json` and `video.hi.json` into renderer job files and opens or updates **one PR** in
+`wm-course-renderer` (branch `content-sync/…`). Plan: BLUEPRINT 10e "Improved before building (P10-13, v28)".
+Report: `docs/testing/p10-13-renderer-sync.md`.
+
+- **When:** after each successful "Import to the site" run on wm-content `main` (every course), when the sync
+  itself changes on `main`, or by hand (Actions → Sync to renderer: `courses`, and `hold` to hold new jobs).
+- **Layout (unchanged renderer):** `jobs/<slug>/<nnn>-<lesson_id>.json` (English, `jobfile.retarget()` of
+  `video.json` with the course's fields and the lesson id) and `<nnn>-<lesson_id>.hi.json` (the Hindi script with
+  the lesson id). `<nnn>` is the lesson's place in the course; a reorder renames the files. The course slug is
+  appended to `jobs/order.txt` with its first job.
+- **Ids and what is missing:** `GET /api/content-library/courses/{slug}/ids` (content token) gives the course
+  `status` and, per lesson key, `videos: {video, pipeline, hi, claimed}`: an English video (any source), whether
+  it is the pipeline's own Blob upload, an attached Hindi track, a live pipeline claim. The sync writes both files
+  for a lesson with no video, only the Hindi file for a pipeline video without a Hindi track (when the renderer's
+  state already has that English video, so the planner skips English), and nothing for a lesson that has its
+  videos. Archived courses and courses the site doesn't have are skipped. The 145 two-video copies (Y-35) come out
+  right on their own: ids are per course.
+- **One job per lesson id** in the whole `jobs/` tree (`validate-jobs` refuses two): a shared lesson already
+  queued in another course's folder stays there and gets its Hindi file next to it.
+- **Safe to re-run:** files are written only when their bytes change, so unchanged scripts mean no PR; `hold` in an
+  existing file is kept; an open sync PR is merged up to `main` and updated, never force-pushed. `validate-jobs`
+  runs on the whole tree and `--strict` on the files written; a problem fails the run and nothing is pushed.
+- **Secrets (wm-content Actions):** `LMS_CONTENT_TOKEN` (ids) and `RENDERER_TOKEN` (fine-grained, contents and pull
+  requests read/write on the renderer only). The renderer checkout keeps no credentials, its code (validate-jobs)
+  runs without either secret, and job files and PR text carry only lesson content, keys, ids and counts.
+- **After merging the renderer PR:** claim the new lessons (`claim_video_lessons <slug>`, until P10-20); the daily
+  run then renders 30 a day, English first, then Hindi once the English video is in Blob.
+- Not here: re-rendering a lesson that has its video (P10-20 adds `rerender`), deleting job files of lessons
+  that got their video another way (they are left; the daily run records them as skipped).
 
 ### Lesson, lab and course HTML is cleaned on save (P10-01, 19 Dec)
 
@@ -639,9 +675,9 @@ takes a bundle file).
     advisory lock, shared with the admin script). Cloudflare answers 524 after 100 s while a long real import goes
     on and commits: the caller must re-check (`/ids`), not assume nothing happened. A dry run's `mapping` holds ids
     that were rolled back: never store it.
-  - `GET /api/content-library/courses/{slug}/ids` → `{slug, lessons: {key: lesson_id}, labs: {key: lab_id}}`
-    (keyed rows linked to that course; lab keys in their global form `<slug>.lab-<key>`) for the renderer sync
-    (P10-13). 404 for an unknown course.
+  - `GET /api/content-library/courses/{slug}/ids` → `{slug, status, lessons: {key: lesson_id}, labs: {key: lab_id},
+    videos: {key: {video, pipeline, hi, claimed}}}` (keyed rows linked to that course; lab keys in their global form
+    `<slug>.lab-<key>`) for the renderer sync (P10-13, section "Renderer sync" above). 404 for an unknown course.
   - `GET /api/content-library/courses` → `[{slug, title, status, sections, lessons, keyed_lessons, labs}]` for
     courses that have at least one keyed lesson.
 - **How wm-content calls it**: its workflow builds the bundle from `courses/<slug>.yaml`, posts it with

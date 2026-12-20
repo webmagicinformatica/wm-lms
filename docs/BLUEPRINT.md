@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 27** · 19 Dec 2026
+**Version 28** · 20 Dec 2026
 
 ## 1. What we're building
 
@@ -728,6 +728,21 @@ structured … reusability is something we should consider", plus the 19 Dec rev
     `jobs/lessons/<key>.json` (one file per lesson, named by key, carrying the LMS `lesson_id`). It opens a PR there.
     The renderer stays public, so rendering stays free.
   - Course order for rendering comes from `jobs/order.txt` plus a generated `jobs/courses/<slug>.txt`.
+  - Improved before building (P10-13, v28): **keep the renderer's layout as it is**, `jobs/<slug>/<nnn>-<lesson_id>.json`
+    and `.hi.json`, not `jobs/lessons/<key>.json`. Why: the daily planner, `validate-jobs`, the workflow's path check
+    and `jobs/order.txt` all read that layout already, so the public renderer doesn't change and the 514 existing
+    jobs stay valid; and a key alone can't name a lesson while the 145 two-video copies (Y-35) keep one id per course.
+    The sync (`wm-content` `tools/renderer_sync.py`, workflow "Sync to renderer") reads ids per course from `/ids`,
+    which now also says per lesson whether it has its English video (and if it is the pipeline's own), a Hindi
+    track and a live claim. It writes jobs only for what is missing: both files for a lesson with no video, the
+    Hindi file for a pipeline video with no Hindi track. One English job per lesson id in the whole tree (the
+    validator refuses two): a shared lesson already queued by another course stays there and gets its Hindi file
+    next to it. `<nnn>` is the place in the course (a reorder renames); `hold` is kept, and a manual run can hold
+    new jobs. The course goes into `jobs/order.txt` with its first job (no `jobs/courses/` lists needed). Runs after
+    every successful import on main or by hand; unchanged scripts write nothing, so no PR; an open sync PR is
+    updated, never force-pushed. Claims stay as they are until 10f: the summary names lessons without a live claim
+    and the admin script `claim_video_lessons` to run after merging. No re-render here (the renderer never redoes a
+    lesson in its state; 10f adds `rerender`).
 - **10f Smoother video pipeline.**
   - Uploads need no claim: the pipeline token may attach to any work-course lesson without a video.
   - A `rerender` input replaces the pipeline's own video at any age, and its old blobs are deleted.

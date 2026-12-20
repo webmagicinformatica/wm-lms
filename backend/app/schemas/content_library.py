@@ -37,10 +37,21 @@ class ImportOut(BaseModel):
     mapping: dict[str, UUID] = Field(description="bundle lesson key -> lesson id")
 
 
+class LessonVideoState(BaseModel):
+    """What a keyed lesson already has, for the renderer sync (P10-13): it writes job files only for what's missing."""
+
+    video: bool = Field(description="the lesson has an English video (any source)")
+    pipeline: bool = Field(description="that video is the pipeline's own Blob upload (a Hindi track can be added)")
+    hi: bool = Field(description="the lesson has an attached Hindi track")
+    claimed: bool = Field(description="the lesson has a live video pipeline claim (uploads need one until P10-20)")
+
+
 class CourseIds(BaseModel):
     slug: str
+    status: str
     lessons: dict[str, UUID]
     labs: dict[str, UUID]
+    videos: dict[str, LessonVideoState] = Field(description="lesson key -> what the lesson already has")
 
 
 class LibraryCourse(BaseModel):

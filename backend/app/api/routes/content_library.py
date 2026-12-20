@@ -18,13 +18,15 @@ repository's secrets and can't change course content.
   wm-content's build-azure makes ({"page.json", "labs.json", "quizzes.json"}),
   and goes through app/scripts/update_azure_foundation.py: it adds and updates
   only (labs missing from the files stay; icons and cover are left alone).
-- GET /courses/{slug}/ids gives the lesson and lab ids by key (the renderer
-  sync, P10-13).
+- GET /courses/{slug}/ids gives the lesson and lab ids by key, the course
+  status, and per lesson whether it already has its English video, a Hindi
+  track and a live pipeline claim (the renderer sync, P10-13).
 - GET /courses lists the courses that have keyed lessons.
 """
 
 import asyncio
 import logging
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Request, status
 from fastapi.responses import JSONResponse
@@ -33,11 +35,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import rate_limit
 from app.database import get_db
-from app.models.course import Course, Lesson, Section, SectionLesson
+from app.models.course import Course, Lesson, LessonVideoTrack, Section, SectionLesson
+from app.models.course_studio import VideoPipelineLesson
 from app.models.lab import CourseLabAttachment, Lab
-from app.schemas.content_library import CourseIds, ImportIn, ImportOut, LibraryCourse
+from app.schemas.content_library import CourseIds, ImportIn, ImportOut, LessonVideoState, LibraryCourse
 from app.scripts import import_course_outline as importer
 from app.scripts import update_azure_foundation as azure
+from app.services import storage
+from app.services import video_pipeline as vp
 from app.services.error_log import record_error
 from app.services.service_tokens import require_content_token
 
@@ -149,23 +154,60 @@ async def _import_azure(request: Request, payload: ImportIn) -> ImportOut | JSON
 
 @router.get("/courses/{slug}/ids", response_model=CourseIds)
 async def course_ids(slug: str = Slug, db: AsyncSession = Depends(get_db)) -> CourseIds:
-    course_id = await db.scalar(select(Course.id).where(Course.slug == slug))
-    if course_id is None:
+    course = (await db.execute(select(Course.id, Course.status).where(Course.slug == slug))).first()
+    if course is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
-    lessons = await db.execute(
-        select(Lesson.key, Lesson.id)
-        .join(SectionLesson, SectionLesson.lesson_id == Lesson.id)
-        .join(Section, Section.id == SectionLesson.section_id)
-        .where(Section.course_id == course_id, Lesson.key.is_not(None))
-        .order_by(Section.order, SectionLesson.order)
-    )
+    course_id = course.id
+    lessons = (
+        await db.execute(
+            select(Lesson.key, Lesson.id, Lesson.video_url)
+            .join(SectionLesson, SectionLesson.lesson_id == Lesson.id)
+            .join(Section, Section.id == SectionLesson.section_id)
+            .where(Section.course_id == course_id, Lesson.key.is_not(None))
+            .order_by(Section.order, SectionLesson.order)
+        )
+    ).all()
     labs = await db.execute(
         select(Lab.key, Lab.id)
         .join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
         .where(CourseLabAttachment.course_id == course_id, Lab.key.is_not(None))
         .order_by(CourseLabAttachment.order)
     )
-    return CourseIds(slug=slug, lessons=dict(lessons.all()), labs=dict(labs.all()))
+    ids = [row.id for row in lessons]
+    hindi: set = set()
+    claimed: set = set()
+    if ids:
+        hindi = set(
+            await db.scalars(
+                select(LessonVideoTrack.lesson_id).where(
+                    LessonVideoTrack.lesson_id.in_(ids),
+                    LessonVideoTrack.lang == "hi",
+                    func.trim(func.coalesce(LessonVideoTrack.video_url, "")) != "",
+                )
+            )
+        )
+        now = datetime.now(timezone.utc)
+        claimed = {
+            row.lesson_id
+            for row in await db.scalars(select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id.in_(ids)))
+            if vp.live_claim(row, now)
+        }
+    videos = {
+        row.key: LessonVideoState(
+            video=bool((row.video_url or "").strip()),
+            pipeline=storage.pipeline_video_blob(row.video_url, row.id) is not None,
+            hi=row.id in hindi,
+            claimed=row.id in claimed,
+        )
+        for row in lessons
+    }
+    return CourseIds(
+        slug=slug,
+        status=course.status.value,
+        lessons={row.key: row.id for row in lessons},
+        labs=dict(labs.all()),
+        videos=videos,
+    )
 
 
 @router.get("/courses", response_model=list[LibraryCourse])
