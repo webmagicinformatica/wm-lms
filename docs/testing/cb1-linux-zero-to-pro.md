@@ -90,3 +90,15 @@ Screenshots are in `docs/testing/screenshots/`:
 Both are confirmed when the labs are recorded.
 
 After the fixes: validate 0 errors and 0 warnings; Hindi 38 of 38 OK; `check` shows only the accepted shebang item.
+
+## After publishing (20 Dec)
+
+The owner set the price and published the course in Admin. Playwright ran logged out at desktop 1440×900 and iPhone 13:
+
+- **Course page:** "Buy just this course ₹99", "Log in to enroll", the Premium option, and "38 video lessons (2 hr 45 min), 26 guided hands-on labs, 10 quizzes (100 questions)".
+- **No horizontal scroll** (1440/1440 and 390/390) and **no console errors**.
+- **A lesson and a lab**, opened logged out, redirect to `/login?next=…` as they should.
+- **Not checked:** the lesson and lab pages from inside, because there is no learner test login.
+- **No free previews are ticked yet.** Suggested to the owner: the first lesson and the first lab.
+
+Screenshots: `cb1-live-{course,lesson,lab}-{desktop,phone}.png`.
