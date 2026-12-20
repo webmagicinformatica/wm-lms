@@ -2,6 +2,11 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 20 Dec 2026 (Course prices and launches by script)
+
+- New admin script `set_course_price_and_publish`: sets prices and publishes Coming-soon courses with the usual
+  launch email to the "Notify me" list and the new-course push (once per course). Dry run first.
+
 ## 20 Dec 2026 (Renderer sync, P10-13)
 
 - **Lesson video scripts now reach the video renderer by themselves.** When a course's lessons are loaded into the
