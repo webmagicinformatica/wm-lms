@@ -88,6 +88,15 @@ body {
   scroll-margin-top: 5.5rem;
 }
 
+/* Long inline code (paths, URLs, `repo:org/app:environment:prod`) and long
+   link text have no spaces to break at, so on a phone they pushed lessons and
+   labs wider than the screen. Let them break anywhere; code blocks (pre) keep
+   their own horizontal scroll. */
+.prose :not(pre) > code,
+.prose a {
+  overflow-wrap: anywhere;
+}
+
 /* Pages with a bottom-pinned mobile action bar (course detail): keep the end
    of the page (footer links) scrollable out from under it. */
 @media (max-width: 1023px) {
