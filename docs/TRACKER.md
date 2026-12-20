@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 170 | 7 | 13 | 24 |
+| 171 | 6 | 13 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -193,7 +193,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | CB1-06 | done | Validate 0 errors and 0 warnings, unit tests, `build-bundle`, renderer `validate-jobs --strict`; three independent reviews (sections 1–5, 6–10, Hindi), all findings fixed (`testing/cb1-linux-zero-to-pro.md`) | Quality | Claude |
 | CB1-07 | done | Merged and imported (wm-content #5); manual-only `replace` added to the import (wm-content #6); dry run found no learner records in the way, so the replace removed the 6 old sections, 25 placeholder lessons and 1 quiz after a Blob backup | Content | Claude |
 | CB1-08 | done | Live check of the course page on desktop and iPhone 13, with no horizontal scroll and no console errors. Lessons and labs are locked while Coming soon, so their stored HTML was checked inside the live page (`testing/cb1-linux-zero-to-pro.md`) | Quality | Claude |
-| CB1-09 | in_progress | Videos: the renderer sync wrote the jobs (renderer #42, 20 Dec): 37 English + 37 Hindi in `jobs/linux-for-beginners/`, and the Hindi job for the shared `core-security.01` (its English video exists) next to its job in the DevSecOps folder; 37 lessons claimed (7 days, run 50563384056). Not held: the voices and format were approved (P9-13) and the plan puts no approval step before Linux videos. The daily run renders 30 a day: English first, then Hindi; about 3 days. Then: check the videos on the site, and re-claim if any lapse | Renderer | Claude |
+| CB1-09 | done | Videos: all 38 English and 38 Hindi rendered and attached on 20 Dec (renderer jobs from #42; three daily runs: one by hand at 03:36 UTC, the 06:34 scheduled run, and one by hand at 07:05 UTC for the last 15 Hindi). The shared `core-security.01` English video came from DevSecOps | Content | Claude (renderer #42) |
 | CB1-10 | blocked | Publish the course (checklist in "Waiting on you") | Publishing | You |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
