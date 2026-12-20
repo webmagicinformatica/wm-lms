@@ -182,7 +182,7 @@ async def course_ids(slug: str = Slug, db: AsyncSession = Depends(get_db)) -> Co
                 select(LessonVideoTrack.lesson_id).where(
                     LessonVideoTrack.lesson_id.in_(ids),
                     LessonVideoTrack.lang == "hi",
-                    func.coalesce(LessonVideoTrack.video_url, "") != "",
+                    func.trim(func.coalesce(LessonVideoTrack.video_url, "")) != "",
                 )
             )
         )

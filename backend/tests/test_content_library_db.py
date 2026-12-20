@@ -184,6 +184,57 @@ def test_token_admin_create_rotate_revoke_and_401s(env):
     run(go)
 
 
+async def _video_flags(db, slug, mapping, client, tok):
+    """/ids tells the renderer sync which lessons already have an English video (and whether it is the
+    pipeline's own upload), a Hindi track, or a live claim."""
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import delete
+
+    from app.config import get_settings
+    from app.models.course import Lesson, LessonVideoTrack
+    from app.models.course_studio import VideoPipelineLesson
+    from app.services import storage
+    from tests.test_course_studio_db import FAKE_CONN
+
+    settings = get_settings()
+    old_conn = settings.azure_storage_connection_string
+    settings.azure_storage_connection_string = FAKE_CONN
+    lesson_ids = [uuid.UUID(v) for v in mapping.values()]
+    try:
+        own, other, claimed = (uuid.UUID(mapping[k]) for k in (f"{slug}.01", "core-cicd.01", "gh-actions.03"))
+        now = datetime.now(timezone.utc)
+        (await db.get(Lesson, own)).video_url = storage.blob_public_url(f"video-pipeline/{own}/{uuid.uuid4()}.mp4")
+        (await db.get(Lesson, other)).video_url = "https://www.youtube.com/watch?v=abcdefghijk"
+        db.add(LessonVideoTrack(lesson_id=own, lang="hi", video_url="https://x/hi.mp4", attached_at=now))
+        db.add(LessonVideoTrack(lesson_id=other, lang="hi", video_url=None))  # only an upload link: no track yet
+        db.add(LessonVideoTrack(lesson_id=claimed, lang="hi", video_url="  "))  # blank: no track either
+        db.add(VideoPipelineLesson(lesson_id=claimed, claimed_at=now, status="claimed", updated_at=now))
+        db.add(VideoPipelineLesson(lesson_id=own, claimed_at=now - timedelta(days=8), status="blob", updated_at=now))
+        await db.commit()
+        r = await client.get(f"{BASE}/courses/{slug}/ids", headers=tok)
+        assert r.status_code == 200, r.text
+        assert r.json()["videos"] == {
+            f"{slug}.01": {"video": True, "pipeline": True, "hi": True, "claimed": False},
+            "core-cicd.01": {"video": True, "pipeline": False, "hi": False, "claimed": False},
+            "gh-actions.03": {"video": False, "pipeline": False, "hi": False, "claimed": True},
+        }
+        # a lapsed claim isn't live
+        (await db.get(VideoPipelineLesson, claimed)).claimed_at = now - timedelta(days=8)
+        await db.commit()
+        r = await client.get(f"{BASE}/courses/{slug}/ids", headers=tok)
+        assert r.json()["videos"]["gh-actions.03"]["claimed"] is False
+    finally:
+        settings.azure_storage_connection_string = old_conn
+        # put the lessons back as they were, so the re-import below sees what it made
+        await db.rollback()
+        await db.execute(delete(LessonVideoTrack).where(LessonVideoTrack.lesson_id.in_(lesson_ids)))
+        await db.execute(delete(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id.in_(lesson_ids)))
+        for lid in lesson_ids:
+            (await db.get(Lesson, lid)).video_url = None
+        await db.commit()
+
+
 def test_import_dry_run_real_run_ids_and_errors(env):
     async def go():
         from app.database import AsyncSessionLocal
@@ -248,6 +299,11 @@ def test_import_dry_run_real_run_ids_and_errors(env):
                     assert ids["lessons"] == out["mapping"]
                     lab = c.lab_attachments[0].lab
                     assert ids["labs"] == {f"{slug}.lab-01-1": str(lab.id)}
+                    # P10-13: status and what each lesson already has (nothing yet)
+                    assert ids["status"] == "COMING_SOON"
+                    nothing = {"video": False, "pipeline": False, "hi": False, "claimed": False}
+                    assert ids["videos"] == {k: nothing for k in out["mapping"]}
+                    await _video_flags(db, slug, out["mapping"], client, tok)
 
                     r = await client.get(f"{BASE}/courses", headers=tok)
                     mine = [x for x in r.json() if x["slug"] == slug]
