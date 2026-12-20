@@ -17,6 +17,7 @@ import {
   QuizIcon,
 } from "@/components/ui/icons";
 import { isPracticeLab, LabKindIcon, PracticeBadge } from "@/components/lab-kind";
+import { courseProgress } from "@/components/lesson-viewer/study-bar";
 
 /**
  * What a student who already has access sees on a course page: the title
@@ -37,24 +38,22 @@ export function EnrolledCourseView({
   /** Shown under the progress header: the completion nudge and skills/jobs teaser (Premium). */
   extra?: React.ReactNode;
 }) {
-  const lessons = course.sections.flatMap((s) => s.lessons);
-  const done = lessons.filter((l) => l.completed).length;
-  const percent =
-    lessons.length > 0 ? Math.round((done / lessons.length) * 100) : 0;
+  // Lessons, labs and quizzes all count toward progress (P10-25).
+  const { done, total, percent, summary } = courseProgress(course);
 
-  // Resume at the first unfinished lesson in curriculum order; once every
-  // lesson is complete, "Review course" goes back to the start.
+  // Resume at the first unfinished item (lesson, lab or quiz) in curriculum
+  // order; once everything is done, "Review course" goes back to the start.
   const curriculum = flattenCurriculum(course.sections, course.labs);
-  const completedIds = new Set(
-    lessons.filter((l) => l.completed).map((l) => l.id),
-  );
+  const completedKeys = new Set([
+    ...course.sections.flatMap((s) => s.lessons.filter((l) => l.completed).map((l) => `lesson-${l.id}`)),
+    ...course.sections.flatMap((s) => s.quizzes.filter((q) => q.completed).map((q) => `quiz-${q.id}`)),
+    ...course.labs.filter((l) => l.completed).map((l) => `lab-${l.id}`),
+  ]);
   const resume =
-    curriculum.find(
-      (item) => item.kind === "lesson" && !completedIds.has(item.id),
-    ) ??
+    curriculum.find((item) => !completedKeys.has(`${item.kind}-${item.id}`)) ??
     curriculum[0] ??
     null;
-  const allDone = lessons.length > 0 && done === lessons.length;
+  const allDone = total > 0 && done === total;
   const resumeSectionId = resume?.sectionId ?? null;
   const unassignedLabs = course.labs.filter((lab) => !lab.section_id);
 
@@ -77,7 +76,7 @@ export function EnrolledCourseView({
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                   {course.title}
                 </h1>
-                {lessons.length > 0 && (
+                {total > 0 && (
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-full max-w-xs overflow-hidden rounded-full bg-background">
                       <div
@@ -85,8 +84,8 @@ export function EnrolledCourseView({
                         style={{ width: `${percent}%` }}
                       />
                     </div>
-                    <span className="shrink-0 text-sm text-muted">
-                      {done} of {lessons.length} lessons done
+                    <span className="text-sm text-muted">
+                      {percent}% · {summary}
                     </span>
                   </div>
                 )}
@@ -114,9 +113,7 @@ export function EnrolledCourseView({
               <div className="flex flex-col gap-2">
                 {course.sections.map((section, index) => {
                   const entries = sectionEntries(section, course.labs);
-                  const sectionDone = section.lessons.filter(
-                    (l) => l.completed,
-                  ).length;
+                  const sectionDone = entries.filter((e) => e.item.completed).length;
                   const open = resumeSectionId
                     ? section.id === resumeSectionId
                     : index === 0;
@@ -131,9 +128,9 @@ export function EnrolledCourseView({
                           <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
                           <span className="truncate">{section.title}</span>
                         </span>
-                        {section.lessons.length > 0 && (
+                        {entries.length > 0 && (
                           <span className="shrink-0 text-xs text-muted">
-                            {sectionDone}/{section.lessons.length}
+                            {sectionDone}/{entries.length}
                           </span>
                         )}
                       </summary>
@@ -142,8 +139,7 @@ export function EnrolledCourseView({
                           const isResume =
                             resume?.kind === entry.kind &&
                             resume.id === entry.item.id;
-                          const completed =
-                            entry.kind === "lesson" && entry.item.completed;
+                          const completed = Boolean(entry.item.completed);
                           return (
                             <li key={`${entry.kind}-${entry.item.id}`}>
                               <Link
@@ -203,7 +199,10 @@ export function EnrolledCourseView({
                   <details className="group overflow-hidden rounded-lg border border-border bg-surface">
                     <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-medium text-foreground [&::-webkit-details-marker]:hidden">
                       <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
-                      Additional Labs
+                      <span className="flex-1">Additional Labs</span>
+                      <span className="shrink-0 text-xs font-normal text-muted">
+                        {unassignedLabs.filter((lab) => lab.completed).length}/{unassignedLabs.length}
+                      </span>
                     </summary>
                     <ul className="flex flex-col divide-y divide-border border-t border-border">
                       {unassignedLabs.map((lab) => (
@@ -212,7 +211,11 @@ export function EnrolledCourseView({
                             href={`/courses/${slug}/labs/${lab.id}`}
                             className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-foreground hover:bg-background/60"
                           >
-                            <LabKindIcon lab={lab} className="h-4 w-4 shrink-0 text-muted" />
+                            {lab.completed ? (
+                              <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-500" />
+                            ) : (
+                              <LabKindIcon lab={lab} className="h-4 w-4 shrink-0 text-muted" />
+                            )}
                             <span className="min-w-0 flex-1 truncate">
                               {lab.title}
                             </span>

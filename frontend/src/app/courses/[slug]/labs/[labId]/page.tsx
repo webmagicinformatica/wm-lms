@@ -13,6 +13,7 @@ import { getHomepageSettings } from "@/lib/homepage-settings";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
+import { CompleteAndContinue } from "@/components/lesson-viewer/complete-and-continue";
 import { LessonLayout, TheatreToggle } from "@/components/lesson-viewer/lesson-layout";
 import { LessonTab, LessonTabs } from "@/components/lesson-viewer/lesson-tabs";
 import { ResourceList } from "@/components/lesson-viewer/resource-list";
@@ -152,6 +153,11 @@ export default async function LabPage({
                 <h1 className="text-2xl font-bold text-foreground">{labMeta?.title ?? "Lab"}</h1>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
                   {meta}
+                  {lab?.completed && (
+                    <span className="rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success">
+                      Done
+                    </span>
+                  )}
                   {labMeta?.is_preview && (
                     <span className="rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success">
                       Free preview
@@ -204,6 +210,30 @@ export default async function LabPage({
                   />
                 )}
                 {(!simulator || lab.description || resources.length > 0) && <LessonTabs tabs={tabs} label="Lab details" />}
+                {session && (
+                  // P10-22: at the end of the guide, where a learner finishes the lab; it counts toward progress.
+                  <section
+                    aria-label="Lab progress"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] border border-border bg-surface p-4"
+                  >
+                    <div className="flex min-w-[min(100%,14rem)] flex-1 flex-col gap-0.5">
+                      <h2 className="text-[15px] font-semibold text-foreground">
+                        {lab.completed ? "You finished this lab" : "Finished this lab?"}
+                      </h2>
+                      <p className="text-[13px] text-muted">
+                        Labs count toward your course progress and certificate.
+                      </p>
+                    </div>
+                    <CompleteAndContinue
+                      kind="lab"
+                      lessonId={labId}
+                      courseId={course.id}
+                      initialCompleted={Boolean(lab.completed)}
+                      nextHref={nextItem ? curriculumItemHref(slug, nextItem) : null}
+                      reviewHref={`/courses/${slug}#rate-course`}
+                    />
+                  </section>
+                )}
               </>
             )}
 

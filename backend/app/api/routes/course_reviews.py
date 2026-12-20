@@ -21,6 +21,7 @@ from app.database import get_db
 from app.models.course import Course, CourseStatus
 from app.models.course_review import CourseReview, CourseReviewStatus
 from app.models.user import Role, User
+from app.models.certificate import Certificate, CertificateStatus
 from app.services.certificate import is_course_complete
 
 router = APIRouter(prefix="/api", tags=["course-reviews"])
@@ -183,6 +184,19 @@ async def _published_course(db: AsyncSession, course_id: UUID) -> Course:
     return course
 
 
+async def _can_review(db: AsyncSession, user_id: UUID, course_id: UUID) -> bool:
+    """Finished the course (every lesson, lab and quiz, P10-25), or already holds its certificate: learners who
+    finished under the older lessons-only rule keep their right to review it."""
+    has_certificate = await db.scalar(
+        select(Certificate.id).where(
+            Certificate.user_id == user_id,
+            Certificate.course_id == course_id,
+            Certificate.status == CertificateStatus.ISSUED,
+        ).limit(1)
+    )
+    return has_certificate is not None or await is_course_complete(db, user_id, course_id)
+
+
 @router.get("/student/courses/{course_id}/review", response_model=MyCourseReviewState)
 async def get_my_course_review(
     course_id: UUID,
@@ -194,7 +208,7 @@ async def get_my_course_review(
         select(CourseReview).where(CourseReview.user_id == user.id, CourseReview.course_id == course_id)
     )
     return MyCourseReviewState(
-        eligible=await is_course_complete(db, user.id, course_id),
+        eligible=await _can_review(db, user.id, course_id),
         review=_mine(review) if review else None,
     )
 
@@ -207,10 +221,10 @@ async def save_my_course_review(
     db: AsyncSession = Depends(get_db),
 ) -> MyCourseReview:
     await _published_course(db, course_id)
-    if not await is_course_complete(db, user.id, course_id):
+    if not await _can_review(db, user.id, course_id):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Finish every lesson of this course to review it.",
+            detail="Finish every lesson, lab and quiz of this course to review it.",
         )
     review = await db.scalar(
         select(CourseReview).where(CourseReview.user_id == user.id, CourseReview.course_id == course_id)

@@ -6,6 +6,8 @@ from pydantic import BaseModel
 
 from app.models.course import QuizQuestionType, SectionQuiz
 from app.schemas.achievement import AchievementStudentRead
+from app.schemas.certificate import CertificateRead
+from app.schemas.milestone import MilestoneStudentRead
 from app.schemas.quiz_resource import QuizResourceRead
 from app.services.quiz import PASS_THRESHOLD, POINTS_PER_QUESTION, QUESTION_TIME_LIMIT_SECONDS
 
@@ -132,10 +134,13 @@ class QuizSummaryPublicRead(BaseModel):
     question_count: int
     is_preview: bool
     duration_seconds: int | None
+    # P10-25: the caller has passed this quiz in a real (not practice) attempt.
+    completed: bool = False
 
     @classmethod
-    def from_attachment(cls, link: SectionQuiz) -> "QuizSummaryPublicRead":
+    def from_attachment(cls, link: SectionQuiz, completed: bool = False) -> "QuizSummaryPublicRead":
         return cls(
+            completed=completed,
             id=link.quiz.id,
             title=link.quiz.title,
             description=link.quiz.description,
@@ -205,6 +210,9 @@ class QuizSubmitResult(BaseModel):
     pass_threshold: float = PASS_THRESHOLD
     results: list[QuizQuestionResult]
     achievements_awarded: list[AchievementStudentRead] = []
+    # P10-25: a passed quiz counts toward the course, so passing the last item can issue the certificate.
+    certificates_issued: list[CertificateRead] = []
+    milestones_awarded: list[MilestoneStudentRead] = []
 
 
 # --- Student-facing: a student's own attempt history for one quiz ---

@@ -20,10 +20,9 @@ from app.core.security import hash_password
 from app.database import get_db
 from app.models.cart_item import CartItem
 from app.models.certificate import Certificate, CertificateStatus
-from app.models.course import Course, Section, SectionLesson, SectionQuiz
+from app.models.course import Course, Section, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentStatus
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathStatus
-from app.models.lesson_progress import LessonProgress
 from app.models.order import Order, OrderStatus
 from app.models.quiz_attempt import QuizAttempt
 from app.models.student_profile import StudentProfile
@@ -51,41 +50,12 @@ from app.schemas.admin_user import (
 )
 from app.services.mailer import trigger_email
 from app.services.premium import has_premium, is_premium_clause, premium_pass_holder_ids, premium_user_ids
+from app.services.course_progress import ItemCounts, completed_counts, course_totals, is_complete
+from app.services.course_progress import percent as progress_percent
 
 router = APIRouter(prefix="/api/admin", tags=["admin-users"])
 
 logger = logging.getLogger("admin.users")
-
-
-async def _lesson_totals_by_course(db: AsyncSession, course_ids: list[UUID]) -> dict[UUID, int]:
-    """Total (not per-user) lesson count for each course, via the
-    Section -> SectionLesson join -- avoids loading Course.sections.lesson_links
-    (see known missing-eager-load crash pattern) for a plain count."""
-    if not course_ids:
-        return {}
-    rows = await db.execute(
-        select(Section.course_id, func.count(func.distinct(SectionLesson.lesson_id)))
-        .join(SectionLesson, SectionLesson.section_id == Section.id)
-        .where(Section.course_id.in_(course_ids))
-        .group_by(Section.course_id)
-    )
-    return dict(rows.all())
-
-
-async def _completed_lessons_by_course(
-    db: AsyncSession, user_id: UUID, course_ids: list[UUID]
-) -> dict[UUID, int]:
-    if not course_ids:
-        return {}
-    rows = await db.execute(
-        select(Section.course_id, func.count(func.distinct(LessonProgress.lesson_id)))
-        .select_from(LessonProgress)
-        .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-        .join(Section, Section.id == SectionLesson.section_id)
-        .where(LessonProgress.user_id == user_id, Section.course_id.in_(course_ids))
-        .group_by(Section.course_id)
-    )
-    return dict(rows.all())
 
 
 # Users with no lesson/lab/quiz activity in this window count as "inactive"
@@ -454,13 +424,14 @@ async def get_user_detail(
         )
     )
     enrolled_course_ids = [e.course_id for e in enrollments]
-    total_lessons_by_course = await _lesson_totals_by_course(db, enrolled_course_ids)
-    completed_by_course = await _completed_lessons_by_course(db, user_id, enrolled_course_ids)
+    # P10-25: lessons, labs and passed quizzes all count (services/course_progress.py).
+    totals_by_course = await course_totals(db, enrolled_course_ids)
+    completed_by_course = await completed_counts(db, user_id, enrolled_course_ids)
 
     enrollment_details = []
     for e in enrollments:
-        total = total_lessons_by_course.get(e.course_id, 0)
-        completed = completed_by_course.get(e.course_id, 0)
+        total = totals_by_course.get(e.course_id, ItemCounts())
+        completed = completed_by_course.get(e.course_id, ItemCounts())
         enrollment_details.append(
             AdminEnrollmentDetail(
                 id=e.id,
@@ -469,9 +440,13 @@ async def get_user_detail(
                 source=e.source.value,
                 status=e.status.value,
                 enrolled_at=e.enrolled_at,
-                completed_lessons=completed,
-                total_lessons=total,
-                percent=round(completed / total * 100, 1) if total else 0.0,
+                completed_lessons=completed.lessons,
+                total_lessons=total.lessons,
+                completed_labs=completed.labs,
+                total_labs=total.labs,
+                completed_quizzes=completed.quizzes,
+                total_quizzes=total.quizzes,
+                percent=progress_percent(completed.total, total.total),
             )
         )
 
@@ -550,8 +525,7 @@ async def get_user_detail(
                 completed_in_path = sum(
                     1
                     for cid in enrolled_in_path
-                    if total_lessons_by_course.get(cid, 0) > 0
-                    and completed_by_course.get(cid, 0) >= total_lessons_by_course.get(cid, 0)
+                    if is_complete(completed_by_course.get(cid, ItemCounts()), totals_by_course.get(cid, ItemCounts()))
                 )
                 learning_path_details.append(
                     AdminLearningPathProgress(

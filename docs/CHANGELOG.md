@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 20 Dec 2026 (Labs and quizzes count toward progress, P10-22, P10-25, P10-26, PR #222)
+
+- **Labs can be marked done.** Each lab ends with a **Finished this lab?** box and a **Complete & continue**
+  button (or press M), like lessons; the sidebar ticks the lab and the title shows **Done**.
+- **Course progress counts lessons, labs and quizzes.** A quiz counts once passed in exam mode (not practice).
+  The percentage on the learn page, My Learning, the dashboard, learning paths, certification tracks, the admin
+  learner view and course analytics all use the same rule; section headers read "3/6 done" over all items.
+- **Certificates need every lesson, lab and quiz** from now on. Already issued certificates stay valid. Marking
+  the last lab done or passing the last quiz now issues the certificate.
+- **Course sizes read "12 lessons · 5 labs · 3 quizzes"** on course cards, the course page, the homepage rail,
+  the Learn menu, paths and certification tracks, dashboard suggestions and the share image.
+
 ## 20 Dec 2026 (Deploys fail loudly)
 
 - The server's disk filled up, so deploys since about 08:40 UTC failed to restart the site while still reporting

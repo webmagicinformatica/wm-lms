@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { setLessonProgressAction } from "@/app/courses/[slug]/lessons/[lessonId]/actions";
+import { setLabProgressAction } from "@/app/courses/[slug]/labs/[labId]/actions";
 import { Certificate, MilestoneStudent } from "@/lib/types";
 import { CheckCircleIcon, TrophyIcon } from "@/components/ui/icons";
 import { VIDEO_ENDED_EVENT } from "@/components/lesson-viewer/video-embed";
@@ -20,14 +21,20 @@ import { LinkedInButtons, SHARE_NUDGE } from "@/components/certificate/linkedin-
  * under the title row instead of navigating away, so it isn't missed.
  *
  * Renders as a fragment: the button sits in the (flex-wrap) title row and
- * the celebration takes a full row of it. */
+ * the celebration takes a full row of it.
+ *
+ * Labs use it too (P10-22, kind="lab"): a lab counts toward progress once
+ * marked done, the same way. */
 export function CompleteAndContinue({
+  kind = "lesson",
   lessonId,
   courseId,
   initialCompleted,
   nextHref,
   reviewHref,
 }: {
+  kind?: "lesson" | "lab";
+  /** The lesson's or lab's id. */
   lessonId: string;
   courseId: string;
   initialCompleted: boolean;
@@ -47,7 +54,10 @@ export function CompleteAndContinue({
     setCompleted(next);
     completedRef.current = next;
     try {
-      const result = await setLessonProgressAction(lessonId, courseId, next);
+      const result =
+        kind === "lab"
+          ? await setLabProgressAction(lessonId, courseId, next)
+          : await setLessonProgressAction(lessonId, courseId, next);
       setCertificates(result.certificates_issued);
       setMilestones(result.milestones_awarded);
       const celebrated = result.certificates_issued.length + result.milestones_awarded.length > 0;
@@ -84,6 +94,8 @@ export function CompleteAndContinue({
 
   useEffect(() => {
     function onEnded() {
+      // A lab's video is a walkthrough: watching it isn't doing the lab.
+      if (kind === "lab") return;
       void markDoneInPlace();
     }
     function onKey(e: KeyboardEvent) {
@@ -99,7 +111,7 @@ export function CompleteAndContinue({
       window.removeEventListener(VIDEO_ENDED_EVENT, onEnded);
       window.removeEventListener("keydown", onKey);
     };
-  }, [lessonId]);
+  }, [lessonId, kind]);
 
   const btn =
     "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold transition-colors disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";

@@ -66,6 +66,8 @@ from app.schemas.reference_document import (
     ReferenceDocumentCreate,
     ReferenceDocumentRead,
 )
+from app.services.course_progress import ItemCounts, completed_counts_by_user, course_totals
+from app.services.course_progress import percent as progress_percent
 
 router = APIRouter(prefix="/api", tags=["courses"])
 
@@ -250,10 +252,12 @@ async def get_course_analytics(
     for lesson_id, title in lessons:
         unique_lessons.setdefault(lesson_id, title)
     lessons = list(unique_lessons.items())
-    total_lessons = len(lessons)
 
+    course_items = (await course_totals(db, [course_id])).get(course_id, ItemCounts())
+    total_items = course_items.total
     completion_by_lesson: dict[UUID, int] = {}
     completed_by_user: dict[UUID, int] = {}
+    items_done_by_user: dict[UUID, int] = {}
     if active_user_ids:
         completion_rows = await db.execute(
             select(LessonProgress.lesson_id, func.count(func.distinct(LessonProgress.user_id)))
@@ -265,20 +269,15 @@ async def get_course_analytics(
         )
         completion_by_lesson = dict(completion_rows.all())
 
-        per_user_rows = await db.execute(
-            select(LessonProgress.user_id, func.count(func.distinct(LessonProgress.lesson_id)))
-            .select_from(LessonProgress)
-            .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-            .join(Section, Section.id == SectionLesson.section_id)
-            .where(Section.course_id == course_id, LessonProgress.user_id.in_(active_user_ids))
-            .group_by(LessonProgress.user_id)
-        )
-        completed_by_user = dict(per_user_rows.all())
+        # P10-25: "completed the course" means every lesson, lab and quiz (services/course_progress.py).
+        items_by_user = await completed_counts_by_user(db, course_id, active_user_ids)
+        completed_by_user = {uid: counts.lessons for uid, counts in items_by_user.items()}
+        items_done_by_user = {uid: counts.total for uid, counts in items_by_user.items()}
 
     students_completed = sum(
         1
         for uid in active_user_ids
-        if total_lessons > 0 and completed_by_user.get(uid, 0) >= total_lessons
+        if total_items > 0 and items_done_by_user.get(uid, 0) >= total_items
     )
     completion_rate_percent = (
         round(students_completed / active_enrollments * 100, 1) if active_enrollments else 0.0
@@ -288,11 +287,11 @@ async def get_course_analytics(
     at_risk_students = sum(
         1
         for uid in active_user_ids
-        if enrolled_at_by_user[uid] <= at_risk_cutoff and completed_by_user.get(uid, 0) == 0
+        if enrolled_at_by_user[uid] <= at_risk_cutoff and items_done_by_user.get(uid, 0) == 0
     )
 
     top_student_ids = sorted(
-        active_user_ids, key=lambda uid: completed_by_user.get(uid, 0), reverse=True
+        active_user_ids, key=lambda uid: items_done_by_user.get(uid, 0), reverse=True
     )[:10]
     top_student_users: dict[UUID, tuple[str, str]] = {}
     if top_student_ids:
@@ -323,9 +322,7 @@ async def get_course_analytics(
                 user_name=top_student_users[uid][0],
                 user_email=top_student_users[uid][1],
                 lessons_completed=completed_by_user.get(uid, 0),
-                completion_rate_percent=(
-                    round(completed_by_user.get(uid, 0) / total_lessons * 100, 1) if total_lessons else 0.0
-                ),
+                completion_rate_percent=progress_percent(items_done_by_user.get(uid, 0), total_items),
                 enrolled_at=enrolled_at_by_user[uid],
             )
             for uid in top_student_ids

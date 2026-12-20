@@ -17,6 +17,8 @@ class NavCourse(BaseModel):
     slug: str
     image_url: str | None
     lesson_count: int
+    lab_count: int = 0
+    quiz_count: int = 0
 
 
 class NavTrack(BaseModel):

@@ -84,6 +84,7 @@ from app.models.course_studio import CourseGenItem, VideoPipelineLesson
 from app.models.lab import CourseLabAttachment, Lab, LabResource
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
+from app.models.lab_progress import LabProgress
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
@@ -329,8 +330,8 @@ def removal_plan(course: Course, bundle: dict) -> dict:
     return plan
 
 
-async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list) -> Counter:
-    """Learner (and other) records that point at things --replace would delete."""
+async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list, lab_ids: list | None = None) -> Counter:
+    """Learner (and other) records that point at things --replace would delete (P10-22: labs marked done too)."""
     found: Counter = Counter()
     checks = [
         ("lesson progress", LessonProgress, LessonProgress.lesson_id, lesson_ids),
@@ -341,6 +342,7 @@ async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list) 
         ("video pipeline rows", VideoPipelineLesson, VideoPipelineLesson.lesson_id, lesson_ids),
         ("lesson video tracks", LessonVideoTrack, LessonVideoTrack.lesson_id, lesson_ids),
         ("quiz attempts", QuizAttempt, QuizAttempt.quiz_id, quiz_ids),
+        ("lab progress", LabProgress, LabProgress.lab_id, lab_ids or []),
         ("achievements", Achievement, Achievement.quiz_id, quiz_ids),
         ("reference document attachments", CourseReferenceDocAttachment, CourseReferenceDocAttachment.section_id, section_ids),
     ]
@@ -750,7 +752,14 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
             section_ids = [s.id for s in plan["sections"]]
             await _lock(db, lesson_ids, quiz_ids, section_ids)
-            refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids)
+            # Only labs that would really be deleted: a lab still in another course, or with a video, is only
+            # unlinked, so its learners' progress stays (apply_removals uses the same two checks).
+            lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
+            shared_labs = await _used_elsewhere(db, CourseLabAttachment, CourseLabAttachment.lab_id, lab_ids,
+                                                {a.id for a in plan["lab_attachments"]})
+            video_labs = await labs_with_video(db, lab_ids)
+            lab_ids = [lid for lid in lab_ids if lid not in shared_labs and lid not in video_labs]
+            refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids, lab_ids)
             progress_ids: list = []
             progress_n = 0
             if clear_progress and refs.pop("lesson progress", 0):
@@ -766,7 +775,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
                 raise ImportRefused(
-                    f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes and {len(section_ids)} sections "
+                    f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes, {len(lab_ids)} labs and {len(section_ids)} sections "
                     f"that learner records still point at ({detail}). Nothing changed."
                 )
             video_ids = await lessons_with_video(db, lesson_ids)

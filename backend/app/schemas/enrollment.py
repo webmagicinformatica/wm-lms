@@ -5,6 +5,8 @@ from pydantic import BaseModel, EmailStr, model_validator
 
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
 from app.schemas.course import CourseCatalogItem
+from app.services.course_progress import ItemCounts, loaded_course_totals
+from app.services.course_progress import percent as progress_percent
 
 
 class EnrollmentCreate(BaseModel):
@@ -78,7 +80,10 @@ class EnrollmentCountByCourse(BaseModel):
 
 
 class EnrollmentProgress(BaseModel):
+    # P10-25: percent counts lessons, labs and passed quizzes together (services/course_progress.py).
     completed_lessons: int
+    completed_labs: int = 0
+    completed_quizzes: int = 0
     percent: float
 
 
@@ -104,18 +109,22 @@ class StudentEnrollmentRead(BaseModel):
         enrollment: Enrollment,
         average_rating: float | None = None,
         rating_count: int = 0,
-        completed_lessons: int = 0,
+        completed: ItemCounts | None = None,
         last_studied_at: datetime | None = None,
     ) -> "StudentEnrollmentRead":
-        course = CourseCatalogItem.from_course(enrollment.course, average_rating, rating_count)
-        percent = min(100.0, round(completed_lessons / course.lesson_count * 100, 1)) if course.lesson_count else 0.0
+        done = completed or ItemCounts()
+        course = CourseCatalogItem.from_course(enrollment.course, average_rating, rating_count, done)
+        total = loaded_course_totals(enrollment.course)
+        percent = progress_percent(done.total, total.total)
         return cls(
             id=enrollment.id,
             course_id=enrollment.course_id,
             source=enrollment.source,
             status=enrollment.status,
             course=course,
-            progress=EnrollmentProgress(completed_lessons=completed_lessons, percent=percent),
+            progress=EnrollmentProgress(
+                completed_lessons=done.lessons, completed_labs=done.labs, completed_quizzes=done.quizzes, percent=percent
+            ),
             enrolled_at=enrollment.enrolled_at,
             last_studied_at=last_studied_at,
         )

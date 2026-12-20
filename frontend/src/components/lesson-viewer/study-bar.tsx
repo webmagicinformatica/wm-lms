@@ -7,16 +7,27 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { KeyboardNav } from "@/components/lesson-viewer/keyboard-nav";
 import { AskInstructorButton, CourseContentToggle } from "@/components/lesson-viewer/study-bar-controls";
 import { loginHref } from "@/lib/next-path";
+import { ItemCounts, itemPercent, progressSummary, totalItems } from "@/lib/course-items";
 
-/** Lesson-based progress for the study bar. `completed` is only ever true
- * for a signed-in student, so anonymous visitors get 0 and the bar hides it. */
+/** Course progress for the study bar: lessons, labs and quizzes all count
+ * (P10-25). `completed` is only ever true for a signed-in learner, so
+ * anonymous visitors get 0 and the bar hides it. */
 export function courseProgress(course: CourseCatalogDetail) {
-  const lessons = course.sections.flatMap((s) => s.lessons);
-  const done = lessons.filter((l) => l.completed).length;
+  // Distinct ids, like the backend: a lesson or quiz linked into two sections counts once.
+  const unique = <T extends { id: string }>(items: T[]) => [...new Map(items.map((i) => [i.id, i])).values()];
+  const lessons = unique(course.sections.flatMap((s) => s.lessons));
+  const quizzes = unique(course.sections.flatMap((s) => s.quizzes));
+  const total: ItemCounts = { lessons: lessons.length, labs: course.labs.length, quizzes: quizzes.length };
+  const doneCounts: ItemCounts = {
+    lessons: lessons.filter((l) => l.completed).length,
+    labs: course.labs.filter((l) => l.completed).length,
+    quizzes: quizzes.filter((q) => q.completed).length,
+  };
   return {
-    done,
-    total: lessons.length,
-    percent: lessons.length > 0 ? Math.round((done / lessons.length) * 100) : 0,
+    done: totalItems(doneCounts),
+    total: totalItems(total),
+    percent: itemPercent(doneCounts, total),
+    summary: progressSummary(doneCounts, total),
   };
 }
 
@@ -82,7 +93,7 @@ export function StudyBar({
         {showProgress && (
           <div
             className="flex shrink-0 items-center gap-2.5 md:w-[220px]"
-            title={`${progress.done} of ${progress.total} lessons done`}
+            title={`${progress.summary} done`}
           >
             <div
               role="progressbar"

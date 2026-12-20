@@ -153,13 +153,13 @@ export function LessonSidebar({
       {visible.map((group) => {
         const containsCurrent = group.entries.some((e) => isCurrentEntry(e, current));
         const open = q ? true : (toggled[group.id] ?? containsCurrent);
-        const lessons = group.entries.filter((e) => e.kind === "lesson");
-        const done = lessons.filter((e) => e.kind === "lesson" && e.item.completed).length;
+        // Lessons, labs and quizzes all count (P10-25).
+        const done = group.entries.filter((e) => e.item.completed).length;
         const duration = formatCompactDuration(
           group.entries.reduce((sum, e) => sum + (e.kind === "quiz" ? 0 : (e.item.duration_seconds ?? 0)), 0),
         );
         const meta = [
-          lessons.length > 0 ? `${done}/${lessons.length} done` : `${group.entries.length} item${group.entries.length === 1 ? "" : "s"}`,
+          group.entries.length > 0 ? `${done}/${group.entries.length} done` : null,
           duration,
         ]
           .filter(Boolean)
@@ -185,7 +185,7 @@ export function LessonSidebar({
               <ul id={panelId} className="flex flex-col px-2 pb-2">
                 {group.matches.map((entry) => {
                   const isCurrent = isCurrentEntry(entry, current);
-                  const completed = entry.kind === "lesson" && entry.item.completed;
+                  const completed = Boolean(entry.item.completed);
                   const canOpen = isCurrent || unlocked || entry.item.is_preview;
                   return (
                     <li key={`${entry.kind}-${entry.item.id}`}>
@@ -273,7 +273,7 @@ export function LessonRail({
           {groupIndex > 0 && <span title={group.title} className="my-1.5 h-px w-6 bg-border" />}
           {group.entries.map((entry) => {
             const isCurrent = isCurrentEntry(entry, current);
-            const done = entry.kind === "lesson" && entry.item.completed;
+            const done = Boolean(entry.item.completed);
             const open = isCurrent || unlocked || entry.item.is_preview;
             const lessonNumber = entry.kind === "lesson" ? numbers.get(entry.item.id) : undefined;
             const kindLabel =

@@ -43,6 +43,16 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 - Every self-paced course is free. Enrol, then work through lessons, labs and quizzes; finishing a course
   earns a certificate.
+- **Your progress counts lessons, labs and quizzes.** A course card shows its size as "12 lessons · 5 labs ·
+  3 quizzes", and your progress as one percentage with the split ("6/12 lessons · 2/5 labs · 1/3 quizzes").
+  - A **lesson** counts once you press **Complete & continue** (or its video plays to the end, or you press M).
+  - A **lab** counts once you press **Complete & continue** in the **Finished this lab?** box at the end of the
+    lab guide (or press M). Watching the lab's walkthrough video doesn't tick it off: doing the lab does. You
+    can undo it with **Completed — undo**.
+  - A **quiz** counts once you pass it in exam mode. Practice runs don't count, since they can show you the
+    answers.
+  - The **certificate** is issued when every lesson, lab and quiz of the course is done. Certificates you already
+    have stay valid.
 - **Learning paths** (one technology, in order), **career tracks** (a route to a job title) and
   **certification tracks** (exam prep plans) group courses for a goal. Press **Start this track** (on the
   track's page or on a suggestion card) and it appears under **My Learning → Paths & tracks → Your tracks**
@@ -52,7 +62,7 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 - Every course is taught by the **WebMagic Informatica team**. Its profile (a short bio and a link to our free
   YouTube videos) is on the course page and under the course content in every lesson.
-- **Review a course you finished.** Once every lesson is done, the course page asks how it was: pick 1 to 5
+- **Review a course you finished.** Once every lesson, lab and quiz is done, the course page asks how it was: pick 1 to 5
   stars and, if you like, write a few words. (The certificate message after your last lesson has a **Rate this
   course** link too.) We check each review before it appears on the course page, shown with your first name and
   last initial. You can **Edit rating** any time; an edited review is checked again.

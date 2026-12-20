@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useId, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import {
   MatchData,
@@ -329,6 +330,7 @@ export function QuizPlayer({
 
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<QuizSubmitResult | null>(null);
+  const router = useRouter();
 
   const currentQuestion = questions[currentIndex];
   const isLastQuestion = currentIndex === questions.length - 1;
@@ -345,6 +347,8 @@ export function QuizPlayer({
       const res = await onSubmit(payload, mode === "practice");
       setResult(res);
       setStage("result");
+      // A real pass counts toward course progress (P10-25): refresh the sidebar tick and progress bar.
+      if (res.passed && mode !== "practice") router.refresh();
       setAttempts((prev) => [
         {
           id: `local-${Date.now()}`,
@@ -710,6 +714,36 @@ export function QuizPlayer({
             Retake quiz
           </button>
         </div>
+
+        {mode !== "practice" && result.passed && (
+          <p className="text-sm text-muted">This quiz now counts toward your course progress.</p>
+        )}
+
+        {(result.certificates_issued ?? []).length + (result.milestones_awarded ?? []).length > 0 && (
+          <div role="status" className="flex flex-col gap-2 rounded-[14px] border border-accent/30 bg-accent/5 p-3 text-sm">
+            {(result.certificates_issued ?? []).map((certificate) => (
+              <div key={certificate.id} className="flex items-center gap-2">
+                <TrophyIcon className="h-5 w-5 shrink-0 text-accent" />
+                <span>
+                  Congratulations! You earned a certificate for <span className="font-semibold">{certificate.title}</span>.
+                </span>
+              </div>
+            ))}
+            {(result.milestones_awarded ?? []).map((milestone) => (
+              <div key={milestone.id} className="flex items-center gap-2">
+                <TrophyIcon className="h-5 w-5 shrink-0 text-accent" />
+                <span>
+                  Milestone unlocked: <span className="font-semibold">{milestone.title}</span> (+{milestone.points} points)
+                </span>
+              </div>
+            ))}
+            {(result.certificates_issued ?? []).length > 0 && (
+              <Link href="/student/certificates" className="w-fit text-accent underline hover:text-accent-hover">
+                View my certificates
+              </Link>
+            )}
+          </div>
+        )}
 
         {result.achievements_awarded.length > 0 && (
           <div className="flex flex-col gap-2 rounded-[14px] border border-accent/30 bg-accent/5 p-3 text-sm">

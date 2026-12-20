@@ -25,8 +25,13 @@ class StudentEnrollmentSummary(BaseModel):
     status: EnrollmentStatus
     enrolled_at: datetime
     lesson_count: int
+    # P10-25/26: labs and quizzes count too; completed_count stays "lessons done".
+    lab_count: int = 0
+    quiz_count: int = 0
     total_duration_seconds: int
     completed_count: int
+    completed_labs: int = 0
+    completed_quizzes: int = 0
     percent: float
     last_activity_at: datetime | None
     next_lesson_id: UUID | None
@@ -100,6 +105,8 @@ class CourseRecommendation(BaseModel):
     thumbnail_url: str | None
     category_name: str | None
     lesson_count: int
+    lab_count: int = 0
+    quiz_count: int = 0
     reason: str
 
 

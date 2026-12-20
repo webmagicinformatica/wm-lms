@@ -21,6 +21,7 @@ from app.schemas.quiz import AttachedQuizRead, QuizSummaryPublicRead
 from app.schemas.reference_document import AttachedReferenceDocRead, ReferenceDocumentPublicRead
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
 from app.schemas.video_track import VideoTrackRead, learner_video_tracks
+from app.services.course_progress import CompletedIds, ItemCounts
 from app.services.storage import playable_captions_url, playable_chapters_url, playable_video_url
 from app.services.youtube import YoutubeUrl
 
@@ -377,8 +378,12 @@ class SectionPublicRead(BaseModel):
 
     @classmethod
     def from_section(
-        cls, section: Section, completed_lesson_ids: set[UUID] | None = None
+        cls,
+        section: Section,
+        completed_lesson_ids: set[UUID] | None = None,
+        passed_quiz_ids: set[UUID] | None = None,
     ) -> "SectionPublicRead":
+        passed = passed_quiz_ids or set()
         return cls(
             id=section.id,
             title=section.title,
@@ -386,7 +391,9 @@ class SectionPublicRead(BaseModel):
             lessons=[
                 LessonPublicRead.from_attachment(link, completed_lesson_ids) for link in section.lesson_links
             ],
-            quizzes=[QuizSummaryPublicRead.from_attachment(link) for link in section.quiz_links],
+            quizzes=[
+                QuizSummaryPublicRead.from_attachment(link, link.quiz_id in passed) for link in section.quiz_links
+            ],
         )
 
 
@@ -416,6 +423,9 @@ class CourseCatalogItem(BaseModel):
     # learning-path catalog detail); None means "not computed for this
     # request", not "zero completed".
     completed_lesson_count: int | None = None
+    # P10-25: labs and passed quizzes count toward progress too (services/course_progress.py); None as above.
+    completed_lab_count: int | None = None
+    completed_quiz_count: int | None = None
     coming_soon: bool = False
     # Students actively enrolled (filled in by the catalog endpoints).
     enrollment_count: int = 0
@@ -423,6 +433,8 @@ class CourseCatalogItem(BaseModel):
     # practice labs (Lab.simulator set): "Includes 3 practice labs".
     lab_count: int = 0
     practice_lab_count: int = 0
+    # Distinct section quizzes (P10-26: "12 lessons · 5 labs · 3 quizzes").
+    quiz_count: int = 0
 
     model_config = {"populate_by_name": True}
 
@@ -432,13 +444,17 @@ class CourseCatalogItem(BaseModel):
         course: Course,
         average_rating: float | None = None,
         rating_count: int = 0,
-        completed_lesson_count: int | None = None,
+        completed: ItemCounts | None = None,
     ) -> "CourseCatalogItem":
         lessons = [link.lesson for section in course.sections for link in section.lesson_links]
         quizzes = [link.quiz for section in course.sections for link in section.quiz_links]
         labs = [attachment.lab for attachment in course.lab_attachments]
         unique_labs = {lab.id: lab for lab in labs}
         return cls(
+            quiz_count=len({quiz.id for quiz in quizzes}),
+            completed_lesson_count=completed.lessons if completed else None,
+            completed_lab_count=completed.labs if completed else None,
+            completed_quiz_count=completed.quizzes if completed else None,
             lab_count=len(unique_labs),
             practice_lab_count=sum(1 for lab in unique_labs.values() if lab.simulator),
             id=course.id,
@@ -468,7 +484,6 @@ class CourseCatalogItem(BaseModel):
             ),
             average_rating=average_rating,
             rating_count=rating_count,
-            completed_lesson_count=completed_lesson_count,
             coming_soon=course.status == CourseStatus.COMING_SOON,
         )
 
@@ -501,11 +516,21 @@ class CourseCatalogDetail(CourseCatalogItem):
         course: Course,
         average_rating: float | None = None,
         rating_count: int = 0,
-        completed_lesson_ids: set[UUID] | None = None,
+        done: CompletedIds | None = None,
     ) -> "CourseCatalogDetail":
-        base = CourseCatalogItem.from_course(course, average_rating, rating_count)
-        sections = [SectionPublicRead.from_section(section, completed_lesson_ids) for section in course.sections]
-        labs = [LabPublicRead.from_attachment(a) for a in course.lab_attachments]
+        completed = (
+            ItemCounts(lessons=len(done.lessons), labs=len(done.labs), quizzes=len(done.quizzes)) if done else None
+        )
+        base = CourseCatalogItem.from_course(course, average_rating, rating_count, completed)
+        sections = [
+            SectionPublicRead.from_section(
+                section, done.lessons if done else None, done.quizzes if done else None
+            )
+            for section in course.sections
+        ]
+        labs = [
+            LabPublicRead.from_attachment(a, bool(done) and a.lab_id in done.labs) for a in course.lab_attachments
+        ]
         if base.coming_soon:
             # A planned course shows its outline (titles only) so people can
             # see what they're signing up for, but nothing is previewable

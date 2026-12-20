@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CourseCatalogItem, EnrollmentProgress } from "@/lib/types";
 import { clampPercent, formatDuration } from "@/lib/format";
+import { countWord, courseTotals, itemSummary, progressSummary } from "@/lib/course-items";
 import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
@@ -100,10 +101,11 @@ export async function CourseCard({
           </span>
         )}
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* Lessons, labs and quizzes (P10-26): labs and quizzes take real time too. */}
           <span className="flex w-fit items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-xs font-medium text-muted">
-            <LayersIcon className="h-3.5 w-3.5" />
-            {course.lesson_count} {course.lesson_count === 1 ? "lesson" : "lessons"}
+            <LayersIcon className="h-3.5 w-3.5 shrink-0" />
+            {itemSummary(courseTotals(course)) || countWord(0, "lesson")}
           </span>
           {duration && (
             <span className="flex w-fit items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-xs font-medium text-muted">
@@ -121,10 +123,17 @@ export async function CourseCard({
                 style={{ width: `${clampPercent(progress.percent)}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex flex-col gap-0.5 text-xs">
               <span className="font-semibold text-emerald-600">{clampPercent(progress.percent)}% Complete</span>
               <span className="text-muted">
-                {progress.completed_lessons} / {course.lesson_count} Lessons
+                {progressSummary(
+                  {
+                    lessons: progress.completed_lessons,
+                    labs: progress.completed_labs ?? 0,
+                    quizzes: progress.completed_quizzes ?? 0,
+                  },
+                  courseTotals(course),
+                )}
               </span>
             </div>
           </div>

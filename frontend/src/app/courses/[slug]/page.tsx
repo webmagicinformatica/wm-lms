@@ -55,6 +55,8 @@ import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import type { MockPracticeCard } from "@/lib/mock-tests";
 import { PracticeCard } from "@/components/mock-tests/practice-card";
 import { PremiumChoiceGate, type PremiumOffer } from "@/components/premium/premium-choice-gate";
+import { itemSummary } from "@/lib/course-items";
+import { courseProgress } from "@/components/lesson-viewer/study-bar";
 
 /** A live old-style plan (Trial/Standard): ACTIVE and not past its end. */
 function oldPlanLive(sub: Subscription | null): boolean {
@@ -137,8 +139,10 @@ export default async function CourseDetailPage({
     features.premium_enabled &&
     (!session || session.role === "STUDENT") &&
     (shouldUpsell(premium) || (!session && !premium?.active));
-  const courseLessons = course.sections.flatMap((s) => s.lessons);
-  const courseComplete = isEnrolled && courseLessons.length > 0 && courseLessons.every((l) => l.completed);
+  // Lessons, labs and quizzes all count (P10-25).
+  const progress = courseProgress(course);
+  const courseFinished = progress.total > 0 && progress.done >= progress.total;
+  const courseComplete = isEnrolled && courseFinished;
   // At most one upgrade prompt per page: the completion nudge wins over the
   // jobs overlay's button (the cards stay blurred).
   const completionNudge =
@@ -230,7 +234,17 @@ export default async function CourseDetailPage({
   infoStrip.push({
     icon: <LayersIcon />,
     label: "Curriculum",
-    value: `${course.sections.length} section${course.sections.length === 1 ? "" : "s"} · ${totalLessons} lesson${totalLessons === 1 ? "" : "s"}`,
+    // Lessons, labs and quizzes (P10-26): labs and quizzes take real time too.
+    value: [
+      `${course.sections.length} section${course.sections.length === 1 ? "" : "s"}`,
+      itemSummary({
+        lessons: totalLessons,
+        labs: course.labs.length,
+        quizzes: course.sections.reduce((sum, s) => sum + s.quizzes.length, 0),
+      }),
+    ]
+      .filter(Boolean)
+      .join(" · "),
   });
 
   const enrolled = course.enrollment_count ?? 0;
@@ -503,8 +517,10 @@ export default async function CourseDetailPage({
   if (session?.role === "STUDENT" && (isEnrolled || unlockedBySubscription) && !comingSoon) {
     // P5-09: once every lesson is done, ask for a rating and short review
     // (or show the one they gave). The backend re-checks completion.
-    const finished = courseLessons.length > 0 && courseLessons.every((l) => l.completed);
-    const myReview = finished
+    const finished = courseFinished;
+    // A certificate earned under the older lessons-only rule still allows a review, so ask the backend
+    // once the learner has finished or has done anything at all.
+    const myReview = finished || progress.done > 0
       ? await apiFetch<MyCourseReviewState>(`/api/student/courses/${course.id}/review`).catch(() => null)
       : null;
     const reviewPrompt = myReview?.eligible ? (

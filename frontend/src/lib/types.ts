@@ -440,6 +440,8 @@ export type QuizSummaryPublic = {
   question_count: number;
   is_preview: boolean;
   duration_seconds: number | null;
+  /** Passed in a real (not practice) attempt: counts toward course progress (P10-25). */
+  completed?: boolean;
 };
 
 export type QuizQuestionPublic = {
@@ -481,6 +483,9 @@ export type QuizSubmitResult = {
   pass_threshold: number;
   results: QuizQuestionResult[];
   achievements_awarded: AchievementStudent[];
+  /** A passed quiz can finish the course (P10-25). */
+  certificates_issued?: Certificate[];
+  milestones_awarded?: MilestoneStudent[];
 };
 
 // --- Student: own attempt history for one quiz ---
@@ -544,6 +549,8 @@ export type LabPublic = {
   video_tracks?: VideoTrack[];
   simulator?: string | null;
   resources: LabResourcePublic[];
+  /** Marked done by the current learner (P10-22). */
+  completed?: boolean;
 };
 
 export type ReferenceDocumentPublic = {
@@ -577,6 +584,12 @@ export type CourseCatalogItem = {
   // Only populated on endpoints that know the current user (e.g. the
   // learning-path detail page); null means "not computed", not "zero done".
   completed_lesson_count: number | null;
+  /** Labs marked done and quizzes passed (P10-25); null like completed_lesson_count. */
+  completed_lab_count?: number | null;
+  completed_quiz_count?: number | null;
+  /** Labs attached to the course and section quizzes (P10-26). */
+  lab_count?: number;
+  quiz_count?: number;
   /** Planned course: listed with a badge, can't be enrolled in yet. */
   coming_soon?: boolean;
   /** Students actively enrolled. */
@@ -1131,6 +1144,9 @@ export type EnrollmentCountByCourse = {
 
 export type EnrollmentProgress = {
   completed_lessons: number;
+  completed_labs?: number;
+  completed_quizzes?: number;
+  /** Lessons, labs and passed quizzes together (P10-25). */
   percent: number;
 };
 
@@ -1663,6 +1679,10 @@ export type AdminEnrollmentDetail = {
   enrolled_at: string;
   completed_lessons: number;
   total_lessons: number;
+  completed_labs?: number;
+  total_labs?: number;
+  completed_quizzes?: number;
+  total_quizzes?: number;
   percent: number;
 };
 
@@ -2107,8 +2127,13 @@ export type StudentEnrollmentSummary = {
   status: EnrollmentStatus;
   enrolled_at: string;
   lesson_count: number;
+  lab_count?: number;
+  quiz_count?: number;
   total_duration_seconds: number;
+  /** Lessons done; labs and quizzes below. percent counts all three (P10-25). */
   completed_count: number;
+  completed_labs?: number;
+  completed_quizzes?: number;
   percent: number;
   last_activity_at: string | null;
   next_lesson_id: string | null;
@@ -2174,6 +2199,8 @@ export type CourseRecommendation = {
   thumbnail_url: string | null;
   category_name: string | null;
   lesson_count: number;
+  lab_count?: number;
+  quiz_count?: number;
   reason: string;
 };
 

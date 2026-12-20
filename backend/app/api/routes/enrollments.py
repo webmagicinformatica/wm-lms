@@ -1,6 +1,5 @@
 import csv
 import io
-from datetime import datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -19,7 +18,6 @@ from app.models.course import Course, Section, SectionLesson, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
 from app.models.lab import CourseLabAttachment
 from app.models.lesson_bookmark import LessonBookmark
-from app.models.lesson_progress import LessonProgress
 from app.models.user import Role, User
 from app.schemas.enrollment import (
     AdminEnrollmentListResponse,
@@ -32,6 +30,7 @@ from app.schemas.enrollment import (
 )
 from app.schemas.lesson_bookmark import BookmarkCount, BookmarkedLessonRead
 from app.services.enrollment import enroll_user
+from app.services.course_progress import ItemCounts, completed_counts, last_studied
 
 router = APIRouter(prefix="/api", tags=["enrollments"])
 
@@ -130,34 +129,16 @@ async def list_my_enrollments(
 
     rating_map = await _course_rating_map(db, course_ids)
 
-    # Distinct lesson ids: a lesson linked into two sections of one course
-    # joins twice and would otherwise be counted twice.
-    completed_counts: dict[UUID, int] = {}
-    last_studied: dict[UUID, datetime | None] = {}
-    if course_ids:
-        rows = (
-            await db.execute(
-                select(
-                    Section.course_id,
-                    func.count(func.distinct(LessonProgress.lesson_id)),
-                    func.max(LessonProgress.completed_at),
-                )
-                .select_from(LessonProgress)
-                .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-                .join(Section, Section.id == SectionLesson.section_id)
-                .where(LessonProgress.user_id == user.id, Section.course_id.in_(course_ids))
-                .group_by(Section.course_id)
-            )
-        ).all()
-        completed_counts = {course_id: count for course_id, count, _ in rows}
-        last_studied = {course_id: latest for course_id, _, latest in rows}
+    # P10-25: lessons, labs and passed quizzes all count (services/course_progress.py).
+    done_by_course = await completed_counts(db, user.id, course_ids)
+    latest_by_course = await last_studied(db, user.id, course_ids)
 
     return [
         StudentEnrollmentRead.from_enrollment(
             e,
             *rating_map.get(e.course_id, (None, 0)),
-            completed_counts.get(e.course_id, 0),
-            last_studied.get(e.course_id),
+            done_by_course.get(e.course_id, ItemCounts()),
+            latest_by_course.get(e.course_id),
         )
         for e in enrollments
     ]

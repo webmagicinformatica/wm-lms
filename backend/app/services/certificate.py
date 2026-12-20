@@ -8,15 +8,15 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import cm
 from reportlab.pdfgen import canvas
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.classroom import Classroom, ClassroomCourse
-from app.models.course import Course, Section, SectionLesson
-from app.models.lesson_progress import LessonProgress
+from app.models.course import Course
 from app.models.user import User
+from app.services.course_progress import course_progress, is_complete, touched_course_ids
 from app.services.mailer import trigger_email
 from app.services.storage import upload_bytes
 
@@ -29,30 +29,11 @@ def _generate_certificate_number() -> str:
     return f"WM-{suffix}"
 
 
-async def _course_lesson_totals(db: AsyncSession, user_id: UUID, course_id: UUID) -> tuple[int, int]:
-    """Returns (completed, total) distinct-lesson counts for one course, using the
-    same join shape as StudentEnrollmentRead.from_enrollment's progress
-    percent (app/schemas/enrollment.py) so "100% complete" means the same
-    thing everywhere. Distinct lesson ids, because a lesson linked into two
-    sections would otherwise count twice and push percent past 100."""
-    total = await db.scalar(
-        select(func.count(func.distinct(SectionLesson.lesson_id)))
-        .join(Section, SectionLesson.section_id == Section.id)
-        .where(Section.course_id == course_id)
-    )
-    completed = await db.scalar(
-        select(func.count(func.distinct(LessonProgress.lesson_id)))
-        .select_from(LessonProgress)
-        .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-        .join(Section, Section.id == SectionLesson.section_id)
-        .where(LessonProgress.user_id == user_id, Section.course_id == course_id)
-    )
-    return completed or 0, total or 0
-
-
 async def is_course_complete(db: AsyncSession, user_id: UUID, course_id: UUID) -> bool:
-    completed, total = await _course_lesson_totals(db, user_id, course_id)
-    return total > 0 and completed >= total
+    """Every lesson, lab and quiz of the course done (P10-25, services/course_progress.py). Certificates
+    already issued stay valid; this only decides new ones."""
+    done, total = await course_progress(db, user_id, course_id)
+    return is_complete(done, total)
 
 
 async def is_classroom_complete(db: AsyncSession, user_id: UUID, classroom_id: UUID) -> bool:
@@ -173,7 +154,7 @@ async def issue_classroom_certificate_if_eligible(
 
 
 async def check_and_issue_for_course(db: AsyncSession, user: User, course_id: UUID) -> list[Certificate]:
-    """Call right after a lesson in `course_id` is marked complete. Issues a
+    """Call right after a lesson or lab in `course_id` is marked done or one of its quizzes is passed. Issues a
     course certificate if that push the course to 100%, then checks every
     Classroom ("Program") this course belongs to for the same."""
     issued: list[Certificate] = []
@@ -203,16 +184,7 @@ async def backfill_certificates_for_user(db: AsyncSession, user: User) -> list[C
     lesson-progress rows written outside the normal PUT-progress flow, or a
     course that reached 100% because lessons were removed) -- run by
     app/scripts/backfill_rewards.py, never on a GET."""
-    course_ids = set(
-        await db.scalars(
-            select(Section.course_id)
-            .select_from(LessonProgress)
-            .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-            .join(Section, Section.id == SectionLesson.section_id)
-            .where(LessonProgress.user_id == user.id)
-            .distinct()
-        )
-    )
+    course_ids = await touched_course_ids(db, user.id)
     issued: list[Certificate] = []
     for course_id in course_ids:
         course = await db.get(Course, course_id)
