@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 20 Dec 2026 (Labs and quizzes count toward progress, P10-22, P10-25, P10-26)
+## 20 Dec 2026 (Labs and quizzes count toward progress, P10-22, P10-25, P10-26, PR #222)
 
 - **Labs can be marked done.** Each lab ends with a **Finished this lab?** box and a **Complete & continue**
   button (or press M), like lessons; the sidebar ticks the lab and the title shows **Done**.
