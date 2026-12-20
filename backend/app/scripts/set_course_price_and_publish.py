@@ -1,6 +1,6 @@
 """Sets course prices and, when asked, publishes Coming-soon courses the way an admin publish does (owner, 20 Dec).
 
-Each item is `<slug>:<price>` or `<slug>:<price>:publish`; the price is in the course's currency (INR), e.g. 99 or
+Each item is `<slug> <price>` or `<slug> <price> publish`, separated by spaces; the price is in the course's currency (INR), e.g. 99 or
 129.50. A dry run by default: it prints old -> new for every item and changes nothing; add `--apply` to save.
 
 - Only Coming soon and Published courses are accepted; a draft or archived course, an unknown slug, a bad price or
@@ -10,7 +10,7 @@ Each item is `<slug>:<price>` or `<slug>:<price>:publish`; the price is in the c
   isn't announced again. The script waits for the emails and push to finish before it exits.
 - Safe to re-run: an item that already has its price and status changes nothing.
 
-Usage: python -m app.scripts.set_course_price_and_publish linux-for-beginners:99:publish azure-foundation:129 [--apply]
+Usage: python -m app.scripts.set_course_price_and_publish linux-for-beginners 99 publish azure-foundation 129 [--apply]
 """
 
 import asyncio
@@ -26,22 +26,28 @@ from app.services.notifications import announce_new_course
 ALLOWED = (CourseStatus.COMING_SOON, CourseStatus.PUBLISHED)
 
 
-def parse(items: list[str]) -> list[tuple[str, Decimal, bool]]:
+def parse(tokens: list[str]) -> list[tuple[str, Decimal, bool]]:
+    """`<slug> <price> [publish]` repeated (the setup-script workflow allows only letters, digits, spaces and . - _)."""
     out, problems = [], []
-    for item in items:
-        parts = item.split(":")
-        if len(parts) not in (2, 3) or (len(parts) == 3 and parts[2] != "publish") or not parts[0]:
-            problems.append(f"{item!r}: expected <slug>:<price> or <slug>:<price>:publish")
-            continue
+    i = 0
+    while i < len(tokens):
+        slug = tokens[i]
+        if i + 1 >= len(tokens):
+            problems.append(f"{slug!r}: a price must follow the course slug")
+            break
+        raw = tokens[i + 1]
+        publish = i + 2 < len(tokens) and tokens[i + 2] == "publish"
+        i += 3 if publish else 2
         try:
-            price = Decimal(parts[1])
+            price = Decimal(raw)
         except InvalidOperation:
-            problems.append(f"{item!r}: the price must be a number")
+            problems.append(f"{slug} {raw}: the price must be a number")
             continue
-        if not price.is_finite() or price < 0 or price > Decimal("99999999") or price != price.quantize(Decimal("0.01")):
-            problems.append(f"{item!r}: the price must be 0 or more, with at most 2 decimals")
+        if not slug or slug == "publish" or not price.is_finite() or price < 0 or price > Decimal("99999999") \
+                or price != price.quantize(Decimal("0.01")):
+            problems.append(f"{slug} {raw}: expected <slug> <price 0 or more, at most 2 decimals> [publish]")
             continue
-        out.append((parts[0], price, len(parts) == 3))
+        out.append((slug, price, publish))
     if len({slug for slug, _, _ in out}) != len(out):
         problems.append("a course is listed twice")
     if problems:
