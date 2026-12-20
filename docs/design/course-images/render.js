@@ -66,6 +66,46 @@ const COURSES = [
       colored(icon("argo"), "#EF7B4D"), colored(icon("containerd"), "#575757"), colored(icon("linux"), "#111827")],
     accent: "#60a5fa",
   },
+  {
+    slug: "github-actions-gh-200-exam-prep",
+    glow: "#2088ff", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#5aa8ff,#1f6feb)", mark: colored(icon("githubactions"), "#fff") },
+    tiles: [colored(icon("github"), "#181717"), colored(icon("docker"), "#2496ED"), colored(icon("yaml"), "#CB171E"),
+      colored(icon("git"), "#F05032"), g("key", "#D97706"), g("shield", "#16A34A")],
+    accent: "#60a5fa",
+  },
+  {
+    slug: "github-copilot-gh-300-exam-prep",
+    glow: "#8b5cf6", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#a78bfa,#6d28d9)", mark: colored(icon("githubcopilot"), "#fff") },
+    tiles: [colored(icon("github"), "#181717"), colored(icon("python"), "#3776AB"), colored(icon("pytest"), "#0A9EDC"),
+      colored(icon("git"), "#F05032"), g("shield", "#16A34A"), colored(icon("markdown"), "#111827")],
+    accent: "#a78bfa",
+  },
+  {
+    slug: "github-advanced-security-gh-500-exam-prep",
+    glow: "#16a34a", glow2: "#38bdf8",
+    centre: { bg: "linear-gradient(145deg,#4ade80,#15803d)", mark: g("shield", "#fff") },
+    tiles: [colored(icon("github"), "#181717"), colored(icon("dependabot"), "#025E8C"), colored(icon("githubactions"), "#2088FF"),
+      g("key", "#D97706"), colored(icon("git"), "#F05032"), g("database", "#0D9488")],
+    accent: "#4ade80",
+  },
+  {
+    slug: "github-foundations-gh-900-exam-prep",
+    glow: "#6366f1", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#4b5563,#111827)", mark: colored(icon("github"), "#fff") },
+    tiles: [colored(icon("git"), "#F05032"), colored(icon("githubactions"), "#2088FF"), colored(icon("githubcopilot"), "#111827"),
+      colored(icon("markdown"), "#111827"), g("globe", "#6366F1"), g("shield", "#16A34A")],
+    accent: "#818cf8",
+  },
+  {
+    slug: "devsecops-secure-the-pipeline",
+    glow: "#ef4444", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#f87171,#b91c1c)", mark: g("shield", "#fff") },
+    tiles: [colored(icon("githubactions"), "#2088FF"), colored(icon("docker"), "#2496ED"), colored(icon("dependabot"), "#025E8C"),
+      colored(icon("kubernetes"), "#326CE5"), g("key", "#D97706"), colored(icon("git"), "#F05032")],
+    accent: "#f87171",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover
