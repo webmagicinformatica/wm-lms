@@ -808,6 +808,7 @@ Pro" (CB1-xx).
 
 | Date | Decision |
 |---|---|
+| 20 Dec | **Publish every course whose lessons all have videos; lab videos follow over time** (owner): the written lab guides are enough to launch, which replaces "Coming soon until the labs are recorded" (Y-33). The 8 qualifying courses (Linux, Git, CI/CD, DevSecOps, GH-200, GH-500, GH-300, GH-900) are published with the launch email. **Course prices sit in the ₹50–150 range, by size:** ₹99 Linux, GH-500, GH-300, GH-900; ₹129 Git, CI/CD, GH-200; ₹149 DevSecOps; live Azure Foundation ₹75 → ₹129 and AI at Work ₹49 → ₹59 (Docker, AWS Foundation, AI for Beginners and AI Builder unchanged). |
 | 20 Dec | **The 145 two-video shared-lesson copies stay as they are** (Y-35): each course keeps its own copy and video; only copies without a second video are merged (P10-12). |
 | 19 Dec | **Published courses update from wm-content by "safe auto-update"**: the content token also updates Published courses (Azure Foundation included), in place only: no `replace`, nothing removed, learner records untouched; removals from a live course are a manual admin job. Draft and archived courses stay refused. |
 | 13 Dec | **The curriculum generator and the master copy of outlines and lessons live in the private wm-lms repo** (`tools/curriculum`, `curriculum/`, its own Curriculum workflow and `ANTHROPIC_API_KEY` secret); the public renderer gets only job files and the `hold` switch. |
