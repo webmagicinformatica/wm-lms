@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 10 · Content library, safer content, smoother videos and labs** (plan: BLUEPRINT v25; review `reviews/2026-12-19-lessons-and-labs.md`) · Updated 20 Dec 2026
+**Current: Phase 10 · Content library, safer content, smoother videos and labs** (plan: BLUEPRINT v25; review `reviews/2026-12-19-lessons-and-labs.md`) · Updated 21 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
+|---:|---:|---:|---:|
 | 178 | 9 | 12 | 23 |
-| 173 | 9 | 13 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
