@@ -5,8 +5,14 @@ import { useRef, useState } from "react";
 
 import { Tool } from "@/lib/types";
 import { ToolAvatar } from "@/components/ui/tool-icon";
-import { ChevronLeftIcon, ChevronRightIcon, PlayCircleIcon } from "@/components/ui/icons";
-import { itemSummary } from "@/lib/course-items";
+import {
+  BeakerIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  PlayCircleIcon,
+  QuizIcon,
+} from "@/components/ui/icons";
 
 export type RailCourse = {
   id: string;
@@ -39,6 +45,36 @@ const FALLBACK_COVERS = ["from-orange-500 to-rose-600", "from-teal-500 to-cyan-6
 
 function coverFor(category: string, index: number) {
   return COVERS[category.toLowerCase()] ?? FALLBACK_COVERS[index % FALLBACK_COVERS.length];
+}
+
+/**
+ * The card footer: one small stat per kind of item (P10-26: labs and quizzes take real time too), number on top and
+ * a short label under it, so "43 lessons · 20 labs · 9 quizzes · 10 h" never wraps on a 280px card.
+ */
+function CourseStats({ course }: { course: RailCourse }) {
+  const stats = [
+    { icon: PlayCircleIcon, value: course.lessonCount, label: course.lessonCount === 1 ? "lesson" : "lessons" },
+    { icon: BeakerIcon, value: course.labCount ?? 0, label: course.labCount === 1 ? "lab" : "labs" },
+    { icon: QuizIcon, value: course.quizCount ?? 0, label: course.quizCount === 1 ? "quiz" : "quizzes" },
+    { icon: ClockIcon, value: course.hours, label: course.hours === 1 ? "hour" : "hours" },
+  ].filter((s) => s.value > 0);
+  if (stats.length === 0) return null;
+  return (
+    <dl
+      className="mt-auto grid border-t border-border pt-3"
+      style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+    >
+      {stats.map(({ icon: Icon, value, label }, i) => (
+        <div key={label} className={`flex min-w-0 flex-col items-center gap-0.5 ${i > 0 ? "border-l border-border" : ""}`}>
+          <dt className="order-last truncate text-[11px] text-muted">{label}</dt>
+          <dd className="flex items-center gap-1 text-sm font-semibold tabular-nums text-foreground">
+            <Icon className="h-3.5 w-3.5 shrink-0 text-muted" />
+            {value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
 function CourseCard({ course, index }: { course: RailCourse; index: number }) {
@@ -76,21 +112,17 @@ function CourseCard({ course, index }: { course: RailCourse; index: number }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <span className="text-xs font-medium uppercase tracking-wide text-muted">{course.category}</span>
-        <h3 className="line-clamp-2 font-semibold leading-snug text-foreground group-hover:underline">{course.title}</h3>
-        <p className="line-clamp-2 text-sm text-muted">{course.summary}</p>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-xs text-muted">
-          <span>
-            {itemSummary({ lessons: course.lessonCount, labs: course.labCount ?? 0, quizzes: course.quizCount ?? 0 }) ||
-              `${course.lessonCount} lessons`}
-            {course.hours > 0 && <> &middot; {course.hours} h</>}
-          </span>
-          <span className="flex -space-x-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-xs font-medium uppercase tracking-wide text-muted">{course.category}</span>
+          <span className="flex shrink-0 -space-x-1">
             {course.tools.slice(0, 4).map((tool) => (
               <ToolAvatar key={tool.id} tool={tool} size={20} />
             ))}
           </span>
         </div>
+        <h3 className="line-clamp-2 font-semibold leading-snug text-foreground group-hover:underline">{course.title}</h3>
+        <p className="line-clamp-2 text-sm text-muted">{course.summary}</p>
+        <CourseStats course={course} />
       </div>
     </Link>
   );
