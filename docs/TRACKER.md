@@ -4,7 +4,7 @@
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
-| 177 | 9 | 12 | 23 |
+| 178 | 9 | 12 | 23 |
 | 173 | 9 | 13 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
@@ -172,6 +172,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-22 | done (#222) | 10g: Mark lab done (`LabProgress`, button on the lab page, ticks in the sidebar) | Full stack | Claude |
 | P10-25 | done (#222) | One progress rule (`services/course_progress.py`): lessons + labs + passed quizzes for course %, completion, milestones and certificates everywhere | Backend | Claude |
 | P10-26 | done (#222) | Every count on cards, dashboards, paths, certification tracks, the nav menu and the learn sidebar shows lessons, labs and quizzes | Frontend | Claude |
+| P10-28 | done | Homepage course cards: lessons, labs, quizzes and hours as a row of four stats (number over label) instead of one line that wrapped; tool logos move next to the category | Frontend | Claude |
 | P10-23 | todo | 10h: "Ready to publish" checklist (blocks instructors, warns admins) | Full stack | Claude |
 | P10-24 | todo | 10h: stop coming-soon and draft leaks (captions, chapters, Hindi tracks, preview lessons) | Backend | Claude |
 | P10-30 | todo | 10i: retire the AI course studio (code, admin pages, render path, editor and path AI tools) | Full stack | Claude |

@@ -82,3 +82,12 @@ Not changed: #7, a quiz's answers can be seen through practice checks before a r
 worse than the Mark done buttons, and worth knowing: a passed quiz isn't proof of knowledge.
 
 After the fixes: 116 passed, typecheck and lint clean, all pages 200 with no horizontal scroll.
+
+## Follow-up, 21 Dec (P10-28): homepage card footer wrapped
+
+The owner saw "lessons · labs · quizzes" wrap onto two lines. A scan of the live site (1366, 1024, 820, iPhone 13
+and 360 px) found it only on the homepage course row, where the summary and hours shared ~250 px with the tool
+logos. The footer is now a four-column stat row (lessons, labs, quizzes, hours; kinds with zero are left out) and
+the logos sit beside the category. Checked with the largest live counts (77 / 44 / 12 / 19) at 1366, iPhone 13 and
+360 px: one row, every cell the same height, no horizontal scroll. Screenshots: `desktop-home-rail-card.png`,
+`phone-home-rail-card.png`. Typecheck and lint clean.

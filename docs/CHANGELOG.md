@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 21 Dec 2026 (Homepage course cards, P10-28)
+
+- **Homepage course cards show their size as four small stats**: lessons, labs, quizzes and hours, each a number
+  over a short label. The single line "43 lessons · 20 labs · 9 quizzes · 10 h" wrapped onto two lines on a card;
+  the tool logos sit next to the category now.
+
 ## 20 Dec 2026 (Labs and quizzes count toward progress, P10-22, P10-25, P10-26, PR #222)
 
 - **Labs can be marked done.** Each lab ends with a **Finished this lab?** box and a **Complete & continue**
