@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 21 Dec 2026 (Homepage course cards, P10-28)
+## 21 Dec 2026 (Homepage course cards, P10-28, PR #223)
 
 - **Homepage course cards show their size as four small stats**: lessons, labs, quizzes and hours, each a number
   over a short label. The single line "43 lessons · 20 labs · 9 quizzes · 10 h" wrapped onto two lines on a card;
