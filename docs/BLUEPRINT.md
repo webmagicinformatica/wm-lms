@@ -4,8 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 42** · 22 Dec 2026
-**Version 41** · 22 Dec 2026
+**Version 43** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,6 +796,43 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: HashiCorp Vault Associate (`hashicorp-vault-associate-exam-prep`) · improved before building (v43)
+
+Owner (22 Dec, from the parent session): build row 8 of `docs/curriculum-resume.md` end to end and publish it, plus a
+mock-test pack. Tracker: "Course build: HashiCorp Vault Associate Exam Prep" (CB10-xx). The model is CB2/CB3, but
+written in Claude sessions, not with the API (owner: "use Claude Code usage").
+
+- **What was planned before:** the catalog plan said "reuses core-security.04/.05/.06, tf-*, core-exam", about 14 new
+  lessons, and "confirm the current version (003)". The site has no such course and no Vault certification (checked
+  live 22 Dec), so the import creates both and nothing is replaced.
+- **Exam research:** HashiCorp's exam content list, learning path, sample questions and certification pages were
+  read on 22 Dec and transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`. Version 003 is current:
+  nine objectives (auth methods, policies, tokens, leases, secrets engines, encryption as a service, architecture
+  fundamentals, deployment architecture, access management architecture), 1 hour, true/false, multiple choice and
+  multiple answer, Vault 1.19, US$70.50, online proctored, valid 2 years. HashiCorp publishes **no weights and no
+  question count**, so the course and the mock tests treat the objectives evenly.
+- **Improved:**
+  - **Follows the content list, not the old plan.** 11 sections: start, then architecture first (the labs need a
+    server-mode Vault early), auth, policies, tokens, secrets engines, dynamic secrets and leases, transit,
+    deployment, Vault Agent and VSO, and a final review with an "exhibits" lesson on reading CLI output, as the
+    sample questions do. Every lesson is tagged with its objective (D1–D9).
+  - **Reuse what fits, no new shared lessons.** 60 lessons: 9 reused as written (`core-exam` x6, `core-security.03`,
+    `.04`, `.06`); 51 course-only. `core-security.05` (encryption) stays unwritten: Vault's barrier is course-specific,
+    and other sessions writing at the same time may claim it. Terraform lessons don't fit the objectives.
+  - **Free labs.** 20 short labs on the learner's computer or a Codespace: a Vault dev server in Docker, a server-mode
+    Vault with Integrated Storage (init, Shamir unseal, snapshots), PostgreSQL in Docker for dynamic credentials, and
+    Vault Agent with AppRole. One sample app (`octo-app`) runs through them. No cloud account, nothing to pay.
+  - **Written in the session** in the generator's formats: the generator's free dry run (82 items; the API would have
+    cost about US$19.64) gives each writer its exact prompt, and the answers are saved through the generator's own
+    checks (renderer `validate-jobs --strict`, style, quiz and lab checks), so `validate`, `check`, the import and
+    "Sync to renderer" work unchanged. Two independent agents review the content by halves.
+  - **Every video names no course** (P10-41): the sync writes `course_title: ""`; the 9 reused lessons' jobs are
+    checked.
+  - **Mock tests:** two practice exams of 54 questions (6 per objective), with multiple-choice and "Choose two"
+    questions, written in the session, reviewed independently, imported with
+    `import_mock_tests`; the pack creates the certification `hashicorp-vault-associate` and links the course.
+  - **Published by size** once every lesson has its video: 60 lessons, so ₹149 (owner's band, 22 Dec).
 
 ### Course build: AI Automation With n8n (No Code) (`ai-automation-with-n8n`) · improved before building (v42)
 

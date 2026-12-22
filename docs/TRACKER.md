@@ -213,6 +213,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: HashiCorp Vault Associate Exam Prep (owner, 22 Dec)
+
+`hashicorp-vault-associate-exam-prep`, row 8 of `curriculum-resume.md` (new course), written in Claude sessions
+(owner: no API keys) (plan: BLUEPRINT v43). Content lives in `wm-content`; this repo gets docs, the tracker and the
+mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB10-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** (no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB10-01 | done | Exam research: official Vault Associate (003) content list, learning path, sample questions and certification pages read 22 Dec (9 objectives, no published weights or question count; 1 hour; true/false, multiple choice and multiple answer; Vault 1.19; US$70.50; online proctored; valid 2 years); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB10-02 | done | Plan (BLUEPRINT v43): 11 sections, 60 lessons (9 reused: `core-exam.01/.02/.04/.06/.07/.08`, `core-security.03/.04/.06`; 51 course-only, no new shared lessons), 20 free labs on a Vault dev server in Docker (own computer or Codespace), 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 82 items (the API would have cost ≈US$19.64) | Planning | Claude |
+| CB10-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts, saved through the generator's own checks | Content | Claude |
+| CB10-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB10-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB10-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB10-07 | todo | Mock-test pack Vault Associate (003): two 54-question practice exams, 6 per objective (no published weights), written in the session, independent accuracy review, certification `hashicorp-vault-associate` created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB10-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb10-vault-associate.md`, CHANGELOG | Quality | Claude |
+| CB10-09 | todo | Price by size (60 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: AI Automation With n8n (No Code) (owner, 22 Dec)
 
 `ai-automation-with-n8n`, row 10 of `curriculum-resume.md` (existing Coming-soon shell, content replaced), written in
