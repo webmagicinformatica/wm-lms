@@ -58,7 +58,7 @@ courses by rank, then the existing courses in plan order. Expect roughly US$7–
 | 17 | `azure-ai-fundamentals-ai-901-exam-prep` | Azure AI Fundamentals (AI-901) Exam Prep | existing, content replaced |
 | 18 | `azure-ai-apps-and-agents-developer-ai-103-exam-prep` | Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep | existing, content replaced |
 | 19 | `google-cloud-generative-ai-leader-exam-prep` | Google Cloud Generative AI Leader Exam Prep | existing, content replaced |
-| 20 | `google-cloud-professional-agentic-architect-exam-prep` | Google Cloud Professional Agentic Architect Exam Prep | existing, content replaced |
+| 20 | `google-cloud-professional-agentic-architect-exam-prep` | Google Cloud Professional Agentic Architect Exam Prep | existing, content replaced (CB2, 22 Dec: planned, written by the Curriculum workflow) |
 | 21 | `aws-certified-cloud-practitioner` | AWS Certified Cloud Practitioner (CLF-C02) Exam Prep | existing, content replaced |
 | 22 | `aws-certified-solutions-architect-associate` | AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep | existing, content replaced |
 | 23 | `aws-certified-sysops-administrator` | AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep | existing, content replaced |
