@@ -330,12 +330,12 @@ the tracker and the mock-test pack.
 |---|---|---|---|---|
 | CB11-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
 | CB11-01 | done | Exam research: the guide was replaced on 23 Nov 2026; the new guide read 22 Dec (5 sections 18/30/18/22/12%, agent and AI topics added), certification facts (2 h, 50–60 questions, US$200, EN/JA); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
-| CB11-02 | in_progress | Plan (BLUEPRINT v36): 14 sections, reused and new shared `gcp-*` lessons, ~18 labs in the learner's own project with clean-up, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py`; no course or certification on the site yet | Planning | Claude |
-| CB11-03 | todo | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes), checked by the generator's own checks offline | Content | Claude |
+| CB11-02 | done | Plan (BLUEPRINT v36, #241): 14 sections, reused and new shared `gcp-*` lessons, ~18 labs in the learner's own project with clean-up, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py` (63 lessons: 8 reused, 12 new shared, 43 course-only; 18 labs); no course or certification on the site yet | Planning | Claude |
+| CB11-03 | in_progress | Write the course with subagents (nine writers by sections) in the generator's formats (notes, English video scripts, labs, quizzes), checked by the generator's own checks offline | Content | Claude |
 | CB11-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB11-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
 | CB11-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
-| CB11-07 | todo | Mock-test pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB11-07 | in_progress | Mock-test pack: two 50-question practice exams by section weight (9/15/9/11/6), written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
 | CB11-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb11-gcp-cloud-devops-engineer.md`, CHANGELOG | Quality | Claude |
 | CB11-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
