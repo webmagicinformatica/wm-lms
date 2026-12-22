@@ -243,7 +243,7 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | CB2-11 | done | Mock-test pack for the exam (owner, 22 Dec): plan (BLUEPRINT v34); wm-content `mock` stage of the Curriculum workflow (wm-content #17), pack spec from the official guide; 2 exams × 60 questions | Content | Claude |
 | CB2-12 | done | Importer: optional `certification_fill_empty` fills an existing certification's empty exam facts, never overwrites; `tests/test_mock_import_db.py` | Platform | Claude |
 | CB2-13 | done | Paid API runs **US$9.20** (owner OK'd both; the first, $4.43, lost its output to a bug in the new stage, fixed: parts are saved and never paid twice). Validator clean; two independent reviews: no wrong keys or false facts; 7 near-duplicates replaced, references moved to current docs, answer-length cue removed (right answer longest in 15/50 and 9/50, was 34 and 37); re-check of the new questions OK | Quality | Claude |
-| CB2-14 | todo | Import on production (`import_mock_tests`); live check of the course page, a lesson page and the pack page on desktop and iPhone 13; report | Quality | Claude |
+| CB2-14 | done | Imported on production (`import_mock_tests` run 51130643838: NEW pack, FILL of the certification's empty exam facts); live check desktop + iPhone 13: course page shows "Practice for Agentic Architect", pack page loads (2 exams, 120 questions, 120 min, domains with weights, USD 200 facts), no horizontal scroll, no console errors | Quality | Claude |
 
 ## Course build: Linux: Zero to Pro (owner, 19 Dec)
 
