@@ -137,10 +137,10 @@ export default async function AdminMockPackPage({ params }: { params: Promise<{ 
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-semibold">{pack.premium_enabled ? "Past buyers" : "Buyers"}</h2>
+        <h2 className="font-semibold">Buyers</h2>
         <p className="-mt-2 text-xs text-muted">
           {pack.premium_enabled
-            ? "Mock tests are included in Premium and no longer sold one by one. Learners who bought this pack earlier keep it for good."
+            ? "Mock tests are included in Premium; with \"Also sell on its own\" on, learners can also buy just this pack. Buyers keep it for good."
             : "Premium members can take every pack without buying, so they appear under attempts only."}
         </p>
         {pack.buyers.length === 0 ? (

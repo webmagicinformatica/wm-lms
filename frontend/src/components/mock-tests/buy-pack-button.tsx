@@ -10,7 +10,18 @@ const SLOW_MS = 30_000;
 
 /** Buys a mock-test pack: Razorpay checkout, then the page refreshes with
  * the exams unlocked. Every exit path leaves the button in a clear state. */
-export function BuyPackButton({ packId, label, description }: { packId: string; label: string; description: string }) {
+export function BuyPackButton({
+  packId,
+  label,
+  description,
+  variant = "primary",
+}: {
+  packId: string;
+  label: string;
+  description: string;
+  /** "secondary": an outline button under the Premium prompt (MT-02). */
+  variant?: "primary" | "secondary";
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +79,11 @@ export function BuyPackButton({ packId, label, description }: { packId: string; 
         onClick={handleClick}
         disabled={busy !== null}
         aria-busy={busy !== null}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-70"
+        className={`inline-flex w-full items-center justify-center rounded-xl px-5 font-semibold disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          variant === "secondary"
+            ? "min-h-11 border border-border bg-surface text-[15px] text-foreground hover:border-accent/50 hover:bg-accent/5"
+            : "min-h-12 bg-accent text-base text-accent-foreground hover:bg-accent-hover"
+        }`}
       >
         {busy ?? label}
       </button>

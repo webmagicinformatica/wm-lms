@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Buy one mock test alongside Premium, MT-01..03)
+
+- **Mock tests can be bought one at a time again, next to Premium.** Under **Get Premium** on a mock test page,
+  **Buy just this mock test · ₹199** unlocks that certification's full exams and every explanation for good (the
+  AI tutor and study plan stay Premium). The course and lesson "Practice for …" card links to it.
+- Every pack costs **₹199** (owner's decision). **Admin → Mock Tests** shows the price again while Premium is on,
+  with a **Sold alone** switch per pack.
+- Payment safety: confirming a payment now checks that it belongs to that order (course, mock-test and Premium
+  checkouts), and a repeat confirmation does nothing. Opening checkout twice for the same pack reuses the open order.
+
 ## 22 Dec 2026 (Next lesson from the video player, in full screen too, VP-01, PR #236)
 
 - **Go to the next lesson without leaving full screen.** The lesson video player has a **Next** button (top right of

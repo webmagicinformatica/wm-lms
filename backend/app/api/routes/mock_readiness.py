@@ -17,6 +17,7 @@ Placement:
 """
 
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -131,6 +132,10 @@ class ReadinessAttemptRead(BaseModel):
     premium_enabled: bool = False
     full_exam_count: int = 0
     first_exam_id: UUID | None = None
+    # MT-01: the pack can also be bought on its own (secondary to Premium).
+    sales_open: bool = False
+    price: Decimal | None = None
+    currency: str = "INR"
 
 
 class ReadinessAnswer(BaseModel):
@@ -189,6 +194,10 @@ class PracticeCard(BaseModel):
     question_count: int
     pass_percent: int
     premium_enabled: bool
+    # Sold on its own too (MT-01): the card adds "or buy just this mock test".
+    sales_open: bool = False
+    price: Decimal | None = None
+    currency: str = "INR"
     access: str | None = None
     latest_percent: int | None = None
     latest_label: str | None = None
@@ -333,6 +342,11 @@ async def _readiness_read(db: AsyncSession, attempt: MockReadinessAttempt, user:
     owner = user if attempt.user_id == user.id else await db.get(User, attempt.user_id)
     base.access = await pack_access(db, owner, pack.id)
     base.premium_enabled = bool((await get_site_features(db)).premium_enabled)
+    from app.api.routes.mock_tests import pack_on_sale
+
+    base.sales_open = pack_on_sale(pack, base.premium_enabled)
+    base.price = pack.price
+    base.currency = pack.currency
     base.full_exam_count = len(pack.exams)
     base.first_exam_id = pack.exams[0].id if pack.exams else None
     nxt = next_check_at(await _last_started(db, attempt.user_id, pack.id))
@@ -683,8 +697,9 @@ async def study_plan(
 
 
 async def _practice_card(db: AsyncSession, pack: MockTestPack, user: User | None) -> PracticeCard:
-    from app.api.routes.mock_tests import pack_access
+    from app.api.routes.mock_tests import pack_access, pack_on_sale
 
+    premium_on = bool((await get_site_features(db)).premium_enabled)
     card = PracticeCard(
         pack_id=pack.id,
         certification_slug=pack.certification.slug,
@@ -693,7 +708,10 @@ async def _practice_card(db: AsyncSession, pack: MockTestPack, user: User | None
         exam_count=len(pack.exams),
         question_count=sum(len(e.questions) for e in pack.exams),
         pass_percent=pack.pass_percent,
-        premium_enabled=bool((await get_site_features(db)).premium_enabled),
+        premium_enabled=premium_on,
+        sales_open=pack_on_sale(pack, premium_on),
+        price=pack.price,
+        currency=pack.currency,
     )
     if user is None:
         return card

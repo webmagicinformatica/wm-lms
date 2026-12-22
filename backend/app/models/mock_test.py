@@ -44,13 +44,15 @@ class MockTestPack(Base):
         ForeignKey("certifications.id", ondelete="CASCADE"), unique=True
     )
     exam_code: Mapped[str] = mapped_column(String(50))
-    price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=499)
+    price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=199)
     currency: Mapped[str] = mapped_column(String(3), default="INR")
     duration_minutes: Mapped[int] = mapped_column(Integer)
     pass_percent: Mapped[int] = mapped_column(Integer, default=72)
     # [{"name": str, "weight": int}] -- exam guide domains, for per-domain results.
     domains: Mapped[list[dict]] = mapped_column(JSON, default=list)
     is_published: Mapped[bool] = mapped_column(Boolean, default=False)
+    # MT-01: sold on its own (at `price`) also while Premium is on; Premium still includes it.
+    sold_separately: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     certification: Mapped["Certification"] = relationship()

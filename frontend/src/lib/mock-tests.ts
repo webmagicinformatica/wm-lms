@@ -86,7 +86,7 @@ export type MockPack = {
   access: MockAccess;
   /** Premium is on for the site: mock tests are part of Premium, not sold. */
   premium_enabled: boolean;
-  /** Packs are sold one by one (only while Premium is switched off). */
+  /** This pack can be bought on its own: while Premium is off, or (Premium on) when it's sold separately (MT-01). */
   sales_open: boolean;
   referral_credits: number;
   recent_attempts: MockAttemptSummary[];
@@ -198,10 +198,18 @@ export type MockReadinessAttempt = {
   premium_enabled: boolean;
   full_exam_count: number;
   first_exam_id: string | null;
+  /** MT-01: also sold on its own (a secondary link to the pack page's #buy). */
+  sales_open?: boolean;
+  price?: string | null;
+  currency?: string;
 };
 
 /** The "Practice for <exam>" card (course page, lesson Jobs tab, dashboard). */
 export type MockPracticeCard = {
+  /** Sold on its own too (MT-01): "or buy just this mock test for ₹199". */
+  sales_open?: boolean;
+  price?: string | null;
+  currency?: string;
   pack_id: string;
   certification_slug: string;
   certification_title: string;
@@ -228,6 +236,8 @@ export type MockPackAdmin = {
   question_count: number;
   buyers: number;
   premium_enabled: boolean;
+  /** Also sold on its own next to Premium (MT-01). */
+  sold_separately: boolean;
 };
 
 /** "7 Dec 2026" (India time), for retake dates. */

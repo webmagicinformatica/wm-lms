@@ -119,8 +119,10 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
   the readiness check, so practising first doesn't spoil it. Each page links to the other topics and to the free
   readiness check. No account needed.
 - **Full exams are included in Premium**: every full-length, timed exam for every certification, every
-  answer explained, results by domain and unlimited retakes. Packs are no longer sold one by one. If you
-  bought a pack before, you keep it for good.
+  answer explained, results by domain and unlimited retakes.
+- **Only need one exam?** Under **Get Premium** on a mock test page, **Buy just this mock test** (₹199, one-time)
+  unlocks that certification's full exams and every explanation for good. The AI tutor and study plan come with
+  Premium. If you bought a pack before, you keep it for good.
 - **AI tutor** (Premium): on your result, **Ask the AI tutor** under any question to hear why the right
   answer is right and what tripped you up. 30 questions a day; asking again about the same question is free.
 - **Study plan** (Premium): after every full exam, your domains from weakest to strongest, each with the

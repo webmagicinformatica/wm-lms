@@ -12,6 +12,7 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
   const [duration, setDuration] = useState(String(pack.duration_minutes));
   const [pass, setPass] = useState(String(pack.pass_percent));
   const [live, setLive] = useState(pack.is_published);
+  const [alone, setAlone] = useState(pack.sold_separately);
   const [status, setStatus] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -22,8 +23,9 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
         e.preventDefault();
         start(async () => {
           const r = await updatePackSettingsAction(pack.id, {
-            // While Premium is on the price is legacy (only used if Premium is switched off).
-            ...(pack.premium_enabled ? {} : { price: Number(price) }),
+            // A blank field keeps the saved price (Number("") would save ₹0).
+            ...(price.trim() === "" ? {} : { price: Number(price) }),
+            ...(pack.premium_enabled ? { sold_separately: alone } : {}),
             duration_minutes: Number(duration),
             pass_percent: Number(pass),
             is_published: live,
@@ -32,19 +34,10 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
         });
       }}
     >
-      {pack.premium_enabled ? (
-        <div className="flex flex-col gap-1 text-xs font-medium text-muted">
-          Access
-          <span className="rounded-md border border-accent/40 bg-accent/10 px-3 py-2 text-sm font-semibold text-foreground">
-            Included in Premium
-          </span>
-        </div>
-      ) : (
-        <label className="flex flex-col gap-1 text-xs font-medium text-muted">
-          Price (₹)
-          <input className={field} type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} />
-        </label>
-      )}
+      <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+        Price (₹)
+        <input className={field} type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} />
+      </label>
       <label className="flex flex-col gap-1 text-xs font-medium text-muted">
         Time per exam (min)
         <input className={field} type="number" min={1} value={duration} onChange={(e) => setDuration(e.target.value)} />
@@ -57,6 +50,15 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
         <input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} />
         Live on the site
       </label>
+      {pack.premium_enabled && (
+        <label className="col-span-2 flex items-center gap-2 text-sm sm:col-span-4">
+          <input type="checkbox" checked={alone} onChange={(e) => setAlone(e.target.checked)} />
+          Also sell on its own, next to Premium
+          {alone && Number(price) === 0 && price.trim() !== "" && (
+            <span className="text-xs text-warning">Not on sale at ₹0: set a price above 0.</span>
+          )}
+        </label>
+      )}
       <div className="col-span-2 flex items-center gap-3 sm:col-span-4">
         <button type="submit" disabled={pending} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-50">
           {pending ? "Saving…" : "Save settings"}
@@ -65,9 +67,10 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
       </div>
       {pack.premium_enabled && (
         <p className="col-span-2 text-xs text-muted sm:col-span-4">
-          Mock tests are part of Premium, so they aren&apos;t sold one by one. Everyone signed in gets the free
-          15-question readiness check. If Premium is switched off in Site features, the pack is sold again at its old
-          price.
+          Every pack is included in Premium. With &quot;Also sell on its own&quot; ticked and a price above 0, learners
+          can also buy just this pack (all exams and explanations, for good; the AI tutor and study plan stay
+          Premium). Everyone signed in gets the free 15-question readiness check. If Premium is switched off in Site
+          features, every pack is sold at its price.
         </p>
       )}
     </form>

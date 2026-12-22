@@ -19,7 +19,7 @@ export default async function AdminMockTestsPage() {
         <p className="text-sm text-muted">
           Timed practice exams per certification: {packs.length} pack{packs.length === 1 ? "" : "s"}, {questions} questions.
           {premium
-            ? " Every pack is included in Premium; signed-in learners also get a free 15-question readiness check per pack. Learners who bought a pack before keep it."
+            ? " Every pack is included in Premium; signed-in learners also get a free 15-question readiness check per pack. A pack switched to \"Sold alone\" can also be bought on its own at its price (Premium stays the main offer). Buyers keep their pack for good."
             : " Sold per certification while Premium is switched off; Premium members get every pack."}{" "}
           Open a pack to see and edit its questions, attempts and buyers.
         </p>
@@ -34,8 +34,9 @@ export default async function AdminMockTestsPage() {
                 <th className="px-4 py-3">Certification</th>
                 <th className="px-4 py-3">Exams</th>
                 <th className="px-4 py-3">Questions</th>
-                <th className="px-4 py-3">{premium ? "Past buyers" : "Buyers"}</th>
-                <th className="px-4 py-3">{premium ? "Access" : "Price (₹)"}</th>
+                <th className="px-4 py-3">Buyers</th>
+                <th className="px-4 py-3">Price (₹)</th>
+                {premium && <th className="px-4 py-3">Sold alone</th>}
                 <th className="px-4 py-3">Live</th>
               </tr>
             </thead>

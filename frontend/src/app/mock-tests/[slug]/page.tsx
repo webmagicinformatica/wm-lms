@@ -58,6 +58,14 @@ function defaultFaqs(pack: MockPack, perExam: number): { question: string; answe
           question: "What do I get with the full mock tests?",
           answer: `All ${pack.exams.length} full-length ${pack.exam_code} exams (${perExam} questions, ${pack.duration_minutes} minutes each), every answer explained with documentation links, results by domain and unlimited retakes.`,
         },
+    ...(premium && pack.sales_open
+      ? [
+          {
+            question: `Can I buy just the ${pack.exam_code} mock tests?`,
+            answer: `Yes. Buy just this mock test for ${formatMoney(pack.price, pack.currency)}, one-time: all ${pack.exams.length} full exams with every answer explained, yours for good. The AI tutor and study plan come with Premium.`,
+          },
+        ]
+      : []),
     {
       question: "Are these real exam questions?",
       answer:
@@ -186,6 +194,31 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
             Get Premium{premium?.monthly_price ? ` · ${rupees(premium.monthly_price)} / 30 days` : ""}
           </Link>
         )}
+        {learner && pack.sales_open && (
+          // MT-02: one pack on its own, under Premium (the same card: one upgrade prompt per page).
+          <div data-buy-alone="" className="flex flex-col gap-2 border-t border-border pt-3">
+            <p className="text-sm font-semibold text-foreground">Only need {pack.exam_code}?</p>
+            {session ? (
+              <BuyPackButton
+                packId={pack.id}
+                variant="secondary"
+                label={`Buy just this mock test · ${formatMoney(pack.price, pack.currency)}`}
+                description={`${pack.exam_code} mock tests`}
+              />
+            ) : (
+              <Link
+                href={loginHref(`/mock-tests/${slug}#buy`)}
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-surface px-5 text-[15px] font-semibold text-foreground hover:border-accent/50 hover:bg-accent/5"
+              >
+                Buy just this mock test · {formatMoney(pack.price, pack.currency)}
+              </Link>
+            )}
+            <p className="text-xs text-muted">
+              One-time payment, yours for good: all {pack.exams.length} exams with every answer explained. The AI tutor
+              and study plan come with Premium.
+            </p>
+          </div>
+        )}
       </div>
     );
   } else {
@@ -298,7 +331,9 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
             </header>
 
             {/* Phones: the action panel right under the title (the sidebar is desktop only). */}
-            <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 lg:hidden">{panel}</div>
+            {/* #buy: the course card's "buy just this mock test" link lands here on phones; on wide screens the
+                same panel is the sticky sidebar, already in view. */}
+            <div id="buy" className="flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-border bg-surface p-4 lg:hidden">{panel}</div>
 
             {/* How it works: learn, get certified, get hired. */}
             <section className="flex flex-col gap-3">

@@ -9,8 +9,8 @@ Public:   GET  /api/mock-tests                     published packs
                                                     with answers (P6-05; not in the readiness set
                                                     or the samples)
 Learner:  POST /api/mock-tests/{pack_id}/order      buy (Razorpay; verify via /api/orders/{id}/verify).
-                                                    Only while Premium is switched off: with Premium on,
-                                                    mock tests are part of Premium and this answers 409.
+                                                    With Premium on, only packs sold on their own
+                                                    (sold_separately, price > 0; MT-01); otherwise 409.
                                                     Past buyers keep access.
           POST /api/mock-tests/{pack_id}/redeem-credit  unlock with a referral credit (not a sale, so it
                                                     works with Premium on too)
@@ -178,8 +178,9 @@ class PackRead(BaseModel):
     # How a signed-in learner has the full exams: "admin", "premium" or
     # "purchased" (a pack bought before mock tests joined Premium); None = no access.
     access: str | None = None
-    # Premium switched on for the site: mock tests are part of Premium and
-    # aren't sold one by one (sales_open False). Off: the old paid pack flow.
+    # Premium switched on for the site: mock tests are part of Premium. The pack
+    # is also for sale on its own (sales_open) when Premium is off, or when it's
+    # sold separately at a price above 0 (MT-01).
     premium_enabled: bool = False
     sales_open: bool = False
     # Free packs this learner can unlock from referrals (signed-in only,
@@ -262,10 +263,12 @@ class PackAdminRead(BaseModel):
     question_count: int
     buyers: int
     premium_enabled: bool = False
+    sold_separately: bool = True
 
 
 class PackAdminUpdate(BaseModel):
     price: Decimal | None = Field(default=None, ge=0)
+    sold_separately: bool | None = None
     is_published: bool | None = None
     duration_minutes: int | None = Field(default=None, ge=1)
     pass_percent: int | None = Field(default=None, ge=1, le=100)
@@ -304,13 +307,21 @@ async def user_owns_pack(db: AsyncSession, user: User | None, pack_id: UUID) -> 
 
 
 PREMIUM_ONLY = (
-    "Mock tests are now included in Premium and are no longer sold one by one. "
+    "This mock test is included in Premium and isn't sold on its own. "
     "Get Premium to unlock every mock test."
 )
 
 
-async def _refuse_sale_if_premium(db: AsyncSession) -> None:
-    if (await get_site_features(db)).premium_enabled:
+def pack_on_sale(pack: MockTestPack, premium_enabled: bool) -> bool:
+    """Whether the pack can be bought on its own: always while Premium is off
+    (the old flow); with Premium on, when it's sold separately at a price (MT-01)."""
+    if not premium_enabled:
+        return True
+    return bool(pack.sold_separately) and pack.price > 0
+
+
+async def _refuse_sale_unless_on_sale(db: AsyncSession, pack: MockTestPack) -> None:
+    if not pack_on_sale(pack, bool((await get_site_features(db)).premium_enabled)):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=PREMIUM_ONLY)
 
 
@@ -501,7 +512,7 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None, *,
         owned=owned,
         access=access,
         premium_enabled=premium_enabled,
-        sales_open=not premium_enabled,
+        sales_open=pack_on_sale(pack, premium_enabled),
         referral_credits=credits,
         match_terms=_match_terms(pack),
         recent_attempts=[
@@ -639,9 +650,35 @@ async def order_pack(
     pack = await db.get(MockTestPack, pack_id)
     if pack is None or not pack.is_published:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
-    await _refuse_sale_if_premium(db)
+    await _refuse_sale_unless_on_sale(db, pack)
     if await user_owns_pack(db, user, pack.id):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="You already have these mock tests")
+
+    # Two tabs or a retry shouldn't create a second charge: hand back the learner's open
+    # Razorpay order for this pack (same price, under 30 minutes old) instead of a new one.
+    pending = await db.scalar(
+        select(RazorpayPayment)
+        .join(Order, RazorpayPayment.order_id == Order.id)
+        .where(
+            Order.user_id == user.id,
+            Order.mock_test_pack_id == pack.id,
+            Order.status == OrderStatus.CREATED,
+            Order.amount == pack.price,
+            Order.created_at > _now() - timedelta(minutes=30),
+        )
+        .order_by(Order.created_at.desc())
+        .limit(1)
+    )
+    if pending is not None and pack.price > 0:
+        order = await db.get(Order, pending.order_id)
+        return OrderCreateResponse(
+            status="pending",
+            order_id=order.id,
+            amount=order.amount,
+            currency=order.currency,
+            razorpay_order_id=pending.razorpay_order_id,
+            razorpay_key_id=get_settings().razorpay_key_id,
+        )
 
     if pack.price == 0:
         order = Order(
@@ -717,11 +754,13 @@ async def start_attempt(
     if exam is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exam not found")
     if not await user_owns_pack(db, user, exam.pack_id):
-        detail = (
-            "Full mock exams are part of Premium. Get Premium to start this exam."
-            if (await get_site_features(db)).premium_enabled
-            else "Buy the mock tests to start this exam"
-        )
+        premium_on = bool((await get_site_features(db)).premium_enabled)
+        if not premium_on:
+            detail = "Buy the mock tests to start this exam"
+        elif pack_on_sale(exam.pack, premium_on):
+            detail = "Full mock exams are part of Premium. Get Premium, or buy just this mock test, to start this exam."
+        else:
+            detail = "Full mock exams are part of Premium. Get Premium to start this exam."
         raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail=detail)
 
     running = await db.scalar(
@@ -844,6 +883,7 @@ async def admin_list_packs(
                 question_count=sum(len(e.questions) for e in p.exams),
                 buyers=buyers.get(p.id, 0),
                 premium_enabled=premium_enabled,
+                sold_separately=bool(p.sold_separately),
             )
             for p in packs
         ],
@@ -953,6 +993,8 @@ async def admin_pack_detail(
         "certification_slug": pack.certification.slug,
         "exam_code": pack.exam_code,
         "price": pack.price,
+        "currency": pack.currency,
+        "sold_separately": bool(pack.sold_separately),
         "premium_enabled": bool((await get_site_features(db)).premium_enabled),
         "duration_minutes": pack.duration_minutes,
         "pass_percent": pack.pass_percent,
