@@ -2,6 +2,11 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Website review, P9-05)
+
+- Review of the live site with what to fix, cut and polish: `docs/reviews/2026-12-22-site-review.md` (owner picks
+  what gets built).
+
 ## 22 Dec 2026 (Buy one mock test alongside Premium, MT-01..03, PR #255)
 
 - **Mock tests can be bought one at a time again, next to Premium.** Under **Get Premium** on a mock test page,
