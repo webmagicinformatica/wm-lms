@@ -24,6 +24,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
     added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
 - **Course builds, wave 2 (owner, 22 Dec): one session per course, end to end to published:** CB4 LFCS (`lfcs-exam-prep`), CB5 AWS Security Specialty (`aws-certified-security-specialty-exam-prep`), CB6 Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`), CB7 Prometheus PCA (`prometheus-certified-associate-pca-exam-prep`), CB8 GitHub Administration GH-100 (`github-administration-gh-100-exam-prep`): the next five in `curriculum-resume.md`. Each session adds its own CBn-xx rows. Renders are dispatched by hand as soon as jobs are in; published at ₹99–149 by size once every lesson has its video.
+- **Decision (owner, 22 Dec): no Anthropic API key for course writing.** Waves 2 and 3 (CB4–CB13) are written by the Claude Code sessions themselves, as CB1 was (lessons, scripts, labs, quizzes, mock tests); the paid Curriculum workflow and `mock` stage are not run. No API run had started when this was decided.
 - **Course builds, wave 3 (owner, 22 Dec: "more courses"):** CB9 Certified Argo Project Associate (`capa-argo-exam-prep`), CB10 HashiCorp Vault Associate (`hashicorp-vault-associate-exam-prep`), CB11 Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`), CB12 AI Automation With n8n (`ai-automation-with-n8n`), CB13 AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`): the next five in `curriculum-resume.md`, same rules as wave 2.
 - **Course build: AWS Certified AI Practitioner (AIF-C01) (22 Dec, its own session):** rows CB3-xx. Planned (BLUEPRINT v32), being written by the API; Coming soon until every video is in and the owner prices it.
 - **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Written by the API (US$11.52), reviewed, imported, all 53 videos attached and **published at ₹149 on 22 Dec**.
@@ -214,23 +215,75 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 
 ## Course build: AWS Certified Security – Specialty (SCS-C03) (owner, 22 Dec)
 
-`aws-certified-security-specialty-exam-prep`, row 3 of `curriculum-resume.md` ("new course"), written with the Claude
-API (plan: BLUEPRINT "Course build: AWS Certified Security – Specialty"). Content lives in `wm-content`; this repo gets
+`aws-certified-security-specialty-exam-prep`, row 3 of `curriculum-resume.md` ("new course"), written in Claude sessions (owner: no API keys) (plan: BLUEPRINT v39). Content lives in `wm-content`; this repo gets
 docs, the tracker and the mock-test pack. Its own session (CB5).
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| CB5-00 | done | Decisions (owner, 22 Dec, from the parent session): written by the API through the wm-content Curriculum workflow (stop above US$20 a run); English only; reuse shared lessons; mock-test pack; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
-| CB5-01 | in_progress | Exam research: official SCS-C03 guide (v1.0, 26 Mar 2026) and certification page read 22 Dec, transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
-| CB5-02 | in_progress | Plan (BLUEPRINT): sections by domain, reused and new shared lessons, labs in the learner's own AWS account with cost notes and clean-up, quizzes; outline script `generator/inputs/outlines/<slug>.py`. The live site has no course with this slug (new course) | Planning | Claude |
-| CB5-03 | todo | Paid API run (dry run estimate first) | Content | Claude |
+| CB5-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API key** (owner, 22 Dec: "use claude code usage"); English only; reuse shared lessons; mock-test pack; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB5-01 | done | Exam research: official SCS-C03 guide (v1.0, 26 Mar 2026; SCS-C03 replaced SCS-C02 on 2 Dec 2025) and certification page read 22 Dec: 6 domains 16/14/18/20/18/14%, 65 questions (50 scored), 170 min, pass 750/1000, US$300; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB5-02 | done | Plan (BLUEPRINT v39): 14 sections, 86 lessons (11 reused, 14 new shared `aws-iam.01-06`, `aws-ops.01-02`, `aws-security.01-04`, `aws-net.01`, `core-security.05`, 61 course-only), 22 labs in the learner's own AWS account with cost notes and clean-up, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py`. The site has no course with this slug: a new course | Planning | Claude |
+| CB5-03 | in_progress | Write 75 lessons (notes + English script), 14 quizzes and 22 lab guides with 8 parallel writing agents, saved through the generator's own checks (renderer `validate-jobs --strict`, style, quiz and lab checks) | Content | Claude |
 | CB5-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB5-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
 | CB5-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
 | CB5-07 | todo | Every video names this course or no course (P10-41): check `course_title` of every reused lesson's job; fix and re-render where needed | Quality | Claude |
-| CB5-08 | todo | Mock-test pack SCS-C03: two 65-question exams by domain weight, `mock` stage, independent accuracy review, certification created, course linked, `import_mock_tests` | Content | Claude |
+| CB5-08 | in_progress | Mock-test pack SCS-C03: two 65-question exams by domain weight (10/9/12/13/12/9), written in the session, independent accuracy review, certification created, course linked, `import_mock_tests` | Content | Claude |
 | CB5-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb5-aws-security-specialty.md` | Quality | Claude |
 | CB5-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
+
+`cloud-devops-interview-prep`, row 4 of `curriculum-resume.md` (new course), planned in BLUEPRINT v38 ("Course build:
+Cloud and DevOps Interview Prep"). Content lives in `wm-content`; this repo gets docs and the tracker only.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB6-00 | done | Decisions (owner, 22 Dec, from the parent session): one session per course, end to end; English only; not an exam course (no mock-test pack); renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video. **Change of plan (owner, 22 Dec): written in Claude sessions, not with the API key** (as CB1) | Decision | You |
+| CB6-01 | done | Plan (BLUEPRINT): 10 sections, 45 lessons (3 reused, 7 new shared `core-career.01-07`, 35 course-only), 18 labs in the learner's own GitHub account (`career-kit`, profile README, Pages site, `devops-portfolio-app` in Codespaces), 10 quizzes; outline script `generator/inputs/outlines/cloud-devops-interview-prep.py`. Free dry run: 70 items (would have been about US$16 with the API; not run) | Planning | Claude |
+| CB6-02 | in_progress | Write 42 lessons (notes + English script), 10 quizzes and 18 lab guides in session with parallel writing agents; generator checks through its own `check`/`save` code | Content | Claude |
+| CB6-03 | todo | Validate 0/0, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB6-04 | todo | Import: dry run on the wm-content PR (new course), merge; Coming soon | Content | Claude |
+| CB6-05 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders by hand until every lesson has its video | Content | Claude |
+| CB6-06 | todo | Every video names this course or no course (P10-41): reused `gh-platform.11` job names "GitHub Foundations (GH-900) Exam Prep" → set `""`, `rerender_video_lessons`, one `only` run; `core-exam.08` is CB3-07's; `core-ai-risk.07` already `""` | Quality | Claude |
+| CB6-07 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), report `testing/cb6-cloud-devops-interview-prep.md`, CHANGELOG | Quality | Claude |
+| CB6-08 | todo | Price ₹129 (45 lessons, medium) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+## Course build: Prometheus Certified Associate (PCA) Exam Prep (owner, 22 Dec)
+
+`prometheus-certified-associate-pca-exam-prep`, row 5 of `curriculum-resume.md` (new course), written in Claude
+sessions (owner: no API keys) (plan: BLUEPRINT v37). Content lives in `wm-content`; this repo gets docs, the tracker
+and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB7-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"; no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB7-01 | done | Exam research: official CNCF PCA curriculum and Linux Foundation pages read 22 Dec (5 domains: Observability Concepts 18%, Prometheus Fundamentals 20%, PromQL 28%, Instrumentation and Exporters 16%, Alerting & Dashboarding 18%; 60 multiple-choice questions, 90 min, 75% to pass, US$250 with one retake, valid 2 years; Prometheus 3.17 current); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB7-02 | done | Plan (BLUEPRINT v37): 12 sections, 61 lessons (6 reused `core-exam`, 47 new shared `core-obs.01-08`, `obs-prometheus.01-37`, `obs-grafana.01-02`, 8 course-only), 10 free Docker Compose labs (Codespace or own computer), 12 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 77 items (the API would have cost ≈US$9.59) | Planning | Claude |
+| CB7-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks by `tools/ingest_answers.py` | Content | Claude |
+| CB7-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB7-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB7-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB7-07 | todo | Mock-test pack PCA: two 60-question practice exams by domain weight (11/12/17/10/10), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB7-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb7-prometheus-pca.md`, CHANGELOG | Quality | Claude |
+| CB7-09 | todo | Price by size (61 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep (owner, 22 Dec)
+
+`google-cloud-professional-cloud-devops-engineer-exam-prep`, row 9 of `curriculum-resume.md` (new course), written
+in Claude sessions (owner: no API keys) (plan: BLUEPRINT v36). Content lives in `wm-content`; this repo gets docs,
+the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB11-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB11-01 | done | Exam research: the guide was replaced on 23 Nov 2026; the new guide read 22 Dec (5 sections 18/30/18/22/12%, agent and AI topics added), certification facts (2 h, 50–60 questions, US$200, EN/JA); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB11-02 | in_progress | Plan (BLUEPRINT v36): 14 sections, reused and new shared `gcp-*` lessons, ~18 labs in the learner's own project with clean-up, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py`; no course or certification on the site yet | Planning | Claude |
+| CB11-03 | todo | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes), checked by the generator's own checks offline | Content | Claude |
+| CB11-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB11-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB11-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB11-07 | todo | Mock-test pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB11-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb11-gcp-cloud-devops-engineer.md`, CHANGELOG | Quality | Claude |
+| CB11-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
