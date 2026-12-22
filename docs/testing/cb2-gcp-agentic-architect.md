@@ -105,3 +105,24 @@ Playwright ran logged out at desktop 1440×900 and iPhone 13:
 - **No free previews are ticked yet.** Suggested to the owner: the first lesson and the first lab.
 
 Screenshots: `cb2-live-{course,lesson,lab}-{desktop,phone}.png`.
+
+## Mock tests (22 Dec, CB2-11..14)
+
+The owner asked for a mock test for this exam, recommended on the course page.
+- **Pack:** two practice exams of 60 questions, split by the official section weights (8/10/20/13/9), with 10 "Choose two" questions in each.
+  - Written by the Claude API with the wm-content `mock` stage (wm-content #17), for **US$9.20** over two runs.
+  - The first run ($4.43) lost its finished parts to a bug in the new stage. Finished parts are now saved and never paid for twice, and the owner OK'd the second run.
+- **Checks:**
+  - The backend validator passes on all 9 packs.
+  - Two independent reviews found no wrong answer keys and no false facts. 7 near-duplicate questions were replaced, Exam 2 Q20 no longer relies on Skill Registry serving coding agents, and the references now point to current docs (all URLs fetched).
+  - The right answer is now the longest option in 15/50 and 9/50 single-answer questions, down from 34 and 37.
+  - A third agent re-checked the new questions: OK.
+- **Import:** `import_mock_tests` (run 51130643838) logged "NEW pack". `certification_fill_empty` filled the certification's empty description, official URL, duration, questions, fee and delivery.
+- **Live check, logged out, desktop 1440×900 and iPhone 13:**
+  - The course page shows the "Practice for Agentic Architect" card with "Take the free readiness check" and "See the mock tests".
+  - `/mock-tests/google-cloud-professional-agentic-architect` shows 2 exams, 120 questions, 120 min per exam, the five domains with weights, "Included in Premium" and sample questions.
+  - No horizontal scroll and no console errors.
+  - The lesson page's card (Jobs tab) needs a login and was not checked.
+- **Open for the owner:** Google publishes no pass mark, but the pack page shows the site's default practice target as "72% pass mark". It can be changed in Admin → Mock Tests.
+
+Screenshots: `cb2-mock-pack-{desktop,phone}.png`, `cb2-mock-card-{desktop,phone}.png`.
