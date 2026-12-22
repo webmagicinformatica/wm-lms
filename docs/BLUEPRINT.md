@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 36** · 22 Dec 2026
+**Version 38** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,7 +797,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`) · improved before building (v36)
+### Course build: Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`) · improved before building (v38)
 
 Owner (22 Dec, from the parent session): build row 4 of `docs/curriculum-resume.md` end to end to published, one
 session per course. Tracker: "Course build: Cloud and DevOps Interview Prep" (CB6-xx).
@@ -828,6 +828,84 @@ session per course. Tracker: "Course build: Cloud and DevOps Interview Prep" (CB
     answer the generator's own prompts (from the free dry run) and save through its own check and save code, so
     validate, check, build-bundle, the import and "Sync to renderer" work unchanged; two different agents review.
   - **English only; published at ₹129** (45 lessons, medium) once every lesson has its video and the live checks pass.
+### Course build: Prometheus Certified Associate (PCA) (`prometheus-certified-associate-pca-exam-prep`) · improved before building (v37)
+
+Owner (22 Dec, wave 2): build row 5 of `docs/curriculum-resume.md` end to end and publish it. Then (22 Dec, same day):
+"no dont use keys for it / use claude code usage": the content is written in the session, not by the paid API.
+Tracker: "Course build: Prometheus Certified Associate (PCA) Exam Prep" (CB7-xx).
+
+- **What was planned before:** the catalog plan said "new course, reuses core-obs, obs-prometheus, obs-grafana,
+  core-exam, ~6 new lessons". Only `core-exam` exists; `core-obs` is planned in `library.json` but unwritten, and
+  there is no `obs-prometheus` or `obs-grafana` module yet. The course doesn't exist on the site.
+- **Exam research:** the CNCF curriculum (PCA_Curriculum.pdf), the Linux Foundation and CNCF certification pages and
+  the LF multiple-choice exam FAQ were read on 22 Dec and transcribed to wm-content `generator/inputs/exam-guides/`:
+  Observability Concepts 18%, Prometheus Fundamentals 20%, PromQL 28%, Instrumentation and Exporters 16%, Alerting &
+  Dashboarding 18%; 60 multiple-choice questions, 90 minutes, 75% to pass, US$250 with one retake, valid 2 years.
+  The curriculum names no Prometheus version; 3.17 is current, so lessons teach Prometheus 3 and flag 2.x differences.
+- **Improved:**
+  - **Follows the curriculum.** 12 sections: start here; observability concepts; Prometheus fundamentals in two;
+    PromQL in three (it is 28%), with a query drill; instrumentation and exporters; alerting and Alertmanager;
+    Grafana dashboards and SLOs; Kubernetes and what changed in Prometheus 3; final reviews, traps and exam day.
+  - **Builds the shared observability library** the Observability course (row 49) and others will reuse: 47 new
+    shared lessons (`core-obs.01-08`, `obs-prometheus.01-37`, `obs-grafana.01-02`), written course-neutral with
+    `course_title: ""` videos; 6 `core-exam` lessons reused; 8 course-only lessons (exam overview, lab setup, query
+    drill, Prometheus 3 changes, three rapid reviews, traps). 61 lessons in all, so ₹149 by the size rule.
+  - **Labs that cost nothing.** 10 labs build one `pca-lab/` Docker Compose stack, in a GitHub Codespace or on the
+    learner's computer: Prometheus 3.17, two node exporters, Grafana 13, an instrumented Python app, blackbox
+    exporter, Pushgateway and Alertmanager; file-based discovery and relabeling, recording and alerting rules,
+    SLO burn-rate alerts and a dashboard. Images are pinned; every lab checks with `promtool` or `amtool`.
+  - **Written in the session, in the generator's formats.** The generator's dry run (free) writes the exact prompts
+    the API would get (77 items; the API would have cost ≈US$9.59). Agents answer them, and a new
+    `tools/ingest_answers.py` runs each answer through the generator's own checks (renderer `validate-jobs --strict`,
+    style, quiz and lab checks) and save code, so the files, the import and "Sync to renderer" are unchanged.
+    Different agents review the content, split by sections.
+  - **Mock tests:** two 60-question practice exams, as long as the real one, split by weight 11/12/17/10/10, written
+    in the session, reviewed independently; the pack creates the certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
+
+### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v36)
+
+Owner (22 Dec, wave 3): build row 9 of `docs/curriculum-resume.md` end to end to published, in its own session.
+Tracker: "Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep" (CB11-xx). The model is CB2
+(v30) and CB1 (v26).
+
+- **What was planned before:** the catalog plan said "new course, reuses gcp-*, core-obs, core-cicd, core-iac,
+  k8s-*, core-exam, ~14 new lessons". The site has **no course and no certification** with these slugs (checked
+  22 Dec), so the import creates the course as Coming soon and the mock-test import creates the certification.
+- **Exam research:** Google replaced the exam guide on **23 Nov 2026**. The new guide (read 22 Dec) is transcribed to
+  wm-content `generator/inputs/exam-guides/<slug>.md`: five sections, foundational infrastructure and governance
+  ~18%, CI/CD pipelines ~30%, SRE ~18%, observability and troubleshooting ~22%, performance and cost ~12%. New in
+  this version: agents everywhere (GKE Agent Sandbox, MCP servers, Antigravity, Gemini Cloud Assist, telemetry from
+  ADK and Agent Platform, Provisioned Throughput, token consumption), Application Design Center, Network
+  Connectivity Center, Flux, serverless environments, short-lived credentials and feedback loops. Exam facts
+  (certification page): 2 hours, 50–60 multiple-choice and multiple-select questions, US$200 plus tax, English and
+  Japanese, online or onsite.
+- **Improved:**
+  - **Written in Claude sessions, not with the API** (owner, 22 Dec: "use Claude Code usage", replacing the
+    API plan): as CB1, subagents write each section's notes, English video scripts, labs and quiz in the files the
+    generator produces, and other subagents review them. The generator's own checks run on every file (the
+    renderer's `validate-jobs --strict`, style, quiz and lab checks) through a small offline ingest step, so
+    validate, check, build-bundle, the import and "Sync to renderer" work unchanged. No Anthropic API spend.
+  - **Follows the new guide, not the old plan.** 14 sections in guide order (D1 in four, D2 in three, D3 in two,
+    D4 in three, D5 in one, then exam strategy and a two-part review), every lesson tagged with its sections.
+  - **Reuse first, and shared Google Cloud lessons for the courses that follow** (ACE, Cloud Architect, Google
+    Cloud Foundation): reused as written `core-exam.02/.04/.06/.07`, `core-iac.06`, `core-cicd.03/.05/.06`; new
+    shared lessons in the planned `gcp-start`, `gcp-iam`, `gcp-ops` and `gcp-security` modules; the rest course-only.
+    `core-obs` is left to the Prometheus course (CB7) building at the same time, so two sessions never write the
+    same key.
+  - **Labs that cost cents.** About 18 short labs in the learner's own project (`devops-lab-<initials>`,
+    `us-central1`) with a budget alert and clean-up, building one small service `hello-devops` along the way:
+    Terraform with remote state, Cloud Build to Artifact Registry, Cloud Deploy to Cloud Run with an approval, a
+    canary and a rollback, Secret Manager, Artifact Analysis, an SLO with a burn-rate alert, autoscaling, log sinks,
+    log-based metrics, uptime checks, dashboards, alerts and Cloud Trace. No GKE cluster is left running; the last lab
+    deletes everything.
+  - **English only**, as for CB2 and CB3.
+  - **Mock tests:** two 50-question practice exams split by the section weights (9/15/9/11/6), written in the
+    session in the `mock` stage's file format, reviewed independently for accuracy, `link_courses` to this course,
+    imported with `import_mock_tests` (creates the certification).
+  - **Every video names this course or no course** (P10-41/42): reused lessons' renderer jobs are checked.
+  - **Publishing is authorised** once every lesson has its video and the live checks pass: price by size in the
+    ₹50–150 band (₹149 over ~50 lessons).
 
 ### Course build: AWS Certified AI Practitioner (AIF-C01) (`aws-certified-ai-practitioner-exam-prep`) · improved before building (v32)
 
@@ -1030,10 +1108,12 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **Google Cloud Professional Cloud DevOps Engineer is written in Claude sessions, not with the API** (owner: "no don't use keys for it, use Claude Code usage"): subagents write and review it in the generator's file formats, mock-test pack included; English only; published by size at ₹99–149 once every lesson has its video (CB11-00). |
 | 22 Dec | **No video names a course** (owner, after a GCP Agentic Architect lesson played a GH-200 video): one lesson's video plays in every course that lists it, and the lesson page shows the course. Every video drops the course line on its title card and closes with "See you in the next lesson"; the renderer ignores `course_title`. All existing videos (554 English, 80 Hindi) are re-rendered, the GCP Agentic Architect course first (P10-41, P10-43). Before any course is published, every reused lesson's video is checked (P10-42). |
 | 22 Dec | **AWS Certified AI Practitioner (AIF-C01) is written by the Claude API** from the wm-content Curriculum workflow (as CB2), **English only**, with a mock-test pack also written by the API; price and publish stay with the owner (CB3-00). |
 | 22 Dec | **Google Cloud Professional Agentic Architect is written by the Claude API from the GitHub Actions Curriculum workflow in wm-content**, with the key as the wm-content Actions secret `ANTHROPIC_API_KEY` (cloud sessions can't hold an Anthropic key as a network secret). **No Hindi for this course** (owner: "I don't want Hindi"). |
 | 22 Dec | **Google Cloud Professional Agentic Architect Exam Prep: ₹149, published once every lesson had its video** (owner: "once lesson attached to the course, you can publish it with the price you're recommending"); the top of the ₹50–150 range for its size (53 lessons). |
+| 22 Dec | **Course writing uses Claude Code sessions, not the Anthropic API key** (owner: "no dont use keys for it, use claude code usage"): waves 2 and 3 (CB4–CB13) are written in their own sessions as CB1 was, in the generator's file formats; the paid Curriculum workflow and `mock` stage are not run for them. |
 | 20 Dec | **Publish every course whose lessons all have videos; lab videos follow over time** (owner): the written lab guides are enough to launch, which replaces "Coming soon until the labs are recorded" (Y-33). The 8 qualifying courses (Linux, Git, CI/CD, DevSecOps, GH-200, GH-500, GH-300, GH-900) are published with the launch email. **Course prices sit in the ₹50–150 range, by size:** ₹99 Linux, GH-500, GH-300, GH-900; ₹129 Git, CI/CD, GH-200; ₹149 DevSecOps; live Azure Foundation ₹75 → ₹129 and AI at Work ₹49 → ₹59 (Docker, AWS Foundation, AI for Beginners and AI Builder unchanged). |
 | 20 Dec | **The 145 two-video shared-lesson copies stay as they are** (Y-35): each course keeps its own copy and video; only copies without a second video are merged (P10-12). |
 | 19 Dec | **Published courses update from wm-content by "safe auto-update"**: the content token also updates Published courses (Azure Foundation included), in place only: no `replace`, nothing removed, learner records untouched; removals from a live course are a manual admin job. Draft and archived courses stay refused. |
