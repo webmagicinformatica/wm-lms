@@ -194,8 +194,8 @@ Plan: BLUEPRINT v35.
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| VP-01 | done | "Next" control in the player (control bar / phone centre row, Shift+N), "Up next" card in the last 15 s and at the end, locked state, hidden on the last item; full screen kept across the move where the browser allows, "Continue in full screen" otherwise; iPhone: leave native full screen at the end, Media Session next track | Frontend | Claude |
-| VP-02 | done | Tests (desktop + phone screenshots, no horizontal scroll), report `testing/vp-next-lesson-fullscreen.md`, independent review, CHANGELOG, learner guide | Docs + QA | Claude |
+| VP-01 | done | "Next" control in the player (control bar / phone centre row, Shift+N), "Up next" card in the last 15 s and at the end, locked state, hidden on the last item; full screen kept across the move where the browser allows, "Continue in full screen" otherwise; iPhone: leave native full screen at the end, Media Session next track | Frontend | Claude (#236) |
+| VP-02 | done | Tests (desktop + phone screenshots, no horizontal scroll), report `testing/vp-next-lesson-fullscreen.md`, independent review, CHANGELOG, learner guide | Docs + QA | Claude (#236) |
 
 ## SEO: course pages (owner brief, 22 Dec)
 

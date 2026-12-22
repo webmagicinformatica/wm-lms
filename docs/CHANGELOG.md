@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 22 Dec 2026 (Next lesson from the video player, in full screen too, VP-01)
+## 22 Dec 2026 (Next lesson from the video player, in full screen too, VP-01, PR #236)
 
 - **Go to the next lesson without leaving full screen.** The lesson video player has a **Next** button (top right of
   the video on phones) and **Shift + N**. In a video's last 15 seconds and at the end, an **Up next** card names the
