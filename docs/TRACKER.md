@@ -23,7 +23,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
     added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
-- **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Planned from the official guide; the Curriculum workflow (P10-09) writes it once the API key is in wm-content (Y-29).
+- **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Written by the API (US$11.52), reviewed, imported as Coming soon on 22 Dec; videos rendering (CB2-07); price and publish wait on Y-37.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
   (wm-content #5, #6), still Coming soon. Left: videos, queued 20 Dec and rendering (CB1-09), and the owner's publish (CB1-10).
 - **Video pipeline + own player (8d/8e, 13 Dec):**
@@ -55,7 +55,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|
 | Y-37 | **Price and publish Google Cloud Professional Agentic Architect** (CB2-10) once its videos are attached: a price in the ₹50–150 range by size (decision of 20 Dec; 53 lessons, so the top of the range, e.g. ₹149), then publish. Claude keeps it Coming soon until you say so | Admin or tell Claude |
 | Y-36 | **Free disk space on the production VM** (CB1-14): the 29 GB disk is full (253 MB free), so deploys can't restart the site; the last fixes (#219) are built but not live. About 19 GB is in the login user's home folder: `dabeer-ai-course` 7.2 GB, `.local` 2.3 GB, `.vscode-server` 1.7 GB, `venv` 1.6 GB, `linkedin` 1.6 GB, `.cache` 1.5 GB, `azlabs` 0.9 GB; plus `/tmp/claude-1000` 1 GB and the system journal 1 GB. Move or delete what you don't need there (or grow the disk in the Azure portal), then tell Claude to re-deploy. Claude won't delete your files | VM (SSH) or Azure portal |
-| Y-29 | **Claude API key for course writing** (P10-09, CB2-04; owner chose this on 22 Dec): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Then tell Claude it is done | Anthropic console + GitHub |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
@@ -194,11 +193,11 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | CB2-01 | done | Exam research: official guide read (5 sections, ~13/17/33/22/15%, tool list; two-part exam with hands-on labs), transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
 | CB2-02 | done | Plan (BLUEPRINT v30): 10 sections, 53 lessons (7 reused, 7 new shared, 39 course-only), 17 short labs in the learner's own project with clean-up, 10 quizzes; outline script `generator/inputs/outlines/<slug>.py`; old LMS outline is an empty Coming-soon shell | Planning | Claude |
 | CB2-03 | done | Generator: the exam guide in the writer's context, Curriculum workflow (P10-09), reviewed independently and the findings fixed (wm-content #12). Dry run in Actions works; the plan is on wm-content PR #13, whose import dry run adds 10 sections, 46 new and 7 shared lessons and 17 labs to the empty Coming-soon course, with nothing to replace | Content | Claude |
-| CB2-04 | blocked | Paid run of the API (dry run: 73 calls, about US$9–15 with the Batch API). A write run on 22 Dec stopped at once because the wm-content secret isn't set yet (nothing spent); waits on Y-29 | Content | Claude |
-| CB2-05 | todo | Validate (0 errors, `validate-jobs --strict`), `check`, independent review of the written content; fix findings | Quality | Claude |
-| CB2-06 | todo | Import: dry run (learner records), then the real import on merge | Content | Claude |
-| CB2-07 | todo | Sync to renderer (English only), claim the lessons, check the videos get attached | Content | Claude |
-| CB2-08 | todo | Live check of the course page on desktop and iPhone 13 (no horizontal scroll); report `testing/cb2-gcp-agentic-architect.md` | Quality | Claude |
+| CB2-04 | done | Paid run of the API: run 51043553430, 73 items ok, **US$11.52** (Batch API) | Content | Claude |
+| CB2-05 | done | Validate 0/0, `check` 0, two independent reviews (sections 1–5, 6–10); every finding fixed (lab chain names, region, retries, clean-up, quizzes); wm-content #13 | Quality | Claude |
+| CB2-06 | done | Import: dry run (empty shell, nothing to replace), merge import run 51049152631: 10 sections, 46 new + 7 shared lessons, 17 labs, 10 quizzes; Coming soon | Content | Claude |
+| CB2-07 | in_progress | Renderer sync (English only): wm-course-renderer #78 merged (46 jobs), 46 lessons claimed, daily run started 22 Dec; check the videos get attached over the next daily runs | Content | Claude |
+| CB2-08 | done | Live check desktop + iPhone 13: no horizontal scroll, no console errors; report `testing/cb2-gcp-agentic-architect.md` | Quality | Claude |
 | CB2-10 | blocked | Price and publish (Y-37) | Publishing | You |
 
 ## Course build: Linux: Zero to Pro (owner, 19 Dec)

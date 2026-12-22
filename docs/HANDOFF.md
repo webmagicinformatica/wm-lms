@@ -749,6 +749,15 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   - By hand (rare): `python -m app.scripts.import_course_outline <slug> --bundle=PATH [--dry-run] [--replace]`
     with a file built in wm-content (`python3 -m tools.curriculum build-bundle <slug>`). It's not in the
     "Run a course setup script" list any more: the files aren't in this repo.
+- **Writing a course with the Claude API** (P10-09, CB2, 22 Dec): wm-content Actions → **Curriculum** (`.github/workflows/curriculum.yml`),
+  inputs `course`, `stage` (`content`/`outline`/`check`), `mode` (`dry-run` first: it prints the calls and the cost;
+  then `write`), `batch` (Batch API, half price), `only`, `force`. The key is only the wm-content Actions secret
+  `ANTHROPIC_API_KEY`, set only in write mode. A write run commits to `curriculum/<slug>` and opens a PR (or adds to
+  an open one); the import dry run on that PR shows what the site gets. An exam course can carry the official guide,
+  transcribed, in `generator/inputs/exam-guides/<slug>.md`: the writer sees it in its cached context. A hand-planned
+  outline lives in `generator/inputs/outlines/<slug>.py`. Then: independent review → fix → merge (import) → the
+  renderer sync PR → merge it → claim the lessons (`claim_video_lessons <slug>`). First used for Google Cloud
+  Professional Agentic Architect: 73 items, US$11.52 (report `docs/testing/cb2-gcp-agentic-architect.md`).
 - **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.
