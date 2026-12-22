@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 44** · 22 Dec 2026
+**Version 45** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -1110,7 +1110,7 @@ Tracker: "Course build: Prometheus Certified Associate (PCA) Exam Prep" (CB7-xx)
     in the session, reviewed independently; the pack creates the certification and links the course.
   - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
 
-### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v44)
+### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v45)
 
 Owner (22 Dec, wave 3): build row 9 of `docs/curriculum-resume.md` end to end to published, in its own session.
 Tracker: "Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep" (CB11-xx). The model is CB2
