@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 194 | 11 | 16 | 23 |
+| 197 | 10 | 14 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -199,9 +199,9 @@ Plan: BLUEPRINT v47.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | MT-00 | done | Decision (owner, 22 Dec): sell single packs next to Premium at **₹199**, every published pack | Decision | You |
-| MT-01 | in_progress | Backend: `sold_separately` per pack (migration, prices to ₹199), sale rule in `order_pack`, `sales_open` on pack reads, admin read/update, 402 wording, importer default | Backend | Claude |
-| MT-02 | todo | Pack page "Buy just this mock test · ₹199" under Get Premium; course/lesson card secondary link; admin price field + "Sell on its own" | Frontend | Claude |
-| MT-03 | todo | Tests, screenshots, report `testing/mt-pack-purchase.md`, review, docs (mock-tests.md, guides, CHANGELOG) | Docs + QA | Claude |
+| MT-01 | done (#255) | Backend: `sold_separately` per pack (migration, prices to ₹199), sale rule in `order_pack`, `sales_open` on pack reads, admin read/update, 402 wording, importer default | Backend | Claude |
+| MT-02 | done (#255) | Pack page "Buy just this mock test · ₹199" under Get Premium; course/lesson card secondary link; admin price field + "Sell on its own" | Frontend | Claude |
+| MT-03 | done (#255) | Tests, screenshots, report `testing/mt-pack-purchase.md`, review, docs (mock-tests.md, guides, CHANGELOG) | Docs + QA | Claude |
 
 ## Video player: next lesson in full screen (owner, 22 Dec)
 

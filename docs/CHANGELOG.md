@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 22 Dec 2026 (Buy one mock test alongside Premium, MT-01..03)
+## 22 Dec 2026 (Buy one mock test alongside Premium, MT-01..03, PR #255)
 
 - **Mock tests can be bought one at a time again, next to Premium.** Under **Get Premium** on a mock test page,
   **Buy just this mock test · ₹199** unlocks that certification's full exams and every explanation for good (the
