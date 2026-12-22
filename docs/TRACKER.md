@@ -1,6 +1,6 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 10 · Content library, safer content, smoother videos and labs** (plan: BLUEPRINT v25; review `reviews/2026-12-19-lessons-and-labs.md`) · Updated 21 Dec 2026
+**Current: Phase 10 · Content library, safer content, smoother videos and labs** (plan: BLUEPRINT v25; review `reviews/2026-12-19-lessons-and-labs.md`) · Updated 22 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
@@ -23,6 +23,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
     added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
+- **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Planned from the official guide; the Curriculum workflow (P10-09) writes it once the API key is in wm-content (Y-29).
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
   (wm-content #5, #6), still Coming soon. Left: videos, queued 20 Dec and rendering (CB1-09), and the owner's publish (CB1-10).
 - **Video pipeline + own player (8d/8e, 13 Dec):**
@@ -52,8 +53,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-37 | **Price and publish Google Cloud Professional Agentic Architect** (CB2-10) once its videos are attached: a price in the ₹50–150 range by size (decision of 20 Dec; 53 lessons, so the top of the range, e.g. ₹149), then publish. Claude keeps it Coming soon until you say so | Admin or tell Claude |
 | Y-36 | **Free disk space on the production VM** (CB1-14): the 29 GB disk is full (253 MB free), so deploys can't restart the site; the last fixes (#219) are built but not live. About 19 GB is in the login user's home folder: `dabeer-ai-course` 7.2 GB, `.local` 2.3 GB, `.vscode-server` 1.7 GB, `venv` 1.6 GB, `linkedin` 1.6 GB, `.cache` 1.5 GB, `azlabs` 0.9 GB; plus `/tmp/claude-1000` 1 GB and the system journal 1 GB. Move or delete what you don't need there (or grow the disk in the Azure portal), then tell Claude to re-deploy. Claude won't delete your files | VM (SSH) or Azure portal |
-| Y-29 | **Claude API key for course writing** (P9-21; the generator moved to `wm-content`, P10-09): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
+| Y-29 | **Claude API key for course writing** (P10-09, CB2-04; owner chose this on 22 Dec): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Then tell Claude it is done | Anthropic console + GitHub |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
@@ -162,7 +164,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-10 | done | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude (wm-content #1) |
 | P10-11 | done | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter. Live 19 Dec: all 8 library courses (Azure Foundation included) import from wm-content; published ones in place only (#199); `curriculum/`, `tools/`, outlines and Azure data removed from wm-lms (#201) | Full stack | Claude (#194, #195, #199, #201; wm-content #2, #4) |
 | P10-08 | done | Decision (owner, 19 Dec): published courses update from `wm-content` by "safe auto-update" (add and edit only, never remove, learner records untouched); Azure Foundation too | Decision | You |
-| P10-09 | todo | Port the Curriculum workflow (the generator in GitHub Actions, removed from wm-lms in #201) to `wm-content`, writing into the library layout; it needs `ANTHROPIC_API_KEY` in wm-content (Y-29) | Content | Claude |
+| P10-09 | in_progress | Port the Curriculum workflow (the generator in GitHub Actions, removed from wm-lms in #201) to `wm-content`, writing into the library layout: run by hand, dry run by default, write commits what finished (also on failure) and opens a PR; exam guides go into the writer's context (wm-content #12). Needs `ANTHROPIC_API_KEY` in wm-content (Y-29) | Content | Claude |
 | P10-12 | done | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs). The importer shares by key and merges keyless copies (video kept; learner records block; published courses lose no rows); a shared lesson's length is the library's (15 overrides removed in wm-content); labs are per course, nothing to share | Backend | Claude (#202, #203; wm-content #7) |
 | P10-14 | done | Owner decision Y-35 (20 Dec): **leave the 145 shared lessons that have a video on both copies as they are**; each course keeps its own copy and video, nothing is merged or deleted. New shared lessons are one row (P10-12), so this doesn't grow | Decision | You |
 | P10-13 | done | 10e: `wm-content` → renderer script sync. Kept the renderer's layout (`jobs/<slug>/<nnn>-<lesson_id>.json` + `.hi.json`; BLUEPRINT v28 says why); wm-content `tools/renderer_sync.py` + workflow "Sync to renderer" (after each import on main or by hand) writes jobs only for lessons without their videos (`/ids` now says what each lesson has), one job per lesson id, holds kept, one renderer PR, never forced; renderer code runs in a job with no secrets. First run: Linux queued (renderer #42); re-runs make no PR. Report `testing/p10-13-renderer-sync.md`. Claims still by `claim_video_lessons` until P10-20 | Renderer + content | Claude (#207, #208, #209; wm-content #8, #9; renderer #42, #43) |
@@ -180,6 +182,24 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
+
+## Course build: Google Cloud Professional Agentic Architect (owner, 21 Dec)
+
+`google-cloud-professional-agentic-architect-exam-prep`, row 20 of `curriculum-resume.md`, written with the Claude
+API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs and the tracker only.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB2-00 | done | Decisions (owner, 22 Dec): written by the API from the wm-content Curriculum workflow with the Actions secret `ANTHROPIC_API_KEY`; the spend limit has room; **no Hindi** for this course | Decision | You |
+| CB2-01 | done | Exam research: official guide read (5 sections, ~13/17/33/22/15%, tool list; two-part exam with hands-on labs), transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB2-02 | in_progress | Plan (BLUEPRINT v30): 10 sections, 53 lessons (7 reused, 7 new shared, 39 course-only), 17 short labs in the learner's own project with clean-up, 10 quizzes; outline script `generator/inputs/outlines/<slug>.py`; old LMS outline is an empty Coming-soon shell | Planning | Claude |
+| CB2-03 | in_progress | Generator: the exam guide in the writer's context, Curriculum workflow (P10-09) (wm-content #12) | Content | Claude |
+| CB2-04 | blocked | Paid run of the API (dry run: 73 calls, about US$9–15 with the Batch API); waits on the Actions secret (Y-29) | Content | Claude |
+| CB2-05 | todo | Validate (0 errors, `validate-jobs --strict`), `check`, independent review of the written content; fix findings | Quality | Claude |
+| CB2-06 | todo | Import: dry run (learner records), then the real import on merge | Content | Claude |
+| CB2-07 | todo | Sync to renderer (English only), claim the lessons, check the videos get attached | Content | Claude |
+| CB2-08 | todo | Live check of the course page on desktop and iPhone 13 (no horizontal scroll); report `testing/cb2-gcp-agentic-architect.md` | Quality | Claude |
+| CB2-10 | blocked | Price and publish (Y-37) | Publishing | You |
 
 ## Course build: Linux: Zero to Pro (owner, 19 Dec)
 

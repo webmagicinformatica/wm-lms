@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 29** · 20 Dec 2026
+**Version 30** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,6 +797,38 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Google Cloud Professional Agentic Architect (`google-cloud-professional-agentic-architect-exam-prep`) · improved before building (v30)
+
+Owner (21 Dec): build row 20 of `docs/curriculum-resume.md` end to end, **written with the Anthropic API** (not by
+hand in a session). Tracker: "Course build: Google Cloud Professional Agentic Architect" (CB2-xx).
+
+- **What was planned before:** the catalog plan said "reuses ai-agents, ai-mcp, ai-eval, gcp-ai,
+  gcp-foundation-modules, core-exam" and flagged a doubt about the exam's name and guide. The LMS has a Coming-soon
+  shell with no sections, so nothing is replaced.
+- **Exam research:** the certification is real. The official English exam guide was read on 21 Dec and transcribed
+  into wm-content `generator/inputs/exam-guides/<slug>.md`. It has five sections: low-code agents ~13%, coding agents
+  ~17%, custom agents ~33%, evaluating and deploying ~22%, securing and governing ~15%, plus a tool list. The exam has
+  two parts: a proctored multiple-choice exam, then hands-on labs in Google Skills for those who pass it.
+- **Improved:**
+  - **The guide goes to the writer.** The generator now puts an exam-prep course's transcribed guide into the
+    cached course context and the outline prompt. Lessons use the guide's product names (many are new or renamed:
+    Agent Runtime, Agent Search, Workflow Builder, Agents CLI, Antigravity, Agent Gateway, Agent Identity, Agent
+    Registry), and lessons say "check the current documentation" where details may move.
+  - **Planned in the session, written by the API.** The outline (`generator/inputs/outlines/<slug>.py`) has 10
+    sections, 53 lessons, 17 short labs and 10 quizzes. Of the lessons, 7 reuse written library lessons, 7 are new
+    shared lessons (gcp-ai.01-05, core-ai-risk.04, core-exam.05) and 39 belong to this course only. Custom agents (33%)
+    spans three sections. The generator writes the notes, English video scripts, quizzes and lab guides.
+  - **The Curriculum workflow moves to wm-content (P10-09).** It is run by hand and is a dry run by default. In write
+    mode it commits whatever it finished, even when some items fail, so a limit or outage no longer throws away paid
+    work, and it opens a PR. The key is the wm-content Actions secret `ANTHROPIC_API_KEY` (owner, 22 Dec).
+  - **Labs that cost little.** Every lab runs in one lab project with a budget alert. Gemini Enterprise and CX
+    Agent Studio need paid editions, so the low-code labs use Agent Platform Studio and Agent Search, with clean-up.
+    Retrieval uses BigQuery vector search rather than a Vector Search endpoint, which bills while deployed. One
+    support-desk agent is built across the labs.
+  - **English only** (owner, 22 Dec: "I don't want Hindi"): no `video.hi.json` for this course.
+  - **Cost:** the dry run estimates 73 calls at about US$8.71 with the Batch API, so US$9–15 with retries.
+  - **Publishing and the price stay with the owner** (₹50–150 by size, decision of 20 Dec).
+
 ### Course build: Linux: Zero to Pro (`linux-for-beginners`) · improved before building (v26)
 
 Owner (19 Dec): "a new course with its content development e2e", in its own session, written by Claude (the API
@@ -832,6 +864,7 @@ Pro" (CB1-xx).
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **Google Cloud Professional Agentic Architect is written by the Claude API from the GitHub Actions Curriculum workflow in wm-content**, with the key as the wm-content Actions secret `ANTHROPIC_API_KEY` (cloud sessions can't hold an Anthropic key as a network secret). **No Hindi for this course** (owner: "I don't want Hindi"). |
 | 20 Dec | **Publish every course whose lessons all have videos; lab videos follow over time** (owner): the written lab guides are enough to launch, which replaces "Coming soon until the labs are recorded" (Y-33). The 8 qualifying courses (Linux, Git, CI/CD, DevSecOps, GH-200, GH-500, GH-300, GH-900) are published with the launch email. **Course prices sit in the ₹50–150 range, by size:** ₹99 Linux, GH-500, GH-300, GH-900; ₹129 Git, CI/CD, GH-200; ₹149 DevSecOps; live Azure Foundation ₹75 → ₹129 and AI at Work ₹49 → ₹59 (Docker, AWS Foundation, AI for Beginners and AI Builder unchanged). |
 | 20 Dec | **The 145 two-video shared-lesson copies stay as they are** (Y-35): each course keeps its own copy and video; only copies without a second video are merged (P10-12). |
 | 19 Dec | **Published courses update from wm-content by "safe auto-update"**: the content token also updates Published courses (Azure Foundation included), in place only: no `replace`, nothing removed, learner records untouched; removals from a live course are a manual admin job. Draft and archived courses stay refused. |
