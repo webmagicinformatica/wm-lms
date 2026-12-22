@@ -2,6 +2,13 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (New course content: Google Cloud Professional Agentic Architect Exam Prep, CB2)
+
+- **The Google Cloud Professional Agentic Architect Exam Prep course page now shows its full curriculum**:
+  10 sections that follow the official exam domains, 53 lessons, 17 short labs in your own Google Cloud project
+  (each with clean-up steps) and 10 quizzes with explained answers. It stays **Coming soon** while its videos
+  render; "Notify me" still works.
+
 ## 21 Dec 2026 (Homepage course cards, P10-28, PR #223)
 
 - **Homepage course cards show their size as four small stats**: lessons, labs, quizzes and hours, each a number
