@@ -1,6 +1,7 @@
 """Mock-test import (CB2-12): "certification_fill_empty" fills only the empty fields of an existing certification,
-never overwrites, and without the flag an existing certification is left alone. Also the validator's checks of
-the flag (no database needed for those).
+never overwrites, and without the flag an existing certification is left alone. CB3-07: "link_courses" adds a
+missing course link (stage "Exam prep", after the existing steps), keeps existing links and warns about unknown
+slugs. Also the validator's checks of both options (no database needed for those).
 
 Needs a disposable, migrated database (never the real one):
     TEST_DATABASE_URL=postgresql+asyncpg://lms:lms@127.0.0.1:5439/lms_t5 \\
@@ -40,6 +41,71 @@ def test_validate_checks_the_flag():
     bad = _pack("x", certification_fill_empty=True)
     del bad["certification"]
     assert any("needs a certification object" in e for e in validate("f.json", bad))
+
+
+def test_validate_checks_link_courses():
+    assert validate("f.json", _pack("x", link_courses=["a-course"])) == []
+    for bad in ("a-course", [""], [3]):
+        assert any("link_courses" in e for e in validate("f.json", _pack("x", link_courses=bad)))
+
+
+@needs_db
+def test_link_courses_adds_missing_links_only():
+    async def body():
+        from sqlalchemy import delete, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.certification import Certification, CertificationCourse, CertificationStatus
+        from app.models.course import Course, CourseStatus
+        from app.models.mock_test import MockTestPack
+        from app.models.user import Role, User
+        from app.services.mock_import import import_pack
+
+        tag = uuid.uuid4().hex[:8]
+        slug, linked, new = f"mi-cert-{tag}", f"mi-old-{tag}", f"mi-new-{tag}"
+        async with AsyncSessionLocal() as db:
+            user = User(name="Mock import test", email=f"mi-{tag}@example.com", role=Role.ADMIN)
+            db.add(user)
+            await db.flush()
+            cert = Certification(title="Link test", slug=slug, status=CertificationStatus.PUBLISHED, exam_domains=[])
+            db.add(cert)
+            courses = [
+                Course(title=t, slug=t, status=CourseStatus.DRAFT, instructor_id=user.id, highlights=[], includes=[],
+                       who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+                for t in (linked, new)
+            ]
+            db.add_all(courses)
+            await db.flush()
+            db.add(CertificationCourse(certification_id=cert.id, course_id=courses[0].id, order=3, stage="Foundations"))
+            await db.commit()
+            user_id, cert_id = user.id, cert.id
+        try:
+            for attempt in (1, 2):
+                async with AsyncSessionLocal() as db:
+                    log = await import_pack(db, "a.json", _pack(slug, link_courses=[linked, new, f"mi-none-{tag}"]))
+                    await db.commit()
+                    rows = (
+                        await db.execute(
+                            select(Course.slug, CertificationCourse.order, CertificationCourse.stage)
+                            .join(Course, Course.id == CertificationCourse.course_id)
+                            .where(CertificationCourse.certification_id == cert_id)
+                            .order_by(CertificationCourse.order)
+                        )
+                    ).all()
+                    assert [tuple(r) for r in rows] == [(linked, 3, "Foundations"), (new, 4, "Exam prep")]
+                    links = [line for line in log if line.startswith("LINK")]
+                    assert links == ([f"LINK course {new} to certification {slug} (Exam prep)"] if attempt == 1 else [])
+                    assert any(line.startswith("WARN") and f"mi-none-{tag}" in line for line in log)
+        finally:
+            async with AsyncSessionLocal() as db:
+                await db.execute(delete(MockTestPack).where(MockTestPack.certification_id == cert_id))
+                await db.execute(delete(CertificationCourse).where(CertificationCourse.certification_id == cert_id))
+                await db.execute(delete(Course).where(Course.instructor_id == user_id))
+                await db.execute(delete(Certification).where(Certification.id == cert_id))
+                await db.execute(delete(User).where(User.id == user_id))
+                await db.commit()
+
+    run(body)
 
 
 @needs_db
