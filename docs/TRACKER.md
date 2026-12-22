@@ -212,6 +212,23 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
+
+`cloud-devops-interview-prep`, row 4 of `curriculum-resume.md` (new course), planned in BLUEPRINT ("Course build:
+Cloud and DevOps Interview Prep"). Content lives in `wm-content`; this repo gets docs and the tracker only.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB6-00 | done | Decisions (owner, 22 Dec, from the parent session): one session per course, end to end; English only; not an exam course (no mock-test pack); renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video. **Change of plan (owner, 22 Dec): written in Claude sessions, not with the API key** (as CB1) | Decision | You |
+| CB6-01 | done | Plan (BLUEPRINT): 10 sections, 45 lessons (3 reused, 7 new shared `core-career.01-07`, 35 course-only), 18 labs in the learner's own GitHub account (`career-kit`, profile README, Pages site, `devops-portfolio-app` in Codespaces), 10 quizzes; outline script `generator/inputs/outlines/cloud-devops-interview-prep.py`. Free dry run: 70 items (would have been about US$16 with the API; not run) | Planning | Claude |
+| CB6-02 | in_progress | Write 42 lessons (notes + English script), 10 quizzes and 18 lab guides in session with parallel writing agents; generator checks through its own `check`/`save` code | Content | Claude |
+| CB6-03 | todo | Validate 0/0, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB6-04 | todo | Import: dry run on the wm-content PR (new course), merge; Coming soon | Content | Claude |
+| CB6-05 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders by hand until every lesson has its video | Content | Claude |
+| CB6-06 | todo | Every video names this course or no course (P10-41): reused `gh-platform.11` job names "GitHub Foundations (GH-900) Exam Prep" → set `""`, `rerender_video_lessons`, one `only` run; `core-exam.08` is CB3-07's; `core-ai-risk.07` already `""` | Quality | Claude |
+| CB6-07 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), report `testing/cb6-cloud-devops-interview-prep.md`, CHANGELOG | Quality | Claude |
+| CB6-08 | todo | Price ₹129 (45 lessons, medium) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
 `aws-certified-ai-practitioner-exam-prep`, row 15 of `curriculum-resume.md` ("existing, content replaced"), written with
