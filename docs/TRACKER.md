@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 183 | 9 | 13 | 24 |
+| 186 | 10 | 19 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -23,6 +23,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
     added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
+- **Course build: AWS Certified AI Practitioner (AIF-C01) (22 Dec, its own session):** rows CB3-xx. Planned (BLUEPRINT v32), being written by the API; Coming soon until every video is in and the owner prices it.
 - **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Written by the API (US$11.52), reviewed, imported, all 53 videos attached and **published at ₹149 on 22 Dec**.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
   (wm-content #5, #6), still Coming soon. Left: videos, queued 20 Dec and rendering (CB1-09), and the owner's publish (CB1-10).
@@ -198,6 +199,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-05 | done | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) (wm-content #15) | Content | Claude |
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
+
+## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
+
+`aws-certified-ai-practitioner-exam-prep`, row 15 of `curriculum-resume.md` ("existing, content replaced"), written with
+the Claude API (plan: BLUEPRINT v32). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test
+pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB3-00 | done | Decisions (owner, 22 Dec, from the parent session): written by the Anthropic API from the wm-content Curriculum workflow; English narration only, as for CB2; mock-test pack written with the API; price and publish stay with the owner | Decision | You |
+| CB3-01 | done | Exam research: official AIF-C01 guide read 22 Dec (rev 1.2, 29 Oct 2026): 5 domains 20/24/28/14/14%, 65 questions (50 scored), 90 min, 700/1000, in- and out-of-scope services; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB3-02 | done | Plan (BLUEPRINT v32): 13 sections, 75 lessons (18 reused, 13 new shared `core-ai.07/.08/.11/.12` and `aws-ai.01-09`, 44 course-only), 16 short console labs in the learner's own AWS account with cost notes and clean-up, 13 quizzes; outline script `generator/inputs/outlines/<slug>.py`. The live course was an empty Coming-soon shell (0 sections), so nothing is replaced | Planning | Claude |
+| CB3-03 | in_progress | Paid API run: dry run 86 calls ≈ US$10.47 (Batch), expected US$12–15; run 51120116132 | Content | Claude |
+| CB3-04 | todo | Validate, `check`, independent reviews (two agents, sections 1–7 and 8–13); fix every finding | Quality | Claude |
+| CB3-05 | todo | Import (dry run on the PR, then merge): 13 sections, Coming soon | Content | Claude |
+| CB3-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders until every new lesson has its video | Content | Claude |
+| CB3-07 | todo | **Every video names this course or no course** (P10-41/42): for each of the 18 reused lessons with a video, check its renderer job's `course_title`; set non-empty ones to `""` (renderer PR), `rerender_video_lessons … --apply`, re-render one `only` run at a time; list every lesson's `course_title` and look at opening and end stills of every reused lesson in the report | Quality | Claude |
+| CB3-08 | todo | Mock-test pack AIF-C01: two 65-question practice exams by domain weight (13/16/18/9/9), explanations and official references, written by the API through the wm-content `mock` stage (CB2-11); independent accuracy review; certification facts filled; course linked to the certification; `import_mock_tests` | Content | Claude |
+| CB3-09 | todo | Live checks on desktop and iPhone 13 (course page, mock-test card, pack page; no horizontal scroll) and test report `testing/cb3-aws-ai-practitioner.md` | Quality | Claude |
+| CB3-10 | todo | Price and publish (owner): after every lesson has its video and CB3-07 passes | Publishing | You |
 
 ## Course build: Google Cloud Professional Agentic Architect (owner, 21 Dec)
 
