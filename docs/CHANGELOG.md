@@ -13,6 +13,18 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   and whether it is free, online and self-paced, and how many hours it takes; plus the trail Home › Courses ›
   course. (Google stopped showing course rich results in 2025; Bing and AI search still read this.)
 - **Azure Foundation** is described for what people search: "Azure Course with Hands-On Labs", with a 152-character description that mentions the AZ-104 exam (wm-content #15).
+## 22 Dec 2026 (Google Cloud Professional Agentic Architect Exam Prep is live, CB2-10)
+
+- **Google Cloud Professional Agentic Architect Exam Prep is published at ₹149**: 53 video lessons, 17 short labs
+  in your own Google Cloud project and 10 quizzes (100 questions). Everyone on its "Notify me" list got the launch
+  email.
+
+## 22 Dec 2026 (New course content: Google Cloud Professional Agentic Architect Exam Prep, CB2)
+
+- **The Google Cloud Professional Agentic Architect Exam Prep course page now shows its full curriculum**:
+  10 sections that follow the official exam domains, 53 lessons, 17 short labs in your own Google Cloud project
+  (each with clean-up steps) and 10 quizzes with explained answers. It stays **Coming soon** while its videos
+  render; "Notify me" still works.
 
 ## 21 Dec 2026 (Homepage course cards, P10-28, PR #223)
 
