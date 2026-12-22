@@ -183,8 +183,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
-| P10-41 | in_progress | Owner (22 Dec): a GCP Agentic Architect video said "GitHub Actions (GH-200) Exam Prep". Shared library lessons now render with no course name (wm-content sync), `rerender_video_lessons` claims a lesson for re-render, and the 7 reused videos in that course (3 GH-200, 3 GH-300, 1 DevSecOps) are re-rendered | Renderer + content + backend | Claude |
-| P10-42 | todo | Review follow-up (P10-41): about 94 older `core-*` videos still name the course they were first made for. Before a new course reuses one, the sync or the course build should flag it and re-render it with no course name (`rerender_video_lessons`). The YouTube title in job files also still names a course; it does nothing while YouTube is off (P10-31 removes it) | Content + renderer | Claude |
+| P10-41 | in_progress | Owner (22 Dec): a GCP Agentic Architect video said "GitHub Actions (GH-200) Exam Prep". **Decision: no video names a course** (P10-44). Renderer ignores `course_title`; the sync writes it empty; `rerender_video_lessons` (lesson ids, `--course`, `--all`) claims lessons for re-render; the renderer re-renders every video published before `state/rerender.json` (#229; wm-content #16; renderer #79) | Renderer + content + backend | Claude |
+| P10-42 | todo | Before any course is published: every lesson's video is checked (stills of the opening and the end of each reused lesson) and listed in the test report; publishing waits for it | Process | Claude |
+| P10-43 | in_progress | Re-render every existing video with no course name: 554 English and 80 Hindi, the GCP Agentic Architect course first (`rerender_video_lessons --all`, then daily runs with limit 100 until none are older than the cutoff) | Renderer | Claude |
+| P10-44 | done | Decision (owner, 22 Dec): no video names a course | Decision | You |
 
 ## SEO: course pages (owner brief, 22 Dec)
 
