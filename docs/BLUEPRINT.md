@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 36** · 22 Dec 2026
+**Version 37** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -796,6 +796,41 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Prometheus Certified Associate (PCA) (`prometheus-certified-associate-pca-exam-prep`) · improved before building (v37)
+
+Owner (22 Dec, wave 2): build row 5 of `docs/curriculum-resume.md` end to end and publish it. Then (22 Dec, same day):
+"no dont use keys for it / use claude code usage": the content is written in the session, not by the paid API.
+Tracker: "Course build: Prometheus Certified Associate (PCA) Exam Prep" (CB7-xx).
+
+- **What was planned before:** the catalog plan said "new course, reuses core-obs, obs-prometheus, obs-grafana,
+  core-exam, ~6 new lessons". Only `core-exam` exists; `core-obs` is planned in `library.json` but unwritten, and
+  there is no `obs-prometheus` or `obs-grafana` module yet. The course doesn't exist on the site.
+- **Exam research:** the CNCF curriculum (PCA_Curriculum.pdf), the Linux Foundation and CNCF certification pages and
+  the LF multiple-choice exam FAQ were read on 22 Dec and transcribed to wm-content `generator/inputs/exam-guides/`:
+  Observability Concepts 18%, Prometheus Fundamentals 20%, PromQL 28%, Instrumentation and Exporters 16%, Alerting &
+  Dashboarding 18%; 60 multiple-choice questions, 90 minutes, 75% to pass, US$250 with one retake, valid 2 years.
+  The curriculum names no Prometheus version; 3.17 is current, so lessons teach Prometheus 3 and flag 2.x differences.
+- **Improved:**
+  - **Follows the curriculum.** 12 sections: start here; observability concepts; Prometheus fundamentals in two;
+    PromQL in three (it is 28%), with a query drill; instrumentation and exporters; alerting and Alertmanager;
+    Grafana dashboards and SLOs; Kubernetes and what changed in Prometheus 3; final reviews, traps and exam day.
+  - **Builds the shared observability library** the Observability course (row 49) and others will reuse: 47 new
+    shared lessons (`core-obs.01-08`, `obs-prometheus.01-37`, `obs-grafana.01-02`), written course-neutral with
+    `course_title: ""` videos; 6 `core-exam` lessons reused; 8 course-only lessons (exam overview, lab setup, query
+    drill, Prometheus 3 changes, three rapid reviews, traps). 61 lessons in all, so ₹149 by the size rule.
+  - **Labs that cost nothing.** 10 labs build one `pca-lab/` Docker Compose stack, in a GitHub Codespace or on the
+    learner's computer: Prometheus 3.17, two node exporters, Grafana 13, an instrumented Python app, blackbox
+    exporter, Pushgateway and Alertmanager; file-based discovery and relabeling, recording and alerting rules,
+    SLO burn-rate alerts and a dashboard. Images are pinned; every lab checks with `promtool` or `amtool`.
+  - **Written in the session, in the generator's formats.** The generator's dry run (free) writes the exact prompts
+    the API would get (77 items; the API would have cost ≈US$9.59). Agents answer them, and a new
+    `tools/ingest_answers.py` runs each answer through the generator's own checks (renderer `validate-jobs --strict`,
+    style, quiz and lab checks) and save code, so the files, the import and "Sync to renderer" are unchanged.
+    Different agents review the content, split by sections.
+  - **Mock tests:** two 60-question practice exams, as long as the real one, split by weight 11/12/17/10/10, written
+    in the session, reviewed independently; the pack creates the certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
 
 ### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v36)
 

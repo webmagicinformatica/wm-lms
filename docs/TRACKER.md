@@ -213,6 +213,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Prometheus Certified Associate (PCA) Exam Prep (owner, 22 Dec)
+
+`prometheus-certified-associate-pca-exam-prep`, row 5 of `curriculum-resume.md` (new course), written in Claude
+sessions (owner: no API keys) (plan: BLUEPRINT v37). Content lives in `wm-content`; this repo gets docs, the tracker
+and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB7-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"; no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB7-01 | done | Exam research: official CNCF PCA curriculum and Linux Foundation pages read 22 Dec (5 domains: Observability Concepts 18%, Prometheus Fundamentals 20%, PromQL 28%, Instrumentation and Exporters 16%, Alerting & Dashboarding 18%; 60 multiple-choice questions, 90 min, 75% to pass, US$250 with one retake, valid 2 years; Prometheus 3.17 current); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB7-02 | done | Plan (BLUEPRINT v37): 12 sections, 61 lessons (6 reused `core-exam`, 47 new shared `core-obs.01-08`, `obs-prometheus.01-37`, `obs-grafana.01-02`, 8 course-only), 10 free Docker Compose labs (Codespace or own computer), 12 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 77 items (the API would have cost ≈US$9.59) | Planning | Claude |
+| CB7-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks by `tools/ingest_answers.py` | Content | Claude |
+| CB7-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB7-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB7-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB7-07 | todo | Mock-test pack PCA: two 60-question practice exams by domain weight (11/12/17/10/10), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB7-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb7-prometheus-pca.md`, CHANGELOG | Quality | Claude |
+| CB7-09 | todo | Price by size (61 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep (owner, 22 Dec)
 
 `google-cloud-professional-cloud-devops-engineer-exam-prep`, row 9 of `curriculum-resume.md` (new course), written
