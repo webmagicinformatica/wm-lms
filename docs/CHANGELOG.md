@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Google Cloud Professional Agentic Architect Exam Prep is live, CB2-10)
+
+- **Google Cloud Professional Agentic Architect Exam Prep is published at ₹149**: 53 video lessons, 17 short labs
+  in your own Google Cloud project and 10 quizzes (100 questions). Everyone on its "Notify me" list got the launch
+  email.
+
 ## 22 Dec 2026 (New course content: Google Cloud Professional Agentic Architect Exam Prep, CB2)
 
 - **The Google Cloud Professional Agentic Architect Exam Prep course page now shows its full curriculum**:

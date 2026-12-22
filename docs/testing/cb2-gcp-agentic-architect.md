@@ -86,3 +86,22 @@ All findings below were fixed, after which validate and check were clean again.
 **Still open:**
 - **Lesson 35:** whether PAB `resources=` takes the project number rather than the id. The lesson already says to check `--help`.
 - **Menu names:** the product is changing quickly (Agent Platform and Vertex AI naming), so menu names are confirmed when the labs are run.
+
+## After publishing (22 Dec)
+
+The owner said to publish at ₹149 once every lesson had its video.
+- **Videos:** a second render run (51064165665) attached the last 16 of the 46 new videos, and the 7 reused lessons
+  already had theirs. `claim_video_lessons` (run 51066213875) then claimed 0 lessons, so all 53 have a video.
+- **Publishing:** `set_course_price_and_publish google-cloud-professional-agentic-architect-exam-prep 149 publish`
+  - Dry run (51066315610): price 0 → 149 INR, COMING_SOON → PUBLISHED.
+  - `--apply` (51066416244): "saved; 1 launch announcement(s) sent".
+
+Playwright ran logged out at desktop 1440×900 and iPhone 13:
+- **Course page:** "₹149" and "Log in to enroll", with "53 lessons · 17 labs · 10 quizzes" and no Coming soon.
+  The first desktop load was still the cached page; a minute later it was live.
+- **A lesson and a lab**, opened logged out, redirect to `/login?next=…` as they should.
+- **No horizontal scroll** (1440/1440 and 390/390) and **no console errors**.
+- **Not checked:** the lesson and lab pages from inside, because there is no learner test login.
+- **No free previews are ticked yet.** Suggested to the owner: the first lesson and the first lab.
+
+Screenshots: `cb2-live-{course,lesson,lab}-{desktop,phone}.png`.
