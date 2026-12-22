@@ -125,7 +125,8 @@ object creates it (published); without that object the file is skipped. An exist
 except that `"certification_fill_empty": true` fills its empty fields from the `certification` object.
 `"link_courses": ["<course-slug>", …]` adds each course to the certification's prep plan (stage "Exam prep", after
 the existing steps) when it isn't linked yet, so the course and lesson pages show the mock-test card; it never
-removes or reorders a link.
+removes or reorders a link. Every import run re-reads every file, so to unlink a course for good take its slug out
+of the file too, or the next import links it again.
 Re-importing updates the duration, pass mark and domains, and updates the questions of each exam with the same
 title **in place by position** (question 1 of the file updates question 1 of the exam, and so on), so question ids
 stay the same: past readiness results, checks in progress, attempts' answers and saved AI tutor answers keep working.
