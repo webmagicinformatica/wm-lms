@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Learning path page wording, REV-FDE-02, PR #PR)
+
+- Learning path pages with several courses now say **"N learners in these courses"** instead of "N students
+  enrolled": the number has always been the learners of the path's courses, not people who started the track.
+- On phones, the price tile under a path says **"course 1"** (or the first available course) instead of "price",
+  so a ₹75 first course no longer reads as the price of the whole track.
+- "Sign in to start this track" brings you straight back to the path after logging in.
+- Review of the Forward Deployed Engineer path: `docs/reviews/2026-12-22-fde-learning-path.md`.
+
 ## 22 Dec 2026 (Buy one mock test alongside Premium, MT-01..03, PR #255)
 
 - **Mock tests can be bought one at a time again, next to Premium.** Under **Get Premium** on a mock test page,

@@ -157,7 +157,7 @@ export default async function LearningPathDetailPage({
       kind={trackKind}
       slug={slug}
       started={Boolean(trackState?.started)}
-      signInHref={session ? undefined : `/login?next=${encodeURIComponent(`/${path.kind === "CAREER_TRACK" ? "career-tracks" : "learning-paths"}/${slug}`)}`}
+      signInHref={session ? undefined : `/login?next=${encodeURIComponent(`/learning-paths/${slug}`)}`}
     />
   );
 
@@ -246,6 +246,12 @@ export default async function LearningPathDetailPage({
   includes.push(path.milestones.length > 0 ? "Milestones and leaderboard" : "Points on the leaderboard");
 
   const learners = path.learner_count ?? 0;
+  // learner_count is the distinct learners of the path's courses, not people
+  // who started the track, so say so (a big single course can dominate it).
+  const learnersLabel =
+    path.courses.length > 1
+      ? `${learners === 1 ? "learner" : "learners"} in these courses`
+      : `${learners === 1 ? "student" : "students"} enrolled`;
 
   // --- Hero data ---
   const certProviders = [
@@ -607,7 +613,7 @@ export default async function LearningPathDetailPage({
                   <span className="flex items-center gap-2">
                     <UsersIcon className="h-4 w-4 text-accent" />
                     <strong>{learners.toLocaleString("en-IN")}</strong>
-                    <span className="text-muted">{learners === 1 ? "student" : "students"} enrolled</span>
+                    <span className="text-muted">{learnersLabel}</span>
                   </span>
                 )}
               </div>
@@ -617,7 +623,7 @@ export default async function LearningPathDetailPage({
                   <UsersIcon className="h-4 w-4 text-accent" />
                   <span>
                     <strong className="text-foreground">{learners.toLocaleString("en-IN")}</strong>{" "}
-                    {learners === 1 ? "student" : "students"} enrolled
+                    {learnersLabel}
                   </span>
                 </p>
               )}
@@ -638,7 +644,13 @@ export default async function LearningPathDetailPage({
                   <strong className="truncate text-lg leading-tight">
                     {priceHeadline === "Free to start" ? "Free" : priceHeadline}
                   </strong>
-                  <span className="text-[11px] text-muted">{priceHeadline === "Free to start" ? "to start" : "price"}</span>
+                  <span className="text-[11px] text-muted">
+                    {priceHeadline === "Free to start"
+                      ? "to start"
+                      : priceHeadline !== "Free" && firstAvailable && path.courses.length > 1
+                        ? `course ${firstNumber}`
+                        : "price"}
+                  </span>
                 </div>
               </div>
               {hasCerts && (
