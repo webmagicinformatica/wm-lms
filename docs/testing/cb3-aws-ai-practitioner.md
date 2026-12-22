@@ -150,7 +150,18 @@ There is no Hindi narration (owner decision, as for CB2). There are also two 65-
 - **Reused lessons (12):** not re-rendered with `only` runs. As the P10-43 session asked, the normal runs re-render
   them (renderer #80 cutoff), and renderer #84 moves GH-200, GH-300 and DevSecOps right after this course in
   `jobs/order.txt`.
-  REUSED_PLACEHOLDER
+Every one of the 18 reused jobs now has a Blob video published after the `state/rerender.json` cutoff
+  (17:28:02Z), rendered from a job with `course_title: ""` by a renderer that ignores `course_title` (#80):
+  - **16 republished:**
+    - 15 in run 51165427526 (100/100 success), every one `result: published`.
+    - `gh-300 038` (`core-ai.06`) in run 51185511515, `result: published`.
+  - **gh-300 013** (`core-ai-risk.02`, already `""`) had been republished at 17:36 by run 51122362596.
+  - **gh-300 029** (`core-ai.10`) is in run 51165427526's `state/published.json` entry.
+  - **Operating note:** a daily run queued while another is running checks out `main` before the running one commits
+    `state/published.json`, so it picks the same jobs again. Run 51170044885 did this and was cancelled after about
+    2 minutes. Don't pre-queue daily runs.
+  - **Stills:** the stills above come from the same job files and the same renderer code, rendered locally. The
+    published MP4s are behind login.
 
 ## Independent reviews and fixes
 
