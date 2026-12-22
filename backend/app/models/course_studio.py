@@ -221,4 +221,7 @@ class VideoPipelineLesson(Base):
     upload_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
     youtube_id: Mapped[str | None] = mapped_column(String(11), nullable=True)
     attached_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # P10-41: until when the pipeline may replace this lesson's attached video (set by rerender_video_lessons,
+    # cleared by the next attach).
+    rerender_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)

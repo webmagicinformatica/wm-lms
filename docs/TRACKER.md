@@ -183,6 +183,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
 | P10-41 | in_progress | Owner (22 Dec): a GCP Agentic Architect video said "GitHub Actions (GH-200) Exam Prep". Shared library lessons now render with no course name (wm-content sync), `rerender_video_lessons` claims a lesson for re-render, and the 7 reused videos in that course (3 GH-200, 3 GH-300, 1 DevSecOps) are re-rendered | Renderer + content + backend | Claude |
+| P10-42 | todo | Review follow-up (P10-41): about 94 older `core-*` videos still name the course they were first made for. Before a new course reuses one, the sync or the course build should flag it and re-render it with no course name (`rerender_video_lessons`). The YouTube title in job files also still names a course; it does nothing while YouTube is off (P10-31 removes it) | Content + renderer | Claude |
 
 ## SEO: course pages (owner brief, 22 Dec)
 

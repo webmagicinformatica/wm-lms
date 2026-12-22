@@ -1140,19 +1140,35 @@ def test_rerender_claim_replaces_own_old_video(pipe):
                     # Dry run: nothing changes.
                     res = dict(await vp.claim_for_rerender(db, [own, yt, uuid.uuid4()], apply=False))
                     assert res[own].startswith("would claim")
-                    assert "pipeline's own Blob video" in res[yt]
+                    assert "pipeline's own attached Blob video" in res[yt]
                     assert (await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)).status_code == 409
 
                     res = dict(await vp.claim_for_rerender(db, [own, yt], apply=True))
                     assert res[own] == "claimed for 7 days" and res[yt].startswith("skipped")
                     row = await db.get(VideoPipelineLesson, own)
                     await db.refresh(row)
-                    assert row.status == "claimed" and row.upload_id is None
+                    # The row stays "blob" (attached), so release still refuses and the counts don't move.
+                    assert row.status == "blob" and row.upload_id is None and row.rerender_until is not None
+                    r = await client.post(f"{BASE}/lessons/{own}/release", headers=tok)
+                    assert r.status_code == 409, r.text
+                    # A lapsed re-render claim locks the video again.
+                    await db.execute(
+                        update(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == own)
+                        .values(rerender_until=datetime.now(UTC) - timedelta(minutes=1))
+                    )
+                    await db.commit()
+                    r = await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)
+                    assert r.status_code == 409 and "more than 3 days ago" in r.json()["detail"], r.text
+                    res = dict(await vp.claim_for_rerender(db, [own], apply=True))
+                    assert res[own] == "claimed for 7 days"
                     # The rerender's upload keeps the live video in place...
                     r = await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)
                     assert r.status_code == 200, r.text
                     new_up = r.json()["upload_id"]
                     assert first_blob not in pipe.deleted
+                    # While that upload is under way, another re-render claim is refused (it would orphan it).
+                    res = dict(await vp.claim_for_rerender(db, [own], apply=True))
+                    assert "under way" in res[own]
                     lesson = await db.get(Lesson, own)
                     await db.refresh(lesson)
                     assert lesson.video_url == first_url
@@ -1163,7 +1179,7 @@ def test_rerender_claim_replaces_own_old_video(pipe):
                     assert lesson.video_url != first_url and new_up in lesson.video_url
                     assert first_blob in pipe.deleted
                     await db.refresh(row)
-                    assert row.status == "blob"
+                    assert row.status == "blob" and row.rerender_until is None and not vp.rerender_claim(row, datetime.now(UTC))
                     # The YouTube lesson was never touched.
                     other = await db.get(Lesson, yt)
                     await db.refresh(other)
