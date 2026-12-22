@@ -212,6 +212,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: AWS Certified Security – Specialty (SCS-C03) (owner, 22 Dec)
+
+`aws-certified-security-specialty-exam-prep`, row 3 of `curriculum-resume.md` ("new course"), written with the Claude
+API (plan: BLUEPRINT "Course build: AWS Certified Security – Specialty"). Content lives in `wm-content`; this repo gets
+docs, the tracker and the mock-test pack. Its own session (CB5).
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB5-00 | done | Decisions (owner, 22 Dec, from the parent session): written by the API through the wm-content Curriculum workflow (stop above US$20 a run); English only; reuse shared lessons; mock-test pack; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB5-01 | in_progress | Exam research: official SCS-C03 guide (v1.0, 26 Mar 2026) and certification page read 22 Dec, transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB5-02 | in_progress | Plan (BLUEPRINT): sections by domain, reused and new shared lessons, labs in the learner's own AWS account with cost notes and clean-up, quizzes; outline script `generator/inputs/outlines/<slug>.py`. The live site has no course with this slug (new course) | Planning | Claude |
+| CB5-03 | todo | Paid API run (dry run estimate first) | Content | Claude |
+| CB5-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB5-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB5-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
+| CB5-07 | todo | Every video names this course or no course (P10-41): check `course_title` of every reused lesson's job; fix and re-render where needed | Quality | Claude |
+| CB5-08 | todo | Mock-test pack SCS-C03: two 65-question exams by domain weight, `mock` stage, independent accuracy review, certification created, course linked, `import_mock_tests` | Content | Claude |
+| CB5-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb5-aws-security-specialty.md` | Quality | Claude |
+| CB5-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
 `aws-certified-ai-practitioner-exam-prep`, row 15 of `curriculum-resume.md` ("existing, content replaced"), written with
