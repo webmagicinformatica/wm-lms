@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 46** · 22 Dec 2026
+**Version 47** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -1386,10 +1386,35 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 - Tests: Playwright on desktop and phone (inline, full screen, card, locked next, last lesson, Shift+N, re-entry),
   no horizontal scroll; report `docs/testing/vp-next-lesson-fullscreen.md`; independent review.
 
+### Mock tests: buy one pack alongside Premium (`MT-xx`) · improved before building (v47)
+
+Owner, 22 Dec: "buy-just-this option. Lets build this." A learner can buy a single mock-test pack without
+Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, every published pack**.
+- **Per-pack switch** `sold_separately` (new column, on by default) with the pack's own price. A pack is on sale
+  when Premium is off (as before), or when Premium is on, the pack is switched on and its price is above 0.
+  `POST /api/mock-tests/{id}/order` follows that rule instead of answering 409 whenever Premium is on. Past
+  buyers, referral credits and the closed-store rule (P6-26) are unchanged.
+- **Prices:** the migration sets every existing pack to ₹199 and the default for new packs (and the importer's
+  new packs) becomes ₹199. The admin edits the price and the switch per pack.
+- **What a buyer gets:** the pack's full exams and every explanation, for good (as past buyers). The AI tutor and
+  study plan stay Premium.
+- **Pack page:** for a learner without access, Premium stays the main prompt (Get Premium, ₹499 / month, every
+  mock test, career tools); under it a secondary **Buy just this mock test · ₹199** (outline button, with the
+  existing Razorpay checkout). One upgrade prompt per page: the two choices sit in the same card.
+- **Course / lesson "Practice for …" card:** a secondary "or buy just this mock test for ₹199" link to the pack
+  page's buy option, under the Premium button.
+- **Admin → Mock Tests:** the price field shows again with Premium on, plus a "Sell on its own" switch per pack,
+  with help text saying it sits next to Premium.
+- **Locked full exam (402):** says "Get Premium, or buy this mock test" when the pack is on sale.
+- Docs: `mock-tests.md`, learner and admin guides, CHANGELOG. Tests: backend DB tests for the sale rule; Playwright
+  screenshots of the pack page, the course card and admin on desktop and phone; report
+  `docs/testing/mt-pack-purchase.md`; independent review.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **Mock-test packs are sold one by one again, alongside Premium** (owner: "buy-just-this option"): **₹199 per pack, every published pack**, price and on/off editable per pack in admin; Premium stays the main offer and still includes every pack (MT-00). |
 | 22 Dec | **AWS Certified Security – Specialty (SCS-C03) is written in this session with subagents, not with the API key** (owner: "use claude code usage"); English only; mock-test pack written in session; published at ₹149 (86 lessons, large) once every lesson has its video and the live checks pass (CB5-00). |
 | 22 Dec | **Google Cloud Professional Cloud DevOps Engineer is written in Claude sessions, not with the API** (owner: "no don't use keys for it, use Claude Code usage"): subagents write and review it in the generator's file formats, mock-test pack included; English only; published by size at ₹99–149 once every lesson has its video (CB11-00). |
 | 22 Dec | **No video names a course** (owner, after a GCP Agentic Architect lesson played a GH-200 video): one lesson's video plays in every course that lists it, and the lesson page shows the course. Every video drops the course line on its title card and closes with "See you in the next lesson"; the renderer ignores `course_title`. All existing videos (554 English, 80 Hindi) are re-rendered, the GCP Agentic Architect course first (P10-41, P10-43). Before any course is published, every reused lesson's video is checked (P10-42). |
