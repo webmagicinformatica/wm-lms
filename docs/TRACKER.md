@@ -53,6 +53,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
+| Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
 | Y-37 | **Price and publish Google Cloud Professional Agentic Architect** (CB2-10) once its videos are attached: a price in the ₹50–150 range by size (decision of 20 Dec; 53 lessons, so the top of the range, e.g. ₹149), then publish. Claude keeps it Coming soon until you say so | Admin or tell Claude |
 | Y-36 | **Free disk space on the production VM** (CB1-14): the 29 GB disk is full (253 MB free), so deploys can't restart the site; the last fixes (#219) are built but not live. About 19 GB is in the login user's home folder: `dabeer-ai-course` 7.2 GB, `.local` 2.3 GB, `.vscode-server` 1.7 GB, `venv` 1.6 GB, `linkedin` 1.6 GB, `.cache` 1.5 GB, `azlabs` 0.9 GB; plus `/tmp/claude-1000` 1 GB and the system journal 1 GB. Move or delete what you don't need there (or grow the disk in the Azure portal), then tell Claude to re-deploy. Claude won't delete your files | VM (SSH) or Azure portal |
 | Y-29 | **Claude API key for course writing** (P10-09, CB2-04; owner chose this on 22 Dec): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Then tell Claude it is done | Anthropic console + GitHub |
@@ -182,6 +184,20 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
+
+## SEO: course pages (owner brief, 22 Dec)
+
+Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRINT v31).
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| SEO-01 | in_progress | robots.txt always lists `Sitemap: https://webmagicinformatica.com/sitemap.xml` | Frontend | Claude |
+| SEO-02 | in_progress | Course JSON-LD completed: full description, image, inLanguage, offers.category, hasCourseInstance (Online, courseWorkload). Google no longer shows Course rich results (retired 2025); kept for Bing and AI search | Frontend | Claude |
+| SEO-03 | in_progress | Meta and OG descriptions end at a sentence or word, sitewide; Azure Foundation description rewritten (~155 characters) in wm-content | Frontend + content | Claude |
+| SEO-04 | in_progress | BreadcrumbList JSON-LD on course pages (Home > Courses > course) | Frontend | Claude |
+| SEO-05 | in_progress | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) | Content | Claude |
+| SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
+| SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
 ## Course build: Google Cloud Professional Agentic Architect (owner, 21 Dec)
 

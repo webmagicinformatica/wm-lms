@@ -5,7 +5,7 @@ import { apiFetch } from "@/lib/api-client";
 import { publicFetch, visitorFetchOrNotFound } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import { CourseCatalogDetail, EnrollmentCheck, Subscription, SubscriptionPlanDefinition } from "@/lib/types";
-import { pageMetadata, courseJsonLd, JsonLd } from "@/lib/seo";
+import { pageMetadata, courseJsonLd, breadcrumbJsonLd, JsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 import { BuyCourseButton } from "@/components/checkout/buy-course-button";
 import { AddToCartButton } from "@/components/checkout/add-to-cart-button";
@@ -555,6 +555,13 @@ export default async function CourseDetailPage({
   return (
     <main className="flex-1 bg-background">
       <JsonLd data={courseJsonLd(getSiteUrl(), isFree ? { ...course, price: 0 } : course)} />
+      <JsonLd
+        data={breadcrumbJsonLd(getSiteUrl(), [
+          { name: "Home", path: "/" },
+          { name: "Courses", path: "/courses" },
+          { name: course.title, path: `/courses/${slug}` },
+        ])}
+      />
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-foreground">

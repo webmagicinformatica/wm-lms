@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Course pages for search engines, SEO-01..05, PR #PRNUM)
+
+- **robots.txt always points at the sitemap.** If the text in Website & SEO has no `Sitemap:` line, the site adds
+  `Sitemap: https://webmagicinformatica.com/sitemap.xml`.
+- **Descriptions no longer stop mid-sentence** ("…security and cost. 42…"). A description over 160 characters is
+  cut after its last full sentence that fits, or at a whole word with "…" when that sentence would leave it
+  under 80 characters.
+- **Course pages describe themselves better to search engines**: the full description, image, language, price
+  and whether it is free, online and self-paced, and how many hours it takes; plus the trail Home › Courses ›
+  course. (Google stopped showing course rich results in 2025; Bing and AI search still read this.)
+- **Azure Foundation** is described for what people search: "Azure Course with Hands-On Labs", with a 152-character description that mentions the AZ-104 exam (wm-content #15).
+
 ## 21 Dec 2026 (Homepage course cards, P10-28, PR #223)
 
 - **Homepage course cards show their size as four small stats**: lessons, labs, quizzes and hours, each a number

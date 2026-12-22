@@ -442,6 +442,17 @@ The sitemap (`/sitemap.xml`) lists the public pages and every published course, 
 its practice-by-topic pages, blog post and learning path (the switches in **Website & SEO → SEO** turn each kind
 on or off). Learning paths and career tracks with no published course are left out, as they are hidden on the site.
 
+**robots.txt** (**Website & SEO → SEO**) is served as you write it, plus a `Sitemap:` line pointing at
+`/sitemap.xml` when your text has none, so search engines always find the sitemap.
+
+**Course pages for search engines.** Each course page tells search engines its title and description (from the
+course editor's **SEO** tab, or the course's own title and description), its trail (Home › Courses › course), and
+the course facts: full description, price and whether it is free, language, that it is online and self-paced, and
+how long it takes. A description longer than 160 characters is cut after its last full sentence that fits (or at a
+whole word, with "…", if that would leave less than half), so keep the SEO description to about 150–160
+characters and make its first sentence count. Keep SEO titles to about 40 characters: the site adds
+" | WebMagic Informatica" after them.
+
 ### Public pages and caching
 
 Catalog pages (home, courses, paths, certifications, course pages for logged-out visitors, header and footer)

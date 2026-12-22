@@ -21,7 +21,36 @@ const MAX_DESCRIPTION_LENGTH = 160;
  * Next escapes the result again when it writes the meta tag. */
 export function stripHtml(html: string | null | undefined): string {
   if (!html) return "";
-  return plainText(html);
+  // plainText turns every tag into a space, so "<strong>VNets</strong>," would
+  // read "VNets ,": close the gap before punctuation.
+  return plainText(html).replace(/\s+([,.;:!?)])/g, "$1");
+}
+
+/** Words whose full stop doesn't end a sentence ("e.g.", "vs.", "Dr."). */
+const NOT_SENTENCE_END = /(?:^|[\s(])(?:e\.g|i\.e|etc|vs|approx|incl|Dr|Mr|Mrs|Ms|No|\d{1,2})$/i;
+
+/** Shortens plain text to `max` characters for a description (SEO-03):
+ * ends at the last full sentence that fits when that keeps at least half the
+ * room, otherwise at the last whole word with an ellipsis -- never mid-word.
+ * A full stop counts only when whitespace and a capital letter or digit (or
+ * the end of the text) follow it, and not after "e.g."/"vs."/a list number,
+ * so "3.5", "example.com" and "e.g. Python" are not sentence ends. */
+export function shortenDescription(text: string, max: number = MAX_DESCRIPTION_LENGTH): string {
+  if (text.length <= max) return text;
+  let sentenceEnd = -1;
+  for (const m of text.matchAll(/[.!?](?=\s+[\p{Lu}\d"“(]|\s*$)/gu)) {
+    const end = m.index + 1;
+    if (end > max) break;
+    if (m[0] === "." && NOT_SENTENCE_END.test(text.slice(0, m.index))) continue;
+    sentenceEnd = end;
+  }
+  if (sentenceEnd >= max / 2) return text.slice(0, sentenceEnd);
+  const room = text.slice(0, max - 1);
+  // A space right after the cut means the word fits whole.
+  const space = text[max - 1] === " " ? max - 1 : room.lastIndexOf(" ");
+  const cut = space >= max / 2 ? room.slice(0, space) : room;
+  // Drop trailing separators, and half an emoji (a lone high surrogate).
+  return `${cut.trimEnd().replace(/[\s,;:(–—-]+$/, "").replace(/[\uD800-\uDBFF]$/, "")}…`;
 }
 
 export function toMetaDescription(
@@ -30,8 +59,7 @@ export function toMetaDescription(
 ): string {
   const text = stripHtml(html);
   if (!text) return fallback;
-  if (text.length <= MAX_DESCRIPTION_LENGTH) return text;
-  return `${text.slice(0, MAX_DESCRIPTION_LENGTH - 1).trimEnd()}…`;
+  return shortenDescription(text);
 }
 
 /**
@@ -92,6 +120,21 @@ export function organizationJsonLd(siteUrl: string) {
   };
 }
 
+/** ISO 8601 duration ("PT12H30M") for schema.org `courseWorkload`; null
+ * when the course has no length yet. Rounded to whole minutes. */
+export function isoDuration(seconds: number | null | undefined): string | null {
+  if (!seconds || seconds < 60) return null;
+  const minutes = Math.round(seconds / 60);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}`;
+}
+
+/** JSON-LD for schema.org/Course (SEO-02). Google retired its Course info
+ * rich result in 2025, but Bing and AI search still read this markup, so it
+ * carries what a learner would want: the full description (not shortened),
+ * the image, the language, whether it is free, and that it is an online,
+ * self-paced course of a given length (`courseWorkload`). */
 export function courseJsonLd(
   siteUrl: string,
   course: {
@@ -100,25 +143,55 @@ export function courseJsonLd(
     slug: string;
     price: string | number;
     currency?: string | null;
+    total_duration_seconds?: number | null;
   },
 ) {
+  const url = `${siteUrl}/courses/${course.slug}`;
+  const workload = isoDuration(course.total_duration_seconds);
+  const free = Number(course.price) === 0;
   return {
     "@context": "https://schema.org",
     "@type": "Course",
     name: course.title,
-    description: toMetaDescription(course.description, course.title),
+    description: stripHtml(course.description) || course.title,
+    url,
+    // The generated preview (opengraph-image.tsx), the same image link
+    // previews use; the thumbnail itself has no title on it.
+    image: `${url}/opengraph-image`,
+    inLanguage: "en",
     provider: {
       "@type": "Organization",
       name: SITE_NAME,
       sameAs: siteUrl,
     },
-    url: `${siteUrl}/courses/${course.slug}`,
     offers: {
       "@type": "Offer",
+      category: free ? "Free" : "Paid",
       price: String(course.price),
       priceCurrency: course.currency || "INR",
-      url: `${siteUrl}/courses/${course.slug}`,
+      url,
     },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      // Self-paced: no schedule, only how long the course takes.
+      ...(workload ? { courseWorkload: workload } : {}),
+    },
+  };
+}
+
+/** JSON-LD for schema.org/BreadcrumbList (SEO-04): the trail search engines
+ * may show instead of the bare URL. `path` is site-relative. */
+export function breadcrumbJsonLd(siteUrl: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${siteUrl}${item.path}`,
+    })),
   };
 }
 
@@ -154,4 +227,13 @@ export function blogPostingJsonLd(
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
+
+/** robots.txt from Admin → Website & SEO, plus the sitemap's address when the
+ * admin text doesn't list one (SEO-01), so crawlers always find sitemap.xml. */
+export function robotsWithSitemap(robotsTxt: string, siteUrl: string): string {
+  const text = robotsTxt.trim();
+  if (/^\s*sitemap\s*:/im.test(text)) return `${text}\n`;
+  const line = `Sitemap: ${siteUrl}/sitemap.xml\n`;
+  return text ? `${text}\n\n${line}` : line;
 }
