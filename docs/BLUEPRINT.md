@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 35** · 22 Dec 2026
+**Version 36** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,6 +797,50 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v36)
+
+Owner (22 Dec, wave 3): build row 9 of `docs/curriculum-resume.md` end to end to published, in its own session.
+Tracker: "Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep" (CB11-xx). The model is CB2
+(v30) and CB1 (v26).
+
+- **What was planned before:** the catalog plan said "new course, reuses gcp-*, core-obs, core-cicd, core-iac,
+  k8s-*, core-exam, ~14 new lessons". The site has **no course and no certification** with these slugs (checked
+  22 Dec), so the import creates the course as Coming soon and the mock-test import creates the certification.
+- **Exam research:** Google replaced the exam guide on **23 Nov 2026**. The new guide (read 22 Dec) is transcribed to
+  wm-content `generator/inputs/exam-guides/<slug>.md`: five sections, foundational infrastructure and governance
+  ~18%, CI/CD pipelines ~30%, SRE ~18%, observability and troubleshooting ~22%, performance and cost ~12%. New in
+  this version: agents everywhere (GKE Agent Sandbox, MCP servers, Antigravity, Gemini Cloud Assist, telemetry from
+  ADK and Agent Platform, Provisioned Throughput, token consumption), Application Design Center, Network
+  Connectivity Center, Flux, serverless environments, short-lived credentials and feedback loops. Exam facts
+  (certification page): 2 hours, 50–60 multiple-choice and multiple-select questions, US$200 plus tax, English and
+  Japanese, online or onsite.
+- **Improved:**
+  - **Written in Claude sessions, not with the API** (owner, 22 Dec: "use Claude Code usage", replacing the
+    API plan): as CB1, subagents write each section's notes, English video scripts, labs and quiz in the files the
+    generator produces, and other subagents review them. The generator's own checks run on every file (the
+    renderer's `validate-jobs --strict`, style, quiz and lab checks) through a small offline ingest step, so
+    validate, check, build-bundle, the import and "Sync to renderer" work unchanged. No Anthropic API spend.
+  - **Follows the new guide, not the old plan.** 14 sections in guide order (D1 in four, D2 in three, D3 in two,
+    D4 in three, D5 in one, then exam strategy and a two-part review), every lesson tagged with its sections.
+  - **Reuse first, and shared Google Cloud lessons for the courses that follow** (ACE, Cloud Architect, Google
+    Cloud Foundation): reused as written `core-exam.02/.04/.06/.07`, `core-iac.06`, `core-cicd.03/.05/.06`; new
+    shared lessons in the planned `gcp-start`, `gcp-iam`, `gcp-ops` and `gcp-security` modules; the rest course-only.
+    `core-obs` is left to the Prometheus course (CB7) building at the same time, so two sessions never write the
+    same key.
+  - **Labs that cost cents.** About 18 short labs in the learner's own project (`devops-lab-<initials>`,
+    `us-central1`) with a budget alert and clean-up, building one small service `hello-devops` along the way:
+    Terraform with remote state, Cloud Build to Artifact Registry, Cloud Deploy to Cloud Run with an approval, a
+    canary and a rollback, Secret Manager, Artifact Analysis, an SLO with a burn-rate alert, autoscaling, log sinks,
+    log-based metrics, uptime checks, dashboards, alerts and Cloud Trace. No GKE cluster is left running; the last lab
+    deletes everything.
+  - **English only**, as for CB2 and CB3.
+  - **Mock tests:** two 50-question practice exams split by the section weights (9/15/9/11/6), written in the
+    session in the `mock` stage's file format, reviewed independently for accuracy, `link_courses` to this course,
+    imported with `import_mock_tests` (creates the certification).
+  - **Every video names this course or no course** (P10-41/42): reused lessons' renderer jobs are checked.
+  - **Publishing is authorised** once every lesson has its video and the live checks pass: price by size in the
+    ₹50–150 band (₹149 over ~50 lessons).
+
 ### Course build: AWS Certified AI Practitioner (AIF-C01) (`aws-certified-ai-practitioner-exam-prep`) · improved before building (v32)
 
 Owner (22 Dec, from another session): build row 15 of `docs/curriculum-resume.md` end to end, written with the
@@ -998,6 +1042,7 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **Google Cloud Professional Cloud DevOps Engineer is written in Claude sessions, not with the API** (owner: "no don't use keys for it, use Claude Code usage"): subagents write and review it in the generator's file formats, mock-test pack included; English only; published by size at ₹99–149 once every lesson has its video (CB11-00). |
 | 22 Dec | **No video names a course** (owner, after a GCP Agentic Architect lesson played a GH-200 video): one lesson's video plays in every course that lists it, and the lesson page shows the course. Every video drops the course line on its title card and closes with "See you in the next lesson"; the renderer ignores `course_title`. All existing videos (554 English, 80 Hindi) are re-rendered, the GCP Agentic Architect course first (P10-41, P10-43). Before any course is published, every reused lesson's video is checked (P10-42). |
 | 22 Dec | **AWS Certified AI Practitioner (AIF-C01) is written by the Claude API** from the wm-content Curriculum workflow (as CB2), **English only**, with a mock-test pack also written by the API; price and publish stay with the owner (CB3-00). |
 | 22 Dec | **Google Cloud Professional Agentic Architect is written by the Claude API from the GitHub Actions Curriculum workflow in wm-content**, with the key as the wm-content Actions secret `ANTHROPIC_API_KEY` (cloud sessions can't hold an Anthropic key as a network secret). **No Hindi for this course** (owner: "I don't want Hindi"). |
