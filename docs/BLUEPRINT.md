@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 32** · 22 Dec 2026
+**Version 33** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -907,7 +907,7 @@ Pro" (CB1-xx).
     sync needs (scripts in both languages, YouTube text) is in the library; no job files are written by hand.
   - **Publishing stays with the owner**, with a checklist in "Waiting on you".
 
-### SEO: course pages rank higher (`SEO-xx`) · improved before building (v31)
+### SEO: course pages rank higher (`SEO-xx`) · improved before building (v33)
 
 Owner brief (22 Dec, handed over from the AZ Labs session): rank webmagicinformatica.com higher on Google, starting
 with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
@@ -934,7 +934,7 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
-### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v31)
+### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v33)
 
 Owner, 22 Dec: "if you have not created the mock test, create it, and then on the course page it should come as a
 recommendation to purchase it." The course page and the lesson Jobs tab already show a mock-test card for a course

@@ -240,9 +240,9 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | CB2-08 | done | Live check desktop + iPhone 13: no horizontal scroll, no console errors; report `testing/cb2-gcp-agentic-architect.md` | Quality | Claude |
 | CB2-09 | done | Decision (owner, 22 Dec): ₹149, publish once every lesson has its video | Decision | You |
 | CB2-10 | done | Priced ₹149 and published 22 Dec (`set_course_price_and_publish`, dry run then `--apply`; launch email and push sent); live check: course page shows ₹149 and "Log in to enroll", a lesson and a lab redirect to login, no horizontal scroll, no console errors | Publishing | Claude |
-| CB2-11 | in_progress | Mock-test pack for the exam (owner, 22 Dec: create it and recommend it on the course page): plan (BLUEPRINT v31); wm-content `mock` stage of the Curriculum workflow and the pack spec from the official guide | Content | Claude |
-| CB2-12 | in_progress | Importer: optional `certification_fill_empty` fills an existing certification's empty exam facts, never overwrites; test | Platform | Claude |
-| CB2-13 | todo | Paid API run (dry run about US$4.4; needs the owner's OK), then validator (`mock_import.validate`) and an independent accuracy review; fix findings | Quality | Claude |
+| CB2-11 | done | Mock-test pack for the exam (owner, 22 Dec): plan (BLUEPRINT v33); wm-content `mock` stage of the Curriculum workflow (wm-content #17), pack spec from the official guide; 2 exams × 60 questions | Content | Claude |
+| CB2-12 | done | Importer: optional `certification_fill_empty` fills an existing certification's empty exam facts, never overwrites; `tests/test_mock_import_db.py` | Platform | Claude |
+| CB2-13 | done | Paid API runs **US$9.20** (owner OK'd both; the first, $4.43, lost its output to a bug in the new stage, fixed: parts are saved and never paid twice). Validator clean; two independent reviews: no wrong keys or false facts; 7 near-duplicates replaced, references moved to current docs, answer-length cue removed (right answer longest in 15/50 and 9/50, was 34 and 37); re-check of the new questions OK | Quality | Claude |
 | CB2-14 | todo | Import on production (`import_mock_tests`); live check of the course page, a lesson page and the pack page on desktop and iPhone 13; report | Quality | Claude |
 
 ## Course build: Linux: Zero to Pro (owner, 19 Dec)
