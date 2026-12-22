@@ -1098,3 +1098,77 @@ def test_lesson_form_save_keeps_own_blob_video(pipe):
                 await _finish(db, admin)
 
     run(scenario)
+
+
+def test_rerender_claim_replaces_own_old_video(pipe):
+    """P10-41: claim_for_rerender lets the pipeline replace its own Blob video after the 3-day window; the live
+    video stays until the new one is attached; other videos, and dry runs, change nothing."""
+
+    async def scenario():
+        from sqlalchemy import update
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus, Lesson
+        from app.models.course_studio import VideoPipelineLesson
+        from app.services import storage
+        from app.services import video_pipeline as vp
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                course, (ids,) = await _course(
+                    db, admin, CourseStatus.PUBLISHED,
+                    lessons=[[("Own video", LONG, None), ("YouTube one", LONG, "https://www.youtube.com/watch?v=aaaaaaaaaaa")]],
+                )
+                own, yt = ids
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    r = await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(course.id)})
+                    assert [ls["title"] for ls in r.json()["lessons"]] == ["Own video"]
+                    up = (await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)).json()["upload_id"]
+                    r = await client.post(f"{BASE}/lessons/{own}/attach", headers=tok, json={"source": "blob", "upload_id": up})
+                    assert r.status_code == 200, r.text
+                    first_url = r.json()["video_url"]
+                    first_blob = storage.pipeline_blob_names(own, uuid.UUID(up))[0]
+                    await db.execute(
+                        update(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == own)
+                        .values(attached_at=datetime.now(UTC) - timedelta(days=10))
+                    )
+                    await db.commit()
+                    assert (await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)).status_code == 409
+
+                    # Dry run: nothing changes.
+                    res = dict(await vp.claim_for_rerender(db, [own, yt, uuid.uuid4()], apply=False))
+                    assert res[own].startswith("would claim")
+                    assert "pipeline's own Blob video" in res[yt]
+                    assert (await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)).status_code == 409
+
+                    res = dict(await vp.claim_for_rerender(db, [own, yt], apply=True))
+                    assert res[own] == "claimed for 7 days" and res[yt].startswith("skipped")
+                    row = await db.get(VideoPipelineLesson, own)
+                    await db.refresh(row)
+                    assert row.status == "claimed" and row.upload_id is None
+                    # The rerender's upload keeps the live video in place...
+                    r = await client.post(f"{BASE}/lessons/{own}/upload", headers=tok)
+                    assert r.status_code == 200, r.text
+                    new_up = r.json()["upload_id"]
+                    assert first_blob not in pipe.deleted
+                    lesson = await db.get(Lesson, own)
+                    await db.refresh(lesson)
+                    assert lesson.video_url == first_url
+                    # ...and the attach swaps it in and deletes the old files.
+                    r = await client.post(f"{BASE}/lessons/{own}/attach", headers=tok, json={"source": "blob", "upload_id": new_up})
+                    assert r.status_code == 200, r.text
+                    await db.refresh(lesson)
+                    assert lesson.video_url != first_url and new_up in lesson.video_url
+                    assert first_blob in pipe.deleted
+                    await db.refresh(row)
+                    assert row.status == "blob"
+                    # The YouTube lesson was never touched.
+                    other = await db.get(Lesson, yt)
+                    await db.refresh(other)
+                    assert other.video_url == "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+            finally:
+                await _finish(db, admin)
+
+    run(scenario)

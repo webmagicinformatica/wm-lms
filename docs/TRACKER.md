@@ -182,6 +182,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
+| P10-41 | in_progress | Owner (22 Dec): a GCP Agentic Architect video said "GitHub Actions (GH-200) Exam Prep". Shared library lessons now render with no course name (wm-content sync), `rerender_video_lessons` claims a lesson for re-render, and the 7 reused videos in that course (3 GH-200, 3 GH-300, 1 DevSecOps) are re-rendered | Renderer + content + backend | Claude |
 
 ## SEO: course pages (owner brief, 22 Dec)
 

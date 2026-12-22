@@ -319,6 +319,43 @@ async def claim_lessons(
     return out
 
 
+
+async def claim_for_rerender(db: AsyncSession, lesson_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
+    """Claims lessons whose video the pipeline made, so it can replace that video at any age (P10-41).
+
+    The normal queue never claims a lesson that has a video, and the pipeline may only replace its own Blob video
+    for 3 days after attaching it. This is the deliberate way back in: a lesson qualifies only when its current
+    video is its own pipeline Blob upload and it is used only in courses the pipeline works on. Its claim row goes
+    back to "claimed" for 7 days with no upload id, so the live video stays until the new one is attached (the
+    attach then deletes the old Blob files). Returns (lesson_id, outcome) per lesson; commits only with `apply`."""
+    now = datetime.now(timezone.utc)
+    out: list[tuple[uuid.UUID, str]] = []
+    for lesson_id in lesson_ids:
+        lesson = await db.scalar(select(Lesson).where(Lesson.id == lesson_id).with_for_update())
+        if lesson is None:
+            out.append((lesson_id, "skipped: no such lesson"))
+            continue
+        if storage.pipeline_video_blob(lesson.video_url, lesson.id) is None:
+            out.append((lesson_id, "skipped: its video isn't the pipeline's own Blob video"))
+            continue
+        if not in_work_courses(await lesson_course_statuses(db, lesson.id)):
+            out.append((lesson_id, "skipped: also used outside coming-soon, draft or published courses"))
+            continue
+        stmt = pg_insert(VideoPipelineLesson).values(
+            lesson_id=lesson.id, claimed_at=now, status="claimed", upload_id=None, updated_at=now
+        )
+        stmt = stmt.on_conflict_do_update(
+            index_elements=[VideoPipelineLesson.lesson_id],
+            set_={"claimed_at": now, "status": "claimed", "upload_id": None, "updated_at": now},
+        )
+        await db.execute(stmt)
+        out.append((lesson_id, "claimed for 7 days" if apply else "would claim (dry run)"))
+    if apply:
+        await db.commit()
+    else:
+        await db.rollback()
+    return out
+
 async def remaining_by_course(db: AsyncSession, s: CourseStudioSettings) -> tuple[list[_Course], dict[uuid.UUID, int]]:
     """Lessons still waiting for a video (claimable now), per course."""
     now = datetime.now(timezone.utc)
