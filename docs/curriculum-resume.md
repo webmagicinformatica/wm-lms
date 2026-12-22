@@ -53,7 +53,7 @@ courses by rank, then the existing courses in plan order. Expect roughly US$7–
 | 12 | `llmops-running-ai-in-production` | LLMOps: Running AI in Production | existing, content replaced |
 | 13 | `working-with-customers-fde-playbook` | Working With Customers: The Forward Deployed Engineer's Playbook | existing, content replaced |
 | 14 | `generative-ai-on-aws-bedrock` | Generative AI on AWS: Amazon Bedrock in Practice | existing, content replaced |
-| 15 | `aws-certified-ai-practitioner-exam-prep` | AWS Certified AI Practitioner (AIF-C01) Exam Prep | existing, content replaced (CB3, 22 Dec: in progress; the shell was empty) |
+| 15 | `aws-certified-ai-practitioner-exam-prep` | AWS Certified AI Practitioner (AIF-C01) Exam Prep | existing, content replaced (CB3, 22 Dec: built, 75 lessons with video, AIF-C01 mock tests; waiting on price and publish, Y-41) |
 | 16 | `aws-generative-ai-developer-professional-exam-prep` | AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep | existing, content replaced |
 | 17 | `azure-ai-fundamentals-ai-901-exam-prep` | Azure AI Fundamentals (AI-901) Exam Prep | existing, content replaced |
 | 18 | `azure-ai-apps-and-agents-developer-ai-103-exam-prep` | Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep | existing, content replaced |
