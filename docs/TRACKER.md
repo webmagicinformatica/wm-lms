@@ -213,6 +213,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: GitHub Administration (GH-100) Exam Prep (owner, 22 Dec)
+
+`github-administration-gh-100-exam-prep`, row 6 of `curriculum-resume.md` (new course), written in Claude sessions
+(owner: no API keys) (plan: BLUEPRINT v39). Content lives in `wm-content`; this repo gets docs, the tracker and the
+mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB8-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"; no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB8-01 | done | Exam research: Microsoft Learn study guide for GH-100 "GitHub Enterprise Administrator" (skills measured as of July 2026, page of 30 Nov 2026) and the "GitHub Administration" certification page read 22 Dec: 5 domains, identities and access 15–20%, enterprise environment 10–15%, secure development and compliance 25–30%, Actions 20–25%, monitor and optimize 10–15%; 100 minutes, 700 to pass, English, no published question count; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB8-02 | done | Plan (BLUEPRINT v39): 15 sections, 79 lessons (35 reused, 25 new shared `gh-admin.03-23` and `gh-actions.58-61`, 19 course-only), 21 labs in a free GitHub organization (Enterprise-only steps marked optional), 15 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 80 items (the API would have cost ≈US$18) | Planning | Claude |
+| CB8-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks and save code | Content | Claude |
+| CB8-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB8-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB8-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB8-07 | todo | Mock-test pack GH-100: two practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB8-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb8-github-gh-100.md`, CHANGELOG | Quality | Claude |
+| CB8-09 | todo | Price by size (79 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
 
 `cloud-devops-interview-prep`, row 4 of `curriculum-resume.md` (new course), planned in BLUEPRINT v38 ("Course build:
