@@ -773,6 +773,10 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   outline lives in `generator/inputs/outlines/<slug>.py`. Then: independent review → fix → merge (import) → the
   renderer sync PR → merge it → claim the lessons (`claim_video_lessons <slug>`). First used for Google Cloud
   Professional Agentic Architect: 73 items, US$11.52 (report `docs/testing/cb2-gcp-agentic-architect.md`).
+  Stage **`mock`** writes a certification's mock-test pack (wm-lms format) from a hand-written spec
+  `generator/inputs/mock-tests/<course-slug>.json`: live calls per section and exam, each finished part saved under
+  `mock-tests/parts/` (a re-run never pays for it twice), checks, link checks, `mock-tests/<cert-slug>.json`. Copy
+  it to `backend/app/scripts/data/mock_tests/` after an independent review and run `import_mock_tests`.
 - **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.

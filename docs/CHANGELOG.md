@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Google Cloud Professional Agentic Architect mock tests, CB2-11..14)
+
+- **Mock tests for Google Cloud Professional Agentic Architect**: two 60-question practice exams that follow the
+  exam's five sections and weights, scenario questions with explained answers and links to the official docs,
+  plus the free 15-question readiness check. The course page and its lessons now recommend them ("Practice for
+  the exam"); they're included in Premium.
+- The pack page's "About the exam" shows the exam facts from Google's certification page (2 hours, 50 to 60
+  questions, USD 200, then hands-on labs).
+
 ## 22 Dec 2026 (No video names a course, P10-41, P10-43)
 
 - **No lesson video names a course any more.** The Google Cloud Professional Agentic Architect course reused

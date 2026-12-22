@@ -9,7 +9,9 @@ from app.models.certification import Certification, CertificationStatus
 from app.models.mock_test import MockExam, MockQuestion, MockStudyMatch, MockTestPack
 
 # Optional "certification" object: used to create the certification when no
-# Certification has certification_slug yet. Never overwrites an existing one.
+# Certification has certification_slug yet. Never overwrites an existing one;
+# with "certification_fill_empty": true it fills only the existing one's empty
+# fields (CB2-12: certifications created by hand have no exam facts).
 CERT_FIELDS = {
     "title": 255,
     "description": None,
@@ -26,6 +28,11 @@ def validate(name: str, pack: dict) -> list[str]:
     for key in ("certification_slug", "exam_code", "duration_minutes", "exams"):
         if key not in pack:
             errors.append(f"{name}: missing '{key}'")
+    fill = pack.get("certification_fill_empty")
+    if fill is not None and not isinstance(fill, bool):
+        errors.append(f"{name}: certification_fill_empty must be true or false")
+    if fill and not isinstance(pack.get("certification"), dict):
+        errors.append(f"{name}: certification_fill_empty needs a certification object")
     cert = pack.get("certification")
     if cert is not None:
         if not isinstance(cert, dict):
@@ -97,6 +104,15 @@ async def import_pack(db: AsyncSession, name: str, data: dict) -> list[str]:
         db.add(cert)
         await db.flush()
         log.append(f"NEW  certification {cert.title} ({cert.slug}), published")
+    elif data.get("certification_fill_empty") and isinstance(data.get("certification"), dict):
+        filled = []
+        for key, value in data["certification"].items():
+            text = str(value).strip() if value is not None else ""
+            if key in CERT_FIELDS and key != "title" and text and not (getattr(cert, key) or "").strip():
+                setattr(cert, key, text)
+                filled.append(key)
+        if filled:
+            log.append(f"FILL certification {cert.slug}: {', '.join(filled)} (were empty)")
     pack = await db.scalar(
         select(MockTestPack)
         .where(MockTestPack.certification_id == cert.id)
