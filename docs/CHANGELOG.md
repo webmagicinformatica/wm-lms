@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (AWS Certified AI Practitioner course build, CB3-03..08)
+
+- New course content for **AWS Certified AI Practitioner (AIF-C01) Exam Prep**: 13 sections, 75 lessons, 16 labs,
+  13 quizzes, imported Coming soon (wm-content #18). Videos are being rendered; none names a course.
+- Mock-test import: packs can now list `link_courses`; `import_mock_tests` links those courses to the certification
+  (stage "Exam prep") when they aren't linked yet, so the course and lesson pages show the mock-test card. It never
+  removes or reorders a link (docs/mock-tests.md).
+
 ## 22 Dec 2026 (Google Cloud Professional Agentic Architect mock tests, CB2-11..14)
 
 - **Mock tests for Google Cloud Professional Agentic Architect**: two 60-question practice exams that follow the

@@ -1,11 +1,12 @@
 """Validates and imports mock-test packs (format: docs/mock-tests.md).
 Used by the import_mock_tests script and by Admin > Mock Tests > Import."""
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.models.certification import Certification, CertificationStatus
+from app.models.certification import Certification, CertificationCourse, CertificationStatus
+from app.models.course import Course
 from app.models.mock_test import MockExam, MockQuestion, MockStudyMatch, MockTestPack
 
 # Optional "certification" object: used to create the certification when no
@@ -33,6 +34,11 @@ def validate(name: str, pack: dict) -> list[str]:
         errors.append(f"{name}: certification_fill_empty must be true or false")
     if fill and not isinstance(pack.get("certification"), dict):
         errors.append(f"{name}: certification_fill_empty needs a certification object")
+    links = pack.get("link_courses")
+    if links is not None and (
+        not isinstance(links, list) or any(not isinstance(s, str) or not s.strip() for s in links)
+    ):
+        errors.append(f"{name}: link_courses must be a list of course slugs")
     cert = pack.get("certification")
     if cert is not None:
         if not isinstance(cert, dict):
@@ -83,6 +89,36 @@ def validate(name: str, pack: dict) -> list[str]:
 
 
 
+async def _link_courses(db: AsyncSession, cert: Certification, slugs: list[str]) -> list[str]:
+    """Adds each named course to the certification's prep plan (stage "Exam
+    prep", after the existing steps) when it isn't linked yet. Never removes or
+    reorders a link, so links made by hand in Admin stay as they are."""
+    log: list[str] = []
+    for slug in slugs:
+        course = await db.scalar(select(Course).where(Course.slug == slug.strip()))
+        if course is None:
+            log.append(f"WARN no course with slug {slug!r} to link to {cert.slug}")
+            continue
+        linked = await db.scalar(
+            select(CertificationCourse.id).where(
+                CertificationCourse.certification_id == cert.id, CertificationCourse.course_id == course.id
+            )
+        )
+        if linked is not None:
+            continue
+        last = await db.scalar(
+            select(func.max(CertificationCourse.order)).where(CertificationCourse.certification_id == cert.id)
+        )
+        db.add(
+            CertificationCourse(
+                certification_id=cert.id, course_id=course.id, order=(last or 0) + 1, stage="Exam prep"
+            )
+        )
+        await db.flush()
+        log.append(f"LINK course {course.slug} to certification {cert.slug} (Exam prep)")
+    return log
+
+
 async def import_pack(db: AsyncSession, name: str, data: dict) -> list[str]:
     """Creates or updates one pack (caller validates first and commits).
     Returns log lines."""
@@ -113,6 +149,7 @@ async def import_pack(db: AsyncSession, name: str, data: dict) -> list[str]:
                 filled.append(key)
         if filled:
             log.append(f"FILL certification {cert.slug}: {', '.join(filled)} (were empty)")
+    log += await _link_courses(db, cert, data.get("link_courses") or [])
     pack = await db.scalar(
         select(MockTestPack)
         .where(MockTestPack.certification_id == cert.id)
