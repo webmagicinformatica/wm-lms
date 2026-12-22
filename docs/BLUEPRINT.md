@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 36** · 22 Dec 2026
+**Version 37** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -796,6 +796,41 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`) · improved before building (v37)
+
+Owner (22 Dec, wave 3): build row 11 of `docs/curriculum-resume.md` end to end in its own session, **written in the
+session with subagents, no API key** (owner: "use claude code usage"), as CB1 was. Tracker: "Course build: AI Coding
+Assistants for Engineers" (CB13-xx).
+
+- **What was planned before:** the catalog plan said "reuses core-ai, core-ai-risk, core-git, ai-agents" and
+  "reuses AI Builder's coding-agents lesson". The live course is a **Coming-soon shell with no sections** (checked
+  22 Dec), so nothing is replaced and no learner records are in the way. Not an exam course: no mock-test pack.
+- **Improved:**
+  - **Vendor-neutral and current.** The patterns are taught once and shown with GitHub Copilot, Claude Code,
+    Cursor, OpenAI Codex and Gemini CLI. Feature names, instruction files (AGENTS.md, CLAUDE.md,
+    `.github/copilot-instructions.md`, Cursor rules, GEMINI.md), prompt files, custom commands, MCP configuration and
+    non-interactive modes were checked against each tool's docs on 22 Dec. Plans are described qualitatively, with
+    no prices or limits: "check the current plans page".
+  - **9 sections, 35 lessons, 11 labs, 9 quizzes.** Landscape and setup → context and instruction files →
+    prompting and plan-first → agents in the IDE and terminal (with permissions and sandboxes) → MCP, prompt
+    files, skills and hooks → reviewing AI code → tests, debugging and refactoring → security, secrets, hallucinated
+    packages and licensing → cloud agents, agents in CI, a team playbook and a capstone.
+  - **Reuse:** 8 library lessons whose videos already name no course (`core-ai.02/.03/.05/.09/.10/.12`,
+    `core-ai-risk.01/.02`; checked in the renderer jobs: `course_title` is `""`), so P10-41 needs no re-render.
+    The GH-300 `gh-copilot.*` lessons and `core-ai-risk.04` were not reused: their videos name another course, and
+    this course needs the vendor-neutral version. 27 course-only lessons.
+  - **Labs on free tiers, no credit card.** One private repository `ai-assist-lab` in a GitHub Codespace, created
+    by a setup script in the first lab (a small stdlib-only Python package `shoplite` with pytest tests and a
+    planted bug). GitHub Copilot Free (ask, plan and agent modes) and Gemini CLI with a personal Google account as
+    the free terminal agent; learners with Claude Code, Codex CLI or Copilot CLI may use those. The labs build on
+    each other and end with a feature shipped through a pull request.
+  - **Written in the session in the generator's formats.** `content --dry-run` writes each item's exact prompt
+    (writer rules, the renderer's script guide, the outline); subagents write the answer in the API's shape, and
+    the generator's own checks (renderer `validate-jobs`, style checks, quiz and lab checks) accept it before it is
+    saved. Two other agents review the content, split by sections.
+  - **English only**; renders dispatched by hand as soon as the jobs are merged; published at **₹129** (35
+    lessons, the medium band) once every lesson has its video and the live checks pass (owner-authorised).
 
 ### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v36)
 

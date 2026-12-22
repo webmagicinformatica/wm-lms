@@ -232,6 +232,25 @@ the tracker and the mock-test pack.
 | CB11-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb11-gcp-cloud-devops-engineer.md`, CHANGELOG | Quality | Claude |
 | CB11-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: AI Coding Assistants for Engineers (owner, 22 Dec)
+
+`ai-coding-assistants-for-engineers`, row 11 of `curriculum-resume.md` ("existing, content replaced"), in its own
+session (wave 3). **Written in the session with subagents, not with the API key** (owner, 22 Dec), as CB1 was. Not an
+exam course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB13-00 | done | Decisions (owner, 22 Dec, from the parent session): written in the Claude Code session (subagents write sections in parallel, different subagents review), **no API key and no paid Curriculum run**; English only; reuse shared lessons; no mock tests; vendor-neutral (Copilot, Claude Code, Cursor, Codex, Gemini CLI), labs on free tiers with a sample repository; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB13-01 | in_progress | Research: current docs of each tool (features, plans, free tiers, instruction files, MCP, agents) and sources for the risk facts, so the content is accurate. Live course checked 22 Dec: a Coming-soon shell with no sections (nothing to replace) | Planning | Claude |
+| CB13-02 | todo | Plan (BLUEPRINT): sections, lessons (reused / course-only), labs on free tiers, quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB13-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats, in parallel subagents | Content | Claude |
+| CB13-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB13-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB13-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB13-07 | todo | Every video names this course or no course (P10-41): reused lessons' renderer jobs checked for `course_title` | Quality | Claude |
+| CB13-08 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb13-ai-coding-assistants.md`; CHANGELOG | Quality | Claude |
+| CB13-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
 `aws-certified-ai-practitioner-exam-prep`, row 15 of `curriculum-resume.md` ("existing, content replaced"), written with
