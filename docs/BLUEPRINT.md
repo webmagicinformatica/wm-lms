@@ -938,6 +938,7 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **No video names a course** (owner, after a GCP Agentic Architect lesson played a GH-200 video): one lesson's video plays in every course that lists it, and the lesson page shows the course. Every video drops the course line on its title card and closes with "See you in the next lesson"; the renderer ignores `course_title`. All existing videos (554 English, 80 Hindi) are re-rendered, the GCP Agentic Architect course first (P10-41, P10-43). Before any course is published, every reused lesson's video is checked (P10-42). |
 | 22 Dec | **AWS Certified AI Practitioner (AIF-C01) is written by the Claude API** from the wm-content Curriculum workflow (as CB2), **English only**, with a mock-test pack also written by the API; price and publish stay with the owner (CB3-00). |
 | 22 Dec | **Google Cloud Professional Agentic Architect is written by the Claude API from the GitHub Actions Curriculum workflow in wm-content**, with the key as the wm-content Actions secret `ANTHROPIC_API_KEY` (cloud sessions can't hold an Anthropic key as a network secret). **No Hindi for this course** (owner: "I don't want Hindi"). |
 | 22 Dec | **Google Cloud Professional Agentic Architect Exam Prep: ₹149, published once every lesson had its video** (owner: "once lesson attached to the course, you can publish it with the price you're recommending"); the top of the ₹50–150 range for its size (53 lessons). |

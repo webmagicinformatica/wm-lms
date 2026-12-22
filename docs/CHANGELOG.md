@@ -2,14 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 22 Dec 2026 (Shared lesson videos name no course, P10-41)
+## 22 Dec 2026 (No video names a course, P10-41, P10-43)
 
-- **A lesson shared by several courses no longer shows another course's name in its video.** The Google Cloud
-  Professional Agentic Architect course reused 7 lessons first made for GH-200, GH-300 and DevSecOps, and their
-  videos said, for example, "GitHub Actions (GH-200) Exam Prep" on the title card and "Keep going with…" at the end.
-  Library lessons now render with no course name ("See you in the next lesson"), and those 7 videos are re-rendered.
+- **No lesson video names a course any more.** The Google Cloud Professional Agentic Architect course reused
+  lessons whose videos were made for GH-200, GH-300 and DevSecOps, and showed those course names on the title card
+  and in "Keep going with…". Owner decision: no video names a course; the lesson page already does. Every video
+  now opens with just the lesson title and closes with "See you in the next lesson". All existing videos are being
+  re-rendered, the GCP Agentic Architect course first.
 - **Admin script `rerender_video_lessons`** (Actions → Run a course setup script): lets the video pipeline replace
-  a lesson's own pipeline video at any age, after its job file changes. Dry run by default, `--apply` to save.
+  its own videos at any age, by lesson id, `--course <slug>` or `--all`. Dry run by default, `--apply` to save.
 
 ## 22 Dec 2026 (Course pages for search engines, SEO-01..05, PR #228)
 
