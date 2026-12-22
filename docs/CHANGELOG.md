@@ -2,6 +2,19 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Next lesson from the video player, in full screen too, VP-01, PR #236)
+
+- **Go to the next lesson without leaving full screen.** The lesson video player has a **Next** button (top right of
+  the video on phones) and **Shift + N**. In a video's last 15 seconds and at the end, an **Up next** card names the
+  next lesson, lab or quiz with a **Play next** button. Going next from full screen opens the next video in full
+  screen and starts it; when the browser won't allow that, a **Continue in full screen** button appears on the new
+  video. Labs with videos have it too.
+- The course's last item shows no Next. A next lesson that needs enrollment shows a lock and **Enroll to unlock**,
+  and opens the usual "Enrollment required" page.
+- **iPhone:** Safari's full screen there is Apple's own player, where site buttons can't show. At the end of a video
+  the player now leaves full screen so the Up next card is right there, and once it has ended the lock-screen /
+  Control Center "next" button opens the next lesson.
+
 ## 22 Dec 2026 (AWS Certified AI Practitioner course build, CB3-03..08)
 
 - New course content for **AWS Certified AI Practitioner (AIF-C01) Exam Prep**: 13 sections, 75 lessons, 16 labs,

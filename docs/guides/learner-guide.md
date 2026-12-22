@@ -86,8 +86,17 @@ Lesson videos play in our own player.
 - **On your phone:** tap the video to show or hide the controls, and double-tap the left or right side to go back
   or forward 10 seconds. The picture-in-picture button keeps the video playing in a small window while you use other
   apps (on phones and browsers that support it), and your lock screen shows the lesson with play and pause.
+- **Next lesson without leaving full screen:** the player has a **Next** button (on a phone, top right of the
+  video while the controls show). In the last 15 seconds and at the end, an **Up next** card names the next lesson,
+  lab or quiz with a **Play next** button (close it with ×). In full screen the next video opens in full screen and
+  starts playing; if your browser doesn't allow that, tap **Continue in full screen** on the new video. Going next
+  this way doesn't mark the lesson complete; watching to the end or **Complete & continue** does. If the next lesson
+  needs enrollment, the button shows a lock and opens the usual "Enrollment required" page.
+- **On an iPhone**, full screen is Apple's own video player, where our buttons can't appear: when the video ends
+  the player leaves full screen so the Up next card is right there, and the "next" button on the lock screen or in
+  Control Center (after the video ends) opens the next lesson. Tap full screen again on the new video. (iPads work like a computer.)
 - **Keyboard shortcuts** (click the video first): Space or K play/pause, J / L back/forward 10 s, ← / → 5 s,
-  ↑ / ↓ volume, F full screen, C captions, M mute, Shift + < / > slower/faster.
+  ↑ / ↓ volume, F full screen, C captions, M mute, Shift + < / > slower/faster, Shift + N next lesson.
 - If a lesson page was left open for many hours, the video link may expire; press **Reload** on the video and it
   carries on from where you were.
 - Your email appears faintly over the video. It's there to discourage people from recording and sharing paid

@@ -592,6 +592,11 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
     claim lapses. The sync's PR text names the courses that need it. P10-20 drops claims for uploads.
   - The renderer treats only "already has a video" as a skip.
 
+**Next item from the player (VP-01, 22 Dec):** lesson and lab pages pass `next={playerNext(slug, nextItem, wholeCourseUnlocked)}`
+to `VideoEmbed`; the player shows Next (bar / phone pill / Shift+N) and an "Up next" card, and carries full screen
+to the next page through `sessionStorage["wm-player-next"]` (spec: `docs/course-studio.md` "Video player (8e)").
+iPhone has only Apple's native video full screen: no site controls there, so the player exits it at the end.
+
 ### Renderer sync: scripts reach the renderer by themselves (P10-13, 20 Dec)
 
 wm-content's workflow **Sync to renderer** (`.github/workflows/renderer-sync.yml`, tool `tools/renderer_sync.py`)

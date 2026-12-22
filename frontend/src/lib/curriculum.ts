@@ -7,6 +7,8 @@ export type CurriculumItem = {
   order: number;
   sectionId: string | null;
   sectionTitle: string | null;
+  /** Free preview: open to visitors who aren't enrolled (the sidebar's lock rule). */
+  isPreview?: boolean;
 };
 
 /**
@@ -28,6 +30,7 @@ export function flattenCurriculum(sections: SectionPublic[], labs: LabPublic[] =
       order: entry.item.order,
       sectionId: section.id,
       sectionTitle: section.title,
+      isPreview: Boolean(entry.item.is_preview),
     })),
   );
 
@@ -41,6 +44,7 @@ export function flattenCurriculum(sections: SectionPublic[], labs: LabPublic[] =
       order: lab.order,
       sectionId: null,
       sectionTitle: null,
+      isPreview: Boolean(lab.is_preview),
     }));
 
   return [...sectionItems, ...unassignedLabs];
@@ -71,4 +75,23 @@ export function curriculumItemHref(slug: string, item: CurriculumItem): string {
   if (item.kind === "quiz") return `/courses/${slug}/quizzes/${item.id}`;
   if (item.kind === "lab") return `/courses/${slug}/labs/${item.id}`;
   return `/courses/${slug}/lessons/${item.id}`;
+}
+
+/** What the video player needs to offer the next item ("Next" button, "Up next" card). */
+export type PlayerNext = {
+  href: string;
+  title: string;
+  kind: CurriculumItem["kind"];
+  /** Not enrolled and not a free preview: the link opens the usual "Enrollment required" page. */
+  locked: boolean;
+};
+
+export function playerNext(slug: string, item: CurriculumItem | null, wholeCourseUnlocked: boolean): PlayerNext | null {
+  if (!item) return null;
+  return {
+    href: curriculumItemHref(slug, item),
+    title: item.title,
+    kind: item.kind,
+    locked: !wholeCourseUnlocked && !item.isPreview,
+  };
 }

@@ -167,3 +167,31 @@ export function ReplayIcon({ className }: P) {
     </Svg>
   );
 }
+
+/** Next item: a play triangle against a bar (the usual "skip to next"). */
+export function NextIcon({ className }: P) {
+  return (
+    <Svg className={className} fill>
+      <path d="M5 6.07v11.86a1 1 0 0 0 1.52.85l9.1-5.93a1 1 0 0 0 0-1.7l-9.1-5.93A1 1 0 0 0 5 6.07Z" />
+      <rect x="17" y="5" width="2.6" height="14" rx="1.1" />
+    </Svg>
+  );
+}
+
+export function LockSmallIcon({ className }: P) {
+  return (
+    <Svg className={className}>
+      <rect x="5" y="11" width="14" height="9.5" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </Svg>
+  );
+}
+
+export function CloseIcon({ className }: P) {
+  return (
+    <Svg className={className}>
+      <path d="M6 6l12 12" />
+      <path d="M18 6 6 18" />
+    </Svg>
+  );
+}
