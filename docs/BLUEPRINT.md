@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 37** · 22 Dec 2026
+**Version 38** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -796,6 +796,43 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Certified Argo Project Associate (CAPA) (`capa-argo-exam-prep`) · improved before building (v38)
+
+Owner (22 Dec, wave 3, "more courses"): build row 7 of `docs/curriculum-resume.md` end to end and publish it, written
+in the session (owner: "no dont use keys for it / use claude code usage"). Tracker: "Course build: Certified Argo
+Project Associate (CAPA) Exam Prep" (CB9-xx).
+
+- **What was planned before:** the catalog plan said "cheap add-on to GitOps with Argo CD; reuses gitops-with-argo-cd
+  modules, k8s-*, core-cicd.05, core-exam; ~8 new lessons". None of those Argo or Kubernetes modules exist yet
+  (GitOps with Argo CD is an unwritten plan), so almost everything is new. The course and a CAPA certification don't
+  exist on the site.
+- **Exam research:** the CNCF curriculum (`CAPA_Curriculum.pdf`) and the Linux Foundation certification page were read
+  on 22 Dec and transcribed to wm-content `generator/inputs/exam-guides/`: Argo Workflows 36%, Argo CD 34%, Argo
+  Rollouts 18%, Argo Events 12%; online proctored multiple choice, 90 minutes, US$250 with one retake, valid 2 years.
+  The LF page states no question count or pass mark; candidates report 60 questions and 75%, so lessons say "about"
+  and point to the handbook. Current versions: Argo CD 3.6, Workflows 4.1, Rollouts 1.11, Events 1.9.
+- **Improved:**
+  - **Follows the curriculum, not the old "add-on" idea.** 11 sections: start here (exam, Kubernetes custom
+    resources and controllers, the lab); Argo CD in four (fundamentals, sync, Helm and Kustomize, reconciliation
+    patterns); Argo Workflows in three (fundamentals, steps/DAGs/templates, artifacts and data processing); Argo
+    Rollouts; Argo Events; a final review of how the four fit together, two domain reviews and exam strategy.
+  - **Starts the GitOps library:** 22 new shared lessons `gitops-argo.01-22` (Argo CD and Argo Rollouts), written
+    course-neutral so GitOps with Argo CD (row 48) can list them; 26 course-only lessons (exam, lab, Argo Workflows,
+    Argo Events, reviews); 6 `core-exam` lessons reused (their videos were made course-neutral by CB3-07).
+    `core-cicd.05` is not reused: its video still names another course. 54 lessons in all, so ₹149 by size.
+  - **Free labs.** 17 short labs on a local kind cluster (Docker, or a GitHub Codespace), UIs by port-forward on
+    localhost only. Argo CD deploys from the learner's fork of `argoproj/argocd-example-apps` (guestbook, Helm,
+    Kustomize, sync waves, app of apps, ApplicationSet); Workflows uses the quick-start manifest with MinIO
+    (artifacts, a map-reduce job); Rollouts uses the `rollouts-demo` images (canary, blue-green with a failing
+    analysis); Events runs a webhook that starts a workflow.
+  - **Written in the session, in the generator's formats.** The free generator dry run writes the exact prompts
+    (76 items; the API would have cost about US$18). Nine writer agents answer them, each checking its work against
+    the projects' own docs and examples, and a harness runs every answer through the generator's own checks and
+    save code (renderer `validate-jobs --strict`, style, quiz and lab checks). Two different agents review.
+  - **Mock tests:** two 60-question practice exams split by weight 22/20/11/7, written in the session and reviewed
+    independently; the pack creates the CAPA certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave authorisation).
 
 ### Course build: Prometheus Certified Associate (PCA) (`prometheus-certified-associate-pca-exam-prep`) · improved before building (v37)
 
