@@ -10,10 +10,10 @@ on:
       script:
         description: "Script to run"
         type: choice
-        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats, tidy_footer_links, create_ai_blog_posts, self_paced_mode, import_mock_tests, setup_youtube_links, generate_job_assessments, grant_premium, fetch_jobs, resend_failed_reminders, unpublish_sample_jobs, find_text, remove_dabeer_mentions, clean_content_html, clear_error_logs, reset_two_factor, create_aws_cloud_practitioner_prep, create_azure_fundamentals_az_900_prep, create_terraform_associate_004_prep, create_kubernetes_essentials_cka_ckad, set_course_status, set_course_price_and_publish, set_course_images, add_job_sources, set_lesson_videos, set_site_switches, claim_video_lessons]
+        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats, tidy_footer_links, create_ai_blog_posts, self_paced_mode, import_mock_tests, setup_youtube_links, generate_job_assessments, grant_premium, fetch_jobs, resend_failed_reminders, unpublish_sample_jobs, find_text, remove_dabeer_mentions, clean_content_html, clear_error_logs, reset_two_factor, create_aws_cloud_practitioner_prep, create_azure_fundamentals_az_900_prep, create_terraform_associate_004_prep, create_kubernetes_essentials_cka_ckad, set_course_status, set_course_price_and_publish, set_course_images, add_job_sources, set_lesson_videos, set_site_switches, claim_video_lessons, rerender_video_lessons]
         required: true
       args:
-        description: "Arguments for the script, if it takes any (grant_premium: email or name before @, then optional days; clear_error_logs: --before YYYY-MM-DD, add --apply to delete; clean_content_html: --apply to save; set_course_price_and_publish: slug price [publish] repeated, then --apply to save; reset_two_factor: full email; claim_video_lessons: one or more course slugs)"
+        description: "Arguments for the script, if it takes any (grant_premium: email or name before @, then optional days; clear_error_logs: --before YYYY-MM-DD, add --apply to delete; clean_content_html: --apply to save; set_course_price_and_publish: slug price [publish] repeated, then --apply to save; reset_two_factor: full email; claim_video_lessons: one or more course slugs; rerender_video_lessons: lesson ids, then --apply to save)"
         type: string
         required: false
         default: ""
@@ -40,7 +40,7 @@ jobs:
           script: |
             set -e
             case "$SCRIPT" in
-              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats|tidy_footer_links|create_ai_blog_posts|self_paced_mode|import_mock_tests|setup_youtube_links|generate_job_assessments|grant_premium|fetch_jobs|resend_failed_reminders|unpublish_sample_jobs|find_text|remove_dabeer_mentions|clean_content_html|clear_error_logs|reset_two_factor|create_aws_cloud_practitioner_prep|create_azure_fundamentals_az_900_prep|create_terraform_associate_004_prep|create_kubernetes_essentials_cka_ckad|set_course_status|set_course_price_and_publish|set_course_images|add_job_sources|set_lesson_videos|set_site_switches|claim_video_lessons) ;;
+              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats|tidy_footer_links|create_ai_blog_posts|self_paced_mode|import_mock_tests|setup_youtube_links|generate_job_assessments|grant_premium|fetch_jobs|resend_failed_reminders|unpublish_sample_jobs|find_text|remove_dabeer_mentions|clean_content_html|clear_error_logs|reset_two_factor|create_aws_cloud_practitioner_prep|create_azure_fundamentals_az_900_prep|create_terraform_associate_004_prep|create_kubernetes_essentials_cka_ckad|set_course_status|set_course_price_and_publish|set_course_images|add_job_sources|set_lesson_videos|set_site_switches|claim_video_lessons|rerender_video_lessons) ;;
               *) echo "unknown script: $SCRIPT"; exit 1 ;;
             esac
             # Only plain words (emails, names, numbers) may be passed as arguments.

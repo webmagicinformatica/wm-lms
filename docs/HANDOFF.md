@@ -622,8 +622,19 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
   runs without either secret, and job files and PR text carry only lesson content, keys, ids and counts.
 - **After merging the renderer PR:** claim the new lessons (`claim_video_lessons <slug>`, until P10-20); the daily
   run then renders 30 a day, English first, then Hindi once the English video is in Blob.
-- Not here: re-rendering a lesson that has its video (P10-20 adds `rerender`), deleting job files of lessons
-  that got their video another way (they are left; the daily run records them as skipped).
+- **Shared lessons name no course (P10-41, 22 Dec):** a library lesson (any key that isn't `<slug>.<nn>`, or one
+  marked shared) gets `course_title: ""` in its job, so its one video has no course on the title card and closes with
+  "See you in the next lesson". Before this, a reused lesson showed the first course's name (the GCP Agentic
+  Architect course played "GitHub Actions (GH-200) Exam Prep").
+- **Re-rendering a lesson that has its video (P10-41):** edit its job file in the renderer, then run
+  `rerender_video_lessons <lesson_id> …` (Actions → run-course-script; dry run, then add `--apply`). It takes only
+  lessons whose video is the pipeline's own attached Blob upload, with no other upload under way, and sets
+  `video_pipeline_lessons.rerender_until` 7 days ahead (the row stays `blob`, so release, counts and the YouTube
+  switch are unchanged). The live video stays until the new one is attached; the attach deletes the old files and
+  clears `rerender_until`. Then run the renderer's **daily** workflow with `only` set to each job file, one run at a
+  time (the `daily` concurrency group keeps a single queued run); an `only` run renders even a published lesson again.
+- Not here: deleting job files of lessons that got their video another way (they are left; the daily run records
+  them as skipped).
 - **Workflow shape (security):** three jobs. `ids` holds `LMS_CONTENT_TOKEN`, finds the open sync PR and packs only
   what the sync reads; `sync` runs the renderer's code (`validate-jobs`) with `permissions: {}`, no secrets, plain
   clones and no caches; `publish` holds `RENDERER_TOKEN`, runs no renderer code or git hooks, and copies only job

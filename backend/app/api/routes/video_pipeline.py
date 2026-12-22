@@ -114,14 +114,15 @@ LOCKED_IN = "This lesson's pipeline video was attached more than 3 days ago, so 
 def _replaceable_own_blob(lesson: Lesson, row: VideoPipelineLesson | None, now: datetime) -> str | None:
     """None when the lesson has no video. When its video is this lesson's
     pipeline Blob, its blob name, but only while the pipeline may still
-    replace it (attached within 3 days, or still claimed); 409 otherwise,
+    replace it (attached within 3 days, still claimed, or claimed for a
+    re-render by `rerender_video_lessons`); 409 otherwise,
     and for any other video."""
     if not (lesson.video_url or "").strip():
         return None
     own = _own_blob(lesson)
     if own is None:
         raise _conflict(HAS_VIDEO)
-    if not (vp.recently_attached_blob(row, now) or vp.live_claim(row, now)):
+    if not (vp.recently_attached_blob(row, now) or vp.live_claim(row, now) or vp.rerender_claim(row, now)):
         raise _conflict(LOCKED_IN)
     return own
 
@@ -261,6 +262,7 @@ async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncS
     if payload.duration_seconds is not None:
         lesson.duration_seconds = payload.duration_seconds
     row.attached_at = now
+    row.rerender_until = None
     row.updated_at = now
     await db.commit()
     if to_delete:
