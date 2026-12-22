@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 178 | 9 | 12 | 23 |
+| 183 | 9 | 13 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -53,6 +53,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
+| Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
 | Y-36 | **Free disk space on the production VM** (CB1-14): the 29 GB disk is full (253 MB free), so deploys can't restart the site; the last fixes (#219) are built but not live. About 19 GB is in the login user's home folder: `dabeer-ai-course` 7.2 GB, `.local` 2.3 GB, `.vscode-server` 1.7 GB, `venv` 1.6 GB, `linkedin` 1.6 GB, `.cache` 1.5 GB, `azlabs` 0.9 GB; plus `/tmp/claude-1000` 1 GB and the system journal 1 GB. Move or delete what you don't need there (or grow the disk in the Azure portal), then tell Claude to re-deploy. Claude won't delete your files | VM (SSH) or Azure portal |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -180,6 +182,20 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
+
+## SEO: course pages (owner brief, 22 Dec)
+
+Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRINT v31).
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| SEO-01 | done | robots.txt always lists `Sitemap: https://webmagicinformatica.com/sitemap.xml` (#228) | Frontend | Claude |
+| SEO-02 | done | Course JSON-LD completed: full description, image, inLanguage, offers.category, hasCourseInstance (Online, courseWorkload). Google no longer shows Course rich results (retired 2025); kept for Bing and AI search (#228) | Frontend | Claude |
+| SEO-03 | done | Meta and OG descriptions end at a sentence or word, sitewide; Azure Foundation description rewritten (~155 characters) in wm-content (#228, wm-content #15) | Frontend + content | Claude |
+| SEO-04 | done | BreadcrumbList JSON-LD on course pages (Home > Courses > course) (#228) | Frontend | Claude |
+| SEO-05 | done | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) (wm-content #15) | Content | Claude |
+| SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
+| SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
 ## Course build: Google Cloud Professional Agentic Architect (owner, 21 Dec)
 

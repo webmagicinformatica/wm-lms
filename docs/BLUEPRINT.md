@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 30** · 22 Dec 2026
+**Version 31** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,33 @@ Pro" (CB1-xx).
   - **Videos** need the lesson ids from the site: rendering waits for the renderer sync (P10-13). Everything the
     sync needs (scripts in both languages, YouTube text) is in the library; no job files are written by hand.
   - **Publishing stays with the owner**, with a checklist in "Waiting on you".
+
+### SEO: course pages rank higher (`SEO-xx`) · improved before building (v31)
+
+Owner brief (22 Dec, handed over from the AZ Labs session): rank webmagicinformatica.com higher on Google, starting
+with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
+
+- **Already good (checked 22 Dec):** title, robots meta, canonical, Open Graph and Twitter tags, a working OG image,
+  alt text, one H1, ~2,300 server-rendered words, fast response, in `sitemap.xml`.
+- **Improved before building:**
+  - **robots.txt** comes from Admin → Website & SEO, so the route adds the `Sitemap:` line when the admin text has
+    none, instead of relying on the setting (SEO-01).
+  - **Course JSON-LD:** Google retired the Course info rich result in 2025 (Search Central blog, 12 Jun 2025;
+    dropped from Search Console in Sep 2025), so the Rich Results Test will not show a Course result whatever we
+    add. Bing and AI search still read the markup and it costs nothing, so it is completed anyway: full plain-text
+    description, `image`, `inLanguage`, `offers.category` (Free/Paid), `hasCourseInstance` (`courseMode` Online,
+    `courseWorkload` from the course's total duration as an ISO 8601 duration). Checked against schema.org
+    (Schema Markup Validator), not the Rich Results Test (SEO-02).
+  - **Descriptions are shortened at a sentence or word boundary sitewide**, never mid-sentence where a sentence
+    fits (SEO-03); the Azure Foundation description itself is rewritten to ~155 characters in wm-content.
+  - **BreadcrumbList JSON-LD** (Home > Courses > course) on every course page (SEO-04).
+  - **Search terms:** the Azure Foundation SEO title and the first line of its description use the words people
+    search ("Azure course", "hands-on labs", "AZ-104"). The course name and H1 stay "Azure Foundation" (it is on
+    certificates and orders); renaming is an owner question (Y-38). No price in the copy: it would go stale when
+    the price changes, and the price is in the Offer markup (SEO-05).
+  - **Search Console** (read-only service account) once its credentials arrive: not-indexed reasons and search
+    queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
+- **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
 ## 3. Decisions agreed
 

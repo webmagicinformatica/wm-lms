@@ -56,8 +56,8 @@ export default async function AdminSeoPage({
               className="rounded-md border border-border bg-surface px-3 py-2 font-mono text-xs"
             />
             <span className="text-xs text-muted">
-              Plain text, served verbatim. Include a &ldquo;Sitemap:&rdquo; line pointing at your
-              sitemap.xml if you want crawlers to discover it from here.
+              Plain text, served as written. If it has no &ldquo;Sitemap:&rdquo; line, the site adds
+              one pointing at /sitemap.xml so crawlers always find it.
             </span>
           </label>
         </Section>
