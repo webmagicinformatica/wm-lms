@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { CommunityPost, LessonNote, LessonPublic, LessonRatingSummary } from "@/lib/types";
-import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
+import { curriculumItemHref, flattenCurriculum, playerNext } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { InstructorCard } from "@/components/brand/instructor-card";
@@ -298,6 +298,7 @@ export default async function LessonPage({
                 lessonId={lessonId}
                 title={lessonMeta?.title ?? lesson.title}
                 courseTitle={course.title}
+                next={playerNext(slug, nextItem, wholeCourseUnlocked)}
               />
             )}
 

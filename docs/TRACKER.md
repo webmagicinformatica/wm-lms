@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 186 | 11 | 20 | 24 |
+| 188 | 10 | 19 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -194,8 +194,8 @@ Plan: BLUEPRINT v35.
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| VP-01 | in_progress | "Next" control in the player (control bar / phone centre row, Shift+N), "Up next" card in the last 15 s and at the end, locked state, hidden on the last item; full screen kept across the move where the browser allows, "Continue in full screen" otherwise; iPhone: leave native full screen at the end, Media Session next track | Frontend | Claude |
-| VP-02 | todo | Tests (desktop + phone screenshots, no horizontal scroll), report `testing/vp-next-lesson-fullscreen.md`, independent review, CHANGELOG, learner guide | Docs + QA | Claude |
+| VP-01 | done | "Next" control in the player (control bar / phone centre row, Shift+N), "Up next" card in the last 15 s and at the end, locked state, hidden on the last item; full screen kept across the move where the browser allows, "Continue in full screen" otherwise; iPhone: leave native full screen at the end, Media Session next track | Frontend | Claude |
+| VP-02 | done | Tests (desktop + phone screenshots, no horizontal scroll), report `testing/vp-next-lesson-fullscreen.md`, independent review, CHANGELOG, learner guide | Docs + QA | Claude |
 
 ## SEO: course pages (owner brief, 22 Dec)
 

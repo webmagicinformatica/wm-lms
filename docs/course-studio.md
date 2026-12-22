@@ -466,7 +466,7 @@ chapter, same share of it; without chapters, the same share of the video), remem
 - **Layout:** the wrapper is a size container. Under 42rem of player width (phones) the play/±10 buttons move to
   the middle and the volume slider is hidden; captions hide while those centre buttons show.
 - **Shortcuts** (player focused or fullscreen, never just hovered; captured before the lesson's ←/→ navigation): Space/K,
-  J/L ±10 s, ←/→ ±5 s, ↑/↓ volume, F, C, M, Shift+< / Shift+> speed. On the seek bar also Home/End/PageUp/PageDown.
+  J/L ±10 s, ←/→ ±5 s, ↑/↓ volume, F, C, M, Shift+< / Shift+> speed, Shift+N next item (VP-01). On the seek bar also Home/End/PageUp/PageDown.
 - **Phones:** tap shows/hides controls, double-tap the left/right third skips ∓10 s with a ripple.
 - **Resume:** `localStorage["wm-video-resume:<lessonId>"]` (whole seconds), saved every 5 s, on pause and when the
   page hides. Not restored under 5 s or within the last 10 s; cleared at the end and by **Start over**. Speed,
@@ -483,6 +483,17 @@ chapter, same share of it; without chapters, the same share of the video), remem
   with the player, shows in fullscreen). In iPhone native fullscreen the track is switched to `showing` instead.
 - **Download:** `controlsList="nodownload"`, no context menu on the video, and links that expire. There is no
   watermark: it was built and then removed at the owner's request (13 Dec).
+
+- **Next item (VP-01):** `next` prop (`PlayerNext` from `lib/curriculum.ts` `playerNext()`, the page's next
+  curriculum item; null on the last). Wide players: a Next button after ±10 s; phone-sized: a "Next" pill top right
+  while the controls show; Shift+N. "Up next" card top right in the last 15 s (past half way) and at the end, with
+  a polite screen-reader announcement. Locked (not enrolled, not a free preview) shows a lock and "Enroll to unlock".
+  Going next writes `sessionStorage["wm-player-next"]` (`href`, `at`, `fullscreen`); the next page's player reads it
+  once (10 s, same path), autoplays and, if it was in element full screen, calls `requestFullscreen()` (works while
+  the click or key press is still a live user activation, 5 s in Chromium/Firefox); refused → "Continue in full
+  screen" button for 8 s. The next href is prefetched once in full screen or when the card shows. iPhone (native
+  video full screen only): on `ended` with a next item the player calls `webkitExitFullscreen()`; Media Session
+  `nexttrack` goes next, registered only after `ended` (on iPhone it would replace the ±10 s lock-screen buttons). Going next doesn't mark the lesson done.
 
 ### Owner setup
 

@@ -985,8 +985,9 @@ mode." Today a learner watching full screen must leave it to find the next lesso
   8 seconds. Going next from the player also starts the next video (when the browser allows sound without a tap).
 - **iPhone:** Safari on iPhone has no element full screen; only the video itself goes full screen (Apple's own
   player), so no site button can appear there. What we do: when the video ends in iPhone full screen and there's a
-  next item, the player leaves full screen so the "Up next" card and Next button are right there; the lock screen
-  / Control Center "next track" button goes to the next item (Media Session). The new lesson can't re-enter full
+  next item, the player leaves full screen so the "Up next" card and Next button are right there; once the video
+  has ended, the lock screen / Control Center "next track" button goes to the next item (Media Session; only then,
+  because on iPhone it replaces the ±10 s buttons while the video plays). The new lesson can't re-enter full
   screen on its own (Apple requires a tap). iPad uses element full screen, so it works as on desktop.
 - **Completion unchanged:** going next from the player doesn't mark the lesson done (like → and the sidebar);
   watching to the end still does.

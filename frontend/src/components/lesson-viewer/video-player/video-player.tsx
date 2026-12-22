@@ -3,12 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
+import type { PlayerNext } from "@/lib/curriculum";
+
 import {
   Back10Icon,
   CaptionsIcon,
   ChaptersIcon,
+  CloseIcon,
   Forward10Icon,
   FullscreenIcon,
+  LockSmallIcon,
+  NextIcon,
   PauseIcon,
   PipIcon,
   PlayIcon,
@@ -28,6 +33,12 @@ const SAVE_EVERY_S = 5;
 const RESUME_MIN_S = 5;
 const RESUME_END_GAP_S = 10;
 const DOUBLE_TAP_MS = 300;
+/** The "Up next" card shows in a video's last seconds (only past half way, so a short video isn't covered at once). */
+const UP_NEXT_LEAD_S = 15;
+/** Going next from the player: the next page's player resumes full screen and starts playing (VP-01). */
+const NEXT_HANDOFF_KEY = "wm-player-next";
+const NEXT_HANDOFF_MAX_MS = 10_000;
+const FS_PROMPT_MS = 8000;
 
 const PREF = {
   rate: "wm-player-rate",
@@ -46,6 +57,26 @@ function readStore(key: string): string | null {
     return null;
   }
 }
+function takeSession(key: string): string | null {
+  try {
+    const value = window.sessionStorage.getItem(key);
+    window.sessionStorage.removeItem(key);
+    return value;
+  } catch {
+    return null;
+  }
+}
+function writeSession(key: string, value: string) {
+  try {
+    window.sessionStorage.setItem(key, value);
+  } catch {
+    /* storage blocked: the next video just doesn't resume full screen */
+  }
+}
+
+const KIND_WORD: Record<PlayerNext["kind"], string> = { lesson: "lesson", lab: "lab", quiz: "quiz" };
+const KIND_ACTION: Record<PlayerNext["kind"], string> = { lesson: "Play next", lab: "Open lab", quiz: "Start quiz" };
+
 function writeStore(key: string, value: string | null) {
   try {
     if (value === null) window.localStorage.removeItem(key);
@@ -80,7 +111,11 @@ function linkExpired(url: string): boolean {
   }
 }
 
-type WebkitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitDisplayingFullscreen?: boolean };
+type WebkitVideo = HTMLVideoElement & {
+  webkitEnterFullscreen?: () => void;
+  webkitExitFullscreen?: () => void;
+  webkitDisplayingFullscreen?: boolean;
+};
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 type WebkitDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
 
@@ -122,7 +157,8 @@ export type VideoPlayerProps = {
   lessonId?: string | null;
   title?: string | null;
   courseTitle?: string | null;
-  /** The signed-in learner's email, drawn faintly over the video. */
+  /** The next curriculum item ("Next" button, Shift+N, "Up next" card); null on the course's last item. */
+  next?: PlayerNext | null;
   className: string;
 };
 
@@ -133,6 +169,7 @@ export type VideoPlayerProps = {
  */
 export function VideoPlayer(props: VideoPlayerProps) {
   const { lessonId, title, courseTitle, className } = props;
+  const nextItem = props.next ?? null;
   const router = useRouter();
   // Each server render signs fresh links, so a router.refresh() (e.g. marking the lesson done) passes new URLs
   // for the same files. Keep the first ones so playback isn't restarted; take new ones only when the file itself
@@ -208,6 +245,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const [resumeChip, setResumeChip] = useState<number | null>(null);
   const [flash, setFlash] = useState<{ id: number; label: React.ReactNode } | null>(null);
   const [ripple, setRipple] = useState<{ id: number; side: "left" | "right" } | null>(null);
+  // "Up next" closed by the learner: near the end, or on the end screen (each closes it for that moment only).
+  const [upNextClosed, setUpNextClosed] = useState<null | "near" | "end">(null);
+  // Arrived from the previous video's Next in full screen, but the browser wouldn't re-enter it on its own.
+  const [fsPrompt, setFsPrompt] = useState(false);
+  // Arrived from the previous video's Next: start playing once the file is ready.
+  const autoplayPending = useRef(false);
   const pipSupported = usePipSupported();
 
   const shown = !playing || !idle || menu !== null || scrubbing;
@@ -450,6 +493,37 @@ export function VideoPlayer(props: VideoPlayerProps) {
     else void v.requestPictureInPicture?.().catch(() => {});
   }, []);
 
+  // ---- next item (VP-01) ---------------------------------------------------------
+  const hasNext = nextItem !== null;
+  const nextHref = nextItem?.href ?? null;
+  const nextLocked = nextItem?.locked ?? false;
+  function goNext() {
+    if (!nextItem) return;
+    const d = document as WebkitDocument;
+    const inFullscreen = wrap.current !== null && (d.fullscreenElement ?? d.webkitFullscreenElement ?? null) === wrap.current;
+    // A locked item opens the "Enrollment required" page, which has no video to put back in full screen.
+    writeSession(NEXT_HANDOFF_KEY, JSON.stringify({ href: nextItem.href, at: Date.now(), fullscreen: inFullscreen && !nextItem.locked }));
+    savePosition();
+    router.push(nextItem.href);
+  }
+  const goNextRef = useRef(goNext);
+  useEffect(() => {
+    goNextRef.current = goNext;
+  });
+
+  const nearEnd = duration > 0 && current >= duration / 2 && duration - current <= UP_NEXT_LEAD_S;
+  const upNext =
+    hasNext && !failure && menu === null && (ended ? upNextClosed !== "end" : nearEnd && started && upNextClosed === null);
+  // For screen readers: not tied to menus, so opening one doesn't announce it again.
+  const announceUpNext = hasNext && !failure && (ended || (nearEnd && started));
+  // Prefetched once the learner is likely to go next, so the page change is quick (and full screen comes back in time,
+  // while the click still counts as a user action).
+  const wantNext = hasNext && !nextLocked && (fullscreen || upNext);
+  useEffect(() => {
+    // A full prefetch (as <Link prefetch>): the default stops at the nearest loading.tsx for these dynamic pages.
+    if (wantNext && nextHref) router.prefetch(nextHref, { kind: "full" } as unknown as Parameters<typeof router.prefetch>[1]);
+  }, [wantNext, nextHref, router]);
+
   const stepRate = useCallback(
     (dir: 1 | -1) => {
       const v = video.current;
@@ -474,7 +548,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
       const onButton = (e.target as Element | null)?.closest?.("button");
       if (e.key === "<") stepRate(-1);
       else if (e.key === ">") stepRate(1);
-      else if (e.shiftKey) return false;
+      else if (e.shiftKey && key === "n") {
+        if (!nextItem) return false;
+        if (!e.repeat) goNext();
+      } else if (e.shiftKey) return false;
       else if ((key === " " && !onButton) || key === "k") {
         showFlash(v.paused ? <PlayIcon className="h-7 w-7" /> : <PauseIcon className="h-7 w-7" />);
         togglePlay();
@@ -542,6 +619,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
       ["seekbackward", (d) => seekBy(-(d.seekOffset ?? 10))],
       ["seekforward", (d) => seekBy(d.seekOffset ?? 10)],
       ["seekto", (d) => d.seekTime !== undefined && seekTo(d.seekTime)],
+      // Lock screen, Control Center, headset: "next track" opens the next item. Only once the video has ended: on
+      // iPhone a next-track button replaces the lock screen's ±10 s buttons, which matter while it plays.
+      ...(hasNext && ended ? [["nexttrack", () => goNextRef.current()] as [MediaSessionAction, MediaSessionActionHandler]] : []),
     ];
     for (const [action, handler] of handlers) {
       try {
@@ -560,7 +640,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
         }
       }
     };
-  }, [seekBy, seekTo]);
+  }, [seekBy, seekTo, hasNext, ended]);
 
   function setMediaMetadata() {
     if (typeof navigator === "undefined" || !("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
@@ -605,7 +685,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
         v.currentTime = t;
         setCurrent(t);
       }
-      if (play) void v.play().catch(() => {});
+      if (play || autoplayPending.current) void v.play().catch(() => {});
+      autoplayPending.current = false;
       return;
     }
     // Resume where the learner stopped.
@@ -617,6 +698,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
         setCurrent(saved);
         setResumeChip(saved);
       }
+    }
+    if (autoplayPending.current) {
+      autoplayPending.current = false;
+      // Allowed after the click or key press that brought the learner here; otherwise the big Play button stays.
+      void v.play().catch(() => {});
     }
   }
 
@@ -644,6 +730,44 @@ export function VideoPlayer(props: VideoPlayerProps) {
     onMetadataRef.current = onLoadedMetadata;
     onErrorRef.current = onVideoError;
   });
+  // Arrived here from the previous video's Next (VP-01): play, and go back to full screen if the learner was in it.
+  // Browsers allow full screen only shortly after a click or key press (Chrome, Edge, Firefox: 5 s), and the page
+  // change replaced the old player, which ended its full screen. If the browser refuses, offer a button.
+  useEffect(() => {
+    const raw = takeSession(NEXT_HANDOFF_KEY);
+    if (!raw) return;
+    let handoff: { href?: string; at?: number; fullscreen?: boolean } | null = null;
+    try {
+      handoff = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    const samePath = (a: string, b: string) => {
+      try {
+        return decodeURI(a) === decodeURI(b);
+      } catch {
+        return a === b;
+      }
+    };
+    if (!handoff?.href || !samePath(handoff.href, window.location.pathname) || Date.now() - (handoff.at ?? 0) > NEXT_HANDOFF_MAX_MS) return;
+    autoplayPending.current = true;
+    // Keyboard learners carry on (Space, K, Shift+N) without clicking the new player first.
+    wrap.current?.focus({ preventScroll: true });
+    if (!handoff.fullscreen) return;
+    const el = wrap.current as WebkitElement | null;
+    if (el?.requestFullscreen) el.requestFullscreen().catch(() => setFsPrompt(true));
+    else setFsPrompt(true); // Safari's prefixed call gives no answer; iPhone can't (Apple's player needs a tap)
+  }, []);
+  useEffect(() => {
+    if (!fsPrompt) return;
+    if (fullscreen) {
+      queueMicrotask(() => setFsPrompt(false));
+      return;
+    }
+    const id = window.setTimeout(() => setFsPrompt(false), FS_PROMPT_MS);
+    return () => window.clearTimeout(id);
+  }, [fsPrompt, fullscreen]);
+
   useEffect(() => {
     const v = video.current;
     if (v?.error) onErrorRef.current();
@@ -669,6 +793,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
     setEnded(true);
     if (posKey) writeStore(posKey, null);
     window.dispatchEvent(new Event(VIDEO_ENDED_EVENT));
+    // iPhone full screen is Apple's own player, where no site button can show: leave it at the end so the
+    // "Up next" card and the Next button are right there.
+    const v = video.current as WebkitVideo | null;
+    if (nextItem && v?.webkitDisplayingFullscreen) v.webkitExitFullscreen?.();
   }
 
   // ---- surface: click/tap/double-tap ----------------------------------------
@@ -712,6 +840,16 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const currentChapter = chapterAt(chapters, current);
   const volLevel: "mute" | "low" | "high" = muted || volume === 0 ? "mute" : volume < 0.5 ? "low" : "high";
   const timeText = `${formatTime(current)} / ${formatTime(duration)}`;
+  const nextLabel = nextItem
+    ? `Next ${KIND_WORD[nextItem.kind]}: ${nextItem.title}${nextItem.locked ? " (locked: enroll to unlock)" : ""}`
+    : "";
+  const nextTip = nextItem ? `Next ${KIND_WORD[nextItem.kind]}${nextItem.locked ? " (locked)" : ""}` : "";
+  const nextGlyph = (size: string) => (
+    <span className="relative inline-flex">
+      <NextIcon className={size} />
+      {nextLocked && <LockSmallIcon className="absolute -right-1.5 -bottom-1 h-3.5 w-3.5 rounded-sm bg-black/70 p-px" />}
+    </span>
+  );
   const closeMenu = useCallback((refocus: boolean) => {
     setMenu((m) => {
       if (refocus && m) document.getElementById(`${menuId}-${m}-btn`)?.focus();
@@ -754,6 +892,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
         crossOrigin={captionsUrl ? "anonymous" : undefined}
         className="absolute inset-0 h-full w-full object-contain"
         onPlay={() => {
+          if (ended) setUpNextClosed(null); // replaying: the card may show again
           setPlaying(true);
           setStarted(true);
           setEnded(false);
@@ -913,9 +1052,27 @@ export function VideoPlayer(props: VideoPlayerProps) {
         </div>
       )}
 
-      {/* Resume chip */}
+      {/* Top left: back to full screen after Next (when the browser wouldn't do it on its own), resume chip */}
+      {(fsPrompt || resumeChip !== null) && (
+      <div className="absolute top-2 left-2 z-20 flex flex-col items-start gap-2">
+      {fsPrompt && (
+        <button
+          type="button"
+          data-fs-prompt=""
+          onClick={() => {
+            setFsPrompt(false);
+            toggleFullscreen();
+            // Safari also refused to start the video without a tap: this tap does both.
+            void video.current?.play().catch(() => {});
+          }}
+          className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-3.5 text-[13px] font-semibold text-accent-foreground shadow-lg outline-none hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <FullscreenIcon exit={false} className="h-4 w-4" />
+          Continue in full screen
+        </button>
+      )}
       {resumeChip !== null && (
-        <div className="absolute top-2 left-2 z-20 flex items-center rounded-full bg-black/70 pl-3.5 text-[13px] text-white shadow-lg ring-1 ring-white/10 backdrop-blur-sm">
+        <div className="flex items-center rounded-full bg-black/70 pl-3.5 text-[13px] text-white shadow-lg ring-1 ring-white/10 backdrop-blur-sm">
           <span>Resumed at {formatTime(resumeChip)}</span>
           <span aria-hidden="true" className="px-1.5 text-white/50">
             ·
@@ -931,6 +1088,65 @@ export function VideoPlayer(props: VideoPlayerProps) {
             Start over
           </button>
         </div>
+      )}
+      </div>
+      )}
+
+      {/* Up next: the last seconds and the end screen (VP-01) */}
+      {upNext && nextItem && (
+        <div
+          role="group"
+          aria-label="Up next"
+          data-up-next=""
+          className="absolute top-1 right-1 z-[21] flex max-w-[min(24rem,calc(100%-0.5rem))] items-center gap-2 rounded-xl bg-black/75 py-1 pr-1 pl-3 @lg:top-2 @lg:right-2 @lg:max-w-[min(24rem,calc(100%-1rem))] @lg:py-1.5 @lg:pr-1.5 text-white shadow-lg ring-1 ring-white/10 backdrop-blur-sm @2xl:top-3 @2xl:right-3 @2xl:gap-3 @2xl:py-2 @2xl:pl-4"
+        >
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] leading-4 font-semibold tracking-wide text-white/65 uppercase">
+              Up next{nextItem.kind !== "lesson" ? ` · ${KIND_WORD[nextItem.kind]}` : ""}
+            </p>
+            <p className="truncate text-[13px] leading-5 font-semibold @2xl:text-sm">{nextItem.title}</p>
+          </div>
+          <button
+            type="button"
+            onClick={goNext}
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-accent px-3.5 text-[13px] @lg:min-h-10 font-semibold text-accent-foreground outline-none hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {nextItem.locked ? <LockSmallIcon className="h-4 w-4" /> : <NextIcon className="h-4 w-4" />}
+            {nextItem.locked ? "Enroll to unlock" : KIND_ACTION[nextItem.kind]}
+          </button>
+          <button
+            type="button"
+            aria-label="Close Up next"
+            onClick={() => {
+              setUpNextClosed(ended ? "end" : "near");
+              // The button disappears: keep focus in the player so ← → and Space keep working on the video.
+              wrap.current?.focus({ preventScroll: true });
+            }}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/70 @lg:h-10 @lg:w-10 outline-none hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <CloseIcon className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+      <span role="status" className="sr-only">
+        {announceUpNext && nextItem ? `Up next: ${nextItem.title}` : ""}
+      </span>
+
+      {/* Phone-sized player: Next sits top right while the controls show (the bar has no room) */}
+      {nextItem && !upNext && !failure && (
+        <button
+          type="button"
+          aria-label={nextLabel}
+          data-next-pill=""
+          data-shown={shown ? "" : undefined}
+          onClick={goNext}
+          className={`absolute top-2 right-2 z-20 inline-flex transition-opacity duration-200 motion-reduce:transition-none ${
+            shown ? "opacity-100" : "pointer-events-none opacity-0"
+          }  min-h-10 items-center gap-1.5 rounded-full bg-black/55 pr-3 pl-3.5 text-[13px] font-semibold text-white ring-1 ring-white/15 backdrop-blur-sm outline-none hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-accent @2xl:hidden`}
+        >
+          Next
+          {nextGlyph("h-4 w-4")}
+        </button>
       )}
 
       {/* Control bar */}
@@ -960,6 +1176,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
             <CtrlButton label="Forward 10 seconds" shortcut="l" onClick={() => seekBy(10)}>
               <Forward10Icon className="h-6 w-6" />
             </CtrlButton>
+            {nextItem && (
+              <CtrlButton label={nextLabel} tipText={nextTip} shortcut="⇧ N" onClick={goNext} dataAttr="next">
+                {nextGlyph("h-6 w-6")}
+              </CtrlButton>
+            )}
             <div className="group/vol flex items-center">
               <CtrlButton label={volLevel === "mute" ? "Unmute" : "Mute"} shortcut="m" onClick={toggleMute}>
                 <VolumeIcon level={volLevel} className="h-6 w-6" />
@@ -1111,8 +1332,13 @@ function CtrlButton({
   pressed,
   expanded,
   controls,
+  tipText,
+  dataAttr,
 }: {
   label: string;
+  /** Shorter tooltip than the accessible label (e.g. without a long lesson title). */
+  tipText?: string;
+  dataAttr?: string;
   shortcut?: string;
   onClick: () => void;
   children: React.ReactNode;
@@ -1132,6 +1358,7 @@ function CtrlButton({
       aria-expanded={expanded}
       aria-haspopup={expanded !== undefined ? "menu" : undefined}
       aria-controls={expanded ? controls : undefined}
+      data-ctrl={dataAttr}
       onClick={onClick}
       className="group/btn relative flex h-10 min-w-10 shrink-0 items-center justify-center rounded-lg text-white/90 outline-none hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-white/15 @2xl:h-11 @2xl:min-w-11"
     >
@@ -1140,7 +1367,7 @@ function CtrlButton({
         aria-hidden="true"
         className={`pointer-events-none absolute bottom-full mb-2 hidden rounded-md bg-black/85 px-2 py-1 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-opacity duration-150 group-hover/btn:opacity-100 group-focus-visible/btn:opacity-100 group-aria-expanded/btn:!opacity-0 motion-reduce:transition-none [@media(hover:hover)]:block ${tipPos}`}
       >
-        {label}
+        {tipText ?? label}
         {shortcut && <kbd className="ml-1.5 rounded bg-white/15 px-1 font-sans text-[11px] text-white/80">{shortcut}</kbd>}
       </span>
     </button>
