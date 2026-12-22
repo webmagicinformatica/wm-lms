@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 22 Dec 2026 (Course pages for search engines, SEO-01..05, PR #PRNUM)
+## 22 Dec 2026 (Course pages for search engines, SEO-01..05, PR #228)
 
 - **robots.txt always points at the sitemap.** If the text in Website & SEO has no `Sitemap:` line, the site adds
   `Sitemap: https://webmagicinformatica.com/sitemap.xml`.

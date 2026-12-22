@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 178 | 9 | 12 | 23 |
+| 183 | 9 | 13 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -191,11 +191,11 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| SEO-01 | in_progress | robots.txt always lists `Sitemap: https://webmagicinformatica.com/sitemap.xml` | Frontend | Claude |
-| SEO-02 | in_progress | Course JSON-LD completed: full description, image, inLanguage, offers.category, hasCourseInstance (Online, courseWorkload). Google no longer shows Course rich results (retired 2025); kept for Bing and AI search | Frontend | Claude |
-| SEO-03 | in_progress | Meta and OG descriptions end at a sentence or word, sitewide; Azure Foundation description rewritten (~155 characters) in wm-content | Frontend + content | Claude |
-| SEO-04 | in_progress | BreadcrumbList JSON-LD on course pages (Home > Courses > course) | Frontend | Claude |
-| SEO-05 | in_progress | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) | Content | Claude |
+| SEO-01 | done | robots.txt always lists `Sitemap: https://webmagicinformatica.com/sitemap.xml` (#228) | Frontend | Claude |
+| SEO-02 | done | Course JSON-LD completed: full description, image, inLanguage, offers.category, hasCourseInstance (Online, courseWorkload). Google no longer shows Course rich results (retired 2025); kept for Bing and AI search (#228) | Frontend | Claude |
+| SEO-03 | done | Meta and OG descriptions end at a sentence or word, sitewide; Azure Foundation description rewritten (~155 characters) in wm-content (#228, wm-content #15) | Frontend + content | Claude |
+| SEO-04 | done | BreadcrumbList JSON-LD on course pages (Home > Courses > course) (#228) | Frontend | Claude |
+| SEO-05 | done | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) (wm-content #15) | Content | Claude |
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
