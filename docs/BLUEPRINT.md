@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 31** · 22 Dec 2026
+**Version 32** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,6 +797,53 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: AWS Certified AI Practitioner (AIF-C01) (`aws-certified-ai-practitioner-exam-prep`) · improved before building (v32)
+
+Owner (22 Dec, from another session): build row 15 of `docs/curriculum-resume.md` end to end, written with the
+Anthropic API, plus a mock-test pack. Tracker: "Course build: AWS Certified AI Practitioner (AIF-C01)" (CB3-xx). The
+model is CB2 (v30).
+
+- **What was planned before:** the catalog plan said "~70% references to core-ai, core-ai-risk and aws-ai" and
+  "core-exam". The LMS has a Coming-soon shell with **no sections** (checked live on 22 Dec), so nothing is replaced
+  and no learner records are in the way. The certification `aws-certified-ai-practitioner` exists (85 learners on the
+  certification page), with empty exam facts, domains and FAQs; there was no AIF-C01 mock-test pack.
+- **Exam research:** the official exam guide (revision 1.2 of 29 Oct 2026) and the certification page were read on
+  22 Dec and transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: five domains, Fundamentals of AI
+  and ML 20%, Fundamentals of GenAI 24%, Applications of Foundation Models 28%, Guidelines for Responsible AI 14%,
+  Security, Compliance, and Governance for AI Solutions 14%; 65 questions (50 scored), 90 minutes, pass 700 of 1,000,
+  US$100. The guide now names Amazon Quick, Kiro, Strands Agents, Amazon Bedrock AgentCore (Identity, Policy),
+  agentic AI, MCP and context engineering, so lessons use those names and say "check the current documentation" for
+  console paths and prices.
+- **Improved:**
+  - **Follows the guide, not the old plan.** 13 sections in guide order (D1 in three sections, D2 in two plus
+    agents, D3 in four, D4 and D5 one each), the first on the exam and the account, the last a service-matching
+    drill and a two-part domain review. Every lesson is tagged with its domains.
+  - **Reuse first, and new shared lessons for the AWS AI courses that follow.** 75 lessons: 18 library lessons reused
+    as written (`core-exam.01/.02/.04/.06/.07/.08`, `core-ai.01-.06/.09/.10`, `core-ai-risk.01/.02/.05/.07`); 13 new
+    shared lessons, the four planned `core-ai` ones (embeddings, RAG, prompting vs RAG vs fine-tuning, choosing a
+    model) and a new `aws-ai` module (`aws-ai.01-09`: AI services, SageMaker AI, Bedrock, the AWS GenAI stack,
+    Knowledge Bases, agents, Prompt Management, Guardrails) that the Bedrock and AIP-C01 courses can reuse; 44
+    course-only lessons.
+  - **Labs that cost cents.** 16 short labs (10–15 minutes) in the learner's own AWS account, us-east-1, mostly in
+    the console (AWS CloudShell is out of the exam's scope). Amazon Nova models and Titan embeddings; the knowledge
+    base uses Amazon S3 Vectors and warns that OpenSearch Serverless bills by the hour; no SageMaker endpoint is ever
+    deployed. Four labs build one IT help-desk assistant (knowledge base → agent → guardrail → logging) and the last
+    one cleans up everything. The 2025 Free Tier change means no lab promises a free allowance.
+  - **Every video names this course or no course** (owner incident, 22 Dec; P10-41/42). New shared lessons render
+    with `course_title: ""` (wm-content #16). Each reused lesson keeps its one video; its renderer job is checked and,
+    if it still names another course, set to `""`, claimed with `rerender_video_lessons` and re-rendered (one `only`
+    run at a time). The report lists every lesson's job `course_title` and stills of the opening and the end of every
+    reused lesson. Nothing is published before this passes.
+  - **English only**, as the owner chose for CB2.
+  - **Cost:** the dry run estimates 86 calls at about US$10.47 with the Batch API, so US$12–15 with retries.
+  - **Mock tests:** two practice exams of 65 questions, as long as the real exam, split by weight 13/16/18/9/9, with
+    explanations and official AWS references, written by the API through the `mock` stage that CB2-11 adds to the
+    Curriculum workflow, then reviewed independently for accuracy. The pack fills the certification's empty facts
+    (`certification_fill_empty`, CB2-12) and the course is linked to the certification so the course and lesson pages
+    show the mock-test card.
+  - **Publishing and the price stay with the owner** (₹50–150 by size, decision of 20 Dec): recommended once every
+    lesson has its video and the course-name check passes.
+
 ### Course build: Google Cloud Professional Agentic Architect (`google-cloud-professional-agentic-architect-exam-prep`) · improved before building (v30)
 
 Owner (21 Dec): build row 20 of `docs/curriculum-resume.md` end to end, **written with the Anthropic API** (not by
@@ -891,6 +938,7 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **AWS Certified AI Practitioner (AIF-C01) is written by the Claude API** from the wm-content Curriculum workflow (as CB2), **English only**, with a mock-test pack also written by the API; price and publish stay with the owner (CB3-00). |
 | 22 Dec | **Google Cloud Professional Agentic Architect is written by the Claude API from the GitHub Actions Curriculum workflow in wm-content**, with the key as the wm-content Actions secret `ANTHROPIC_API_KEY` (cloud sessions can't hold an Anthropic key as a network secret). **No Hindi for this course** (owner: "I don't want Hindi"). |
 | 22 Dec | **Google Cloud Professional Agentic Architect Exam Prep: ₹149, published once every lesson had its video** (owner: "once lesson attached to the course, you can publish it with the price you're recommending"); the top of the ₹50–150 range for its size (53 lessons). |
 | 20 Dec | **Publish every course whose lessons all have videos; lab videos follow over time** (owner): the written lab guides are enough to launch, which replaces "Coming soon until the labs are recorded" (Y-33). The 8 qualifying courses (Linux, Git, CI/CD, DevSecOps, GH-200, GH-500, GH-300, GH-900) are published with the launch email. **Course prices sit in the ₹50–150 range, by size:** ₹99 Linux, GH-500, GH-300, GH-900; ₹129 Git, CI/CD, GH-200; ₹149 DevSecOps; live Azure Foundation ₹75 → ₹129 and AI at Work ₹49 → ₹59 (Docker, AWS Foundation, AI for Beginners and AI Builder unchanged). |
