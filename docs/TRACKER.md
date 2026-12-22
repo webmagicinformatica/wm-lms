@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 188 | 10 | 19 | 24 |
+| 191 | 12 | 14 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -222,12 +222,12 @@ pack.
 | CB3-00 | done | Decisions (owner, 22 Dec, from the parent session): written by the Anthropic API from the wm-content Curriculum workflow; English narration only, as for CB2; mock-test pack written with the API; price and publish stay with the owner | Decision | You |
 | CB3-01 | done | Exam research: official AIF-C01 guide read 22 Dec (rev 1.2, 29 Oct 2026): 5 domains 20/24/28/14/14%, 65 questions (50 scored), 90 min, 700/1000, in- and out-of-scope services; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
 | CB3-02 | done | Plan (BLUEPRINT v32): 13 sections, 75 lessons (18 reused, 13 new shared `core-ai.07/.08/.11/.12` and `aws-ai.01-09`, 44 course-only), 16 short console labs in the learner's own AWS account with cost notes and clean-up, 13 quizzes; outline script `generator/inputs/outlines/<slug>.py`. The live course was an empty Coming-soon shell (0 sections), so nothing is replaced | Planning | Claude |
-| CB3-03 | in_progress | Paid API run: dry run 86 calls ≈ US$10.47 (Batch), expected US$12–15; run 51120116132 | Content | Claude |
-| CB3-04 | todo | Validate, `check`, independent reviews (two agents, sections 1–7 and 8–13); fix every finding | Quality | Claude |
-| CB3-05 | todo | Import (dry run on the PR, then merge): 13 sections, Coming soon | Content | Claude |
-| CB3-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders until every new lesson has its video | Content | Claude |
-| CB3-07 | todo | **Every video names this course or no course** (P10-41/42): for each of the 18 reused lessons with a video, check its renderer job's `course_title`; set non-empty ones to `""` (renderer PR), `rerender_video_lessons … --apply`, re-render one `only` run at a time; list every lesson's `course_title` and look at opening and end stills of every reused lesson in the report | Quality | Claude |
-| CB3-08 | todo | Mock-test pack AIF-C01: two 65-question practice exams by domain weight (13/16/18/9/9), explanations and official references, written by the API through the wm-content `mock` stage (CB2-11); independent accuracy review; certification facts filled; course linked to the certification; `import_mock_tests` | Content | Claude |
+| CB3-03 | done | Paid API run: dry run 86 calls ≈ US$10.47 (Batch); run 51120116132 wrote 86/86 items for US$11.32 (wm-content #18) | Content | Claude |
+| CB3-04 | done | Validate, `check`, independent reviews (two agents, sections 1–7 and 8–13); every finding fixed (wm-content #18) | Quality | Claude |
+| CB3-05 | done | Import (dry run on the PR, then merge): 13 sections, 75 lessons, 16 labs, 13 quizzes, Coming soon (wm-content #18, import run 51126862133) | Content | Claude |
+| CB3-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders until every new lesson has its video. Sync run 51127013336 → renderer #82 (57 jobs, all `course_title: ""`), `jobs/order.txt` #83, 57 lessons claimed; daily run 51130645055 | Content | Claude |
+| CB3-07 | in_progress | **Every video names this course or no course** (P10-41/42): for each of the 18 reused lessons with a video, check its renderer job's `course_title`; set non-empty ones to `""` (renderer PR), `rerender_video_lessons … --apply`, re-render one `only` run at a time; list every lesson's `course_title` and look at opening and end stills of every reused lesson in the report. Renderer #81 (12 jobs set to `""`, 6 already were), 12 of 12 claimed; stills checked: no course name; re-renders pending | Quality | Claude |
+| CB3-08 | in_progress | Mock-test pack AIF-C01: two 65-question practice exams by domain weight (13/16/18/9/9), explanations and official references, written by the API through the wm-content `mock` stage (CB2-11); independent accuracy review; certification facts filled; course linked to the certification (`link_courses` in the importer, this PR); `import_mock_tests`. Spec and run: wm-content #20, run 51131661241 | Content | Claude |
 | CB3-09 | todo | Live checks on desktop and iPhone 13 (course page, mock-test card, pack page; no horizontal scroll) and test report `testing/cb3-aws-ai-practitioner.md` | Quality | Claude |
 | CB3-10 | todo | Price and publish (owner): after every lesson has its video and CB3-07 passes | Publishing | You |
 
