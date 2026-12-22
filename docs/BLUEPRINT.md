@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 40** · 22 Dec 2026
+**Version 41** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,6 +797,51 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: AWS Certified Security – Specialty (SCS-C03) (`aws-certified-security-specialty-exam-prep`) · improved before building (v41)
+
+Owner (22 Dec, from the parent session): build row 3 of `docs/curriculum-resume.md` end to end, with a mock-test pack,
+and publish it once every lesson has its video. Then (22 Dec): "no dont use keys for it / use claude code usage", so
+the content is written in this session by subagents, as CB1 was. Tracker: "Course build: AWS Certified Security –
+Specialty (SCS-C03)" (CB5-xx). The model is CB3 (v32).
+
+- **What was planned before:** the catalog plan said "reuses AWS Foundation security/IAM lessons, core-security and
+  DevSecOps" and "confirm the current code (SCS-C02 vs SCS-C03)". The AWS Foundation lessons live only in the LMS
+  database and the planned `aws-iam`, `aws-security`, `aws-net` and `aws-ops` modules were never written. The site
+  has no course with this slug and no certification for this exam (checked 22 Dec): a new course, nothing to replace.
+- **Exam research:** SCS-C03 replaced SCS-C02 on 2 Dec 2025. The guide (v1.0, 26 Mar 2026) and the certification page
+  were read on 22 Dec and transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: Detection 16%,
+  Incident Response 14%, Infrastructure Security 18%, Identity and Access Management 20%, Data Protection 18%,
+  Security Foundations and Governance 14%; 65 questions (50 scored), 170 minutes, pass 750 of 1,000, US$300. New
+  in C03: GenAI guardrails and the OWASP Top 10 for LLM Applications, OCSF, masking sensitive data, imported key
+  material, keys and certificates across Regions.
+- **Improved:**
+  - **Follows the guide, not the old plan.** 14 sections: start here; IAM authentication; IAM authorization;
+    multi-account governance; secure deployment and compliance; logging; detection; incident response; edge;
+    network; compute (including GenAI guardrails); data in transit; data at rest; final review. Every lesson is
+    tagged with its domains.
+  - **New shared AWS modules for the AWS courses that follow** (SAA, SysOps, DevOps): `aws-iam.01-06`,
+    `aws-ops.01-02`, `aws-security.01-04`, `aws-net.01`, plus the planned `core-security.05`; written course-neutral.
+    86 lessons: 11 reused (`core-exam.01/.02/.04/.06/.07/.08`, `core-security.03/.04/.10`, `core-ai-risk.02`,
+    `aws-ai.09`), 14 new shared, 61 course-only. Large course: ₹149 by the owner's size band.
+  - **Labs that cost cents, in the learner's own account.** 22 labs in us-east-1, in the console and
+    AWS CloudShell, each with a cost note and clean-up, at most 20 minutes each (decision P9-28): assume a role and presign, a permissions boundary, Access
+    Analyzer, an SCP in a new organization, cfn-guard, Config auto-remediation, a protected trail with Athena, flow
+    logs with Logs Insights, GuardDuty alerts by email, a root sign-in alarm, an EC2 containment drill, a leaked-key
+    drill, CloudFront with OAC and a WAF rate rule, an isolated subnet with Network Access Analyzer, Inspector on a
+    container image, Session Manager with IMDSv2, a TLS-only bucket policy, a KMS key policy, Object Lock
+    (governance mode only), log masking and a final clean-up check. Never Shield Advanced, Network Firewall or
+    Object Lock compliance mode (cost or irreversibility); free trials are named with "note the end date".
+  - **Written in the session, checked by the generator's own code.** Each answer is the API writer's schema and is
+    saved only after the renderer's `validate-jobs --strict` and the generator's style, quiz and lab checks pass;
+    two independent reviews split by sections follow.
+  - **Every video names this course or no course** (P10-41): new lessons sync with `course_title: ""`; the reused
+    `core-security.04` and `core-security.10` jobs still name "DevSecOps: Secure the Pipeline" (and GH-200/GH-500
+    for their other ids): checked on the ids the site links, set to `""` and re-rendered before publishing.
+  - **English only**, as for CB2 and CB3.
+  - **Mock tests:** two practice exams of 65 questions, split by weight 10/9/12/13/12/9, about one in six "Choose
+    two", explanations and AWS references (every URL checked), written in the session and reviewed independently
+    for accuracy. The pack creates the certification (none exists) and links the course.
+  - **Publishing:** authorised by the owner at ₹149 once every lesson has its video and the live checks pass.
 ### Course build: Certified Argo Project Associate (CAPA) (`capa-argo-exam-prep`) · improved before building (v40)
 
 Owner (22 Dec, wave 3, "more courses"): build row 7 of `docs/curriculum-resume.md` end to end and publish it, written
@@ -1186,6 +1231,7 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **AWS Certified Security – Specialty (SCS-C03) is written in this session with subagents, not with the API key** (owner: "use claude code usage"); English only; mock-test pack written in session; published at ₹149 (86 lessons, large) once every lesson has its video and the live checks pass (CB5-00). |
 | 22 Dec | **Google Cloud Professional Cloud DevOps Engineer is written in Claude sessions, not with the API** (owner: "no don't use keys for it, use Claude Code usage"): subagents write and review it in the generator's file formats, mock-test pack included; English only; published by size at ₹99–149 once every lesson has its video (CB11-00). |
 | 22 Dec | **No video names a course** (owner, after a GCP Agentic Architect lesson played a GH-200 video): one lesson's video plays in every course that lists it, and the lesson page shows the course. Every video drops the course line on its title card and closes with "See you in the next lesson"; the renderer ignores `course_title`. All existing videos (554 English, 80 Hindi) are re-rendered, the GCP Agentic Architect course first (P10-41, P10-43). Before any course is published, every reused lesson's video is checked (P10-42). |
 | 22 Dec | **AWS Certified AI Practitioner (AIF-C01) is written by the Claude API** from the wm-content Curriculum workflow (as CB2), **English only**, with a mock-test pack also written by the API; price and publish stay with the owner (CB3-00). |
