@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 38** · 22 Dec 2026
+**Version 40** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,7 +797,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: Certified Argo Project Associate (CAPA) (`capa-argo-exam-prep`) · improved before building (v38)
+### Course build: Certified Argo Project Associate (CAPA) (`capa-argo-exam-prep`) · improved before building (v40)
 
 Owner (22 Dec, wave 3, "more courses"): build row 7 of `docs/curriculum-resume.md` end to end and publish it, written
 in the session (owner: "no dont use keys for it / use claude code usage"). Tracker: "Course build: Certified Argo
@@ -834,6 +834,78 @@ Project Associate (CAPA) Exam Prep" (CB9-xx).
     independently; the pack creates the CAPA certification and links the course.
   - **English only.** Published at ₹149 once every lesson has its video (owner's wave authorisation).
 
+### Course build: GitHub Administration (GH-100) (`github-administration-gh-100-exam-prep`) · improved before building (v39)
+
+Owner (22 Dec, wave 2): build row 6 of `docs/curriculum-resume.md` end to end and publish it, written in the session
+with subagents ("use Claude Code usage", no API key). Tracker: "Course build: GitHub Administration (GH-100) Exam Prep"
+(CB8-xx).
+
+- **What was planned before:** the catalog plan said "new course, reuses gh-platform, gh-collab, gh-security,
+  core-security.02, gh-actions (runners), core-exam; ~14 new lessons; enterprise/org settings are new material". The
+  course doesn't exist on the site yet.
+- **Exam research:** the Microsoft Learn study guide (exam GH-100, "GitHub Enterprise Administrator", skills measured
+  as of July 2026, a significant rewrite) and the "GitHub Administration" certification page were read on 22 Dec and
+  transcribed to wm-content `generator/inputs/exam-guides/`: identities and access 15–20%, administer the enterprise
+  environment 10–15%, secure software development and compliance 25–30%, GitHub Actions 20–25%, monitor and optimize
+  usage 10–15%; 100 minutes, 700 to pass, English only, no published question count. The guide now names GHEC with
+  EMU, GHEC with data residency, GHES, enterprise teams, support bundles, Azure private networking, third-party vaults
+  and metered usage reports, so the plan covers each.
+- **Improved:**
+  - **Follows the guide, not the old estimate.** 15 sections in a teaching order (deployment and licensing first,
+    then identities, roles, policies and rulesets, audit logging, repository security in two sections, API access,
+    Actions in three, support and standards, usage and cost, final review), every lesson tagged with its domains.
+  - **Reuse first, and a new administration library.** 79 lessons: 35 reused as written (`gh-admin.01-02`,
+    `gh-platform.06`, `gh-collab.05-07`, nine `gh-security`, eleven `gh-actions`, `core-security.02/.09`, six
+    `core-exam`); 25 new shared lessons (`gh-admin.03-23` for enterprise administration, `gh-actions.58-61` for Actions
+    settings, larger runners and Azure private networking, ARC and vaults) that later GitHub Enterprise courses can
+    reuse; 19 course-only lessons (exam, practice setup, licence monitoring, IdP choice, access reviews, rulesets at
+    scale, response plan, rate limits, sharing workflows, runner troubleshooting, secret design, standards, usage,
+    reviews). 79 lessons, so ₹149 by the size rule.
+  - **Labs that cost nothing.** 21 labs build one practice organization in the learner's free account with public
+    repositories (security features free): 2FA, teams and least-privilege access, policies, a ruleset targeted by a
+    custom property, the audit log, a security configuration and alerts, SECURITY.md and a draft advisory, token
+    approval and a GitHub App, Actions policies, a shared reusable workflow, an ephemeral self-hosted runner in a
+    Codespace, scoped secrets, organization defaults and cost controls. Steps needing Enterprise Cloud are marked
+    optional (trial); GHES-only tasks are shown in lessons.
+  - **Written in the session, in the generator's formats.** The generator's dry run (free) writes the exact prompts
+    the API would get (80 items; the API would have cost ≈US$18). Agents answer them, and each answer goes through
+    the generator's own checks (renderer `validate-jobs --strict`, style, quiz and lab checks) and save code, so the
+    files, the import and "Sync to renderer" are unchanged. Different agents review the content, split by sections.
+  - **Mock tests:** two practice exams split by the domain weights, written in the session and reviewed
+    independently; the pack creates or fills the certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
+
+### Course build: Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`) · improved before building (v38)
+
+Owner (22 Dec, from the parent session): build row 4 of `docs/curriculum-resume.md` end to end to published, one
+session per course. Tracker: "Course build: Cloud and DevOps Interview Prep" (CB6-xx).
+
+- **What was planned before:** the catalog plan said "career, skills, rank 7: turns capstones into portfolio
+  stories and covers scenario interview questions; mostly new talking-head lessons; no exam; ~10 new lessons",
+  reusing `core-exam.08` and the AI for Beginners portfolio lesson. The live site had no course with this slug.
+- **Improved:**
+  - **Built from what hiring managers ask for, not an exam guide:** 10 sections in the order of a job search:
+    roles and the hiring process, resume (ATS, impact bullets, freshers and switchers, tailoring, AI used safely),
+    LinkedIn, GitHub and referrals, portfolio projects, two project sections, technical fundamentals (Linux and
+    networking, cloud, Kubernetes, CI/CD, Git, IaC), troubleshooting scenarios, system design basics, behavioural
+    rounds, the HR round and offers (CTC, notice periods, remote and overseas offers), a job-search system. India
+    first, with remote and overseas roles; no job-market statistics or salary figures.
+  - **Learners build and publish a portfolio** in their own GitHub account on free allowances, no cloud bill: a
+    private `career-kit` repository (skills map, resume, tailored copies, LinkedIn draft, answer bank, design doc,
+    STAR story bank, a GitHub Projects job board), a profile README, a GitHub Pages site and a public
+    `devops-portfolio-app` (Flask, Dockerfile, GitHub Actions to GHCR, a v1.0.0 release, Prometheus and Grafana with
+    Docker Compose, Terraform checks, a runbook and a postmortem) built in Codespaces. 18 labs of 12–20 minutes.
+  - **Reuse and new shared lessons:** 45 lessons: 3 reused (`core-ai-risk.07`, `gh-platform.11`, `core-exam.08`),
+    7 new shared `core-career.01-07` (resume screening, impact bullets, LinkedIn, convincing projects, README with a
+    diagram, runbooks and postmortems, STAR) that capstones and other courses can reuse, 35 course-only. Library
+    lessons on pipelines, OIDC and GitHub Pages were not reused: their videos name other courses (P10-41, each would
+    need a re-render) and the interview angle differs.
+  - **Premium Career fits naturally:** lessons mention the site's CV builder, ATS check, AI mock interviews and
+    applications tracker as optional help.
+  - **Written in Claude sessions, not with the API key** (owner, 22 Dec, change of plan): parallel writing agents
+    answer the generator's own prompts (from the free dry run) and save through its own check and save code, so
+    validate, check, build-bundle, the import and "Sync to renderer" work unchanged; two different agents review.
+  - **English only; published at ₹129** (45 lessons, medium) once every lesson has its video and the live checks pass.
 ### Course build: Prometheus Certified Associate (PCA) (`prometheus-certified-associate-pca-exam-prep`) · improved before building (v37)
 
 Owner (22 Dec, wave 2): build row 5 of `docs/curriculum-resume.md` end to end and publish it. Then (22 Dec, same day):
@@ -1165,6 +1237,7 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 | 19 Dec | **Content library (Phase 10):** a new private repo `wm-content` holds lessons, labs, quizzes, course lists and the generator. The website repo and image carry code only, and content changes don't re-deploy the site. Video scripts are copied automatically into the public renderer. A lesson shared by several courses is one lesson with one video. |
 | 20 Dec | **Labs and quizzes count toward progress** (P10-27): a course is done when every lesson, lab and quiz is done (quiz = passed real attempt). Certificates need all items from now on; issued ones stay. Labs get a "Complete and continue" button like lessons. Counts read split ("12 lessons · 5 labs · 3 quizzes"). |
 | 19 Dec | Labs get a **Mark lab done** button and count toward progress and certificates. The **AI course studio is retired**. The public renderer history keeps the VM name; new commits must not add it. The lab recording VM stays as it is. The remaining ~50 courses are written **both** by a daily Claude session and by the generator when the API limit allows. |
+| 22 Dec | **Courses written in Claude sessions, not with the API key** (owner, CB6 and wave 2: "no dont use keys for it / use claude code usage"): no paid Curriculum or `mock` runs; lessons, scripts, quizzes, labs and packs are written in session in the generator's formats (as CB1); free dry runs are fine. Cloud and DevOps Interview Prep is priced ₹129 (45 lessons) and published once every lesson has its video
 
 ## 4. How we work
 
