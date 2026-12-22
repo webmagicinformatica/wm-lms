@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 34** · 22 Dec 2026
+**Version 35** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -958,6 +958,40 @@ sold on their own.
   overwrites, so the pack page gets "About the exam".
 - **Import** with `import_mock_tests` after the merge. Then a live check of the course page, a lesson page and
   `/mock-tests/google-cloud-professional-agentic-architect` on desktop and iPhone 13.
+
+### Video player: next lesson in full screen (`VP-xx`) · improved before building (v35)
+
+Owner, 22 Dec: "in the lesson video player, add a way to go to the next lesson while the player is in full-screen
+mode." Today a learner watching full screen must leave it to find the next lesson.
+- **Where:** the site's own player (`components/lesson-viewer/video-player/`), on lesson and lab pages. The next item
+  is the page's existing next curriculum item (a lesson, lab or quiz), so the player, the "Next: …" button and the
+  → key always agree. No next item (the course's last one): no control, no prompt.
+- **Control:** a "Next" button (skip icon) in the control bar after ±10 s on a wide player; on a phone-sized player,
+  next to the big centre ±10 / play buttons (the bar has no room). Shown inline and in full screen. Tooltip and label
+  name the item ("Next: Lab · Set up a VPC"). Keyboard: **Shift+N** (as on YouTube), whenever the player has focus
+  or is full screen.
+- **"Up next" card:** top right of the video in the last 15 seconds (only past half way, so short videos aren't
+  covered from the start) and at the end: "Up next", the item's title, a "Play next" button (or "Open lab" /
+  "Start quiz") and a close button. At the end it shows again even if closed. Announced politely to screen readers.
+  No automatic countdown: moving on stays the learner's choice.
+- **Locked next item** (a learner on a free preview lesson): the button and card show a lock and say "Enroll to
+  unlock"; following it opens the usual "Enrollment required" page (full screen ends because that page has no
+  video). Locked = not enrolled in the whole course and the item isn't a free preview (same rule as the sidebar).
+- **Staying in full screen:** a page change replaces the player, which ends full screen. The player notes (in
+  session storage, for 10 seconds) that the learner left full screen to go next; the next page's player asks for
+  full screen again straight away, which browsers allow while the click or key press is recent (Chrome, Edge,
+  Firefox: 5 seconds). The next lesson is prefetched when the card appears or full screen starts, so it's quick.
+  If the browser refuses (slow network, Safari), a "Continue in full screen" button shows on the new video for
+  8 seconds. Going next from the player also starts the next video (when the browser allows sound without a tap).
+- **iPhone:** Safari on iPhone has no element full screen; only the video itself goes full screen (Apple's own
+  player), so no site button can appear there. What we do: when the video ends in iPhone full screen and there's a
+  next item, the player leaves full screen so the "Up next" card and Next button are right there; the lock screen
+  / Control Center "next track" button goes to the next item (Media Session). The new lesson can't re-enter full
+  screen on its own (Apple requires a tap). iPad uses element full screen, so it works as on desktop.
+- **Completion unchanged:** going next from the player doesn't mark the lesson done (like → and the sidebar);
+  watching to the end still does.
+- Tests: Playwright on desktop and phone (inline, full screen, card, locked next, last lesson, Shift+N, re-entry),
+  no horizontal scroll; report `docs/testing/vp-next-lesson-fullscreen.md`; independent review.
 
 ## 3. Decisions agreed
 
