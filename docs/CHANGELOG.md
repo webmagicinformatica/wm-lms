@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 22 Dec 2026 (Learning path page wording, REV-FDE-02, PR #PR)
+## 22 Dec 2026 (Learning path page wording, REV-FDE-02, PR #257)
 
 - Learning path pages with several courses now say **"N learners in these courses"** instead of "N students
   enrolled": the number has always been the learners of the path's courses, not people who started the track.

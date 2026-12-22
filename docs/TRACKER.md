@@ -210,8 +210,8 @@ Owner: "review the FDE learning path" (`/learning-paths/forward-deployed-enginee
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| REV-FDE-01 | done (#PR) | Review of the path: role fit vs 25 real FDE job ads, each course (status, counts, videos, sample quality, video course names, price), the path page (desktop + iPhone 13, links, SEO), 12 ranked recommendations and decisions D1–D6. Report `reviews/2026-12-22-fde-learning-path.md` | Review | Claude |
-| REV-FDE-02 | done (#PR) | Path page fixes (every path): "N learners in these courses" instead of "students enrolled" (the count is learners of the path's courses), phone price tile "course N" instead of "price", sign-in `next` straight to `/learning-paths/<slug>` | Frontend | Claude |
+| REV-FDE-01 | done (#257) | Review of the path: role fit vs 25 real FDE job ads, each course (status, counts, videos, sample quality, video course names, price), the path page (desktop + iPhone 13, links, SEO), 12 ranked recommendations and decisions D1–D6. Report `reviews/2026-12-22-fde-learning-path.md` | Review | Claude |
+| REV-FDE-02 | done (#257) | Path page fixes (every path): "N learners in these courses" instead of "students enrolled" (the count is learners of the path's courses), phone price tile "course N" instead of "price", sign-in `next` straight to `/learning-paths/<slug>` | Frontend | Claude |
 | REV-FDE-03 | blocked | Owner decisions D1–D6 from the review (Y-40): build the Playbook course, path order and courses, integrations/SQL content, `/pricing` still shows the old Standard ₹800 plan, permission to fill the path's admin fields and remove "free" wording from 4 paid courses, path price story | Decision | You |
 | REV-FDE-04 | todo | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` default (16+ places in lessons and labs) → current Flash model; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
 
