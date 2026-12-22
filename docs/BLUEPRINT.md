@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 43** · 22 Dec 2026
+**Version 46** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,7 +797,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`) · improved before building (v43)
+### Course build: AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`) · improved before building (v46)
 
 Owner (22 Dec, wave 3): build row 11 of `docs/curriculum-resume.md` end to end in its own session, **written in the
 session with subagents, no API key** (owner: "use claude code usage"), as CB1 was. Tracker: "Course build: AI Coding
@@ -831,6 +831,80 @@ Assistants for Engineers" (CB13-xx).
     saved. Two other agents review the content, split by sections.
   - **English only**; renders dispatched by hand as soon as the jobs are merged; published at **₹129** (35
     lessons, the medium band) once every lesson has its video and the live checks pass (owner-authorised).
+
+### Course build: Linux Foundation Certified System Administrator (LFCS) Exam Prep (`lfcs-exam-prep`) · improved before building (v44)
+
+Owner (22 Dec): build the next courses of `docs/curriculum-resume.md` end to end, one session each, rendered by
+hand-dispatched runs and published at ₹99–149 by size. **Written in Claude sessions, not with the API key** (owner,
+22 Dec: "use Claude Code usage"): parallel writer agents answer the generator's own prompts, and their answers go
+through the generator's checks and save code, so the files are the same as an API run's. Tracker: "Course build: Linux
+Foundation Certified System Administrator (LFCS) Exam Prep" (CB4-xx). The model is CB2 (v30) and CB3 (v32).
+
+- **What was planned before:** the catalog plan said "reuses core-linux, core-shell, core-net, core-security,
+  core-exam.05", about 12 new lessons, and "verify the current LFCS domains". The course isn't on the site at all
+  (no shell), so the import creates it as Coming soon and nothing is replaced.
+- **Exam research:** the official LFCS page and the Linux Foundation's certification docs were read on 22 Dec and
+  transcribed into wm-content `generator/inputs/exam-guides/lfcs-exam-prep.md`: Operations Deployment 25%, Networking
+  25%, Storage 20%, Essential Commands 20%, Users and Groups 10%, with every competency. 17–20 performance-based tasks
+  on the command line, 2 hours, pass mark 67%, US$445 with one retake and two Killer.sh simulator sessions, valid 2
+  years, distribution-independent (no platform choice any more); each task is done on a named host over `ssh`; only
+  man pages, `/usr/share` docs and the distribution's packages may be used.
+- **Improved:**
+  - **The current domains, not the old ones.** The 2024 domains add Git, SSL certificates, libvirt VMs, containers,
+    SELinux, bridges and bonds, reverse proxies and load balancers, NBD and LDAP; the old plan's ~12 new lessons
+    couldn't cover them. 12 sections in domain order, each lesson tagged OD/NET/STO/EC/UG.
+  - **Reuse the Linux library** (one lesson, many courses): about 21 lessons reused as written (core-linux, core-shell.06,
+    core-net.11, Linux: Zero to Pro's ACL, repository, disk, networking, firewall and SSH-hardening lessons, and
+    core-exam), about 44 new course lessons at LFCS depth.
+  - **Hands-on labs like the exam.** Two local Ubuntu servers, `node1` and `node2`, made with Multipass (free, Windows,
+    macOS and Linux), each lab a short exam-style task with a check. SELinux and dnf labs need a RHEL-family machine, so
+    the setup lesson adds an optional Rocky Linux VM (VirtualBox, UTM or a small cloud VM). libvirt works without
+    hardware virtualisation using `--virt-type qemu` and a tiny image. The last lab is a timed mini mock exam.
+  - **Exam habits throughout:** ssh to the named host, `sudo -i`, verify every task, make changes persistent, find
+    answers in man pages instead of the web.
+  - **Every video names this course or no course** (P10-41/42): new lessons render with `course_title: ""`; the reused
+    Linux lessons' videos are in the global re-render (renderer `state/rerender.json`), and the report checks stills.
+  - **English only**, as for CB2 and CB3.
+  - **Mock tests:** the site's packs are multiple choice while LFCS is hands-on, so the two practice exams are
+    scenario questions about the exam's tasks (which command, which file, what fixes it), split by domain weight,
+    and the pack page says the real exam is performance-based.
+  - **Price:** published at ₹149 (over 50 lessons) once every lesson has its video and the live checks pass.
+### Course build: HashiCorp Vault Associate (`hashicorp-vault-associate-exam-prep`) · improved before building (v43)
+
+Owner (22 Dec, from the parent session): build row 8 of `docs/curriculum-resume.md` end to end and publish it, plus a
+mock-test pack. Tracker: "Course build: HashiCorp Vault Associate Exam Prep" (CB10-xx). The model is CB2/CB3, but
+written in Claude sessions, not with the API (owner: "use Claude Code usage").
+
+- **What was planned before:** the catalog plan said "reuses core-security.04/.05/.06, tf-*, core-exam", about 14 new
+  lessons, and "confirm the current version (003)". The site has no such course and no Vault certification (checked
+  live 22 Dec), so the import creates both and nothing is replaced.
+- **Exam research:** HashiCorp's exam content list, learning path, sample questions and certification pages were
+  read on 22 Dec and transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`. Version 003 is current:
+  nine objectives (auth methods, policies, tokens, leases, secrets engines, encryption as a service, architecture
+  fundamentals, deployment architecture, access management architecture), 1 hour, true/false, multiple choice and
+  multiple answer, Vault 1.19, US$70.50, online proctored, valid 2 years. HashiCorp publishes **no weights and no
+  question count**, so the course and the mock tests treat the objectives evenly.
+- **Improved:**
+  - **Follows the content list, not the old plan.** 11 sections: start, then architecture first (the labs need a
+    server-mode Vault early), auth, policies, tokens, secrets engines, dynamic secrets and leases, transit,
+    deployment, Vault Agent and VSO, and a final review with an "exhibits" lesson on reading CLI output, as the
+    sample questions do. Every lesson is tagged with its objective (D1–D9).
+  - **Reuse what fits, no new shared lessons.** 60 lessons: 9 reused as written (`core-exam` x6, `core-security.03`,
+    `.04`, `.06`); 51 course-only. `core-security.05` (encryption) stays unwritten: Vault's barrier is course-specific,
+    and other sessions writing at the same time may claim it. Terraform lessons don't fit the objectives.
+  - **Free labs.** 20 short labs on the learner's computer or a Codespace: a Vault dev server in Docker, a server-mode
+    Vault with Integrated Storage (init, Shamir unseal, snapshots), PostgreSQL in Docker for dynamic credentials, and
+    Vault Agent with AppRole. One sample app (`octo-app`) runs through them. No cloud account, nothing to pay.
+  - **Written in the session** in the generator's formats: the generator's free dry run (82 items; the API would have
+    cost about US$19.64) gives each writer its exact prompt, and the answers are saved through the generator's own
+    checks (renderer `validate-jobs --strict`, style, quiz and lab checks), so `validate`, `check`, the import and
+    "Sync to renderer" work unchanged. Two independent agents review the content by halves.
+  - **Every video names no course** (P10-41): the sync writes `course_title: ""`; the 9 reused lessons' jobs are
+    checked.
+  - **Mock tests:** two practice exams of 54 questions (6 per objective), with multiple-choice and "Choose two"
+    questions, written in the session, reviewed independently, imported with
+    `import_mock_tests`; the pack creates the certification `hashicorp-vault-associate` and links the course.
+  - **Published by size** once every lesson has its video: 60 lessons, so ₹149 (owner's band, 22 Dec).
 
 ### Course build: AI Automation With n8n (No Code) (`ai-automation-with-n8n`) · improved before building (v42)
 
@@ -1071,7 +1145,7 @@ Tracker: "Course build: Prometheus Certified Associate (PCA) Exam Prep" (CB7-xx)
     in the session, reviewed independently; the pack creates the certification and links the course.
   - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
 
-### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v36)
+### Course build: Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`) · improved before building (v45)
 
 Owner (22 Dec, wave 3): build row 9 of `docs/curriculum-resume.md` end to end to published, in its own session.
 Tracker: "Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep" (CB11-xx). The model is CB2
