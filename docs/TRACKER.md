@@ -213,6 +213,60 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: GitHub Administration (GH-100) Exam Prep (owner, 22 Dec)
+
+`github-administration-gh-100-exam-prep`, row 6 of `curriculum-resume.md` (new course), written in Claude sessions
+(owner: no API keys) (plan: BLUEPRINT v39). Content lives in `wm-content`; this repo gets docs, the tracker and the
+mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB8-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"; no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB8-01 | done | Exam research: Microsoft Learn study guide for GH-100 "GitHub Enterprise Administrator" (skills measured as of July 2026, page of 30 Nov 2026) and the "GitHub Administration" certification page read 22 Dec: 5 domains, identities and access 15–20%, enterprise environment 10–15%, secure development and compliance 25–30%, Actions 20–25%, monitor and optimize 10–15%; 100 minutes, 700 to pass, English, no published question count; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB8-02 | done | Plan (BLUEPRINT v39): 15 sections, 79 lessons (35 reused, 25 new shared `gh-admin.03-23` and `gh-actions.58-61`, 19 course-only), 21 labs in a free GitHub organization (Enterprise-only steps marked optional), 15 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 80 items (the API would have cost ≈US$18) | Planning | Claude |
+| CB8-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks and save code | Content | Claude |
+| CB8-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB8-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB8-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB8-07 | todo | Mock-test pack GH-100: two practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB8-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb8-github-gh-100.md`, CHANGELOG | Quality | Claude |
+| CB8-09 | todo | Price by size (79 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
+
+`cloud-devops-interview-prep`, row 4 of `curriculum-resume.md` (new course), planned in BLUEPRINT v38 ("Course build:
+Cloud and DevOps Interview Prep"). Content lives in `wm-content`; this repo gets docs and the tracker only.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB6-00 | done | Decisions (owner, 22 Dec, from the parent session): one session per course, end to end; English only; not an exam course (no mock-test pack); renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video. **Change of plan (owner, 22 Dec): written in Claude sessions, not with the API key** (as CB1) | Decision | You |
+| CB6-01 | done | Plan (BLUEPRINT): 10 sections, 45 lessons (3 reused, 7 new shared `core-career.01-07`, 35 course-only), 18 labs in the learner's own GitHub account (`career-kit`, profile README, Pages site, `devops-portfolio-app` in Codespaces), 10 quizzes; outline script `generator/inputs/outlines/cloud-devops-interview-prep.py`. Free dry run: 70 items (would have been about US$16 with the API; not run) | Planning | Claude |
+| CB6-02 | in_progress | Write 42 lessons (notes + English script), 10 quizzes and 18 lab guides in session with parallel writing agents; generator checks through its own `check`/`save` code | Content | Claude |
+| CB6-03 | todo | Validate 0/0, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB6-04 | todo | Import: dry run on the wm-content PR (new course), merge; Coming soon | Content | Claude |
+| CB6-05 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders by hand until every lesson has its video | Content | Claude |
+| CB6-06 | todo | Every video names this course or no course (P10-41): reused `gh-platform.11` job names "GitHub Foundations (GH-900) Exam Prep" → set `""`, `rerender_video_lessons`, one `only` run; `core-exam.08` is CB3-07's; `core-ai-risk.07` already `""` | Quality | Claude |
+| CB6-07 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), report `testing/cb6-cloud-devops-interview-prep.md`, CHANGELOG | Quality | Claude |
+| CB6-08 | todo | Price ₹129 (45 lessons, medium) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+## Course build: Prometheus Certified Associate (PCA) Exam Prep (owner, 22 Dec)
+
+`prometheus-certified-associate-pca-exam-prep`, row 5 of `curriculum-resume.md` (new course), written in Claude
+sessions (owner: no API keys) (plan: BLUEPRINT v37). Content lives in `wm-content`; this repo gets docs, the tracker
+and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB7-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"; no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB7-01 | done | Exam research: official CNCF PCA curriculum and Linux Foundation pages read 22 Dec (5 domains: Observability Concepts 18%, Prometheus Fundamentals 20%, PromQL 28%, Instrumentation and Exporters 16%, Alerting & Dashboarding 18%; 60 multiple-choice questions, 90 min, 75% to pass, US$250 with one retake, valid 2 years; Prometheus 3.17 current); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB7-02 | done | Plan (BLUEPRINT v37): 12 sections, 61 lessons (6 reused `core-exam`, 47 new shared `core-obs.01-08`, `obs-prometheus.01-37`, `obs-grafana.01-02`, 8 course-only), 10 free Docker Compose labs (Codespace or own computer), 12 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 77 items (the API would have cost ≈US$9.59) | Planning | Claude |
+| CB7-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks by `tools/ingest_answers.py` | Content | Claude |
+| CB7-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB7-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB7-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB7-07 | todo | Mock-test pack PCA: two 60-question practice exams by domain weight (11/12/17/10/10), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB7-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb7-prometheus-pca.md`, CHANGELOG | Quality | Claude |
+| CB7-09 | todo | Price by size (61 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep (owner, 22 Dec)
 
 `google-cloud-professional-cloud-devops-engineer-exam-prep`, row 9 of `curriculum-resume.md` (new course), written
@@ -242,7 +296,7 @@ exam course: no mock-test pack. Content lives in `wm-content`; this repo gets do
 |---|---|---|---|---|
 | CB13-00 | done | Decisions (owner, 22 Dec, from the parent session): written in the Claude Code session (subagents write sections in parallel, different subagents review), **no API key and no paid Curriculum run**; English only; reuse shared lessons; no mock tests; vendor-neutral (Copilot, Claude Code, Cursor, Codex, Gemini CLI), labs on free tiers with a sample repository; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
 | CB13-01 | done | Research: current docs of each tool read 22 Dec (big 2026 changes: Cursor renamed Grok Build on 30 Nov; Copilot premium requests became AI credits and the coding agent is now Copilot cloud agent; Gemini CLI's free individual tier ended in June, so the free terminal agent in the labs is Copilot CLI) and sources for the risk facts (Veracode 2025, USENIX 2025 package hallucination, METR 2025, DORA 2025). Live course checked 22 Dec: a Coming-soon shell with no sections (nothing to replace) | Planning | Claude |
-| CB13-02 | done | Plan (BLUEPRINT v37): 9 sections, 35 lessons (8 reused with `course_title: ""`, 27 course-only), 11 Codespaces labs on Copilot Free and Copilot CLI building one `shoplite` repository, 9 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb13-ai-coding-assistants`); a free dry run writes each item's prompt (the API would have cost about US$10.81; not used) | Planning | Claude |
+| CB13-02 | done | Plan (BLUEPRINT v40): 9 sections, 35 lessons (8 reused with `course_title: ""`, 27 course-only), 11 Codespaces labs on Copilot Free and Copilot CLI building one `shoplite` repository, 9 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb13-ai-coding-assistants`); a free dry run writes each item's prompt (the API would have cost about US$10.81; not used) | Planning | Claude |
 | CB13-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats, in parallel subagents | Content | Claude |
 | CB13-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB13-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
