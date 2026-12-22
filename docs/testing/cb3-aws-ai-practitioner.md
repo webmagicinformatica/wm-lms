@@ -230,3 +230,15 @@ admin removed, is now in `docs/mock-tests.md`. Database tests passed locally aga
   - It isn't confirmed whether agent calls appear in Bedrock invocation logs.
   - The fields of the grounding test panel may differ from what the lab describes.
   - Lab 11-1's CLI fallback sets only the prompt-attack filter.
+
+## Published (22 Dec)
+
+- **Decision:** the owner chose ₹149.
+- **Publish:** `set_course_price_and_publish aws-certified-ai-practitioner-exam-prep 149 publish`.
+  - Dry run 51189502709: price 0.00 → 149 INR, COMING_SOON → PUBLISHED, launch announcement.
+  - `--apply` run 51189715465: "saved; 1 launch announcement(s) sent".
+- **Live check after the 5-minute public cache:** the course page shows ₹149 and "Log in to enroll", with no "Coming
+  soon", on desktop 1440×900 and iPhone 13. scrollWidth equals clientWidth and there are 0 console errors.
+
+![Published, desktop](screenshots/cb3-published-desktop.png)
+![Published, iPhone 13](screenshots/cb3-published-iphone13.png)
