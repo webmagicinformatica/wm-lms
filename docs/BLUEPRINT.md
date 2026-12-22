@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 39** · 22 Dec 2026
+**Version 40** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,7 +797,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: AI Automation With n8n (No Code) (`ai-automation-with-n8n`) · improved before building (v39)
+### Course build: AI Automation With n8n (No Code) (`ai-automation-with-n8n`) · improved before building (v40)
 
 Owner (22 Dec, wave 3): build row 10 of `docs/curriculum-resume.md` end to end and publish it. Then (22 Dec, same day):
 "no dont use keys for it / use claude code usage": the content is written in the session, not by the paid API.
@@ -847,6 +847,46 @@ Tracker: "Course build: AI Automation With n8n (No Code)" (CB12-xx).
     ones. Two other agents then review sections 1–5 and 6–10.
   - **English only**, as for CB2 and CB3.
   - **Publishing:** ₹129 (47 lessons, the "medium" size band), once every lesson has its video and the live checks pass.
+### Course build: GitHub Administration (GH-100) (`github-administration-gh-100-exam-prep`) · improved before building (v39)
+
+Owner (22 Dec, wave 2): build row 6 of `docs/curriculum-resume.md` end to end and publish it, written in the session
+with subagents ("use Claude Code usage", no API key). Tracker: "Course build: GitHub Administration (GH-100) Exam Prep"
+(CB8-xx).
+
+- **What was planned before:** the catalog plan said "new course, reuses gh-platform, gh-collab, gh-security,
+  core-security.02, gh-actions (runners), core-exam; ~14 new lessons; enterprise/org settings are new material". The
+  course doesn't exist on the site yet.
+- **Exam research:** the Microsoft Learn study guide (exam GH-100, "GitHub Enterprise Administrator", skills measured
+  as of July 2026, a significant rewrite) and the "GitHub Administration" certification page were read on 22 Dec and
+  transcribed to wm-content `generator/inputs/exam-guides/`: identities and access 15–20%, administer the enterprise
+  environment 10–15%, secure software development and compliance 25–30%, GitHub Actions 20–25%, monitor and optimize
+  usage 10–15%; 100 minutes, 700 to pass, English only, no published question count. The guide now names GHEC with
+  EMU, GHEC with data residency, GHES, enterprise teams, support bundles, Azure private networking, third-party vaults
+  and metered usage reports, so the plan covers each.
+- **Improved:**
+  - **Follows the guide, not the old estimate.** 15 sections in a teaching order (deployment and licensing first,
+    then identities, roles, policies and rulesets, audit logging, repository security in two sections, API access,
+    Actions in three, support and standards, usage and cost, final review), every lesson tagged with its domains.
+  - **Reuse first, and a new administration library.** 79 lessons: 35 reused as written (`gh-admin.01-02`,
+    `gh-platform.06`, `gh-collab.05-07`, nine `gh-security`, eleven `gh-actions`, `core-security.02/.09`, six
+    `core-exam`); 25 new shared lessons (`gh-admin.03-23` for enterprise administration, `gh-actions.58-61` for Actions
+    settings, larger runners and Azure private networking, ARC and vaults) that later GitHub Enterprise courses can
+    reuse; 19 course-only lessons (exam, practice setup, licence monitoring, IdP choice, access reviews, rulesets at
+    scale, response plan, rate limits, sharing workflows, runner troubleshooting, secret design, standards, usage,
+    reviews). 79 lessons, so ₹149 by the size rule.
+  - **Labs that cost nothing.** 21 labs build one practice organization in the learner's free account with public
+    repositories (security features free): 2FA, teams and least-privilege access, policies, a ruleset targeted by a
+    custom property, the audit log, a security configuration and alerts, SECURITY.md and a draft advisory, token
+    approval and a GitHub App, Actions policies, a shared reusable workflow, an ephemeral self-hosted runner in a
+    Codespace, scoped secrets, organization defaults and cost controls. Steps needing Enterprise Cloud are marked
+    optional (trial); GHES-only tasks are shown in lessons.
+  - **Written in the session, in the generator's formats.** The generator's dry run (free) writes the exact prompts
+    the API would get (80 items; the API would have cost ≈US$18). Agents answer them, and each answer goes through
+    the generator's own checks (renderer `validate-jobs --strict`, style, quiz and lab checks) and save code, so the
+    files, the import and "Sync to renderer" are unchanged. Different agents review the content, split by sections.
+  - **Mock tests:** two practice exams split by the domain weights, written in the session and reviewed
+    independently; the pack creates or fills the certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
 
 ### Course build: Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`) · improved before building (v38)
 
