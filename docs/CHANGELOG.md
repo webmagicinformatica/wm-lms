@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 22 Dec 2026 (Website review, P9-05)
+## 22 Dec 2026 (Website review, P9-05, PR #256)
 
 - Review of the live site with what to fix, cut and polish: `docs/reviews/2026-12-22-site-review.md` (owner picks
   what gets built).
