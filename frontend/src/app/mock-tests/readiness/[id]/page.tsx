@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
+import { formatMoney } from "@/lib/format-money";
 import type { MockReadinessAttempt } from "@/lib/mock-tests";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { ReadinessResult } from "@/components/mock-tests/readiness-result";
@@ -22,6 +23,10 @@ export default async function ReadinessResultPage({ params }: { params: Promise<
 
   // The one prompt on this page, for learners without the full exams.
   let nudge: React.ReactNode = null;
+  const buyAlone =
+    attempt.access === null && attempt.premium_enabled && attempt.sales_open && attempt.price
+      ? formatMoney(attempt.price, attempt.currency ?? "INR")
+      : null;
   if (attempt.access === null && attempt.premium_enabled && shouldUpsell(premium)) {
     nudge = (
       <UpgradeNudge
@@ -35,6 +40,20 @@ export default async function ReadinessResultPage({ params }: { params: Promise<
         from={`mock-${attempt.certification_slug}`}
       />
     );
+    if (buyAlone) {
+      // MT-02: the single pack, secondary to Premium (same prompt, one quiet line under it).
+      nudge = (
+        <div className="flex flex-col gap-2">
+          {nudge}
+          <p className="text-center text-sm text-muted">
+            Only need {attempt.exam_code}?{" "}
+            <Link href={`/mock-tests/${attempt.certification_slug}#buy`} className="font-semibold text-accent underline-offset-2 hover:text-accent-hover hover:underline">
+              Buy just this mock test for {buyAlone}
+            </Link>
+          </p>
+        </div>
+      );
+    }
   } else if (attempt.access === null && !attempt.premium_enabled) {
     // Premium switched off: the full exams are sold on the pack page.
     nudge = (

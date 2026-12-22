@@ -16,12 +16,19 @@ Mock tests are part of **Premium Career** ("Learn → Get certified → Get hire
 |---|---|---|---|---|
 | Visitor | Sign up first (the link returns to the pack page) | – | 5 public sample questions | – |
 | Signed in, no Premium | Free, every 7 days | Locked: "Included in Premium" | 3 per readiness check | Locked button / preview |
-| Bought a pack before (PAID order) | Free | That pack, for good | All | Locked (static explanations only) |
+| Bought the pack (PAID order, ₹199 since MT-01, or before Premium) | Free | That pack, for good | All | Locked (static explanations only) |
 | Premium member, admin | Free (admins any time) | Every pack | All | Yes (30 tutor questions a day) |
 
-- Packs are **not sold** while Premium is switched on: `POST /api/mock-tests/{id}/order` answers 409 ("Mock tests are
-  now included in Premium Career…"). Old orders stay in **Orders**, and `pack_access` / `user_owns_pack` still honour
-  them.
+- **One pack on its own, next to Premium (MT-01, 22 Dec):** `pack_on_sale(pack, premium_enabled)` in
+  `routes/mock_tests.py`: with Premium off every pack is sold (the old flow); with Premium on a pack is sold when
+  `sold_separately` (column, default true) and `price > 0`. `POST /api/mock-tests/{id}/order` follows it and
+  otherwise answers 409 ("This mock test is included in Premium and isn't sold on its own…"). `PackRead.sales_open`
+  and the placement card's `sales_open` / `price` say so. Price (owner): **₹199 for every pack** (migration
+  `d7a3c9e1f5b2` set the existing ones; new packs and the importer default to 199). The pack page shows **Buy just
+  this mock test · ₹199** as a secondary button under Get Premium (visitors: a login link that returns to `#buy`);
+  the "Practice for …" card adds a quiet "Or buy just this mock test for ₹199" link to the pack page's `#buy`. A
+  locked full exam's 402 says "Get Premium, or buy just this mock test". Orders stay in **Orders**, and
+  `pack_access` / `user_owns_pack` honour them (old ones too).
 - **Referral credits** stay usable while Premium is on (a redeem isn't a sale): a learner without access who has a
   credit sees **Unlock free with a referral credit** on the pack page, and `/redeem-credit` unlocks that pack for good
   (like a past purchase: full exams and explanations, no AI tutor or study plan). What a credit should earn under

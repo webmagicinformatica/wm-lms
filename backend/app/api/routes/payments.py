@@ -221,6 +221,15 @@ async def verify_order(
     if razorpay_payment is None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Not a Razorpay order")
 
+    if order.status == OrderStatus.PAID:
+        # Already verified (a retry, or the webhook got there first): don't fulfil twice.
+        return OrderCreateResponse(status="paid", order_id=order.id, amount=order.amount, currency=order.currency)
+
+    # The signature must be for THIS order's Razorpay order: a valid signature from another payment
+    # (say a ₹199 pack) must not mark a different order paid.
+    if payload.razorpay_order_id != razorpay_payment.razorpay_order_id:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Payment doesn't match this order")
+
     is_valid = verify_payment_signature(
         payload.razorpay_order_id, payload.razorpay_payment_id, payload.razorpay_signature
     )

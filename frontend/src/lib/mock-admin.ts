@@ -23,8 +23,9 @@ export type MockPackDetail = {
   certification_slug: string;
   exam_code: string;
   price: string;
-  /** Premium on: the pack is part of Premium; the price applies only while it's switched off. */
+  /** Premium on: the pack is part of Premium, and also sold on its own at `price` when `sold_separately` (MT-01). */
   premium_enabled: boolean;
+  sold_separately: boolean;
   readiness: { checks: number; learners: number; avg_percent: number | null };
   duration_minutes: number;
   pass_percent: number;

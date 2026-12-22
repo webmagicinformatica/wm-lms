@@ -148,7 +148,7 @@ export async function studyPlanAction(attemptId: string): Promise<Result<MockStu
 
 export async function updatePackAction(
   packId: string,
-  payload: { price?: number; is_published?: boolean },
+  payload: { price?: number; is_published?: boolean; sold_separately?: boolean },
 ): Promise<Result<null>> {
   try {
     await apiFetch(`/api/admin/mock-tests/${packId}`, { method: "PATCH", body: JSON.stringify(payload) });

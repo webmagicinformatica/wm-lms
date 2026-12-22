@@ -18,7 +18,7 @@ function fail(err: unknown, fallback: string): { ok: false; error: string } {
 
 export async function updatePackSettingsAction(
   packId: string,
-  payload: { price?: number; is_published?: boolean; duration_minutes?: number; pass_percent?: number },
+  payload: { price?: number; is_published?: boolean; duration_minutes?: number; pass_percent?: number; sold_separately?: boolean },
 ): Promise<Result<null>> {
   try {
     await apiFetch(`/api/admin/mock-tests/${packId}`, { method: "PATCH", body: JSON.stringify(payload) });

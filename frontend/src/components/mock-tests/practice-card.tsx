@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { formatMoney } from "@/lib/format-money";
 import { signupHref } from "@/lib/next-path";
 import { indiaDate, scoreTone, TONE_TEXT, type MockPracticeCard } from "@/lib/mock-tests";
 import { StartReadinessButton } from "@/components/mock-tests/start-readiness-button";
@@ -45,6 +46,8 @@ export function PracticeCard({
         : card.premium_enabled
           ? `${card.exam_count} full-length exams, an AI tutor and a study plan are included in Premium.`
           : `${card.exam_count} full-length exams with every answer explained.`;
+  // MT-02: next to Premium, the pack is also sold on its own (a quiet link, not a second upgrade prompt).
+  const buyAlone = !card.access && card.premium_enabled && card.sales_open && card.price ? card.price : null;
   const tone = card.latest_percent !== null ? scoreTone(card.latest_percent, card.pass_percent) : null;
   const Heading = variant === "tab" ? "h3" : "h2";
 
@@ -106,6 +109,15 @@ export function PracticeCard({
         <CheckCircleIcon className="mt-px h-3.5 w-3.5 shrink-0 text-accent" />
         <span>
           {fullExams}
+          {buyAlone && (
+            <>
+              {" "}
+              <Link href={`${packHref}#buy`} className="font-semibold text-accent underline-offset-2 hover:text-accent-hover hover:underline">
+                Or buy just this mock test for {formatMoney(buyAlone, card.currency ?? "INR")}
+              </Link>
+              .
+            </>
+          )}
           {card.next_available_at && ` Next readiness check: ${indiaDate(card.next_available_at)}.`}
         </span>
       </p>

@@ -725,6 +725,9 @@ async def _verify_order_checkout(
     )
     if razorpay_payment is None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Not a Razorpay checkout")
+    # A valid signature from another payment must not mark this checkout paid.
+    if payload.razorpay_order_id != razorpay_payment.razorpay_order_id:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Payment doesn't match this checkout")
 
     is_valid = verify_payment_signature(
         payload.razorpay_order_id, payload.razorpay_payment_id, payload.razorpay_signature

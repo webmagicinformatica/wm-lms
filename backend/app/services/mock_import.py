@@ -156,7 +156,7 @@ async def import_pack(db: AsyncSession, name: str, data: dict) -> list[str]:
         .options(selectinload(MockTestPack.exams).selectinload(MockExam.questions))
     )
     if pack is None:
-        pack = MockTestPack(certification_id=cert.id, is_published=True, price=499, exams=[])
+        pack = MockTestPack(certification_id=cert.id, is_published=True, price=199, exams=[])
         db.add(pack)
         log.append(f"NEW  pack for {cert.title}")
     pack.exam_code = data["exam_code"]

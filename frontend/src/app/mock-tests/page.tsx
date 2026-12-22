@@ -61,7 +61,11 @@ export default async function MockTestsPage() {
                       <span className="inline-flex items-center gap-1 rounded-full bg-accent/12 px-2 py-1 text-accent">
                         <SparkleIcon className="h-3.5 w-3.5" /> Included in Premium
                       </span>
-                    ) : (
+                    ) : null}
+                    {premium && p.sales_open && (
+                      <span className="font-medium text-muted">or {formatMoney(p.price, p.currency)} on its own</span>
+                    )}
+                    {premium ? null : (
                       <span className="text-base font-bold text-foreground">{formatMoney(p.price, p.currency)}</span>
                     )}
                   </span>

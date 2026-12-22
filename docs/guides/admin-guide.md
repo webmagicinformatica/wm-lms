@@ -388,10 +388,12 @@ website deploy. It uses its own token: **Settings → Integrations → Content i
 
 ### Mock tests
 
-- Mock tests are **included in Premium** while Premium is switched on: the list shows "Included in Premium"
-  instead of a price, and packs aren't sold one by one. Learners who bought a pack before keep it (they're listed
-  as **Past buyers**). If you switch Premium off, packs are sold again at their old price and the price field
-  comes back.
+- Mock tests are **included in Premium** while Premium is switched on, and each pack can **also be sold on its
+  own** (MT-01, 22 Dec: ₹199 for every pack). In the list, **Price (₹)** is saved when you leave the field and
+  **Sold alone** switches the single-pack sale on or off; a pack's own page has the same price field and an
+  **Also sell on its own, next to Premium** tick box. A pack priced 0 isn't sold on its own while Premium is on.
+  Buyers keep the pack for good (full exams and explanations; the AI tutor and study plan stay Premium) and are
+  listed under **Buyers**. If you switch Premium off, every pack is sold at its price.
 - Every signed-in learner gets a **free 15-question readiness check** per pack (20 minutes, once every 7 days),
   chosen automatically from the pack's questions across its domains. A pack's page shows how many checks were
   taken. The results email is the editable trigger **Mock tests: readiness check result**
