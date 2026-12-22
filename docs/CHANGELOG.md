@@ -39,7 +39,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - New course content for **AWS Certified AI Practitioner (AIF-C01) Exam Prep**: 13 sections, 75 lessons, 16 labs,
   13 quizzes, imported Coming soon (wm-content #18). All 75 lessons have their English video, and none names a course.
 - AIF-C01 mock tests: two practice exams of 65 questions each, linked to the course (wm-lms #235); the course and lesson
-  pages show the practice card. Waiting on the owner for price and publish (Y-41).
+  pages show the practice card. Published on 22 Dec at ₹149 (owner's choice), with the launch announcement to the waitlist.
 - Mock-test import: packs can now list `link_courses`; `import_mock_tests` links those courses to the certification
   (stage "Exam prep") when they aren't linked yet, so the course and lesson pages show the mock-test card. It never
   removes or reorders a link (docs/mock-tests.md).
