@@ -240,6 +240,10 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | CB2-08 | done | Live check desktop + iPhone 13: no horizontal scroll, no console errors; report `testing/cb2-gcp-agentic-architect.md` | Quality | Claude |
 | CB2-09 | done | Decision (owner, 22 Dec): ₹149, publish once every lesson has its video | Decision | You |
 | CB2-10 | done | Priced ₹149 and published 22 Dec (`set_course_price_and_publish`, dry run then `--apply`; launch email and push sent); live check: course page shows ₹149 and "Log in to enroll", a lesson and a lab redirect to login, no horizontal scroll, no console errors | Publishing | Claude |
+| CB2-11 | in_progress | Mock-test pack for the exam (owner, 22 Dec: create it and recommend it on the course page): plan (BLUEPRINT v31); wm-content `mock` stage of the Curriculum workflow and the pack spec from the official guide | Content | Claude |
+| CB2-12 | in_progress | Importer: optional `certification_fill_empty` fills an existing certification's empty exam facts, never overwrites; test | Platform | Claude |
+| CB2-13 | todo | Paid API run (dry run about US$4.4; needs the owner's OK), then validator (`mock_import.validate`) and an independent accuracy review; fix findings | Quality | Claude |
+| CB2-14 | todo | Import on production (`import_mock_tests`); live check of the course page, a lesson page and the pack page on desktop and iPhone 13; report | Quality | Claude |
 
 ## Course build: Linux: Zero to Pro (owner, 19 Dec)
 

@@ -6,7 +6,8 @@ docs/mock-tests.md) into the Certification each file names.
 - A pack is created on first import, published (mock tests are part of
   Premium; the stored price only applies while Premium is switched off).
   A missing certification is created from the file's optional
-  "certification" object; an existing one is never changed. Re-imports
+  "certification" object; an existing one is never changed, except that
+  "certification_fill_empty": true fills its empty fields. Re-imports
   update the exam settings and replace the questions of each exam with the
   same title. Price and the published switch are never overwritten.
 

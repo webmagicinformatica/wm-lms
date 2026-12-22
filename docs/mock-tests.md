@@ -121,7 +121,8 @@ behaviour as below.
 
 The importer validates every file first and imports nothing if any question is invalid (the log lists each problem).
 A new pack is created **published**. If no certification has `certification_slug` yet, the optional `certification`
-object creates it (published); without that object the file is skipped. An existing certification is never changed.
+object creates it (published); without that object the file is skipped. An existing certification is never changed,
+except that `"certification_fill_empty": true` fills its empty fields from the `certification` object.
 Re-importing updates the duration, pass mark and domains, and updates the questions of each exam with the same
 title **in place by position** (question 1 of the file updates question 1 of the exam, and so on), so question ids
 stay the same: past readiness results, checks in progress, attempts' answers and saved AI tutor answers keep working.
@@ -187,6 +188,9 @@ Rules:
   scored all-or-nothing.
 - `domain` must be one of `domains[].name`.
 - Reference URLs and `certification.official_url` must be `https://`.
+- `certification_fill_empty` (optional, `true`/`false`): with a `certification` object, fills only the empty fields
+  of an existing certification (never the title, never a field that already has a value); the log line starts
+  with `FILL`. Without it an existing certification is never changed.
 - `certification` is optional; when present it needs a `title`, and only the fields above are allowed (text, up to the
   column lengths: title 255, official_url 1024, exam_duration 100, exam_questions 150, exam_fee 100, exam_delivery 150).
 

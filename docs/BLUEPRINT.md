@@ -934,6 +934,31 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
+### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v31)
+
+Owner, 22 Dec: "if you have not created the mock test, create it, and then on the course page it should come as a
+recommendation to purchase it." The course page and the lesson Jobs tab already show a mock-test card for a course
+linked to a certification with a published pack, and the certification is already linked to the course, so this
+needs only the pack. While Premium is on, the card says "Included in Premium" and leads to Premium: packs aren't
+sold on their own.
+- **Exam facts only from Google:** 2 hours, 50 to 60 multiple-choice questions, US$200 plus tax, Pearson online or
+  onsite, then hands-on labs in Google Skills for those who pass, plus the five sections and their weights
+  (13/17/33/22/15). Google publishes no exam code and no pass mark. The code is the exam's short name
+  ("Agentic Architect"), and `pass_percent` is left out, so the site's default practice target applies.
+- **Two practice exams of 60 questions**, the top of the real range. Questions per section follow the weights:
+  8/10/20/13/9.
+- **Written by the Claude API** with the wm-content key, through a new `mock` stage of the Curriculum workflow:
+  - One live call per section and exam. Exam 2 sees exam 1's questions, so it doesn't repeat them.
+  - Checks (counts, 4 options, or 5 for "Choose two", answer positions, allowed reference hosts) and one retry.
+  - Reference links that don't load are dropped.
+  - The dry run estimates about US$4.4.
+- **Independent review** for accuracy before import.
+- **The certification's exam facts are empty** (as for every certification), and the importer never changes an
+  existing one. A new optional file flag `certification_fill_empty` fills only its empty fields and never
+  overwrites, so the pack page gets "About the exam".
+- **Import** with `import_mock_tests` after the merge. Then a live check of the course page, a lesson page and
+  `/mock-tests/google-cloud-professional-agentic-architect` on desktop and iPhone 13.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
