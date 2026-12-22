@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 37** · 22 Dec 2026
+**Version 38** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -796,6 +796,57 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: AI Automation With n8n (No Code) (`ai-automation-with-n8n`) · improved before building (v38)
+
+Owner (22 Dec, wave 3): build row 10 of `docs/curriculum-resume.md` end to end and publish it. Then (22 Dec, same day):
+"no dont use keys for it / use claude code usage": the content is written in the session, not by the paid API.
+Tracker: "Course build: AI Automation With n8n (No Code)" (CB12-xx).
+
+- **What was planned before:** the catalog plan said "keep; extends the single n8n lesson in AI for Beginners;
+  reuses core-ai, core-data". The site has a **Coming-soon shell with no sections and no enrolments** (checked live on
+  22 Dec through the public catalog API), so nothing is replaced and no learner records are in the way.
+- **Research:** the n8n documentation was read on 22 Dec. n8n 3.0 is stable from 3.4.1 (26 Nov 2026; the docs list
+  3.7.4). It changed things a course must get right:
+  - Self-hosting is Docker only.
+  - Legacy nodes were removed: Function, Cron, Interval, Read PDF, the legacy OpenAI nodes, Manual Chat Trigger and
+    In Memory Vector Store.
+  - Edits autosave as drafts, and **Publish** puts a version into production.
+  - The new Agents area (Agent Builder) is in Preview, so the course teaches the AI Agent node.
+  - Also current: the Guardrails node, human review for agent tools, MCP Client Tool and MCP Server Trigger,
+    evaluations and data tables.
+  - The n8n Cloud trial is 14 days of Pro with capped executions.
+- **Improved:**
+  - **For non-programmers.** It is a skills course, not an exam course, so there is no mock-test pack. Every term is
+    explained, and nothing is coded beyond short expressions.
+  - **10 sections, 47 lessons, 22 short labs and 10 quizzes**, built in this order:
+    - n8n and where to run it
+    - workflow basics
+    - connecting apps
+    - AI building blocks
+    - everyday AI tasks (classify, extract, summarise)
+    - AI agents
+    - RAG and MCP
+    - people in the loop, errors and testing
+    - safety and cost
+    - self-hosting for real, and a capstone
+  - **Reuse first.** 13 library lessons are reused as written: `core-security.06`, `core-ai.02/.03/.05/.06/.07/.08/.09/.10/.12`
+    and `core-ai-risk.01/.02/.07`. The other 34 lessons belong to this course. `core-data` doesn't exist yet and
+    isn't needed.
+  - **Labs at no cost.** Every lab runs in the learner's own n8n, either self-hosted in Docker or on the n8n Cloud free
+    trial. The labs build one AI request desk: form, AI triage, data table, notifications, daily digest, chat agent
+    with tools, memory and a document knowledge base, human approval, guardrails, error alerts, an evaluation test set
+    and an MCP server.
+  - **API keys are explained.** Each lab says what needs a model API key (a Google Gemini free-tier key from Google
+    AI Studio works). Keys live only in n8n credentials. One lesson and one lab show how to export and share a
+    workflow with no keys or personal data in it.
+  - **Every video names this course or no course** (P10-41). The 13 reused lessons' renderer jobs are checked
+    before publishing, as CB3-07 did.
+  - **Written in Claude Code sessions** (owner): one subagent per section writes the notes, English video scripts,
+    labs and quiz. Each item is saved through the generator's own checks and save path, so the files match API-written
+    ones. Two other agents then review sections 1–5 and 6–10.
+  - **English only**, as for CB2 and CB3.
+  - **Publishing:** ₹129 (47 lessons, the "medium" size band), once every lesson has its video and the live checks pass.
 
 ### Course build: Prometheus Certified Associate (PCA) (`prometheus-certified-associate-pca-exam-prep`) · improved before building (v37)
 

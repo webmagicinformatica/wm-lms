@@ -213,6 +213,24 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: AI Automation With n8n (No Code) (owner, 22 Dec)
+
+`ai-automation-with-n8n`, row 10 of `curriculum-resume.md` (existing Coming-soon shell, content replaced), written in
+Claude sessions (owner: no API keys) (plan: BLUEPRINT v38). Content lives in `wm-content`; this repo gets docs and
+the tracker. Not an exam course: no mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB12-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** (no paid run was started); English only; reuse shared lessons; renders dispatched by hand; publish by size once every lesson has its video (47 lessons: ₹129) | Decision | You |
+| CB12-01 | done | Research: n8n docs read 22 Dec (n8n 3.x: Docker-only self-hosting, removed legacy nodes, autosave + Publish, Agents in Preview, Guardrails, human review for tools, MCP, evaluations, data tables; Cloud trial 14 days); live course is a Coming-soon shell with 0 sections and 0 enrolments | Planning | Claude |
+| CB12-02 | done | Plan (BLUEPRINT v38): 10 sections, 47 lessons (13 reused `core-ai`, `core-ai-risk`, `core-security.06`; 34 course-only), 22 short labs in the learner's own n8n (Docker or Cloud trial), 10 quizzes; outline script `generator/inputs/outlines/ai-automation-with-n8n.py` | Planning | Claude |
+| CB12-03 | in_progress | Write the course with one subagent per section in the generator's formats (notes, English video scripts, labs, quizzes), each item saved through the generator's own checks | Content | Claude |
+| CB12-04 | todo | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB12-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB12-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB12-07 | todo | Live checks on desktop and iPhone 13, test report `testing/cb12-ai-automation-n8n.md`, CHANGELOG | Quality | Claude |
+| CB12-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Prometheus Certified Associate (PCA) Exam Prep (owner, 22 Dec)
 
 `prometheus-certified-associate-pca-exam-prep`, row 5 of `curriculum-resume.md` (new course), written in Claude
