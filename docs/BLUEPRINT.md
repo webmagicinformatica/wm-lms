@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 39** · 22 Dec 2026
+**Version 41** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,7 +797,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: AWS Certified Security – Specialty (SCS-C03) (`aws-certified-security-specialty-exam-prep`) · improved before building (v39)
+### Course build: AWS Certified Security – Specialty (SCS-C03) (`aws-certified-security-specialty-exam-prep`) · improved before building (v41)
 
 Owner (22 Dec, from the parent session): build row 3 of `docs/curriculum-resume.md` end to end, with a mock-test pack,
 and publish it once every lesson has its video. Then (22 Dec): "no dont use keys for it / use claude code usage", so
@@ -842,6 +842,83 @@ Specialty (SCS-C03)" (CB5-xx). The model is CB3 (v32).
     two", explanations and AWS references (every URL checked), written in the session and reviewed independently
     for accuracy. The pack creates the certification (none exists) and links the course.
   - **Publishing:** authorised by the owner at ₹149 once every lesson has its video and the live checks pass.
+### Course build: Certified Argo Project Associate (CAPA) (`capa-argo-exam-prep`) · improved before building (v40)
+
+Owner (22 Dec, wave 3, "more courses"): build row 7 of `docs/curriculum-resume.md` end to end and publish it, written
+in the session (owner: "no dont use keys for it / use claude code usage"). Tracker: "Course build: Certified Argo
+Project Associate (CAPA) Exam Prep" (CB9-xx).
+
+- **What was planned before:** the catalog plan said "cheap add-on to GitOps with Argo CD; reuses gitops-with-argo-cd
+  modules, k8s-*, core-cicd.05, core-exam; ~8 new lessons". None of those Argo or Kubernetes modules exist yet
+  (GitOps with Argo CD is an unwritten plan), so almost everything is new. The course and a CAPA certification don't
+  exist on the site.
+- **Exam research:** the CNCF curriculum (`CAPA_Curriculum.pdf`) and the Linux Foundation certification page were read
+  on 22 Dec and transcribed to wm-content `generator/inputs/exam-guides/`: Argo Workflows 36%, Argo CD 34%, Argo
+  Rollouts 18%, Argo Events 12%; online proctored multiple choice, 90 minutes, US$250 with one retake, valid 2 years.
+  The LF page states no question count or pass mark; candidates report 60 questions and 75%, so lessons say "about"
+  and point to the handbook. Current versions: Argo CD 3.6, Workflows 4.1, Rollouts 1.11, Events 1.9.
+- **Improved:**
+  - **Follows the curriculum, not the old "add-on" idea.** 11 sections: start here (exam, Kubernetes custom
+    resources and controllers, the lab); Argo CD in four (fundamentals, sync, Helm and Kustomize, reconciliation
+    patterns); Argo Workflows in three (fundamentals, steps/DAGs/templates, artifacts and data processing); Argo
+    Rollouts; Argo Events; a final review of how the four fit together, two domain reviews and exam strategy.
+  - **Starts the GitOps library:** 22 new shared lessons `gitops-argo.01-22` (Argo CD and Argo Rollouts), written
+    course-neutral so GitOps with Argo CD (row 48) can list them; 26 course-only lessons (exam, lab, Argo Workflows,
+    Argo Events, reviews); 6 `core-exam` lessons reused (their videos were made course-neutral by CB3-07).
+    `core-cicd.05` is not reused: its video still names another course. 54 lessons in all, so ₹149 by size.
+  - **Free labs.** 17 short labs on a local kind cluster (Docker, or a GitHub Codespace), UIs by port-forward on
+    localhost only. Argo CD deploys from the learner's fork of `argoproj/argocd-example-apps` (guestbook, Helm,
+    Kustomize, sync waves, app of apps, ApplicationSet); Workflows uses the quick-start manifest with MinIO
+    (artifacts, a map-reduce job); Rollouts uses the `rollouts-demo` images (canary, blue-green with a failing
+    analysis); Events runs a webhook that starts a workflow.
+  - **Written in the session, in the generator's formats.** The free generator dry run writes the exact prompts
+    (76 items; the API would have cost about US$18). Nine writer agents answer them, each checking its work against
+    the projects' own docs and examples, and a harness runs every answer through the generator's own checks and
+    save code (renderer `validate-jobs --strict`, style, quiz and lab checks). Two different agents review.
+  - **Mock tests:** two 60-question practice exams split by weight 22/20/11/7, written in the session and reviewed
+    independently; the pack creates the CAPA certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave authorisation).
+
+### Course build: GitHub Administration (GH-100) (`github-administration-gh-100-exam-prep`) · improved before building (v39)
+
+Owner (22 Dec, wave 2): build row 6 of `docs/curriculum-resume.md` end to end and publish it, written in the session
+with subagents ("use Claude Code usage", no API key). Tracker: "Course build: GitHub Administration (GH-100) Exam Prep"
+(CB8-xx).
+
+- **What was planned before:** the catalog plan said "new course, reuses gh-platform, gh-collab, gh-security,
+  core-security.02, gh-actions (runners), core-exam; ~14 new lessons; enterprise/org settings are new material". The
+  course doesn't exist on the site yet.
+- **Exam research:** the Microsoft Learn study guide (exam GH-100, "GitHub Enterprise Administrator", skills measured
+  as of July 2026, a significant rewrite) and the "GitHub Administration" certification page were read on 22 Dec and
+  transcribed to wm-content `generator/inputs/exam-guides/`: identities and access 15–20%, administer the enterprise
+  environment 10–15%, secure software development and compliance 25–30%, GitHub Actions 20–25%, monitor and optimize
+  usage 10–15%; 100 minutes, 700 to pass, English only, no published question count. The guide now names GHEC with
+  EMU, GHEC with data residency, GHES, enterprise teams, support bundles, Azure private networking, third-party vaults
+  and metered usage reports, so the plan covers each.
+- **Improved:**
+  - **Follows the guide, not the old estimate.** 15 sections in a teaching order (deployment and licensing first,
+    then identities, roles, policies and rulesets, audit logging, repository security in two sections, API access,
+    Actions in three, support and standards, usage and cost, final review), every lesson tagged with its domains.
+  - **Reuse first, and a new administration library.** 79 lessons: 35 reused as written (`gh-admin.01-02`,
+    `gh-platform.06`, `gh-collab.05-07`, nine `gh-security`, eleven `gh-actions`, `core-security.02/.09`, six
+    `core-exam`); 25 new shared lessons (`gh-admin.03-23` for enterprise administration, `gh-actions.58-61` for Actions
+    settings, larger runners and Azure private networking, ARC and vaults) that later GitHub Enterprise courses can
+    reuse; 19 course-only lessons (exam, practice setup, licence monitoring, IdP choice, access reviews, rulesets at
+    scale, response plan, rate limits, sharing workflows, runner troubleshooting, secret design, standards, usage,
+    reviews). 79 lessons, so ₹149 by the size rule.
+  - **Labs that cost nothing.** 21 labs build one practice organization in the learner's free account with public
+    repositories (security features free): 2FA, teams and least-privilege access, policies, a ruleset targeted by a
+    custom property, the audit log, a security configuration and alerts, SECURITY.md and a draft advisory, token
+    approval and a GitHub App, Actions policies, a shared reusable workflow, an ephemeral self-hosted runner in a
+    Codespace, scoped secrets, organization defaults and cost controls. Steps needing Enterprise Cloud are marked
+    optional (trial); GHES-only tasks are shown in lessons.
+  - **Written in the session, in the generator's formats.** The generator's dry run (free) writes the exact prompts
+    the API would get (80 items; the API would have cost ≈US$18). Agents answer them, and each answer goes through
+    the generator's own checks (renderer `validate-jobs --strict`, style, quiz and lab checks) and save code, so the
+    files, the import and "Sync to renderer" are unchanged. Different agents review the content, split by sections.
+  - **Mock tests:** two practice exams split by the domain weights, written in the session and reviewed
+    independently; the pack creates or fills the certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave-2 authorisation).
 
 ### Course build: Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`) · improved before building (v38)
 

@@ -215,14 +215,14 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 
 ## Course build: AWS Certified Security – Specialty (SCS-C03) (owner, 22 Dec)
 
-`aws-certified-security-specialty-exam-prep`, row 3 of `curriculum-resume.md` ("new course"), written in Claude sessions (owner: no API keys) (plan: BLUEPRINT v39). Content lives in `wm-content`; this repo gets
+`aws-certified-security-specialty-exam-prep`, row 3 of `curriculum-resume.md` ("new course"), written in Claude sessions (owner: no API keys) (plan: BLUEPRINT v41). Content lives in `wm-content`; this repo gets
 docs, the tracker and the mock-test pack. Its own session (CB5).
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | CB5-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API key** (owner, 22 Dec: "use claude code usage"); English only; reuse shared lessons; mock-test pack; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
 | CB5-01 | done | Exam research: official SCS-C03 guide (v1.0, 26 Mar 2026; SCS-C03 replaced SCS-C02 on 2 Dec 2025) and certification page read 22 Dec: 6 domains 16/14/18/20/18/14%, 65 questions (50 scored), 170 min, pass 750/1000, US$300; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
-| CB5-02 | done | Plan (BLUEPRINT v39): 14 sections, 86 lessons (11 reused, 14 new shared `aws-iam.01-06`, `aws-ops.01-02`, `aws-security.01-04`, `aws-net.01`, `core-security.05`, 61 course-only), 22 labs in the learner's own AWS account with cost notes and clean-up, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py`. The site has no course with this slug: a new course | Planning | Claude |
+| CB5-02 | done | Plan (BLUEPRINT v41): 14 sections, 86 lessons (11 reused, 14 new shared `aws-iam.01-06`, `aws-ops.01-02`, `aws-security.01-04`, `aws-net.01`, `core-security.05`, 61 course-only), 22 labs in the learner's own AWS account with cost notes and clean-up, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py`. The site has no course with this slug: a new course | Planning | Claude |
 | CB5-03 | in_progress | Write 75 lessons (notes + English script), 14 quizzes and 22 lab guides with 8 parallel writing agents, saved through the generator's own checks (renderer `validate-jobs --strict`, style, quiz and lab checks) | Content | Claude |
 | CB5-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB5-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
@@ -231,6 +231,43 @@ docs, the tracker and the mock-test pack. Its own session (CB5).
 | CB5-08 | in_progress | Mock-test pack SCS-C03: two 65-question exams by domain weight (10/9/12/13/12/9), written in the session, independent accuracy review, certification created, course linked, `import_mock_tests` | Content | Claude |
 | CB5-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb5-aws-security-specialty.md` | Quality | Claude |
 | CB5-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+## Course build: Certified Argo Project Associate (CAPA) Exam Prep (owner, 22 Dec)
+
+`capa-argo-exam-prep`, row 7 of `curriculum-resume.md` (new course), written in Claude sessions (owner: no API keys)
+(plan: BLUEPRINT v40). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB9-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** (no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB9-01 | done | Exam research: CNCF CAPA curriculum and Linux Foundation page read 22 Dec (Argo Workflows 36%, Argo CD 34%, Argo Rollouts 18%, Argo Events 12%; multiple choice, 90 min, US$250 with one retake, valid 2 years; ~60 questions and ~75% as reported); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB9-02 | done | Plan (BLUEPRINT v40): 11 sections, 54 lessons (6 reused `core-exam`, 22 new shared `gitops-argo.01-22`, 26 course-only), 17 free labs on a local kind cluster, 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`; dry run 76 items (the API would have cost ≈US$18) | Planning | Claude |
+| CB9-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes), saved through the generator's own checks | Content | Claude |
+| CB9-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB9-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB9-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB9-07 | todo | Mock-test pack CAPA: two 60-question practice exams by domain weight (22/20/11/7), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB9-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb9-capa-argo.md`, CHANGELOG | Quality | Claude |
+| CB9-09 | todo | Price by size (54 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: GitHub Administration (GH-100) Exam Prep (owner, 22 Dec)
+
+`github-administration-gh-100-exam-prep`, row 6 of `curriculum-resume.md` (new course), written in Claude sessions
+(owner: no API keys) (plan: BLUEPRINT v39). Content lives in `wm-content`; this repo gets docs, the tracker and the
+mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB8-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** ("use Claude Code usage"; no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
+| CB8-01 | done | Exam research: Microsoft Learn study guide for GH-100 "GitHub Enterprise Administrator" (skills measured as of July 2026, page of 30 Nov 2026) and the "GitHub Administration" certification page read 22 Dec: 5 domains, identities and access 15–20%, enterprise environment 10–15%, secure development and compliance 25–30%, Actions 20–25%, monitor and optimize 10–15%; 100 minutes, 700 to pass, English, no published question count; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB8-02 | done | Plan (BLUEPRINT v39): 15 sections, 79 lessons (35 reused, 25 new shared `gh-admin.03-23` and `gh-actions.58-61`, 19 course-only), 21 labs in a free GitHub organization (Enterprise-only steps marked optional), 15 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 80 items (the API would have cost ≈US$18) | Planning | Claude |
+| CB8-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks and save code | Content | Claude |
+| CB8-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB8-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB8-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB8-07 | todo | Mock-test pack GH-100: two practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB8-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb8-github-gh-100.md`, CHANGELOG | Quality | Claude |
+| CB8-09 | todo | Price by size (79 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
 
 `cloud-devops-interview-prep`, row 4 of `curriculum-resume.md` (new course), planned in BLUEPRINT v38 ("Course build:
