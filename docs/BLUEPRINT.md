@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 40** · 22 Dec 2026
+**Version 43** · 22 Dec 2026
 
 ## 1. What we're building
 
@@ -797,7 +797,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`) · improved before building (v40)
+### Course build: AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`) · improved before building (v43)
 
 Owner (22 Dec, wave 3): build row 11 of `docs/curriculum-resume.md` end to end in its own session, **written in the
 session with subagents, no API key** (owner: "use claude code usage"), as CB1 was. Tracker: "Course build: AI Coding
@@ -831,6 +831,138 @@ Assistants for Engineers" (CB13-xx).
     saved. Two other agents review the content, split by sections.
   - **English only**; renders dispatched by hand as soon as the jobs are merged; published at **₹129** (35
     lessons, the medium band) once every lesson has its video and the live checks pass (owner-authorised).
+
+### Course build: AI Automation With n8n (No Code) (`ai-automation-with-n8n`) · improved before building (v42)
+
+Owner (22 Dec, wave 3): build row 10 of `docs/curriculum-resume.md` end to end and publish it. Then (22 Dec, same day):
+"no dont use keys for it / use claude code usage": the content is written in the session, not by the paid API.
+Tracker: "Course build: AI Automation With n8n (No Code)" (CB12-xx).
+
+- **What was planned before:** the catalog plan said "keep; extends the single n8n lesson in AI for Beginners;
+  reuses core-ai, core-data". The site has a **Coming-soon shell with no sections and no enrolments** (checked live on
+  22 Dec through the public catalog API), so nothing is replaced and no learner records are in the way.
+- **Research:** the n8n documentation was read on 22 Dec. n8n 3.0 is stable from 3.4.1 (26 Nov 2026; the docs list
+  3.7.4). It changed things a course must get right:
+  - Self-hosting is Docker only.
+  - Legacy nodes were removed: Function, Cron, Interval, Read PDF, the legacy OpenAI nodes, Manual Chat Trigger and
+    In Memory Vector Store.
+  - Edits autosave as drafts, and **Publish** puts a version into production.
+  - The new Agents area (Agent Builder) is in Preview, so the course teaches the AI Agent node.
+  - Also current: the Guardrails node, human review for agent tools, MCP Client Tool and MCP Server Trigger,
+    evaluations and data tables.
+  - The n8n Cloud trial is 14 days of Pro with capped executions.
+- **Improved:**
+  - **For non-programmers.** It is a skills course, not an exam course, so there is no mock-test pack. Every term is
+    explained, and nothing is coded beyond short expressions.
+  - **10 sections, 47 lessons, 22 short labs and 10 quizzes**, built in this order:
+    - n8n and where to run it
+    - workflow basics
+    - connecting apps
+    - AI building blocks
+    - everyday AI tasks (classify, extract, summarise)
+    - AI agents
+    - RAG and MCP
+    - people in the loop, errors and testing
+    - safety and cost
+    - self-hosting for real, and a capstone
+  - **Reuse first.** 13 library lessons are reused as written: `core-security.06`, `core-ai.02/.03/.05/.06/.07/.08/.09/.10/.12`
+    and `core-ai-risk.01/.02/.07`. The other 34 lessons belong to this course. `core-data` doesn't exist yet and
+    isn't needed.
+  - **Labs at no cost.** Every lab runs in the learner's own n8n, either self-hosted in Docker or on the n8n Cloud free
+    trial. The labs build one AI request desk: form, AI triage, data table, notifications, daily digest, chat agent
+    with tools, memory and a document knowledge base, human approval, guardrails, error alerts, an evaluation test set
+    and an MCP server.
+  - **API keys are explained.** Each lab says what needs a model API key (a Google Gemini free-tier key from Google
+    AI Studio works). Keys live only in n8n credentials. One lesson and one lab show how to export and share a
+    workflow with no keys or personal data in it.
+  - **Every video names this course or no course** (P10-41). The 13 reused lessons' renderer jobs are checked
+    before publishing, as CB3-07 did.
+  - **Written in Claude Code sessions** (owner): one subagent per section writes the notes, English video scripts,
+    labs and quiz. Each item is saved through the generator's own checks and save path, so the files match API-written
+    ones. Two other agents then review sections 1–5 and 6–10.
+  - **English only**, as for CB2 and CB3.
+  - **Publishing:** ₹129 (47 lessons, the "medium" size band), once every lesson has its video and the live checks pass.
+### Course build: AWS Certified Security – Specialty (SCS-C03) (`aws-certified-security-specialty-exam-prep`) · improved before building (v41)
+
+Owner (22 Dec, from the parent session): build row 3 of `docs/curriculum-resume.md` end to end, with a mock-test pack,
+and publish it once every lesson has its video. Then (22 Dec): "no dont use keys for it / use claude code usage", so
+the content is written in this session by subagents, as CB1 was. Tracker: "Course build: AWS Certified Security –
+Specialty (SCS-C03)" (CB5-xx). The model is CB3 (v32).
+
+- **What was planned before:** the catalog plan said "reuses AWS Foundation security/IAM lessons, core-security and
+  DevSecOps" and "confirm the current code (SCS-C02 vs SCS-C03)". The AWS Foundation lessons live only in the LMS
+  database and the planned `aws-iam`, `aws-security`, `aws-net` and `aws-ops` modules were never written. The site
+  has no course with this slug and no certification for this exam (checked 22 Dec): a new course, nothing to replace.
+- **Exam research:** SCS-C03 replaced SCS-C02 on 2 Dec 2025. The guide (v1.0, 26 Mar 2026) and the certification page
+  were read on 22 Dec and transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: Detection 16%,
+  Incident Response 14%, Infrastructure Security 18%, Identity and Access Management 20%, Data Protection 18%,
+  Security Foundations and Governance 14%; 65 questions (50 scored), 170 minutes, pass 750 of 1,000, US$300. New
+  in C03: GenAI guardrails and the OWASP Top 10 for LLM Applications, OCSF, masking sensitive data, imported key
+  material, keys and certificates across Regions.
+- **Improved:**
+  - **Follows the guide, not the old plan.** 14 sections: start here; IAM authentication; IAM authorization;
+    multi-account governance; secure deployment and compliance; logging; detection; incident response; edge;
+    network; compute (including GenAI guardrails); data in transit; data at rest; final review. Every lesson is
+    tagged with its domains.
+  - **New shared AWS modules for the AWS courses that follow** (SAA, SysOps, DevOps): `aws-iam.01-06`,
+    `aws-ops.01-02`, `aws-security.01-04`, `aws-net.01`, plus the planned `core-security.05`; written course-neutral.
+    86 lessons: 11 reused (`core-exam.01/.02/.04/.06/.07/.08`, `core-security.03/.04/.10`, `core-ai-risk.02`,
+    `aws-ai.09`), 14 new shared, 61 course-only. Large course: ₹149 by the owner's size band.
+  - **Labs that cost cents, in the learner's own account.** 22 labs in us-east-1, in the console and
+    AWS CloudShell, each with a cost note and clean-up, at most 20 minutes each (decision P9-28): assume a role and presign, a permissions boundary, Access
+    Analyzer, an SCP in a new organization, cfn-guard, Config auto-remediation, a protected trail with Athena, flow
+    logs with Logs Insights, GuardDuty alerts by email, a root sign-in alarm, an EC2 containment drill, a leaked-key
+    drill, CloudFront with OAC and a WAF rate rule, an isolated subnet with Network Access Analyzer, Inspector on a
+    container image, Session Manager with IMDSv2, a TLS-only bucket policy, a KMS key policy, Object Lock
+    (governance mode only), log masking and a final clean-up check. Never Shield Advanced, Network Firewall or
+    Object Lock compliance mode (cost or irreversibility); free trials are named with "note the end date".
+  - **Written in the session, checked by the generator's own code.** Each answer is the API writer's schema and is
+    saved only after the renderer's `validate-jobs --strict` and the generator's style, quiz and lab checks pass;
+    two independent reviews split by sections follow.
+  - **Every video names this course or no course** (P10-41): new lessons sync with `course_title: ""`; the reused
+    `core-security.04` and `core-security.10` jobs still name "DevSecOps: Secure the Pipeline" (and GH-200/GH-500
+    for their other ids): checked on the ids the site links, set to `""` and re-rendered before publishing.
+  - **English only**, as for CB2 and CB3.
+  - **Mock tests:** two practice exams of 65 questions, split by weight 10/9/12/13/12/9, about one in six "Choose
+    two", explanations and AWS references (every URL checked), written in the session and reviewed independently
+    for accuracy. The pack creates the certification (none exists) and links the course.
+  - **Publishing:** authorised by the owner at ₹149 once every lesson has its video and the live checks pass.
+### Course build: Certified Argo Project Associate (CAPA) (`capa-argo-exam-prep`) · improved before building (v40)
+
+Owner (22 Dec, wave 3, "more courses"): build row 7 of `docs/curriculum-resume.md` end to end and publish it, written
+in the session (owner: "no dont use keys for it / use claude code usage"). Tracker: "Course build: Certified Argo
+Project Associate (CAPA) Exam Prep" (CB9-xx).
+
+- **What was planned before:** the catalog plan said "cheap add-on to GitOps with Argo CD; reuses gitops-with-argo-cd
+  modules, k8s-*, core-cicd.05, core-exam; ~8 new lessons". None of those Argo or Kubernetes modules exist yet
+  (GitOps with Argo CD is an unwritten plan), so almost everything is new. The course and a CAPA certification don't
+  exist on the site.
+- **Exam research:** the CNCF curriculum (`CAPA_Curriculum.pdf`) and the Linux Foundation certification page were read
+  on 22 Dec and transcribed to wm-content `generator/inputs/exam-guides/`: Argo Workflows 36%, Argo CD 34%, Argo
+  Rollouts 18%, Argo Events 12%; online proctored multiple choice, 90 minutes, US$250 with one retake, valid 2 years.
+  The LF page states no question count or pass mark; candidates report 60 questions and 75%, so lessons say "about"
+  and point to the handbook. Current versions: Argo CD 3.6, Workflows 4.1, Rollouts 1.11, Events 1.9.
+- **Improved:**
+  - **Follows the curriculum, not the old "add-on" idea.** 11 sections: start here (exam, Kubernetes custom
+    resources and controllers, the lab); Argo CD in four (fundamentals, sync, Helm and Kustomize, reconciliation
+    patterns); Argo Workflows in three (fundamentals, steps/DAGs/templates, artifacts and data processing); Argo
+    Rollouts; Argo Events; a final review of how the four fit together, two domain reviews and exam strategy.
+  - **Starts the GitOps library:** 22 new shared lessons `gitops-argo.01-22` (Argo CD and Argo Rollouts), written
+    course-neutral so GitOps with Argo CD (row 48) can list them; 26 course-only lessons (exam, lab, Argo Workflows,
+    Argo Events, reviews); 6 `core-exam` lessons reused (their videos were made course-neutral by CB3-07).
+    `core-cicd.05` is not reused: its video still names another course. 54 lessons in all, so ₹149 by size.
+  - **Free labs.** 17 short labs on a local kind cluster (Docker, or a GitHub Codespace), UIs by port-forward on
+    localhost only. Argo CD deploys from the learner's fork of `argoproj/argocd-example-apps` (guestbook, Helm,
+    Kustomize, sync waves, app of apps, ApplicationSet); Workflows uses the quick-start manifest with MinIO
+    (artifacts, a map-reduce job); Rollouts uses the `rollouts-demo` images (canary, blue-green with a failing
+    analysis); Events runs a webhook that starts a workflow.
+  - **Written in the session, in the generator's formats.** The free generator dry run writes the exact prompts
+    (76 items; the API would have cost about US$18). Nine writer agents answer them, each checking its work against
+    the projects' own docs and examples, and a harness runs every answer through the generator's own checks and
+    save code (renderer `validate-jobs --strict`, style, quiz and lab checks). Two different agents review.
+  - **Mock tests:** two 60-question practice exams split by weight 22/20/11/7, written in the session and reviewed
+    independently; the pack creates the CAPA certification and links the course.
+  - **English only.** Published at ₹149 once every lesson has its video (owner's wave authorisation).
 
 ### Course build: GitHub Administration (GH-100) (`github-administration-gh-100-exam-prep`) · improved before building (v39)
 
@@ -1184,6 +1316,7 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **AWS Certified Security – Specialty (SCS-C03) is written in this session with subagents, not with the API key** (owner: "use claude code usage"); English only; mock-test pack written in session; published at ₹149 (86 lessons, large) once every lesson has its video and the live checks pass (CB5-00). |
 | 22 Dec | **Google Cloud Professional Cloud DevOps Engineer is written in Claude sessions, not with the API** (owner: "no don't use keys for it, use Claude Code usage"): subagents write and review it in the generator's file formats, mock-test pack included; English only; published by size at ₹99–149 once every lesson has its video (CB11-00). |
 | 22 Dec | **No video names a course** (owner, after a GCP Agentic Architect lesson played a GH-200 video): one lesson's video plays in every course that lists it, and the lesson page shows the course. Every video drops the course line on its title card and closes with "See you in the next lesson"; the renderer ignores `course_title`. All existing videos (554 English, 80 Hindi) are re-rendered, the GCP Agentic Architect course first (P10-41, P10-43). Before any course is published, every reused lesson's video is checked (P10-42). |
 | 22 Dec | **AWS Certified AI Practitioner (AIF-C01) is written by the Claude API** from the wm-content Curriculum workflow (as CB2), **English only**, with a mock-test pack also written by the API; price and publish stay with the owner (CB3-00). |
