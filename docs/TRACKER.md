@@ -23,7 +23,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
     added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
-- **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Written by the API (US$11.52), reviewed, imported as Coming soon on 22 Dec; videos rendering (CB2-07); price and publish wait on Y-37.
+- **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Written by the API (US$11.52), reviewed, imported, all 53 videos attached and **published at ₹149 on 22 Dec**.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
   (wm-content #5, #6), still Coming soon. Left: videos, queued 20 Dec and rendering (CB1-09), and the owner's publish (CB1-10).
 - **Video pipeline + own player (8d/8e, 13 Dec):**
@@ -53,7 +53,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-37 | **Price and publish Google Cloud Professional Agentic Architect** (CB2-10) once its videos are attached: a price in the ₹50–150 range by size (decision of 20 Dec; 53 lessons, so the top of the range, e.g. ₹149), then publish. Claude keeps it Coming soon until you say so | Admin or tell Claude |
 | Y-36 | **Free disk space on the production VM** (CB1-14): the 29 GB disk is full (253 MB free), so deploys can't restart the site; the last fixes (#219) are built but not live. About 19 GB is in the login user's home folder: `dabeer-ai-course` 7.2 GB, `.local` 2.3 GB, `.vscode-server` 1.7 GB, `venv` 1.6 GB, `linkedin` 1.6 GB, `.cache` 1.5 GB, `azlabs` 0.9 GB; plus `/tmp/claude-1000` 1 GB and the system journal 1 GB. Move or delete what you don't need there (or grow the disk in the Azure portal), then tell Claude to re-deploy. Claude won't delete your files | VM (SSH) or Azure portal |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -196,9 +195,10 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | CB2-04 | done | Paid run of the API: run 51043553430, 73 items ok, **US$11.52** (Batch API) | Content | Claude |
 | CB2-05 | done | Validate 0/0, `check` 0, two independent reviews (sections 1–5, 6–10); every finding fixed (lab chain names, region, retries, clean-up, quizzes); wm-content #13 | Quality | Claude |
 | CB2-06 | done | Import: dry run (empty shell, nothing to replace), merge import run 51049152631: 10 sections, 46 new + 7 shared lessons, 17 labs, 10 quizzes; Coming soon | Content | Claude |
-| CB2-07 | in_progress | Renderer sync (English only): wm-course-renderer #78 merged (46 jobs), 46 lessons claimed, daily run started 22 Dec; check the videos get attached over the next daily runs | Content | Claude |
+| CB2-07 | done | Renderer sync (English only): wm-course-renderer #78 merged (46 jobs), lessons claimed; renders 51050293867 (30) and 51064165665 (16) attached all 46; `claim_video_lessons` then claimed 0, so every lesson has its video | Content | Claude |
 | CB2-08 | done | Live check desktop + iPhone 13: no horizontal scroll, no console errors; report `testing/cb2-gcp-agentic-architect.md` | Quality | Claude |
-| CB2-10 | blocked | Price and publish (Y-37) | Publishing | You |
+| CB2-09 | done | Decision (owner, 22 Dec): ₹149, publish once every lesson has its video | Decision | You |
+| CB2-10 | done | Priced ₹149 and published 22 Dec (`set_course_price_and_publish`, dry run then `--apply`; launch email and push sent); live check: course page shows ₹149 and "Log in to enroll", a lesson and a lab redirect to login, no horizontal scroll, no console errors | Publishing | Claude |
 
 ## Course build: Linux: Zero to Pro (owner, 19 Dec)
 
