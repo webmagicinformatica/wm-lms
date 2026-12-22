@@ -216,14 +216,14 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 ## Course build: AI Automation With n8n (No Code) (owner, 22 Dec)
 
 `ai-automation-with-n8n`, row 10 of `curriculum-resume.md` (existing Coming-soon shell, content replaced), written in
-Claude sessions (owner: no API keys) (plan: BLUEPRINT v38). Content lives in `wm-content`; this repo gets docs and
+Claude sessions (owner: no API keys) (plan: BLUEPRINT v39). Content lives in `wm-content`; this repo gets docs and
 the tracker. Not an exam course: no mock-test pack.
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | CB12-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** (no paid run was started); English only; reuse shared lessons; renders dispatched by hand; publish by size once every lesson has its video (47 lessons: ₹129) | Decision | You |
 | CB12-01 | done | Research: n8n docs read 22 Dec (n8n 3.x: Docker-only self-hosting, removed legacy nodes, autosave + Publish, Agents in Preview, Guardrails, human review for tools, MCP, evaluations, data tables; Cloud trial 14 days); live course is a Coming-soon shell with 0 sections and 0 enrolments | Planning | Claude |
-| CB12-02 | done | Plan (BLUEPRINT v38): 10 sections, 47 lessons (13 reused `core-ai`, `core-ai-risk`, `core-security.06`; 34 course-only), 22 short labs in the learner's own n8n (Docker or Cloud trial), 10 quizzes; outline script `generator/inputs/outlines/ai-automation-with-n8n.py` | Planning | Claude |
+| CB12-02 | done | Plan (BLUEPRINT v39): 10 sections, 47 lessons (13 reused `core-ai`, `core-ai-risk`, `core-security.06`; 34 course-only), 22 short labs in the learner's own n8n (Docker or Cloud trial), 10 quizzes; outline script `generator/inputs/outlines/ai-automation-with-n8n.py` | Planning | Claude |
 | CB12-03 | in_progress | Write the course with one subagent per section in the generator's formats (notes, English video scripts, labs, quizzes), each item saved through the generator's own checks | Content | Claude |
 | CB12-04 | todo | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
 | CB12-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
@@ -231,6 +231,22 @@ the tracker. Not an exam course: no mock-test pack.
 | CB12-07 | todo | Live checks on desktop and iPhone 13, test report `testing/cb12-ai-automation-n8n.md`, CHANGELOG | Quality | Claude |
 | CB12-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
+
+`cloud-devops-interview-prep`, row 4 of `curriculum-resume.md` (new course), planned in BLUEPRINT v38 ("Course build:
+Cloud and DevOps Interview Prep"). Content lives in `wm-content`; this repo gets docs and the tracker only.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB6-00 | done | Decisions (owner, 22 Dec, from the parent session): one session per course, end to end; English only; not an exam course (no mock-test pack); renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video. **Change of plan (owner, 22 Dec): written in Claude sessions, not with the API key** (as CB1) | Decision | You |
+| CB6-01 | done | Plan (BLUEPRINT): 10 sections, 45 lessons (3 reused, 7 new shared `core-career.01-07`, 35 course-only), 18 labs in the learner's own GitHub account (`career-kit`, profile README, Pages site, `devops-portfolio-app` in Codespaces), 10 quizzes; outline script `generator/inputs/outlines/cloud-devops-interview-prep.py`. Free dry run: 70 items (would have been about US$16 with the API; not run) | Planning | Claude |
+| CB6-02 | in_progress | Write 42 lessons (notes + English script), 10 quizzes and 18 lab guides in session with parallel writing agents; generator checks through its own `check`/`save` code | Content | Claude |
+| CB6-03 | todo | Validate 0/0, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB6-04 | todo | Import: dry run on the wm-content PR (new course), merge; Coming soon | Content | Claude |
+| CB6-05 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders by hand until every lesson has its video | Content | Claude |
+| CB6-06 | todo | Every video names this course or no course (P10-41): reused `gh-platform.11` job names "GitHub Foundations (GH-900) Exam Prep" → set `""`, `rerender_video_lessons`, one `only` run; `core-exam.08` is CB3-07's; `core-ai-risk.07` already `""` | Quality | Claude |
+| CB6-07 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), report `testing/cb6-cloud-devops-interview-prep.md`, CHANGELOG | Quality | Claude |
+| CB6-08 | todo | Price ₹129 (45 lessons, medium) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 ## Course build: Prometheus Certified Associate (PCA) Exam Prep (owner, 22 Dec)
 
 `prometheus-certified-associate-pca-exam-prep`, row 5 of `curriculum-resume.md` (new course), written in Claude
