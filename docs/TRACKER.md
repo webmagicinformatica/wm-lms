@@ -212,6 +212,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Linux Foundation Certified System Administrator (LFCS) Exam Prep (owner, 22 Dec)
+
+`lfcs-exam-prep`, row 2 of `curriculum-resume.md` (new course), written with the Claude API (plan: BLUEPRINT
+"Course build: LFCS"), its own session, end to end to published (owner, 22 Dec). Content lives in `wm-content`; this
+repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB4-00 | done | Decisions (owner, 22 Dec, from the parent session): written by the Anthropic API from the wm-content Curriculum workflow (Batch); English only; reuse library lessons; mock-test pack; renders dispatched by hand; publish once every lesson has its video at ₹99/129/149 by size | Decision | You |
+| CB4-01 | in_progress | Exam research: official LFCS page and LF docs read 22 Dec: 5 domains Operations Deployment 25%, Networking 25%, Storage 20%, Essential Commands 20%, Users and Groups 10%; 17–20 performance-based tasks, 2 hours, pass 67%, US$445 with one retake, 2-year validity, distribution-independent; man pages and /usr/share docs allowed; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB4-02 | in_progress | Plan: 12 sections, ~65 lessons (~21 reused Linux and exam lessons, the rest new), ~22 hands-on labs on two local Ubuntu VMs (Multipass) plus a Rocky Linux VM for SELinux, 12 quizzes; outline script `generator/inputs/outlines/lfcs-exam-prep.py`. The course doesn't exist on the site yet, so nothing is replaced | Planning | Claude |
+| CB4-03 | todo | API dry run (estimate), then the paid run (Batch) | Content | Claude |
+| CB4-04 | todo | Validate, `check`, two independent reviews (sections 1–6 and 7–12); every finding fixed | Quality | Claude |
+| CB4-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB4-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB4-07 | todo | Every video names this course or no course (P10-41/42): reused lessons' jobs and videos checked (stills), re-rendered where needed | Quality | Claude |
+| CB4-08 | todo | Mock-test pack LFCS: two practice exams by domain weight (scenario questions on the exam's tasks), written by the wm-content `mock` stage, independent accuracy review, certification facts, course linked, `import_mock_tests` | Content | Claude |
+| CB4-09 | todo | Live checks on desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb4-lfcs.md` | Quality | Claude |
+| CB4-10 | todo | Price (₹149 if over ~50 lessons) and publish with `set_course_price_and_publish` (dry run, then `--apply`), after every lesson has its video and CB4-07 passes | Publishing | Claude |
+
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
 `aws-certified-ai-practitioner-exam-prep`, row 15 of `curriculum-resume.md` ("existing, content replaced"), written with
