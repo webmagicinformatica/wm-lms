@@ -1,6 +1,6 @@
 # Test report: buy one mock-test pack alongside Premium (MT-01..03)
 
-Date: 22 Dec 2026 · Branch `claude/mock-pack-purchase` · Plan: BLUEPRINT v36
+Date: 22 Dec 2026 · Branch `claude/mock-pack-purchase` · Plan: BLUEPRINT v47
 
 ## What changed
 
