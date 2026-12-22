@@ -143,7 +143,14 @@ There is no Hindi narration (owner decision, as for CB2). There are also two 65-
 
 ## Videos
 
-VIDEOS_PLACEHOLDER
+- **New lessons (57):** daily run 51130645055 (limit 100, 100/100 success) rendered 54. Run 51152380767 rendered the
+  last 3.
+- **wm-content Video report (run 51154509210):** `aws-certified-ai-practitioner-exam-prep`, COMING_SOON. 75 lessons,
+  75 keyed, **75 with English video**, 0 Hindi (none planned), 16 labs. Every lesson has video: **yes**.
+- **Reused lessons (12):** not re-rendered with `only` runs. As the P10-43 session asked, the normal runs re-render
+  them (renderer #80 cutoff), and renderer #84 moves GH-200, GH-300 and DevSecOps right after this course in
+  `jobs/order.txt`.
+  REUSED_PLACEHOLDER
 
 ## Independent reviews and fixes
 
