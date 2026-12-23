@@ -23,7 +23,7 @@ const CHANGED_EVENT = PUSH_CHANGED_EVENT;
 const COPY = {
   visitor: {
     title: "Hear about new courses first",
-    text: "Get a notification when we publish a new free course. One note per launch, nothing else.",
+    text: "Get a notification when we publish a new course. One note per launch, nothing else.",
   },
   student: {
     title: "Stay on track",

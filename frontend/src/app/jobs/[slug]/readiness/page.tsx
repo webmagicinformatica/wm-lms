@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/dal";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getSiteFeatures } from "@/lib/site-features";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import type { JobReadiness } from "@/lib/career";
 import type { Job } from "@/lib/types";
 import type { ApplyKit } from "@/lib/career-tools";
@@ -327,7 +327,7 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
                     "Likely interview questions with model answers, plus a mock interview",
                     "ATS check, tailored CV and cover letter, and an AI coach for this role",
                   ]}
-                  price={`${rupees(premium.monthly_price)} / 30 days`}
+                  price={premiumPrice(premium)}
                   from="job-readiness"
                 />
               ) : (

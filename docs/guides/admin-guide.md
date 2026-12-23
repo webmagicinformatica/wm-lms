@@ -369,6 +369,15 @@ To put a reviewed course on the site, merge that pull request: `wm-content` load
 you have published keeps its status, and lessons that already have videos keep them. Edit anything afterwards in
 the course editor as usual.
 
+### Free previews
+
+The first lesson and the first lab of every course are free previews (owner, 23 Dec): anyone, signed in or not,
+can open them once the course is **Published**; a Coming-soon course shows them locked until it is published. They
+are set for you when a course is imported from `wm-content` and when it is published with the setup script, and the
+**`set_free_previews`** setup script sets them on every course again (dry run first; see `docs/admin-scripts.md`).
+You can tick **Free preview** on more lessons or labs in the course editor; the script never switches one off. A
+lesson shared by several courses is one lesson, so a preview there is a preview in each course that uses it.
+
 ### Content import (the wm-content token)
 
 Courses are moving to a private GitHub repository, `wm-content`, which loads them into the site itself, without a
@@ -526,6 +535,12 @@ most one email a day about it, so a burst of failures never floods your inbox. I
 sent (for example the email channel is down or the notify address is wrong), it shows in **Send logs** and the
 Error log, and that kind won't be emailed again for a day, so check the Error log now and then too. Change the
 wording or switch the email off in **Email triggers → Admin: server error alert**.
+
+**"RazorpayUnavailable" (source razorpay).** Razorpay didn't answer a checkout in time, even after the site tried
+again. The buyer saw "Payment service is slow, please try again." and was not charged (the payment window never
+opened). A few now and then is Razorpay having a slow moment; many in a row means Razorpay is down (check
+status.razorpay.com). To make sure nobody paid without getting their course, run the admin script
+`payment_reconcile_check` (read-only, counts and dates only).
 
 **Clearing old errors.** Once you've dealt with a batch of errors, pick a date in **Clear errors before** and click
 **Clear**. The page tells you how many errors were logged before that day (India time) and asks you to confirm
