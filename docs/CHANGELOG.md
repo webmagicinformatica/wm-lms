@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Google Cloud Professional Cloud DevOps Engineer Exam Prep, CB11, wm-content #28)
+
+- New course **Google Cloud Professional Cloud DevOps Engineer Exam Prep**, ₹149 or with Premium: 14 sections and
+  63 video lessons following the new exam guide (November 2026). It covers organizations and IAM, infrastructure as
+  code, Cloud Build and Artifact Registry, Cloud Deploy with canary rollouts, secrets and a secure supply chain,
+  SLOs and error budgets, incidents, logs, metrics, alerts and traces, troubleshooting, cost, and exam strategy.
+- 18 hands-on labs in your own Google Cloud project, each with a cost note and clean-up steps, plus 14 section
+  quizzes (140 questions). The first lesson and the first lab are free previews.
+- Two 50-question practice exams for the certification, linked from the certification page.
+
 ## 23 Dec 2026 (AI Automation With n8n (No Code), CB12, wm-content #21)
 
 - New course **AI Automation With n8n (No Code)**, ₹129 or with Premium: 10 sections and 47 lessons for people who don't write code.
