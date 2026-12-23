@@ -859,6 +859,43 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Generative AI on AWS: Amazon Bedrock in Practice (`generative-ai-on-aws-bedrock`) · improved before building (v60)
+
+Owner (23 Dec, wave 4): build row 14 of `docs/curriculum-resume.md` end to end in its own session, written in the
+session with no API key, and publish once every lesson has its video. Tracker: "Course build: Generative AI on AWS:
+Amazon Bedrock in Practice" (CB16-xx).
+
+- **What was planned before:** the catalog plan said "hands-on AWS AI course that feeds AIF-C01 and AIP-C01; reuses
+  core-ai, core-ai-risk, aws-ai, ai-rag, ai-agents and swaps in Bedrock labs". The live course is a Coming-soon shell
+  (the old dump has no sections), so nothing is replaced; the import dry run confirms it. Not an exam course: no
+  mock-test pack.
+- **Improved:**
+  - **Current to 23 Dec 2026, checked in the AWS docs.** Bedrock Agents became "Bedrock Agents Classic" and is closed
+    to new accounts since 30 July 2026, so a learner's new account can't create one: the agent lessons and labs use
+    Strands Agents and the **AgentCore harness** (`npm install -g @aws/agentcore`), and teach how Classic maps to
+    AgentCore. Also current: **Managed Knowledge Bases** (recommended by AWS) next to customer-managed ones; the new
+    console and Workbench; bedrock-runtime with Converse, InvokeModel and the OpenAI-compatible and Anthropic Messages
+    APIs, and bedrock-mantle; Bedrock API keys; models enabled by default; service tiers; AgentCore Policy,
+    Evaluations and Optimization; Automated Reasoning checks. No prices or model versions are quoted: "check the
+    current pricing page / model card".
+  - **10 sections, 49 lessons, 13 labs, 10 quizzes.** Start here → models and inference → calling Bedrock from code
+    (Converse, streaming, tool use, structured outputs) → prompt engineering and Prompt Management → RAG with
+    Knowledge Bases → agents with Strands Agents and AgentCore → Guardrails and responsible AI → evaluating models,
+    RAG and agents → customising models → production security, monitoring, cost and scaling, with a capstone.
+  - **Reuse:** 15 library lessons whose videos name no course (`aws-ai.04/.05/.06/.08/.09`, `core-ai.03/.05–.12`,
+    `core-ai-risk.02`; renderer jobs checked: `course_title` is `""`). Not reused: `aws-ai.07` (it presents Bedrock
+    Agents as open to everyone; flagged as CB16-10) and `core-ai-risk.04` (its job names another course). 34
+    course-only lessons add Bedrock depth rather than repeating the reused ones.
+  - **Labs in the learner's own AWS account** (us-east-1, console and AWS CloudShell, low-cost Amazon Nova models),
+    building one fictional Ridgeway Gear help desk: Workbench, Converse and tool use in Python, a versioned prompt, a
+    knowledge base and Python queries with filters and citations, a Strands agent and a deployed AgentCore harness, a
+    guardrail, an LLM-as-a-judge evaluation, invocation logging and cost tags, and a final cost review and clean-up.
+    Each lab states its cost and clean-up.
+  - **Written in the session in the generator's formats** (free dry-run prompts answered by subagents, two at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections.
+  - **English only**; renders dispatched by hand; published at **₹129** (49 lessons, the medium band) once every
+    lesson has its video and the live checks pass.
+
 ### Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (`aws-certified-solutions-architect-associate`) · improved before building (v57)
 
 Owner (23 Dec, wave 5): build row 22 of `docs/curriculum-resume.md` end to end ("existing, content replaced"), refresh

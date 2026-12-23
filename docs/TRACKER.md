@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 214 | 8 | 12 | 25 |
+| 219 | 6 | 10 | 26 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -59,6 +59,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-44 | **Refresh shared lesson `aws-ai.07`?** (CB16-10) The AWS AI Practitioner lesson still presents Bedrock Agents as open to everyone; since 30 Jul 2026 it is "Agents Classic", closed to new accounts. Say whether a refresh (new script and re-render) should be scheduled | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
 | Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
@@ -250,7 +251,8 @@ Owner: "review the FDE learning path" (`/learning-paths/forward-deployed-enginee
 | REV-FDE-01 | done (#257) | Review of the path: role fit vs 25 real FDE job ads, each course (status, counts, videos, sample quality, video course names, price), the path page (desktop + iPhone 13, links, SEO), 12 ranked recommendations and decisions D1–D6. Report `reviews/2026-12-22-fde-learning-path.md` | Review | Claude |
 | REV-FDE-02 | done (#257) | Path page fixes (every path): "N learners in these courses" instead of "students enrolled" (the count is learners of the path's courses), phone price tile "course N" instead of "price", sign-in `next` straight to `/learning-paths/<slug>` | Frontend | Claude |
 | REV-FDE-03 | done | Owner decisions (23 Dec, in chat): **yes** to filling the path page (outcomes, audience, prerequisites, FAQs), changing the course order, fixing the GCP course's lab guides before they are recorded, and removing "free" from paid courses (already done by FP-02, #290/#293). /pricing was already fixed by SR-01 (#260). **The Playbook course (D1): the owner does not see how it helps the path** ("not sure by doing this playbook thing how will it help"); CB15 had already started writing it from the 23 Dec brief, and CB15 published it at ₹129 the same day (wm-content #34); it stays in the path as the last step. D3 and D6 not answered | Decision | You |
-| REV-FDE-04 | in_progress | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` (retired 20 Oct 2026) → `gemini-3.8-flash`, which is offered only at `global`/`us`/`eu`, so model calls move to `global` while Cloud Run, BigQuery and Model Armor stay in `us-central1`; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
+| REV-FDE-04 | done (wm-content #43) | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` (retired 20 Oct 2026) → `gemini-3.8-flash`, which is offered only at `global`/`us`/`eu`, so model calls move to `global` while Cloud Run, BigQuery and Model Armor stay in `us-central1`; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
+| REV-FDE-06 | todo | Videos still showing the old text after REV-FDE-04: lessons .12, .13, .14, .37 show `gemini-2.5-flash` in code scenes, .05 says "Agent Platform Studio", .15 and .39 use the old Agents CLI mode wording, .30 shows `us-central1` for model calls. Update their `video.json` to match the reading notes and re-render (with P10-43) | Content + renderer | Claude |
 | REV-FDE-05 | done (#312) | Path page filled and reordered: admin script `update_learning_path` (data file `scripts/data/learning_paths/forward-deployed-engineer.json`: outcomes, audience, prerequisites, 6 FAQs, course order with stage labels: Optional: new to AI → Build AI products → Deploy them anywhere (Docker, AWS, GCP Agentic Architect) → Work with customers (Playbook)); dry run then `--apply` through "Run a course setup script" | Content + backend | Claude |
 
 ## Video player: next lesson in full screen (owner, 22 Dec)
@@ -598,6 +600,26 @@ the tracker and the mock-test pack.
 | CB11-07 | done | Mock-test pack: two 50-question practice exams by section weight (9/15/9/11/6), written in the session, independent accuracy review, `link_courses`, `import_mock_tests`. Pack written and reviewed (5 questions rewritten), passes the site validator; in #266 (CI blocked by Y-41); `import_mock_tests` after the course import. Imported (run 51252683817), linked to the course (#266) | Content | Claude |
 | CB11-08 | done | Live checks on desktop and iPhone 13, test report `testing/cb11-gcp-cloud-devops-engineer.md`, CHANGELOG. Course, certification, mock, preview lesson, preview lab and a locked lesson at 1440 and iPhone 13: no horizontal scroll, 0 console errors; report and CHANGELOG (#295) | Quality | Claude |
 | CB11-09 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`). Published 23 Dec at ₹149 (runs 51300700811 dry, 51301402973 apply; 1 launch announcement; lesson 1 and lab 1 free previews) (#295) | Publishing | Claude |
+
+## Course build: Generative AI on AWS: Amazon Bedrock in Practice (owner, 23 Dec)
+
+`generative-ai-on-aws-bedrock`, row 14 of `curriculum-resume.md` ("existing, content replaced"), in its own session
+(wave 4, brief `docs/briefs/cb16.md`). **Written in the session, no API key** (owner, 22 Dec). Hands-on, not an exam
+course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB16-00 | done | Decisions (owner, 22–23 Dec, from the brief): written in the Claude Code session (at most 2 subagents at a time), no API key and no paid Curriculum run; English only; reuse library lessons (CB3's `aws-ai.*`); no video names a course; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB16-01 | done | Research: AWS docs read 23 Dec 2026. Big changes taught as current: **Bedrock Agents is now "Agents Classic", closed to new accounts since 30 Jul 2026** (AgentCore harness or code-defined agents for new work); **Managed Knowledge Bases** (managed ingestion, embeddings, reranking, agentic retrieval); new console with Workbench (7 Dec); OpenAI-compatible and Anthropic Messages APIs on bedrock-runtime, plus bedrock-mantle; Bedrock API keys; serverless models enabled by default; service tiers; AgentCore Policy, Evaluations, Optimization, Registry; Amazon Ergo-1.0. Live course: Coming-soon shell with no sections (nothing to replace) | Planning | Claude |
+| CB16-02 | done | Plan (BLUEPRINT v60): 10 sections, 49 lessons (15 reused with `course_title: ""`, 34 course-only), 13 labs in the learner's own AWS account (console + CloudShell, us-east-1, Nova models, cost and clean-up in each) building a Ridgeway Gear help desk, 10 quizzes; outline script `generator/inputs/outlines/generative-ai-on-aws-bedrock.py` (wm-content branch `claude/cb16-bedrock`) | Planning | Claude |
+| CB16-03 | done (wm-content #32) | Write 34 lessons (`lesson.md`, `video.json`), 13 lab guides and 10 quizzes in the generator's formats (answers to the free dry run's prompts, saved through `tools/ingest_answers.py`) | Content | Claude |
+| CB16-04 | done (wm-content #32) | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB16-05 | done (wm-content #32) | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB16-06 | done (#314) | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB16-07 | done (#314) | Every video names no course (P10-41/42): reused lessons' jobs checked (`course_title` ""), opening and end stills of reused videos | Quality | Claude |
+| CB16-08 | done (#314) | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb16-bedrock.md`; CHANGELOG | Quality | Claude |
+| CB16-09 | done (#314) | Price ₹129 (49 lessons, medium band) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB16-10 | todo | Note for the owner/CB3: shared lesson `aws-ai.07` (AIF-C01) still presents Bedrock Agents as open to everyone; not reused here; a refresh is a separate item | Content | You |
 
 ## Course build: AI Coding Assistants for Engineers (owner, 22 Dec)
 

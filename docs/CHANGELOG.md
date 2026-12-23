@@ -2,6 +2,33 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Google Cloud Agentic Architect labs on a current Gemini model, REV-FDE-04, wm-content #43)
+
+- The **Google Cloud Professional Agentic Architect Exam Prep** labs and code examples now use **`gemini-3.8-flash`**
+  (Google retired `gemini-2.5-flash` on 20 Oct 2026). Current Gemini models are offered at `global`, so the labs send
+  model calls there and keep BigQuery, Cloud Run, Model Armor and evaluations in `us-central1`.
+- "Agent Platform Studio" is now **Agent Studio**; the Agents CLI lesson and quiz use the real `-i` and `-y` flags; the
+  Model Armor lesson and lab gained small corrections. Lesson videos are unchanged for now (REV-FDE-06).
+
+## 23 Dec 2026 (Generative AI on AWS: Amazon Bedrock in Practice, CB16, wm-content #32, #314)
+
+- New course **Generative AI on AWS: Amazon Bedrock in Practice**, published at ₹129. It replaces the Coming-soon shell
+  with a hands-on Bedrock course that is current to December 2026.
+- 10 sections with 49 video lessons, 15 of them shared with the AWS AI Practitioner and AI fundamentals courses:
+  - Models and inference.
+  - Calling Bedrock from code: the Converse API, streaming and tool use.
+  - Prompt Management.
+  - RAG with Managed Knowledge Bases.
+  - Agents with Strands and the AgentCore harness (Bedrock Agents is now "Agents Classic").
+  - Guardrails and Automated Reasoning.
+  - Evaluations.
+  - Security.
+  - Cost and operations.
+- 13 guided labs in the learner's own AWS account, building one help desk end to end. Each lab has a cost note and a
+  clean-up step, and the last lab tears everything down.
+- 10 section quizzes (100 questions).
+- No video names the course. Test report: `docs/testing/cb16-bedrock.md`.
+
 ## 23 Dec 2026 (Forward Deployed Engineer path page, REV-FDE-05, PR #312)
 
 - The **Forward Deployed Engineer** path page now says what you'll be able to do, who it's for and what you need
