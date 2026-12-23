@@ -15,7 +15,7 @@ there is no Hindi narration.
 
 **PRs:**
 - wm-content: #30 (course, lessons, labs, quizzes, mock pack).
-- wm-lms: #269 (mock pack copied to the importer, tracker), #275 (tracker), and this report.
+- wm-lms: #269 (mock pack copied to the importer, tracker), #275 (tracker), #305 (this report).
 - wm-course-renderer: #91 (renderer sync, 51 jobs; merged with other courses' jobs).
 
 ## Library checks (wm-content)
