@@ -280,6 +280,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Azure Fundamentals (AZ-900) Exam Prep (owner, 23 Dec)
+
+`microsoft-azure-fundamentals` (existing Coming-soon course, content replaced), written in this Claude session (owner: no API key) (plan: BLUEPRINT "Course build: Azure Fundamentals (AZ-900)"). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Its own session (CB30, brief `docs/briefs/cb30.md`). Shared Azure lessons `az-core.01`-`.33` are registered in wm-content `generator/inputs/azure-shared.md` (#48) for CB26/CB27/CB28.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB30-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse and share Azure fundamentals lessons with CB26-CB28; refresh the existing AZ-900 mock pack in place; existing learners "Same rule for all"; duplicate "Rebuild main one, retire short one" (`azure-fundamentals-az-900-prep`); render by hand; publish by size once every lesson has its video | Decision | You |
+| CB30-01 | done | Learner records (`course_learner_records`, run 51351641395). Main: Coming soon, ₹8,000, 8 sections, 55 old lessons (no videos, none shared), 11 quizzes, 4 labs; 305 active enrolments (302 manual, 3 free); 3 orders, all ₹0 free; lesson progress 2 rows (2 learners, 1 lesson), 1 bookmark; no notes, ratings, posts, quiz attempts or lab progress. Short prep course: Coming soon, ₹0, 16 lessons, 3 quizzes, 0 enrolments, orders or learner records. Counts sent to the parent; progress rows mean the replace waits for the parent (CB30-01a) | Quality | Claude |
+| CB30-01a | blocked | Decision (parent/owner): replace the old main-course lessons with everyone keeping access (back up and clear the 2 progress rows and 1 bookmark), or wait | Decision | You |
+| CB30-02 | done | Research 23 Dec: official AZ-900 study guide (skills measured as of 20 July 2026, a minor update: same three groups and weights 25-30/35-40/30-35%) and certification page (45 minutes, pass 700, price by country); transcribed to wm-content `generator/inputs/exam-guides/`; current names and retirements (Entra, Defender for Cloud, Purview; Blueprints retiring 31 Jan 2027; TCO calculator gone) in `generator/inputs/research/` | Planning | Claude |
+| CB30-03 | done | Plan: 13 sections, 53 lessons (33 new shared `az-core.*`, 15 course-only, 5 reused `core-exam`), 10 labs in the learner's own Azure account, 13 quizzes; outline `generator/inputs/outlines/microsoft-azure-fundamentals.py` (wm-content branch `claude/cb30-az-900`) | Planning | Claude |
+| CB30-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB30-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB30-06 | todo | Import (dry run on the PR, then merge: Coming soon); manual `replace` import (dry run, then apply) once CB30-01a allows; enrolments still 305 afterwards | Content | Claude |
+| CB30-07 | todo | Mock pack AZ-900 (`azure-fundamentals-az-900`) checked against the July 2026 guide and refreshed in place (2 x 45 by domain weight), independent accuracy review, `import_mock_tests`, linked to the main course | Content | Claude |
+| CB30-08 | todo | Retire the short course `azure-fundamentals-az-900-prep`: hide it from the catalog, permanent redirect to the main course, certification/mock links moved to the main course, its learners (0 today) enrolled in the main course | Content | Claude |
+| CB30-09 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs by hand (queue rule) until every lesson has its video; reused lessons' stills checked (P10-41/42) | Content | Claude |
+| CB30-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb30-azure-az-900.md`; CHANGELOG | Quality | Claude |
+| CB30-11 | todo | Price ₹149 (53 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 ## Course build: AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep (owner, 23 Dec)
 
 `aws-solutions-architect-professional-exam-prep`, row 25 of `curriculum-resume.md` ("existing, renamed"), wave 6, its
@@ -370,7 +389,7 @@ API key. Content lives in `wm-content`; this repo gets docs, the tracker and the
 
 ## Course build: Azure Solutions Architect Expert (AZ-305) Exam Prep (owner, 23 Dec)
 
-`microsoft-azure-architect-design`, wave 6, its own session (brief `docs/briefs/cb27.md`; plan BLUEPRINT v63).
+`microsoft-azure-architect-design`, wave 6, its own session (brief `docs/briefs/cb27.md`; plan BLUEPRINT v64).
 Written in the session, no API key. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test
 pack.
 
@@ -378,7 +397,7 @@ pack.
 |---|---|---|---|---|
 | CB27-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons and coordinate the Azure registry with CB26/CB28/CB30; new or refreshed mock pack; render by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
 | CB27-01 | done | Research 23 Dec: AZ-305 study guide (skills measured as of 17 Apr 2026), exam and certification pages; four domains 25–30/20–25/15–20/30–35%, pass 700, prerequisite AZ-104; current-state notes on retirements and renames; transcribed to wm-content `generator/inputs/exam-guides/` and `research/` | Planning | Claude |
-| CB27-02 | done | Plan (BLUEPRINT v63): 15 sections, 70 lessons (6 reused, 6 new shared `az-arch.01–.06` registered in wm-content #55, 58 course-only), 9 labs, 15 quizzes; outline script `generator/inputs/outlines/microsoft-azure-architect-design.py` | Planning | Claude |
+| CB27-02 | done | Plan (BLUEPRINT v64): 15 sections, 70 lessons (6 reused, 6 new shared `az-arch.01–.06` registered in wm-content #55, 58 course-only), 9 labs, 15 quizzes; outline script `generator/inputs/outlines/microsoft-azure-architect-design.py` | Planning | Claude |
 | CB27-03 | done | Live course check before any replace: Coming soon, ₹8,000, 15 sections, 51 old lessons (no videos, none shared), 8 quizzes; `course_learner_records` (run 51351660082): **317 enrolments (316 MANUAL, 1 FREE); 1 order PAID/FREE with ₹0 taken; lesson progress 1 row from 1 learner; quiz attempts 1 row from 1 learner**; no bookmarks, notes, ratings, posts or lab progress. Counts sent to the parent | Quality | Claude |
 | CB27-03a | blocked | **Decision (owner, via the parent):** replace the old 51 lessons with everyone keeping access, or wait? No money was taken, but there is 1 progress row and 1 quiz attempt, so the brief says ask. Until then nothing is replaced (writing continues) | Decision | You |
 | CB27-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
