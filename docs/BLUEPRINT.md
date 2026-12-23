@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 47** · 22 Dec 2026
+**Version 48** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -540,6 +540,60 @@ the website." This replaces the YouTube half of 8d.
     YouTube id.
   - An admin-only API switches each lesson to its Blob file.
   - YouTube-link lessons keep the YouTube player until they are moved.
+
+### P8-27 Old courses off YouTube: re-render from their own source · improved before building (v48)
+
+Owner (23 Dec): "there are certain courses which are on YouTube. I want to get those courses on the website with the
+Webmagic branding … find their artifact … in my GitHub and just change the logo and get it re-rendered. Why do you
+need to write it again?" This replaces the Takeout plan above for every lesson whose source exists.
+
+- **Sources found (23 Dec)** in the owner's private repo `dab8106/dabeer-ai-course`. Each lesson is a folder with
+  `script.json`, HTML/SVG scenes (`_head.html` + `_body.html`) and, for most, its recorded narration:
+
+  | Course on the site | Lessons | Source folders | Narration | Voice |
+  |---|---|---|---|---|
+  | AI for Beginners | 38 | `ai0.1`…`ai8.3`, `mcp` (branch `main`) | committed | the owner's voice clone |
+  | Prompting for Professionals | 12 | `pp1`…`pp12` (`main`) | committed | the owner's voice clone |
+  | AI Builder | 60 | `ib0.1`…`ib10.4b`, `cap*` (branch `ccr-5c690a4f-pav8b8`) | committed | Kokoro `am_fenrir` |
+  | AWS Foundation | 39 | `aws0.1`…`aws12.3` (same branch) | committed | Kokoro `am_fenrir` |
+  | Docker: Zero to Pro | 39 | `dk0.1`…`dk11.3`, `dcap-*` (same branch) | **not committed** | Kokoro `am_fenrir` (made again) |
+
+  **Lab videos** (screen recordings, about 60 labs across these courses) have only their narration and scripts in the
+  repo, not the recorded screen, so they can't be re-rendered: they stay on YouTube until the owner decides (Takeout
+  copy, Y-26, or new recordings).
+- **What changes in each video** (nothing is rewritten):
+  1. **Brand:** a shim loaded after the source's `assets/logo.js` draws the WebMagic lockup our renderer uses (cloud
+     mark, "WebMagic" in yellow, "Informatica" in white) wherever the dabeer.ai logo was, and the outro's Instagram and
+     YouTube handles become `webmagicinformatica.com`.
+  2. **Narration lines that only make sense on YouTube or say "free"** (the courses are paid on the site): "dabeer
+     dot A I", "the link in the description", "ask in the comments", "follow on Instagram and YouTube", "on this
+     channel", "this whole series is free". In the owner's own voice they are **cut, never re-voiced**: the whole line,
+     or just the words, at Whisper word boundaries with short fades. In Kokoro lessons a line can be re-voiced in the
+     same Kokoro voice ("start with our AI for Beginners course").
+  3. **On-screen text** for those lines is hidden or reworded (a per-lesson list of CSS selectors and exact
+     replacements); the rest of the scene and its timing stay as they are.
+  - Each lesson has an edit spec in `ops/yt-migration/specs/<course>/<lesson>.json` (line ids, word ranges, selectors,
+    replacement text, a note). The tools (`prep.py`, `brand/brand.js`) copy the private source into a work folder
+    **outside** this public repo: no scene, script or recording is committed here.
+- **Where it renders:** in the migration session's own container (Playwright Chromium + ffmpeg, the source's own
+  `render.js`, `mix.js`), not in GitHub Actions: Actions on the private repo is refused for billing (Y-41), and the
+  public renderer would expose the private source and the owner's voice in its logs. One lesson at a time to stay in
+  the disk allowance (work files deleted after upload). Docker's narration is made again with Kokoro in the same container.
+- **Upload and switch, lesson by lesson, with a way back:**
+  1. Admin script `claim_youtube_lessons` (dry run, then `--apply`): claims a course's lessons whose video is a YouTube
+     link, so the video pipeline API accepts an upload, and keeps each lesson's YouTube id on its pipeline row (the
+     YouTube video stays on the lesson until the new one is attached). It prints counts and lesson ids, **never the
+     YouTube links** (Actions logs are public and some videos are unlisted).
+  2. The session uploads the MP4, `.vtt` captions and `.chapters.vtt` through `/api/video-pipeline/lessons/{id}/upload`
+     and `/attach` with the pipeline token (a network secret in the session, never in a file). Attaching switches the
+     lesson to the Blob video and our own player.
+  3. Admin script `restore_youtube_lessons <lesson id…|--course slug> [--apply]` puts a lesson's saved YouTube video
+     back if anything is wrong.
+- **Checks per lesson:** length at least the sum of its clips, `silencedetect` finds no gap over 7 s outside the quiz
+  pause, a frame at each line (no dabeer.ai, no handles, nothing clipped), and after the switch the lesson plays on
+  the live site (desktop and iPhone 13, no horizontal scroll).
+- **Order:** pilot (one AI for Beginners lesson, one Prompting lesson) → parent and owner approve → Prompting →
+  AI for Beginners → AWS Foundation → AI Builder → Docker. The YouTube copies are not deleted (owner's call).
 
 ### Phase 9 · One subscription, bilingual videos, a simpler site · improved before building (v18)
 
@@ -1470,6 +1524,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 20 Dec | **Labs and quizzes count toward progress** (P10-27): a course is done when every lesson, lab and quiz is done (quiz = passed real attempt). Certificates need all items from now on; issued ones stay. Labs get a "Complete and continue" button like lessons. Counts read split ("12 lessons · 5 labs · 3 quizzes"). |
 | 19 Dec | Labs get a **Mark lab done** button and count toward progress and certificates. The **AI course studio is retired**. The public renderer history keeps the VM name; new commits must not add it. The lab recording VM stays as it is. The remaining ~50 courses are written **both** by a daily Claude session and by the generator when the API limit allows. |
 | 22 Dec | **Courses written in Claude sessions, not with the API key** (owner, CB6 and wave 2: "no dont use keys for it / use claude code usage"): no paid Curriculum or `mock` runs; lessons, scripts, quizzes, labs and packs are written in session in the generator's formats (as CB1); free dry runs are fine. Cloud and DevOps Interview Prep is priced ₹129 (45 lessons) and published once every lesson has its video
+| 23 Dec | **Old courses off YouTube by re-rendering their own source** (owner: "just change the logo and get it re-rendered"): the five YouTube courses are re-rendered from the private source repo with WebMagic branding; lines in the owner's voice that mention dabeer.ai, YouTube or "free" are cut, never re-voiced; Kokoro lessons may be re-voiced in the same voice. Lab screen recordings have no source and stay on YouTube until the owner decides. Nothing is deleted from YouTube without the owner's OK. |
 
 ## 4. How we work
 
