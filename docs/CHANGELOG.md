@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 23 Dec 2026 (AWS AI Practitioner: agents lesson and labs refreshed, CB16-10, wm-content #62, #67, #PRNUM)
+## 23 Dec 2026 (AWS AI Practitioner: agents lesson and labs refreshed, CB16-10, wm-content #62, #67, #349)
 
 - The lesson "Agents on AWS: Bedrock Agents, AgentCore and Strands Agents" now says Amazon Bedrock Agents is
   **Bedrock Agents Classic**, closed to new accounts since 30 July 2026. It teaches the AgentCore harness for new
