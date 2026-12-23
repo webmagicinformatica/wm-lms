@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 219 | 7 | 9 | 25 |
+| 220 | 6 | 9 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -796,7 +796,7 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB16-07 | done (#314) | Every video names no course (P10-41/42): reused lessons' jobs checked (`course_title` ""), opening and end stills of reused videos | Quality | Claude |
 | CB16-08 | done (#314) | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb16-bedrock.md`; CHANGELOG | Quality | Claude |
 | CB16-09 | done (#314) | Price ₹129 (49 lessons, medium band) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
-| CB16-10 | in_progress | Refresh shared lesson `aws-ai.07` (AIF-C01): Bedrock Agents is now Bedrock Agents Classic, closed to new accounts since 30 Jul 2026; teach the AgentCore harness, Strands and AgentCore; quiz 08 Q5/Q6 wording; re-render its video (owner, 23 Dec: "Yes, refresh it") | Content | Claude |
+| CB16-10 | done (wm-content #62, #67; renderer #110; #PRNUM) | Refresh shared lesson `aws-ai.07` (AIF-C01) and the AIF-C01 help-desk agent labs (08-1, 11-1, 12-2 now use Strands in CloudShell): Bedrock Agents is now Bedrock Agents Classic, closed to new accounts since 30 Jul 2026; teach the AgentCore harness, Strands and AgentCore; quiz 08 Q5/Q6 wording; re-render its video (owner, 23 Dec: "Yes, refresh it") | Content | Claude |
 
 ## Course build: AI Coding Assistants for Engineers (owner, 22 Dec)
 
