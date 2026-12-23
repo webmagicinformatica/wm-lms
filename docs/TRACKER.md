@@ -66,7 +66,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
-| Y-26 | **Only for videos with no source** (23 Dec: course lessons are being re-rendered from their source instead, P8-27; still needed for the ~50 lab screen recordings, or say "leave labs on YouTube"). **Export the old YouTube videos**: takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
+| Y-26 | **Not needed any more** (23 Dec): course lessons are re-rendered from their source and the lab videos will be recorded again (P8-41), so no Takeout export is needed | — |
 | Y-27 | Optional: remove the `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` secrets from `wm-course-renderer` and rotate the Google client secret (it was pasted in chat) once the 9 videos are deleted | GitHub, Google Cloud |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
@@ -585,12 +585,15 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-30 | done | Decision (owner, 23 Dec): reuse the source, change the logo, re-render; don't rewrite. Owner's-voice lines about dabeer.ai, YouTube or "free" are cut, never re-voiced | Decision | You |
 | P8-31 | in_progress | Inventory: which lessons and labs on the site still play from YouTube, matched to source folders | Content | Claude |
 | P8-32 | in_progress | Tools: `ops/yt-migration/` (brand shim, `prep.py` edits, edit specs) | Content | Claude |
-| P8-33 | in_progress | Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons` (keep the YouTube id on the pipeline row, no links in logs). Reviewed by a second agent; fixed: a YouTube attach on a move claim is refused, restore never overwrites a video changed since and drops language tracks, the queue clears stale YouTube ids, odd ids skipped | Backend | Claude |
-| P8-34 | in_progress | Pilot: AI for Beginners "How This Course Works" and Prompting lesson 1, stills to the owner for a go-ahead | Content | Claude |
+| P8-33 | done | Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons` (keep the YouTube id on the pipeline row, no links in logs). Reviewed by a second agent; fixed: a YouTube attach on a move claim is refused, restore never overwrites a video changed since and drops language tracks, the queue clears stale YouTube ids, odd ids skipped | Backend | Claude (#277) |
+| P8-34 | in_progress | Pilot: AI for Beginners "How This Course Works" and Prompting lesson 1, stills to the owner for a go-ahead. Redone with Kokoro `am_fenrir` (owner, 23 Dec) | Content | Claude |
 | P8-35 | todo | Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check | Content | Claude |
 | P8-36 | todo | AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
 | P8-37 | todo | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
 | P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
+| P8-39 | done | Decisions (owner, 23 Dec): no "dabeer.ai" or "subscribe" in any video (narration, screen, captions, chapters); Kokoro `am_fenrir` for every lesson, never the owner's voice; lab videos off the site until re-made | Decision | You |
+| P8-40 | todo | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back) | Backend | Claude |
+| P8-41 | todo | Re-make the ~50 lab videos as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
 

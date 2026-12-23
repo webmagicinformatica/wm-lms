@@ -541,7 +541,7 @@ the website." This replaces the YouTube half of 8d.
   - An admin-only API switches each lesson to its Blob file.
   - YouTube-link lessons keep the YouTube player until they are moved.
 
-### P8-27 Old courses off YouTube: re-render from their own source · improved before building (v48)
+### P8-27 Old courses off YouTube: re-render from their own source · improved before building (v48, v49)
 
 Owner (23 Dec): "there are certain courses which are on YouTube. I want to get those courses on the website with the
 Webmagic branding … find their artifact … in my GitHub and just change the logo and get it re-rendered. Why do you
@@ -559,18 +559,26 @@ need to write it again?" This replaces the Takeout plan above for every lesson w
   | Docker: Zero to Pro | 39 | `dk0.1`…`dk11.3`, `dcap-*` (same branch) | **not committed** | Kokoro `am_fenrir` (made again) |
 
   **Lab videos** (screen recordings, about 60 labs across these courses) have only their narration and scripts in the
-  repo, not the recorded screen, so they can't be re-rendered: they stay on YouTube until the owner decides (Takeout
-  copy, Y-26, or new recordings).
+  repo, not the recorded screen, so they can't be re-rendered. Owner (23 Dec, v49): "The lab videos should be re-made
+  then. Until then, remove it." When a course switches, its labs' YouTube videos are cleared (learners see the written
+  guide), with each old link kept on the lab's pipeline row so it can be put back. The labs are then recorded again
+  after the lesson videos: new screen recordings on the lab VM (P9-31 flow: record, blur identity, frame-check, upload
+  the proxy to the private `lab-recordings` container, renderer `lab-render` voices and edits with Kokoro `am_fenrir`,
+  WebMagic cards), using the old `labrec/` scripts and `live.json` steps as the shot list. No dabeer.ai or subscribe.
 - **What changes in each video** (nothing is rewritten):
   1. **Brand:** a shim loaded after the source's `assets/logo.js` draws the WebMagic lockup our renderer uses (cloud
      mark, "WebMagic" in yellow, "Informatica" in white) wherever the dabeer.ai logo was, and the outro's Instagram and
      YouTube handles become `webmagicinformatica.com`.
-  2. **Narration lines that only make sense on YouTube or say "free"** (the courses are paid on the site): "dabeer
-     dot A I", "the link in the description", "ask in the comments", "follow on Instagram and YouTube", "on this
-     channel", "this whole series is free". In the owner's own voice they are **cut, never re-voiced**: the whole line,
-     or just the words, at Whisper word boundaries with short fades. In Kokoro lessons a line can be re-voiced in the
-     same Kokoro voice ("start with our AI for Beginners course").
-  3. **On-screen text** for those lines is hidden or reworded (a per-lesson list of CSS selectors and exact
+  2. **Every lesson is narrated with Kokoro `am_fenrir`** (v49, owner: "I don't want to use my voice"), with the
+     renderer's own `src/voice.py` (speed 1.0, word times from Kokoro) so all courses sound the same. AI for Beginners
+     and Prompting, recorded in the owner's voice clone, are narrated again in full; their recordings never leave the
+     source checkout. Kokoro lessons keep their clips except rewritten lines; Docker's are made from its scripts.
+  3. **No video says or shows "dabeer.ai" (any form) or "subscribe"** (v49, owner, a hard rule), in narration,
+     on-screen text, captions or chapter titles. Lines that only make sense on YouTube or say "free" (the courses are
+     paid on the site), such as "the link in the description", "ask in the comments", "follow on Instagram and
+     YouTube", "on this channel", are rewritten for the site (e.g. "on the course page, next to each lesson") or
+     dropped. Every rendered lesson is checked by grepping its script, captions and HTML for both words.
+  4. **On-screen text** for those lines is hidden or reworded (a per-lesson list of CSS selectors and exact
      replacements); the rest of the scene and its timing stay as they are.
   - Each lesson has an edit spec in `ops/yt-migration/specs/<course>/<lesson>.json` (line ids, word ranges, selectors,
     replacement text, a note). The tools (`prep.py`, `brand/brand.js`) copy the private source into a work folder
@@ -1559,6 +1567,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 19 Dec | Labs get a **Mark lab done** button and count toward progress and certificates. The **AI course studio is retired**. The public renderer history keeps the VM name; new commits must not add it. The lab recording VM stays as it is. The remaining ~50 courses are written **both** by a daily Claude session and by the generator when the API limit allows. |
 | 22 Dec | **Courses written in Claude sessions, not with the API key** (owner, CB6 and wave 2: "no dont use keys for it / use claude code usage"): no paid Curriculum or `mock` runs; lessons, scripts, quizzes, labs and packs are written in session in the generator's formats (as CB1); free dry runs are fine. Cloud and DevOps Interview Prep is priced ₹129 (45 lessons) and published once every lesson has its video
 | 23 Dec | **Old courses off YouTube by re-rendering their own source** (owner: "just change the logo and get it re-rendered"): the five YouTube courses are re-rendered from the private source repo with WebMagic branding; lines in the owner's voice that mention dabeer.ai, YouTube or "free" are cut, never re-voiced; Kokoro lessons may be re-voiced in the same voice. Lab screen recordings have no source and stay on YouTube until the owner decides. Nothing is deleted from YouTube without the owner's OK. |
+| 23 Dec | **P8-27 changes (owner, v49):** (1) no video may say or show "dabeer.ai" in any form or "subscribe" (narration, screen, captions, chapters); (2) every re-rendered lesson is narrated with Kokoro `am_fenrir`, never the owner's voice clone, and the clone's recordings are never uploaded or published; (3) old lab screen recordings come off the site when their course switches (old links kept to put back) and are recorded again later with WebMagic branding. |
 
 ## 4. How we work
 

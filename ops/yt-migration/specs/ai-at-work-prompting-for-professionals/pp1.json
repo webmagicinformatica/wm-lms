@@ -1,6 +1,5 @@
 {
- "cut": {"w1": [[5, 12]]},
  "text": {"w1": "Welcome to Prompting for Professionals, for people who already use AI at work, and want better results."},
  "hide": ["#wl0"],
- "note": "Welcome no longer says 'a free course on dabeer dot A I' (the course is paid on the site); the Free course chip is hidden; the WebMagic logo shows under the course name."
+ "note": "Welcome no longer says 'a free course on dabeer dot A I'; the Free course chip is hidden."
 }
