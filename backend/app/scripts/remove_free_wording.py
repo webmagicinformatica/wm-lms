@@ -64,6 +64,8 @@ RULES: list[tuple[re.Pattern, object]] = [
      _drop_free),
     # "this free course", "our free lessons"
     (re.compile(r"\b([Tt]his|[Oo]ur) free (course|lessons|video course|videos)\b"), _cap),
+    # a lab's practice prompt in AI for Beginners: "I'm starting a free course on AI for beginners."
+    (re.compile(r"\b(starting|taking|doing) a free course\b"), r"\1 a course"),
     # the first lesson's title "…: Free Course Intro"
     (re.compile(r"\bFree Course Intro\b"), "Course Intro"),
     # The practice-files link in Prompting's lessons ends "(free)." after the course name: not needed.

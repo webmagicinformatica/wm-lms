@@ -244,6 +244,7 @@ def test_remove_free_wording():
     assert rewrite('prompting-for-professionals</a> (free).</em>') == 'prompting-for-professionals</a>.</em>'
     assert rewrite("A free AI course for everyone") == "An AI course for everyone"  # article follows the next word
     assert rewrite("This free course teaches") == "This course teaches"
+    assert rewrite("I'm starting a free course on AI for beginners.") == "I'm starting a course on AI for beginners."
     for kept in ("A Google account (for Colab and a free Gemini API key)", "Works with the free tiers of ChatGPT",
                  "Lab: Build a RAG Knowledge Base from Messy PDFs (Free, Local Embeddings), Part 1",
                  "Lab: Set Up GitHub Codespaces: A Free Coding Workspace in Your Browser",
