@@ -468,10 +468,10 @@ and the mock-test pack.
 | CB7-03 | done | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks by `tools/ingest_answers.py` (wm-content #31) | Content | Claude |
 | CB7-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. All 10 labs also run end to end in Docker by a tester agent (six corrected) (wm-content #31) | Quality | Claude |
 | CB7-05 | done | Import (dry run on the PR, then merge): Coming soon. Imported 23 Dec 04:27 UTC: 55 new lessons, 6 shared, 10 labs, 12 quizzes (wm-content #31) | Content | Claude |
-| CB7-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
-| CB7-07 | in_progress | Mock-test pack PCA: two 60-question practice exams by domain weight (11/12/17/10/10), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests` | Content | Claude |
-| CB7-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb7-prometheus-pca.md`, CHANGELOG | Quality | Claude |
-| CB7-09 | todo | Price by size (61 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB7-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42). Done 23 Dec: renderer sync PR #89 (55 jobs), 55 lessons claimed, all 55 videos published by hand-dispatched daily runs (the last at about 09:40 UTC). Found and reported the stale-state duplicate-render issue (fixed in renderer #93) | Content | Claude |
+| CB7-07 | done | Mock-test pack PCA: two 60-question practice exams by domain weight (11/12/17/10/10), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests`. Done: wm-content #31 + wm-lms #270; `import_mock_tests` 23 Dec (PCA › Practice Exam 1 and 2, 60 questions each), certification page live | Content | Claude |
+| CB7-08 | done | Live checks on desktop and iPhone 13, test report `testing/cb7-prometheus-pca.md`, CHANGELOG. Done: `docs/testing/cb7-prometheus-pca.md` | Quality | Claude |
+| CB7-09 | done | Price by size (61 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`). Done 23 Dec 09:45 UTC: ₹149, PUBLISHED, launch email and push sent; lesson 1 and lab 1 free previews | Publishing | Claude |
 
 ## Course build: Google Cloud Professional Cloud DevOps Engineer Exam Prep (owner, 22 Dec)
 

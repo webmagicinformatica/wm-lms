@@ -83,6 +83,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   AI for Beginners, Prompting for Professionals, AI Builder, AWS Foundation and Docker lessons, re-rendered from their
   own source with WebMagic branding.
 
+## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep is live, CB7)
+
+- **Prometheus Certified Associate (PCA) Exam Prep** is published at **₹149** (or with Premium). All 61 lessons have
+  their videos. The first lesson and the first lab are free previews. People on the waitlist got the launch email
+  and push. Test report: `docs/testing/cb7-prometheus-pca.md`.
+
 ## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
 
 - New course **Prometheus Certified Associate (PCA) Exam Prep**: 12 sections and 61 lessons covering the five exam
