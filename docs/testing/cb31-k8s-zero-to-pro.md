@@ -112,7 +112,9 @@ paid Curriculum or `mock` run.
   - `kubernetes-for-beginners` appended to `jobs/order.txt`, after `cks-exam-prep`.
   - CI passed: no-internal-hosts, job-files and the sample render.
 - **`claim_video_lessons kubernetes-for-beginners`** (run 51454667476): 38 lessons claimed.
-- **`daily` dispatched by hand (limit 100):** RENDERS
+- **`daily` runs:** one run dispatched by hand (limit 100), queued behind a running one with nothing else waiting.
+  Together with the queued runs, it rendered all 38 jobs by 23:08 UTC.
+- **`course_learner_records`** (run 51463378305): **lesson videos 45/45**, enrolments still 173.
 
 ## Every video names no course (P10-41/42)
 
@@ -146,9 +148,33 @@ paid Curriculum or `mock` run.
 |---|---|---|
 | `/courses/kubernetes-for-beginners` | 200, "Coming soon", "45 lessons", new cover and tool badges; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
 
-PUBLISH
+## Publish
+
+`set_course_price_and_publish kubernetes-for-beginners 129 publish` (45 lessons, so the ~35–50 band):
+- dry run (run 51463447341), then `--apply` (run 51463575626);
+- ₹250 → ₹129, Coming soon → Published;
+- 0 launch announcements: nobody had joined the waitlist.
+
+## Live check after publishing (Playwright, Chromium, logged out, 23 Dec 23:4x UTC)
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/kubernetes-for-beginners` | 200, ₹129, "45 video lessons (3 hr 36 min)", "Log in to enroll"; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| lesson 1 (free preview, 4:28 video) | 200; plays logged out (4 s played, captions track loaded, no media error); 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| a lab (Troubleshooting drill) | 200; logged out it shows the login page, because labs are for enrolled learners; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+
+The course page served the cached Coming-soon version for up to 5 minutes after publishing (the public data cache),
+then showed the published one.
+
+![Course, desktop](screenshots/cb31-course-desktop.jpg)
+![Course, iPhone 13](screenshots/cb31-course-iphone13.jpg)
+![Lesson 1, desktop](screenshots/cb31-lesson-desktop.jpg)
+![Lesson 1, iPhone 13](screenshots/cb31-lesson-iphone13.jpg)
 
 ## Not tested
+
+- **Labs as a learner:** a lab page wasn't opened logged in, because this check runs without an account. The
+  lab guides render through the same lab page as every other course.
 
 - The labs were not run end to end on a real kind cluster: kind can't start in this sandbox. Every manifest, chart
   and command was checked as described above, and two reviewers read every lab line by line.
