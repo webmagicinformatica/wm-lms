@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 63** · 23 Dec 2026
+**Version 64** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,46 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Azure Solutions Architect Expert (AZ-305) Exam Prep (`microsoft-azure-architect-design`) · improved before building (v64)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): build CB27 end to end, written in this session (no API
+key), render by hand and publish once every lesson has its video. Tracker: "Course build: Azure Solutions Architect
+Expert (AZ-305) Exam Prep" (CB27-xx). Brief `docs/briefs/cb27.md`. Models: CB19 (AI-103), CB21 (v57).
+
+- **What is live:** Coming soon at ₹8,000 with 15 sections, 51 old lessons (no videos, none shared), 8 quizzes, 0
+  labs; **317 enrolments** (316 MANUAL, 1 FREE), **1 order (PAID/FREE, ₹0 taken)**, lesson progress 1 row from 1
+  learner, quiz attempts 1 row from 1 learner (`course_learner_records`, run 51351660082). No money was taken, but
+  progress is not zero, so the counts went to the parent before any replace (CB27-03a). No AZ-305 mock pack exists
+  on the site: a new one is made.
+- **Exam research (23 Dec):** study guide "skills measured as of 17 April 2026" (page updated 30 Nov 2026): four
+  domains Design identity, governance, and monitoring solutions 25–30%, Design data storage solutions 20–25%, Design
+  business continuity solutions 15–20%, Design infrastructure solutions 30–35%; the change log lists only the audience
+  profile. Pass 700; no retirement date; prerequisite certification Azure Administrator Associate (AZ-104).
+  Transcribed to wm-content `generator/inputs/exam-guides/<slug>.md`; current-state notes (retirements and renames)
+  in `generator/inputs/research/<slug>.md`.
+- **Improved:**
+  - **A design course, not an admin course:** every lesson teaches how to choose between services under
+    requirements (cost, administrative effort, compatibility, RTO/RPO, residency), the trade-offs and the clue words,
+    so it doesn't duplicate CB26's `az-admin` how-to lessons or CB30's `az-core` overviews.
+  - **Teach the current state:** Microsoft Entra (External ID instead of Azure AD B2C for new customers; Cloud Sync
+    first for new hybrid deployments), Azure Managed Redis (Azure Cache for Redis retiring 2027/2028), Functions Flex
+    Consumption (Linux Consumption retiring 30 Sep 2028), private subnets by default for new VNets (31 Mar 2026),
+    Basic Load Balancer and public IP retired, Front Door Standard/Premium, Microsoft Fabric for new analytics (Synapse
+    still supported), DMA and Azure Data Studio retired, Azure Monitor Agent.
+  - **15 sections, 70 lessons:** start here and the frameworks; governance; authentication and identity;
+    authorization and secrets; logging and monitoring; relational data; semi-structured and unstructured data; data
+    integration and analysis; backup and DR; high availability; compute; application architecture; migrations;
+    networking; final review. **64 to write** (6 new shared `az-arch.01–.06`, registered in wm-content
+    `generator/inputs/azure-shared.md`, #55; 58 course-only) and **6 reused** `core-exam` lessons.
+  - **9 labs that cost cents** in the learner's own subscription (Cloud Shell and portal, one resource group each,
+    cost note and clean-up): governance baseline, Key Vault with RBAC and a managed identity, routed logs with an
+    alert, serverless SQL with a failover group, protected blob storage, a file share backup and restore, Event Grid
+    to Service Bus, a Bicep deployment stack with deny settings, hub-and-spoke with a private endpoint.
+  - **New mock pack `azure-solutions-architect-expert-az-305`**: two 50-question practice exams by domain weight
+    (14/11/9/16), 100 minutes, independent accuracy review, `import_mock_tests`, course linked.
+  - **English only**; renders dispatched by hand under the queue rule; **₹149** (large band) once every lesson has
+    its video.
 
 ### Course build: Azure Fundamentals (AZ-900) Exam Prep (`microsoft-azure-fundamentals`) · improved before building (v63)
 
