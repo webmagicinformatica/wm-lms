@@ -316,6 +316,7 @@ def test_clear_progress_backs_up_then_deletes_progress_and_replaces(blob):
 
         from app.database import AsyncSessionLocal
         from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
+        from app.models.lesson_bookmark import LessonBookmark
         from app.models.lesson_progress import LessonProgress
         from app.models.user import Role, User
         from app.scripts.import_course_outline import import_outline
@@ -330,6 +331,7 @@ def test_clear_progress_backs_up_then_deletes_progress_and_replaces(blob):
             try:
                 old = await _legacy(db, admin, slug)
                 db.add(LessonProgress(user_id=learner_id, lesson_id=old["lessons"][0]))
+                db.add(LessonBookmark(user_id=learner_id, lesson_id=old["lessons"][0]))  # CB30: cleared too
                 # the second old lesson is also linked from another course: it stays, and so does its progress
                 other = Course(title="Other", slug=f"{slug}-other", status=CourseStatus.COMING_SOON, instructor_id=admin.id,
                                highlights=[], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
@@ -350,7 +352,11 @@ def test_clear_progress_backs_up_then_deletes_progress_and_replaces(blob):
                 stats = await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
                                              log=lambda *_: None)
                 assert stats["stats"].get("cleared lesson progress") == 1
+                assert stats["stats"].get("cleared lesson bookmarks") == 1
                 (_name, data), = blob.items()
+                assert [r["lesson_id"] for r in json.loads(data)["lesson_bookmarks"]] == [str(old["lessons"][0])]
+                assert await db.scalar(select(func.count()).select_from(LessonBookmark)
+                                       .where(LessonBookmark.user_id == learner_id)) == 0
                 saved = json.loads(data)["lesson_progress"]
                 assert [r["lesson_id"] for r in saved] == [str(old["lessons"][0])]
                 assert [r["user_id"] for r in saved] == [str(learner_id)]
@@ -361,6 +367,7 @@ def test_clear_progress_backs_up_then_deletes_progress_and_replaces(blob):
             finally:
                 await db.rollback()
                 await db.execute(delete(LessonProgress).where(LessonProgress.user_id == learner_id))
+                await db.execute(delete(LessonBookmark).where(LessonBookmark.user_id == learner_id))
                 await db.execute(delete(User).where(User.id == learner_id))
                 await db.commit()
                 await _cleanup(db, admin)

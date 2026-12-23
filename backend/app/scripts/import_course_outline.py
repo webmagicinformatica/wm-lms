@@ -45,8 +45,9 @@ Usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH [--repla
 
 --clear-progress (with --replace; owner decision 14 Dec 2026): learner *lesson progress* on removed lessons no
 longer blocks the replace; those rows are saved in the backup and deleted (progress on a lesson that is also
-linked from another course stays, like the lesson). Every other learner record
-(notes, bookmarks, ratings, quiz attempts, video tracks...) still refuses the run.
+linked from another course stays, like the lesson). Lesson *bookmarks* on those lessons are handled the same way
+(owner decision 23 Dec 2026, CB30): saved in the backup and deleted. Every other learner record
+(notes, ratings, quiz attempts, video tracks...) still refuses the run.
 """
 
 from __future__ import annotations
@@ -418,9 +419,11 @@ async def snapshot(db, course: Course) -> dict:
 async def backup(db, course: Course, progress_lesson_ids: list | None = None) -> str:
     snap = await snapshot(db, course)
     if progress_lesson_ids:
-        # --clear-progress: the learner progress rows that are about to be deleted, so they can be restored
+        # --clear-progress: the learner progress and bookmark rows that are about to be deleted, so they can be restored
         rows = (await db.scalars(select(LessonProgress).where(LessonProgress.lesson_id.in_(progress_lesson_ids)))).all()
         snap["lesson_progress"] = [_row(r) for r in rows]
+        marks = (await db.scalars(select(LessonBookmark).where(LessonBookmark.lesson_id.in_(progress_lesson_ids)))).all()
+        snap["lesson_bookmarks"] = [_row(r) for r in marks]
     data = json.dumps(snap, ensure_ascii=False, indent=1).encode("utf-8")
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     name = f"course-backups/{course.slug}-{stamp}-{secrets.token_hex(6)}.json"
@@ -762,8 +765,8 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             lab_ids = [lid for lid in lab_ids if lid not in shared_labs and lid not in video_labs]
             refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids, lab_ids)
             progress_ids: list = []
-            progress_n = 0
-            if clear_progress and refs.pop("lesson progress", 0):
+            progress_n = bookmark_n = 0
+            if clear_progress and (refs.pop("lesson progress", 0) + refs.pop("lesson bookmarks", 0)):
                 # only lessons that are really deleted: a lesson also linked from another course stays, and so
                 # does its progress (it still counts there)
                 shared = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids,
@@ -773,6 +776,8 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 if progress_ids:
                     progress_n = await db.scalar(select(func.count()).select_from(LessonProgress)
                                                  .where(LessonProgress.lesson_id.in_(progress_ids)))
+                    bookmark_n = await db.scalar(select(func.count()).select_from(LessonBookmark)
+                                                 .where(LessonBookmark.lesson_id.in_(progress_ids)))
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
                 raise ImportRefused(
@@ -786,17 +791,22 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     + "; ".join(with_video[:20]) + (" ..." if len(with_video) > 20 else ""))
             if dry_run:
                 log(f"dry run: would back up the current structure ({len(course.sections)} sections) to Blob first")
-                if progress_n:
-                    log(f"dry run: would back up and delete {progress_n} lesson progress rows on removed lessons")
+                if progress_n or bookmark_n:
+                    log(f"dry run: would back up and delete {progress_n} lesson progress rows and {bookmark_n} "
+                        "lesson bookmarks on removed lessons")
             else:
                 # written before anything is removed; if the upload fails the exception aborts the run and
                 # the transaction is rolled back with nothing changed
-                name = await backup(db, course, progress_ids if progress_n else None)
+                name = await backup(db, course, progress_ids if (progress_n or bookmark_n) else None)
                 log(f"backup: {name}")
             if progress_n:
                 res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(progress_ids)))
                 log(f"cleared {res.rowcount} lesson progress rows on removed lessons (they are in the backup)")
                 stats["cleared lesson progress"] = res.rowcount
+            if bookmark_n:
+                res = await db.execute(delete(LessonBookmark).where(LessonBookmark.lesson_id.in_(progress_ids)))
+                log(f"cleared {res.rowcount} lesson bookmarks on removed lessons (they are in the backup)")
+                stats["cleared lesson bookmarks"] = res.rowcount
             removed = await apply_removals(db, plan, log)
             stats.update({f"removed {k}": v for k, v in removed.items()})
             await db.flush()
