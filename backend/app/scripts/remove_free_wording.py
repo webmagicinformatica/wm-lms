@@ -1,6 +1,7 @@
 """Removes "free" claims about paid courses (owner, 23 Dec 2026, BLUEPRINT v53): first the three older AI courses
 (AI for Beginners, Prompting for Professionals, AI Builder), then (owner, later on 23 Dec) every paid course: `--all`
-takes every Published and Coming-soon course with a price. Prices and videos are not touched.
+takes every Published and Coming-soon course (Coming-soon prep courses at 0 are priced at launch).
+Prices and videos are not touched.
 
 For each course named, it looks at every stored text of the course: title, description, SEO title and description,
 the page lists (highlights, includes, who it is for, prerequisites, outcomes), section titles, lesson titles and
@@ -82,12 +83,15 @@ def _drop_free_page(m: re.Match) -> str:
 # any "free" that leads up to "course" describes this course (owner, 23 Dec: no paid course may say "free").
 PAGE_RULES: list[tuple[re.Pattern, object]] = [
     # "A free, self-paced study course" / "A free, hands-on AWS course" -> "A self-paced ..." / "A hands-on AWS ..."
-    (re.compile(r"\b([Aa]n?) free,? (?=([\w-]+)[^.,:;|<]{0,60}?\b[Cc]ourses?\b)"),
+    (re.compile(r"\b([Aa]n?) free,? (?=([\w-]+)(?:(?!account)[^.,:;|<]){0,60}?\b[Cc]ourses?\b)"),
      lambda m: _article(m.group(1), m.group(2)) + " "),
     # a list item "Free, self-paced and no AWS experience needed" -> "Self-paced and ..."
     (re.compile(r"^Free, (\w)"), lambda m: m.group(1).upper()),
     # "| Free Prep Course", "Free AWS Certified Cloud Practitioner (CLF-C02) prep course", "| Free Study Guide"
-    (re.compile(r"\b([Ff])ree ((?:[^.,:;|<]{0,60}?)\b(?:[Cc]ourses?|Study Guide|Study Course)\b)"), _drop_free_page),
+    # ("account" ends the search: "A free GitHub account (the course shows how…)" is about GitHub)
+    (re.compile(r"\b([Ff])ree ((?:(?!account)[^.,:;|<]){0,60}?\b(?:[Cc]ourses?|Study Guide|Study Course)\b)"), _drop_free_page),
+    # "With a free certificate" (AWS Foundation): the certificate comes with the paid course
+    (re.compile(r"\b([Ww]ith )?a free certificate\b"), lambda m: (m.group(1) or "") + "a certificate of completion"),
     # "quizzes and free hands-on labs" (the labs are part of the paid course)
     (re.compile(r"\b([Ff])ree (hands-on labs)\b"), _drop_free_page),
 ]
@@ -242,8 +246,9 @@ async def run(slugs: list[str], site: bool, apply: bool, all_paid: bool = False)
     async with AsyncSessionLocal() as db:
         if all_paid:
             paid = (await db.scalars(
-                select(Course.slug).where(Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)),
-                                          Course.price > 0).order_by(Course.slug)
+                # every course on sale or coming: Coming-soon prep courses still at 0 get their price at launch
+                select(Course.slug).where(Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)))
+                .order_by(Course.slug)
             )).all()
             slugs = list(dict.fromkeys([*slugs, *paid]))
             print(f"--all: {len(slugs)} course(s): {' '.join(slugs)}")

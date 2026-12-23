@@ -50,7 +50,36 @@ Courses whose lesson 1 and lab 1 were already previews: Git and GitHub: Zero to 
 
 Screenshots: `screenshots/free-previews/` (opened items on both devices, locked items on desktop).
 
-### Still to run (`--apply` from this session was blocked by its permission check)
+### Applied (from the parent session, with the owner's approval; #293 merged and deployed)
 
-- `set_free_previews --apply`, then `remove_free_wording --all --site` dry run and `--apply` after #293 deploys,
-  then the same live check on two courses that only get their previews from the script.
+- `set_free_previews --apply` (run 51302133468): **53 previews switched on across 68 courses** (four fewer than
+  the earlier dry run: courses changed by other sessions in between).
+- `remove_free_wording --all --site`: dry run 51302925210 checked, applied in run 51303131645 (**30 changes**). Checked
+  afterwards: every course page field that still says "free" is about something else (free GitHub, Azure, AWS
+  or Gemini accounts and tiers, the n8n Cloud free trial, the free readiness check), with two exceptions:
+  - AWS Foundation's highlight became "With a free certificate". A new rule turns it into "With a certificate of
+    completion" (this PR).
+  - GH-900's prerequisite "A free GitHub account (the course shows how…)" lost its "free" (still true). The rule
+    now stops at "account".
+- `--all` took only courses with a price, so the four Coming-soon prep courses at ₹0 (Kubernetes, CLF-C02, AZ-900,
+  Terraform) were skipped. Their dry run by name (run 51303411193) shows **14 changes**, all good ("Free Prep
+  Course" → "Prep Course" etc.). `--all` now takes every Published and Coming-soon course.
+
+### Live check after apply (logged out, desktop 1440×900 and iPhone 13)
+
+| Device | Course | Lesson 1 | Lab 1 | Another lesson | Another lab | Horizontal scroll | Console errors |
+|---|---|---|---|---|---|---|---|
+| Desktop | ai-automation-with-n8n (previews set by the script) | opens | opens | → login | → login | none | none |
+| Desktop | cloud-devops-interview-prep (set by the script) | opens | opens | → login | → login | none | none |
+| iPhone 13 | ai-automation-with-n8n | opens | opens | → login | → login | none | none |
+| iPhone 13 | cloud-devops-interview-prep | opens | opens | → login | → login | none | none |
+
+Course pages (title, meta description and visible text) of AI for Beginners, AWS Foundation, Docker: Zero to Pro and
+AI Automation With n8n: no "free" about the course itself, except AWS Foundation's "With a free certificate" (above).
+Everything else is "Free preview" badges, "Take the free readiness check" (mock tests), or other companies' free tiers and
+accounts. No horizontal scroll and no console errors on either device. Screenshots: `screenshots/free-previews/after-*`.
+
+### Still to run (needs the parent or owner: `--apply` is refused in this session)
+
+- After this PR deploys: `remove_free_wording aws-foundation kubernetes-essentials-cka-ckad aws-cloud-practitioner-clf-c02-prep
+  azure-fundamentals-az-900-prep terraform-associate-004-prep` dry run, then the same with `--apply`.
