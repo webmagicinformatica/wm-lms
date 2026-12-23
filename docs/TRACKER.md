@@ -240,6 +240,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Azure AI Fundamentals (AI-901) Exam Prep (owner, 23 Dec)
+
+`azure-ai-fundamentals-ai-901-exam-prep`, row 17 of `curriculum-resume.md` ("existing, content replaced"), wave 4, its
+own session (brief `briefs/cb18.md`). **Written in the session, no API key** (owner, 22 Dec). Content lives in
+`wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB18-00 | done | Decisions (owner, 22–23 Dec, from the parent session): written in the Claude Code session (at most 2 subagents at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB18-01 | done | Exam research: AI-901 study guide (skills measured as of 15 Apr 2026), exam and certification pages, the official AI-901 lab exercises and Foundry docs read 23 Dec; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB18-02 | done | Plan (BLUEPRINT v52): 11 sections, 57 lessons (18 reused, 16 new shared `az-ai.01–16`, 23 course-only), 13 labs (Foundry portal and Python in Cloud Shell), 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`. Live course: Coming-soon shell with no lessons | Planning | Claude |
+| CB18-03 | done (wm-content #33) | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts; `tools/ingest_answers.py` | Content | Claude |
+| CB18-04 | done (wm-content #33) | Validate, `check`, two independent reviews (split by sections); fix every finding: validate 0/0, check 0, review 1 found 9 and review 2 found 7, all fixed | Quality | Claude |
+| CB18-05 | in_progress | Import (dry run on the PR, then merge): Coming soon; check the live shell for learner records first | Content | Claude |
+| CB18-06 | todo | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB18-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked for `course_title`, opening and end stills of reused videos | Quality | Claude |
+| CB18-08 | in_progress | Mock-test pack AI-901: rewrite the live pack `azure-ai-fundamentals-ai-901` (2 × 45, written before the 15 Apr 2026 skills) in place by position, by the current domain weights, in-session; independent accuracy review; course linked; `import_mock_tests` | Content | Claude |
+| CB18-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb18-azure-ai-901.md`; CHANGELOG | Quality | Claude |
+| CB18-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep (owner, 23 Dec)
 
 `aws-generative-ai-developer-professional-exam-prep`, row 16 of `curriculum-resume.md` ("existing, content replaced"), written in this Claude session (owner: no API key) (plan: BLUEPRINT v51). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Its own session (CB17, brief `docs/briefs/cb17.md`).
