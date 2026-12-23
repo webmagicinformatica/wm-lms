@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS AI Practitioner: agents lesson and labs refreshed, CB16-10, wm-content #62, #67, #349)
+
+- The lesson "Agents on AWS: Bedrock Agents, AgentCore and Strands Agents" now says Amazon Bedrock Agents is
+  **Bedrock Agents Classic**, closed to new accounts since 30 July 2026. It teaches the AgentCore harness for new
+  managed agents, how Classic ideas map to AgentCore, and Strands Agents. Its video was made again.
+- The help-desk agent labs (build the agent, add a guardrail, find its calls in the logs) now build the agent with
+  Strands Agents in AWS CloudShell, so new AWS accounts can follow them.
+- Two section 8 quiz questions were reworded; their answers are unchanged.
+
 ## 23 Dec 2026 (AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep, CB22, wm-content #41, #320)
 
 - New **AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep**, published at ₹149. It replaces the old
