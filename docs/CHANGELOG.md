@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Cloud and DevOps Interview Prep, CB6, wm-content #23)
+
+- New course **Cloud and DevOps Interview Prep: Resume, Projects and Interviews**, live at ₹129. It has 10 sections
+  and 45 video lessons on what cloud, DevOps and SRE interviewers in India and abroad look for, and how to show it:
+  roles and job descriptions, a resume that gets past the first screen, LinkedIn and GitHub profiles, referrals,
+  portfolio projects you build and publish yourself, technical fundamentals, troubleshooting scenarios, system
+  design basics, behavioural questions, the HR round and the offer.
+  - It has 10 section quizzes (100 questions) and 18 hands-on labs in your own GitHub account: a career kit, a
+    profile README, a GitHub Pages portfolio site and a small app with tests, a Docker image, CI, Terraform and
+    Prometheus/Grafana monitoring, all in Codespaces.
+
 ## 23 Dec 2026 (GitHub Administration (GH-100) Exam Prep, CB8, wm-content #26)
 
 - New course **GitHub Administration (GH-100) Exam Prep**, ₹149: 15 sections and 79 lessons following the five
