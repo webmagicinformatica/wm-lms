@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 49** · 23 Dec 2026
+**Version 50** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,44 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: LLMOps: Running AI in Production (`llmops-running-ai-in-production`) · improved before building (v50)
+
+Owner (23 Dec, wave 4): build row 12 of `docs/curriculum-resume.md` end to end in its own session (brief
+`docs/briefs/cb14.md`), **written in the session with subagents, no API key**, rendered by hand-dispatched runs and
+published by size. Tracker: "Course build: LLMOps: Running AI in Production" (CB14-xx).
+
+- **What was planned before:** the catalog plan said "advanced follow-on to AI Builder; reuses ai-ship, ai-eval,
+  core-obs, core-cicd and k8s-workloads". `ai-ship`, `ai-eval` and `k8s-workloads` were never written, so their
+  topics become course lessons. The live course is a **Coming-soon shell with no sections** (checked 23 Dec), so
+  nothing is replaced; the import dry run confirms there are no learner records.
+- **Research (23 Dec):** OpenTelemetry's GenAI semantic conventions are still Development status and moved to their
+  own repository in 2026; LiteLLM was compromised twice in 2026 through its release pipeline (March on PyPI, October
+  on PyPI and Docker), a supply-chain case study; OpenAI is acquiring Promptfoo (still open source) and ClickHouse
+  acquired Langfuse (still MIT); the EU AI Act's Digital Omnibus moved high-risk obligations to 2 Dec 2027 and
+  2 Aug 2028; OWASP has a 2026 LLM Top 10 and a Top 10 for Agentic Applications; the Gateway API Inference Extension
+  (InferencePool v1), llm-d and KServe's LLMInferenceService are the Kubernetes serving building blocks. The course
+  teaches these as current and avoids version numbers and prices.
+- **Improved:**
+  - **Vendor-neutral and practical**: 10 sections, 46 lessons. Demo to production → serving and inference (prefill,
+    decode, KV cache, batching, quantization, sizing) → gateways, resilience and caching → prompts, models and
+    schemas as code → evaluation (datasets, scorers, LLM-as-judge, RAG and agent evals, CI gates) → observability
+    (OTel GenAI tracing, metrics, online evals, safe logging) → SLOs, capacity and incidents → cost → security,
+    guardrails, OWASP, supply chain and governance → Kubernetes serving, safe releases, agents in production and a
+    readiness-review capstone.
+  - **Reuse:** 11 library lessons whose narration names no course (`core-ai.03/.08/.12`, `core-obs.01/.04/.05/.06`,
+    `core-ai-risk.02/.04`, `core-security.06`, `core-cicd.05`); 35 course-only lessons.
+  - **Labs with no API key and no cloud bill:** 13 labs in the learner's own `llmops-lab` repository in a 4-core
+    GitHub Codespace, with small open models (`qwen2.5:1.5b`, `qwen2.5:0.5b`) in Ollama. One helpdesk app goes from
+    demo to production-ready: benchmarks, a resilient client with fallback and cache, versioned prompts and JSON
+    output, promptfoo evals and a GitHub Actions gate, OpenTelemetry traces in Jaeger, Prometheus metrics and alerts,
+    an SLO and runbook, cost and budgets, guardrails, a rollout in kind, and a readiness review. Every lab was run
+    end to end against a real Ollama while writing.
+  - **Written in the session** in the generator's formats (free dry run: 58 items; the API would have cost about
+    US$13.68, not used), saved with `tools/ingest_answers.py` through the generator's checks; two independent
+    reviews by halves.
+  - **English only**; every video names no course (P10-41); published at **₹129** (46 lessons, the medium band)
+    once every lesson has its video and the live checks pass.
 
 ### Course build: Working With Customers: The Forward Deployed Engineer's Playbook (`working-with-customers-fde-playbook`) · improved before building (v49)
 
