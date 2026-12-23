@@ -1,12 +1,12 @@
 {
   "certification_slug": "azure-fundamentals-az-900",
   "certification": {
-    "title": "Microsoft Azure Fundamentals (AZ-900)",
+    "title": "Microsoft Certified: Azure Fundamentals",
     "description": "Prove foundational knowledge of cloud concepts and Microsoft Azure: core architecture and services, identity and security, cost management, governance and monitoring. The ideal first step toward an Azure career.",
     "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
     "exam_duration": "45 minutes",
-    "exam_questions": "40-60 questions",
-    "exam_fee": "USD 99 (varies by country)",
+    "exam_questions": "Multiple choice and other item types; passing score 700 of 1,000 (scaled)",
+    "exam_fee": "USD 99 in the United States (price varies by country)",
     "exam_delivery": "Pearson VUE test center or online proctored"
   },
   "exam_code": "AZ-900",
@@ -1596,13 +1596,13 @@
           "options": [
             "Microsoft Entra Domain Services.",
             "Azure Key Vault.",
-            "Microsoft Entra B2B external identities.",
+            "Microsoft Entra External ID B2B collaboration.",
             "Azure Bastion."
           ],
           "correct": [
             2
           ],
-          "explanation": "**External Identities (B2B)** lets guests sign in with their own identity. Domain Services provides managed domain controllers for legacy apps, Key Vault stores secrets, and Bastion provides remote access to VMs.",
+          "explanation": "**Microsoft Entra External ID** B2B collaboration lets partner users sign in to your apps as guests with their own corporate credentials, so you don't create and manage new accounts for them. Domain Services provides managed domain controllers for legacy apps, Key Vault stores secrets, and Bastion provides remote access to VMs.",
           "references": [
             {
               "title": "External Identities overview",
@@ -2073,5 +2073,9 @@
         }
       ]
     }
+  ],
+  "certification_fill_empty": true,
+  "link_courses": [
+    "microsoft-azure-fundamentals"
   ]
 }
