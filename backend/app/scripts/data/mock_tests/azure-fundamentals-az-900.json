@@ -1,12 +1,12 @@
 {
   "certification_slug": "azure-fundamentals-az-900",
   "certification": {
-    "title": "Microsoft Azure Fundamentals (AZ-900)",
+    "title": "Microsoft Certified: Azure Fundamentals",
     "description": "Prove foundational knowledge of cloud concepts and Microsoft Azure: core architecture and services, identity and security, cost management, governance and monitoring. The ideal first step toward an Azure career.",
     "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
     "exam_duration": "45 minutes",
-    "exam_questions": "40-60 questions",
-    "exam_fee": "USD 99 (varies by country)",
+    "exam_questions": "Multiple choice and other item types; passing score 700 of 1,000 (scaled)",
+    "exam_fee": "USD 99 in the United States (price varies by country)",
     "exam_delivery": "Pearson VUE test center or online proctored"
   },
   "exam_code": "AZ-900",
@@ -19,11 +19,11 @@
     },
     {
       "name": "Describe Azure architecture and services",
-      "weight": 37
+      "weight": 38
     },
     {
       "name": "Describe Azure management and governance",
-      "weight": 35
+      "weight": 34
     }
   ],
   "exams": [
@@ -130,7 +130,7 @@
           "correct": [
             0
           ],
-          "explanation": "A **private cloud** is dedicated to one organisation. Shared provider-owned resources describe the public cloud, and the final option describes software as a service rather than a deployment model.",
+          "explanation": "A **private cloud** is dedicated to one organisation. Shared provider-owned resources describe the public cloud; a provider-owned application that users only sign in to is software as a service; and using two or more public providers is multicloud.",
           "references": [
             {
               "title": "Describe cloud computing (Microsoft Learn)",
@@ -1458,14 +1458,14 @@
           "prompt": "Which tool can an administrator use to quickly move gigabytes of files between a local disk and Azure Storage by using command-line commands?",
           "options": [
             "Azure Arc.",
-            "Azure Data Box Heavy.",
+            "Azure Data Box.",
             "Azure Advisor.",
             "AzCopy."
           ],
           "correct": [
             3
           ],
-          "explanation": "**AzCopy** is a command-line utility for copying data to and from Blob and File storage. Data Box Heavy is a physical appliance for very large offline transfers; Advisor and Arc do not copy data.",
+          "explanation": "**AzCopy** is a command-line utility for copying data to and from Blob and File storage. **Azure Data Box** is a physical appliance for large offline transfers, not a command-line copy tool; Advisor and Arc do not copy data.",
           "references": [
             {
               "title": "Get started with AzCopy",
@@ -1486,7 +1486,7 @@
           "correct": [
             1
           ],
-          "explanation": "**Azure Data Box** is an offline transfer appliance for large data sets. File Sync keeps file shares synchronised, Storage Explorer is a GUI client, and AzCopy over a slow link would take too long.",
+          "explanation": "**Azure Data Box** is an offline transfer appliance for large data sets (for example Data Box 120 or Data Box 525). File Sync keeps file shares synchronised, Storage Explorer is a GUI client, and AzCopy over a slow link would take too long.",
           "references": [
             {
               "title": "Azure Data Box overview",
@@ -1596,13 +1596,13 @@
           "options": [
             "Microsoft Entra Domain Services.",
             "Azure Key Vault.",
-            "Microsoft Entra B2B external identities.",
+            "Microsoft Entra External ID B2B collaboration.",
             "Azure Bastion."
           ],
           "correct": [
             2
           ],
-          "explanation": "**External Identities (B2B)** lets guests sign in with their own identity. Domain Services provides managed domain controllers for legacy apps, Key Vault stores secrets, and Bastion provides remote access to VMs.",
+          "explanation": "**Microsoft Entra External ID** B2B collaboration lets partner users sign in to your apps as guests with their own corporate credentials, so you don't create and manage new accounts for them. Domain Services provides managed domain controllers for legacy apps, Key Vault stores secrets, and Bastion provides remote access to VMs.",
           "references": [
             {
               "title": "External Identities overview",
@@ -2073,5 +2073,9 @@
         }
       ]
     }
+  ],
+  "certification_fill_empty": true,
+  "link_courses": [
+    "microsoft-azure-fundamentals"
   ]
 }
