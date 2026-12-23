@@ -1,8 +1,21 @@
 {
   "certification_slug": "kubernetes-cka",
   "exam_code": "CKA",
-  "duration_minutes": 90,
+  "duration_minutes": 120,
   "pass_percent": 66,
+  "certification": {
+    "title": "Certified Kubernetes Administrator (CKA)",
+    "description": "Shows that you can install, run and troubleshoot production Kubernetes clusters: cluster architecture and installation with kubeadm, workloads and scheduling, services and networking including the Gateway API, storage, and troubleshooting. A hands-on exam from The Linux Foundation and the CNCF.",
+    "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+    "exam_duration": "2 hours",
+    "exam_questions": "15 to 20 performance-based tasks on live Kubernetes clusters",
+    "exam_fee": "USD 445, one retake and two simulator sessions included",
+    "exam_delivery": "Online, remotely proctored (PSI)"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "cka-exam-prep"
+  ],
   "domains": [
     {
       "name": "Storage",
@@ -491,7 +504,7 @@
           "prompt": "An Ingress resource has been created for an application but `kubectl get ingress` shows an empty ADDRESS column and traffic does not reach the app. Which TWO actions are needed to make Ingress work? (Choose two.)",
           "options": [
             "Delete the default kube-proxy DaemonSet so the Ingress can bind port 80.",
-            "Install an Ingress controller (for example ingress-nginx) in the cluster.",
+            "Install an Ingress controller (for example Traefik or HAProxy Ingress) in the cluster.",
             "Set `ingressClassName` on the Ingress to match an existing IngressClass served by that controller.",
             "Change the backing Service to type `NodePort` with a random port.",
             "Replace the Ingress with a NetworkPolicy that allows port 80."
@@ -765,17 +778,17 @@
         {
           "type": "single",
           "domain": "Cluster Architecture, Installation and Configuration",
-          "prompt": "You want to deploy the `nginx` chart from the `bitnami` repository (already added) as a release called `web` in a new namespace `web`, with 3 replicas. Which command does that?",
+          "prompt": "You want to deploy the `podinfo` chart from the `podinfo` repository (already added) as a release called `web` in a new namespace `web`, with 3 replicas. Which command does that?",
           "options": [
-            "`helm template web bitnami/nginx --namespace web --set replicaCount=3`",
-            "`helm install bitnami/nginx web --namespace web --set replicaCount=3`",
-            "`helm install web bitnami/nginx --namespace web --create-namespace --set replicaCount=3`",
-            "`helm upgrade web bitnami/nginx --namespace web --set replicaCount=3`"
+            "`helm template web podinfo/podinfo --namespace web --set replicaCount=3`",
+            "`helm install podinfo/podinfo web --namespace web --set replicaCount=3`",
+            "`helm install web podinfo/podinfo --namespace web --create-namespace --set replicaCount=3`",
+            "`helm upgrade web podinfo/podinfo --namespace web --set replicaCount=3`"
           ],
           "correct": [
             2
           ],
-          "explanation": "`helm install RELEASE CHART` installs a release; `--create-namespace` creates the namespace and `--set` overrides values.\n\n- `helm template` only renders manifests locally.\n- Swapping the arguments would treat `bitnami/nginx` as the release name.\n- `helm upgrade` fails for a release that does not exist unless `--install` is added.",
+          "explanation": "`helm install RELEASE CHART` installs a release; `--create-namespace` creates the namespace and `--set` overrides values.\n\n- `helm template` only renders manifests locally.\n- Swapping the arguments would treat `podinfo/podinfo` as the release name.\n- `helm upgrade` fails for a release that does not exist unless `--install` is added.",
           "references": [
             {
               "title": "Using Helm",
@@ -1347,21 +1360,25 @@
         {
           "type": "single",
           "domain": "Cluster Architecture, Installation and Configuration",
-          "prompt": "You are logged in with a kubeconfig that contains the context `prod`. You want all following `kubectl` commands in this context to use the namespace `payments` by default. Which command does this?",
+          "prompt": "The namespace `team-a` has the label `pod-security.kubernetes.io/enforce=restricted`. You apply a Deployment whose Pod template runs a container with `securityContext.privileged: true`. What happens?",
           "options": [
-            "`kubectl config use-context payments`",
-            "`kubectl set namespace payments`",
-            "`kubectl config set-context --current --namespace=payments`",
-            "`kubectl config set namespace payments`"
+            "`kubectl apply` is refused, and no Deployment is created.",
+            "The Deployment and its ReplicaSet are created, but the ReplicaSet's Pods are refused, so the Deployment shows 0 ready replicas.",
+            "The Pods are created and run, and a warning is written to the API server audit log.",
+            "The Pods are created with `privileged` changed to `false` by the admission controller."
           ],
           "correct": [
-            2
+            1
           ],
-          "explanation": "`set-context --current --namespace=` changes the namespace stored in the current context.\n\n- `use-context` switches between contexts, and `payments` is a namespace, not a context.\n- `kubectl set namespace` and `kubectl config set namespace` do not exist.",
+          "explanation": "Pod Security Admission checks **Pods**. A Deployment and its ReplicaSet aren't Pods, so they're admitted; the Pods the ReplicaSet tries to create are then refused, and `kubectl describe rs` shows why.\n\n- Only a bare Pod is refused at `kubectl apply` (the `warn` mode can print a warning for workloads).\n- Recording without refusing is the `audit` mode, not `enforce`.\n- Pod Security Admission validates; it never changes the Pod.",
           "references": [
             {
-              "title": "Organizing Cluster Access Using kubeconfig Files",
-              "url": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+              "title": "Pod Security Admission",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+            },
+            {
+              "title": "Pod Security Standards",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
             }
           ]
         },
