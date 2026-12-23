@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 71** · 23 Dec 2026
+**Version 72** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,43 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: CKS: Certified Kubernetes Security Specialist Exam Prep (`cks-exam-prep`) · improved before building (v72)
+
+Owner (23 Dec, wave 7): build CB35 end to end, written in this session (no API key), render by hand and publish once
+every lesson has its video. Runs alongside CB31 (Kubernetes Zero to Pro), CB32 (KCNA), CB33 (CKA) and CB34 (CKAD).
+Tracker: "Course build: CKS: Certified Kubernetes Security Specialist Exam Prep" (CB35-xx). Brief `docs/briefs/cb35.md`.
+
+- **What is live** (`course_learner_records`, run 51433569213): Coming soon, ₹0, no sections, lessons, quizzes or
+  labs, no enrolments, orders, progress or bookmarks. Nothing to replace or protect.
+- **Exam research (23 Dec)** from the CNCF curriculum (`cncf/curriculum` `cks/README.md`, changed 11 Dec 2026) and
+  the Linux Foundation exam pages: six domains, Cluster Setup 15%, Cluster Hardening 15%, System Hardening 10%,
+  Minimize Microservice Vulnerabilities 20%, Supply Chain Security 20%, Monitoring, Logging and Runtime Security 20%;
+  15 to 20 hands-on tasks in 2 hours, pass 67%, Kubernetes v1.37, an active CKA required, two attempts and two
+  simulator sessions. Allowed documentation: Kubernetes docs and blog, Falco, etcd, bom, Cilium, Istio and the
+  NGINX Ingress Controller docs. Transcribed to wm-content `generator/inputs/exam-guides/cks-exam-prep.md`.
+  ingress-nginx was retired in March 2026, so the ingress lessons and lab use a maintained controller.
+- **Improved:**
+  - **Kubernetes shared-lessons registry** `generator/inputs/k8s-shared.md` (wm-content #69) so the five wave-7
+    courses reuse instead of duplicating: `k8s-core.*` (CB31), `cloudnative.*` (CB32), `k8s-admin.*` (CB33),
+    `k8s-dev.*` (CB34) and `k8s-security.*` (CB35, continuing the existing `.01–.04` from the DevSecOps course).
+  - **11 sections following the six domains:** start here and the practice cluster; network policies; CIS benchmark,
+    ingress TLS and node protection; RBAC and service accounts; API access and upgrades; system hardening (AppArmor,
+    seccomp, footprint); pod security and admission (Pod Security Admission, ValidatingAdmissionPolicy, Gatekeeper,
+    Kyverno); secrets, isolation and pod-to-pod encryption; supply chain (SBOMs, Trivy, kubesec, cosign,
+    ImagePolicyWebhook); monitoring and runtime (audit logs, Falco, investigation); exam readiness.
+  - **51 lessons (₹149 band):** 36 **new shared lessons `k8s-security.05–.40`**, 5 course-only lessons (exam
+    introduction, practice cluster, exam technique, two domain reviews), 10 reused library lessons (exam skills,
+    supply chain and the four existing `k8s-security` lessons). Exam tags on every domain lesson give **Exam tips**.
+  - **17 labs** on one free practice cluster on the learner's own computer: two Ubuntu 24.04 Multipass VMs, kubeadm
+    v1.36 with containerd and Cilium, Multipass snapshots to recover; an upgrade lab to v1.37 and a timed 60-minute
+    mini exam across all six domains.
+  - **11 quizzes** (10 questions each) and a **CKS mock pack** (two practice exams by domain weight, written in the
+    session, independently reviewed, `import_mock_tests`, course linked).
+  - Written in the session in the generator's formats (dry-run prompts answered here and by one subagent at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections. **English only**; no video
+    names a course; renders dispatched by hand under the queue rule; cover in the house style (Kubernetes with Falco,
+    Cilium, Trivy, Istio, etcd and containerd); **₹149** once every lesson has its video.
 
 ### Course build: CKAD: Certified Kubernetes Application Developer Exam Prep (`ckad-exam-prep`) · improved before building (v71)
 

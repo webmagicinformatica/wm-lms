@@ -263,13 +263,6 @@ const COURSES = [
     accent: "#ff9900",
   },
   {
-    slug: "cks-exam-prep",
-    glow: "#326ce5", glow2: "#ef4444",
-    centre: { bg: "linear-gradient(145deg,#5b8ff0,#2457c5)", mark: W("kubernetes") },
-    tiles: [c("falco", "#00AEC7"), c("trivy", "#1904DA"), c("cilium", "#F8C517"), c("linux", "#111827"), g("shield", "#16A34A"), g("key", "#D97706")],
-    accent: "#60a5fa",
-  },
-  {
     slug: "cloud-computing-fundamentals",
     glow: "#0ea5e9", glow2: "#ff9900",
     centre: { bg: "linear-gradient(145deg,#67d3ff,#0284c7)", mark: g("cloud", "#fff") },
@@ -317,6 +310,14 @@ const COURSES = [
     centre: { bg: "linear-gradient(145deg,#34d3bf,#0f766e)", mark: W("backstage") },
     tiles: [c("kubernetes", "#326CE5"), c("terraform", "#844FBA"), c("argo", "#EF7B4D"), c("prometheus", "#E6522C"), g("coins", "#D97706"), c("githubactions", "#2088FF")],
     accent: "#2dd4bf",
+  },
+  {
+    slug: "cks-exam-prep",
+    glow: "#326ce5", glow2: "#00aec7",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1e40af)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("falco"), "#00AEC7"), colored(icon("cilium"), "#D9A70F"), colored(icon("trivy"), "#1904DA"),
+      colored(icon("istio"), "#466BB0"), colored(icon("etcd"), "#419EDA"), colored(icon("containerd"), "#575757")],
+    accent: "#22d3ee",
   },
 ];
 

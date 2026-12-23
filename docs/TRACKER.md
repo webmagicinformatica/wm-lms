@@ -293,6 +293,29 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: CKS: Certified Kubernetes Security Specialist Exam Prep (owner, 23 Dec)
+
+`cks-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb35.md`).
+Written in the session, no API key. Adds the shared module `k8s-security.05`–`.40` (registry
+`generator/inputs/k8s-shared.md`, wm-content #69) and reuses `k8s-security.01`–`.04`, `core-exam`, `core-security.10`
+and two DevSecOps lessons. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB35-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons; mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video; existing learners "Replace; tiny progress is fine" | Decision | You |
+| CB35-01 | done | Learner records (`course_learner_records`, run 51433569213): Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace, so the import simply fills the shell | Planning | Claude |
+| CB35-02 | done | Exam research: CKS curriculum (github.com/cncf/curriculum, changed 11 Dec 2026) and the LF pages (23 Dec): 6 domains 15/15/10/20/20/20%, 15–20 tasks, 2 h, pass 67%, CKA required, Kubernetes v1.37, US$445; transcribed to wm-content `generator/inputs/exam-guides/cks-exam-prep.md` | Planning | Claude |
+| CB35-03 | done | Plan: 11 sections, 51 lessons (36 new shared `k8s-security.05`–`.40`, 5 course-only, 10 reused), 16 labs on a two-node kubeadm + Cilium cluster in Multipass, 11 quizzes; outline script; Kubernetes registry created (wm-content #69) | Planning | Claude |
+| CB35-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py`. 41 new lessons, 17 labs, 11 quizzes (110 questions), all saved through `ingest_answers.py` (wm-content branch `claude/cb35-cks`) | Content | Claude |
+| CB35-05 | done | Validate (0 errors), `check`, unit tests (passed: 0 errors, 0 problems, 108 tests OK); two independent reviews (sections 1–6, 7–11), every finding fixed. Review 1: 2 HIGH, 7 LOW; review 2: 4 HIGH, 8 LOW (incl. mock); all fixed and re-checked (wm-content #77) | Quality | Claude |
+| CB35-06 | done | Import: wm-content PR dry run, merge (Coming soon). Dry run green, merged (wm-content #77); import run 51445114019, live page shows 51 lessons (Coming soon) | Content | Claude |
+| CB35-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB35-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB35-09 | in_progress | Mock-test pack CKS (`kubernetes-cks.json`, new; the certification exists, no pack did): 2 practice exams by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification. Written (2 × 40, 6/6/4/8/8/8), both exams reviewed with the content reviews, findings fixed; import after this PR merges | Content | Claude |
+| CB35-10 | in_progress | Course cover in the house style (`docs/design/course-images/render.js`, Kubernetes mark with the tools the course teaches) and `set_course_images cks-exam-prep`. Cover rendered: Kubernetes centre with Falco, Cilium, Trivy, Istio, etcd and containerd tiles (Simple Icons, CC0); upload after merge | Content | Claude |
+| CB35-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb35-cks.md`; CHANGELOG | Quality | Claude |
+| CB35-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: CKAD: Certified Kubernetes Application Developer Exam Prep (owner, 23 Dec)
 
 `ckad-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb34.md`; plan
