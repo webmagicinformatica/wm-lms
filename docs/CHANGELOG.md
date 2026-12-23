@@ -2,6 +2,48 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (WhatsApp Status video for Premium, MV-01..03)
+
+- New **WhatsApp Status video** that sells Premium, for the owner to post: a 30-second video, a 15-second cut and a
+  poster, in the site's colours and font, with real phone screenshots of the live site and a voice-over. Files and
+  suggested captions: `docs/marketing/whatsapp-status/`. Nothing on the site changed.
+
+## 23 Dec 2026 (AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep, CB24, wm-content #58, #64, #66)
+
+- New course **AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep**, ₹149. It has 15 sections and
+  103 video lessons (about 17 hr 29 min), following the five domains of AWS's SAP-C03 exam guide (live since
+  17 Nov 2026).
+  - It covers multi-account organizations and governance, hybrid and multi-Region networking, security at scale,
+    and new designs (multi-tenant SaaS, event-driven, edge, generative AI with Amazon Bedrock).
+  - It also covers cost and performance improvement, migration and modernization with AWS Transform, and
+    resilience and operations (disaster recovery, ARC, FIS, observability).
+  - It has 12 guided hands-on labs in the learner's own account, each with its cost and clean-up, and 15 quizzes
+    (150 questions).
+  - 25 new shared architecture lessons (`aws-arch`) are course-neutral. 75 lessons are reused from other AWS
+    courses, 7 of them from the new DevOps Professional module. No video names a course or an exam.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **SAP-C03 Practice Exam 1** and **Practice Exam 2**: 75 questions in 180 minutes each, weighted by
+  domain like the real exam. They are linked from the course page.
+- Fix: 14 Associate lessons shared with this course said "SAA-C03" in their notes, and 3 also said it in their
+  videos. The wording is now neutral, and those 3 videos were re-rendered.
+- Testing report: `docs/testing/cb24-aws-sap.md`.
+
+## 23 Dec 2026 (AWS Certified Cloud Practitioner (CLF-C02) Exam Prep, CB29, wm-content #57, #331)
+
+- New **AWS Certified Cloud Practitioner (CLF-C02) Exam Prep**. It replaces the old Coming-soon course of the same
+  name: 16 sections, 79 video lessons, 13 hands-on labs in your own AWS account and 16 quizzes, following the four
+  domains of the current CLF-C02 guide (cloud concepts, security and compliance, cloud technology and services,
+  billing, pricing and support).
+- Current to December 2026: the new AWS Support plans, the Free Tier credits, Amazon Quick, Security Hub CSPM,
+  WorkSpaces Applications (formerly AppStream 2.0) and AWS Transform for migrations.
+- The **CLF-C02 practice tests** were refreshed: two timed 65-question exams with explained answers, now linked to
+  the course.
+- Everyone already enrolled (69 learners) keeps access to the new course at no charge.
+- The short duplicate course "AWS Cloud Practitioner (CLF-C02) Prep" was retired. Its address now opens the full
+  course.
+- 28 new shared AWS lessons (cloud concepts, global infrastructure, migration, security services, support, pricing
+  and cost tools) are ready for other AWS courses to reuse.
+
 ## 23 Dec 2026 (AWS AI Practitioner: agents lesson and labs refreshed, CB16-10, wm-content #62, #67, #349)
 
 - The lesson "Agents on AWS: Bedrock Agents, AgentCore and Strands Agents" now says Amazon Bedrock Agents is
