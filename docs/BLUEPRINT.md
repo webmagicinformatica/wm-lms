@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 59** · 23 Dec 2026
+**Version 60** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,7 +859,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: Generative AI on AWS: Amazon Bedrock in Practice (`generative-ai-on-aws-bedrock`) · improved before building (v59)
+### Course build: Generative AI on AWS: Amazon Bedrock in Practice (`generative-ai-on-aws-bedrock`) · improved before building (v60)
 
 Owner (23 Dec, wave 4): build row 14 of `docs/curriculum-resume.md` end to end in its own session, written in the
 session with no API key, and publish once every lesson has its video. Tracker: "Course build: Generative AI on AWS:
@@ -1859,6 +1859,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 
 | Date | Decision |
 |---|---|
+| 23 Dec | **FDE learning path** (review `reviews/2026-12-22-fde-learning-path.md`): fill the path page (outcomes, audience, prerequisites, FAQs), reorder it (AI for Beginners optional; Build AI products → Deploy them anywhere → Work with customers), fix the GCP Agentic Architect lab guides before they are recorded (retired `gemini-2.5-flash` → `gemini-3.8-flash`, model calls at `global`). The owner questioned the value of the Playbook course; CB15 had already written it and published it the same day, so it stays as the last step (REV-FDE-03). |
 | 22 Dec | **Real product logos only, never drawn** (owner: "Don't draw product logo. Try to find a product logo and use it."): lesson videos show official logo files (AWS, Azure and Google Cloud icon kits, CNCF artwork, vendor marks via Simple Icons and devicon), each with its source recorded in the renderer's `assets/logos/`; a product with no official file gets no logo. Lab screen recordings are out of scope (P10-45, P10-46). |
 | 22 Dec | **Mock-test packs are sold one by one again, alongside Premium** (owner: "buy-just-this option"): **₹199 per pack, every published pack**, price and on/off editable per pack in admin; Premium stays the main offer and still includes every pack (MT-00). |
 | 22 Dec | **AWS Certified Security – Specialty (SCS-C03) is written in this session with subagents, not with the API key** (owner: "use claude code usage"); English only; mock-test pack written in session; published at ₹149 (86 lessons, large) once every lesson has its video and the live checks pass (CB5-00). |

@@ -1,6 +1,6 @@
 # Test report: CB16 "Generative AI on AWS: Amazon Bedrock in Practice"
 
-Course: `generative-ai-on-aws-bedrock`. Content: wm-content PR #32. Plan: BLUEPRINT v59, tracker CB16-00..10.
+Course: `generative-ai-on-aws-bedrock`. Content: wm-content PR #32. Plan: BLUEPRINT v60, tracker CB16-00..10.
 I wrote it in this session in the generator's formats. The paid Curriculum and `mock` workflows and the API key were
 not used.
 
