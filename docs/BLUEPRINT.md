@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 68** · 23 Dec 2026
+**Version 69** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -2184,6 +2184,25 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 - Docs: `mock-tests.md`, learner and admin guides, CHANGELOG. Tests: backend DB tests for the sale rule; Playwright
   screenshots of the pack page, the course card and admin on desktop and phone; report
   `docs/testing/mt-pack-purchase.md`; independent review.
+
+### Marketing: WhatsApp Status video for Premium (`MV-xx`) · improved before building (v69)
+
+Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before building:
+- **Formats:** 1080×1920 H.264 + AAC MP4, 30 s or less (one Status clip), a 15 s cut and a 1080×1920 poster PNG.
+- **Rendered in the session's container, no paid services:** HTML scenes in the site's brand (dark `#0b1120`,
+  amber `#fbbf24`/`#f5a800`, Geist from `frontend/public/fonts/og`, the cloud icon + "WebMagic / Informatica"
+  wordmark), captured frame by frame with Playwright's Chromium and encoded with ffmpeg. No Anthropic API or paid TTS
+  without the owner's yes and a stated cost.
+- **Captions carry the story** (most people watch muted); the key message in the first 2 s; text kept inside a safe
+  area (top 14 % and bottom 16 % kept free of key text, where WhatsApp draws its own bars).
+- **Every claim checked live on the day** (API `/api/catalog/courses`, `/api/mock-tests`, `/premium`, `/pricing`):
+  38 courses all in Premium, 26 certification mock-test packs, ₹499/month auto-pay or ₹2,999 for a year. No
+  testimonials, learner counts, ratings or discounts (the footer's "10K+ / 4.8 / 50+" are not used: not checked).
+  No vendor logos; exam codes as plain text only.
+- **Only what's sold now** (rule 10): courses, labs, mock tests, Premium Career tools. No live classes or events.
+- **Concepts first:** 2–3 hook + storyboard options go to the owner; render only the one picked.
+- **Check before handing over:** stills of every scene for typos, clipping and safe margins; ffprobe for size,
+  codec and length. Files go in `docs/marketing/whatsapp-status/` with a caption note. Nothing is posted.
 
 ## 3. Decisions agreed
 

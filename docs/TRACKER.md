@@ -61,6 +61,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-46 | **WhatsApp Status video: pick a concept** (MV-00): A, B or C, plus music/voice-over and Hindi captions. Asked in the video session | Chat |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
@@ -198,6 +199,17 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-44 | done | Decision (owner, 22 Dec): no video names a course | Decision | You |
 | P10-45 | done | Owner (22 Dec): lesson videos show **real product logos** (official files only, never drawn): logo library + manifest in the renderer, auto-matching on title cards, bullets and diagram nodes, `icon` field / `[icon:key]`, writers' guide, notes to CB4–CB13. 430 official logos; renderer #86, wm-content #24, wm-lms #254 and this PR; report `docs/testing/p10-45-product-logos.md` | Renderer + content | Claude |
 | P10-46 | done | Decision (owner, 22 Dec): real product logos only, never drawn or AI-made | Decision | You |
+
+## Marketing: WhatsApp Status video for Premium (owner, 23 Dec)
+
+Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| MV-00 | blocked | Pick a concept (A/B/C), voice-over/music, and Hindi caption yes/no (Y-46) | Decision | You |
+| MV-01 | in_progress | Check every claim live (courses, mock tests, prices) and take phone screenshots of the live site | Marketing | Claude |
+| MV-02 | todo | Render the 30 s video, the 15 s cut and the poster in the brand; check stills of every scene | Marketing | Claude |
+| MV-03 | todo | Hand over: files in `docs/marketing/whatsapp-status/` and suggested Status captions; owner posts it | Marketing | Claude |
 
 ## Website review fixes (owner, 23 Dec)
 
