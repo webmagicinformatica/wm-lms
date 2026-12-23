@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 55** · 23 Dec 2026
+**Version 56** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,7 +859,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (`azure-ai-apps-and-agents-developer-ai-103-exam-prep`) · improved before building (v55)
+### Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (`azure-ai-apps-and-agents-developer-ai-103-exam-prep`) · improved before building (v56)
 
 Owner (23 Dec, wave 5: "Work on new course 5 more"): build CB19 end to end in its own session, written in-session (no
 API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker: "Course build: Microsoft Azure AI
@@ -894,6 +894,44 @@ CB17 (AIP-C01, v51).
   - **Mock tests:** a new pack `azure-ai-apps-and-agents-developer-ai-103` (2 × 50, 14/16/7/7/6 by the domain
     midpoints), written in-session, independent accuracy review, course linked.
   - **Every video names no course** (P10-41/42), English only. **Price:** ₹149 (over 50 lessons).
+
+### Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep (`aws-certified-developer-associate`) · improved before building (v55)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 24 of `docs/curriculum-resume.md` end to end in its own
+session, written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker:
+"Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep" (CB23-xx); brief `briefs/cb23.md`. The models
+are CB5 (SCS-C03) and CB17 (AIP-C01).
+
+- **What was planned before:** "existing, content replaced". The live course is Coming soon with 27 old placeholder
+  lessons (no videos), 9 quizzes and 5 labs written for DVA-C02, at ₹3000. Learner records (23 Dec): 179 active
+  enrolments (178 manual, 1 free), no paid order, and no progress or other learner record on any lesson, quiz or lab.
+  No mock pack or certification exists for this exam.
+- **Exam research (23 Dec):** the official DVA-C03 guide and certification page: Development with AWS Services 30%,
+  Security 26%, Testing and Deployment 22%, Troubleshooting and Optimization 22%; 65 questions (50 scored), 130
+  minutes, pass 720, US$150, valid 3 years. DVA-C03 replaced DVA-C02 on 1 Dec 2026 and adds a Security task on AI
+  services (access, private connectivity, input/output filtering, agent security, sensitive logs) and AI-tool skills
+  in every domain (Kiro and Amazon Bedrock are in scope), presigned URLs, container images and container deployments.
+- **Improved:**
+  - **Teach the current state:** Kiro for AI-assisted development (Amazon Q Developer IDE plugins end of support
+    30 Apr 2027); OpenTelemetry and ADOT for tracing (X-Ray SDKs and daemon end of support 25 Feb 2027; the X-Ray
+    service keeps working); Copilot CLI ended 12 Jun 2026 (the guide still names "Copilot environments"; ECS Express
+    Mode is the path); CodeCommit generally available again; S3 Select closed to new customers.
+  - **One shared AWS developer library, split with the other AWS Associate courses:** 47 new shared lessons
+    `aws-dev.01–.47` (SDKs, Lambda, API Gateway, messaging and streams, DynamoDB, S3, caching, authorizers, presigned
+    URLs, encryption in code, certificates, AI security and AI-assisted development, packaging, configuration, SAM,
+    CDK, testing, CloudFormation, the Code services, containers, Beanstalk and Amplify, logging, metrics, tracing,
+    troubleshooting, optimisation) written course-neutral so CB21 (SAA-C03) and CB22 (SOA-C03) reuse them; CB21 takes
+    `aws-compute/storage/vpc/db.*`, CB22 `aws-ops.03+`.
+  - **13 sections, 71 lessons:** 19 reused (core-exam, aws-iam.03, aws-security.04, aws-ai.04/.05/.09/.10/.19,
+    core-ai-risk.02, core-cicd.05, Security Specialty .04/.05/.44/.57/.58), 52 new. 12 labs in the learner's own AWS
+    account in us-east-1 with CloudShell and the SAM CLI (free tiers or cents; never NAT gateways, databases, EKS or
+    provisioned concurrency), 13 quizzes.
+  - **Mock tests:** a new pack (2 × 65 by the domain weights) and certification, course linked; written in-session,
+    independent accuracy review.
+  - **Replace safely:** the import replaces the 27 old lessons only after the parent's OK (no learner records point at
+    them; the 179 enrolments keep the course).
+  - **Every video names no course** (P10-41/42), English only; product logos only from the renderer's `assets/logos/`.
+  - **Price:** ₹149 (over 50 lessons), published once every lesson has its video and the live checks pass.
 
 ### Course build: Google Cloud Generative AI Leader Exam Prep (`google-cloud-generative-ai-leader-exam-prep`) · improved before building (v54)
 

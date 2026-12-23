@@ -79,7 +79,11 @@ AI Automation With n8n: no "free" about the course itself, except AWS Foundation
 Everything else is "Free preview" badges, "Take the free readiness check" (mock tests), or other companies' free tiers and
 accounts. No horizontal scroll and no console errors on either device. Screenshots: `screenshots/free-previews/after-*`.
 
-### Still to run (needs the parent or owner: `--apply` is refused in this session)
+### Last run (23 Dec, from the parent session)
 
-- After this PR deploys: `remove_free_wording aws-foundation kubernetes-essentials-cka-ckad aws-cloud-practitioner-clf-c02-prep
-  azure-fundamentals-az-900-prep terraform-associate-004-prep` dry run, then the same with `--apply`.
+- `remove_free_wording aws-foundation kubernetes-essentials-cka-ckad aws-cloud-practitioner-clf-c02-prep
+  azure-fundamentals-az-900-prep terraform-associate-004-prep`: dry run 51306498475 (15 changes), applied in run
+  51306693069 (15 saved).
+- Checked on the live API afterwards: none of the five courses calls itself free in its title, description, SEO title
+  and description or page lists. The "free" left is the mock tests' free readiness check and a free AWS, Azure or
+  cloud-sandbox account. **FP is complete.**
