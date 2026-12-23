@@ -2,6 +2,23 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep, CB19, wm-content #46, #319)
+
+- New course **Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep**, ₹149: 13 sections and 87 video
+  lessons (about 6 hr 59 min), following the five domains of Microsoft's AI-103 study guide (AI-103 replaced
+  AI-102).
+  - Planning and managing Microsoft Foundry: projects, model deployments, keyless access with managed
+    identities and Entra roles, guardrails, monitoring and evaluation.
+  - Generative AI and agents: Foundry Agent Service and its tools, Foundry IQ knowledge with Azure AI Search, the
+    agent object model and publishing to Microsoft 365 Copilot and Teams, and Microsoft Agent Framework.
+  - Computer vision, text analysis and speech, and information extraction with Content Understanding.
+  - 17 guided hands-on labs in the learner's own Azure subscription (Foundry portal and Python in Cloud Shell,
+    keyless), each with cost notes and clean-up. 13 quizzes (130 questions).
+  - 29 lessons are shared with other Azure, AI and GitHub courses. No video names a course.
+- New AI-103 mock tests **Practice Exam 1** and **Practice Exam 2**: 50 questions each, weighted by domain like the
+  real exam, for the new certification "Microsoft Certified: Azure AI Apps and Agents Developer Associate", which
+  is linked from the course page (#319).
+- Testing report: `docs/testing/cb19-azure-ai-103.md`.
 ## 23 Dec 2026 (AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep, CB21, wm-content #47)
 
 - **AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep** is rebuilt for exam guide v1.1 and published
