@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AI Automation With n8n (No Code), CB12, wm-content #21)
+
+- New course **AI Automation With n8n (No Code)**, ₹129 or with Premium: 10 sections and 47 lessons for people who don't write code.
+  It covers how n8n workflows, triggers and data work, connecting email, Google Sheets, Slack, Telegram and web APIs,
+  and adding AI: sorting and extracting, summaries and replies, AI agents with tools and memory, answers from your
+  own documents (RAG), MCP, human approval, guardrails, error handling, evaluations, costs and running n8n safely.
+- 22 hands-on labs in your own n8n, at no cost: self-hosted in Docker or on the n8n Cloud free trial. Together they
+  build one AI request desk, and they show how to keep API keys out of shared workflows. There are also 10 section
+  quizzes (100 questions).
+- Up to date with n8n 3.x: removed legacy nodes, autosave and Publish, Agents (Preview), the Guardrails node, human
+  review for tools, MCP, evaluations and data tables.
+
 ## 23 Dec 2026 (Cloud and DevOps Interview Prep, CB6, wm-content #23)
 
 - New course **Cloud and DevOps Interview Prep: Resume, Projects and Interviews**, live at ₹129. It has 10 sections
