@@ -9,8 +9,36 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   show employers, certification, Premium).
 - The courses are grouped in a clearer order: **Optional: new to AI** (AI for Beginners) → **Build AI products**
   (AI Builder) → **Deploy them anywhere** (Docker, AWS Foundation, Google Cloud Agentic Architect) → **Work with
-  customers** (coming soon).
+  customers** (Working With Customers: The FDE's Playbook).
 - New admin script `update_learning_path` sets a path's page text and order from a file (dry run first).
+
+## 23 Dec 2026 (Azure AI Fundamentals (AI-901) Exam Prep, CB18, wm-content #33, #285)
+
+- New course **Azure AI Fundamentals (AI-901) Exam Prep**, published at ₹149. It replaces the Coming-soon shell with
+  content for the current AI-901 exam (skills measured as of 15 Apr 2026, which replaced AI-900 in 2026).
+- 11 sections with 57 video lessons:
+  - AI concepts: generative models, tokens, choosing and configuring a model, AI workloads and responsible AI.
+  - Microsoft Foundry hands-on: prompts and the Foundry SDK in Python, agents with tools and knowledge, Azure Language,
+    Azure Speech and Voice Live, multimodal and image generation models, and Content Understanding for documents,
+    images, audio and video.
+  - Exam strategy.
+- 13 guided labs in the learner's own Azure subscription (Foundry portal and Python in Cloud Shell, each with a cost
+  note and clean-up), and 11 quizzes with 110 questions.
+- The AI-901 mock tests were rewritten for the current skills: two practice exams of 45 questions, by domain weight.
+  The course is linked to the certification.
+- Report: `docs/testing/cb18-azure-ai-901.md`.
+
+## 23 Dec 2026 (Working With Customers: The Forward Deployed Engineer's Playbook, CB15, wm-content #34)
+
+- New course **Working With Customers: The Forward Deployed Engineer's Playbook**: 10 sections and 44 video lessons
+  on the customer half of the Forward Deployed Engineer job: discovery calls and problem statements, scoping a pilot
+  with baselines, success metrics and kill criteria, working in a customer's environment (access, data handling,
+  security reviews), integrating with customer systems (APIs, webhooks, OAuth, SQL, tools and MCP with least
+  privilege), evaluations on the customer's own examples, debugging and incident communication, demos, executive
+  updates, the business case and readout, handover and the product feedback loop, then a capstone and FDE interview
+  practice. 10 section quizzes (100 questions) and 15 practical labs that run one fictional engagement from first call
+  to handover, including a SQL lab on a sample database. 12 lessons are shared with the library. Live at ₹129, with
+  the launch email sent to its waitlist.
 
 ## 23 Dec 2026 (Pricing page and Premium wording, SR-01..02, PR #260)
 

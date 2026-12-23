@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 212 | 9 | 12 | 26 |
+| 214 | 8 | 12 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -61,7 +61,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
-| Y-44 | **Keep writing the "Working With Customers" Playbook course or stop it?** You said you're not sure it helps the FDE path; another session (CB15) had already started writing it on 23 Dec from the brief. Continue (the path keeps it as the last step, "Work with customers") or stop CB15 and take the course out of the path | Chat |
 | Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
 | Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
@@ -225,7 +224,8 @@ Plan: BLUEPRINT v47.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | RZ-01 | done (#301) | Cause and fix: shorter timeouts, idle connections replaced, `create_order` retried on timeouts/connection errors only with a receipt lookup (no second order), off the event loop; 503 "Payment service is slow, please try again." shown by the course, Premium and mock-test checkout buttons | Full stack | Claude |
-| RZ-02 | in_progress | Read-only `payment_reconcile_check` admin script; run it on the live site and report counts (nobody's enrolment changed without the owner) | Ops | Claude |
+| RZ-02 | done (#301, run 51330055647) | Read-only `payment_reconcile_check` admin script, run on the live site (30 days): 21 captured payments, 18 matched, 0 paid orders without enrolment, 0 left by the timeouts; **3 payments on 19 Dec captured at Razorpay with the site order not PAID** (not from the timeouts) | Ops | Claude |
+| RZ-04 | done | Decision (owner, 23 Dec): **"Don't do anything"** about the 3 payments of 19 Dec that Razorpay captured but the site never marked paid: no investigation, no enrolment, no refund | Decision | You |
 | RZ-03 | done (#301) | Unit tests (mocked timeouts), typecheck, lint, report, review, docs (HANDOFF, guides, admin-scripts, CHANGELOG) | QA + Docs | Claude |
 
 ## Free previews and "free" wording (owner, 23 Dec)
@@ -249,7 +249,7 @@ Owner: "review the FDE learning path" (`/learning-paths/forward-deployed-enginee
 |---|---|---|---|---|
 | REV-FDE-01 | done (#257) | Review of the path: role fit vs 25 real FDE job ads, each course (status, counts, videos, sample quality, video course names, price), the path page (desktop + iPhone 13, links, SEO), 12 ranked recommendations and decisions D1–D6. Report `reviews/2026-12-22-fde-learning-path.md` | Review | Claude |
 | REV-FDE-02 | done (#257) | Path page fixes (every path): "N learners in these courses" instead of "students enrolled" (the count is learners of the path's courses), phone price tile "course N" instead of "price", sign-in `next` straight to `/learning-paths/<slug>` | Frontend | Claude |
-| REV-FDE-03 | done | Owner decisions (23 Dec, in chat): **yes** to filling the path page (outcomes, audience, prerequisites, FAQs), changing the course order, fixing the GCP course's lab guides before they are recorded, and removing "free" from paid courses (already done by FP-02, #290/#293). /pricing was already fixed by SR-01 (#260). **The Playbook course (D1): the owner does not see how it helps the path** ("not sure by doing this playbook thing how will it help"); CB15 had already started writing it from the 23 Dec brief, so whether to continue or stop CB15 is asked again (Y-44). D3 and D6 not answered | Decision | You |
+| REV-FDE-03 | done | Owner decisions (23 Dec, in chat): **yes** to filling the path page (outcomes, audience, prerequisites, FAQs), changing the course order, fixing the GCP course's lab guides before they are recorded, and removing "free" from paid courses (already done by FP-02, #290/#293). /pricing was already fixed by SR-01 (#260). **The Playbook course (D1): the owner does not see how it helps the path** ("not sure by doing this playbook thing how will it help"); CB15 had already started writing it from the 23 Dec brief, and CB15 published it at ₹129 the same day (wm-content #34); it stays in the path as the last step. D3 and D6 not answered | Decision | You |
 | REV-FDE-04 | in_progress | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` (retired 20 Oct 2026) → `gemini-3.8-flash`, which is offered only at `global`/`us`/`eu`, so model calls move to `global` while Cloud Run, BigQuery and Model Armor stay in `us-central1`; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
 | REV-FDE-05 | done (#312) | Path page filled and reordered: admin script `update_learning_path` (data file `scripts/data/learning_paths/forward-deployed-engineer.json`: outcomes, audience, prerequisites, 6 FAQs, course order with stage labels: Optional: new to AI → Build AI products → Deploy them anywhere (Docker, AWS, GCP Agentic Architect) → Work with customers (Playbook)); dry run then `--apply` through "Run a course setup script" | Content + backend | Claude |
 
@@ -350,12 +350,12 @@ own session (brief `briefs/cb18.md`). **Written in the session, no API key** (ow
 | CB18-02 | done | Plan (BLUEPRINT v52): 11 sections, 57 lessons (18 reused, 16 new shared `az-ai.01–16`, 23 course-only), 13 labs (Foundry portal and Python in Cloud Shell), 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`. Live course: Coming-soon shell with no lessons | Planning | Claude |
 | CB18-03 | done (wm-content #33) | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts; `tools/ingest_answers.py` | Content | Claude |
 | CB18-04 | done (wm-content #33) | Validate, `check`, two independent reviews (split by sections); fix every finding: validate 0/0, check 0, review 1 found 9 and review 2 found 7, all fixed | Quality | Claude |
-| CB18-05 | in_progress | Import (dry run on the PR, then merge): Coming soon; check the live shell for learner records first | Content | Claude |
-| CB18-06 | todo | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
-| CB18-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked for `course_title`, opening and end stills of reused videos | Quality | Claude |
-| CB18-08 | in_progress | Mock-test pack AI-901: rewrite the live pack `azure-ai-fundamentals-ai-901` (2 × 45, written before the 15 Apr 2026 skills) in place by position, by the current domain weights, in-session; independent accuracy review; course linked; `import_mock_tests` | Content | Claude |
-| CB18-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb18-azure-ai-901.md`; CHANGELOG | Quality | Claude |
-| CB18-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB18-05 | done (wm-content #33) | Import (dry run on the PR, then merge): Coming soon; check the live shell for learner records first | Content | Claude |
+| CB18-06 | done (renderer #96, run 51305812887) | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB18-07 | done (#313) | Every video names no course (P10-41/42): reused lessons' jobs checked for `course_title`, opening and end stills of reused videos | Quality | Claude |
+| CB18-08 | done (#285) | Mock-test pack AI-901: rewrite the live pack `azure-ai-fundamentals-ai-901` (2 × 45, written before the 15 Apr 2026 skills) in place by position, by the current domain weights, in-session; independent accuracy review; course linked; `import_mock_tests` | Content | Claude |
+| CB18-09 | done (#313) | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb18-azure-ai-901.md`; CHANGELOG | Quality | Claude |
+| CB18-10 | done (₹149, #313) | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
 ## Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (owner, 23 Dec)
 
@@ -425,12 +425,12 @@ key. Not an exam course: no mock-test pack. Content lives in `wm-content`; this 
 | CB15-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons; labs are realistic document exercises, not cloud labs; render by hand; publish by size once every lesson has its video (44 lessons: ₹129). Answers the FDE review's D1 (build it) and D3 option A (integrations and SQL inside this course) | Decision | You |
 | CB15-01 | done | Research: the FDE review's 25 job ads and explainers; data-protection state (DPDP Rules Nov 2025, phased); live course checked 23 Dec: Coming-soon shell, 0 sections, 0 enrolments | Planning | Claude |
 | CB15-02 | done | Plan (BLUEPRINT v49): 10 sections, 44 lessons (12 reused, 32 course-only), 15 document labs on one fictional engagement (SQL lab on a synthetic SQLite database), capstone, 10 quizzes; outline script `generator/inputs/outlines/working-with-customers-fde-playbook.py` (wm-content branch `claude/cb15-fde-playbook`); free dry run: 57 items (about US$13 with the API; not used) | Planning | Claude |
-| CB15-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats with subagents (2 at a time), saved through `tools/ingest_answers.py` | Content | Claude |
-| CB15-04 | todo | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
-| CB15-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
-| CB15-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs checked for `course_title` (P10-41/42) | Content | Claude |
-| CB15-07 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), stills of reused videos, report `testing/cb15-fde-playbook.md`, CHANGELOG | Quality | Claude |
-| CB15-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB15-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats with subagents (2 at a time), saved through `tools/ingest_answers.py`: 32 lessons, 15 labs (the SQL lab's script and queries run, model answer matches), 10 quizzes (100 questions). wm-content #34 | Content | Claude |
+| CB15-04 | done | Validate 0/0, `check` 0, unit tests pass; two independent reviews (sections 1–5, 6–10): no invented facts; every finding fixed (redaction step in the data flow, draft-only tool needs no approval, lab model-answer scoring, readout and business-case scope, dates, quiz option lengths, wording). wm-content #34 | Quality | Claude |
+| CB15-05 | done | Import (dry run on the PR, then merge): Coming soon. wm-content #34: 32 lessons new, 12 shared, 15 labs, 10 quizzes, 100 questions, 10 sections; live catalogue shows 44 lessons, still Coming soon | Content | Claude |
+| CB15-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs checked for `course_title` (P10-41/42). Renderer #95, 32 claimed, 44 of 44 videos | Content | Claude |
+| CB15-07 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), stills of reused videos, report `testing/cb15-fde-playbook.md`, CHANGELOG | Quality | Claude |
+| CB15-08 | done | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`); live, launch email sent | Publishing | Claude |
 
 ## Course build: Linux Foundation Certified System Administrator (LFCS) Exam Prep (owner, 22 Dec)
 

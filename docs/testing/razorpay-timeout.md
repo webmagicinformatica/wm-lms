@@ -81,4 +81,20 @@ and classrooms are switched off; the live buy buttons (course, Premium, mock tes
 
 ## Live check
 
-Run after the #301 deploy (Actions → Run a course setup script → `payment_reconcile_check`); counts added in a follow-up PR.
+23 Dec, after the #301 deploy (deploy run 51328848013): `payment_reconcile_check 30` (run 51330055647), 23 Nov to
+23 Dec:
+
+| Check | Result |
+|---|---|
+| Razorpay captured payments | 21 |
+| Matched to a PAID order on the site | 18 |
+| Premium auto-pay charges | 0 |
+| **Paid at Razorpay, order not PAID on the site** | **3, all on 19 Dec 2026** |
+| Paid course orders with no enrolment | 0 |
+| Razorpay rows CAPTURED whose order isn't PAID | 0 |
+| Cart checkouts that never got a Razorpay order | 0 |
+
+The 3 are **not** caused by the ReadTimeouts. Each has a Razorpay order the site created and sent to the browser,
+so order creation worked; the payment was then captured, but neither the browser's verify call nor the webhook
+marked the order PAID. Owner's decision (23 Dec, RZ-04): "Don't do anything": no investigation, enrolment or
+refund.

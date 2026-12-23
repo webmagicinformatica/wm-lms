@@ -17,7 +17,7 @@
     },
     {
       "question": "Do I need to take the courses in order?",
-      "answer": "Mostly, yes. AI for Beginners is optional: skip it if you already use AI tools and write code. AI Builder is the core of the track. Docker and AWS Foundation can be taken in either order. The Google Cloud Agentic Architect course builds on AI Builder and Docker. Working With Customers, the last course, is coming soon."
+      "answer": "Mostly, yes. AI for Beginners is optional: skip it if you already use AI tools and write code. AI Builder is the core of the track. Docker and AWS Foundation can be taken in either order. The Google Cloud Agentic Architect course builds on AI Builder and Docker. Working With Customers comes last: it covers the customer side of the job, from discovery and scoping to demos and handover."
     },
     {
       "question": "Is this track for beginners?",
@@ -25,7 +25,7 @@
     },
     {
       "question": "What will I be able to show employers?",
-      "answer": "AI Builder, Docker: Zero to Pro, AWS Foundation and the Google Cloud Agentic Architect course each build a project you can show: a RAG document assistant with citations and evaluations, a full app containerised and shipped with Docker, an online shop deployed on AWS, and a support-desk agent deployed on Google Cloud with guardrails. They show that you can build, deploy, measure and secure an AI system. Interviews for these roles also look for experience working with customers and integrating with their systems."
+      "answer": "AI Builder, Docker: Zero to Pro, AWS Foundation and the Google Cloud Agentic Architect course each build a project you can show: a RAG document assistant with citations and evaluations, a full app containerised and shipped with Docker, an online shop deployed on AWS, and a support-desk agent deployed on Google Cloud with guardrails. They show that you can build, deploy, measure and secure an AI system. Working With Customers adds the customer side: a scope document, a SQL lab and a capstone engagement from first call to handover."
     },
     {
       "question": "Does this track include a certification?",
