@@ -292,6 +292,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Kubernetes: Zero to Pro (owner, 23 Dec)
+
+`kubernetes-for-beginners`, row 37 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 7,
+its own session (brief `docs/briefs/cb31.md`; plan BLUEPRINT v73). Written in the session, no API key. Not an exam
+course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB31-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; shared `k8s-core.*` lessons for wave 7; render by hand; publish by size once every lesson has its video. Learners: 173 enrolments, one ₹0 order, no progress (run 51433571181) → replace, everyone keeps access | Decision | You |
+| CB31-01 | done | Research 23 Dec: Kubernetes v1.38 (and 1.35–1.37) releases, deprecations and removals, Ingress NGINX retirement, Gateway API v1.6, kind v0.33, Helm 4; shared registry `k8s-core.01`-`.34` (wm-content #73) | Planning | Claude |
+| CB31-02 | done | Plan (BLUEPRINT v73): 10 sections, 45 lessons, 18 kind labs in a Codespace, 10 quizzes; outline script `generator/inputs/outlines/kubernetes-for-beginners.py` | Planning | Claude |
+| CB31-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB31-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding. Done in wm-content #76: 4 lab blockers and about 20 smaller findings fixed; check 0, validate 0/0, tests OK | Quality | Claude |
+| CB31-05 | done | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 173. wm-content #76 merged; replace removed the 32 old lessons with a Blob backup first; 45 lessons, 10 quizzes, 18 labs; enrolments 173 (172 manual, 1 free) | Content | Claude |
+| CB31-06 | in_progress | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
+| CB31-07 | in_progress | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
+| CB31-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb31-k8s-zero-to-pro.md`, CHANGELOG | Quality | Claude |
+| CB31-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: CKS: Certified Kubernetes Security Specialist Exam Prep (owner, 23 Dec)
 
 `cks-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb35.md`).
