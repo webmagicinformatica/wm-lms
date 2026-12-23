@@ -804,6 +804,12 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   `generator/inputs/mock-tests/<course-slug>.json`: live calls per section and exam, each finished part saved under
   `mock-tests/parts/` (a re-run never pays for it twice), checks, link checks, `mock-tests/<cert-slug>.json`. Copy
   it to `backend/app/scripts/data/mock_tests/` after an independent review and run `import_mock_tests`.
+- **Writing a course without the API** (CB7, 23 Dec; owner: "use Claude Code usage"): run the generator's free dry
+  run (`content <slug> --dry-run --batch`, and `mock --dry-run`) for the prompts in `courses/<slug>/_dry-run/`, write each
+  answer in a Claude Code session in the prompt's JSON or Markdown format to `courses/<slug>/_answers/` (git-ignored:
+  `lesson_<key>.json`, `quiz_NN.json`, `lab_NN-K.md`), then `python3 tools/ingest_answers.py <slug> [items] [--force]`
+  runs the same checks and save path as the content stage, with no API client (`--check-only` to check; `--mock` saves
+  the mock parts and, once all exist, assembles the pack and its report). First used for Prometheus PCA (wm-content #31).
 - **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.
