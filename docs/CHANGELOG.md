@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep, CB22, wm-content #41, #320)
+
+- New **AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep**, published at ₹149. It replaces the old
+  Coming-soon SysOps course: 13 sections, 74 video lessons, 17 hands-on labs in your own AWS account and 13 quizzes,
+  following the five domains of the current SOA-C03 guide (monitoring and remediation, reliability, deployment and
+  automation, security, networking).
+- Current to December 2026: CloudWatch Database Insights, AWS DevOps Agent and Kiro, S3 Files, Terraform and the CDK,
+  the new CloudFront wizard, and EBS volumes that can change four times a day.
+- New **SOA-C03 practice tests**: two timed 65-question exams weighted like the real one, every answer explained with
+  AWS documentation links, plus the free readiness check.
+- Everyone already enrolled (181 learners) keeps access to the new course at no charge.
+- 20 new shared AWS operations lessons (CloudWatch, EventBridge, Systems Manager, AWS Backup, CloudFormation, VPC,
+  Route 53, CloudFront, flow logs) are ready for the other AWS courses to reuse.
+
 ## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
 
 - New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),

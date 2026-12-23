@@ -67,7 +67,9 @@ Linked to the course.
 - Renderer PR #103 (content-sync) merged with 55 jobs, all with `course_title: ""`; the slug is last in
   `jobs/order.txt`.
 - `claim_video_lessons` (run 51342615528) claimed the 55 lessons for 7 days.
-- `daily` runs dispatched by hand only when none was pending behind a running one.
+- `daily` runs were started by hand only when none was pending behind a running one; every time this session checked,
+  one was already waiting, so the queue's own runs rendered the 55 lessons (finished by 16:29 UTC).
+- `course_learner_records` at 17:09 UTC: lesson videos `{'S3': 74}`: every lesson has its video.
 
 ## Every video names no course (P10-41/42)
 
@@ -91,4 +93,23 @@ subtitle. End cards say "Thanks for learning with us" with "See you in the next 
 | Mock pack `/mock-tests/aws-cloudops-engineer-associate` | Desktop 1440 | 200 | none | 0 | 2 full exams, 130 questions, 130 min, 72% |
 | Mock pack | iPhone 13 | 200 | none | 0 | Same |
 
-Screenshots: `screenshots/cb22-course-{desktop,iphone13}.png`, `screenshots/cb22-pack-{desktop,iphone13}.png`.
+| Course page (published) | Desktop 1440 | 200 | none | 0 | No Coming soon; ₹149 (₹199 is the linked mock test) |
+| Course page (published) | iPhone 13 | 200 | none | 0 | Same |
+| Lesson 1 (free preview) | Desktop 1440 | 200 | none | 0 | Video player 4:38 with chapters, CC, Overview |
+| Lesson 1 (free preview) | iPhone 13 | 200 | none | 0 | Same |
+| Lab 01-1 (free preview) | Desktop 1440 | 200 | none | 0 | Guide renders (a first try during a site deploy at 17:18 returned 502; the retry after the deploy was clean) |
+| Lab 01-1 (free preview) | iPhone 13 | 200 | none | 0 | Same |
+
+Screenshots: `screenshots/cb22-course-{desktop,iphone13}.png` (Coming soon), `screenshots/cb22-pack-{desktop,iphone13}.png`,
+`screenshots/cb22-{course,lesson,lab}-live-{desktop,iphone13}.png`.
+
+## Publishing
+
+`set_course_price_and_publish aws-certified-sysops-administrator 149 publish`:
+
+| Run | Mode | Result |
+|---|---|---|
+| 51390907849 | dry run | price 8000.00 -> 149 INR; COMING_SOON -> PUBLISHED; nothing saved |
+| 51391050524 | `--apply` | saved; 0 launch announcements sent |
+
+Price ₹149: the course has 74 lessons (over ~50). The 181 enrolled learners keep their access to the new course.
