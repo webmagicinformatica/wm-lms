@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 62** · 23 Dec 2026
+**Version 63** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,45 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Azure Fundamentals (AZ-900) Exam Prep (`microsoft-azure-fundamentals`) · improved before building (v63)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): rebuild the existing Coming-soon AZ-900 course end to end,
+refresh the existing AZ-900 mock pack in place, retire the short duplicate `azure-fundamentals-az-900-prep`, render by
+hand and publish once every lesson has its video; written in this session, no API key (decision of 22 Dec). Tracker:
+"Course build: Azure Fundamentals (AZ-900) Exam Prep" (CB30-xx). Brief `docs/briefs/cb30.md`. Models: CB18 (v52) and
+CB21 (v57).
+
+- **What is live:** Coming soon at ₹8,000, 8 sections, 55 old lessons (no videos), 11 quizzes, 4 labs; 305 active
+  enrolments (302 manual, 3 from ₹0 free orders); 2 lesson-progress rows (2 learners, 1 lesson) and 1 bookmark
+  (`course_learner_records`, 23 Dec). No money was taken, but the progress rows mean the replace waits for the
+  parent's answer (CB30-01a). The short prep course has 16 lessons and no learners or orders. The mock pack
+  `azure-fundamentals-az-900` (P2-43, #123) has 2 × 45 questions written on 30 Nov.
+- **Exam research (23 Dec):** the study guide (skills measured as of 20 July 2026) and the certification page,
+  transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: still AZ-900; a minor update (compute and
+  networking, managing and deploying, monitoring); Describe cloud concepts 25-30%, Azure architecture and services
+  35-40%, Azure management and governance 30-35%; 45 minutes, pass 700, price by country (US$99 in the US). Current
+  state taught: Microsoft Entra ID and Entra External ID, Defender for Cloud, Purview; **Azure Blueprints is retiring**
+  (final 31 Jan 2027, replaced by template specs and deployment stacks) and the old course's Blueprints and TCO
+  calculator lessons are dropped.
+- **Improved:**
+  - **One section per skills group of the guide** (13 sections): start here; cloud computing; benefits and service
+    types; regions, zones and hierarchy; compute and app hosting; networking; storage and migration; identity, access
+    and security; cost; governance; managing and deploying; monitoring; final review. Every lesson is tagged with its
+    domain, and every bullet of the guide has a lesson that teaches it.
+  - **53 lessons:** 5 reused (`core-exam.01/.02/.04/.06/.07`), **33 new shared Azure fundamentals lessons**
+    (`az-core.01-.33`) written course-neutral for CB26 (AZ-104), CB27 (AZ-305) and CB28 (AZ-400), registered in
+    wm-content `generator/inputs/azure-shared.md` (#48), and 15 course-only lessons (cloud concepts, VM resources,
+    migration tools, cost factors, the pricing calculator, the exam and the final review). Large course: **₹149** by
+    the owner's size band.
+  - **10 labs that cost nothing or cents** in the learner's own Azure account (portal, and Cloud Shell for the CLI
+    labs), each with a cost note and clean-up: budget and resource group, the hierarchy, a B1s Linux VM (deleted),
+    two peered VNets, a storage account with tiers and AzCopy, RBAC with Check access, the pricing calculator and
+    tags, Allowed locations policy and a delete lock, a Bicep deployment, Advisor and a Service Health alert.
+  - **Mock pack refreshed in place** (no duplicate): every question checked against the July 2026 guide and current
+    names, reviewed independently, re-imported with `import_mock_tests`, linked to this course.
+  - **The short course is retired** (owner: "Rebuild main one, retire short one"): hidden from the catalog, its URL
+    redirected permanently to this course, its certification and mock links moved here, and anyone enrolled in it
+    enrolled here at no charge (no enrolment removed).
 ### Course build: AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep (`aws-solutions-architect-professional-exam-prep`) · improved before building (v62)
 
 Owner (23 Dec, wave 6: "Add more course like start work"): build CB24 end to end, written in this session (no API
