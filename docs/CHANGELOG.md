@@ -2,6 +2,26 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
+
+- **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
+  2026). It replaces the old 27-lesson course and stays **Coming soon** until every lesson has its video.
+  - All 179 enrolled learners keep access to the new version at no charge (owner decision, BLUEPRINT v60).
+  - The old structure was backed up before the replace.
+- 13 sections with 71 video lessons:
+  - Development with AWS services: SDKs, Lambda, API Gateway, messaging, streaming, DynamoDB, S3 and caching.
+  - AI services and Kiro.
+  - Security: IAM, Cognito, KMS, secrets, sensitive data and securing AI services.
+  - Packaging, SAM, CDK, testing and CI/CD.
+  - Logging, metrics, tracing, troubleshooting and optimisation.
+  - Two final reviews.
+- 47 new shared `aws-dev` lessons can be reused by the other AWS associate courses.
+- 12 hands-on labs in the learner's own AWS account, each with a cost note and clean-up.
+- 13 section quizzes (130 questions).
+- New **DVA-C03 mock tests**: two 65-question practice exams weighted by domain (130 minutes, 72 % pass mark). The new
+  AWS Certified Developer – Associate certification page links the course.
+- No video names the course. Test report: `docs/testing/cb23-aws-dva.md`.
+
 ## 23 Dec 2026 (Google Cloud Agentic Architect labs on a current Gemini model, REV-FDE-04, wm-content #43)
 
 - The **Google Cloud Professional Agentic Architect Exam Prep** labs and code examples now use **`gemini-3.8-flash`**
