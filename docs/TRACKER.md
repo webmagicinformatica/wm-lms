@@ -292,6 +292,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Kubernetes: Zero to Pro (owner, 23 Dec)
+
+`kubernetes-for-beginners`, row 37 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 7,
+its own session (brief `docs/briefs/cb31.md`; plan BLUEPRINT v73). Written in the session, no API key. Not an exam
+course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB31-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; shared `k8s-core.*` lessons for wave 7; render by hand; publish by size once every lesson has its video. Learners: 173 enrolments, one ₹0 order, no progress (run 51433571181) → replace, everyone keeps access | Decision | You |
+| CB31-01 | done | Research 23 Dec: Kubernetes v1.38 (and 1.35–1.37) releases, deprecations and removals, Ingress NGINX retirement, Gateway API v1.6, kind v0.33, Helm 4; shared registry `k8s-core.01`-`.34` (wm-content #73) | Planning | Claude |
+| CB31-02 | done | Plan (BLUEPRINT v73): 10 sections, 45 lessons, 18 kind labs in a Codespace, 10 quizzes; outline script `generator/inputs/outlines/kubernetes-for-beginners.py` | Planning | Claude |
+| CB31-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB31-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding. Done in wm-content #76: 4 lab blockers and about 20 smaller findings fixed; check 0, validate 0/0, tests OK | Quality | Claude |
+| CB31-05 | done | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 173. wm-content #76 merged; replace removed the 32 old lessons with a Blob backup first; 45 lessons, 10 quizzes, 18 labs; enrolments 173 (172 manual, 1 free) | Content | Claude |
+| CB31-06 | in_progress | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
+| CB31-07 | in_progress | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
+| CB31-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb31-k8s-zero-to-pro.md`, CHANGELOG | Quality | Claude |
+| CB31-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: CKS: Certified Kubernetes Security Specialist Exam Prep (owner, 23 Dec)
 
 `cks-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb35.md`).
@@ -400,12 +419,13 @@ Content lives in `wm-content`; this repo gets docs, the tracker and the mock-tes
 | CB25-03 | done | Plan (BLUEPRINT v68): 18 sections, 95 lessons (33 new shared `aws-devops.*`, 4 course-only, 58 reused), 15 labs, 18 quizzes; outline script; shared keys registered (wm-content #49) | Planning | Claude |
 | CB25-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` (wm-content #60) | Content | Claude |
 | CB25-05 | done | Validate (0 errors), `check` (0 problems), unit tests OK; two independent reviews (sections 1–9, 10–18), every finding fixed, incl. shared-style outros for 13 reused Security Specialty lessons (wm-content #60) | Quality | Claude |
-| CB25-06 | blocked | Import: wm-content PR #60 dry run green (37 new + 58 shared lessons); my merge was refused by the permission check, PR number sent to the parent to merge (Coming soon) | Content | Claude |
-| CB25-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB25-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB25-09 | in_progress | Mock-test pack DOP-C02 (none exists): 2 × 75 by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification. Written (wm-content `claude/cb32-kcna`), mock checks pass; review: 2 MUST and 13 SHOULD findings (an ambiguous probes question, IPVS wording, repeats across exams, references) all fixed; site validator OK; pack copied to `backend/app/scripts/data/mock_tests/kubernetes-kcna.json` | Content | Claude |
-| CB25-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
-| CB25-11 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB25-06 | done | Import: wm-content #60 (dry run green; merged by the parent after my merge was refused by the permission check); import run 51401068751, Coming soon | Content | Claude |
+| CB25-07 | done | Renderer #112 (37 jobs, `course_title: ""`, slug in `jobs/order.txt`); `claim_video_lessons` 37; queued `daily` runs rendered all 37 (none dispatched by hand: a run was always pending); videos 95/95 | Content | Claude |
+| CB25-08 | done | No video names a course: all 58 reused lessons re-made after the 22 Dec cutoff; stills of start and end in the report. The 13 reused Security Specialty lessons got shared-style outros (wm-content #60, renderer #114) and are claimed for re-render; their `only` re-renders run one at a time after the wave-6 renders (agreed with the parent) | Quality | Claude |
+| CB25-09 | done | Mock pack DOP-C02: 2 × 75 by domain weight, independent accuracy review (no wrong keys, 10 fixes), wm-lms #342, `import_mock_tests` run 51403129651 (new pack, certification fields filled) | Content | Claude |
+| CB25-10 | done | Live checks desktop 1440 and iPhone 13 (course, lesson 1, a lab, pack, certification): 200, 0 console errors, no horizontal scroll; report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
+| CB25-11 | done | Published at ₹149 (`set_course_price_and_publish`, dry run then `--apply`, run 51452504603); launch announcement sent | Publishing | Claude |
+| CB25-12 | todo | Re-render the 13 reused Security Specialty videos with daily `only` runs, one at a time, once the wave-6 renders are done (claims last 7 days; renew with `rerender_video_lessons --apply` if they lapse) | Content | Claude |
 
 ## Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep (owner, 23 Dec)
 
@@ -486,10 +506,10 @@ the mock-test pack.
 | CB26-04 | done | Written in the session (one subagent at a time) and saved through `tools/ingest_answers.py`: 52 new lessons (49 `az-admin` + 3 course-only), 16 lab guides, 18 quizzes; validate 0 errors, `check` 0 problems, 108 unit tests pass (wm-content #65) | Content | Claude |
 | CB26-05 | done | Two independent reviews (sections 1-9, 10-18), ~45 findings all fixed (versioned blob restore, redundancy conversions, VM subscription moves need the VNet, App Service linked-db backup retirement, Node 22, ACR Tasks on free subscriptions, lab clean-up order), then a sweep (≤10 scenes, 660+ spoken words, numbered Try it with clean-up, Exam tips only, cue keywords in their lines); validate 0 errors, `check` 0 problems, unit tests OK (wm-content #65) | Quality | Claude |
 | CB26-06 | done | wm-content #65 merged (import: Coming soon, 52 new lessons, 19 shared); manual Import replace + clear_progress (run 51400538466, Blob backup first) removed 55 old lessons, 10 quizzes, 5 labs, 7 sections; live: 18 sections, 71 lessons, 18 quizzes, 16 labs; **enrolments still 389** (388 MANUAL, 1 FREE). Was: Import (dry run on the PR, then merge; waits for CB30's `az-core` lessons on main): Coming soon; then the manual Import with `replace` + `clear_progress` (dry run, then apply) per CB26-03a; enrolments still 389 afterwards | Content | Claude |
-| CB26-07 | in_progress | Renderer #111 merged (52 English jobs, `course_title: ""`; the 14 reused `az-core` lessons are queued by AZ-900's jobs, also with empty course titles; slug in `jobs/order.txt`); 52 lessons claimed; `daily` runs per renderer #93. Plan: Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
-| CB26-08 | in_progress | Mock pack `azure-administrator-az-104` refreshed in place against the April 2026 outline (2 × 50, 12/10/12/9/7 per exam by skill-area weight): 7 questions replaced (guest invite restrictions, private-by-default subnets and NAT gateway, apex alias record, private vs service endpoint, LB probe port, Container Apps scale rules, Disk Backup), the right answer no longer the uniquely longest option, exam fee wording; independent accuracy review: no wrong keys, 6 explanation/prompt fixes and giveaways removed; validator 0 problems. Then `import_mock_tests` and the course linked | Content | Claude |
-| CB26-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb26-azure-az-104.md`; CHANGELOG | Quality | Claude |
-| CB26-10 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB26-07 | done | Renderer #111 merged (52 English jobs, `course_title: ""`; slug in `jobs/order.txt`); 52 lessons claimed (run 51401628664); `daily` 51435397691 hand-dispatched under the renderer #93 rule; all 71 lessons have video (run 51449549679: `S3: 71`); the 14 `az-core` lessons came from AZ-900's jobs and the 5 `core-exam` ones were already made; reused jobs name no course and their opening and end stills are clean (P10-41/42/44) | Content | Claude |
+| CB26-08 | done | Mock pack `azure-administrator-az-104` refreshed in place for the April 2026 outline (2 × 50, 12/10/12/9/7 per exam): 7 questions replaced, the right answer no longer the uniquely longest option, independent accuracy review (no wrong keys; fixes applied), validator 0 problems; `import_mock_tests` (run 51404692091); course already linked to the certification ("Practice for AZ-104" card) (#347) | Content | Claude |
+| CB26-09 | done | Live checks desktop 1440 and iPhone 13 before and after publishing (course page, lesson 01, lab 01-1, a paid lesson, the pack): no horizontal scroll, 0 console errors; report `docs/testing/cb26-azure-az-104.md`; CHANGELOG | Quality | Claude |
+| CB26-10 | done | Published at ₹149 (`set_course_price_and_publish`: dry run 51450077159, `--apply` 51450433835); live at /courses/microsoft-certified-azure-administrator-associate | Publishing | Claude |
 
 ## Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (owner, 23 Dec)
 

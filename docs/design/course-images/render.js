@@ -115,6 +115,14 @@ const COURSES = [
     accent: "#facc15",
   },
   {
+    slug: "kubernetes-for-beginners",
+    glow: "#326ce5", glow2: "#ac6199",
+    centre: { bg: "linear-gradient(145deg,#6a9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("docker"), "#2496ED"), colored(icon("helm"), "#0F1689"), colored(icon("envoyproxy"), "#AC6199"),
+      colored(icon("postgresql"), "#4169E1"), colored(icon("redis"), "#FF4438"), colored(icon("prometheus"), "#E6522C")],
+    accent: "#38bdf8",
+  },
+  {
     slug: "cks-exam-prep",
     glow: "#326ce5", glow2: "#00aec7",
     centre: { bg: "linear-gradient(145deg,#5b8ff0,#1e40af)", mark: colored(icon("kubernetes"), "#fff") },

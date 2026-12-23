@@ -2,6 +2,30 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Azure Administrator (AZ-104) Exam Prep, CB26, wm-content #65, #347)
+
+- New **Azure Administrator (AZ-104) Exam Prep**, published at ₹149. It replaces the old Coming-soon course with
+  18 sections, 71 video lessons (about 5.5 hours), 16 hands-on labs in your own Azure subscription and 18 quizzes,
+  following the five skill areas of the AZ-104 skills outline dated 17 April 2026:
+  - identities and governance
+  - storage
+  - compute
+  - networking
+  - monitoring and maintenance
+- Current to December 2026:
+  - private-by-default subnets and NAT gateway
+  - the Cold access tier and the redundancy conversion rules
+  - restoring blobs from versions
+  - App Service linked-database backup retirement
+  - Node 22
+  - ACR Tasks limits on free subscriptions
+  - Backup vaults and Azure Disk Backup
+  - Site Recovery for Azure VMs
+- Refreshed **AZ-104 practice tests**: two timed 50-question exams weighted like the real one, with 7 new questions
+  and every answer explained with Microsoft Learn links.
+- Everyone already enrolled (389 learners) keeps access to the new course at no charge.
+- 49 new shared Azure administration lessons (`az-admin.*`) are ready for the other Azure courses to reuse.
+
 ## 23 Dec 2026 (Agentic DevOps Engineer Expert (AZ-401) Exam Prep, CB28, wm-content #61, #68, #348)
 
 - New **Agentic DevOps Engineer Expert (AZ-401) Exam Prep**, published at ₹149. It replaces the old Coming-soon
@@ -90,8 +114,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
 
 - New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
-  following the six domains of the DOP-C02 exam guide. It imports as Coming soon and is published at ₹149 once every
-  lesson has its video.
+  following the six domains of the DOP-C02 exam guide. Published at ₹149 with every lesson's video
+  (95/95); lesson 1 is a free preview.
   - It covers pipelines with CodePipeline V2 and CodeBuild, testing and scanning, and deployments to EC2, Lambda, ECS
     (native blue/green, linear and canary) and EKS.
   - It covers CloudFormation, CDK, StackSets, Control Tower and Systems Manager.
