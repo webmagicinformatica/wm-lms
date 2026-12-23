@@ -12,6 +12,9 @@
     "exam_fee": "USD 100",
     "exam_delivery": "Pearson VUE test center or online proctored"
   },
+  "link_courses": [
+    "aws-certified-cloud-practitioner"
+  ],
   "domains": [
     {
       "name": "Cloud Concepts",
