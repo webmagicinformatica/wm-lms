@@ -293,6 +293,26 @@ own session (brief `briefs/cb18.md`). **Written in the session, no API key** (ow
 | CB18-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb18-azure-ai-901.md`; CHANGELOG | Quality | Claude |
 | CB18-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
+## Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (owner, 23 Dec)
+
+`aws-certified-solutions-architect-associate`, row 22 of `curriculum-resume.md` ("existing, content replaced"), wave
+5, its own session (brief `docs/briefs/cb21.md`; plan BLUEPRINT v55). Written in the session, no API key. Content lives
+in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB21-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons and share AWS fundamentals with CB22/CB23; refresh the existing SAA-C03 mock pack in place; render by hand; publish by size once every lesson has its video (77 lessons: ₹149) | Decision | You |
+| CB21-01 | done | Research 23 Dec: official SAA-C03 guide v1.1 (29 Oct 2026) and certification page: 65 q (50 scored), 130 min, pass 720, US$150, domains 30/26/24/20%; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB21-02 | done | Plan (BLUEPRINT v55): 15 sections, 77 lessons (15 reused, 34 new shared AWS lessons registered for CB22/CB23 in wm-content #39, 28 course-only), 13 labs, 15 quizzes; outline script `generator/inputs/outlines/aws-certified-solutions-architect-associate.py` (wm-content branch `claude/cb21-saa-c03`) | Planning | Claude |
+| CB21-03 | in_progress | Live course check before any replace: Coming soon, ₹3,000, 35 sections, 191 old lessons, **507 enrolments** (public API); progress and purchases counted with the read-only `course_learner_records` script (#302); counts sent to the parent; nothing old is removed without the parent's OK | Quality | Claude |
+| CB21-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB21-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB21-06 | todo | Import (dry run on the PR, then merge): course stays Coming soon; old sections handled as the parent decides (CB21-03) | Content | Claude |
+| CB21-07 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
+| CB21-08 | todo | Mock pack SAA-C03 refreshed in place against guide 1.1 (3 × 65 by domain weight), independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB21-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb21-aws-saa-c03.md`; CHANGELOG | Quality | Claude |
+| CB21-10 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep (owner, 23 Dec)
 
 `aws-generative-ai-developer-professional-exam-prep`, row 16 of `curriculum-resume.md` ("existing, content replaced"), written in this Claude session (owner: no API key) (plan: BLUEPRINT v51). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Its own session (CB17, brief `docs/briefs/cb17.md`).
