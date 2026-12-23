@@ -119,7 +119,9 @@ Two reviewers, neither of them a writer, split the course by sections. Every fin
 ![Reused lessons, stills 1](screenshots/cb28-reused-stills-1.jpg)
 ![Reused lessons, stills 2](screenshots/cb28-reused-stills-2.jpg)
 
-VIDEOS_RESULT
+**Result:** all 61 new lessons were rendered and published to Blob by 21:41 UTC.
+- The daily runs used were 51412997892, 51425412619 and 51435397691, together with other sessions' runs.
+- An import dry run then reported **"lessons with a video kept: 100"** of 100.
 
 ## Live check (Playwright, Chromium, logged out)
 
@@ -130,7 +132,17 @@ VIDEOS_RESULT
 | `/mock-tests/azure-devops-engineer-az-401` | 200, 2 exams of 50 questions; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
 | `/certifications/azure-devops-engineer-az-401` | 200; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
 
-LIVE_PUBLISHED
+**After publishing:**
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| course page | 200, ₹149, "Free preview" on lesson 1; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| lesson 1, a free preview (`/lessons/1abe3120-…`) | 200, plays the 4:54 video, shows "Free preview"; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| lab 1, a free preview (`/labs/336a6863-…`) | 200; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+
+![Published course, desktop](screenshots/cb28-published-desktop.png)
+![Lesson 1, iPhone 13](screenshots/cb28-lesson-iphone13.png)
+![Lab 1, iPhone 13](screenshots/cb28-lab-iphone13.png)
 
 ![Course page, desktop](screenshots/cb28-courses-desktop.png)
 ![Course page, iPhone 13](screenshots/cb28-courses-iphone13.png)
@@ -138,4 +150,9 @@ LIVE_PUBLISHED
 
 ## Publishing (CB28-12)
 
-PUBLISH_RESULT
+Priced by size: 100 lessons is the large band, so ₹149.
+
+- **Dry run:** `set_course_price_and_publish designing-and-implementing-microsoft-devops-solutions 149 publish` showed
+  price 8000.00 → 149 INR and status COMING_SOON → PUBLISHED.
+- **Applied:** `--apply` (run 51445728683) printed "saved; 0 launch announcement(s) sent".
+- **Live:** https://webmagicinformatica.com/courses/designing-and-implementing-microsoft-devops-solutions

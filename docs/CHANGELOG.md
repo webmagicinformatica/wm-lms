@@ -2,6 +2,26 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Agentic DevOps Engineer Expert (AZ-401) Exam Prep, CB28, wm-content #61, #68, #348)
+
+- New **Agentic DevOps Engineer Expert (AZ-401) Exam Prep**, published at ₹149. It replaces the old Coming-soon
+  AZ-400 course at the same address.
+  - 16 sections, 100 video lessons, 15 hands-on labs in your own Azure DevOps and GitHub accounts, and 16 quizzes.
+  - It follows the five domains of the AZ-401 study guide.
+- The course page says plainly that **AZ-401 is still in beta**. One lesson explains that AZ-400 closes on
+  1 February 2027.
+- Current to December 2026:
+  - GitHub Agentic Workflows and the Copilot cloud agent.
+  - Azure SRE Agent and the Azure Copilot Observability Agent.
+  - The Azure DevOps MCP server.
+  - Workload identity federation with the Microsoft Entra issuer.
+  - GitHub Advanced Security for Azure DevOps.
+- New **AZ-401 practice tests**: two timed 50-question exams weighted like the real one, every answer explained
+  with Microsoft and GitHub documentation links.
+- Everyone already enrolled (106 learners) keeps access to the new course at no charge.
+- 30 new shared Azure DevOps lessons (Boards, Repos, Pipelines, Artifacts, environments and checks, service
+  connections, GitHub Advanced Security for Azure DevOps, monitoring) that other courses can reuse.
+
 ## 23 Dec 2026 (WhatsApp Status video for Premium, MV-01..03)
 
 - New **WhatsApp Status video** that sells Premium, for the owner to post: a 30-second video, a 15-second cut and a
