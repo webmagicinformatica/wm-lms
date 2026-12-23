@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Working With Customers: The Forward Deployed Engineer's Playbook, CB15, wm-content #34)
+
+- New course **Working With Customers: The Forward Deployed Engineer's Playbook**: 10 sections and 44 video lessons
+  on the customer half of the Forward Deployed Engineer job: discovery calls and problem statements, scoping a pilot
+  with baselines, success metrics and kill criteria, working in a customer's environment (access, data handling,
+  security reviews), integrating with customer systems (APIs, webhooks, OAuth, SQL, tools and MCP with least
+  privilege), evaluations on the customer's own examples, debugging and incident communication, demos, executive
+  updates, the business case and readout, handover and the product feedback loop, then a capstone and FDE interview
+  practice. 10 section quizzes (100 questions) and 15 practical labs that run one fictional engagement from first call
+  to handover, including a SQL lab on a sample database. 12 lessons are shared with the library. It starts as Coming
+  soon while its videos render.
+
 ## 23 Dec 2026 (AI Coding Assistants for Engineers, CB13, wm-content #22)
 
 - New course **AI Coding Assistants for Engineers**, live at ₹129: 9 sections and 35 video lessons on using AI
