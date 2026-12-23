@@ -279,6 +279,28 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep (owner, 23 Dec)
+
+`aws-devops-engineer-professional-exam-prep` (existing Coming-soon shell, no lessons), wave 6, its own session (brief
+`docs/briefs/cb25.md`). Written in the session, no API key. Reuses the shared AWS library (`aws-dev`, `aws-ops`,
+`aws-iam`, `aws-security`, Security Specialty lessons) and adds the shared module `aws-devops.01–.33` (wm-content #49).
+Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB25-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared AWS lessons; mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video; existing-learners rule "Same rule for all" | Decision | You |
+| CB25-01 | done | Learner records (`course_learner_records`, run 51351615000): Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, 0 orders, 0 progress or other learner records; sent to the parent. Nothing to replace, so the import simply fills the shell | Planning | Claude |
+| CB25-02 | in_progress | Exam research: DOP-C02 is current (aws.amazon.com and the exam guide, 23 Dec 2026; no successor announced): 6 domains 22/17/15/15/14/17%, 75 questions (65 scored), 180 min, pass 750, US$300; transcribe to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB25-03 | todo | Plan (BLUEPRINT): sections, lessons (reused / new shared `aws-devops.*` / course-only), labs, quizzes; outline script; register shared keys (wm-content #49) | Planning | Claude |
+| CB25-04 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` | Content | Claude |
+| CB25-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB25-06 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB25-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB25-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB25-09 | todo | Mock-test pack DOP-C02 (none exists): 2 × 75 by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
+| CB25-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
+| CB25-11 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (owner, 23 Dec)
 
 `azure-ai-apps-and-agents-developer-ai-103-exam-prep`, row 18 of `curriculum-resume.md` ("existing, content replaced"),
