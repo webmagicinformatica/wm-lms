@@ -2,6 +2,22 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified Cloud Practitioner (CLF-C02) Exam Prep, CB29, wm-content #57, #331)
+
+- New **AWS Certified Cloud Practitioner (CLF-C02) Exam Prep**. It replaces the old Coming-soon course of the same
+  name: 16 sections, 79 video lessons, 13 hands-on labs in your own AWS account and 16 quizzes, following the four
+  domains of the current CLF-C02 guide (cloud concepts, security and compliance, cloud technology and services,
+  billing, pricing and support).
+- Current to December 2026: the new AWS Support plans, the Free Tier credits, Amazon Quick, Security Hub CSPM,
+  WorkSpaces Applications (formerly AppStream 2.0) and AWS Transform for migrations.
+- The **CLF-C02 practice tests** were refreshed: two timed 65-question exams with explained answers, now linked to
+  the course.
+- Everyone already enrolled (69 learners) keeps access to the new course at no charge.
+- The short duplicate course "AWS Cloud Practitioner (CLF-C02) Prep" was retired. Its address now opens the full
+  course.
+- 28 new shared AWS lessons (cloud concepts, global infrastructure, migration, security services, support, pricing
+  and cost tools) are ready for other AWS courses to reuse.
+
 ## 23 Dec 2026 (AWS AI Practitioner: agents lesson and labs refreshed, CB16-10, wm-content #62, #67, #349)
 
 - The lesson "Agents on AWS: Bedrock Agents, AgentCore and Strands Agents" now says Amazon Bedrock Agents is
