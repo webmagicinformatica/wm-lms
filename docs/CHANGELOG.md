@@ -19,6 +19,22 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   real exam, for the new certification "Microsoft Certified: Azure AI Apps and Agents Developer Associate", which
   is linked from the course page (#319).
 - Testing report: `docs/testing/cb19-azure-ai-103.md`.
+## 23 Dec 2026 (AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep, CB21, wm-content #47)
+
+- **AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep** is rebuilt for exam guide v1.1 and published
+  at ₹149: 15 sections and 77 video lessons (about 8 hr 2 min).
+  - It follows the four exam domains: secure, resilient, high-performing and cost-optimized architectures.
+  - It covers IAM and multi-account security, VPC networking, EC2 and Auto Scaling, load balancers, Lambda and
+    containers, SQS, SNS, EventBridge and Step Functions, S3, EBS, EFS and FSx, and RDS, Aurora, DynamoDB and
+    ElastiCache.
+  - It also covers Route 53 and CloudFront, disaster recovery, analytics, migration and cost optimization.
+  - It has 13 guided labs in the learner's own AWS account and 15 quizzes (150 questions).
+  - The old 191-lesson draft was replaced. Every enrolled learner keeps access.
+- The SAA-C03 mock-test pack (3 × 65) was refreshed for current service names and facts after an independent review.
+  It is linked to the course, and the certification page now shows the exam facts.
+- 15 lessons are reused from other courses, and 34 new AWS lessons are written so other courses can reuse them. No
+  video names a course.
+- Testing report: `docs/testing/cb21-aws-saa-c03.md`.
 ## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
 
 - New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),
