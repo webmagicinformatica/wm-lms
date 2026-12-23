@@ -406,6 +406,26 @@ the tracker and the mock-test pack.
 | CB11-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb11-gcp-cloud-devops-engineer.md`, CHANGELOG | Quality | Claude |
 | CB11-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: Generative AI on AWS: Amazon Bedrock in Practice (owner, 23 Dec)
+
+`generative-ai-on-aws-bedrock`, row 14 of `curriculum-resume.md` ("existing, content replaced"), in its own session
+(wave 4, brief `docs/briefs/cb16.md`). **Written in the session, no API key** (owner, 22 Dec). Hands-on, not an exam
+course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB16-00 | done | Decisions (owner, 22–23 Dec, from the brief): written in the Claude Code session (at most 2 subagents at a time), no API key and no paid Curriculum run; English only; reuse library lessons (CB3's `aws-ai.*`); no video names a course; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB16-01 | done | Research: AWS docs read 23 Dec 2026. Big changes taught as current: **Bedrock Agents is now "Agents Classic", closed to new accounts since 30 Jul 2026** (AgentCore harness or code-defined agents for new work); **Managed Knowledge Bases** (managed ingestion, embeddings, reranking, agentic retrieval); new console with Workbench (7 Dec); OpenAI-compatible and Anthropic Messages APIs on bedrock-runtime, plus bedrock-mantle; Bedrock API keys; serverless models enabled by default; service tiers; AgentCore Policy, Evaluations, Optimization, Registry; Amazon Ergo-1.0. Live course: Coming-soon shell with no sections (nothing to replace) | Planning | Claude |
+| CB16-02 | done | Plan (BLUEPRINT v49): 10 sections, 49 lessons (15 reused with `course_title: ""`, 34 course-only), 13 labs in the learner's own AWS account (console + CloudShell, us-east-1, Nova models, cost and clean-up in each) building a Ridgeway Gear help desk, 10 quizzes; outline script `generator/inputs/outlines/generative-ai-on-aws-bedrock.py` (wm-content branch `claude/cb16-bedrock`) | Planning | Claude |
+| CB16-03 | in_progress | Write 34 lessons (`lesson.md`, `video.json`), 13 lab guides and 10 quizzes in the generator's formats (answers to the free dry run's prompts, saved through `tools/ingest_answers.py`) | Content | Claude |
+| CB16-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB16-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB16-06 | todo | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB16-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked (`course_title` ""), opening and end stills of reused videos | Quality | Claude |
+| CB16-08 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb16-bedrock.md`; CHANGELOG | Quality | Claude |
+| CB16-09 | todo | Price ₹129 (49 lessons, medium band) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB16-10 | todo | Note for the owner/CB3: shared lesson `aws-ai.07` (AIF-C01) still presents Bedrock Agents as open to everyone; not reused here; a refresh is a separate item | Content | You |
+
 ## Course build: AI Coding Assistants for Engineers (owner, 22 Dec)
 
 `ai-coding-assistants-for-engineers`, row 11 of `curriculum-resume.md` ("existing, content replaced"), in its own
