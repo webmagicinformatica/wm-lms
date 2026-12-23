@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 64** · 23 Dec 2026
+**Version 65** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,44 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Azure Administrator (AZ-104) Exam Prep (`microsoft-certified-azure-administrator-associate`) · improved before building (v65)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): build CB26 end to end, written in this session (no API
+key), refresh the existing AZ-104 mock pack, render by hand and publish once every lesson has its video. Tracker:
+"Course build: Azure Administrator (AZ-104) Exam Prep" (CB26-xx). Brief `docs/briefs/cb26.md`. Models: CB21 (v57),
+CB18 (AI-901).
+
+- **What is live** (`course_learner_records`, run 51351724674): Coming soon, ₹8,000, 7 sections, 55 old lessons (no
+  videos, none shared), 10 quizzes, 5 labs; **389 enrolments** (388 manual, 1 free); **1 order, ₹0 (FREE)**; no lesson
+  progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. **Decision (owner, 23 Dec, "Same rule for
+  all"):** no money taken and no real progress, so the old lessons are replaced on the safe import path (Blob backup
+  first, dry run, then apply); all 389 keep access at no charge; the enrolment count is checked afterwards.
+- **Exam research (23 Dec):** AZ-104 is current. Study guide "skills measured as of April 17, 2026" (page updated 30 Nov
+  2026): five skill areas, identities and governance 20–25%, storage 15–20%, compute 20–25%, virtual networking 15–20%,
+  monitor and maintain 10–15%; minor wording changes only. 100 minutes, pass 700, renew yearly for free. Platform
+  changes taught as current: subnets in new VNets are private by default (API versions after 31 Mar 2026), Basic
+  public IP and Basic Load Balancer retired (30 Sep 2025), Azure Disk Encryption retires 15 Sep 2028 (use encryption at
+  host), NSG flow logs replaced by VNet flow logs, Azure Monitor Agent only. Transcribed to wm-content
+  `generator/inputs/exam-guides/<slug>.md`.
+- **Improved:**
+  - **18 sections following the five skill areas**: start here; Entra users, groups, licences and SSPR; RBAC;
+    subscriptions, management groups and costs; Policy, locks and tags; storage accounts; storage access; Blob and
+    Files; ARM and Bicep; VMs; containers; App Service; VNets; secure access; DNS and Load Balancer; Azure Monitor and
+    Network Watcher; Backup and Site Recovery; exam review.
+  - **71 lessons (₹149 band):** 49 **new shared administrator-depth lessons `az-admin.01–.49`** (course-neutral,
+    registered in wm-content `generator/inputs/azure-shared.md`, wm-content #52, for AZ-305, AZ-400 and later Azure
+    courses), 3 course-only (exam intro and two scenario reviews), 5 reused `core-exam` lessons and **14 of CB30's
+    `az-core` overviews** (regions, zones, hierarchy, CLI, RBAC, costs, Advisor, Policy, locks, tags, storage accounts
+    and redundancy) instead of duplicates; the import waits for CB30's lessons on main.
+  - **16 labs that cost cents** in the learner's own subscription (East US, portal and Cloud Shell, resource group
+    `rg-az104-labs`), each with a cost note and clean-up. No Ultra Disks, ExpressRoute, VPN gateways, Azure Firewall,
+    Application Gateway or Premium Bastion.
+  - **Mock pack `azure-administrator-az-104` refreshed in place** (2 × 50 questions by skill-area weight): checked against
+    the April 2026 outline and current names, gaps filled (encryption at host, Container Apps scaling, Backup vault,
+    private subnets), independent accuracy review, `import_mock_tests`, course linked.
+  - Written in the session in the generator's formats (dry-run prompts answered here and by one subagent at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections. **English only**; renders
+    dispatched by hand; **₹149** once every lesson has its video.
 ### Course build: Azure Solutions Architect Expert (AZ-305) Exam Prep (`microsoft-azure-architect-design`) · improved before building (v64)
 
 Owner (23 Dec, wave 6: "Add more course like start work"): build CB27 end to end, written in this session (no API
