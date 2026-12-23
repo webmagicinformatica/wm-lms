@@ -2,6 +2,171 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Google Cloud Agentic Architect labs on a current Gemini model, REV-FDE-04, wm-content #43)
+
+- The **Google Cloud Professional Agentic Architect Exam Prep** labs and code examples now use **`gemini-3.8-flash`**
+  (Google retired `gemini-2.5-flash` on 20 Oct 2026). Current Gemini models are offered at `global`, so the labs send
+  model calls there and keep BigQuery, Cloud Run, Model Armor and evaluations in `us-central1`.
+- "Agent Platform Studio" is now **Agent Studio**; the Agents CLI lesson and quiz use the real `-i` and `-y` flags; the
+  Model Armor lesson and lab gained small corrections. Lesson videos are unchanged for now (REV-FDE-06).
+
+## 23 Dec 2026 (Generative AI on AWS: Amazon Bedrock in Practice, CB16, wm-content #32, #314)
+
+- New course **Generative AI on AWS: Amazon Bedrock in Practice**, published at ₹129. It replaces the Coming-soon shell
+  with a hands-on Bedrock course that is current to December 2026.
+- 10 sections with 49 video lessons, 15 of them shared with the AWS AI Practitioner and AI fundamentals courses:
+  - Models and inference.
+  - Calling Bedrock from code: the Converse API, streaming and tool use.
+  - Prompt Management.
+  - RAG with Managed Knowledge Bases.
+  - Agents with Strands and the AgentCore harness (Bedrock Agents is now "Agents Classic").
+  - Guardrails and Automated Reasoning.
+  - Evaluations.
+  - Security.
+  - Cost and operations.
+- 13 guided labs in the learner's own AWS account, building one help desk end to end. Each lab has a cost note and a
+  clean-up step, and the last lab tears everything down.
+- 10 section quizzes (100 questions).
+- No video names the course. Test report: `docs/testing/cb16-bedrock.md`.
+
+## 23 Dec 2026 (Forward Deployed Engineer path page, REV-FDE-05, PR #312)
+
+- The **Forward Deployed Engineer** path page now says what you'll be able to do, who it's for and what you need
+  before you start, and answers six questions (what an FDE does, course order, is it for beginners, what you can
+  show employers, certification, Premium).
+- The courses are grouped in a clearer order: **Optional: new to AI** (AI for Beginners) → **Build AI products**
+  (AI Builder) → **Deploy them anywhere** (Docker, AWS Foundation, Google Cloud Agentic Architect) → **Work with
+  customers** (Working With Customers: The FDE's Playbook).
+- New admin script `update_learning_path` sets a path's page text and order from a file (dry run first).
+
+## 23 Dec 2026 (Azure AI Fundamentals (AI-901) Exam Prep, CB18, wm-content #33, #285)
+
+- New course **Azure AI Fundamentals (AI-901) Exam Prep**, published at ₹149. It replaces the Coming-soon shell with
+  content for the current AI-901 exam (skills measured as of 15 Apr 2026, which replaced AI-900 in 2026).
+- 11 sections with 57 video lessons:
+  - AI concepts: generative models, tokens, choosing and configuring a model, AI workloads and responsible AI.
+  - Microsoft Foundry hands-on: prompts and the Foundry SDK in Python, agents with tools and knowledge, Azure Language,
+    Azure Speech and Voice Live, multimodal and image generation models, and Content Understanding for documents,
+    images, audio and video.
+  - Exam strategy.
+- 13 guided labs in the learner's own Azure subscription (Foundry portal and Python in Cloud Shell, each with a cost
+  note and clean-up), and 11 quizzes with 110 questions.
+- The AI-901 mock tests were rewritten for the current skills: two practice exams of 45 questions, by domain weight.
+  The course is linked to the certification.
+- Report: `docs/testing/cb18-azure-ai-901.md`.
+
+## 23 Dec 2026 (Working With Customers: The Forward Deployed Engineer's Playbook, CB15, wm-content #34)
+
+- New course **Working With Customers: The Forward Deployed Engineer's Playbook**: 10 sections and 44 video lessons
+  on the customer half of the Forward Deployed Engineer job: discovery calls and problem statements, scoping a pilot
+  with baselines, success metrics and kill criteria, working in a customer's environment (access, data handling,
+  security reviews), integrating with customer systems (APIs, webhooks, OAuth, SQL, tools and MCP with least
+  privilege), evaluations on the customer's own examples, debugging and incident communication, demos, executive
+  updates, the business case and readout, handover and the product feedback loop, then a capstone and FDE interview
+  practice. 10 section quizzes (100 questions) and 15 practical labs that run one fictional engagement from first call
+  to handover, including a SQL lab on a sample database. 12 lessons are shared with the library. Live at ₹129, with
+  the launch email sent to its waitlist.
+
+## 23 Dec 2026 (Pricing page and Premium wording, SR-01..02, PR #260)
+
+- **The Pricing page now shows what we actually sell**: Premium (₹499/month or ₹2,999/year), one course (pay once),
+  one mock test (₹199, pay once) and what's free. The old 7-day trial and ₹800 Standard plan cards are gone.
+- **Premium's price reads the same everywhere**: "₹499/month" on every upgrade prompt, the header and the share
+  image (previously "₹499 / 30 days" on some pages).
+
+## 23 Dec 2026 (Website review, P9-05, PR #260)
+
+- Review of the live site with what to fix, cut and polish: `docs/reviews/2026-12-22-site-review.md` (owner picks
+  what gets built).
+
+## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #301)
+
+- Buying a course, Premium pass or mock-test pack no longer fails with a generic error when Razorpay is slow. The
+  site tries again (up to three times in about 24 seconds, without ever creating a second order for one checkout)
+  and, if Razorpay still doesn't answer, shows **"Payment service is slow, please try again."** Nobody is charged
+  in that case.
+- Cause of the "ReadTimeout on POST /api/orders" alerts (7 times, 14-23 Dec): the site waited 20 seconds for
+  Razorpay to create the order and then gave up without trying again; most likely it was reusing a connection that
+  had sat idle for minutes and been silently dropped by the network, so no answer could ever come. While it waited, other visitors' requests on the same server worker
+  were held up too. Idle connections are now replaced, waits are shorter, and the wait no longer blocks the server.
+- New read-only admin script `payment_reconcile_check`: lists payments taken at Razorpay that didn't turn into a
+  paid order or enrolment on the site (counts and dates only).
+
+## 23 Dec 2026 (Certified Argo Project Associate (CAPA) Exam Prep, CB9, wm-content #25)
+
+- New course **Certified Argo Project Associate (CAPA) Exam Prep**, live at ₹149: 11 sections and 54 video lessons
+  on the four exam domains (Argo Workflows, Argo CD, Argo Rollouts and Argo Events), with 11 section quizzes
+  (110 questions) and 17 free hands-on labs on a local kind cluster or a GitHub Codespace. Its first lesson and first
+  lab are free previews.
+- New certification page **Certified Argo Project Associate (CAPA)**, with two 60-question practice exams weighted
+  like the real exam (90 minutes), each answer explained with links to the official docs. They're included in Premium.
+
+## 23 Dec 2026 (HashiCorp Vault Associate Exam Prep, CB10, wm-content #30)
+
+- New course **HashiCorp Vault Associate Exam Prep**, ₹149 or with Premium: 11 sections and 60 video lessons
+  (4 h 33 min) following the nine objectives of the Vault Associate (003) exam: Vault architecture, seal and unseal,
+  auth methods and identity, policies, tokens and leases, KV and dynamic secrets, encryption as a service with
+  transit, deployment and replication, Vault Agent and the Vault Secrets Operator, and exam strategy.
+- 20 hands-on labs on your own computer at no cost (a Vault dev server in Docker or a free GitHub Codespace), and
+  11 section quizzes (110 questions). The first lesson and the first lab are free previews.
+- Two 54-question practice exams for the certification, linked from the certification page.
+
+## 23 Dec 2026 (Linux Foundation Certified System Administrator (LFCS) Exam Prep, CB4, wm-content #27)
+
+- New course **Linux Foundation Certified System Administrator (LFCS) Exam Prep**, ₹149 or with Premium: 12 sections
+  and 66 video lessons covering the five official domains (Operations Deployment, Networking, Storage, Essential
+  Commands, Users and Groups) on both Ubuntu and Red Hat-family systems: systemd, packages, containers with Podman,
+  networking and nftables, LVM, RAID, NFS and quotas, SELinux, users, sudo and PAM, and exam strategy.
+- 25 hands-on labs written as exam-style tasks on your own two Ubuntu VMs (Multipass) plus a Rocky Linux VM, at no
+  cost, and 12 section quizzes (120 questions). The first lesson and the first lab are free previews.
+- Two 40-question practice exams for the certification (120 minutes, 67% to pass), weighted by domain and linked
+  from the certification page.
+
+## 23 Dec 2026 (Google Cloud Professional Cloud DevOps Engineer Exam Prep, CB11, wm-content #28)
+
+- New course **Google Cloud Professional Cloud DevOps Engineer Exam Prep**, ₹149 or with Premium: 14 sections and
+  63 video lessons following the new exam guide (November 2026). It covers organizations and IAM, infrastructure as
+  code, Cloud Build and Artifact Registry, Cloud Deploy with canary rollouts, secrets and a secure supply chain,
+  SLOs and error budgets, incidents, logs, metrics, alerts and traces, troubleshooting, cost, and exam strategy.
+- 18 hands-on labs in your own Google Cloud project, each with a cost note and clean-up steps, plus 14 section
+  quizzes (140 questions). The first lesson and the first lab are free previews.
+- Two 50-question practice exams for the certification, linked from the certification page.
+
+## 23 Dec 2026 (AI Automation With n8n (No Code), CB12, wm-content #21)
+
+- New course **AI Automation With n8n (No Code)**, ₹129 or with Premium: 10 sections and 47 lessons for people who don't write code.
+  It covers how n8n workflows, triggers and data work, connecting email, Google Sheets, Slack, Telegram and web APIs,
+  and adding AI: sorting and extracting, summaries and replies, AI agents with tools and memory, answers from your
+  own documents (RAG), MCP, human approval, guardrails, error handling, evaluations, costs and running n8n safely.
+- 22 hands-on labs in your own n8n, at no cost: self-hosted in Docker or on the n8n Cloud free trial. Together they
+  build one AI request desk, and they show how to keep API keys out of shared workflows. There are also 10 section
+  quizzes (100 questions).
+- Up to date with n8n 3.x: removed legacy nodes, autosave and Publish, Agents (Preview), the Guardrails node, human
+  review for tools, MCP, evaluations and data tables.
+
+## 23 Dec 2026 (Cloud and DevOps Interview Prep, CB6, wm-content #23)
+
+- New course **Cloud and DevOps Interview Prep: Resume, Projects and Interviews**, live at ₹129. It has 10 sections
+  and 45 video lessons on what cloud, DevOps and SRE interviewers in India and abroad look for, and how to show it:
+  roles and job descriptions, a resume that gets past the first screen, LinkedIn and GitHub profiles, referrals,
+  portfolio projects you build and publish yourself, technical fundamentals, troubleshooting scenarios, system
+  design basics, behavioural questions, the HR round and the offer.
+  - It has 10 section quizzes (100 questions) and 18 hands-on labs in your own GitHub account: a career kit, a
+    profile README, a GitHub Pages portfolio site and a small app with tests, a Docker image, CI, Terraform and
+    Prometheus/Grafana monitoring, all in Codespaces.
+
+## 23 Dec 2026 (Free previews for every course; no "free" on paid courses, #290, #293)
+
+- The first lesson and the first lab of every course are now **free previews**: anyone can open them without an
+  account or a purchase once the course is published. New courses get them when they are imported or published.
+  A Coming-soon course's previews stay locked until it launches (before, they could be opened by their address).
+- Paid courses no longer call themselves free: AI for Beginners, Prompting for Professionals and AI Builder first,
+  then every paid course (descriptions, page lists, search titles and descriptions, the "Free Course Intro" title).
+  "Free" about other things (a free GitHub account, the free tiers of ChatGPT, the free readiness check) stays.
+- The welcome and course-launch emails, the new-course notification, the email footer, the app description, the
+  notification and "Notify me" boxes, the mock-test course cards and the LinkedIn share text no longer say every
+  course is free.
+
 ## 23 Dec 2026 (GitHub Administration (GH-100) Exam Prep, CB8, wm-content #26)
 
 - New course **GitHub Administration (GH-100) Exam Prep**, ₹149: 15 sections and 79 lessons following the five
@@ -47,6 +212,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   back to its YouTube video. They print lesson ids and a fingerprint, never video links. First use: the old
   AI for Beginners, Prompting for Professionals, AI Builder, AWS Foundation and Docker lessons, re-rendered from their
   own source with WebMagic branding.
+
+## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep is live, CB7)
+
+- **Prometheus Certified Associate (PCA) Exam Prep** is published at **₹149** (or with Premium). All 61 lessons have
+  their videos. The first lesson and the first lab are free previews. People on the waitlist got the launch email
+  and push. Test report: `docs/testing/cb7-prometheus-pca.md`.
 
 ## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
 

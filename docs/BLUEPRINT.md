@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 52** · 23 Dec 2026
+**Version 61** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,260 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Generative AI on AWS: Amazon Bedrock in Practice (`generative-ai-on-aws-bedrock`) · improved before building (v60)
+
+Owner (23 Dec, wave 4): build row 14 of `docs/curriculum-resume.md` end to end in its own session, written in the
+session with no API key, and publish once every lesson has its video. Tracker: "Course build: Generative AI on AWS:
+Amazon Bedrock in Practice" (CB16-xx).
+
+- **What was planned before:** the catalog plan said "hands-on AWS AI course that feeds AIF-C01 and AIP-C01; reuses
+  core-ai, core-ai-risk, aws-ai, ai-rag, ai-agents and swaps in Bedrock labs". The live course is a Coming-soon shell
+  (the old dump has no sections), so nothing is replaced; the import dry run confirms it. Not an exam course: no
+  mock-test pack.
+- **Improved:**
+  - **Current to 23 Dec 2026, checked in the AWS docs.** Bedrock Agents became "Bedrock Agents Classic" and is closed
+    to new accounts since 30 July 2026, so a learner's new account can't create one: the agent lessons and labs use
+    Strands Agents and the **AgentCore harness** (`npm install -g @aws/agentcore`), and teach how Classic maps to
+    AgentCore. Also current: **Managed Knowledge Bases** (recommended by AWS) next to customer-managed ones; the new
+    console and Workbench; bedrock-runtime with Converse, InvokeModel and the OpenAI-compatible and Anthropic Messages
+    APIs, and bedrock-mantle; Bedrock API keys; models enabled by default; service tiers; AgentCore Policy,
+    Evaluations and Optimization; Automated Reasoning checks. No prices or model versions are quoted: "check the
+    current pricing page / model card".
+  - **10 sections, 49 lessons, 13 labs, 10 quizzes.** Start here → models and inference → calling Bedrock from code
+    (Converse, streaming, tool use, structured outputs) → prompt engineering and Prompt Management → RAG with
+    Knowledge Bases → agents with Strands Agents and AgentCore → Guardrails and responsible AI → evaluating models,
+    RAG and agents → customising models → production security, monitoring, cost and scaling, with a capstone.
+  - **Reuse:** 15 library lessons whose videos name no course (`aws-ai.04/.05/.06/.08/.09`, `core-ai.03/.05–.12`,
+    `core-ai-risk.02`; renderer jobs checked: `course_title` is `""`). Not reused: `aws-ai.07` (it presents Bedrock
+    Agents as open to everyone; flagged as CB16-10) and `core-ai-risk.04` (its job names another course). 34
+    course-only lessons add Bedrock depth rather than repeating the reused ones.
+  - **Labs in the learner's own AWS account** (us-east-1, console and AWS CloudShell, low-cost Amazon Nova models),
+    building one fictional Ridgeway Gear help desk: Workbench, Converse and tool use in Python, a versioned prompt, a
+    knowledge base and Python queries with filters and citations, a Strands agent and a deployed AgentCore harness, a
+    guardrail, an LLM-as-a-judge evaluation, invocation logging and cost tags, and a final cost review and clean-up.
+    Each lab states its cost and clean-up.
+  - **Written in the session in the generator's formats** (free dry-run prompts answered by subagents, two at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections.
+  - **English only**; renders dispatched by hand; published at **₹129** (49 lessons, the medium band) once every
+    lesson has its video and the live checks pass.
+
+### Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (`aws-certified-solutions-architect-associate`) · improved before building (v57)
+
+Owner (23 Dec, wave 5): build row 22 of `docs/curriculum-resume.md` end to end ("existing, content replaced"), refresh
+the existing SAA-C03 mock pack, render by hand and publish once every lesson has its video; written in this session,
+no API key (decision of 22 Dec). Tracker: "Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam
+Prep" (CB21-xx). Brief `docs/briefs/cb21.md`. Models: CB5 (v41) and CB17 (v51).
+
+- **What is live:** the course exists as **Coming soon** at ₹3,000 with 35 sections and 191 old lessons (two old
+  outlines stacked, no labs, 10 quizzes) and **507 enrolments**. Before any replace, the learner records (progress,
+  purchases) are counted with the new read-only `course_learner_records` script (#302) and reported to the parent;
+  nothing old is removed without the parent's OK. **Counts (23 Dec): 507 enrolments, all manual; 0 orders; 1 learner with progress on 6 lessons. Owner decision: "Replace, keep their access"**: the new course replaces the old lessons through the Import's `replace` + `clear_progress` (Blob backup first); every enrolment stays, so the 507 learners get the new course at no charge. The mock pack `aws-solutions-architect-associate` (P0-09) has 3 × 65
+  questions by domain weight.
+- **Exam research (23 Dec):** the official guide (version 1.1, 29 Oct 2026) and the certification page were read and
+  transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: still SAA-C03 (no SAA-C04 announced); 65
+  questions (50 scored), 130 minutes, pass 720 of 1,000, US$150; Design Secure Architectures 30%, Resilient 26%,
+  High-Performing 24%, Cost-Optimized 20%. 1.1 removed Amazon Elastic Transcoder from scope; the guide uses current
+  names (Amazon Quick, Amazon SageMaker AI, AWS Health Dashboard).
+- **Improved:**
+  - **One clean course instead of two stacked old outlines,** following the guide's four domains: start here; secure
+    access; Amazon VPC; protecting applications and data; EC2, Auto Scaling and ELB; serverless and containers;
+    decoupling; storage; databases; DNS and content delivery; HA, DR and operations; data and analytics; migration and
+    hybrid; cost; final review. Every lesson is tagged with its domains.
+  - **77 lessons:** 15 reused (`core-exam.01/.02/.04/.06/.07/.08`, `aws-iam.01/.02/.03/.06`, `aws-net.01`,
+    `aws-security.03/.04`, `aws-ai.01/.02`), **34 new shared AWS fundamentals lessons** (`aws-core.01-.02`,
+    `aws-net.02-.09`, `aws-compute.01-.05`, `aws-storage.01-.06`, `aws-db.01-.04`, `aws-int.01-.04`, `aws-ops.03-.04`,
+    `aws-security.05-.06`, `aws-cost.01`) written course-neutral for CB22 (SOA-C03) and CB23 (DVA-C03), registered in
+    wm-content `generator/inputs/aws-associate-shared.md` (wm-content #39), and 28 course-only decision and review
+    lessons. Large course: **₹149** by the owner's size band.
+  - **13 labs that cost cents** in the learner's own account (us-east-1, console and CloudShell), each with a cost
+    note and clean-up: account and budget, an assumed role, a two-tier VPC with an S3 endpoint, KMS and Secrets
+    Manager, an Auto Scaling group behind an ALB, a Lambda HTTP API, SNS-to-SQS fan-out with a DLQ, S3 versioning and
+    lifecycle, DynamoDB with a GSI and TTL, CloudFront with OAC, CloudFormation with a CloudWatch alarm, Athena and
+    Parquet, cost allocation tags. No NAT gateways, Direct Connect, Shield Advanced or database instances (cost).
+  - **Mock pack refreshed in place** (no duplicate): every question checked against guide 1.1 and current names
+    (Amazon Data Firehose, Amazon Quick, discontinued Snow devices), reviewed independently, re-imported with
+    `import_mock_tests`, course linked to the certification.
+### Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (`azure-ai-apps-and-agents-developer-ai-103-exam-prep`) · improved before building (v56)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build CB19 end to end in its own session, written in-session (no
+API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker: "Course build: Microsoft Azure AI
+Apps and Agents Developer (AI-103) Exam Prep" (CB19-xx); brief `briefs/cb19.md`. The models are CB18 (AI-901, v52) and
+CB17 (AIP-C01, v51).
+
+- **What was planned before:** the catalog plan said "Successor to AI-102; reuses AI Builder agents/RAG/eval modules
+  with Foundry labs. Verify AI-103 domains." The live course is a Coming-soon shell (no sections in the last dump); no
+  AI-103 or AI-102 mock pack exists.
+- **Exam research (23 Dec):** AI-103 "Developing AI Apps and Agents on Azure" is the current exam for **Microsoft
+  Certified: Azure AI Apps and Agents Developer Associate**; AI-102 (Azure AI Engineer Associate) retired 30 June 2026.
+  Study guide skills measured as of 16 April 2026, transcribed to wm-content `generator/inputs/exam-guides/`: Plan and
+  manage an Azure AI solution 25–30%, Implement generative AI and agentic solutions 30–35%, computer vision 10–15%,
+  text analysis 10–15%, information extraction 10–15%. 100 minutes, pass 700, price by country, yearly free renewal.
+  Research notes with sources: `generator/inputs/research/<slug>.md`.
+- **Improved:**
+  - **Teach the late-2026 platform, not AI-102.** Foundry Agent Service (prompt, voice-based and hosted agents,
+    toolboxes, MCP with approvals, publishing, agent identities), memory stores (preview), **Microsoft Agent Framework**
+    for multi-agent orchestration (Foundry's visual workflows retired 1 Dec 2026), Foundry observability (evaluators,
+    AI red teaming agent, OpenTelemetry tracing), **Foundry IQ (Azure AI Search)** (the search service's current name),
+    Content Understanding (GA `2025-11-01`; the exam's "pro mode" is now the preview "agentic mode"), Sora 2 with remix.
+    Retired APIs (Assistants, `azure-ai-inference`) are only named as retired.
+  - **13 sections, 87 lessons:** 29 reused (15 `az-ai` lessons from AI-901, core-ai, core-ai-risk, core-exam), 15 new
+    shared lessons `az-ai.17–31` (model sizes, IaC and CI/CD, quotas, keyless RBAC, private networking, safety
+    evaluation, structured outputs and function calling, evaluations, memory, Agent Framework, tracing, translation,
+    and three Foundry IQ search lessons) written course-neutral, and 43 course-only lessons.
+  - **17 labs in one Foundry project** (`rg-ai103-labs`, gpt-5.4-mini and text-embedding-3-small) in the learner's own
+    subscription: keyless Python in Azure Cloud Shell, a guardrail, a RAG app on a Free-tier search service with
+    evaluations and tracing, a support agent with file search, a function tool and an MCP tool with approval, a
+    two-agent Agent Framework workflow, vision, image editing, text, speech and Content Understanding; each states cost
+    and clean-up, and the last lab deletes the resource group. 13 quizzes.
+  - **Mock tests:** a new pack `azure-ai-apps-and-agents-developer-ai-103` (2 × 50, 14/16/7/7/6 by the domain
+    midpoints), written in-session, independent accuracy review, course linked.
+  - **Every video names no course** (P10-41/42), English only. **Price:** ₹149 (over 50 lessons).
+
+### Course build: AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep (`aws-certified-sysops-administrator`) · improved before building (v61)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 23 of `docs/curriculum-resume.md` end to end in its own
+session, written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker:
+"Course build: AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep" (CB22-xx); brief `briefs/cb22.md`.
+
+- **What was planned before:** "existing, content replaced". The live course was Coming soon at ₹8000 with 8 sections
+  and 29 old SOA-C02 placeholder lessons (no videos), 11 quizzes and 5 labs. Learner records (23 Dec,
+  `course_learner_records`): 181 active enrolments (180 manual, 1 free), one ₹0 free order, and no progress or other
+  learner record. No mock pack existed; the certification `aws-cloudops-engineer-associate` did.
+- **Exam research (23 Dec):** the official SOA-C03 guide (v1.2, 29 Oct 2026) and certification page, transcribed to
+  wm-content `generator/inputs/exam-guides/aws-certified-sysops-administrator.md`. SOA-C03 replaced SOA-C02 on 30 Sep
+  2025 and the certification became CloudOps Engineer – Associate. Domains: Monitoring, Logging, Analysis,
+  Remediation and Performance Optimization 22%, Reliability and Business Continuity 22%, Deployment, Provisioning and
+  Automation 22%, Security and Compliance 16%, Networking and Content Delivery 18%. 65 questions (50 scored), 130
+  minutes, pass 720, US$150, valid 3 years, **no exam labs**. New in scope: containers (ECS/EKS monitoring), AI
+  workloads, Amazon Managed Service for Prometheus, AWS DevOps Agent and Kiro, S3 Files, Terraform and Git, CDK.
+- **Improved:**
+  - **Teach the current state:** DevOps Agent (GA Mar 2026), S3 Files (Apr 2026), CloudWatch Database Insights in
+    place of the Performance Insights console (end of life mid-2026), Incident Manager and Change Manager closed to
+    new customers (Nov 2025), EBS volumes changeable up to four times in 24 hours (Jan 2026), Trusted Advisor plan
+    tiers (Business Support+, Developer/Business Support end 1 Jan 2027), the new CloudFront create wizard.
+  - **Shared AWS operations library, split with CB21 and CB23:** 20 new operations-depth shared lessons
+    `aws-ops.05–.17` (CloudWatch metrics, agent, alarms, Logs, dashboards, container/serverless/AI monitoring,
+    EventBridge, Systems Manager, Automation, Patch/State Manager, AWS Backup, CloudFormation operations,
+    StackSets/RAM) and `aws-net.10–.16` (VPC build, private connectivity, TGW/VPN/Direct Connect, Route 53, Resolver,
+    CloudFront, Flow Logs and Reachability Analyzer), written course-neutral and registered in wm-content
+    `generator/inputs/aws-associate-shared.md`. CB21 owns the architect overviews `aws-net.02–.09` and
+    `aws-ops.03–.04`.
+  - **13 sections, 74 lessons:** 19 reused (core-exam, aws-ops.01/.02, aws-iam, aws-security.01–.04, aws-net.01,
+    core-cicd.05), 20 new shared, 35 course-only (`aws-certified-sysops-administrator.01–.35`). 17 labs in the
+    learner's own AWS account in us-east-1 (free tier or cents; clean-up in every lab), 13 quizzes of 10.
+  - **Mock-test pack** `aws-cloudops-engineer-associate`: two 65-question practice exams weighted 14/14/14/11/12 by
+    domain, about one in six multiple-response, 1–3 AWS documentation references each, written in-session from the
+    `mock --dry-run` prompts and saved through the mock stage's checks; independent accuracy review, then
+    `import_mock_tests`; the certification is linked to the course.
+  - **Replace, keep their access** (owner, 23 Dec): the old lessons are removed through the safe import (backup
+    first); no enrolment is removed, so the 181 learners get the new course at no charge.
+- **Quality:** two independent reviews split by sections (10 and 19 findings, all fixed), an independent mock
+  accuracy review, validate 0/0, tests pass, import dry run, live checks at 1440 and iPhone 13, P10-42 stills,
+  report `testing/cb22-aws-soa-c03.md`. Publish at ₹149 (74 lessons) once every lesson has its video.
+
+### Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep (`aws-certified-developer-associate`) · improved before building (v55)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 24 of `docs/curriculum-resume.md` end to end in its own
+session, written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker:
+"Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep" (CB23-xx); brief `briefs/cb23.md`. The models
+are CB5 (SCS-C03) and CB17 (AIP-C01).
+
+- **What was planned before:** "existing, content replaced". The live course is Coming soon with 27 old placeholder
+  lessons (no videos), 9 quizzes and 5 labs written for DVA-C02, at ₹3000. Learner records (23 Dec): 179 active
+  enrolments (178 manual, 1 free), no paid order, and no progress or other learner record on any lesson, quiz or lab.
+  No mock pack or certification exists for this exam.
+- **Exam research (23 Dec):** the official DVA-C03 guide and certification page: Development with AWS Services 30%,
+  Security 26%, Testing and Deployment 22%, Troubleshooting and Optimization 22%; 65 questions (50 scored), 130
+  minutes, pass 720, US$150, valid 3 years. DVA-C03 replaced DVA-C02 on 1 Dec 2026 and adds a Security task on AI
+  services (access, private connectivity, input/output filtering, agent security, sensitive logs) and AI-tool skills
+  in every domain (Kiro and Amazon Bedrock are in scope), presigned URLs, container images and container deployments.
+- **Improved:**
+  - **Teach the current state:** Kiro for AI-assisted development (Amazon Q Developer IDE plugins end of support
+    30 Apr 2027); OpenTelemetry and ADOT for tracing (X-Ray SDKs and daemon end of support 25 Feb 2027; the X-Ray
+    service keeps working); Copilot CLI ended 12 Jun 2026 (the guide still names "Copilot environments"; ECS Express
+    Mode is the path); CodeCommit generally available again; S3 Select closed to new customers.
+  - **One shared AWS developer library, split with the other AWS Associate courses:** 47 new shared lessons
+    `aws-dev.01–.47` (SDKs, Lambda, API Gateway, messaging and streams, DynamoDB, S3, caching, authorizers, presigned
+    URLs, encryption in code, certificates, AI security and AI-assisted development, packaging, configuration, SAM,
+    CDK, testing, CloudFormation, the Code services, containers, Beanstalk and Amplify, logging, metrics, tracing,
+    troubleshooting, optimisation) written course-neutral so CB21 (SAA-C03) and CB22 (SOA-C03) reuse them; CB21 takes
+    `aws-compute/storage/vpc/db.*`, CB22 `aws-ops.03+`.
+  - **13 sections, 71 lessons:** 19 reused (core-exam, aws-iam.03, aws-security.04, aws-ai.04/.05/.09/.10/.19,
+    core-ai-risk.02, core-cicd.05, Security Specialty .04/.05/.44/.57/.58), 52 new. 12 labs in the learner's own AWS
+    account in us-east-1 with CloudShell and the SAM CLI (free tiers or cents; never NAT gateways, databases, EKS or
+    provisioned concurrency), 13 quizzes.
+  - **Mock tests:** a new pack (2 × 65 by the domain weights) and certification, course linked; written in-session,
+    independent accuracy review.
+  - **Replace safely:** the import replaces the 27 old lessons only after the parent's OK (no learner records point at
+    them; the 179 enrolments keep the course).
+  - **Every video names no course** (P10-41/42), English only; product logos only from the renderer's `assets/logos/`.
+  - **Price:** ₹149 (over 50 lessons), published once every lesson has its video and the live checks pass.
+
+### Course build: Google Cloud Generative AI Leader Exam Prep (`google-cloud-generative-ai-leader-exam-prep`) · improved before building (v54)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 19 of `docs/curriculum-resume.md` end to end in its
+own session, written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size.
+Tracker: "Course build: Google Cloud Generative AI Leader Exam Prep" (CB20-xx); brief `briefs/cb20.md`. The model is
+CB3 (AIF-C01, a foundational AI exam, v32) and CB18 (in-session writing, v52).
+
+- **What was planned before:** "existing, content replaced". The live course is a Coming-soon shell (checked 23 Dec:
+  0 sections, 0 lessons, 0 enrolments), already linked to the certification `google-cloud-certified-generative-ai-leader`
+  (no exam facts). No mock pack exists for this exam.
+- **Exam research (23 Dec):** the certification page and the current English exam guide and study guide PDFs were read
+  and the guide transcribed to wm-content `generator/inputs/exam-guides/`: Fundamentals of gen AI ~30%, Google Cloud's
+  gen AI offerings ~35%, Techniques to improve gen AI model output ~20%, Business strategies for a successful gen AI
+  solution ~15%; 90 minutes, 50–60 multiple-choice questions, US$99, English, Japanese and Spanish, online or onsite,
+  valid 3 years, no prerequisites; for any job role, technical or not. Research notes with sources:
+  `generator/inputs/research/<slug>.md`.
+- **Improved:**
+  - **Teach the 2026 names the guide uses.** Vertex AI became **Gemini Enterprise Agent Platform** ("Agent Platform",
+    22 Apr 2026): Vertex AI Studio → **Agent Studio**, Vertex AI Search → **Agent Search**, AutoML → **Agent Platform
+    AutoML**; NotebookLM → **Gemini Notebook** (16 Jul 2026); Agentspace → **Gemini Enterprise**; the Customer
+    Engagement Suite's Conversational Agents → **CX Agent Studio** (the study guide calls the suite Gemini Enterprise
+    for Customer Experience). A former name is mentioned once where learners meet older material. Model versions
+    change monthly, so lessons name model families (Gemini, Gemma, Imagen, Veo, Gemini Nano), never version numbers.
+  - **A leader's course, not a builder's.** No code; labs are free or nearly free and run in a browser: the Gemini app,
+    Gemini Notebook and Google AI Studio with a personal Google account, one look-around lab in a Google Cloud trial
+    project (budget alert, Model Garden, Agent Studio, clean-up), and three document labs that build one gen AI
+    business case (data readiness, business case, responsible AI and security risk register).
+  - **14 sections, 57 lessons:** 17 reused (core-exam, core-ai, core-ai-risk.01/.02, gcp-ai.01/.02 from CB2), 5 new
+    shared Google lessons `gcp-ai.06–.10` (Google's foundation models, Agent Platform, pre-built AI APIs, SAIF,
+    AI-optimised infrastructure) written course-neutral for later Google courses, 35 course-only lessons. 10 labs,
+    14 quizzes.
+  - **Mock tests:** a new pack (2 × 50, 15/17/10/8 by the domain weights) on the existing certification slug
+    `google-cloud-certified-generative-ai-leader` (fills its empty exam facts), course linked; written in-session,
+    independent accuracy review.
+  - **Every video names no course** (P10-41/42), English only; product logos only from the renderer's `assets/logos/`.
+  - **Price:** ₹149 (over 50 lessons), published once every lesson has its video and the live checks pass.
+
+### Free previews and paid AI courses (`FP-xx`) · improved before building (v53)
+
+Owner, 23 Dec: free previews for "all courses", and the three older AI courses stay paid with no "free" wording.
+
+- **What a free preview is today.** `Lesson.is_preview` and `Lab.is_preview` (quizzes have one too) let anyone,
+  logged out included, open the item; the course page and lesson sidebar show it as open. The flag is on the
+  lesson or lab row, and a row can be shared by several courses (P10-12), so a shared first lesson is a preview
+  wherever it appears. That is acceptable: it is free in one course already.
+- **The rule (one place, `services/free_previews.py`):** lesson 1 is the first lesson in course order (sections
+  by order, then lessons by order); lab 1 is the first lab attached to the course (its section's order, then its
+  own order; labs not in a section come last). A course with no lab gets only the lesson. The rule only sets
+  flags; previews already set by hand (e.g. Prompting's five) stay, and the script lists them.
+- **Where it runs:** a `set_free_previews` admin script (every Published and Coming-soon course, or named slugs;
+  dry run unless `--apply`; prints every change), the content importer at the end of every import (so courses
+  from wm-content get it on import), and `set_course_price_and_publish` (so a course published by script gets it
+  in the same run, even if it was imported before this rule).
+- **Improved before building: Coming soon stays closed.** The course page already hides previews of a Coming-soon
+  course, but the lesson and lab content routes only checked the flag, so a preview in a Coming-soon course would
+  have opened to anyone with its id. Now the preview carve-out applies only when a **Published** course links the
+  lesson, lab or quiz (a quiz in no course stays open); everything else still needs login and access.
+- **"Free" wording:** a `remove_free_wording` admin script for the three AI courses (slugs as arguments; dry run;
+  prints table, field, old and new). It removes claims that the course is free ("a free, hands-on course", "Free
+  Course Intro", "free on YouTube"), in title, description, page lists, SEO fields and section, lesson, lab and
+  quiz text. "Free" about other things (a free GitHub account, the free tier of ChatGPT, free local embeddings) is
+  correct and stays. Prices and videos are not touched (P8-27 re-makes the videos). These courses are not in
+  wm-content, so the database is the source. Site-wide copy (homepage, pricing, emails, footer) is checked with
+  `find_text` and the source.
+
 ### Course build: Azure AI Fundamentals (AI-901) Exam Prep (`azure-ai-fundamentals-ai-901-exam-prep`) · improved before building (v52)
 
 Owner (23 Dec, wave 4): build the next courses of `docs/curriculum-resume.md` end to end in their own sessions,
@@ -1599,6 +1853,26 @@ mode." Today a learner watching full screen must leave it to find the next lesso
 - Tests: Playwright on desktop and phone (inline, full screen, card, locked next, last lesson, Shift+N, re-entry),
   no horizontal scroll; report `docs/testing/vp-next-lesson-fullscreen.md`; independent review.
 
+### Website review fixes (`SR-xx`) · improved before building (v58)
+
+From the website review (`reviews/2026-12-22-site-review.md`, P9-05). The owner said yes to the top three (23 Dec).
+
+- **SR-01 `/pricing` shows what we sell.** The old Trial / Standard ₹800 / Premium plan cards go. The page becomes
+  "Ways to learn": **Premium** (₹499/month auto-pay or ₹2,999/year, everything included, the main card, linking to
+  `/premium?from=pricing`), **one course** (from the lowest live course price, one-time, lifetime access), **one mock
+  test** (₹199, one-time, yours for good) and **free** (readiness check, free preview lessons, sample questions).
+  Prices come from the live data (Premium status, catalog, mock packs), never hard-coded. A short FAQ (FAQPage
+  JSON-LD) answers "monthly or one-time?", "cancel?", "what does a single course or mock test include?". A learner on
+  an old Trial/Standard subscription still sees "You're on the Standard plan" and a link to manage it in their
+  profile. The page no longer depends on the `subscriptions_enabled` switch (it isn't a subscription page any more);
+  cards whose product is switched off (Premium off, store closed, no published packs) are left out. The page title
+  and description change to match.
+- **SR-02 One Premium price phrase.** A shared `premiumPrice(premium)` gives "₹499/month" while monthly auto-pay is
+  offered and "₹499 / 30 days" only when it isn't (then the 30-day pass is what's sold). Every upgrade prompt, the
+  header's Premium link and the Premium share image use it.
+- **SR-03 Ads.** Waiting on the owner (Y-42): the AdSense script is on every page for the pending AdSense approval
+  (Y-06), so removing it or limiting it to the blog is the owner's call.
+
 ### Mock tests: buy one pack alongside Premium (`MT-xx`) · improved before building (v47)
 
 Owner, 22 Dec: "buy-just-this option. Lets build this." A learner can buy a single mock-test pack without
@@ -1627,6 +1901,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 
 | Date | Decision |
 |---|---|
+| 23 Dec | **FDE learning path** (review `reviews/2026-12-22-fde-learning-path.md`): fill the path page (outcomes, audience, prerequisites, FAQs), reorder it (AI for Beginners optional; Build AI products → Deploy them anywhere → Work with customers), fix the GCP Agentic Architect lab guides before they are recorded (retired `gemini-2.5-flash` → `gemini-3.8-flash`, model calls at `global`). The owner questioned the value of the Playbook course; CB15 had already written it and published it the same day, so it stays as the last step (REV-FDE-03). |
 | 22 Dec | **Real product logos only, never drawn** (owner: "Don't draw product logo. Try to find a product logo and use it."): lesson videos show official logo files (AWS, Azure and Google Cloud icon kits, CNCF artwork, vendor marks via Simple Icons and devicon), each with its source recorded in the renderer's `assets/logos/`; a product with no official file gets no logo. Lab screen recordings are out of scope (P10-45, P10-46). |
 | 22 Dec | **Mock-test packs are sold one by one again, alongside Premium** (owner: "buy-just-this option"): **₹199 per pack, every published pack**, price and on/off editable per pack in admin; Premium stays the main offer and still includes every pack (MT-00). |
 | 22 Dec | **AWS Certified Security – Specialty (SCS-C03) is written in this session with subagents, not with the API key** (owner: "use claude code usage"); English only; mock-test pack written in session; published at ₹149 (86 lessons, large) once every lesson has its video and the live checks pass (CB5-00). |
@@ -1685,6 +1960,11 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 22 Dec | **Courses written in Claude sessions, not with the API key** (owner, CB6 and wave 2: "no dont use keys for it / use claude code usage"): no paid Curriculum or `mock` runs; lessons, scripts, quizzes, labs and packs are written in session in the generator's formats (as CB1); free dry runs are fine. Cloud and DevOps Interview Prep is priced ₹129 (45 lessons) and published once every lesson has its video
 | 23 Dec | **Old courses off YouTube by re-rendering their own source** (owner: "just change the logo and get it re-rendered"): the five YouTube courses are re-rendered from the private source repo with WebMagic branding; lines in the owner's voice that mention dabeer.ai, YouTube or "free" are cut, never re-voiced; Kokoro lessons may be re-voiced in the same voice. Lab screen recordings have no source and stay on YouTube until the owner decides. Nothing is deleted from YouTube without the owner's OK. |
 | 23 Dec | **P8-27 changes (owner, v49):** (1) no video may say or show "dabeer.ai" in any form or "subscribe" (narration, screen, captions, chapters); (2) every re-rendered lesson is narrated with Kokoro `am_fenrir`, never the owner's voice clone, and the clone's recordings are never uploaded or published; (3) old lab screen recordings come off the site when their course switches (old links kept to put back) and are recorded again later with WebMagic branding. |
+| 23 Dec | **Free previews and paid AI courses (owner, v53):** (1) **free previews for all courses**: lesson 1 and lab 1 of every Published and Coming-soon course, set automatically by the importer and `set_course_price_and_publish` for new courses; previews of a Coming-soon course stay closed until it is published; (2) **wm-content stays public** (both repos public since 23 Dec, so GitHub Actions is free; Y-41 closed); (3) **AI for Beginners, Prompting for Professionals and AI Builder stay paid**: every "free" wording about these courses is removed; prices and videos unchanged. |
+| 23 Dec | **No "free" on any paid course (owner, later on 23 Dec, v53):** the "free" wording clean-up covers every paid course, not only the three AI courses (Docker: Zero to Pro, AWS Foundation, the Kubernetes, CLF-C02, AZ-900 and Terraform prep courses and any other): `remove_free_wording --all --site`. "Free" about other things (a free Azure or GitHub account, the free readiness check) stays. |
+| 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
+| 23 Dec | **DVA-C03 course replaced, enrolled learners keep access (owner, CB23, v60):** the old 27-lesson `aws-certified-developer-associate` (Coming soon; 179 active enrolments: 178 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 71-lesson DVA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 179 learners get the new version at no charge; the enrolment count is checked again afterwards. |
+| 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
 
 ## 4. How we work
 
