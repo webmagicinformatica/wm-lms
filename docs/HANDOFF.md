@@ -782,7 +782,7 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   added to and edited (owner, 19 Dec). **Replace** (wm-content #6, CB1-07) is a manual run only: the workflow's
   `replace` input (and `clear_progress`, which needs it), one Coming-soon course per run, never `all`; dry run it
   first, since the summary lists what would be removed and any learner records that block it, and a refused
-  replace fails the run. `clear_progress` deletes learner lesson progress on removed lessons and quiz attempts on
+  replace fails the run. `clear_progress` deletes learner lesson progress and bookmarks on removed lessons and quiz attempts on
   removed quizzes (after a backup, saved in it; quiz attempts since 23 Dec, CB27): ask the owner. First
   used for Linux: Zero to Pro on 19 Dec (6 old sections, 25 placeholder lessons and 1 quiz removed; backup
   `course-backups/linux-for-beginners-20261219T220233Z-….json`).
