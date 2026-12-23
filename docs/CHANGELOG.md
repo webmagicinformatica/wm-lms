@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AI Coding Assistants for Engineers, CB13, wm-content #22)
+
+- New course **AI Coding Assistants for Engineers**, live at ₹129: 9 sections and 35 video lessons on using AI
+  coding assistants well in real engineering work. It covers context and project instruction files (AGENTS.md,
+  CLAUDE.md, Copilot instructions), prompting with a plan, agents in the IDE and the terminal with safe permissions,
+  MCP and reusable skills, and reviewing, testing, debugging and securing AI-written code. It also covers team
+  adoption and a capstone. It is vendor-neutral, with GitHub Copilot, Claude Code, OpenAI Codex and Grok Build
+  (formerly Cursor), and was checked against the tools as they are in December 2026. It has 9 section quizzes
+  (90 questions) and 11 hands-on labs in a GitHub Codespace on one sample Python repository, using GitHub Copilot
+  Free and Copilot CLI. 8 lessons are shared with the AI library courses.
+
 ## 23 Dec 2026 (Old courses off YouTube, P8-27, part 1)
 
 - Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons`: a lesson that plays a YouTube video can now
