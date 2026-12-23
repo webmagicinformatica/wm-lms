@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 68** · 23 Dec 2026
+**Version 69** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,40 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Kubernetes: Zero to Pro (`kubernetes-for-beginners`) · improved before building (v69)
+
+Owner (23 Dec, wave 7: "take more 5 course"): build row 37 of `docs/curriculum-resume.md` end to end in its own
+session (brief `docs/briefs/cb31.md`), **written in the session, no API key**, rendered by hand-dispatched runs and
+published by size. Tracker: "Course build: Kubernetes: Zero to Pro" (CB31-xx).
+
+- **What was there:** a Coming-soon course with 6 sections, 32 placeholder lessons (no video), 1 quiz, 0 labs.
+  Learner records (run 51433571181): 173 active enrolments (172 manual, 1 free), one ₹0 FREE order, and no lesson
+  progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Under the owner's rule ("Replace; tiny
+  progress is fine") the old lessons are **replaced** on the safe import path (backup first); everyone enrolled keeps
+  access at no charge, and the enrolment count is checked afterwards.
+- **Current state taught (read 23 Dec on kubernetes.io):** Kubernetes **v1.38** (16 Dec 2026; 1.35–1.37 still
+  patched). Recent changes the lessons use: in-place Pod resize (GA 1.35) and Pod-level resources and resize (GA 1.38);
+  sidecar containers (GA); user namespaces (GA 1.36); image volumes (GA 1.36); Metrics API `metrics.k8s.io/v1` (GA
+  1.37, v1alpha1 removed 1.38); HPA scale to zero (beta 1.37); kuberc (GA 1.38); kubectl always on WebSockets and
+  `/openapi/v3`; KYAML (GA 1.37). Deprecations: Service `.spec.externalIPs` (1.36, removal planned 1.43); kube-proxy
+  `ipvs` mode (deprecated 1.35; nftables is the recommended replacement); kube-dns (no packages after 1.40);
+  cgroup v1 (kubelet refuses it by default since 1.35); `gitRepo` volumes removed (1.36). **Ingress NGINX was retired
+  in March 2026** (no more fixes; move to Gateway API or another controller; Gateway API v1.6). Kubernetes Dashboard
+  is archived (Headlamp). Helm 4 is current.
+- **Shape:** 10 sections, **45 lessons**: 34 new shared `k8s-core.*` lessons (registered in wm-content
+  `generator/inputs/k8s-shared.md`, wm-content #73, written course-neutral so KCNA, CKA, CKAD and CKS reuse them),
+  2 new library lessons (`core-containers.01`, `.02`), 2 course-only lessons (start here; production checklist and next
+  steps) and 7 reused lessons (`core-containers.03`, `core-cicd.05`, `gitops-argo.01`, `k8s-security.01`, `.03`,
+  and CB35's `.06` NetworkPolicy and `.23` securityContext). **18 labs** on a local **kind** cluster inside a GitHub
+  Codespace (no cloud account, no card), building one small app (a web front end, an API and a Redis/Postgres back
+  end) from a single Pod to a production-ready release with Helm, probes, autoscaling, NetworkPolicies and a
+  troubleshooting drill; **10 quizzes** (100 questions). Price ₹129 (35–50 lessons).
+- **Dependency:** `k8s-security.06` and `.23` are written by the CB35 session; if their videos are not in when this
+  course's are, publishing waits for them (reported to the parent).
+- **Quality:** labs are checked with kubectl v1.38 client-side and against a local API server where possible (this
+  sandbox can't start kind: nested runc fails), every reused lesson's job is checked for `course_title: ""`, and two
+  independent reviews split by sections.
 
 ### Course build: Agentic DevOps Engineer Expert (AZ-401) Exam Prep (`designing-and-implementing-microsoft-devops-solutions`, was AZ-400) · improved before building (v66)
 
