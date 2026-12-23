@@ -2,6 +2,59 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep, CB19, wm-content #46, #319)
+
+- New course **Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep**, ₹149: 13 sections and 87 video
+  lessons (about 6 hr 59 min), following the five domains of Microsoft's AI-103 study guide (AI-103 replaced
+  AI-102).
+  - Planning and managing Microsoft Foundry: projects, model deployments, keyless access with managed
+    identities and Entra roles, guardrails, monitoring and evaluation.
+  - Generative AI and agents: Foundry Agent Service and its tools, Foundry IQ knowledge with Azure AI Search, the
+    agent object model and publishing to Microsoft 365 Copilot and Teams, and Microsoft Agent Framework.
+  - Computer vision, text analysis and speech, and information extraction with Content Understanding.
+  - 17 guided hands-on labs in the learner's own Azure subscription (Foundry portal and Python in Cloud Shell,
+    keyless), each with cost notes and clean-up. 13 quizzes (130 questions).
+  - 29 lessons are shared with other Azure, AI and GitHub courses. No video names a course.
+- New AI-103 mock tests **Practice Exam 1** and **Practice Exam 2**: 50 questions each, weighted by domain like the
+  real exam, for the new certification "Microsoft Certified: Azure AI Apps and Agents Developer Associate", which
+  is linked from the course page (#319).
+- Testing report: `docs/testing/cb19-azure-ai-103.md`.
+## 23 Dec 2026 (AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep, CB21, wm-content #47)
+
+- **AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep** is rebuilt for exam guide v1.1 and published
+  at ₹149: 15 sections and 77 video lessons (about 8 hr 2 min).
+  - It follows the four exam domains: secure, resilient, high-performing and cost-optimized architectures.
+  - It covers IAM and multi-account security, VPC networking, EC2 and Auto Scaling, load balancers, Lambda and
+    containers, SQS, SNS, EventBridge and Step Functions, S3, EBS, EFS and FSx, and RDS, Aurora, DynamoDB and
+    ElastiCache.
+  - It also covers Route 53 and CloudFront, disaster recovery, analytics, migration and cost optimization.
+  - It has 13 guided labs in the learner's own AWS account and 15 quizzes (150 questions).
+  - The old 191-lesson draft was replaced. Every enrolled learner keeps access.
+- The SAA-C03 mock-test pack (3 × 65) was refreshed for current service names and facts after an independent review.
+  It is linked to the course, and the certification page now shows the exam facts.
+- 15 lessons are reused from other courses, and 34 new AWS lessons are written so other courses can reuse them. No
+  video names a course.
+- Testing report: `docs/testing/cb21-aws-saa-c03.md`.
+## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
+
+- New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),
+  following the four sections of Google's exam guide. No coding is needed.
+  - It covers gen AI fundamentals, data and the ML lifecycle, and Google's models (Gemini, Gemma, Imagen and Veo).
+  - It covers the 2026 product line-up: the Gemini app and Gems, Gemini Notebook, Gemini in Workspace, Gemini
+    Enterprise, Agent Search, customer engagement, and Gemini Enterprise Agent Platform with Agent Studio.
+  - It covers ways to improve model output (prompting, grounding, RAG, tuning) and business strategy, Secure AI
+    (SAIF) and Responsible AI.
+  - It has 10 guided hands-on labs (browser, document and one console lab with clean-up) and 14 quizzes
+    (140 questions).
+  - 17 lessons are shared with other AI and exam courses. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **Generative AI Leader Practice Exam 1** and **Practice Exam 2**: 50 questions in 90 minutes each,
+  weighted by domain like the real exam. They are linked from the course page ("Practice for Generative AI Leader"),
+  and the certification page lists the exam's duration, question count, fee and delivery (#318).
+- Fix: course durations just under a whole hour read like "4 hr 60 min". They now read "5 hr". Section badges and
+  clock times ("0:60") had the same rounding flaw and are fixed too.
+- Testing report: `docs/testing/cb20-gcp-genai-leader.md`.
+
 ## 23 Dec 2026 (LLMOps: Running AI in Production, CB14, wm-content #35)
 
 - **LLMOps: Running AI in Production** is rebuilt from an empty Coming-soon shell: 10 sections and 46 video lessons
@@ -38,7 +91,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
 
 - **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
-  2026). It replaces the old 27-lesson course and stays **Coming soon** until every lesson has its video.
+  2026). It replaces the old 27-lesson course and is **published at ₹149**.
   - All 179 enrolled learners keep access to the new version at no charge (owner decision, BLUEPRINT v60).
   - The old structure was backed up before the replace.
 - 13 sections with 71 video lessons:
