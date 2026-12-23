@@ -298,6 +298,31 @@ in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Plan: 
 | CB19-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb19-azure-ai-103.md`; CHANGELOG | Quality | Claude |
 | CB19-10 | todo | Price by size (₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
+
+## Course build: AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep (owner, 23 Dec)
+
+`aws-certified-sysops-administrator`, row 23 of `curriculum-resume.md` (existing Coming-soon course with ~29 old
+SOA-C02 lessons, content replaced), wave 5, its own session (brief `briefs/cb22.md`). Written in the session, no API
+key. Shares AWS library lessons with CB21 (SAA-C03) and CB23 (DVA-C03). Content lives in `wm-content`; this repo gets
+docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB22-00 | done | Decisions (owner, 22–23 Dec, from the parent session): written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared AWS lessons (coordinated with CB21/CB23); mock-test pack; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB22-01 | done | Learner records on the live course before any replace (`course_learner_records`, wm-lms #302): Coming soon, 8 sections, 29 lessons (no videos), 181 active enrolments (180 manual, 1 free), 1 order (₹0, free), no progress or other learner record; sent to the parent | Content | Claude |
+| CB22-02 | done | Exam research: current SOA-C03 guide (domains, weights, format) and certification page; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB22-03 | done | Plan (BLUEPRINT): sections, lessons (reused / new shared `aws-*` / course-only), labs, quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB22-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` | Content | Claude |
+| CB22-05 | done | Validate, `check`, two independent reviews (split by sections); fix every finding (review 1: 10 findings, review 2: 19, all fixed; validate 0/0, pytest 103 passed) | Quality | Claude |
+| CB22-06 | done | Import: wm-content #41 merged (Coming soon); owner decision "Replace, keep their access" (CB22-12); replace dry run, then replace with backup `course-backups/aws-certified-sysops-administrator-20261223T131452Z-…`: old 8 sections, 29 lessons, 11 quizzes, 5 labs removed; now 13 sections, 74 lessons, 13 quizzes, 17 labs; enrolments still 181 | Content | Claude |
+| CB22-07 | in_progress | Renderer sync (English only, `course_title: ""`): renderer #103 merged (55 jobs, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 55; daily renders by hand until every lesson has its video | Content | Claude |
+| CB22-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
+| CB22-09 | in_progress | Mock-test pack SOA-C03 `aws-cloudops-engineer-associate`: 2 × 65 by domain weight (14/14/14/11/12), written in-session; independent accuracy review fixed (2 errors, 10 nits, near-duplicates, longest-option giveaways); `import_mock_tests` | Content | Claude |
+| CB22-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb22-aws-soa-c03.md`; CHANGELOG | Quality | Claude |
+| CB22-11 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB22-12 | done | Decision (owner, 23 Dec, via the parent): "Replace, keep their access": replace the old lessons; every enrolled learner keeps access to the new version at no charge; wait only if there is a paid order or real progress (there was neither) | Decision | You |
+| CB22-13 | done | Shared lesson keys agreed with CB21/CB23: CB22's operations-depth lessons are `aws-ops.05–.17` and `aws-net.10–.16`, registered in wm-content `generator/inputs/aws-associate-shared.md` | Planning | Claude |
+
 ## Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep (owner, 23 Dec)
 
 `aws-certified-developer-associate`, row 24 of `curriculum-resume.md` (existing Coming-soon course with 27 old lessons,

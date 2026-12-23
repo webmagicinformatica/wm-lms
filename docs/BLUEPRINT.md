@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 60** · 23 Dec 2026
+**Version 61** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -968,6 +968,48 @@ CB17 (AIP-C01, v51).
     midpoints), written in-session, independent accuracy review, course linked.
   - **Every video names no course** (P10-41/42), English only. **Price:** ₹149 (over 50 lessons).
 
+### Course build: AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep (`aws-certified-sysops-administrator`) · improved before building (v61)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 23 of `docs/curriculum-resume.md` end to end in its own
+session, written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker:
+"Course build: AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep" (CB22-xx); brief `briefs/cb22.md`.
+
+- **What was planned before:** "existing, content replaced". The live course was Coming soon at ₹8000 with 8 sections
+  and 29 old SOA-C02 placeholder lessons (no videos), 11 quizzes and 5 labs. Learner records (23 Dec,
+  `course_learner_records`): 181 active enrolments (180 manual, 1 free), one ₹0 free order, and no progress or other
+  learner record. No mock pack existed; the certification `aws-cloudops-engineer-associate` did.
+- **Exam research (23 Dec):** the official SOA-C03 guide (v1.2, 29 Oct 2026) and certification page, transcribed to
+  wm-content `generator/inputs/exam-guides/aws-certified-sysops-administrator.md`. SOA-C03 replaced SOA-C02 on 30 Sep
+  2025 and the certification became CloudOps Engineer – Associate. Domains: Monitoring, Logging, Analysis,
+  Remediation and Performance Optimization 22%, Reliability and Business Continuity 22%, Deployment, Provisioning and
+  Automation 22%, Security and Compliance 16%, Networking and Content Delivery 18%. 65 questions (50 scored), 130
+  minutes, pass 720, US$150, valid 3 years, **no exam labs**. New in scope: containers (ECS/EKS monitoring), AI
+  workloads, Amazon Managed Service for Prometheus, AWS DevOps Agent and Kiro, S3 Files, Terraform and Git, CDK.
+- **Improved:**
+  - **Teach the current state:** DevOps Agent (GA Mar 2026), S3 Files (Apr 2026), CloudWatch Database Insights in
+    place of the Performance Insights console (end of life mid-2026), Incident Manager and Change Manager closed to
+    new customers (Nov 2025), EBS volumes changeable up to four times in 24 hours (Jan 2026), Trusted Advisor plan
+    tiers (Business Support+, Developer/Business Support end 1 Jan 2027), the new CloudFront create wizard.
+  - **Shared AWS operations library, split with CB21 and CB23:** 20 new operations-depth shared lessons
+    `aws-ops.05–.17` (CloudWatch metrics, agent, alarms, Logs, dashboards, container/serverless/AI monitoring,
+    EventBridge, Systems Manager, Automation, Patch/State Manager, AWS Backup, CloudFormation operations,
+    StackSets/RAM) and `aws-net.10–.16` (VPC build, private connectivity, TGW/VPN/Direct Connect, Route 53, Resolver,
+    CloudFront, Flow Logs and Reachability Analyzer), written course-neutral and registered in wm-content
+    `generator/inputs/aws-associate-shared.md`. CB21 owns the architect overviews `aws-net.02–.09` and
+    `aws-ops.03–.04`.
+  - **13 sections, 74 lessons:** 19 reused (core-exam, aws-ops.01/.02, aws-iam, aws-security.01–.04, aws-net.01,
+    core-cicd.05), 20 new shared, 35 course-only (`aws-certified-sysops-administrator.01–.35`). 17 labs in the
+    learner's own AWS account in us-east-1 (free tier or cents; clean-up in every lab), 13 quizzes of 10.
+  - **Mock-test pack** `aws-cloudops-engineer-associate`: two 65-question practice exams weighted 14/14/14/11/12 by
+    domain, about one in six multiple-response, 1–3 AWS documentation references each, written in-session from the
+    `mock --dry-run` prompts and saved through the mock stage's checks; independent accuracy review, then
+    `import_mock_tests`; the certification is linked to the course.
+  - **Replace, keep their access** (owner, 23 Dec): the old lessons are removed through the safe import (backup
+    first); no enrolment is removed, so the 181 learners get the new course at no charge.
+- **Quality:** two independent reviews split by sections (10 and 19 findings, all fixed), an independent mock
+  accuracy review, validate 0/0, tests pass, import dry run, live checks at 1440 and iPhone 13, P10-42 stills,
+  report `testing/cb22-aws-soa-c03.md`. Publish at ₹149 (74 lessons) once every lesson has its video.
+
 ### Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep (`aws-certified-developer-associate`) · improved before building (v55)
 
 Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 24 of `docs/curriculum-resume.md` end to end in its own
@@ -1922,6 +1964,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **No "free" on any paid course (owner, later on 23 Dec, v53):** the "free" wording clean-up covers every paid course, not only the three AI courses (Docker: Zero to Pro, AWS Foundation, the Kubernetes, CLF-C02, AZ-900 and Terraform prep courses and any other): `remove_free_wording --all --site`. "Free" about other things (a free Azure or GitHub account, the free readiness check) stays. |
 | 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
 | 23 Dec | **DVA-C03 course replaced, enrolled learners keep access (owner, CB23, v60):** the old 27-lesson `aws-certified-developer-associate` (Coming soon; 179 active enrolments: 178 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 71-lesson DVA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 179 learners get the new version at no charge; the enrolment count is checked again afterwards. |
+| 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
 
 ## 4. How we work
 
