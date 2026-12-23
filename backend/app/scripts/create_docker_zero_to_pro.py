@@ -75,9 +75,9 @@ COURSE = {
         "Diagnose slow and leaking containers with stats, limits and logs",
         "Build and deploy images through a GitHub Actions pipeline",
     ],
-    "seo_title": "Docker: Zero to Pro | Free Hands-On Docker Course",
+    "seo_title": "Docker: Zero to Pro | Hands-On Docker Course",
     "seo_description": (
-        "Free hands-on Docker course: containerize a real app, run it with Docker Compose, secure it and ship it "
+        "Hands-on Docker course: containerize a real app, run it with Docker Compose, secure it and ship it "
         "with CI/CD. 12 labs in GitHub Codespaces, nothing to install."
     ),
     "tools": ["Docker", "Docker Compose", "GitHub Actions", "PostgreSQL", "Redis", "Nginx", "Python", "Trivy"],

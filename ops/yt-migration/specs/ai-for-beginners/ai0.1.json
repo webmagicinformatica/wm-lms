@@ -1,28 +1,16 @@
 {
- "drop": [
-  "u2",
-  "u3",
-  "u4",
-  "r3"
- ],
- "cut": {
-  "w1": [
-   [
-    2,
-    10
-   ]
-  ]
- },
+ "drop": ["u3", "u4"],
  "text": {
-  "w1": "First, welcome."
+  "w1": "First, welcome.",
+  "u2": "The labs, starter files and quizzes are all on the course page, right next to each lesson. Keep it open while you watch.",
+  "r3": "Three. Labs, files and quizzes are on the course page, right next to each lesson."
  },
- "hide": [
-  "#wl0",
-  "#uc0",
-  "#uc1",
-  "#uc2",
-  "#rc3"
+ "hide": ["#wl0", "#uc1", "#uc2"],
+ "replace": [
+  ["DESCRIPTION</div>", "COURSE PAGE</div>"],
+  ["One link, everything you need", "Everything next to each lesson"],
+  ["Labs and files: the link in the description. Questions: the comments.", "Labs, files and quizzes: on the course page, next to each lesson."]
  ],
- "note": "Welcome no longer names dabeer.ai or says the series is free (the WebMagic logo shows under WELCOME TO); the description-link, comments and Instagram/YouTube lines and their cards are gone; recap keeps points 1 and 2. The lesson strip in the 'how to use this series' scene moves to the middle of the screen.",
- "css": "#use #lts,#use svg.abs{transform:translateY(330px)}"
+ "css": "#uc0{left:700px !important}",
+ "note": "Welcome no longer names dabeer.ai or says the series is free; the description line now points to the course page; the comments and Instagram/YouTube lines and cards are gone."
 }

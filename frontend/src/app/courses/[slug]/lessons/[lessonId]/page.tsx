@@ -28,7 +28,7 @@ import { LockIcon } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
 import { CourseAssistant } from "@/components/lesson-viewer/course-assistant";
 import { LockedAssistant } from "@/components/lesson-viewer/locked-assistant";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import type { MockPracticeCard } from "@/lib/mock-tests";
 import { PracticeCard } from "@/components/mock-tests/practice-card";
 import { CourseCareerPanel } from "@/components/career/course-career-panel";
@@ -226,7 +226,7 @@ export default async function LessonPage({
             courseTitle={course.title}
             lessonTitle={lessonMeta?.title ?? "this lesson"}
             dailyLimit={assistant.daily_limit}
-            price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
+            price={premium ? premiumPrice(premium) : undefined}
           />
         ),
       });

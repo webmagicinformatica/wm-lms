@@ -9,7 +9,7 @@ import { MobileNav, SiteNav } from "@/components/site-nav";
 import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import { getSiteFeatures, hiddenPathPrefixes } from "@/lib/site-features";
 import { getNavCatalog, learnColumns } from "@/lib/nav-catalog";
 import { LearnMenu, splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
@@ -40,7 +40,7 @@ export async function SiteHeader() {
           enabled: true,
           active: premium.active,
           activeUntil: premium.active_until,
-          price: `${rupees(premium.monthly_price)} / 30 days`,
+          price: premiumPrice(premium),
         }
       : null;
   // Upgrade prompts in the menu only when Premium is on and the visitor is
@@ -61,7 +61,7 @@ export async function SiteHeader() {
     panel: upsell
       ? {
           kind: "upsell",
-          price: premium ? `${rupees(premium.monthly_price)} / 30 days` : null,
+          price: premium ? premiumPrice(premium) : null,
           href: "/premium?from=nav-mega",
         }
       : member

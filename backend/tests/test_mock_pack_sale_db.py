@@ -36,9 +36,10 @@ def test_single_pack_sale_alongside_premium(monkeypatch):
     import app.api.routes.mock_tests as routes
     import app.api.routes.payments as payments
 
-    monkeypatch.setattr(
-        routes, "create_razorpay_order", lambda amount, currency, receipt: {"id": f"order_{receipt[:8]}", "amount": amount}
-    )
+    async def fake_order(amount, currency, receipt):
+        return {"id": f"order_{receipt[:8]}", "amount": amount}
+
+    monkeypatch.setattr(routes, "create_razorpay_order", fake_order)
     # Stands in for Razorpay's check: any signature "valid" passes (the route must still bind it to the order).
     monkeypatch.setattr(payments, "verify_payment_signature", lambda o, p, sig: sig == "valid")
 

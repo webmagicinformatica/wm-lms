@@ -196,8 +196,14 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
   (sidebar and phone bar) and compares the course price against Premium (₹/month, number of included courses from
   `GET /api/premium` `course_count`). "Buy just this course" carries on with the original click; "Get Premium" goes to
   `/premium?from=course-buy-dialog`. Shown only while Premium is on sale and the course is included.
-- **Pricing page.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and 1-year
-  pass only); without auto-pay keys the 30-day pass is the monthly option.
+- **Premium page checkout.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and
+  1-year pass only); without auto-pay keys the 30-day pass is the monthly option.
+- **`/pricing` (SR-01, v58).** No longer the old Trial/Standard subscription page: it shows what's sold, from live data
+  (Premium status, `/api/catalog/courses` lowest price, `/api/mock-tests` lowest on-sale pack), plus a FAQ (FAQPage
+  JSON-LD). Learners on an old Trial/Standard subscription see a note pointing to their profile. It 404s only while
+  the store is closed (`requireStoreOpenOrMember`), not on `subscriptions_enabled`.
+- **Premium price wording (SR-02).** Always `premiumPrice(premium)` from `lib/premium-status.ts`: "₹499/month" while
+  auto-pay is offered, "₹499 / 30 days" otherwise. Don't hard-code "/ 30 days" in upgrade prompts.
 
 ### Premium notifications (P2-23)
 
@@ -686,6 +692,25 @@ importers and scripts are all covered because the model does it; a bulk `update(
 so don't write these columns that way. Rows saved before 19 Dec, and after any database restore (a restore
 skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain-text views use `stripHtml` in `frontend/src/lib/seo.tsx`, which decodes `&amp;` and friends.
 
+### Free previews (FP-01, 23 Dec)
+
+- Owner rule: **lesson 1 and lab 1 of every course are free previews** (`Lesson.is_preview`, `Lab.is_preview`).
+  One implementation: `backend/app/services/free_previews.py` (`first_items`, `ensure_free_previews`,
+  `ensure_free_previews_for`). Lesson 1 = sections by `order`, then `SectionLesson.order`; lab 1 = the attachment's
+  section position, then `CourseLabAttachment.order`, labs without a section last. Flags are only switched on.
+- Called by: `import_course_outline.import_outline` after every import (so the content library API and wm-content
+  merges set it; the stat is "free previews set"), `set_course_price_and_publish` for every listed course, and the
+  `set_free_previews` admin script (all Published and Coming-soon courses, or named slugs).
+- Access (`core/access.py`): the preview carve-out in `authorize_lesson_access` / `authorize_lab_access` applies only
+  when a **Published** course links the lesson or lab, so Coming-soon previews stay closed even by id (the catalog
+  detail already hid them). Preview quizzes (`catalog._authorize_quiz_access`) follow the same rule, except a quiz in no
+  course at all, which stays open. Importer runs log a note when the preview row is shared with other courses.
+- The flag is on the shared row: a shared lesson that is lesson 1 somewhere is a preview in every course using it.
+- Paid-course wording: `remove_free_wording` (dry run; `--site` for the welcome and launch emails and the
+  new-course push) removes claims that a course is free. The email footer, the push default, the push opt-in,
+  the Notify-me box, the mock-test "Courses that prepare you" cards, the PWA manifest and the LinkedIn share text no
+  longer call courses free.
+
 ### Content library import (P10-11, 19 Dec)
 
 The private repo `webmagicinformatica/wm-content` loads courses into the site through an API, so course content
@@ -929,6 +954,16 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 9. Known gotchas
 
+- **Razorpay calls (checkout ReadTimeout, 14-23 Dec; RZ-01).** `services/razorpay_client.py`: every call has a
+  `(4, 6)` s (connect, read) timeout, and a pooled connection idle over 60 s is dropped before the next call (likely
+  cause: cloud NAT forgets idle TCP flows and a request on such a socket hangs to the read timeout). `create_order` retries only
+  timeouts and connection errors, up to 3 attempts within ~24 s; before a retry it looks the order up by `receipt`
+  (our order / cart checkout id) and reuses it, because Razorpay doesn't refuse a second order with the same
+  receipt. Async routes call `create_order_async` (the SDK blocks; inline it froze the worker). When every attempt
+  fails it raises `RazorpayUnavailable`: `main.py` answers 503 `{detail: "Payment service is slow, please try
+  again.", code: "payment_provider_slow"}`, logs it (source `razorpay`), and the checkout buttons show that text
+  (`frontend/src/lib/payment-errors.ts`). The SDK's own retry stays off (it retries POSTs blindly). Read-only check
+  for paid-but-not-fulfilled: admin script `payment_reconcile_check`.
 - **Error log and alerts (P6-08).** Every unhandled error goes through `services/error_log.py` `record_error`
   (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
   `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests

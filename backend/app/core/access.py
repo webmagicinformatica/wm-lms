@@ -9,7 +9,7 @@ from app.core.deps import get_current_user
 from app.database import get_db
 from app.models.classroom import ClassroomBatch, ClassroomCourse
 from app.models.community import CommunityPost, CommunityScope
-from app.models.course import Course, Lesson, Section, SectionLesson
+from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionStatus
@@ -194,6 +194,28 @@ async def has_course_access(db: AsyncSession, user: User, course: Course) -> boo
     )
 
 
+async def _lesson_in_published_course(db: AsyncSession, lesson_id: UUID) -> bool:
+    """A preview lesson opens to everyone only through a Published course (BLUEPRINT v53): the course page hides a
+    Coming-soon course's previews, and the content routes must not open them by id either."""
+    return await db.scalar(
+        select(SectionLesson.id)
+        .join(Section, SectionLesson.section_id == Section.id)
+        .join(Course, Section.course_id == Course.id)
+        .where(SectionLesson.lesson_id == lesson_id, Course.status == CourseStatus.PUBLISHED)
+        .limit(1)
+    ) is not None
+
+
+async def _lab_in_published_course(db: AsyncSession, lab_id: UUID) -> bool:
+    """Lab twin of _lesson_in_published_course."""
+    return await db.scalar(
+        select(CourseLabAttachment.id)
+        .join(Course, CourseLabAttachment.course_id == Course.id)
+        .where(CourseLabAttachment.lab_id == lab_id, Course.status == CourseStatus.PUBLISHED)
+        .limit(1)
+    ) is not None
+
+
 async def authorize_lesson_access(
     db: AsyncSession, lesson: Lesson, course_id: UUID | None, user: User | None
 ) -> SectionLesson | None:
@@ -211,7 +233,7 @@ async def authorize_lesson_access(
             .where(SectionLesson.lesson_id == lesson.id, Section.course_id == course_id)
         )
 
-    if lesson.is_preview and not await courses_hidden(db):
+    if lesson.is_preview and not await courses_hidden(db) and await _lesson_in_published_course(db, lesson.id):
         return link
 
     if user is None:
@@ -234,8 +256,8 @@ async def authorize_lab_access(
 ) -> CourseLabAttachment | None:
     """Raises if the caller can't see this lab's real content/resources.
     Returns the CourseLabAttachment link (for section_id/order), if course_id
-    was given and matched. Preview labs are open to anyone, like preview
-    lessons and quizzes; every other lab requires login + course access."""
+    was given and matched. Preview labs in a Published course are open to
+    anyone, like preview lessons; every other lab requires login + course access."""
     link = None
     if course_id is not None:
         link = await db.scalar(
@@ -244,7 +266,7 @@ async def authorize_lab_access(
             )
         )
 
-    if lab.is_preview and not await courses_hidden(db):
+    if lab.is_preview and not await courses_hidden(db) and await _lab_in_published_course(db, lab.id):
         return link
 
     if user is None:
