@@ -2,6 +2,25 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
+
+- New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
+  following the six domains of the DOP-C02 exam guide. It imports as Coming soon and is published at ₹149 once every
+  lesson has its video.
+  - It covers pipelines with CodePipeline V2 and CodeBuild, testing and scanning, and deployments to EC2, Lambda, ECS
+    (native blue/green, linear and canary) and EKS.
+  - It covers CloudFormation, CDK, StackSets, Control Tower and Systems Manager.
+  - It covers resilience, scaling, backup and DR, monitoring and logging, event-driven response, troubleshooting,
+    and identity, data protection and detection at scale.
+  - It teaches the current state of retired and renamed services: OpsWorks, Incident Manager, CodeGuru Security,
+    CloudTrail Lake for new customers, CodeConnections, Security Hub CSPM and the X-Ray SDK.
+  - It has 15 hands-on labs that cost cents, with clean-up, and 18 quizzes (180 questions).
+- New **DOP-C02 practice exams**: two 75-question exams by domain weight, 180 minutes, linked to the course and the
+  certification page.
+- 33 new shared AWS DevOps lessons (`aws-devops.*`) that other AWS courses can reuse; the SAP-C03 course already does.
+- 13 Security Specialty lessons that are also used here now end without a "next lesson" pointer, so they read right
+  in both courses.
+
 ## 23 Dec 2026 (Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep, CB19, wm-content #46, #319)
 
 - New course **Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep**, ₹149: 13 sections and 87 video
