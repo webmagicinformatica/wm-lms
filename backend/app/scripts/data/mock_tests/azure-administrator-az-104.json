@@ -9,7 +9,7 @@
     "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
     "exam_duration": "100 minutes",
     "exam_questions": "40-60 questions",
-    "exam_fee": "USD 165 (varies by country)",
+    "exam_fee": "Price varies by country; see the exam page",
     "exam_delivery": "Pearson VUE test centre or online proctored"
   },
   "domains": [
@@ -982,72 +982,74 @@
         {
           "type": "single",
           "domain": "Implement and manage virtual networking",
-          "prompt": "A web application needs layer 7 routing by URL path (`/images/*` to one pool and `/api/*` to another) and a web application firewall in a single region. Which service should you use?",
+          "prompt": "You create a new virtual network with current API versions and deploy a VM without a public IP into its only subnet. The VM can reach other VMs in the network but cannot download updates from the internet. No route tables or NSG rules block outbound traffic. What is the most likely cause, and the recommended fix?",
           "options": [
-            "Azure Application Gateway with WAF.",
-            "Azure Load Balancer (Standard).",
-            "Azure Traffic Manager.",
-            "Azure Bastion."
+            "The subnet is private by default, with no default outbound access; add a NAT gateway to it.",
+            "The VM has no Azure Bastion host, and outbound internet connections need one; deploy Bastion in the network.",
+            "Outbound internet traffic needs a service endpoint; enable a Microsoft.Web service endpoint on the subnet.",
+            "The network isn't peered with a hub yet, so outbound traffic is held; peer it with a hub network first."
           ],
           "correct": [
             0
           ],
-          "explanation": "**Application Gateway** is a layer 7 load balancer with URL path-based routing and an optional WAF.\n\n- **Azure Load Balancer (Standard).**: It works at layer 4 and cannot route by URL path.\n- **Azure Traffic Manager.**: It is DNS-based and does not inspect HTTP paths.\n- **Azure Bastion.**: It provides secure RDP/SSH access, not load balancing.",
+          "explanation": "Subnets in new virtual networks are **private by default**: VMs get no **default outbound access**. Give the subnet an explicit outbound method, and a **NAT gateway** is the recommended choice for general outbound traffic.\n\n- **The VM has no Azure Bastion host, and outbound internet connections need one; deploy Bastion in the network.**: Bastion provides inbound RDP and SSH from the portal; it doesn't give VMs outbound internet access.\n- **Outbound internet traffic needs a service endpoint; enable a Microsoft.Web service endpoint on the subnet.**: Service endpoints carry traffic to specific Azure PaaS services, not to the internet in general.\n- **The network isn't peered with a hub yet, so outbound traffic is held; peer it with a hub network first.**: Peering connects virtual networks privately; it isn't needed for outbound internet access.",
           "references": [
             {
-              "title": "What is Azure Application Gateway?",
-              "url": "https://learn.microsoft.com/en-us/azure/application-gateway/overview"
+              "title": "Default outbound access in Azure",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"
             },
             {
-              "title": "What is Azure Load Balancer?",
-              "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview"
+              "title": "What is Azure NAT Gateway?",
+              "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview"
             }
           ]
         },
         {
           "type": "single",
           "domain": "Implement and manage virtual networking",
-          "prompt": "Users around the world connect to your application deployed in three Azure regions. You want each user's DNS lookup to return the endpoint with the lowest network latency for that user. What should you use?",
+          "prompt": "You host the public zone `contoso.com` in Azure DNS. The apex name `contoso.com` must resolve to the Standard public IP address of a load balancer, and the record must follow the address automatically if the IP resource changes or is deleted. What should you create at the apex?",
           "options": [
-            "Azure Load Balancer (Standard).",
-            "A VPN gateway in each region.",
-            "Azure Traffic Manager with the Performance routing method.",
-            "Network security groups."
+            "A CNAME record set that points to the load balancer's DNS name.",
+            "An alias A record set that references the public IP address resource.",
+            "An A record set with the current IP address typed in by hand.",
+            "A TXT record set that contains the public IP address resource ID."
           ],
           "correct": [
-            2
+            1
           ],
-          "explanation": "**Traffic Manager** is DNS-based global routing, and the **Performance** method returns the closest endpoint in terms of latency.\n\n- **Azure Load Balancer (Standard).**: It is a regional load balancer, not a global DNS-based service.\n- **A VPN gateway in each region.**: VPN gateways connect networks; they do not route users to apps.\n- **Network security groups.**: NSGs filter traffic and don't direct users.",
+          "explanation": "An **alias record set** points at an Azure resource, such as a **public IP address**, and updates automatically when that resource's address changes; if the resource is deleted, the record stops returning the old address. Alias A records also work at the zone apex.\n\n- **A CNAME record set that points to the load balancer's DNS name.**: A CNAME record is not allowed at the zone apex, because the apex already holds SOA and NS records.\n- **An A record set with the current IP address typed in by hand.**: A static A record works, but it doesn't follow changes to the IP resource.\n- **A TXT record set that contains the public IP address resource ID.**: TXT records hold text for verification; clients don't use them to resolve addresses.",
           "references": [
             {
-              "title": "Traffic Manager routing methods",
-              "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods"
+              "title": "Azure DNS alias records overview",
+              "url": "https://learn.microsoft.com/en-us/azure/dns/dns-alias"
             }
           ]
         },
         {
           "type": "multiple",
           "domain": "Implement and manage virtual networking",
-          "prompt": "Which TWO resources must you create to set up a site-to-site VPN between an on-premises network and an Azure virtual network? (Choose two.)",
+          "prompt": "Which TWO statements about connecting a virtual network to an Azure Storage account are correct? (Choose two.)",
           "options": [
-            "An ExpressRoute circuit.",
-            "An Azure Bastion host.",
-            "A VPN gateway deployed in a subnet named GatewaySubnet.",
-            "A local network gateway that represents the on-premises VPN device and address ranges.",
-            "A NAT gateway."
+            "A private endpoint gives the storage account a private IP address from a subnet in your virtual network.",
+            "A service endpoint gives the storage account a private IP address in your subnet.",
+            "A service endpoint keeps the storage account's public endpoint, but lets the subnet reach it over the Azure backbone and be allowed by a virtual network rule.",
+            "A private endpoint requires a VPN gateway in the same virtual network before it can be created."
           ],
           "correct": [
-            2,
-            3
+            0,
+            2
           ],
-          "explanation": "A site-to-site VPN needs a **VPN gateway** in `GatewaySubnet` on the Azure side and a **local network gateway** describing the on-premises side.\n\n- **An ExpressRoute circuit.**: ExpressRoute is a separate private connectivity service.\n- **An Azure Bastion host.**: Bastion gives browser-based VM access.\n- **A NAT gateway.**: A NAT gateway provides outbound internet connectivity for a subnet.",
+          "explanation": "A **private endpoint** places a network interface with a **private IP** in your subnet for the account's sub-resource. A **service endpoint** keeps the service's **public** endpoint but routes the subnet's traffic over the backbone and lets you allow that subnet with a **virtual network rule**.\n\n- **A service endpoint gives the storage account a private IP address in your subnet.**: Only private endpoints give the service a private IP address; service endpoints don't.\n- **A private endpoint requires a VPN gateway in the same virtual network before it can be created.**: Private endpoints don't need a VPN gateway; a gateway is only needed to reach them from on premises.",
           "references": [
             {
-              "title": "About VPN Gateway",
-              "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+              "title": "What is a private endpoint?",
+              "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+            },
+            {
+              "title": "Virtual network service endpoints",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview"
             }
-          ],
-          "choose": 2
+          ]
         },
         {
           "type": "multiple",
@@ -1259,25 +1261,21 @@
         {
           "type": "single",
           "domain": "Manage Azure identities and governance",
-          "prompt": "Administrators currently hold the Microsoft Entra Privileged Role Administrator role permanently. Security wants them to activate the role only when needed, for a limited time, with approval and an audit trail. What should you implement?",
+          "prompt": "Today any member user in your tenant can invite guest users. Security wants only users who hold specific administrator roles, such as Guest Inviter, to be able to invite guests. What should you change?",
           "options": [
-            "A Conditional Access policy that requires a compliant device.",
-            "Microsoft Entra Privileged Identity Management with eligible role assignments.",
-            "Permanent assignment of the Global Reader role.",
-            "An Azure Policy assignment at the tenant root."
+            "Set guest invite restrictions so only users in specific admin roles can invite guests.",
+            "Create a Conditional Access policy that blocks every sign-in from guest user accounts.",
+            "Scope self-service password reset to a group that contains only the administrators.",
+            "Assign an Azure Policy definition that denies the creation of guest user accounts."
           ],
           "correct": [
-            1
+            0
           ],
-          "explanation": "**PIM** provides just-in-time activation of roles with time limits, approval workflows, MFA and an audit history. Users become *eligible* instead of permanently active.\n\n- **A Conditional Access policy that requires a compliant device.**: It controls sign-in conditions but does not grant roles for a limited time.\n- **Permanent assignment of the Global Reader role.**: A permanent assignment does not meet the time-limited activation requirement.\n- **An Azure Policy assignment at the tenant root.**: Azure Policy governs resource configuration, not role activation.",
+          "explanation": "**External collaboration settings** in Microsoft Entra ID control who can invite guests. Restricting invitations to users in specific admin roles (for example **Guest Inviter**) meets the requirement.\n\n- **Create a Conditional Access policy that blocks every sign-in from guest user accounts.**: Conditional Access controls how guests sign in; it doesn't control who can invite them.\n- **Scope self-service password reset to a group that contains only the administrators.**: SSPR lets users reset their own passwords and has nothing to do with invitations.\n- **Assign an Azure Policy definition that denies the creation of guest user accounts.**: Azure Policy governs Azure resources, not users in the directory.",
           "references": [
             {
-              "title": "What is Privileged Identity Management?",
-              "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
-            },
-            {
-              "title": "Microsoft Entra built-in roles",
-              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+              "title": "Configure external collaboration settings",
+              "url": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure"
             }
           ]
         },
@@ -1769,21 +1767,21 @@
         {
           "type": "single",
           "domain": "Deploy and manage Azure compute resources",
-          "prompt": "You must install operating system patches on 60 Azure VMs every second Sunday from 02:00 to 05:00 and see compliance results. Which service should you use?",
+          "prompt": "A containerized API runs in Azure Container Apps. It must cost nothing for compute when idle, never run more than five replicas, and add a replica for about every 50 concurrent HTTP requests. What should you configure on the app?",
           "options": [
-            "Azure Site Recovery.",
-            "Network Watcher.",
-            "Azure Bastion.",
-            "Azure Update Manager with a maintenance configuration."
+            "Minimum replicas 1, maximum replicas 50, and a CPU scale rule with a threshold of 5 percent.",
+            "Minimum replicas 0, maximum replicas 5, and an HTTP scale rule with 50 concurrent requests.",
+            "An autoscale setting in Azure Monitor with a rule on the app's request count metric.",
+            "A container group restart policy of Never and a CPU limit of 5 cores."
           ],
           "correct": [
-            3
+            1
           ],
-          "explanation": "**Azure Update Manager** schedules and applies updates to Azure VMs and shows assessment and compliance results.\n\n- **Azure Site Recovery.**: It replicates VMs for disaster recovery.\n- **Network Watcher.**: It diagnoses networking and does not patch VMs.\n- **Azure Bastion.**: It offers secure remote connectivity and no patching.",
+          "explanation": "Container Apps scale rules set how replicas follow load. **Minimum replicas 0** lets the app **scale to zero** when idle, **maximum 5** caps it, and an **HTTP scale rule** with **50 concurrent requests** adds replicas as traffic grows.\n\n- **Minimum replicas 1, maximum replicas 50, and a CPU scale rule with a threshold of 5 percent.**: A minimum of 1 keeps a replica running when idle, and CPU rules can't scale to zero.\n- **An autoscale setting in Azure Monitor with a rule on the app's request count metric.**: Azure Monitor autoscale settings are for resources such as scale sets and App Service plans; Container Apps uses its own scale rules.\n- **A container group restart policy of Never and a CPU limit of 5 cores.**: Restart policies and CPU limits belong to Azure Container Instances container groups and don't scale anything.",
           "references": [
             {
-              "title": "Azure Update Manager",
-              "url": "https://learn.microsoft.com/en-us/azure/update-manager/overview"
+              "title": "Set scaling rules in Azure Container Apps",
+              "url": "https://learn.microsoft.com/en-us/azure/container-apps/scale-app"
             }
           ]
         },
@@ -2186,25 +2184,21 @@
         {
           "type": "single",
           "domain": "Implement and manage virtual networking",
-          "prompt": "Outbound web traffic from VMs must be allowed only to `*.windowsupdate.com` and `*.microsoft.com`. Everything else should be denied. Which service lets you create rules by fully qualified domain name?",
+          "prompt": "An internal Standard load balancer has an HTTP health probe on port 8080 with the path `/health`. The application on the backend VMs listens only on port 80, and all backend instances show as unhealthy. Clients get no response. What should you do?",
           "options": [
-            "Azure Firewall application rules.",
-            "A network security group rule.",
-            "A private endpoint.",
-            "A VPN gateway."
+            "Change the health probe to a port and path the app serves, such as port 80.",
+            "Add an outbound rule so the backend VMs can reach the internet through the load balancer.",
+            "Replace the internal load balancer with a public Standard load balancer in the same region.",
+            "Add a rule to the backend subnet's NSG that denies traffic from the AzureLoadBalancer tag."
           ],
           "correct": [
             0
           ],
-          "explanation": "**Azure Firewall** application rules filter outbound HTTP, HTTPS and MSSQL traffic by FQDN.\n\n- **A network security group rule.**: NSGs filter by IP, service tag and port, not wildcard FQDNs.\n- **A private endpoint.**: It exposes a service on a private IP; it doesn't filter outbound traffic.\n- **A VPN gateway.**: It provides encrypted connectivity, not FQDN filtering.",
+          "explanation": "The load balancer sends traffic only to instances whose **health probe** succeeds. A probe on a port the app doesn't listen on marks every instance down, so no traffic flows. Point the probe at a port and path the app serves.\n\n- **Add an outbound rule so the backend VMs can reach the internet through the load balancer.**: Outbound rules control outbound internet access, not whether backends receive load-balanced traffic.\n- **Replace the internal load balancer with a public Standard load balancer in the same region.**: Making it public doesn't fix a failing probe, and the app is meant to be internal.\n- **Add a rule to the backend subnet's NSG that denies traffic from the AzureLoadBalancer tag.**: Denying AzureLoadBalancer would block the probes and keep every instance unhealthy.",
           "references": [
             {
-              "title": "What is Azure Firewall?",
-              "url": "https://learn.microsoft.com/en-us/azure/firewall/overview"
-            },
-            {
-              "title": "Network security groups",
-              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+              "title": "Azure Load Balancer health probes",
+              "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview"
             }
           ]
         },
@@ -2384,25 +2378,25 @@
         {
           "type": "single",
           "domain": "Monitor and maintain Azure resources",
-          "prompt": "A VM stopped responding and you want to know if Azure platform events, such as a host failure, caused the problem. Which feature shows the health of that specific resource?",
+          "prompt": "You must back up the managed data disks of several Azure VMs with incremental snapshots on a schedule, without backing up the whole VMs. Which vault should you create in the same region as the disks?",
           "options": [
-            "Cost analysis.",
-            "Management groups.",
-            "Azure Policy compliance.",
-            "Resource Health."
+            "A Recovery Services vault with an Enhanced VM backup policy.",
+            "A Backup vault with an Azure Disk Backup policy.",
+            "An Azure Key Vault with a soft-delete retention of 90 days.",
+            "A Recovery Services vault with an Azure Files backup policy."
           ],
           "correct": [
-            3
+            1
           ],
-          "explanation": "**Resource Health** reports the availability of an individual resource and platform-initiated events that affected it.\n\n- **Cost analysis.**: It shows spending.\n- **Management groups.**: They organise subscriptions.\n- **Azure Policy compliance.**: It reports compliance with rules rather than platform health.",
+          "explanation": "**Azure Disk Backup** protects individual managed disks with scheduled incremental snapshots, and it uses a **Backup vault**, the vault for newer workloads such as disks, blobs, PostgreSQL and AKS.\n\n- **A Recovery Services vault with an Enhanced VM backup policy.**: A Recovery Services vault with a VM policy backs up whole VMs, not individual disks on their own.\n- **An Azure Key Vault with a soft-delete retention of 90 days.**: Key Vault stores keys and secrets; it doesn't hold backups.\n- **A Recovery Services vault with an Azure Files backup policy.**: An Azure Files policy protects file shares, not managed disks.",
           "references": [
             {
-              "title": "Resource Health overview",
-              "url": "https://learn.microsoft.com/en-us/azure/service-health/resource-health-overview"
+              "title": "Overview of Azure Disk Backup",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/disk-backup-overview"
             },
             {
-              "title": "Azure Service Health",
-              "url": "https://learn.microsoft.com/en-us/azure/service-health/overview"
+              "title": "Backup vaults overview",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview"
             }
           ]
         },
