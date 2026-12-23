@@ -37,3 +37,17 @@ A run may take up to 40 minutes; every script is safe to run again.
 
 `claim_video_lessons <slug> [<slug> ...]`: claims every lesson of these courses that still needs a video (7-day
 claim), so the renderer's uploads are accepted. Needed after `tools.curriculum assign-ids`; re-run if a claim lapses.
+
+## claim_youtube_lessons and restore_youtube_lessons (P8-27)
+
+Moving the old courses' lessons from YouTube to Blob after they are re-rendered from their own source (BLUEPRINT v48
+"P8-27"). Both take lesson ids and/or `--course <slug>`, and are dry runs unless `--apply`. They print lesson ids,
+titles and a fingerprint of each YouTube id (first 10 hex digits of its sha256), **never the video links**: Actions
+logs are public and some of these videos are unlisted.
+
+- `claim_youtube_lessons --course ai-for-beginners --apply`: claims (7 days) each lesson whose video is a YouTube link,
+  used only in coming-soon, draft or published courses, and keeps its YouTube id on the pipeline row. The pipeline
+  API then accepts a Blob upload for it; the YouTube video plays until the new video is attached. Re-run if a claim
+  lapses.
+- `restore_youtube_lessons <lesson_id> --apply`: the way back. The lesson plays its saved YouTube video again, its
+  Blob upload is deleted and the claim is released.

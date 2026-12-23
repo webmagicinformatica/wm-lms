@@ -36,7 +36,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - Read HANDOFF "Video pipeline and our own player" first.
   - Azure Foundation: 42 lessons, still coming soon.
   - Next: P8-26 (delete the 9 YouTube copies after the 14 Dec run), P8-21 (daily writing session for the next empty
-    course, Google Cloud Foundation), P8-27 (waits on the owner's Takeout export, Y-26).
+    course, Google Cloud Foundation), P8-27 (re-rendering the old courses from their source, its own session, 23 Dec).
 - **Branch:** `claude/ecstatic-mendel-e2mmkl` (merge to `main` deploys; GitHub deletes the branch after a squash merge,
   so re-push it with `git push -u origin claude/ecstatic-mendel-e2mmkl` and sync with `git merge origin/main`).
 - **Phase 8 (13 Dec):** AI course studio shipped (branch `claude/quirky-euler-qohurr`). Spec `course-studio.md`,
@@ -65,7 +65,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
-| Y-26 | **Export the old YouTube videos** (P8-27): takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
+| Y-26 | **Only for videos with no source** (23 Dec: course lessons are being re-rendered from their source instead, P8-27; still needed for the ~50 lab screen recordings, or say "leave labs on YouTube"). **Export the old YouTube videos**: takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
 | Y-27 | Optional: remove the `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` secrets from `wm-course-renderer` and rotate the Google client secret (it was pasted in chat) once the 9 videos are deleted | GitHub, Google Cloud |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
@@ -562,7 +562,16 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-24 | done | Renderer: YouTube switched off (renderer #4); claim-first 409 is a retryable failure (renderer #3) | Renderer | Claude |
 | P8-25 | done | Site video player: core controls, chapters, phone gestures and PiP, Media Session, watermark; `chapters_url` in lesson content and a chapters write link at upload | Full stack | Claude (#152) |
 | P8-26 | done | Renderer writes `chapters.vtt` from scenes. Move the 9 YouTube lessons to Blob, then delete them from YouTube | Renderer | Claude (renderer #5, #6; YouTube copies deleted 19 Dec) |
-| P8-27 | blocked | Old courses off YouTube: Takeout zip → Blob → admin switch per lesson (waits on Y-26) | Full stack | Claude |
+| P8-27 | in_progress | Old courses off YouTube, **re-rendered from their own source** with WebMagic branding (owner, 23 Dec; plan BLUEPRINT v48 "P8-27"). Sources found for all five courses' lessons; lab screen recordings have none. Items P8-30..P8-38 | Content | Claude |
+| P8-30 | done | Decision (owner, 23 Dec): reuse the source, change the logo, re-render; don't rewrite. Owner's-voice lines about dabeer.ai, YouTube or "free" are cut, never re-voiced | Decision | You |
+| P8-31 | in_progress | Inventory: which lessons and labs on the site still play from YouTube, matched to source folders | Content | Claude |
+| P8-32 | in_progress | Tools: `ops/yt-migration/` (brand shim, `prep.py` edits, edit specs) | Content | Claude |
+| P8-33 | in_progress | Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons` (keep the YouTube id on the pipeline row, no links in logs). Reviewed by a second agent; fixed: a YouTube attach on a move claim is refused, restore never overwrites a video changed since and drops language tracks, the queue clears stale YouTube ids, odd ids skipped | Backend | Claude |
+| P8-34 | in_progress | Pilot: AI for Beginners "How This Course Works" and Prompting lesson 1, stills to the owner for a go-ahead | Content | Claude |
+| P8-35 | todo | Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check | Content | Claude |
+| P8-36 | todo | AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
+| P8-37 | todo | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
+| P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
 
