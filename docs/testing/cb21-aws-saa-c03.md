@@ -158,11 +158,24 @@ certification ("Exam prep"), and the certification page lists it. #326 fills the
 
 | Page | Desktop 1440×900 | iPhone 13 |
 |---|---|---|
-| `/courses/aws-certified-solutions-architect-associate` (Coming soon) | 200, "Coming soon", SAA-C03 title, 77 lessons, 13 labs, 15 quizzes; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| `/courses/aws-certified-solutions-architect-associate` (before publishing) | 200, "Coming soon", SAA-C03 title, 77 lessons, 13 labs, 15 quizzes; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| the same page, published | 200, ₹149, "Log in to enroll", no "Coming soon"; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| the free preview lesson (logged out) | 200, the video plays from its source; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
 | a lesson (`/courses/…/lessons/<id>`) | redirects to `/login`, as it should; 0 errors | same |
 | a lab (`/courses/…/labs/<id>`) | redirects to `/login`, as it should; 0 errors | same |
 | `/mock-tests/aws-solutions-architect-associate` | 200, "SAA-C03 practice test", 65 questions, 130 min, 72 %; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
 | `/certifications/aws-solutions-architect-associate` | 200, course listed; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
 
-![Course, desktop](screenshots/cb21-course-desktop.png)
-![Course, iPhone 13](screenshots/cb21-course-iphone13.png)
+![Course published, desktop](screenshots/cb21-course-desktop.png)
+![Course published, iPhone 13](screenshots/cb21-course-iphone13.png)
+![Free preview lesson, iPhone 13](screenshots/cb21-preview-iphone13.png)
+
+## Renders and publishing
+
+- **Renders:** `claim_video_lessons` claimed 62 lessons.
+  - One `daily` run was dispatched by hand (limit 100, run 51356884000). It was started while the run before it was rendering and nothing was waiting behind it (renderer #93).
+  - That run rendered all 62 jobs with no failures.
+- **Check:** `course_learner_records` (run 51391339595) shows all 77 lessons with video, and enrolments still at 507.
+- **Publish:** `set_course_price_and_publish aws-certified-solutions-architect-associate 149 publish` ran as a dry run (run 51391428378), then with `--apply` (run 51391644657). The course went from ₹3,000 and Coming soon to ₹149 and Published.
+- **Price tier:** ₹149, because the course has 77 lessons (more than about 50).
+- **Live URL:** https://webmagicinformatica.com/courses/aws-certified-solutions-architect-associate
