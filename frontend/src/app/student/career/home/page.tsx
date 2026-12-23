@@ -22,7 +22,7 @@ import type { CareerHome, CareerMatches, JobMatch, SkillToLearn } from "@/lib/ca
 import { APP_STATUS } from "@/lib/career-tools";
 import { cvChecks, cvScore, type CvResponse } from "@/lib/cv";
 import { requireRole } from "@/lib/dal";
-import { getPremiumStatus, rupees } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice } from "@/lib/premium-status";
 import { getSiteFeatures } from "@/lib/site-features";
 
 export const metadata: Metadata = { title: "Career home", robots: { index: false } };
@@ -395,7 +395,7 @@ async function LockedPreview() {
           With Premium this is your job search on one page: best matches, CV score, next mock interview and applications.
         </p>
       </div>
-      <CareerSnapshot mode="locked" matches={matches} applications={null} interviews={null} price={premium ? rupees(premium.monthly_price) : null} />
+      <CareerSnapshot mode="locked" matches={matches} applications={null} interviews={null} price={premium ? premiumPrice(premium) : null} />
     </main>
   );
 }

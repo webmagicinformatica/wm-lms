@@ -58,7 +58,7 @@ export function NotifyMeForm({
         </p>
         <ul className="flex flex-col gap-1 text-xs text-muted">
           <li>✓ We&apos;ll email you the moment it launches</li>
-          <li>✓ You&apos;ll get our updates on new free courses</li>
+          <li>✓ You&apos;ll get our updates on new courses</li>
           {push === "subscribed" && <li>✓ Browser notifications are on</li>}
           {push === "pending" && <li>… Allow notifications in your browser to get an alert at launch</li>}
           {(push === "denied" || push === "failed") && (

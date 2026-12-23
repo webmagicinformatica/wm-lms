@@ -49,7 +49,7 @@ from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
-from app.services.razorpay_client import create_order as create_razorpay_order
+from app.services.razorpay_client import create_order_async as create_razorpay_order
 from app.services.premium import has_premium
 from app.services.mock_readiness import (
     PRACTICE_SITEMAP_CACHE,
@@ -695,7 +695,7 @@ async def order_pack(
     )
     db.add(order)
     await db.flush()
-    razorpay_order = create_razorpay_order(int(pack.price * 100), pack.currency, receipt=str(order.id))
+    razorpay_order = await create_razorpay_order(int(pack.price * 100), pack.currency, receipt=str(order.id))
     db.add(
         RazorpayPayment(
             order_id=order.id,

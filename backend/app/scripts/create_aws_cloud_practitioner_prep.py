@@ -1,6 +1,6 @@
 """Creates or updates the "AWS Cloud Practitioner (CLF-C02) Prep" course.
 
-A free, self-paced, written exam-prep course: one section per official CLF-C02 exam
+A self-paced, written exam-prep course: one section per official CLF-C02 exam
 domain (the same domain names as data/mock_tests/aws-certified-cloud-practitioner.json,
 so the mock-test study plan can match them), written lessons, a 5-question quiz per
 section and a closing "Check your readiness" lesson. Content follows the CLF-C02 exam
@@ -25,7 +25,7 @@ CERT_SLUG = "aws-certified-cloud-practitioner"
 COPY = {
     "title": "AWS Cloud Practitioner (CLF-C02) Prep",
     "description": (
-        "<p>A free, self-paced study course for the <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> exam. "
+        "<p>A self-paced study course for the <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> exam. "
         "It follows the official exam guide domain by domain: cloud concepts, security and compliance, cloud technology "
         "and services, and billing, pricing and support.</p>"
         "<p>Each lesson explains what the exam expects you to recognise, with comparison tables, real AWS CLI and "
@@ -38,7 +38,7 @@ COPY = {
         "18 written lessons with tables, CLI and CloudFormation examples, exam tips and common traps",
         "A 5-question quiz with explanations at the end of every domain",
         "Ends with a readiness plan, full practice exams and a free 15-question readiness check",
-        "Free, self-paced and no AWS experience needed",
+        "Self-paced and no AWS experience needed",
     ],
     "who_this_is_for": [
         "Anyone new to cloud who wants a recognised AWS credential",
@@ -59,9 +59,9 @@ COPY = {
         "Compare pricing models, estimate and control costs, and choose a Support plan",
         "Plan your last weeks of revision from your practice exam scores",
     ],
-    "seo_title": "AWS Cloud Practitioner CLF-C02 Prep Course | Free Study Guide and Quizzes",
+    "seo_title": "AWS Cloud Practitioner CLF-C02 Prep Course | Study Guide and Quizzes",
     "seo_description": (
-        "Free AWS Certified Cloud Practitioner (CLF-C02) prep course: lessons for every exam domain, section quizzes "
+        "AWS Certified Cloud Practitioner (CLF-C02) prep course: lessons for every exam domain, section quizzes "
         "with explanations, and a link to full practice exams and a free readiness check."
     ),
 }

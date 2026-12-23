@@ -1,6 +1,6 @@
 """Creates or updates the "Azure Fundamentals (AZ-900) Prep" course.
 
-A free, self-paced, written exam-prep course: one section per official AZ-900 exam
+A self-paced, written exam-prep course: one section per official AZ-900 exam
 domain (the same domain names as data/mock_tests/azure-fundamentals-az-900.json, so the
 mock-test study plan can match them), written lessons, a 5-question quiz per section and
 a closing "Check your readiness" lesson. Content follows the AZ-900 study guide (skills
@@ -25,7 +25,7 @@ CERT_SLUG = "azure-fundamentals-az-900"
 COPY = {
     "title": "Azure Fundamentals (AZ-900) Prep",
     "description": (
-        "<p>A free, self-paced study course for the <strong>Microsoft Azure Fundamentals (AZ-900)</strong> exam. It follows "
+        "<p>A self-paced study course for the <strong>Microsoft Azure Fundamentals (AZ-900)</strong> exam. It follows "
         "the official skills outline domain by domain: cloud concepts, Azure architecture and services, and Azure management "
         "and governance.</p>"
         "<p>Each lesson explains what the exam expects you to recognise, with comparison tables, real Azure CLI, PowerShell, "
@@ -38,7 +38,7 @@ COPY = {
         "16 written lessons with tables, CLI, PowerShell and Bicep examples, exam tips and common traps",
         "A 5-question quiz with explanations at the end of every domain",
         "Ends with a readiness plan, full practice exams and a free 15-question readiness check",
-        "Free, self-paced and no Azure experience needed",
+        "Self-paced and no Azure experience needed",
     ],
     "who_this_is_for": [
         "Anyone starting an Azure or Microsoft cloud career",
@@ -59,9 +59,9 @@ COPY = {
         "Explain Microsoft Entra ID, Conditional Access, RBAC, Zero Trust and Microsoft Defender for Cloud",
         "Use cost tools, tags, Azure Policy, resource locks, Azure Arc, ARM templates and Azure Monitor correctly",
     ],
-    "seo_title": "Azure Fundamentals AZ-900 Prep Course | Free Study Guide and Quizzes",
+    "seo_title": "Azure Fundamentals AZ-900 Prep Course | Study Guide and Quizzes",
     "seo_description": (
-        "Free Microsoft Azure Fundamentals (AZ-900) prep course: lessons for every exam domain, section quizzes with "
+        "Microsoft Azure Fundamentals (AZ-900) prep course: lessons for every exam domain, section quizzes with "
         "explanations, and a link to full practice exams and a free readiness check."
     ),
 }

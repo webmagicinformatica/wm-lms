@@ -48,7 +48,7 @@ from app.services.content_keys import lessons_with_video
 
 COURSE_SLUG = "docker-for-beginners"
 IMPORT_INSTRUCTOR_EMAIL = "instructor@example.com"
-TAG_SLUGS = ["docker", "containers", "devops", "beginner", "free"]
+TAG_SLUGS = ["docker", "containers", "devops", "beginner"]
 
 WHO_THIS_IS_FOR = [
     "Developers who keep hearing \"just Dockerize it\"",
@@ -77,7 +77,7 @@ LEARNING_OUTCOMES = [
 HIGHLIGHTS = [
     "Downloadable command cheat-sheet",
     "Lifetime access, including future updates",
-    "Included free with a Premium subscription",
+    "Included with a Premium subscription",
 ]
 
 DESCRIPTION = (

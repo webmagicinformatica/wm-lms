@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
+import { paymentSlowMessage } from "@/lib/payment-errors";
 
 /** Response of POST /api/orders (backend OrderCreateResponse). */
 export type CourseOrder = {
@@ -23,6 +24,8 @@ function errorResult(err: unknown, fallback: string): { ok: false; error: string
       return { ok: false, error: "You're already enrolled.", alreadyEnrolled: true };
     }
     if (err.status === 401) return { ok: false, error: "Please log in again to enroll." };
+    const slow = paymentSlowMessage(err.status, err.body);
+    if (slow) return { ok: false, error: slow };
     // 4xx details are written for users ("Course not found"); 5xx ones aren't.
     if (err.status < 500 && typeof detail === "string") return { ok: false, error: detail };
   }

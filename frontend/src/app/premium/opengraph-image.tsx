@@ -21,7 +21,7 @@ const ACCENT = "#fbbf24";
 const CARD = "rgba(30,38,60,0.92)";
 const LINE = "1.5px solid rgba(255,255,255,0.10)";
 
-type PremiumPrices = { monthly_price: string; yearly_price: string };
+type PremiumPrices = { monthly_price: string; yearly_price: string; autopay_available?: boolean };
 
 function Card({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
@@ -191,7 +191,9 @@ export default async function Image() {
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 4 }}>
               <span style={{ fontSize: 34, fontWeight: 700, color: ACCENT }}>{monthly}</span>
-              <span style={{ fontSize: 20, fontWeight: 500, color: "#94a3b8" }}>/ 30 days</span>
+              <span style={{ fontSize: 20, fontWeight: 500, color: "#94a3b8" }}>
+                {prices?.autopay_available === false ? "/ 30 days" : "/ month"}
+              </span>
               <span style={{ fontSize: 20, fontWeight: 500, color: "#64748b", margin: "0 6px" }}>·</span>
               <span style={{ fontSize: 34, fontWeight: 700, color: "#ffffff" }}>{yearly}</span>
               <span style={{ fontSize: 20, fontWeight: 500, color: "#94a3b8" }}>/ year</span>

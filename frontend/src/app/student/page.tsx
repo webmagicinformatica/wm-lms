@@ -15,7 +15,7 @@ import { PracticeCard } from "@/components/mock-tests/practice-card";
 import { apiFetch } from "@/lib/api-client";
 import { requireRole } from "@/lib/dal";
 import type { MockPracticeCard } from "@/lib/mock-tests";
-import { rupees, shouldUpsell } from "@/lib/premium-status";
+import { premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import { DEFAULT_TZ, loadDashboard, StaleSessionError, type DashboardData } from "@/lib/student-dashboard";
 
 async function load(): Promise<DashboardData> {
@@ -83,7 +83,7 @@ export default async function StudentDashboard() {
       matches={data.jobMatches}
       applications={data.applications}
       interviews={data.interviews}
-      price={premium ? rupees(premium.monthly_price) : null}
+      price={premium ? premiumPrice(premium) : null}
     />
   ) : null;
   // Seconds after sign-up, courses and tracks come first; the locked career
