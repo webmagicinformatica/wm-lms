@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 51** · 23 Dec 2026
+**Version 52** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,42 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Azure AI Fundamentals (AI-901) Exam Prep (`azure-ai-fundamentals-ai-901-exam-prep`) · improved before building (v52)
+
+Owner (23 Dec, wave 4): build the next courses of `docs/curriculum-resume.md` end to end in their own sessions,
+written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker: "Course
+build: Azure AI Fundamentals (AI-901) Exam Prep" (CB18-xx); brief `briefs/cb18.md`. The model is CB3 (AIF-C01, v32)
+and CB4 (in-session writing, v44).
+
+- **What was planned before:** the catalog plan said "Replaced AI-900; mostly core-ai plus az-ai (Foundry) lessons.
+  Verify AI-901 domains." The live course is a Coming-soon shell with no lessons; an AI-901 mock pack (2 × 45) is
+  already live, written before the April 2026 skills update.
+- **Exam research (23 Dec):** AI-901 is the current exam for Microsoft Certified: Azure AI Fundamentals (AI-900 and its
+  renewal retired 30 June 2026). The study guide's skills measured as of 15 April 2026 were transcribed to wm-content
+  `generator/inputs/exam-guides/`: Identify AI concepts and capabilities 40–45% (responsible AI, model components and
+  configurations, AI workloads) and Implement AI solutions by using Microsoft Foundry 55–60% (prompts, Foundry SDK,
+  agents, text and speech, vision and image generation, information extraction with Content Understanding). Pass 700;
+  price by country (US$99 in the US). Microsoft's own AI-901 labs and the Foundry docs were read too
+  (`generator/inputs/research/<slug>.md`, with sources).
+- **Improved:**
+  - **Teach the 2026 exam, not AI-900.** Classic ML (regression, clustering, Azure Machine Learning) is gone from the
+    skills; more than half is hands-on Foundry. Current names throughout: Microsoft Foundry, Foundry Tools, Azure
+    Language/Speech/Vision/Content Understanding, Foundry Agent Service, Foundry IQ, guardrails. Retired APIs (Assistants
+    API, `azure-ai-inference`, Aug 2026) are never taught; Azure Language's sentiment/key phrases/summarisation are taught
+    as concepts and flagged legacy; vision is taught mainly with multimodal models (Image Analysis deprecated, Face
+    limited access).
+  - **11 sections, 57 lessons:** 18 reused (core-ai, core-ai-risk.02/.05, core-exam), 16 new shared lessons in a new
+    `az-ai` module (Foundry, endpoints and auth, guardrails, model catalog, deployment types, parameters, Foundry SDK,
+    Agent Service, Foundry IQ, Azure Language, Azure Speech, Voice Live, multimodal input, image generation, Content
+    Understanding) written course-neutral for the AI-103 course later, and 23 course-only lessons.
+  - **13 labs in one Foundry project** in the learner's own subscription (`rg-ai901-labs`, gpt-5.4-mini): portal labs
+    plus Python code labs in Azure Cloud Shell (Entra ID via the signed-in CLI, no keys in code), mirroring Microsoft's
+    official AI-901 exercises; each states cost and clean-up, and the last lab deletes everything. 11 quizzes.
+  - **Mock tests:** the live pack `azure-ai-fundamentals-ai-901` is rewritten to the current skills in-session (2 × 45,
+    19 + 26 by weight), updated in place by position so question ids and past attempts stay valid; course linked.
+  - **Every video names no course** (P10-41/42), English only.
+  - **Price:** ₹149 (over 50 lessons), published once every lesson has its video and the live checks pass.
 
 ### Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) (`aws-generative-ai-developer-professional-exam-prep`) · improved before building (v51)
 
