@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 52** · 23 Dec 2026
+**Version 54** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,43 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Google Cloud Generative AI Leader Exam Prep (`google-cloud-generative-ai-leader-exam-prep`) · improved before building (v54)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build row 19 of `docs/curriculum-resume.md` end to end in its
+own session, written in-session (no API key), rendered by hand-dispatched runs and published at ₹99–149 by size.
+Tracker: "Course build: Google Cloud Generative AI Leader Exam Prep" (CB20-xx); brief `briefs/cb20.md`. The model is
+CB3 (AIF-C01, a foundational AI exam, v32) and CB18 (in-session writing, v52).
+
+- **What was planned before:** "existing, content replaced". The live course is a Coming-soon shell (checked 23 Dec:
+  0 sections, 0 lessons, 0 enrolments), already linked to the certification `google-cloud-certified-generative-ai-leader`
+  (no exam facts). No mock pack exists for this exam.
+- **Exam research (23 Dec):** the certification page and the current English exam guide and study guide PDFs were read
+  and the guide transcribed to wm-content `generator/inputs/exam-guides/`: Fundamentals of gen AI ~30%, Google Cloud's
+  gen AI offerings ~35%, Techniques to improve gen AI model output ~20%, Business strategies for a successful gen AI
+  solution ~15%; 90 minutes, 50–60 multiple-choice questions, US$99, English, Japanese and Spanish, online or onsite,
+  valid 3 years, no prerequisites; for any job role, technical or not. Research notes with sources:
+  `generator/inputs/research/<slug>.md`.
+- **Improved:**
+  - **Teach the 2026 names the guide uses.** Vertex AI became **Gemini Enterprise Agent Platform** ("Agent Platform",
+    22 Apr 2026): Vertex AI Studio → **Agent Studio**, Vertex AI Search → **Agent Search**, AutoML → **Agent Platform
+    AutoML**; NotebookLM → **Gemini Notebook** (16 Jul 2026); Agentspace → **Gemini Enterprise**; the Customer
+    Engagement Suite's Conversational Agents → **CX Agent Studio** (the study guide calls the suite Gemini Enterprise
+    for Customer Experience). A former name is mentioned once where learners meet older material. Model versions
+    change monthly, so lessons name model families (Gemini, Gemma, Imagen, Veo, Gemini Nano), never version numbers.
+  - **A leader's course, not a builder's.** No code; labs are free or nearly free and run in a browser: the Gemini app,
+    Gemini Notebook and Google AI Studio with a personal Google account, one look-around lab in a Google Cloud trial
+    project (budget alert, Model Garden, Agent Studio, clean-up), and three document labs that build one gen AI
+    business case (data readiness, business case, responsible AI and security risk register).
+  - **14 sections, 57 lessons:** 17 reused (core-exam, core-ai, core-ai-risk.01/.02, gcp-ai.01/.02 from CB2), 5 new
+    shared Google lessons `gcp-ai.06–.10` (Google's foundation models, Agent Platform, pre-built AI APIs, SAIF,
+    AI-optimised infrastructure) written course-neutral for later Google courses, 35 course-only lessons. 10 labs,
+    14 quizzes.
+  - **Mock tests:** a new pack (2 × 50, 15/17/10/8 by the domain weights) on the existing certification slug
+    `google-cloud-certified-generative-ai-leader` (fills its empty exam facts), course linked; written in-session,
+    independent accuracy review.
+  - **Every video names no course** (P10-41/42), English only; product logos only from the renderer's `assets/logos/`.
+  - **Price:** ₹149 (over 50 lessons), published once every lesson has its video and the live checks pass.
 
 ### Free previews and paid AI courses (`FP-xx`) · improved before building (v53)
 
