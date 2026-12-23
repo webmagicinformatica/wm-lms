@@ -75,6 +75,14 @@ const COURSES = [
     accent: "#60a5fa",
   },
   {
+    slug: "ckad-exam-prep",
+    glow: "#326ce5", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#6d9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("docker"), "#2496ED"), colored(icon("podman"), "#892CA0"),
+      colored(icon("gnubash"), "#4EAA25"), g("shield", "#16A34A"), g("key", "#D97706")],
+    accent: "#818cf8",
+  },
+  {
     slug: "prometheus-certified-associate-pca-exam-prep",
     glow: "#e6522c", glow2: "#f59e0b",
     centre: { bg: "linear-gradient(145deg,#ff8a5c,#d9431f)", mark: colored(icon("prometheus"), "#fff") },
