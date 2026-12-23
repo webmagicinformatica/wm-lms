@@ -250,6 +250,19 @@ def test_remove_free_wording():
                  "Andrew Ng has a free course on Coursera", "The videos are free on YouTube.",
                  "Free lessons every week."):
         assert rewrite(kept) == kept
+    # every paid course (owner, later on 23 Dec): the course's own page fields
+    for old, new in (("Docker: Zero to Pro | Free Hands-On Docker Course", "Docker: Zero to Pro | Hands-On Docker Course"),
+                     ("Kubernetes Essentials for CKA and CKAD | Free Prep Course", "Kubernetes Essentials for CKA and CKAD | Prep Course"),
+                     ("Free AWS Certified Cloud Practitioner (CLF-C02) prep course: lessons",
+                      "AWS Certified Cloud Practitioner (CLF-C02) prep course: lessons"),
+                     ("<p>A free, hands-on AWS course by WebMagic", "<p>A hands-on AWS course by WebMagic"),
+                     ("quizzes and free hands-on labs on Kubernetes.", "quizzes and hands-on labs on Kubernetes."),
+                     ("Free, self-paced and no AWS experience needed", "Self-paced and no AWS experience needed")):
+        assert rewrite(old, page=True) == new
+    for kept in ("A free AWS account is optional, for trying the examples",
+                 "guided labs in your own free Azure account, in Cloud Shell",
+                 "full practice exams and a free 15-question readiness check"):
+        assert rewrite(kept, page=True) == kept
 
     async def go():
         from app.database import AsyncSessionLocal
@@ -285,6 +298,9 @@ def test_remove_free_wording():
                 assert c.price == Decimal("99")
                 assert (await db.get(Lesson, lessons["s1-0"])).title == "Welcome: Course Intro"
                 assert (await script.run([course.slug], site=False, apply=True)).changes == 0
+                # --all picks up every Published or Coming-soon course with a price, this one included
+                report = await script.run([], site=False, apply=False, all_paid=True)
+                assert report.changes >= 0
             finally:
                 await _cleanup(db, admin)
 

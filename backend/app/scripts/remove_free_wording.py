@@ -1,10 +1,12 @@
-"""Removes "free" claims about paid courses (owner, 23 Dec 2026, BLUEPRINT v53): AI for Beginners, Prompting for
-Professionals and AI Builder stay paid, so nothing may call them free. Prices and videos are not touched.
+"""Removes "free" claims about paid courses (owner, 23 Dec 2026, BLUEPRINT v53): first the three older AI courses
+(AI for Beginners, Prompting for Professionals, AI Builder), then (owner, later on 23 Dec) every paid course: `--all`
+takes every Published and Coming-soon course with a price. Prices and videos are not touched.
 
 For each course named, it looks at every stored text of the course: title, description, SEO title and description,
 the page lists (highlights, includes, who it is for, prerequisites, outcomes), section titles, lesson titles and
 bodies, lesson resource titles, lab titles and instructions, lab resource titles, quiz titles and descriptions, and
-quiz question prompts and explanations. Phrases that call the course or its lessons free are rewritten (see RULES);
+quiz question prompts and explanations. Phrases that call the course or its lessons free are rewritten (see RULES;
+the course's own page fields also get PAGE_RULES, and a "free" tag is taken off the course);
 "free" about something else (a free GitHub account, the free tiers of ChatGPT, free local embeddings) is correct and
 stays, and every such kept mention is printed so a person can check it.
 
@@ -13,8 +15,8 @@ body) and the new-course push text.
 
 A dry run by default: prints table, field, row, old and new for every change. Add `--apply` to save. Safe to re-run.
 
-Usage: python -m app.scripts.remove_free_wording [<slug> ...] [--site] [--apply]
-  (no slugs: ai-for-beginners ai-at-work-prompting-for-professionals ai-builder)
+Usage: python -m app.scripts.remove_free_wording [<slug> ...] [--all] [--site] [--apply]
+  (no slugs and no --all: ai-for-beginners ai-at-work-prompting-for-professionals ai-builder)
 """
 
 import asyncio
@@ -25,7 +27,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
-from app.models.course import Course, Lesson, Quiz, Section, SectionLesson, SectionQuiz
+from app.models.course import Course, CourseStatus, Lesson, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.email import EmailTrigger
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.notifications import NotificationSettings
@@ -68,14 +70,35 @@ RULES: list[tuple[re.Pattern, object]] = [
     (re.compile(r"(prompting-for-professionals</a>) \(free\)"), r"\1"),
 ]
 
+def _drop_free_page(m: re.Match) -> str:
+    """'Free Kubernetes prep course' -> 'Kubernetes prep course'; 'Free hands-on Docker course' -> 'Hands-on ...'."""
+    rest = m.group(2)
+    return rest[:1].upper() + rest[1:] if m.group(1) == "F" else rest
+
+
+# Extra rules for the course's own page fields (title, description, SEO title and description, page lists), where
+# any "free" that leads up to "course" describes this course (owner, 23 Dec: no paid course may say "free").
+PAGE_RULES: list[tuple[re.Pattern, object]] = [
+    # "A free, self-paced study course" / "A free, hands-on AWS course" -> "A self-paced ..." / "A hands-on AWS ..."
+    (re.compile(r"\b([Aa]n?) free,? (?=([\w-]+)[^.,:;|<]{0,60}?\b[Cc]ourses?\b)"),
+     lambda m: _article(m.group(1), m.group(2)) + " "),
+    # a list item "Free, self-paced and no AWS experience needed" -> "Self-paced and ..."
+    (re.compile(r"^Free, (\w)"), lambda m: m.group(1).upper()),
+    # "| Free Prep Course", "Free AWS Certified Cloud Practitioner (CLF-C02) prep course", "| Free Study Guide"
+    (re.compile(r"\b([Ff])ree ((?:[^.,:;|<]{0,60}?)\b(?:[Cc]ourses?|Study Guide|Study Course)\b)"), _drop_free_page),
+    # "quizzes and free hands-on labs" (the labs are part of the paid course)
+    (re.compile(r"\b([Ff])ree (hands-on labs)\b"), _drop_free_page),
+]
+
 FREE = re.compile(r"(?i)\bfree\b")
 
 
-def rewrite(value: str | None) -> str | None:
+def rewrite(value: str | None, page: bool = False) -> str | None:
+    """page: the value is one of the course's own page fields, so PAGE_RULES apply too."""
     if not value:
         return value
     out = value
-    for pattern, repl in RULES:
+    for pattern, repl in (PAGE_RULES + RULES if page else RULES):
         out = pattern.sub(repl, out)
     # a doubled space left by a removal
     out = re.sub(r"(?<=\S)  +(?=\S)", " ", out) if out != value else out
@@ -92,13 +115,13 @@ class Report:
         self.kept = 0
         self.seen: set = set()
 
-    def text(self, obj, attr: str, label: str) -> None:
+    def text(self, obj, attr: str, label: str, page: bool = False) -> None:
         key = (type(obj).__name__, getattr(obj, "id", None), attr)
         if key in self.seen:
             return
         self.seen.add(key)
         old = getattr(obj, attr)
-        new = rewrite(old)
+        new = rewrite(old, page)
         if new != old:
             setattr(obj, attr, new)
             self.changes += 1
@@ -110,7 +133,7 @@ class Report:
 
     def text_list(self, obj, attr: str, label: str) -> None:
         old = list(getattr(obj, attr) or [])
-        new = [rewrite(v) if isinstance(v, str) else v for v in old]
+        new = [rewrite(v, page=True) if isinstance(v, str) else v for v in old]
         if new != old:
             setattr(obj, attr, new)
             self.changes += 1
@@ -124,6 +147,7 @@ class Report:
 async def fix_course(db, slug: str, report: Report) -> bool:
     course = await db.scalar(
         select(Course).where(Course.slug == slug).options(
+            selectinload(Course.tags),
             selectinload(Course.sections).selectinload(Section.lesson_links).selectinload(SectionLesson.lesson)
             .selectinload(Lesson.resources),
             selectinload(Course.sections).selectinload(Section.quiz_links).selectinload(SectionQuiz.quiz)
@@ -137,7 +161,12 @@ async def fix_course(db, slug: str, report: Report) -> bool:
     print(f"{slug} ({course.status.value}, price {course.price} {course.currency}):")
     c = f"course {slug}"
     for attr in ("title", "description", "seo_title", "seo_description"):
-        report.text(course, attr, c)
+        report.text(course, attr, c, page=True)
+    free_tags = [t for t in course.tags if t.slug == "free"]
+    for tag in free_tags:
+        course.tags.remove(tag)
+        report.changes += 1
+        print(f"  change {c}.tags: removed the tag {tag.name!r}")
     for attr in ("highlights", "includes", "who_this_is_for", "prerequisites", "learning_outcomes"):
         report.text_list(course, attr, c)
     for section in course.sections:
@@ -206,9 +235,16 @@ async def fix_site(db, report: Report) -> None:
                 print(f"  change push settings.{attr}\n    old: {old!r}\n    new: {new!r}")
 
 
-async def run(slugs: list[str], site: bool, apply: bool) -> Report:
+async def run(slugs: list[str], site: bool, apply: bool, all_paid: bool = False) -> Report:
     report = Report()
     async with AsyncSessionLocal() as db:
+        if all_paid:
+            paid = (await db.scalars(
+                select(Course.slug).where(Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)),
+                                          Course.price > 0).order_by(Course.slug)
+            )).all()
+            slugs = list(dict.fromkeys([*slugs, *paid]))
+            print(f"--all: {len(slugs)} course(s): {' '.join(slugs)}")
         missing = []
         for slug in slugs:
             if not await fix_course(db, slug, report):
@@ -231,10 +267,11 @@ async def run(slugs: list[str], site: bool, apply: bool) -> Report:
 def main(argv: list[str]) -> None:
     apply = "--apply" in argv
     site = "--site" in argv
-    slugs = [a for a in argv if a not in ("--apply", "--site")]
+    all_paid = "--all" in argv
+    slugs = [a for a in argv if a not in ("--apply", "--site", "--all")]
     if any(a.startswith("-") for a in slugs):
         raise SystemExit(__doc__.split("Usage: ")[1].strip())
-    asyncio.run(run(slugs or DEFAULT_SLUGS, site, apply))
+    asyncio.run(run(slugs or ([] if all_paid else DEFAULT_SLUGS), site, apply, all_paid))
 
 
 if __name__ == "__main__":

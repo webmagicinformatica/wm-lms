@@ -212,9 +212,10 @@ Owner decisions from the parent chat (23 Dec). Plan: BLUEPRINT v53 "Free preview
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | FP-00 | done | Decisions (owner, 23 Dec): (1) free previews **"Yes, all courses"**: lesson 1 and lab 1 of every published and Coming-soon course, automatic for new courses; (2) wm-content **"Keep public"**, Y-41 closed; (3) AI for Beginners, Prompting for Professionals and AI Builder **stay paid**: every "free" wording about them goes, prices and videos untouched | Decision | You |
-| FP-01 | in_progress | Free previews: one rule (`services/free_previews.py`) used by a new `set_free_previews` admin script (dry run, `--apply`), the content importer and `set_course_price_and_publish`; preview items open to logged-out visitors only through a Published course | Backend | Claude |
-| FP-02 | in_progress | `remove_free_wording` admin script: removes "free" claims about the course from title, description, page lists, SEO, section, lesson, lab and quiz text of the three AI courses (prints old and new); site-wide check of homepage, pricing, emails and footer | Content | Claude |
-| FP-03 | todo | Run both scripts on the live site (dry run, then `--apply`) | Ops | Claude |
+| FP-05 | done | Decision (owner, later on 23 Dec): remove "free" wording from **every paid course**, not only the three AI courses | Decision | You |
+| FP-01 | done (#290) | Free previews: one rule (`services/free_previews.py`) used by a new `set_free_previews` admin script (dry run, `--apply`), the content importer and `set_course_price_and_publish`; preview items open to logged-out visitors only through a Published course | Backend | Claude |
+| FP-02 | in_progress | `remove_free_wording` admin script (#290; `--all` for every paid course): removes "free" claims about the course from title, description, page lists, SEO, section, lesson, lab and quiz text (prints old and new); site-wide check of homepage, pricing, emails and footer | Content | Claude |
+| FP-03 | in_progress | Run both scripts on the live site (dry run, then `--apply`) | Ops | Claude |
 | FP-04 | todo | Tests, live check (desktop 1440 + iPhone 13, logged out, two courses), report `testing/free-previews.md`, independent review, docs (admin-scripts, guides, HANDOFF, CHANGELOG) | QA + Docs | Claude |
 
 ## Review: Forward Deployed Engineer learning path (owner, 22 Dec)
