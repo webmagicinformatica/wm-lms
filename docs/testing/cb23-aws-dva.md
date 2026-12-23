@@ -156,9 +156,22 @@ the pack, and the link from the course ("Exam prep").
 ![Course, iPhone 13](screenshots/cb23-course-iphone13.png)
 ![Pack page, iPhone 13](screenshots/cb23-pack-iphone13.png)
 
-## Still to do
+## Renders and publish
 
-- Renders: 52 lessons claimed (run 51341819867); `daily` runs dispatched by hand under the queue rule until every
-  lesson has its video.
-- Publish at ₹149 (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video, then a
-  live check of the published page.
+- All 52 new lessons were rendered by the scheduled `daily` runs (51341782893, 51348176669, 51356884000); none had
+  to be dispatched by hand. `course_learner_records` (run 51390575098): lesson videos S3 71/71, enrolments still 179.
+- `set_course_price_and_publish aws-certified-developer-associate 149 publish`: dry run (51390838264), then `--apply`
+  (51391015678): price ₹3,000 → ₹149, Coming soon → Published.
+  - **No launch email was sent.** The old course of the same slug had already been announced, and the script
+    announces a course only once. The learners on the waitlist for the old course aren't emailed again.
+  - Lesson 1 is a free preview.
+
+## Live check after publishing (17:2x UTC)
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/aws-certified-developer-associate` | 200, ₹149, "Log in to enroll"; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| lesson 1 (free preview) | 200, opens logged out; 0 errors | 390 = 390, 0 errors |
+| lab 1 | redirects to `/login`; 0 errors | same |
+
+![Published, iPhone 13](screenshots/cb23-published-iphone13.png)
