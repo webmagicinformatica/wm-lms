@@ -21,6 +21,23 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - Fix: course durations just under a whole hour read like "4 hr 60 min". They now read "5 hr". Section badges and
   clock times ("0:60") had the same rounding flaw and are fixed too.
 - Testing report: `docs/testing/cb20-gcp-genai-leader.md`.
+
+## 23 Dec 2026 (LLMOps: Running AI in Production, CB14, wm-content #35)
+
+- **LLMOps: Running AI in Production** is rebuilt from an empty Coming-soon shell: 10 sections and 46 video lessons
+  (about 3 hr 32 min).
+  - It covers where models run and how inference works (prefill, decode, KV cache, batching, quantization, GPU
+    sizing).
+  - It covers AI gateways with timeouts, retries, fallbacks and caching, plus prompts, model versions and output
+    schemas as code.
+  - It covers evaluation with LLM-as-judge and CI gates, and OpenTelemetry tracing with metrics, SLOs and incident
+    response.
+  - It covers token cost control, guardrails, the OWASP lists, AI supply-chain security (the 2026 LiteLLM
+    compromises), governance (EU AI Act dates) and safe releases on Kubernetes.
+  - It has 13 guided labs in a GitHub Codespace on small open models in Ollama, so no API key or cloud bill is
+    needed, and 10 quizzes (100 questions).
+  - 11 lessons are shared with other courses. No video names a course.
+- Testing report: `docs/testing/cb14-llmops.md`.
 ## 23 Dec 2026 (AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep, CB17, wm-content #36, #38)
 
 - New course **AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep**, ₹149: 16 sections and
