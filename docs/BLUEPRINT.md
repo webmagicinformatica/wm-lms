@@ -1105,6 +1105,48 @@ Architect – Professional (SAP-C03) Exam Prep" (CB24-xx). Brief `docs/briefs/cb
     (19/19/11/11/15), 180 minutes, independent accuracy review, `import_mock_tests`, course linked.
   - **English only**; renders dispatched by hand; **₹149** (large band) once every lesson has its video.
 
+### Course build: AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep (`aws-devops-engineer-professional-exam-prep`) · improved before building (v68)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): build CB25 end to end, written in this session (no API
+key), render by hand and publish once every lesson has its video. Tracker: "Course build: AWS Certified DevOps Engineer
+– Professional (DOP-C02) Exam Prep" (CB25-xx). Brief `docs/briefs/cb25.md`. Models: CB21 (v57), CB24 (v62).
+
+- **What is live:** a **Coming soon** shell at ₹0 with **no sections, lessons, quizzes or labs, 0 enrolments and 0
+  orders** (`course_learner_records`, run 51351615000). Nothing to replace. The certification
+  `aws-devops-engineer-professional` exists in the catalog; no DOP mock pack exists, so a new one is made.
+- **Exam research (23 Dec):** DOP-C02 is current (no successor announced): 75 questions (65 scored), 180 minutes, pass
+  750, US$300; six domains SDLC Automation 22%, Configuration Management and IaC 17%, Resilient Cloud Solutions 15%,
+  Monitoring and Logging 15%, Incident and Event Response 14%, Security and Compliance 17%. Transcribed to wm-content
+  `generator/inputs/exam-guides/<slug>.md` with a **current-state list** the course teaches: OpsWorks ended 26 May
+  2024; Incident Manager closed to new customers 7 Nov 2025 (use OpsCenter / CloudWatch investigations); CodeGuru
+  Security discontinued 20 Nov 2025 (use Inspector); CodeCommit generally available again; CodeStar Connections is
+  CodeConnections; ECS native blue/green (Jul 2025) and linear/canary (Oct 2025); X-Ray SDK end of support 25 Feb
+  2027 (OpenTelemetry); CloudTrail Lake closed to new customers 31 May 2026 (Athena over the trail's logs); Security
+  Hub CSPM naming; Amazon Data Firehose.
+- **Improved:**
+  - **18 sections following the six domains**: start here; pipelines; build and test; deployments (EC2, Lambda,
+    ECS/EKS); artifacts and images; CloudFormation and CDK; IaC at scale (StackSets, Control Tower, Account Factory);
+    configuration management (Systems Manager); networking for resilience; high availability and scaling; backup and
+    DR; monitoring and logging; events and automated response; troubleshooting; identity at scale; data and network
+    protection; detection and audit; final review.
+  - **95 lessons, mostly reused:** **33 new shared lessons `aws-devops.01–.33`** (course-neutral, registered in
+    wm-content `generator/inputs/aws-associate-shared.md`, wm-content #49; 7 of them reused by CB24), 4 course-only
+    lessons (exam overview, service drill, two domain reviews) and 58 reused (`aws-dev`, `aws-ops`, `aws-iam`,
+    `aws-security`, `aws-net`, Security Specialty lessons, `core-exam`).
+  - **Reused course-only lessons are made shared-safe:** 13 Security Specialty lessons ended with "Next, we'll look at
+    …" outros in their own course order; their outros now carry a takeaway with no next pointer, and two
+    references to "the lab that follows" were made generic, so they read right in both courses.
+  - **15 labs that cost cents** in the learner's own account (us-east-1, console and CloudShell), each with cost and
+    clean-up; 18 quizzes of 10 questions.
+  - **New mock pack `aws-devops-engineer-professional`**: two 75-question practice exams by domain weight
+    (17/13/11/11/10/13), about 1 in 6 multiple-answer, references on docs.aws.amazon.com and aws.amazon.com,
+    independent accuracy review (no wrong keys; 10 explanation fixes), `import_mock_tests`, course linked to the
+    certification.
+  - **Quality gates:** two independent content reviews split by sections (1–9, 10–18), every finding fixed; validate 0
+    errors, `check` 0 problems, unit tests pass, import dry run (37 new + 58 shared lessons).
+  - **English only**; renders dispatched by hand under the queue rule; **₹149** (95 lessons) once every lesson has its
+    video.
+
 ### Course build: Generative AI on AWS: Amazon Bedrock in Practice (`generative-ai-on-aws-bedrock`) · improved before building (v60)
 
 Owner (23 Dec, wave 4): build row 14 of `docs/curriculum-resume.md` end to end in its own session, written in the
@@ -2215,6 +2257,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
 | 23 Dec | **AZ-400 course retargeted to AZ-401, enrolled learners keep access (owner, CB28, v66):** Microsoft retires AZ-400 on 1 Feb 2027; the owner chose "Switch to AZ-401" (option A of three: retarget, build AZ-400 anyway, or both). Same slug `designing-and-implementing-microsoft-devops-solutions`, retitled "Agentic DevOps Engineer Expert (AZ-401) Exam Prep", beta status said on the page, one lesson on the AZ-400 retirement, an AZ-401 mock pack. The old 109-lesson course (106 enrolments, no money taken, no progress) is replaced through the safe import; all 106 keep access at no charge. |
 | 23 Dec | **CLF-C02 course replaced, enrolled learners keep access (owner rule "Same rule for all", CB29, v67):** the old 130-lesson `aws-certified-cloud-practitioner` (Coming soon; 69 active enrolments: 67 manual, 2 free; no money taken: 1 unpaid order, 2 ₹0 free orders; no progress) is replaced by the new 79-lesson CLF-C02 course through the safe import (`replace`, backup first); no enrolment is removed, so all 69 keep access at no charge, checked again afterwards. The short `aws-cloud-practitioner-clf-c02-prep` (no learners) is archived and redirected here. |
+| 23 Dec | **DOP-C02 course built new, no learners to move (owner rule "Same rule for all", CB25, v68):** `aws-devops-engineer-professional-exam-prep` had no lessons, enrolments or orders, so the new course imports without a replace; it teaches the current state of retired services (OpsWorks, Incident Manager, CodeGuru Security, CloudTrail Lake for new customers) and reused course-only lessons from other courses get shared-style outros. |
 | 23 Dec | **SAP-C03 course built new, no learners to move (owner rule "Same rule for all", CB24, v62):** `aws-solutions-architect-professional-exam-prep` had no lessons, enrolments or orders, so the new SAP-C03 course imports without a replace; the exam taught is SAP-C03 (SAP-C02 retired 16 Nov 2026). |
 
 ## 4. How we work

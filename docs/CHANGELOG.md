@@ -2,6 +2,64 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified Cloud Practitioner (CLF-C02) Exam Prep, CB29, wm-content #57, #331)
+
+- New **AWS Certified Cloud Practitioner (CLF-C02) Exam Prep**. It replaces the old Coming-soon course of the same
+  name: 16 sections, 79 video lessons, 13 hands-on labs in your own AWS account and 16 quizzes, following the four
+  domains of the current CLF-C02 guide (cloud concepts, security and compliance, cloud technology and services,
+  billing, pricing and support).
+- Current to December 2026: the new AWS Support plans, the Free Tier credits, Amazon Quick, Security Hub CSPM,
+  WorkSpaces Applications (formerly AppStream 2.0) and AWS Transform for migrations.
+- The **CLF-C02 practice tests** were refreshed: two timed 65-question exams with explained answers, now linked to
+  the course.
+- Everyone already enrolled (69 learners) keeps access to the new course at no charge.
+- The short duplicate course "AWS Cloud Practitioner (CLF-C02) Prep" was retired. Its address now opens the full
+  course.
+- 28 new shared AWS lessons (cloud concepts, global infrastructure, migration, security services, support, pricing
+  and cost tools) are ready for other AWS courses to reuse.
+
+## 23 Dec 2026 (AWS AI Practitioner: agents lesson and labs refreshed, CB16-10, wm-content #62, #67, #349)
+
+- The lesson "Agents on AWS: Bedrock Agents, AgentCore and Strands Agents" now says Amazon Bedrock Agents is
+  **Bedrock Agents Classic**, closed to new accounts since 30 July 2026. It teaches the AgentCore harness for new
+  managed agents, how Classic ideas map to AgentCore, and Strands Agents. Its video was made again.
+- The help-desk agent labs (build the agent, add a guardrail, find its calls in the logs) now build the agent with
+  Strands Agents in AWS CloudShell, so new AWS accounts can follow them.
+- Two section 8 quiz questions were reworded; their answers are unchanged.
+
+## 23 Dec 2026 (AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep, CB22, wm-content #41, #320)
+
+- New **AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep**, published at ₹149. It replaces the old
+  Coming-soon SysOps course: 13 sections, 74 video lessons, 17 hands-on labs in your own AWS account and 13 quizzes,
+  following the five domains of the current SOA-C03 guide (monitoring and remediation, reliability, deployment and
+  automation, security, networking).
+- Current to December 2026: CloudWatch Database Insights, AWS DevOps Agent and Kiro, S3 Files, Terraform and the CDK,
+  the new CloudFront wizard, and EBS volumes that can change four times a day.
+- New **SOA-C03 practice tests**: two timed 65-question exams weighted like the real one, every answer explained with
+  AWS documentation links, plus the free readiness check.
+- Everyone already enrolled (181 learners) keeps access to the new course at no charge.
+- 20 new shared AWS operations lessons (CloudWatch, EventBridge, Systems Manager, AWS Backup, CloudFormation, VPC,
+  Route 53, CloudFront, flow logs) are ready for the other AWS courses to reuse.
+
+## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
+
+- New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
+  following the six domains of the DOP-C02 exam guide. It imports as Coming soon and is published at ₹149 once every
+  lesson has its video.
+  - It covers pipelines with CodePipeline V2 and CodeBuild, testing and scanning, and deployments to EC2, Lambda, ECS
+    (native blue/green, linear and canary) and EKS.
+  - It covers CloudFormation, CDK, StackSets, Control Tower and Systems Manager.
+  - It covers resilience, scaling, backup and DR, monitoring and logging, event-driven response, troubleshooting,
+    and identity, data protection and detection at scale.
+  - It teaches the current state of retired and renamed services: OpsWorks, Incident Manager, CodeGuru Security,
+    CloudTrail Lake for new customers, CodeConnections, Security Hub CSPM and the X-Ray SDK.
+  - It has 15 hands-on labs that cost cents, with clean-up, and 18 quizzes (180 questions).
+- New **DOP-C02 practice exams**: two 75-question exams by domain weight, 180 minutes, linked to the course and the
+  certification page.
+- 33 new shared AWS DevOps lessons (`aws-devops.*`) that other AWS courses can reuse; the SAP-C03 course already does.
+- 13 Security Specialty lessons that are also used here now end without a "next lesson" pointer, so they read right
+  in both courses.
+
 ## 23 Dec 2026 (Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep, CB19, wm-content #46, #319)
 
 - New course **Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep**, ₹149: 13 sections and 87 video
