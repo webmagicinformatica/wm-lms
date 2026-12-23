@@ -1184,6 +1184,45 @@ Amazon Bedrock in Practice" (CB16-xx).
   - **English only**; renders dispatched by hand; published at **₹129** (49 lessons, the medium band) once every
     lesson has its video and the live checks pass.
 
+### Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep (`kcna-exam-prep`) · improved before building (v69)
+
+Owner (23 Dec, wave 7: "take more 5 course"): build row 38 of `docs/curriculum-resume.md` end to end and publish it,
+written in the session (no API key). Tracker: "Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep"
+(CB32-xx). Brief: `docs/briefs/cb32.md`.
+
+- **What was there:** a Coming-soon shell with no lessons, no enrolments and no orders (`course_learner_records`, run
+  51433561015), so the import simply fills it. No KCNA mock pack existed.
+- **Exam research (23 Dec 2026):** the CNCF curriculum (`KCNA_Curriculum.pdf`), the Linux Foundation certification
+  page and its "KCNA program changes" page, transcribed to wm-content `generator/inputs/exam-guides/kcna-exam-prep.md`.
+  **Changed recently:** for exams from 24 Nov 2025 the curriculum has four domains, not five: Kubernetes Fundamentals
+  44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12% (observability
+  folded into Architecture). Older 46/22/16/8/8 material is out of date. Online proctored multiple choice, 90 minutes,
+  US$250 with one retake, valid 2 years; question count and pass mark are not printed on the page (about 60 and 75%),
+  so lessons say "check the official page". Kubernetes v1.38 is current.
+- **Improved:**
+  - **One shared Kubernetes library for wave 7.** A registry (wm-content `generator/inputs/k8s-shared.md`, #69, #70,
+    #73, #71, #74) gives each session a family: `k8s-core.*` (CB31), `k8s-dev.*` (CB34), `k8s-security.*` (CB35),
+    `k8s-admin.*` (CB33) and `cloudnative.*` (CB32). KCNA writes only what the others don't: 15 `cloudnative.*` lessons
+    (cloud native principles, runtimes and the CRI, service mesh, the API request path, CI/CD, progressive delivery,
+    Argo CD vs Flux, serverless and Knative, open standards, telemetry on Kubernetes, cost, the CNCF and project
+    maturity, how Kubernetes is built, the landscape, cloud native roles), the library lesson `core-containers.07`
+    and four course-only lessons (exam overview, three rapid reviews). Everything else is reused: about 37 lessons
+    from CB31/CB34/CB35 and 16 already written (`core-exam`, `core-obs`, `obs-prometheus.01`, `gitops-argo.01`,
+    `core-security.10`, `k8s-security.01`/`.03`, `core-containers.03`).
+  - **Follows the curriculum.** 14 sections: start here; cloud native and containers; architecture, the API and
+    kubectl; workloads; configuration, resources and scheduling; networking and the mesh; security; storage;
+    troubleshooting and debugging; application delivery; cloud native architecture; observability; the community;
+    final review and exam day. Fundamentals (44%) gets four sections. About 74 lessons, so ₹149 by the size rule.
+  - **Built in two steps** so no session writes a brief for another's lesson: the outline script lists a shared
+    lesson only once its owner's `meta.json` is on `main`. The KCNA-only lessons are written first; the labs and
+    quizzes are written once every section is complete, so their section numbers never change.
+  - **Labs that cost nothing:** a kind cluster with kubectl in a GitHub Codespace or on the learner's computer, one
+    `kcna-lab/` folder: architecture tour, Deployments and rollouts, config and scheduling, Services, DNS and a
+    NetworkPolicy, RBAC and Pod Security, a PVC, fixing broken workloads, and Helm and Kustomize.
+  - **Mock tests:** two 60-question practice exams by weight 26/17/10/7, written in the session, reviewed
+    independently; the pack creates the `kubernetes-kcna` certification and links the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
+
 ### Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (`aws-certified-solutions-architect-associate`) · improved before building (v57)
 
 Owner (23 Dec, wave 5): build row 22 of `docs/curriculum-resume.md` end to end ("existing, content replaced"), refresh

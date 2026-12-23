@@ -292,6 +292,29 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep (owner, 23 Dec)
+
+`kcna-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb32.md`).
+Written in the session, no API key. Reuses the wave-7 shared Kubernetes library (`k8s-core.*` CB31, `k8s-dev.*` CB34,
+`k8s-security.*` CB35; registry wm-content `generator/inputs/k8s-shared.md`) and writes `cloudnative.01–.15` and
+`core-containers.07`. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB32-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared Kubernetes lessons; mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video; existing learners "Replace; tiny progress is fine" | Decision | You |
+| CB32-01 | done | Learner records (`course_learner_records`, run 51433561015): Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, 0 orders, 0 progress or other learner records; sent to the parent. Nothing to replace, so the import simply fills the shell | Planning | Claude |
+| CB32-02 | done | Exam research: KCNA curriculum (cncf/curriculum `KCNA_Curriculum.pdf`, LF exam page and "KCNA program changes", read 23 Dec 2026): updated on or after 24 Nov 2025 to 4 domains, Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12% (observability moved under Architecture); online proctored multiple choice, 90 min, US$250 with one retake, valid 2 years; transcribe to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB32-03 | done | Plan (BLUEPRINT v69): 14 sections, ~74 lessons (20 written here: `cloudnative.01–.15`, `core-containers.07`, 4 course-only; ~54 reused), 8 kind labs, 14 quizzes; shared keys registered (wm-content #70); outline script `generator/inputs/outlines/kcna-exam-prep.py` | Planning | Claude |
+| CB32-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session | Content | Claude |
+| CB32-05 | todo | Validate (0 errors), `check`, unit tests; two independent reviews (split by sections), every finding fixed | Quality | Claude |
+| CB32-06 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB32-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video (reused lessons wait on CB31/CB34/CB35) | Content | Claude |
+| CB32-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB32-09 | in_progress | Mock-test pack KCNA (none exists): 2 × 60 by domain weight (26/17/10/7), written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
+| CB32-10 | in_progress | Course cover (house style, `docs/design/course-images/render.js`, tool icons) and `set_course_images` | Content | Claude |
+| CB32-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb32-kcna.md`; CHANGELOG | Quality | Claude |
+| CB32-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep (owner, 23 Dec)
 
 `aws-devops-engineer-professional-exam-prep` (existing Coming-soon shell, no lessons), wave 6, its own session (brief
