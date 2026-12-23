@@ -130,7 +130,7 @@ const COURSES = [
     slug: "google-cloud-professional-cloud-devops-engineer-exam-prep",
     glow: "#4285f4", glow2: "#34a853",
     centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
-    tiles: [c("terraform", "#844FBA"), c("docker", "#2496ED"), c("kubernetes", "#326CE5"), c("git", "#F03C2E"), g("chart", "#34A853"), g("cube", "#4285F4")],
+    tiles: [c("terraform", "#844FBA"), c("docker", "#2496ED"), c("kubernetes", "#326CE5"), g("server", "#4285F4"), g("chart", "#34A853"), g("cube", "#EA4335")],
     accent: "#60a5fa",
   },
   {
@@ -184,9 +184,9 @@ const COURSES = [
   },
   {
     slug: "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
-    glow: "#0078d4", glow2: "#22d3ee",
-    centre: { bg: "linear-gradient(145deg,#4cc2ff,#0067c0)", mark: g("bot", "#fff") },
-    tiles: [c("python", "#3776AB"), g("search", "#0078D4"), g("mic", "#7C3AED"), g("doc", "#0EA5E9"), g("database", "#0D9488"), g("key", "#D97706")],
+    glow: "#2563eb", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#60a5fa,#1d4ed8)", mark: g("terminal", "#fff") },
+    tiles: [c("python", "#3776AB"), g("bot", "#0078D4"), g("search", "#7C3AED"), g("doc", "#0EA5E9"), g("database", "#0D9488"), g("key", "#D97706")],
     accent: "#38bdf8",
   },
   {
@@ -214,7 +214,7 @@ const COURSES = [
     slug: "ai-automation-with-n8n",
     glow: "#ea4b71", glow2: "#8b5cf6",
     centre: { bg: "linear-gradient(145deg,#ff7a9c,#d6355d)", mark: W("n8n") },
-    tiles: [c("docker", "#2496ED"), c("googlegemini", "#8E75B2"), c("googlesheets", "#34A853"), c("gmail", "#EA4335"), g("chat", "#4A154B"), g("bot", "#EA4B71")],
+    tiles: [c("docker", "#2496ED"), c("googlegemini", "#8E75B2"), c("googlesheets", "#34A853"), c("gmail", "#EA4335"), g("chat", "#0EA5E9"), g("bot", "#EA4B71")],
     accent: "#f472b6",
   },
   {
@@ -228,7 +228,7 @@ const COURSES = [
     slug: "aws-devops-engineer-professional-exam-prep",
     glow: "#ff9900", glow2: "#3b82f6",
     centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
-    tiles: [c("amazoncloudwatch", "#FF4F8B"), c("amazonec2", "#FF9900"), c("git", "#F03C2E"), c("docker", "#2496ED"), g("cube", "#E7157B"), g("shield", "#16A34A")],
+    tiles: [c("amazoncloudwatch", "#FF4F8B"), c("amazonec2", "#FF9900"), c("amazonecs", "#FF9900"), g("terminal", "#111827"), g("cube", "#E7157B"), g("shield", "#16A34A")],
     accent: "#ff9900",
   },
   {
@@ -284,21 +284,21 @@ const COURSES = [
     slug: "google-cloud-foundation",
     glow: "#4285f4", glow2: "#fbbc04",
     centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
-    tiles: [c("googlebigquery", "#4285F4"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), g("server", "#4285F4"), g("database", "#34A853"), g("shield", "#EA4335")],
+    tiles: [c("googlecloudstorage", "#4285F4"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), g("server", "#4285F4"), g("database", "#34A853"), g("shield", "#EA4335")],
     accent: "#60a5fa",
   },
   {
     slug: "intro-to-python",
     glow: "#3776ab", glow2: "#ffd43b",
     centre: { bg: "linear-gradient(145deg,#5a9fd6,#2b5b84)", mark: W("python") },
-    tiles: [c("jupyter", "#F37626"), c("pandas", "#150458"), c("fastapi", "#009688"), c("pytest", "#0A9EDC"), c("docker", "#2496ED"), g("terminal", "#111827")],
+    tiles: [c("uv", "#DE5FE9"), c("yaml", "#CB171E"), c("pytest", "#0A9EDC"), g("terminal", "#111827"), g("globe", "#2563EB"), g("cloud", "#0EA5E9")],
     accent: "#facc15",
   },
   {
     slug: "networking-for-cloud-and-devops",
     glow: "#06b6d4", glow2: "#6366f1",
     centre: { bg: "linear-gradient(145deg,#4fd8ee,#0e7490)", mark: g("globe", "#fff") },
-    tiles: [c("wireshark", "#1679A7"), c("cloudflare", "#F38020"), c("nginx", "#009639"), c("linux", "#111827"), c("wireguard", "#88171A"), g("server", "#0891B2")],
+    tiles: [c("wireshark", "#1679A7"), c("amazonwebservices", "#232F3E"), c("nginx", "#009639"), c("linux", "#111827"), c("wireguard", "#88171A"), g("shield", "#16A34A")],
     accent: "#22d3ee",
   },
   {
@@ -312,7 +312,7 @@ const COURSES = [
     slug: "platform-engineering-and-sre",
     glow: "#14b8a6", glow2: "#8b5cf6",
     centre: { bg: "linear-gradient(145deg,#34d3bf,#0f766e)", mark: W("backstage") },
-    tiles: [c("kubernetes", "#326CE5"), c("terraform", "#844FBA"), c("argo", "#EF7B4D"), c("prometheus", "#E6522C"), c("pagerduty", "#06AC38"), c("githubactions", "#2088FF")],
+    tiles: [c("kubernetes", "#326CE5"), c("terraform", "#844FBA"), c("argo", "#EF7B4D"), c("prometheus", "#E6522C"), g("coins", "#D97706"), c("githubactions", "#2088FF")],
     accent: "#2dd4bf",
   },
 ];
