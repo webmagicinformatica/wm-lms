@@ -8,7 +8,9 @@ Each item is `<slug> <price>` or `<slug> <price> publish`, separated by spaces; 
 - `publish` sets the status to PUBLISHED and sends the launch announcement once (the "Notify me" waitlist email and
   the new-course push), exactly as publishing from the admin course editor does; a course that was already announced
   isn't announced again. The script waits for the emails and push to finish before it exits.
-- Safe to re-run: an item that already has its price and status changes nothing.
+- Every listed course also gets its free previews (owner, 23 Dec, BLUEPRINT v53): lesson 1 and lab 1 are switched on
+  if they aren't already (app.services.free_previews), and printed.
+- Safe to re-run: an item that already has its price, status and previews changes nothing.
 
 Usage: python -m app.scripts.set_course_price_and_publish linux-for-beginners 99 publish azure-foundation 129 [--apply]
 """
@@ -21,6 +23,7 @@ from sqlalchemy import select
 
 from app.database import AsyncSessionLocal
 from app.models.course import Course, CourseStatus
+from app.services.free_previews import ensure_free_previews_for
 from app.services.notifications import announce_new_course
 
 ALLOWED = (CourseStatus.COMING_SOON, CourseStatus.PUBLISHED)
@@ -83,6 +86,8 @@ async def run(items: list[tuple[str, Decimal, bool]], apply: bool) -> list[str]:
             if publish and course.new_course_notified_at is None:
                 changes.append("launch announcement (waitlist email and push)")
                 to_announce.append(course.id)
+            previews = await ensure_free_previews_for(db, course.id)
+            changes += previews.changes
             print(f"{slug}: " + ("; ".join(changes) if changes else "no change"))
 
         if apply:

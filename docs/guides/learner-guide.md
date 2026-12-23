@@ -41,8 +41,13 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 ## Courses, paths and tracks
 
-- Every self-paced course is free. Enrol, then work through lessons, labs and quizzes; finishing a course
-  earns a certificate.
+- Buy a course on its own, or get every course with Premium. Then work through its lessons, labs and quizzes;
+  finishing a course earns a certificate.
+- **"Payment service is slow, please try again."** Our payment provider didn't answer in time. You haven't been
+  charged; wait a moment and press the button again.
+- **Try before you buy.** The first lesson and the first lab of every course are **free previews**, marked
+  "Preview" on the course page: open them without an account or a purchase. The other lessons ask you to sign in
+  and get the course.
 - **Your progress counts lessons, labs and quizzes.** A course card shows its size as "12 lessons · 5 labs ·
   3 quizzes", and your progress as one percentage with the split ("6/12 lessons · 2/5 labs · 1/3 quizzes").
   - A **lesson** counts once you press **Complete & continue** (or its video plays to the end, or you press M).

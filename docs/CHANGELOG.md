@@ -11,8 +11,122 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   privilege), evaluations on the customer's own examples, debugging and incident communication, demos, executive
   updates, the business case and readout, handover and the product feedback loop, then a capstone and FDE interview
   practice. 10 section quizzes (100 questions) and 15 practical labs that run one fictional engagement from first call
-  to handover, including a SQL lab on a sample database. 12 lessons are shared with the library. It starts as Coming
-  soon while its videos render.
+  to handover, including a SQL lab on a sample database. 12 lessons are shared with the library. Live at ₹129, with
+  the launch email sent to its waitlist.
+
+## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #301)
+
+- Buying a course, Premium pass or mock-test pack no longer fails with a generic error when Razorpay is slow. The
+  site tries again (up to three times in about 24 seconds, without ever creating a second order for one checkout)
+  and, if Razorpay still doesn't answer, shows **"Payment service is slow, please try again."** Nobody is charged
+  in that case.
+- Cause of the "ReadTimeout on POST /api/orders" alerts (7 times, 14-23 Dec): the site waited 20 seconds for
+  Razorpay to create the order and then gave up without trying again; most likely it was reusing a connection that
+  had sat idle for minutes and been silently dropped by the network, so no answer could ever come. While it waited, other visitors' requests on the same server worker
+  were held up too. Idle connections are now replaced, waits are shorter, and the wait no longer blocks the server.
+- New read-only admin script `payment_reconcile_check`: lists payments taken at Razorpay that didn't turn into a
+  paid order or enrolment on the site (counts and dates only).
+## 23 Dec 2026 (Certified Argo Project Associate (CAPA) Exam Prep, CB9, wm-content #25)
+
+- New course **Certified Argo Project Associate (CAPA) Exam Prep**, live at ₹149: 11 sections and 54 video lessons
+  on the four exam domains (Argo Workflows, Argo CD, Argo Rollouts and Argo Events), with 11 section quizzes
+  (110 questions) and 17 free hands-on labs on a local kind cluster or a GitHub Codespace. Its first lesson and first
+  lab are free previews.
+- New certification page **Certified Argo Project Associate (CAPA)**, with two 60-question practice exams weighted
+  like the real exam (90 minutes), each answer explained with links to the official docs. They're included in Premium.
+
+## 23 Dec 2026 (HashiCorp Vault Associate Exam Prep, CB10, wm-content #30)
+
+- New course **HashiCorp Vault Associate Exam Prep**, ₹149 or with Premium: 11 sections and 60 video lessons
+  (4 h 33 min) following the nine objectives of the Vault Associate (003) exam: Vault architecture, seal and unseal,
+  auth methods and identity, policies, tokens and leases, KV and dynamic secrets, encryption as a service with
+  transit, deployment and replication, Vault Agent and the Vault Secrets Operator, and exam strategy.
+- 20 hands-on labs on your own computer at no cost (a Vault dev server in Docker or a free GitHub Codespace), and
+  11 section quizzes (110 questions). The first lesson and the first lab are free previews.
+- Two 54-question practice exams for the certification, linked from the certification page.
+
+## 23 Dec 2026 (Linux Foundation Certified System Administrator (LFCS) Exam Prep, CB4, wm-content #27)
+
+- New course **Linux Foundation Certified System Administrator (LFCS) Exam Prep**, ₹149 or with Premium: 12 sections
+  and 66 video lessons covering the five official domains (Operations Deployment, Networking, Storage, Essential
+  Commands, Users and Groups) on both Ubuntu and Red Hat-family systems: systemd, packages, containers with Podman,
+  networking and nftables, LVM, RAID, NFS and quotas, SELinux, users, sudo and PAM, and exam strategy.
+- 25 hands-on labs written as exam-style tasks on your own two Ubuntu VMs (Multipass) plus a Rocky Linux VM, at no
+  cost, and 12 section quizzes (120 questions). The first lesson and the first lab are free previews.
+- Two 40-question practice exams for the certification (120 minutes, 67% to pass), weighted by domain and linked
+  from the certification page.
+
+## 23 Dec 2026 (Google Cloud Professional Cloud DevOps Engineer Exam Prep, CB11, wm-content #28)
+
+- New course **Google Cloud Professional Cloud DevOps Engineer Exam Prep**, ₹149 or with Premium: 14 sections and
+  63 video lessons following the new exam guide (November 2026). It covers organizations and IAM, infrastructure as
+  code, Cloud Build and Artifact Registry, Cloud Deploy with canary rollouts, secrets and a secure supply chain,
+  SLOs and error budgets, incidents, logs, metrics, alerts and traces, troubleshooting, cost, and exam strategy.
+- 18 hands-on labs in your own Google Cloud project, each with a cost note and clean-up steps, plus 14 section
+  quizzes (140 questions). The first lesson and the first lab are free previews.
+- Two 50-question practice exams for the certification, linked from the certification page.
+
+## 23 Dec 2026 (AI Automation With n8n (No Code), CB12, wm-content #21)
+
+- New course **AI Automation With n8n (No Code)**, ₹129 or with Premium: 10 sections and 47 lessons for people who don't write code.
+  It covers how n8n workflows, triggers and data work, connecting email, Google Sheets, Slack, Telegram and web APIs,
+  and adding AI: sorting and extracting, summaries and replies, AI agents with tools and memory, answers from your
+  own documents (RAG), MCP, human approval, guardrails, error handling, evaluations, costs and running n8n safely.
+- 22 hands-on labs in your own n8n, at no cost: self-hosted in Docker or on the n8n Cloud free trial. Together they
+  build one AI request desk, and they show how to keep API keys out of shared workflows. There are also 10 section
+  quizzes (100 questions).
+- Up to date with n8n 3.x: removed legacy nodes, autosave and Publish, Agents (Preview), the Guardrails node, human
+  review for tools, MCP, evaluations and data tables.
+
+## 23 Dec 2026 (Cloud and DevOps Interview Prep, CB6, wm-content #23)
+
+- New course **Cloud and DevOps Interview Prep: Resume, Projects and Interviews**, live at ₹129. It has 10 sections
+  and 45 video lessons on what cloud, DevOps and SRE interviewers in India and abroad look for, and how to show it:
+  roles and job descriptions, a resume that gets past the first screen, LinkedIn and GitHub profiles, referrals,
+  portfolio projects you build and publish yourself, technical fundamentals, troubleshooting scenarios, system
+  design basics, behavioural questions, the HR round and the offer.
+  - It has 10 section quizzes (100 questions) and 18 hands-on labs in your own GitHub account: a career kit, a
+    profile README, a GitHub Pages portfolio site and a small app with tests, a Docker image, CI, Terraform and
+    Prometheus/Grafana monitoring, all in Codespaces.
+
+## 23 Dec 2026 (Free previews for every course; no "free" on paid courses, #290, #293)
+
+- The first lesson and the first lab of every course are now **free previews**: anyone can open them without an
+  account or a purchase once the course is published. New courses get them when they are imported or published.
+  A Coming-soon course's previews stay locked until it launches (before, they could be opened by their address).
+- Paid courses no longer call themselves free: AI for Beginners, Prompting for Professionals and AI Builder first,
+  then every paid course (descriptions, page lists, search titles and descriptions, the "Free Course Intro" title).
+  "Free" about other things (a free GitHub account, the free tiers of ChatGPT, the free readiness check) stays.
+- The welcome and course-launch emails, the new-course notification, the email footer, the app description, the
+  notification and "Notify me" boxes, the mock-test course cards and the LinkedIn share text no longer say every
+  course is free.
+
+## 23 Dec 2026 (GitHub Administration (GH-100) Exam Prep, CB8, wm-content #26)
+
+- New course **GitHub Administration (GH-100) Exam Prep**, ₹149: 15 sections and 79 lessons following the five
+  domains of Microsoft's GH-100 study guide.
+  - It covers identities and access (SAML SSO, SCIM, Enterprise Managed Users), the enterprise environment
+    (GitHub Enterprise Cloud and Server, licensing, support), secure development and compliance (rulesets,
+    GitHub Advanced Security, tokens and apps, the audit log), GitHub Actions policies, runners and secrets, and
+    monitoring and cost.
+  - It has 15 section quizzes and 21 hands-on labs in a free GitHub organization you own. Steps that need GitHub
+    Enterprise Cloud are marked optional.
+- New mock tests **GitHub Administration (GH-100)**: two 60-question practice exams weighted like the real exam
+  (100 minutes, 70% to pass), each answer explained with links to GitHub's documentation. They're included in
+  Premium.
+
+## 23 Dec 2026 (AWS Certified Security – Specialty Exam Prep, CB5, wm-content #29)
+
+- New course **AWS Certified Security – Specialty (SCS-C03) Exam Prep**, live at ₹149. It has 14 sections and
+  86 video lessons that follow the six SCS-C03 domains: detection, incident response, infrastructure security,
+  identity and access management, data protection, and security foundations and governance. It covers IAM policy
+  evaluation, IAM Identity Center, Organizations, SCPs and RCPs, CloudTrail, GuardDuty, Security Hub, incident
+  response runbooks, AWS WAF and Shield, network firewalls, Amazon Inspector, Session Manager, KMS, CloudHSM, S3
+  Object Lock, Secrets Manager and securing generative AI apps.
+- It has 14 section quizzes and 22 short labs in the learner's own AWS account, each with a cost note and clean-up.
+- It links to the SCS-C03 mock tests (two 65-question practice exams), which are included in Premium.
+- It was checked against AWS as of December 2026: CloudTrail Lake and Audit Manager are closed to new customers and
+  CodeGuru Security has reached end of support, and the lessons say so.
 
 ## 23 Dec 2026 (AI Coding Assistants for Engineers, CB13, wm-content #22)
 
@@ -32,6 +146,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   back to its YouTube video. They print lesson ids and a fingerprint, never video links. First use: the old
   AI for Beginners, Prompting for Professionals, AI Builder, AWS Foundation and Docker lessons, re-rendered from their
   own source with WebMagic branding.
+
+## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep is live, CB7)
+
+- **Prometheus Certified Associate (PCA) Exam Prep** is published at **₹149** (or with Premium). All 61 lessons have
+  their videos. The first lesson and the first lab are free previews. People on the waitlist got the launch email
+  and push. Test report: `docs/testing/cb7-prometheus-pca.md`.
 
 ## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
 

@@ -15,6 +15,7 @@
   "github-administration-gh-100-exam-prep"
  ],
  "duration_minutes": 100,
+ "pass_percent": 70,
  "domains": [
   {
    "name": "Manage GitHub identities and access",

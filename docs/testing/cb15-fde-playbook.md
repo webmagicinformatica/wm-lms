@@ -95,8 +95,25 @@ was checked in the bundle and by the reviewers, not live.
 
 ## Videos
 
-Rendering by hand-dispatched `daily` runs (limit 100), only when no run is waiting (renderer #93). Status is in the
-tracker (CB15-06).
+| Check | Result |
+|---|---|
+| Renderer sync | renderer #95 merged (32 course jobs, slug added to `jobs/order.txt`) |
+| `claim_video_lessons` | 32 lessons claimed |
+| Rendering | hand-dispatched `daily` runs with limit 100, only when no run was waiting |
+| Live catalog, 12:09 UTC | 44 of 44 lessons have a video (12 reused library lessons, 32 new) |
+
+## Published
+
+| Check | Result |
+|---|---|
+| `set_course_price_and_publish … 129 publish` (dry run) | price 0.00 → 129 INR, COMING_SOON → PUBLISHED, launch announcement; nothing saved |
+| Same with `--apply` | saved; 1 launch announcement sent |
+| Live catalog | `coming_soon` false, price 129.00 |
+| Course page, desktop 1440 | 200, scroll width 1440 = viewport, 0 console errors, shows ₹129 and Buy |
+| Course page, iPhone 13 | 200, scroll width 390 = viewport, 0 console errors |
+| Lesson and lab pages (logged out) | redirect to /login as expected; 0 console errors, no horizontal scroll on either device |
+
+Live at https://webmagicinformatica.com/courses/working-with-customers-fde-playbook.
 
 ## Open notes
 

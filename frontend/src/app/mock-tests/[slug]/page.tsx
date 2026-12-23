@@ -533,7 +533,7 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
                       <Link href={`/courses/${c.slug}`} className="flex h-full flex-col gap-1 rounded-2xl border border-border bg-surface p-4 hover:border-accent/60">
                         {c.stage && <span className="text-xs font-semibold uppercase tracking-wide text-accent">{c.stage}</span>}
                         <span className="font-semibold text-foreground">{c.title}</span>
-                        <span className="text-xs text-muted">Free course →</span>
+                        <span className="text-xs text-muted">View course →</span>
                       </Link>
                     </li>
                   ))}

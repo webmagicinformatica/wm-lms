@@ -28,7 +28,7 @@ from app.services.enrollment import (
     send_purchase_confirmation,
 )
 from app.services.razorpay_client import (
-    create_order as create_razorpay_order,
+    create_order_async as create_razorpay_order,
     verify_payment_signature,
     verify_webhook_signature,
 )
@@ -90,7 +90,7 @@ async def _create_course_order(
     await db.flush()
 
     amount_paise = int(course.price * 100)
-    razorpay_order = create_razorpay_order(amount_paise, course.currency, receipt=str(order.id))
+    razorpay_order = await create_razorpay_order(amount_paise, course.currency, receipt=str(order.id))
 
     razorpay_payment = RazorpayPayment(
         order_id=order.id,
@@ -171,7 +171,7 @@ async def _create_classroom_order(
     await db.flush()
 
     amount_paise = int(classroom.price * 100)
-    razorpay_order = create_razorpay_order(amount_paise, classroom.currency, receipt=str(order.id))
+    razorpay_order = await create_razorpay_order(amount_paise, classroom.currency, receipt=str(order.id))
 
     razorpay_payment = RazorpayPayment(
         order_id=order.id,
