@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 48** · 23 Dec 2026
+**Version 49** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -850,6 +850,40 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Working With Customers: The Forward Deployed Engineer's Playbook (`working-with-customers-fde-playbook`) · improved before building (v49)
+
+Owner (23 Dec, wave 4): "pick up 5 more courses and do its prep work … once the rendering is done, it could be
+published". Brief `docs/briefs/cb15.md`; row 13 of `docs/curriculum-resume.md`. Tracker: "Course build: Working With
+Customers: The Forward Deployed Engineer's Playbook" (CB15-xx). Written in the session, no API key (22 Dec decision).
+
+- **What was planned before:** the catalog plan said "mostly talking-head lessons; no labs beyond case exercises;
+  reuses core-ai". The FDE path review (`reviews/2026-12-22-fde-learning-path.md`, recommendation 1 and D1/D3) asked
+  for a real course with discovery, scoping, customer environments, integrations and SQL, debugging, demos, value and
+  handover, and a capstone. The live course is a **Coming-soon shell with 0 sections and 0 enrolments** (public API,
+  23 Dec), so nothing is replaced and no learner records are in the way.
+- **Research (23 Dec):** the review's 25 FDE job ads (customer work 25/25, coding 23, integrations 23, product
+  feedback 22, communication 21, discovery 20, evals 13, SQL and data 11, demos 10, debugging 10, security 10), FDE
+  explainers, and the current data-protection state (India's DPDP Rules notified Nov 2025, phased over about 18
+  months; GDPR). Legal facts stay qualitative: no deadlines or advice.
+- **Improved:**
+  - **The engagement lifecycle as the spine:** 10 sections: the role; discovery; scoping (metrics, baselines, kill
+    criteria); the customer's environment (access, data handling, security review); integrations (APIs, webhooks,
+    OAuth, **SQL**, tools and MCP with least privilege: the review's D3 option A, inside this course); building and
+    evaluating the pilot; debugging and incident communication; demos and the weekly cadence; value, readout, handover
+    and the product loop; capstone and FDE interviews.
+  - **Reuse:** 44 lessons, 12 reused as written (`core-ai.05/.08/.10/.11`, `core-ai-risk.01/.02`,
+    `core-security.03/.06`, `core-obs.03`, `core-career.04/.06/.07`; every job checked: `course_title` is `""`) and 32
+    course-only.
+  - **Labs are realistic exercises, not cloud labs:** 15 labs in a private `fde-playbook` folder, one fictional
+    engagement (Saffron Freight, a logistics support team) carried through: discovery plan, problem statement, scope,
+    data flow and security answers, a **SQL data profile on a synthetic SQLite database** (Python standard library
+    only), integration design, golden set and eval report, incident log and messages, demo run-of-show, weekly update
+    and RAID log, business case and readout, handover and product feedback. Every guide carries its own case material
+    and a model answer. Capstone: a second customer (Lotus Care Clinics, sensitive health data) end to end, plus a
+    case-interview and STAR story lab. Nothing to pay.
+  - **Every video names no course** (P10-41); English only; product logos only where products are named.
+  - **Price:** 44 lessons, so ₹129 (medium), published once every lesson has its video and the live checks pass.
 
 ### Course build: AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`) · improved before building (v46)
 
