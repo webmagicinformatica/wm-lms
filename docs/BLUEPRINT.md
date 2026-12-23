@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 50** · 23 Dec 2026
+**Version 51** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,49 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) (`aws-generative-ai-developer-professional-exam-prep`) · improved before building (v51)
+
+Owner (23 Dec, wave 4): build row 16 of `docs/curriculum-resume.md` end to end, with a mock-test pack, render by hand and
+publish once every lesson has its video; written in this session with subagents, no API key (decision of 22 Dec).
+Tracker: "Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep" (CB17-xx). The models
+are CB3 (v32) and CB5 (v41).
+
+- **What was planned before:** the catalog plan said "mostly references to AI Builder and Bedrock modules plus exam
+  drills; confirm AIP-C01 is out of beta and the domain weights". The site has a Coming-soon shell for the slug and a
+  certification `aws-generative-ai-developer-professional` with no pack.
+- **Exam research (23 Dec):** the guide and certification page were read and transcribed into wm-content
+  `generator/inputs/exam-guides/<slug>.md`: out of beta; 75 questions (65 scored), 180 minutes, pass 750 of 1,000,
+  US$300; Foundation Model Integration, Data Management, and Compliance 31%, Implementation and Integration 26%, AI
+  Safety, Security, and Governance 20%, Operational Efficiency and Optimization 12%, Testing, Validation, and
+  Troubleshooting 11%. The current Bedrock, AgentCore and SageMaker AI documentation was checked the same day.
+- **Improved:**
+  - **Teaches today's AWS, flags what the 2025 exam still names.** Since 30-31 Jul 2026 Bedrock Agents (now "Agents
+    Classic"), Q Business, Kendra, SageMaker Clarify, Model Monitor, Ground Truth and A2I are closed to new customers,
+    and the Q Developer IDE plugins end on 30 Apr 2027 (Kiro replaces them). Lessons teach the tested concept and say
+    the status in one sentence; preview features (Bedrock Gateway, Smart Routing) are never taught as available.
+    Current features included: structured outputs, service tiers, S3 Vectors, AgentCore Policy and Evaluations,
+    Guardrails tiers and organization-level enforcement, OpenAI-compatible endpoints and Bedrock API keys.
+  - **Follows the guide.** 16 sections: start here; choosing and calling models; inference options and customized
+    models; data preparation; embeddings and vector stores; Knowledge Bases RAG; prompts and Flows; agents and MCP;
+    enterprise integration; guardrails; security, privacy and governance; cost and performance; monitoring;
+    evaluation; troubleshooting; final review. Every lesson is tagged with its domains.
+  - **87 lessons:** 19 reused (`core-exam.02/.04/.06/.07/.08`, `core-ai.07-.12`, `core-ai-risk.02/.04/.05`,
+    `aws-ai.01/.04/.06/.08/.09`), 10 new shared Bedrock lessons `aws-ai.10-.19` (agreed with CB16, which reuses them
+    and takes `aws-ai.20` up), 58 course-only. Large course: ₹149 by the owner's size band.
+  - **15 labs that cost cents** in the learner's own account (us-east-1, console and CloudShell with boto3, a low-cost
+    model by inference profile ID), each with a cost note and clean-up, at most 20 minutes: first Converse call,
+    streaming and model switching by parameter, inference parameters and JSON output, multimodal input, embeddings in
+    S3 Vectors, a knowledge base, a versioned prompt, a tool-use loop, a Strands agent, a Lambda function with retries,
+    a guardrail, a guardrail required by IAM, prompt caching, invocation logging and an LLM-as-a-judge evaluation. No
+    Provisioned Throughput, customization jobs, OpenSearch clusters or SageMaker AI endpoints (cost).
+  - **Written in the session, checked by the generator's code** (`tools/ingest_answers.py`: renderer
+    `validate-jobs --strict`, style, quiz and lab checks), then two independent reviews split by sections.
+  - **No video names a course** (P10-41): every job `course_title: ""`; the reused lessons' jobs are checked.
+  - **Mock tests:** two 75-question practice exams by weight 23/20/15/9/8, multiple choice and multiple response,
+    written in the session, reviewed independently, URLs checked; the pack fills the existing certification's empty
+    exam facts and links the course.
+  - **Publishing:** authorised at ₹149 once every lesson has its video and the live checks pass.
 
 ### Course build: LLMOps: Running AI in Production (`llmops-running-ai-in-production`) · improved before building (v50)
 

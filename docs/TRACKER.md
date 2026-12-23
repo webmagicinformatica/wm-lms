@@ -240,6 +240,24 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep (owner, 23 Dec)
+
+`aws-generative-ai-developer-professional-exam-prep`, row 16 of `curriculum-resume.md` ("existing, content replaced"), written in this Claude session (owner: no API key) (plan: BLUEPRINT v51). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Its own session (CB17, brief `docs/briefs/cb17.md`).
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB17-00 | done | Decisions (owner, 22-23 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API key**; English only; reuse shared lessons (shared Bedrock lessons coordinated with CB16); mock-test pack; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB17-01 | done | Exam research: official AIP-C01 guide and certification page read 23 Dec: 5 domains 31/26/20/12/11%, 75 questions (65 scored), 180 minutes (out of beta), pass 750/1000, US$300; transcribed to wm-content `generator/inputs/exam-guides/`; current Bedrock and AgentCore facts checked | Planning | Claude |
+| CB17-02 | done | Plan (BLUEPRINT v51): 16 sections, 87 lessons (19 reused, 10 new shared `aws-ai.10-.19` agreed with CB16, 58 course-only), 15 labs in the learner's own AWS account with cost notes and clean-up, 16 quizzes; outline script `generator/inputs/outlines/<slug>.py`; live course is a Coming-soon shell; certification exists (pack fills it) | Planning | Claude |
+| CB17-03 | in_progress | Write lessons (notes + English script), quizzes and lab guides in the session (subagents, 2 at a time), saved through `tools/ingest_answers.py` (renderer `validate-jobs --strict`, style, quiz and lab checks) | Content | Claude |
+| CB17-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB17-05 | todo | Import (dry run on the PR, then merge): Coming soon; replace the old shell's sections only if it has no learner records | Content | Claude |
+| CB17-06 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
+| CB17-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs `course_title: ""`; opening and end stills of reused lessons checked | Quality | Claude |
+| CB17-08 | todo | Mock-test pack AIP-C01: two 75-question practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, course linked, `import_mock_tests` | Content | Claude |
+| CB17-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb17-aws-aip-c01.md`; CHANGELOG | Quality | Claude |
+| CB17-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+
 ## Course build: LLMOps: Running AI in Production (owner, 23 Dec)
 
 `llmops-running-ai-in-production`, row 12 of `curriculum-resume.md` (existing Coming-soon shell, content replaced),
