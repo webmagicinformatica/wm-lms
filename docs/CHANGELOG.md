@@ -2,6 +2,10 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 22 Dec 2026 (Website review, P9-05, PR #256)
+
+- Review of the live site with what to fix, cut and polish: `docs/reviews/2026-12-22-site-review.md` (owner picks
+  what gets built).
 ## 22 Dec 2026 (Learning path page wording, REV-FDE-02, PR #257)
 
 - Learning path pages with several courses now say **"N learners in these courses"** instead of "N students
