@@ -298,6 +298,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | CB30-09 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs by hand (queue rule) until every lesson has its video; reused lessons' stills checked (P10-41/42) | Content | Claude |
 | CB30-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb30-azure-az-900.md`; CHANGELOG | Quality | Claude |
 | CB30-11 | todo | Price ₹149 (53 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+## Course build: AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep (owner, 23 Dec)
+
+`aws-solutions-architect-professional-exam-prep`, row 25 of `curriculum-resume.md` ("existing, renamed"), wave 6, its
+own session (brief `docs/briefs/cb24.md`; plan BLUEPRINT v62). Written in the session, no API key. Content lives in
+`wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB24-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons; existing learners "Same rule for all"; refresh any existing pack in place; render by hand; publish by size once every lesson has its video | Decision | You |
+| CB24-01 | done | Research 23 Dec: the exam is **SAP-C03** since 17 Nov 2026 (SAP-C02 retired 16 Nov): 75 q (65 scored), 180 min, pass 750, US$300, domains 25/25/15/15/20%; guide transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB24-02 | done | Live course check (`course_learner_records`, run 51351708550): Coming soon, ₹0, 0 sections/lessons/quizzes/labs, **0 enrolments, 0 orders, no progress**; counts sent to the parent. No SAP mock pack on the site | Quality | Claude |
+| CB24-03 | done | **Decision (owner rule "Same rule for all", v62):** nothing to replace and no learners, so the new course imports directly (no `replace`) | Decision | You |
+| CB24-04 | in_progress | Plan (BLUEPRINT v62): 15 sections, ~103 lessons (25 new shared `aws-arch.01–.25` registered in wm-content #54, 3 course-only, ~68 reused, 7 of CB25's `aws-devops` lessons when they land), 12 labs, 15 quizzes; outline `generator/inputs/outlines/aws-solutions-architect-professional-exam-prep.py` (wm-content branch `claude/cb24-sap-c03-course`) | Planning | Claude |
+| CB24-05 | todo | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB24-06 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB24-07 | todo | Import (dry run on the PR, then merge): course stays Coming soon | Content | Claude |
+| CB24-08 | todo | Renderer sync (English only, `course_title: ""`), renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
+| CB24-09 | todo | New mock pack `aws-solutions-architect-professional` (2 × 75 by domain weight), independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB24-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb24-aws-sap.md`; CHANGELOG | Quality | Claude |
+| CB24-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (owner, 23 Dec)
 
