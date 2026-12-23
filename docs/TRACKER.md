@@ -304,9 +304,9 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB31-01 | done | Research 23 Dec: Kubernetes v1.38 (and 1.35–1.37) releases, deprecations and removals, Ingress NGINX retirement, Gateway API v1.6, kind v0.33, Helm 4; shared registry `k8s-core.01`-`.34` (wm-content #73) | Planning | Claude |
 | CB31-02 | done | Plan (BLUEPRINT v70): 10 sections, 45 lessons, 18 kind labs in a Codespace, 10 quizzes; outline script `generator/inputs/outlines/kubernetes-for-beginners.py` | Planning | Claude |
 | CB31-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| CB31-04 | in_progress | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
-| CB31-05 | todo | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 173 | Content | Claude |
-| CB31-06 | todo | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
+| CB31-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding. Done in wm-content #76: 4 lab blockers and about 20 smaller findings fixed; check 0, validate 0/0, tests OK | Quality | Claude |
+| CB31-05 | done | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 173. wm-content #76 merged; replace removed the 32 old lessons with a Blob backup first; 45 lessons, 10 quizzes, 18 labs; enrolments 173 (172 manual, 1 free) | Content | Claude |
+| CB31-06 | in_progress | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
 | CB31-07 | in_progress | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
 | CB31-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb31-k8s-zero-to-pro.md`, CHANGELOG | Quality | Claude |
 | CB31-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
