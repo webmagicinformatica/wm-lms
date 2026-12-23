@@ -74,6 +74,14 @@ const COURSES = [
       colored(icon("argo"), "#EF7B4D"), colored(icon("containerd"), "#575757"), colored(icon("linux"), "#111827")],
     accent: "#60a5fa",
   },
+  {
+    slug: "prometheus-certified-associate-pca-exam-prep",
+    glow: "#e6522c", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#ff8a5c,#d9431f)", mark: colored(icon("prometheus"), "#fff") },
+    tiles: [colored(icon("grafana"), "#F46800"), colored(icon("docker"), "#2496ED"), colored(icon("kubernetes"), "#326CE5"),
+      colored(icon("opentelemetry"), "#425CC7"), g("server", "#E6522C"), colored(icon("linux"), "#111827")],
+    accent: "#fb923c",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover
