@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 54** · 23 Dec 2026
+**Version 55** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,42 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (`azure-ai-apps-and-agents-developer-ai-103-exam-prep`) · improved before building (v55)
+
+Owner (23 Dec, wave 5: "Work on new course 5 more"): build CB19 end to end in its own session, written in-session (no
+API key), rendered by hand-dispatched runs and published at ₹99–149 by size. Tracker: "Course build: Microsoft Azure AI
+Apps and Agents Developer (AI-103) Exam Prep" (CB19-xx); brief `briefs/cb19.md`. The models are CB18 (AI-901, v52) and
+CB17 (AIP-C01, v51).
+
+- **What was planned before:** the catalog plan said "Successor to AI-102; reuses AI Builder agents/RAG/eval modules
+  with Foundry labs. Verify AI-103 domains." The live course is a Coming-soon shell (no sections in the last dump); no
+  AI-103 or AI-102 mock pack exists.
+- **Exam research (23 Dec):** AI-103 "Developing AI Apps and Agents on Azure" is the current exam for **Microsoft
+  Certified: Azure AI Apps and Agents Developer Associate**; AI-102 (Azure AI Engineer Associate) retired 30 June 2026.
+  Study guide skills measured as of 16 April 2026, transcribed to wm-content `generator/inputs/exam-guides/`: Plan and
+  manage an Azure AI solution 25–30%, Implement generative AI and agentic solutions 30–35%, computer vision 10–15%,
+  text analysis 10–15%, information extraction 10–15%. 100 minutes, pass 700, price by country, yearly free renewal.
+  Research notes with sources: `generator/inputs/research/<slug>.md`.
+- **Improved:**
+  - **Teach the late-2026 platform, not AI-102.** Foundry Agent Service (prompt, voice-based and hosted agents,
+    toolboxes, MCP with approvals, publishing, agent identities), memory stores (preview), **Microsoft Agent Framework**
+    for multi-agent orchestration (Foundry's visual workflows retired 1 Dec 2026), Foundry observability (evaluators,
+    AI red teaming agent, OpenTelemetry tracing), **Foundry IQ (Azure AI Search)** (the search service's current name),
+    Content Understanding (GA `2025-11-01`; the exam's "pro mode" is now the preview "agentic mode"), Sora 2 with remix.
+    Retired APIs (Assistants, `azure-ai-inference`) are only named as retired.
+  - **13 sections, 87 lessons:** 29 reused (15 `az-ai` lessons from AI-901, core-ai, core-ai-risk, core-exam), 15 new
+    shared lessons `az-ai.17–31` (model sizes, IaC and CI/CD, quotas, keyless RBAC, private networking, safety
+    evaluation, structured outputs and function calling, evaluations, memory, Agent Framework, tracing, translation,
+    and three Foundry IQ search lessons) written course-neutral, and 43 course-only lessons.
+  - **17 labs in one Foundry project** (`rg-ai103-labs`, gpt-5.4-mini and text-embedding-3-small) in the learner's own
+    subscription: keyless Python in Azure Cloud Shell, a guardrail, a RAG app on a Free-tier search service with
+    evaluations and tracing, a support agent with file search, a function tool and an MCP tool with approval, a
+    two-agent Agent Framework workflow, vision, image editing, text, speech and Content Understanding; each states cost
+    and clean-up, and the last lab deletes the resource group. 13 quizzes.
+  - **Mock tests:** a new pack `azure-ai-apps-and-agents-developer-ai-103` (2 × 50, 14/16/7/7/6 by the domain
+    midpoints), written in-session, independent accuracy review, course linked.
+  - **Every video names no course** (P10-41/42), English only. **Price:** ₹149 (over 50 lessons).
 
 ### Course build: Google Cloud Generative AI Leader Exam Prep (`google-cloud-generative-ai-leader-exam-prep`) · improved before building (v54)
 

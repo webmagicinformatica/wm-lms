@@ -253,6 +253,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (owner, 23 Dec)
+
+`azure-ai-apps-and-agents-developer-ai-103-exam-prep`, row 18 of `curriculum-resume.md` ("existing, content replaced"),
+wave 5, its own session (brief `briefs/cb19.md`). **Written in the session, no API key** (owner, 22 Dec). Content lives
+in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Plan: BLUEPRINT v55.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB19-00 | done | Decisions (owner, 22–23 Dec, from the parent session): written in the Claude Code session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons (CB18 `az-ai`); mock-test pack; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB19-01 | done | Exam research: AI-103 study guide (skills measured as of 16 Apr 2026), certification page and current Foundry docs (Agent Service, workflows retirement, memory, observability, Content Understanding, Foundry IQ, Sora 2) read 23 Dec; transcribed to wm-content `generator/inputs/exam-guides/` with research notes | Planning | Claude |
+| CB19-02 | done | Plan (BLUEPRINT v55): 13 sections, 87 lessons (29 reused, 15 new shared `az-ai.17–31`, 43 course-only), 17 labs (Foundry portal and Python in Cloud Shell, keyless), 13 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB19-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts; `tools/ingest_answers.py` | Content | Claude |
+| CB19-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB19-05 | todo | Import (dry run on the PR, then merge): Coming soon; check the live shell for learner records first | Content | Claude |
+| CB19-06 | todo | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB19-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked for `course_title`, opening and end stills of reused videos | Quality | Claude |
+| CB19-08 | todo | Mock-test pack AI-103: new pack `azure-ai-apps-and-agents-developer-ai-103` (2 × 50 by domain weight) written in-session; independent accuracy review; certification created and course linked; `import_mock_tests` | Content | Claude |
+| CB19-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb19-azure-ai-103.md`; CHANGELOG | Quality | Claude |
+| CB19-10 | todo | Price by size (₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Google Cloud Generative AI Leader Exam Prep (owner, 23 Dec)
 
 `google-cloud-generative-ai-leader-exam-prep`, row 19 of `curriculum-resume.md` ("existing, content replaced"), wave 5,
