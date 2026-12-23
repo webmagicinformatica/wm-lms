@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #PRNUM)
+
+- Buying a course, Premium pass or mock-test pack no longer fails with a generic error when Razorpay is slow. The
+  site tries again (up to three times in about 24 seconds, without ever creating a second order for one checkout)
+  and, if Razorpay still doesn't answer, shows **"Payment service is slow, please try again."** Nobody is charged
+  in that case.
+- Cause of the "ReadTimeout on POST /api/orders" alerts (7 times, 14-23 Dec): the site waited 20 seconds for
+  Razorpay to create the order and then gave up without trying again; most likely it was reusing a connection that
+  had sat idle for minutes and been silently dropped by the network, so no answer could ever come. While it waited, other visitors' requests on the same server worker
+  were held up too. Idle connections are now replaced, waits are shorter, and the wait no longer blocks the server.
+- New read-only admin script `payment_reconcile_check`: lists payments taken at Razorpay that didn't turn into a
+  paid order or enrolment on the site (counts and dates only).
 ## 23 Dec 2026 (Certified Argo Project Associate (CAPA) Exam Prep, CB9, wm-content #25)
 
 - New course **Certified Argo Project Associate (CAPA) Exam Prep**, live at ₹149: 11 sections and 54 video lessons

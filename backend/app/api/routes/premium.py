@@ -36,7 +36,7 @@ from app.services.premium_autopay import (
     start_autopay,
 )
 from app.services.premium_notifications import getting_started
-from app.services.razorpay_client import create_order as create_razorpay_order
+from app.services.razorpay_client import create_order_async as create_razorpay_order
 from app.services.site_features import ensure_store_open_or_member, get_site_features
 
 router = APIRouter(prefix="/api/premium", tags=["premium"])
@@ -162,7 +162,7 @@ async def order_premium(
     )
     db.add(order)
     await db.flush()
-    razorpay_order = create_razorpay_order(int(price * 100), "INR", receipt=str(order.id))
+    razorpay_order = await create_razorpay_order(int(price * 100), "INR", receipt=str(order.id))
     db.add(
         RazorpayPayment(
             order_id=order.id,

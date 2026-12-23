@@ -536,6 +536,12 @@ sent (for example the email channel is down or the notify address is wrong), it 
 Error log, and that kind won't be emailed again for a day, so check the Error log now and then too. Change the
 wording or switch the email off in **Email triggers → Admin: server error alert**.
 
+**"RazorpayUnavailable" (source razorpay).** Razorpay didn't answer a checkout in time, even after the site tried
+again. The buyer saw "Payment service is slow, please try again." and was not charged (the payment window never
+opened). A few now and then is Razorpay having a slow moment; many in a row means Razorpay is down (check
+status.razorpay.com). To make sure nobody paid without getting their course, run the admin script
+`payment_reconcile_check` (read-only, counts and dates only).
+
 **Clearing old errors.** Once you've dealt with a batch of errors, pick a date in **Clear errors before** and click
 **Clear**. The page tells you how many errors were logged before that day (India time) and asks you to confirm
 before deleting them; newer errors stay. **Clear all** empties the whole log. Deleting can't be undone. The same

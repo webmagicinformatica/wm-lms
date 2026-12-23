@@ -43,7 +43,7 @@ from app.services.mailer import trigger_email
 from app.services.site_features import ensure_enabled, get_site_features
 from app.services.razorpay_client import (
     cancel_subscription_best_effort,
-    create_order as create_razorpay_order,
+    create_order_async as create_razorpay_order,
     create_subscription as create_razorpay_subscription,
     verify_payment_signature,
     verify_subscription_signature,
@@ -607,7 +607,7 @@ async def _checkout_order_items(
     await db.commit()
 
     amount_paise = int(paid_total * 100)
-    razorpay_order = create_razorpay_order(amount_paise, currency, receipt=str(checkout.id))
+    razorpay_order = await create_razorpay_order(amount_paise, currency, receipt=str(checkout.id))
 
     razorpay_payment = RazorpayPayment(
         cart_checkout_id=checkout.id,

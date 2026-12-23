@@ -133,7 +133,7 @@ def test_razorpay_calls_have_a_timeout(monkeypatch):
             razorpay_client.get_client().subscription.fetch("sub_x")
         except requests.exceptions.Timeout:
             pass
-        assert seen["timeout"] == razorpay_client.RAZORPAY_TIMEOUT == (5, 20)
+        assert seen["timeout"] == razorpay_client.RAZORPAY_TIMEOUT == (4, 8)
     finally:
         razorpay_client._client = None
 
