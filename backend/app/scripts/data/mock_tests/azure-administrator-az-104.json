@@ -46,7 +46,7 @@
             "Create a new member user in your tenant and assign the Owner role on the subscription.",
             "Invite the consultant as a guest and assign the Microsoft Entra Global Reader role.",
             "Create a new Microsoft Entra tenant for the partner and link it to your subscription.",
-            "Invite the consultant as a Microsoft Entra B2B guest user and assign the Reader role at the `rg-sales` scope."
+            "Invite the consultant as a B2B guest and assign Reader at the `rg-sales` scope."
           ],
           "correct": [
             3
@@ -70,13 +70,13 @@
           "options": [
             "The user has read-only access everywhere, because the subscription-scope role overrides lower scopes.",
             "The user has Contributor access to the whole subscription, because the highest permission wins everywhere.",
-            "The user can create and modify resources in `rg-app` and has read-only access to everything else in the subscription.",
-            "The user has no access until one of the two assignments is removed."
+            "The user can manage resources in `rg-app` and only read everything else in the subscription.",
+            "The user has no access at all until one of the two conflicting role assignments is removed."
           ],
           "correct": [
             2
           ],
-          "explanation": "Azure RBAC role assignments are **additive**. The user keeps Reader from the subscription and also gets Contributor on `rg-app` through the more specific assignment.\n\n- **The user has read-only access everywhere, because the subscription-scope role overrides lower scopes.**: Roles do not override each other; permissions from all assignments are combined.\n- **The user has Contributor access to the whole subscription, because the highest permission wins everywhere.**: A role assigned at a resource group applies only to that group and its resources.\n- **The user has no access until one of the two assignments is removed.**: Overlapping assignments do not conflict; Azure RBAC has no implicit conflict state.",
+          "explanation": "Azure RBAC role assignments are **additive**. The user keeps Reader from the subscription and also gets Contributor on `rg-app` through the more specific assignment.\n\n- **The user has read-only access everywhere, because the subscription-scope role overrides lower scopes.**: Roles do not override each other; permissions from all assignments are combined.\n- **The user has Contributor access to the whole subscription, because the highest permission wins everywhere.**: A role assigned at a resource group applies only to that group and its resources.\n- **The user has no access at all until one of the two conflicting role assignments is removed.**: Overlapping assignments do not conflict; Azure RBAC has no implicit conflict state.",
           "references": [
             {
               "title": "What is Azure RBAC?",
@@ -89,15 +89,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "Help-desk staff must be able to restart virtual machines in the resource group `rg-prod`, but must not be able to create, delete or resize them. No built-in role fits. What should you do?",
           "options": [
-            "Assign the Virtual Machine Contributor role at `rg-prod`.",
-            "Create a custom role that includes the `Microsoft.Compute/virtualMachines/restart/action` and read actions, and assign it at `rg-prod`.",
-            "Assign the Reader role at `rg-prod`.",
-            "Assign the Owner role at `rg-prod` and add a CanNotDelete lock."
+            "Assign the built-in Virtual Machine Contributor role at the `rg-prod` scope.",
+            "Create a custom role with the VM restart and read actions at `rg-prod`.",
+            "Assign the Reader role at `rg-prod` and let staff restart VMs from the portal.",
+            "Assign the Owner role at `rg-prod` and add a CanNotDelete lock to each VM."
           ],
           "correct": [
             1
           ],
-          "explanation": "A **custom role** lets you list exactly the control-plane actions that are needed. Assigning it at the resource group limits the blast radius.\n\n- **Assign the Virtual Machine Contributor role at `rg-prod`.**: It allows creating, deleting and resizing VMs, which is more than required.\n- **Assign the Reader role at `rg-prod`.**: Reader cannot perform actions such as restart.\n- **Assign the Owner role at `rg-prod` and add a CanNotDelete lock.**: Owner is excessive, and a lock does not stop resizing or creating resources.",
+          "explanation": "A **custom role** lets you list exactly the control-plane actions that are needed. Assigning it at the resource group limits the blast radius.\n\n- **Assign the built-in Virtual Machine Contributor role at the `rg-prod` scope.**: It allows creating, deleting and resizing VMs, which is more than required.\n- **Assign the Reader role at `rg-prod` and let staff restart VMs from the portal.**: Reader cannot perform actions such as restart.\n- **Assign the Owner role at `rg-prod` and add a CanNotDelete lock to each VM.**: Owner is excessive, and a lock does not stop resizing or creating resources.",
           "references": [
             {
               "title": "Azure custom roles",
@@ -114,15 +114,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "Your company policy requires every new resource to carry a `CostCenter` tag. Deployments that omit the tag must fail. Which solution meets the requirement?",
           "options": [
-            "Assign an Azure Policy definition that requires the `CostCenter` tag, with the Deny effect, at the subscription scope.",
-            "Apply a CanNotDelete lock to each resource group.",
-            "Create a custom RBAC role that requires tags.",
-            "Create an Azure Monitor alert that fires when an untagged resource is created."
+            "Assign a policy requiring the `CostCenter` tag, with Deny, at the subscription.",
+            "Apply a CanNotDelete lock to each resource group so untagged resources can't be created.",
+            "Create a custom RBAC role that only allows creating resources that carry a `CostCenter` tag.",
+            "Create an Azure Monitor alert that fires whenever a resource without the tag is created."
           ],
           "correct": [
             0
           ],
-          "explanation": "The **Deny** effect in Azure Policy blocks a create or update request that does not comply, so untagged resources are never created.\n\n- **Apply a CanNotDelete lock to each resource group.**: Locks protect against deletion or modification; they do not check tags.\n- **Create a custom RBAC role that requires tags.**: RBAC controls who can do an action, not what properties a resource must have.\n- **Create an Azure Monitor alert that fires when an untagged resource is created.**: An alert only notifies after the fact; it cannot reject a deployment.",
+          "explanation": "The **Deny** effect in Azure Policy blocks a create or update request that does not comply, so untagged resources are never created.\n\n- **Apply a CanNotDelete lock to each resource group so untagged resources can't be created.**: Locks protect against deletion or modification; they do not check tags.\n- **Create a custom RBAC role that only allows creating resources that carry a `CostCenter` tag.**: RBAC controls who can do an action, not what properties a resource must have.\n- **Create an Azure Monitor alert that fires whenever a resource without the tag is created.**: An alert only notifies after the fact; it cannot reject a deployment.",
           "references": [
             {
               "title": "What is Azure Policy?",
@@ -145,13 +145,13 @@
           "options": [
             "A ReadOnly resource lock on the storage account.",
             "An Azure Policy assignment with the Audit effect.",
-            "The Reader role for all engineers.",
-            "A CanNotDelete resource lock on the storage account."
+            "The Reader role for all of the engineers.",
+            "A CanNotDelete lock on the storage account."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **CanNotDelete** lock lets authorised users read and modify a resource but blocks deletion until the lock is removed.\n\n- **A ReadOnly resource lock on the storage account.**: ReadOnly blocks configuration changes (including operations that use POST such as listing keys) so engineers could not manage the account.\n- **An Azure Policy assignment with the Audit effect.**: Audit only records non-compliance; it does not block deletion.\n- **The Reader role for all engineers.**: Reader would stop engineers from changing the configuration.",
+          "explanation": "A **CanNotDelete** lock lets authorised users read and modify a resource but blocks deletion until the lock is removed.\n\n- **A ReadOnly resource lock on the storage account.**: ReadOnly blocks configuration changes (including operations that use POST such as listing keys) so engineers could not manage the account.\n- **An Azure Policy assignment with the Audit effect.**: Audit only records non-compliance; it does not block deletion.\n- **The Reader role for all of the engineers.**: Reader would stop engineers from changing the configuration.",
           "references": [
             {
               "title": "Lock your resources",
@@ -165,14 +165,14 @@
           "prompt": "Your organization has 12 subscriptions for different departments. You must apply the same Azure Policy assignment and the same Reader role assignment to all of them and to any new subscription that is added later. What should you do?",
           "options": [
             "Assign the policy and role on each subscription separately.",
-            "Apply a tag to all subscriptions and assign the policy to the tag.",
-            "Place the subscriptions in a management group and make the assignments at the management group scope.",
-            "Create a resource group in each subscription and assign the policy to those groups."
+            "Apply a tag to all subscriptions and assign the policy and the role to that tag.",
+            "Place the subscriptions in a management group and assign both at that scope.",
+            "Create a resource group in each subscription and make both assignments on those groups."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Management groups** sit above subscriptions; policy and RBAC assignments made there are inherited by every subscription under the group, including ones added later.\n\n- **Assign the policy and role on each subscription separately.**: It works today but must be repeated for every new subscription.\n- **Apply a tag to all subscriptions and assign the policy to the tag.**: Policy and RBAC cannot be assigned to a tag; tags are only metadata.\n- **Create a resource group in each subscription and assign the policy to those groups.**: This covers only resources within those groups, not the subscriptions as a whole.",
+          "explanation": "**Management groups** sit above subscriptions; policy and RBAC assignments made there are inherited by every subscription under the group, including ones added later.\n\n- **Assign the policy and role on each subscription separately.**: It works today but must be repeated for every new subscription.\n- **Apply a tag to all subscriptions and assign the policy and the role to that tag.**: Policy and RBAC cannot be assigned to a tag; tags are only metadata.\n- **Create a resource group in each subscription and make both assignments on those groups.**: This covers only resources within those groups, not the subscriptions as a whole.",
           "references": [
             {
               "title": "Management groups",
@@ -189,15 +189,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "You want every user whose `department` attribute is `Sales` to be a member of a Microsoft Entra group automatically, and to be removed when the attribute changes. What should you create?",
           "options": [
-            "A security group with the Dynamic User membership type and the rule `(user.department -eq \"Sales\")`.",
-            "An Assigned security group and add the users with a script once a month.",
-            "An administrative unit that contains the Sales users.",
-            "A Conditional Access policy targeting the Sales department."
+            "A Dynamic User security group with the rule `(user.department -eq \"Sales\")`.",
+            "An Assigned security group, with the users added by a scheduled script once a month.",
+            "An administrative unit that contains the Sales users and is updated by the help desk.",
+            "A Conditional Access policy that targets the users in the Sales department attribute."
           ],
           "correct": [
             0
           ],
-          "explanation": "**Dynamic membership rules** evaluate user attributes and add or remove members automatically (this needs Microsoft Entra ID P1 licensing).\n\n- **An Assigned security group and add the users with a script once a month.**: This is manual and would lag behind attribute changes.\n- **An administrative unit that contains the Sales users.**: Administrative units delegate administration; they do not add users by attribute.\n- **A Conditional Access policy targeting the Sales department.**: Conditional Access evaluates sign-ins; it does not create group membership.",
+          "explanation": "**Dynamic membership rules** evaluate user attributes and add or remove members automatically (this needs Microsoft Entra ID P1 licensing).\n\n- **An Assigned security group, with the users added by a scheduled script once a month.**: This is manual and would lag behind attribute changes.\n- **An administrative unit that contains the Sales users and is updated by the help desk.**: Administrative units delegate administration; they do not add users by attribute.\n- **A Conditional Access policy that targets the users in the Sales department attribute.**: Conditional Access evaluates sign-ins; it does not create group membership.",
           "references": [
             {
               "title": "Dynamic membership rules for groups",
@@ -232,14 +232,14 @@
           "prompt": "A web app on Azure App Service must read secrets from Azure Key Vault. Security requires that no credentials or secrets are stored in app settings or code. What should you do?",
           "options": [
             "Create a service principal with a client secret and put the secret in the app settings.",
-            "Enable a system-assigned managed identity on the app and assign it the Key Vault Secrets User role on the vault.",
-            "Store the Key Vault administrator's password in the app code.",
+            "Enable a system-assigned managed identity with Key Vault Secrets User.",
+            "Store the Key Vault administrator's password in the app code and read the secrets with it.",
             "Make the Key Vault accessible without authentication from the app's outbound IP addresses."
           ],
           "correct": [
             1
           ],
-          "explanation": "A **managed identity** gives the app an identity in Microsoft Entra ID, and Azure manages its credentials. RBAC then grants it only secret read access.\n\n- **Create a service principal with a client secret and put the secret in the app settings.**: That stores a credential in the app configuration, which the requirement forbids.\n- **Store the Key Vault administrator's password in the app code.**: Embedding a human's credentials is insecure and grants far too much access.\n- **Make the Key Vault accessible without authentication from the app's outbound IP addresses.**: Key Vault always requires Entra authentication; IP rules only filter the network path.",
+          "explanation": "A **managed identity** gives the app an identity in Microsoft Entra ID, and Azure manages its credentials. RBAC then grants it only secret read access.\n\n- **Create a service principal with a client secret and put the secret in the app settings.**: That stores a credential in the app configuration, which the requirement forbids.\n- **Store the Key Vault administrator's password in the app code and read the secrets with it.**: Embedding a human's credentials is insecure and grants far too much access.\n- **Make the Key Vault accessible without authentication from the app's outbound IP addresses.**: Key Vault always requires Entra authentication; IP rules only filter the network path.",
           "references": [
             {
               "title": "Managed identities for Azure resources",
@@ -312,15 +312,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "A company has 400 users who all need a Microsoft Entra ID P1 license. New hires are added to the group `AllStaff` automatically. How should you make sure new hires receive the license without manual steps?",
           "options": [
-            "Assign the license to each user in the portal when they join.",
-            "Create an Azure Policy that assigns licenses to new users.",
-            "Assign the Microsoft Entra ID P1 license to the `AllStaff` group by using group-based licensing.",
-            "Assign the Reader role to the group on the subscription."
+            "Assign the license to each new user in the Microsoft Entra admin center when they join.",
+            "Create an Azure Policy assignment that adds the P1 license to every new user automatically.",
+            "Assign the Microsoft Entra ID P1 license to `AllStaff` with group-based licensing.",
+            "Assign the Reader role to the `AllStaff` group on the subscription that holds the licenses."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Group-based licensing** assigns licenses to every member of a group and keeps them in sync as members are added or removed.\n\n- **Assign the license to each user in the portal when they join.**: This is manual and error-prone.\n- **Create an Azure Policy that assigns licenses to new users.**: Azure Policy governs Azure resources, not Entra user licenses.\n- **Assign the Reader role to the group on the subscription.**: RBAC roles do not grant product licenses.",
+          "explanation": "**Group-based licensing** assigns licenses to every member of a group and keeps them in sync as members are added or removed.\n\n- **Assign the license to each new user in the Microsoft Entra admin center when they join.**: This is manual and error-prone.\n- **Create an Azure Policy assignment that adds the P1 license to every new user automatically.**: Azure Policy governs Azure resources, not Entra user licenses.\n- **Assign the Reader role to the `AllStaff` group on the subscription that holds the licenses.**: RBAC roles do not grant product licenses.",
           "references": [
             {
               "title": "Group-based licensing",
@@ -333,15 +333,15 @@
           "domain": "Implement and manage storage",
           "prompt": "A storage account must keep data available if an entire Azure region becomes unavailable, and the application must be able to read the data from the secondary region without waiting for a failover. Which redundancy option should you choose?",
           "options": [
-            "Locally redundant storage (LRS).",
-            "Zone-redundant storage (ZRS).",
-            "Geo-redundant storage (GRS).",
+            "Locally redundant storage (LRS) in one datacenter.",
+            "Zone-redundant storage (ZRS) across three zones.",
+            "Geo-redundant storage (GRS) in a paired region.",
             "Read-access geo-redundant storage (RA-GRS)."
           ],
           "correct": [
             3
           ],
-          "explanation": "**RA-GRS** replicates data to a paired region and exposes a read-only secondary endpoint at all times.\n\n- **Locally redundant storage (LRS).**: LRS keeps three copies in a single datacenter, so it does not protect against a regional outage.\n- **Zone-redundant storage (ZRS).**: ZRS spreads copies across zones in one region only.\n- **Geo-redundant storage (GRS).**: GRS copies data to another region, but the secondary is not readable until a failover occurs.",
+          "explanation": "**RA-GRS** replicates data to a paired region and exposes a read-only secondary endpoint at all times.\n\n- **Locally redundant storage (LRS) in one datacenter.**: LRS keeps three copies in a single datacenter, so it does not protect against a regional outage.\n- **Zone-redundant storage (ZRS) across three zones.**: ZRS spreads copies across zones in one region only.\n- **Geo-redundant storage (GRS) in a paired region.**: GRS copies data to another region, but the secondary is not readable until a failover occurs.",
           "references": [
             {
               "title": "Azure Storage redundancy",
@@ -375,15 +375,15 @@
           "domain": "Implement and manage storage",
           "prompt": "A contractor needs to download a single blob for the next 24 hours. You must not share the storage account keys, and access should be tied to Microsoft Entra credentials where possible. What should you create?",
           "options": [
-            "Share the storage account access key.",
-            "Set the container's public access level to Container permanently.",
-            "A user delegation shared access signature (SAS) with the Read permission and an expiry of 24 hours.",
-            "An account SAS with all permissions and no expiry."
+            "Share one of the storage account access keys for 24 hours, then rotate it.",
+            "Set the container's public access level to Container for the next 24 hours.",
+            "A user delegation SAS with the Read permission and a 24-hour expiry.",
+            "An account SAS with all permissions and no expiry, revoked by deleting it."
           ],
           "correct": [
             2
           ],
-          "explanation": "A **user delegation SAS** is signed with Entra-obtained keys, can be scoped to a blob with read-only permission and expires automatically.\n\n- **Share the storage account access key.**: The key grants full access to the whole account.\n- **Set the container's public access level to Container permanently.**: It exposes all blobs to anyone anonymously, and permanently.\n- **An account SAS with all permissions and no expiry.**: Excess permissions and no expiry violate least privilege.",
+          "explanation": "A **user delegation SAS** is signed with Entra-obtained keys, can be scoped to a blob with read-only permission and expires automatically.\n\n- **Share one of the storage account access keys for 24 hours, then rotate it.**: The key grants full access to the whole account.\n- **Set the container's public access level to Container for the next 24 hours.**: It exposes all blobs to anyone anonymously, and permanently.\n- **An account SAS with all permissions and no expiry, revoked by deleting it.**: Excess permissions and no expiry violate least privilege.",
           "references": [
             {
               "title": "Shared access signatures",
@@ -396,15 +396,15 @@
           "domain": "Implement and manage storage",
           "prompt": "You must automatically move blobs that have not been modified for 30 days to the Cool tier, and delete them after 365 days, with no custom code. What should you configure?",
           "options": [
-            "A lifecycle management policy on the storage account.",
-            "Blob versioning.",
-            "Soft delete for blobs.",
-            "A static website configuration."
+            "A lifecycle management policy on the account.",
+            "Blob versioning with a 30-day retention.",
+            "Soft delete for blobs set to 365 days.",
+            "An Azure Automation runbook run on a daily schedule."
           ],
           "correct": [
             0
           ],
-          "explanation": "**Lifecycle management** rules transition and delete blobs based on age or last access conditions, with no code to maintain.\n\n- **Blob versioning.**: Versioning keeps previous versions of blobs; it does not change tiers.\n- **Soft delete for blobs.**: Soft delete only retains deleted data for recovery.\n- **A static website configuration.**: This hosts static content and has no tiering features.",
+          "explanation": "**Lifecycle management** rules transition and delete blobs based on age or last access conditions, with no code to maintain.\n\n- **Blob versioning with a 30-day retention.**: Versioning keeps previous versions of blobs; it does not change tiers.\n- **Soft delete for blobs set to 365 days.**: Soft delete only retains deleted data for recovery.\n- **An Azure Automation runbook run on a daily schedule.**: A runbook is custom code to write and maintain, which the requirement rules out.",
           "references": [
             {
               "title": "Blob lifecycle management",
@@ -421,15 +421,15 @@
           "domain": "Implement and manage storage",
           "prompt": "A storage account must accept requests only from the subnet `snet-app` in a virtual network in the same region. Which configuration achieves this?",
           "options": [
-            "Attach a network security group to the storage account.",
-            "Create a user-defined route for the storage account's public IP address.",
-            "Peer the virtual network with the storage account.",
-            "Set the storage firewall to Selected networks, add `snet-app`, and enable the Microsoft.Storage service endpoint on the subnet."
+            "Attach a network security group that allows only `snet-app` to the storage account.",
+            "Create a user-defined route in `snet-app` for the storage account's public IP address.",
+            "Peer the virtual network with the storage account so traffic stays on the backbone.",
+            "Set the firewall to Selected networks with `snet-app` and its endpoint."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **service endpoint** lets the subnet reach the storage account over the Azure backbone, and the **storage firewall** rule then allows only that subnet.\n\n- **Attach a network security group to the storage account.**: NSGs attach to subnets and network interfaces, not to storage accounts.\n- **Create a user-defined route for the storage account's public IP address.**: Routes control traffic paths but do not make the account reject other callers.\n- **Peer the virtual network with the storage account.**: Peering connects virtual networks; a storage account is not one.",
+          "explanation": "A **service endpoint** lets the subnet reach the storage account over the Azure backbone, and the **storage firewall** rule then allows only that subnet.\n\n- **Attach a network security group that allows only `snet-app` to the storage account.**: NSGs attach to subnets and network interfaces, not to storage accounts.\n- **Create a user-defined route in `snet-app` for the storage account's public IP address.**: Routes control traffic paths but do not make the account reject other callers.\n- **Peer the virtual network with the storage account so traffic stays on the backbone.**: Peering connects virtual networks; a storage account is not one.",
           "references": [
             {
               "title": "Configure storage firewalls and virtual networks",
@@ -446,15 +446,15 @@
           "domain": "Implement and manage storage",
           "prompt": "Your on-premises Windows file servers hold 6 TB of files. Branch-office users need fast access to the hot files, while the full set must also be stored in Azure with Azure Files as the central copy. Which service should you use?",
           "options": [
-            "Azure Backup for the file servers only.",
+            "Azure Backup for the file servers only, with daily backups.",
             "Azure File Sync with cloud tiering enabled.",
-            "Blob NFS mounted on each branch office.",
-            "Azure Import/Export jobs scheduled daily."
+            "Blob NFS 3.0 containers mounted in each branch office.",
+            "Azure Import/Export jobs scheduled every day."
           ],
           "correct": [
             1
           ],
-          "explanation": "**Azure File Sync** keeps an Azure file share in sync with Windows servers and uses **cloud tiering** so only frequently used files stay cached locally.\n\n- **Azure Backup for the file servers only.**: Backup protects data; it does not provide a synchronised, tiered share.\n- **Blob NFS mounted on each branch office.**: This does not give Windows servers a cached, SMB-based view of the files.\n- **Azure Import/Export jobs scheduled daily.**: Import/Export is for bulk transfer with disks, not continuous synchronisation.",
+          "explanation": "**Azure File Sync** keeps an Azure file share in sync with Windows servers and uses **cloud tiering** so only frequently used files stay cached locally.\n\n- **Azure Backup for the file servers only, with daily backups.**: Backup protects data; it does not provide a synchronised, tiered share.\n- **Blob NFS 3.0 containers mounted in each branch office.**: This does not give Windows servers a cached, SMB-based view of the files.\n- **Azure Import/Export jobs scheduled every day.**: Import/Export is for bulk transfer with disks, not continuous synchronisation.",
           "references": [
             {
               "title": "Azure File Sync",
@@ -471,15 +471,15 @@
           "domain": "Implement and manage storage",
           "prompt": "A financial regulator requires that certain blobs cannot be modified or deleted for seven years, even by account administrators. What should you configure?",
           "options": [
-            "A time-based retention immutability policy of 7 years, and lock the policy.",
-            "Soft delete with a 7-year retention period.",
-            "A CanNotDelete resource lock on the storage account.",
-            "Blob versioning."
+            "A locked time-based retention immutability policy of 7 years.",
+            "Soft delete for blobs with a 7-year retention period set on it.",
+            "A CanNotDelete resource lock on the storage account and its group.",
+            "Blob versioning with every previous version kept for seven years."
           ],
           "correct": [
             0
           ],
-          "explanation": "A **locked time-based retention policy** puts blobs in a write-once, read-many (WORM) state until the period ends; a locked policy cannot be shortened.\n\n- **Soft delete with a 7-year retention period.**: Soft delete allows recovery but does not stop an administrator from permanently deleting data.\n- **A CanNotDelete resource lock on the storage account.**: A lock protects the account resource, not the individual blob data.\n- **Blob versioning.**: Versioning keeps history but versions can still be deleted.",
+          "explanation": "A **locked time-based retention policy** puts blobs in a write-once, read-many (WORM) state until the period ends; a locked policy cannot be shortened.\n\n- **Soft delete for blobs with a 7-year retention period set on it.**: Soft delete allows recovery but does not stop an administrator from permanently deleting data.\n- **A CanNotDelete resource lock on the storage account and its group.**: A lock protects the account resource, not the individual blob data.\n- **Blob versioning with every previous version kept for seven years.**: Versioning keeps history but versions can still be deleted.",
           "references": [
             {
               "title": "Immutable storage for blob data",
@@ -594,15 +594,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "A line-of-business app runs on two VMs. The company needs the highest SLA that Azure offers for VMs in a single region. What should you do?",
           "options": [
-            "Deploy both VMs in the same availability set.",
-            "Deploy a single VM with Premium SSD disks.",
-            "Deploy the VMs in different resource groups.",
+            "Deploy both VMs in the same availability set in one zone.",
+            "Deploy a single VM with Premium SSD disks for every disk.",
+            "Deploy the two VMs in different resource groups and plans.",
             "Deploy the VMs across two or more availability zones."
           ],
           "correct": [
             3
           ],
-          "explanation": "Two or more VMs deployed across **availability zones** carry the highest VM SLA (99.99%).\n\n- **Deploy both VMs in the same availability set.**: An availability set provides a lower SLA (99.95%).\n- **Deploy a single VM with Premium SSD disks.**: A single VM with premium storage has a lower SLA (99.9%).\n- **Deploy the VMs in different resource groups.**: Resource groups are only a management boundary and do not affect availability.",
+          "explanation": "Two or more VMs deployed across **availability zones** carry the highest VM SLA (99.99%).\n\n- **Deploy both VMs in the same availability set in one zone.**: An availability set provides a lower SLA (99.95%).\n- **Deploy a single VM with Premium SSD disks for every disk.**: A single VM with premium storage has a lower SLA (99.9%).\n- **Deploy the two VMs in different resource groups and plans.**: Resource groups are only a management boundary and do not affect availability.",
           "references": [
             {
               "title": "Availability options for Azure VMs",
@@ -636,15 +636,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "A Virtual Machine Scale Set must add instances when the average CPU across the set exceeds 70 percent for 10 minutes, and remove them when it falls below 30 percent. What should you configure?",
           "options": [
-            "A fixed instance count of the maximum size.",
-            "A scheduled scale action at 9 AM.",
-            "An availability set for the scale set.",
+            "A fixed instance count equal to the maximum size you expect.",
+            "A scheduled scale action that adds instances at 9 AM daily.",
+            "An availability set with five fault domains for the scale set.",
             "Metric-based autoscale rules for scale out and scale in."
           ],
           "correct": [
             3
           ],
-          "explanation": "**Autoscale** rules use metrics such as average CPU over a time window to adjust the instance count automatically.\n\n- **A fixed instance count of the maximum size.**: It wastes money and does not react to load.\n- **A scheduled scale action at 9 AM.**: Schedules respond to time, not to measured load.\n- **An availability set for the scale set.**: Availability sets do not change instance counts.",
+          "explanation": "**Autoscale** rules use metrics such as average CPU over a time window to adjust the instance count automatically.\n\n- **A fixed instance count equal to the maximum size you expect.**: It wastes money and does not react to load.\n- **A scheduled scale action that adds instances at 9 AM daily.**: Schedules respond to time, not to measured load.\n- **An availability set with five fault domains for the scale set.**: Availability sets do not change instance counts.",
           "references": [
             {
               "title": "Autoscale overview",
@@ -682,15 +682,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "Security requires that the temporary disk and the OS and data disk caches of a new Azure VM are encrypted at rest, and that data is encrypted from the VM host to Azure Storage. The team does not want any in-guest encryption agent or BitLocker/DM-Crypt configuration inside the operating system. What should you do?",
           "options": [
-            "Rely on the default server-side encryption of managed disks with platform-managed keys.",
-            "Register the EncryptionAtHost feature for the subscription and enable encryption at host on the VM.",
-            "Enable Azure Disk Encryption with the keys stored in Azure Key Vault.",
-            "Assign an Azure Policy definition with the Audit effect that checks for disk encryption."
+            "Rely on the default server-side encryption of managed disks with platform-managed keys only.",
+            "Register the EncryptionAtHost feature and enable encryption at host on the VM.",
+            "Enable Azure Disk Encryption inside the VM, with the encryption keys kept in Azure Key Vault.",
+            "Assign an Azure Policy definition with the Audit effect that checks the VM's disk encryption."
           ],
           "correct": [
             1
           ],
-          "explanation": "**Encryption at host** encrypts data stored on the VM host (including the **temporary disk** and **OS/data disk caches**) at rest, and the data flows encrypted to Azure Storage. It works at the host level, so nothing is configured inside the guest OS. The `EncryptionAtHost` feature must be registered for the subscription first, and an existing VM must be deallocated to enable it.\n\n- **Rely on the default server-side encryption of managed disks with platform-managed keys.**: Server-side encryption protects the managed disks in Azure Storage, but not the temporary disk or the disk caches on the host.\n- **Enable Azure Disk Encryption with the keys stored in Azure Key Vault.**: Azure Disk Encryption uses BitLocker or DM-Crypt inside the guest OS, which the requirement rules out. Microsoft recommends encryption at host instead, and Azure Disk Encryption is scheduled for retirement.\n- **Assign an Azure Policy definition with the Audit effect that checks for disk encryption.**: Audit only reports compliance; it does not encrypt anything.",
+          "explanation": "**Encryption at host** encrypts data stored on the VM host (including the **temporary disk** and **OS/data disk caches**) at rest, and the data flows encrypted to Azure Storage. It works at the host level, so nothing is configured inside the guest OS. The `EncryptionAtHost` feature must be registered for the subscription first, and an existing VM must be deallocated to enable it.\n\n- **Rely on the default server-side encryption of managed disks with platform-managed keys only.**: Server-side encryption protects the managed disks in Azure Storage, but not the temporary disk or the disk caches on the host.\n- **Enable Azure Disk Encryption inside the VM, with the encryption keys kept in Azure Key Vault.**: Azure Disk Encryption uses BitLocker or DM-Crypt inside the guest OS, which the requirement rules out. Microsoft recommends encryption at host instead, and Azure Disk Encryption is scheduled for retirement.\n- **Assign an Azure Policy definition with the Audit effect that checks the VM's disk encryption.**: Audit only reports compliance; it does not encrypt anything.",
           "references": [
             {
               "title": "Enable end-to-end encryption using encryption at host",
@@ -707,15 +707,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "A web app runs in an App Service plan on the Basic tier. You need a staging deployment slot to test releases and swap them into production with no downtime. What should you do?",
           "options": [
-            "Scale out the plan to three instances.",
-            "Scale up the App Service plan to the Standard tier or higher.",
-            "Move the app to the Free tier.",
-            "Add a custom domain to the app."
+            "Scale out the plan to three instances on the Basic tier.",
+            "Scale up the plan to the Standard tier or higher.",
+            "Move the app to the Free tier and create the slot there.",
+            "Add a custom domain to the app, then add the staging slot."
           ],
           "correct": [
             1
           ],
-          "explanation": "**Deployment slots** need the Standard, Premium or Isolated tiers. Scaling up changes the plan's tier.\n\n- **Scale out the plan to three instances.**: Scaling out adds instances but does not change the tier.\n- **Move the app to the Free tier.**: The Free tier does not support slots.\n- **Add a custom domain to the app.**: A custom domain has no effect on slot support.",
+          "explanation": "**Deployment slots** need the Standard, Premium or Isolated tiers. Scaling up changes the plan's tier.\n\n- **Scale out the plan to three instances on the Basic tier.**: Scaling out adds instances but does not change the tier.\n- **Move the app to the Free tier and create the slot there.**: The Free tier does not support slots.\n- **Add a custom domain to the app, then add the staging slot.**: A custom domain has no effect on slot support.",
           "references": [
             {
               "title": "Set up staging environments in App Service",
@@ -732,15 +732,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "After you swap the staging slot into production, the production app begins using the staging database connection string. The connection string must stay with the slot it was configured on. What should you do?",
           "options": [
-            "Mark the connection string as a deployment slot setting in both slots.",
-            "Disable the swap and copy files manually.",
-            "Store the connection string in a Git repository.",
-            "Scale out the app plan."
+            "Mark the connection string as a deployment slot setting.",
+            "Disable swapping and copy the app files to production manually.",
+            "Store the connection string in a Git repository with the code.",
+            "Scale out the App Service plan before every swap is started."
           ],
           "correct": [
             0
           ],
-          "explanation": "A **deployment slot setting** (sticky setting) stays with its slot when you swap instead of moving with the code.\n\n- **Disable the swap and copy files manually.**: It removes zero-downtime swaps and does not address the setting.\n- **Store the connection string in a Git repository.**: Source control would make the string the same for all slots.\n- **Scale out the app plan.**: Instance count has no effect on swap behaviour.",
+          "explanation": "A **deployment slot setting** (sticky setting) stays with its slot when you swap instead of moving with the code.\n\n- **Disable swapping and copy the app files to production manually.**: It removes zero-downtime swaps and does not address the setting.\n- **Store the connection string in a Git repository with the code.**: Source control would make the string the same for all slots.\n- **Scale out the App Service plan before every swap is started.**: Instance count has no effect on swap behaviour.",
           "references": [
             {
               "title": "Set up staging environments in App Service",
@@ -830,15 +830,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "An ARM template needs the administrator password for a VM, supplied at deployment time. The password must not be stored in plain text in the template or visible in deployment logs. What should you do?",
           "options": [
-            "Define a `string` parameter with the password as its default value.",
-            "Hard-code the password in a template variable.",
-            "Return the password as a template output.",
-            "Define the parameter with the `securestring` type and reference the secret from Azure Key Vault in the parameter file."
+            "Define a `string` parameter that holds the password as its default value in the template.",
+            "Hard-code the password in a template variable and restrict who can read the template file.",
+            "Return the password as a template output so that only the deployer can see it afterwards.",
+            "Use a `securestring` parameter that references a Key Vault secret in the parameter file."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **securestring** parameter is not logged or returned, and a **Key Vault reference** supplies the secret at deployment time without placing it in the template.\n\n- **Define a `string` parameter with the password as its default value.**: The default would sit in plain text in the template.\n- **Hard-code the password in a template variable.**: Variables are stored in the template and visible to anyone who can read it.\n- **Return the password as a template output.**: Outputs are stored in the deployment history in clear text.",
+          "explanation": "A **securestring** parameter is not logged or returned, and a **Key Vault reference** supplies the secret at deployment time without placing it in the template.\n\n- **Define a `string` parameter that holds the password as its default value in the template.**: The default would sit in plain text in the template.\n- **Hard-code the password in a template variable and restrict who can read the template file.**: Variables are stored in the template and visible to anyone who can read it.\n- **Return the password as a template output so that only the deployer can see it afterwards.**: Outputs are stored in the deployment history in clear text.",
           "references": [
             {
               "title": "ARM templates overview",
@@ -880,15 +880,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "In a hub-and-spoke design, `spoke-a` and `spoke-b` are each peered with the hub only. Azure Firewall is in the hub. VMs in the spokes cannot reach each other. What should you do?",
           "options": [
-            "Nothing; peering is transitive so the spokes can already communicate.",
-            "Delete the peering between the spokes and the hub.",
-            "Create user-defined routes in each spoke with the firewall as the next hop, and allow forwarded traffic on the peerings.",
-            "Add an NSG rule that allows all inbound traffic."
+            "Nothing: peering is transitive, so the two spokes can already reach each other through the hub.",
+            "Delete the hub peerings and recreate them with the Use remote gateways option turned on.",
+            "Add UDRs in the spokes to the firewall, and allow forwarded traffic.",
+            "Add an NSG rule on each spoke subnet that allows all inbound traffic from the other spoke."
           ],
           "correct": [
             2
           ],
-          "explanation": "VNet peering is **non-transitive**. A UDR sends spoke traffic to the hub firewall, which forwards it to the other spoke.\n\n- **Nothing; peering is transitive so the spokes can already communicate.**: Peering is not transitive.\n- **Delete the peering between the spokes and the hub.**: That would also remove access to the hub.\n- **Add an NSG rule that allows all inbound traffic.**: NSG rules filter traffic but do not create a route between non-peered networks.",
+          "explanation": "VNet peering is **non-transitive**. A UDR sends spoke traffic to the hub firewall, which forwards it to the other spoke.\n\n- **Nothing: peering is transitive, so the two spokes can already reach each other through the hub.**: Peering is not transitive.\n- **Delete the hub peerings and recreate them with the Use remote gateways option turned on.**: That would also remove access to the hub.\n- **Add an NSG rule on each spoke subnet that allows all inbound traffic from the other spoke.**: NSG rules filter traffic but do not create a route between non-peered networks.",
           "references": [
             {
               "title": "Virtual network peering",
@@ -931,14 +931,14 @@
           "prompt": "Twenty web-tier VMs and ten database VMs are in the same subnet. You want an NSG rule that allows traffic only from the web-tier VMs to the database VMs on port 1433 without listing individual IP addresses. What should you use?",
           "options": [
             "Application security groups.",
-            "Service tags.",
-            "User-defined routes.",
-            "VNet peering."
+            "Service tags in the NSG rules.",
+            "User-defined routes per tier.",
+            "VNet peering between the tiers."
           ],
           "correct": [
             0
           ],
-          "explanation": "**Application security groups** let you group VM network interfaces and use the group as a source or destination in NSG rules.\n\n- **Service tags.**: Service tags represent groups of Azure service IP prefixes, not your own VMs.\n- **User-defined routes.**: Routes decide next hops, not allow or deny rules.\n- **VNet peering.**: Peering connects networks and does not filter by tier.",
+          "explanation": "**Application security groups** let you group VM network interfaces and use the group as a source or destination in NSG rules.\n\n- **Service tags in the NSG rules.**: Service tags represent groups of Azure service IP prefixes, not your own VMs.\n- **User-defined routes per tier.**: Routes decide next hops, not allow or deny rules.\n- **VNet peering between the tiers.**: Peering connects networks and does not filter by tier.",
           "references": [
             {
               "title": "Application security groups",
@@ -955,15 +955,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "An application in a VNet must reach an Azure Storage account over a private IP address. On-premises users connected through a VPN must also reach the account privately. Which solution should you implement?",
           "options": [
-            "A service endpoint for Microsoft.Storage.",
-            "A public IP on the storage account.",
-            "An NSG rule allowing outbound port 443.",
-            "A private endpoint for the storage account and a private DNS zone `privatelink.blob.core.windows.net`."
+            "A Microsoft.Storage service endpoint on the subnet, with a VNet rule on the account.",
+            "A public IP on the storage account that only the VPN gateway's address can reach.",
+            "An NSG rule allowing outbound port 443 to the Storage service tag from the subnet.",
+            "A private endpoint for the account and the `privatelink.blob.core.windows.net` zone."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **private endpoint** gives the account a private IP in your VNet reachable from peered and on-premises networks, with **private DNS** resolving the name to it.\n\n- **A service endpoint for Microsoft.Storage.**: The account stays on its public IP, and service endpoints do not work from on-premises.\n- **A public IP on the storage account.**: Storage accounts do not receive customer-managed public IPs.\n- **An NSG rule allowing outbound port 443.**: It permits traffic but does not give a private address.",
+          "explanation": "A **private endpoint** gives the account a private IP in your VNet reachable from peered and on-premises networks, with **private DNS** resolving the name to it.\n\n- **A Microsoft.Storage service endpoint on the subnet, with a VNet rule on the account.**: The account stays on its public IP, and service endpoints do not work from on-premises.\n- **A public IP on the storage account that only the VPN gateway's address can reach.**: Storage accounts do not receive customer-managed public IPs.\n- **An NSG rule allowing outbound port 443 to the Storage service tag from the subnet.**: It permits traffic but does not give a private address.",
           "references": [
             {
               "title": "What is a private endpoint?",
@@ -1009,15 +1009,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "You host the public zone `contoso.com` in Azure DNS. The apex name `contoso.com` must resolve to the Standard public IP address of a load balancer, and the record must follow the address automatically if the IP resource changes or is deleted. What should you create at the apex?",
           "options": [
-            "A CNAME record set that points to the load balancer's DNS name.",
+            "A CNAME record set at the apex that points to the load balancer's DNS name.",
             "An alias A record set that references the public IP address resource.",
-            "An A record set with the current IP address typed in by hand.",
-            "A TXT record set that contains the public IP address resource ID."
+            "An A record set with the current IP address of the load balancer typed in by hand.",
+            "A TXT record set that holds the resource ID of the public IP address resource."
           ],
           "correct": [
             1
           ],
-          "explanation": "An **alias record set** points at an Azure resource, such as a **public IP address**, and updates automatically when that resource's address changes; if the resource is deleted, the record stops returning the old address. Alias A records also work at the zone apex.\n\n- **A CNAME record set that points to the load balancer's DNS name.**: A CNAME record is not allowed at the zone apex, because the apex already holds SOA and NS records.\n- **An A record set with the current IP address typed in by hand.**: A static A record works, but it doesn't follow changes to the IP resource.\n- **A TXT record set that contains the public IP address resource ID.**: TXT records hold text for verification; clients don't use them to resolve addresses.",
+          "explanation": "An **alias record set** points at an Azure resource, such as a **public IP address**, and updates automatically when that resource's address changes; if the resource is deleted, the record stops returning the old address. Alias A records also work at the zone apex.\n\n- **A CNAME record set at the apex that points to the load balancer's DNS name.**: A CNAME record is not allowed at the zone apex, because the apex already holds SOA and NS records.\n- **An A record set with the current IP address of the load balancer typed in by hand.**: A static A record works, but it doesn't follow changes to the IP resource.\n- **A TXT record set that holds the resource ID of the public IP address resource.**: TXT records hold text for verification; clients don't use them to resolve addresses.",
           "references": [
             {
               "title": "Azure DNS alias records overview",
@@ -1049,7 +1049,8 @@
               "title": "Virtual network service endpoints",
               "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview"
             }
-          ]
+          ],
+          "choose": 2
         },
         {
           "type": "multiple",
@@ -1084,15 +1085,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "You need an email sent when the CPU percentage of the VM `vm-web01` stays above 80 percent for five minutes. What should you create?",
           "options": [
-            "An activity log alert for the VM.",
-            "A metric alert rule on the VM with an action group that sends email.",
-            "A Service Health alert.",
-            "A budget on the resource group."
+            "An activity log alert on the VM for CPU changes.",
+            "A metric alert rule with an email action group.",
+            "A Service Health alert scoped to the VM's region.",
+            "A budget on the resource group with an email alert."
           ],
           "correct": [
             1
           ],
-          "explanation": "**Metric alert rules** evaluate platform metrics over a window and trigger an **action group** to notify people.\n\n- **An activity log alert for the VM.**: Activity log alerts react to control-plane events, not CPU metrics.\n- **A Service Health alert.**: It reports Azure platform incidents, not CPU use.\n- **A budget on the resource group.**: Budgets monitor cost, not CPU.",
+          "explanation": "**Metric alert rules** evaluate platform metrics over a window and trigger an **action group** to notify people.\n\n- **An activity log alert on the VM for CPU changes.**: Activity log alerts react to control-plane events, not CPU metrics.\n- **A Service Health alert scoped to the VM's region.**: It reports Azure platform incidents, not CPU use.\n- **A budget on the resource group with an email alert.**: Budgets monitor cost, not CPU.",
           "references": [
             {
               "title": "Azure Monitor alerts overview",
@@ -1113,15 +1114,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "Windows VMs send heartbeat data to a Log Analytics workspace. Which Kusto query returns the most recent heartbeat time for each computer?",
           "options": [
-            "`Heartbeat | summarize count() by TimeGenerated`",
-            "`Heartbeat | where Computer == max(TimeGenerated)`",
-            "`Heartbeat | summarize LastHeartbeat = max(TimeGenerated) by Computer`",
-            "`Heartbeat | project Computer | distinct`"
+            "`Heartbeat | summarize count() by TimeGenerated, Computer`",
+            "`Heartbeat | where Computer == max(TimeGenerated) | take 1`",
+            "`Heartbeat | summarize max(TimeGenerated) by Computer`",
+            "`Heartbeat | project Computer, TimeGenerated | distinct`"
           ],
           "correct": [
             2
           ],
-          "explanation": "`summarize ... by Computer` groups rows per computer, and `max(TimeGenerated)` finds the latest heartbeat for each.\n\n- **`Heartbeat | summarize count() by TimeGenerated`**: It counts rows per timestamp, not the latest time per computer.\n- **`Heartbeat | where Computer == max(TimeGenerated)`**: This compares a computer name to a time value and is not valid logic.\n- **`Heartbeat | project Computer | distinct`**: It lists unique computers but returns no time information.",
+          "explanation": "`summarize ... by Computer` groups rows per computer, and `max(TimeGenerated)` finds the latest heartbeat for each.\n\n- **`Heartbeat | summarize count() by TimeGenerated, Computer`**: It counts rows per timestamp, not the latest time per computer.\n- **`Heartbeat | where Computer == max(TimeGenerated) | take 1`**: This compares a computer name to a time value and is not valid logic.\n- **`Heartbeat | project Computer, TimeGenerated | distinct`**: It lists unique computers but returns no time information.",
           "references": [
             {
               "title": "Log Analytics overview",
@@ -1134,15 +1135,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "You must back up 25 Azure VMs daily and keep each daily backup for 30 days. What should you create to store and manage the backups?",
           "options": [
-            "A Recovery Services vault in a different region from the VMs.",
-            "A Recovery Services vault in the same region as the VMs, and a backup policy with daily backup and 30-day retention.",
-            "A storage account with a daily snapshot script.",
-            "An Azure Site Recovery replication policy."
+            "A Recovery Services vault in a different region, with a backup policy kept for 30 days.",
+            "A Recovery Services vault in the VMs' region and a daily policy with 30-day retention.",
+            "A storage account with a daily snapshot script that deletes snapshots after 30 days.",
+            "An Azure Site Recovery replication policy with 30 days of recovery point retention."
           ],
           "correct": [
             1
           ],
-          "explanation": "VM backups are stored in a **Recovery Services vault**, which must be in the same region as the VMs, and the **policy** defines schedule and retention.\n\n- **A Recovery Services vault in a different region from the VMs.**: The vault must be in the same region as the VMs it protects.\n- **A storage account with a daily snapshot script.**: This is custom work and lacks the managed backup features.\n- **An Azure Site Recovery replication policy.**: Site Recovery is for replication and failover, not scheduled backups.",
+          "explanation": "VM backups are stored in a **Recovery Services vault**, which must be in the same region as the VMs, and the **policy** defines schedule and retention.\n\n- **A Recovery Services vault in a different region, with a backup policy kept for 30 days.**: The vault must be in the same region as the VMs it protects.\n- **A storage account with a daily snapshot script that deletes snapshots after 30 days.**: This is custom work and lacks the managed backup features.\n- **An Azure Site Recovery replication policy with 30 days of recovery point retention.**: Site Recovery is for replication and failover, not scheduled backups.",
           "references": [
             {
               "title": "Azure VM backup architecture",
@@ -1305,15 +1306,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "You want new resources to automatically receive the `Environment` tag value that is set on their resource group, instead of rejecting untagged deployments. Which Azure Policy effect should you use?",
           "options": [
-            "Deny",
-            "Audit",
-            "Modify, using the built-in policy that inherits a tag from the resource group.",
-            "Disabled"
+            "Deny, so untagged resources are blocked",
+            "Audit, so untagged resources are reported",
+            "Modify, with the built-in inherit-tag policy",
+            "Disabled, with tags set by a remediation task"
           ],
           "correct": [
             2
           ],
-          "explanation": "The **Modify** effect adds or updates properties such as tags during create and update, so the resource gets the tag from its group.\n\n- **Deny**: It rejects non-compliant requests rather than fixing them.\n- **Audit**: It only records non-compliance.\n- **Disabled**: The policy would not run at all.",
+          "explanation": "The **Modify** effect adds or updates properties such as tags during create and update, so the resource gets the tag from its group.\n\n- **Deny, so untagged resources are blocked**: It rejects non-compliant requests rather than fixing them.\n- **Audit, so untagged resources are reported**: It only records non-compliance.\n- **Disabled, with tags set by a remediation task**: The policy would not run at all.",
           "references": [
             {
               "title": "Azure Policy effects",
@@ -1330,15 +1331,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "Your security team has 15 Azure Policy definitions that together implement a regulatory baseline. You want to assign and track them as one unit at the subscription scope. What should you create?",
           "options": [
-            "A management group with 15 subscriptions.",
-            "A custom RBAC role containing the 15 policies.",
-            "A resource lock for each definition.",
-            "A policy initiative (policy set definition) that contains the definitions."
+            "A management group that holds the 15 subscriptions.",
+            "A custom RBAC role that contains the 15 policies.",
+            "A resource lock that is linked to each definition.",
+            "A policy initiative that contains the definitions."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **policy initiative** groups definitions so they are assigned, parameterised and tracked for compliance together.\n\n- **A management group with 15 subscriptions.**: Management groups organise scopes; they do not bundle policies.\n- **A custom RBAC role containing the 15 policies.**: Roles contain permissions, not policy definitions.\n- **A resource lock for each definition.**: Locks protect resources and do not group policy definitions.",
+          "explanation": "A **policy initiative** groups definitions so they are assigned, parameterised and tracked for compliance together.\n\n- **A management group that holds the 15 subscriptions.**: Management groups organise scopes; they do not bundle policies.\n- **A custom RBAC role that contains the 15 policies.**: Roles contain permissions, not policy definitions.\n- **A resource lock that is linked to each definition.**: Locks protect resources and do not group policy definitions.",
           "references": [
             {
               "title": "What is Azure Policy?",
@@ -1376,15 +1377,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "You move a virtual machine from resource group `rg-a` to resource group `rg-b` in the same subscription. Which statement is correct?",
           "options": [
-            "The resource ID changes, and the resource stays in the same location (region).",
-            "The VM is physically moved to the region of `rg-b`.",
-            "The VM's resource ID stays the same.",
-            "The VM is deleted and recreated."
+            "The resource ID changes, and the VM stays in the same region.",
+            "The VM is moved to the region of `rg-b` during the operation.",
+            "The VM's resource ID stays the same, and only its group changes.",
+            "The VM is deleted and recreated in `rg-b` from its own disks."
           ],
           "correct": [
             0
           ],
-          "explanation": "Moving between resource groups changes the **resource ID** (it contains the group name) but does **not** move the resource to a different region.\n\n- **The VM is physically moved to the region of `rg-b`.**: A resource group's location holds metadata only; the VM stays where it is.\n- **The VM's resource ID stays the same.**: The ID includes the resource group name, so it changes.\n- **The VM is deleted and recreated.**: A move does not recreate the resource.",
+          "explanation": "Moving between resource groups changes the **resource ID** (it contains the group name) but does **not** move the resource to a different region.\n\n- **The VM is moved to the region of `rg-b` during the operation.**: A resource group's location holds metadata only; the VM stays where it is.\n- **The VM's resource ID stays the same, and only its group changes.**: The ID includes the resource group name, so it changes.\n- **The VM is deleted and recreated in `rg-b` from its own disks.**: A move does not recreate the resource.",
           "references": [
             {
               "title": "Move resources to a new resource group or subscription",
@@ -1397,15 +1398,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "A deployment of a 64-vCPU VM fails with a quota error for the VM family in the region. What should you do?",
           "options": [
-            "Add a resource lock to the subscription.",
-            "Assign the Owner role to the deployer.",
+            "Add a resource lock to the subscription and then retry the deployment.",
+            "Assign the Owner role to the deployer so that the quota check is skipped.",
             "Request a quota increase for the vCPU family in that region.",
-            "Enable soft delete on the subscription."
+            "Enable soft delete on the subscription to free up the deleted VMs' vCPUs."
           ],
           "correct": [
             2
           ],
-          "explanation": "Subscriptions have **regional vCPU quotas** per family. You request an increase through the Quotas page or a support request.\n\n- **Add a resource lock to the subscription.**: Locks do not change quotas.\n- **Assign the Owner role to the deployer.**: Permissions are not the cause of a quota error.\n- **Enable soft delete on the subscription.**: There is no such quota feature.",
+          "explanation": "Subscriptions have **regional vCPU quotas** per family. You request an increase through the Quotas page or a support request.\n\n- **Add a resource lock to the subscription and then retry the deployment.**: Locks do not change quotas.\n- **Assign the Owner role to the deployer so that the quota check is skipped.**: Permissions are not the cause of a quota error.\n- **Enable soft delete on the subscription to free up the deleted VMs' vCPUs.**: There is no such quota feature.",
           "references": [
             {
               "title": "Quotas overview",
@@ -1418,15 +1419,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "A regional help-desk team must reset passwords only for users who belong to the Marketing department. They must not be able to reset passwords for other users. What should you use?",
           "options": [
-            "Assign the Global Administrator role to the help desk.",
-            "Create an administrative unit that contains the Marketing users and assign the Password Administrator role scoped to it.",
-            "Assign the Password Administrator role at the tenant level.",
-            "Create a dynamic group and assign the Contributor Azure role."
+            "Assign the Global Administrator role to the help desk, limited by a Conditional Access policy.",
+            "Put the Marketing users in an administrative unit and scope Password Administrator to it.",
+            "Assign the Password Administrator role at tenant level and audit the password resets each week.",
+            "Create a dynamic group of the Marketing users and assign the Contributor Azure role to it."
           ],
           "correct": [
             1
           ],
-          "explanation": "An **administrative unit** is a container of directory objects; a role assigned at its scope applies only to its members.\n\n- **Assign the Global Administrator role to the help desk.**: It gives tenant-wide control.\n- **Assign the Password Administrator role at the tenant level.**: This allows resetting passwords for all users.\n- **Create a dynamic group and assign the Contributor Azure role.**: Azure RBAC roles apply to Azure resources, not to resetting directory passwords.",
+          "explanation": "An **administrative unit** is a container of directory objects; a role assigned at its scope applies only to its members.\n\n- **Assign the Global Administrator role to the help desk, limited by a Conditional Access policy.**: It gives tenant-wide control.\n- **Assign the Password Administrator role at tenant level and audit the password resets each week.**: This allows resetting passwords for all users.\n- **Create a dynamic group of the Marketing users and assign the Contributor Azure role to it.**: Azure RBAC roles apply to Azure resources, not to resetting directory passwords.",
           "references": [
             {
               "title": "Administrative units",
@@ -1443,15 +1444,15 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "Finance asks which resource groups in the subscription cost the most this month. Which tool should you use?",
           "options": [
-            "Network Watcher topology.",
-            "Azure Policy compliance view.",
-            "Cost analysis in Microsoft Cost Management, grouped by resource group.",
-            "Activity log."
+            "Network Watcher topology for each resource group.",
+            "The Azure Policy compliance view per resource group.",
+            "Cost analysis, grouped by resource group.",
+            "The activity log, filtered on write operations."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Cost analysis** lets you break down actual and forecast costs by dimensions such as resource group, service or tag.\n\n- **Network Watcher topology.**: It shows network layout, not cost.\n- **Azure Policy compliance view.**: It reports configuration compliance.\n- **Activity log.**: It records control-plane operations; it does not give cost totals.",
+          "explanation": "**Cost analysis** lets you break down actual and forecast costs by dimensions such as resource group, service or tag.\n\n- **Network Watcher topology for each resource group.**: It shows network layout, not cost.\n- **The Azure Policy compliance view per resource group.**: It reports configuration compliance.\n- **The activity log, filtered on write operations.**: It records control-plane operations; it does not give cost totals.",
           "references": [
             {
               "title": "Cost analysis",
@@ -1583,14 +1584,14 @@
           "prompt": "A storage account uses GRS. The primary region suffers a prolonged outage, and the data is not available. What can you do to restore write access to the account?",
           "options": [
             "Change the redundancy to LRS during the outage.",
-            "Initiate a customer-managed account failover to the secondary region.",
-            "Regenerate the access keys.",
-            "Enable blob versioning."
+            "Start a customer-managed account failover.",
+            "Regenerate the storage account access keys.",
+            "Enable blob versioning and point-in-time restore."
           ],
           "correct": [
             1
           ],
-          "explanation": "With GRS or GZRS, you can start an **account failover** so the secondary becomes the new primary. Writes resume after it completes.\n\n- **Change the redundancy to LRS during the outage.**: It cannot be changed while the primary is unavailable, and LRS would lose geo-protection.\n- **Regenerate the access keys.**: Keys do not influence availability.\n- **Enable blob versioning.**: Versioning does not restore availability.",
+          "explanation": "With GRS or GZRS, you can start an **account failover** so the secondary becomes the new primary. Writes resume after it completes.\n\n- **Change the redundancy to LRS during the outage.**: It cannot be changed while the primary is unavailable, and LRS would lose geo-protection.\n- **Regenerate the storage account access keys.**: Keys do not influence availability.\n- **Enable blob versioning and point-in-time restore.**: Versioning does not restore availability.",
           "references": [
             {
               "title": "Azure Storage redundancy",
@@ -1604,14 +1605,14 @@
           "prompt": "You issued a service SAS for a container to a vendor, and the vendor relationship has ended. You need to be able to revoke such tokens without regenerating the storage account keys in the future. What should you do when you issue SAS tokens?",
           "options": [
             "Associate the SAS with a stored access policy on the container.",
-            "Always use a very long expiry time.",
-            "Use the account key directly in the application.",
-            "Set the container's public access to Blob."
+            "Always use a very long expiry time so the SAS never needs reissuing.",
+            "Use the account key directly in the vendor's application instead.",
+            "Set the container's public access level to Blob for the vendor."
           ],
           "correct": [
             0
           ],
-          "explanation": "A **stored access policy** defines permissions and expiry on the server. Deleting or editing the policy revokes every SAS linked to it.\n\n- **Always use a very long expiry time.**: It makes revocation harder.\n- **Use the account key directly in the application.**: The key gives full access and is harder to revoke.\n- **Set the container's public access to Blob.**: Public access removes the need for a SAS and exposes the data.",
+          "explanation": "A **stored access policy** defines permissions and expiry on the server. Deleting or editing the policy revokes every SAS linked to it.\n\n- **Always use a very long expiry time so the SAS never needs reissuing.**: It makes revocation harder.\n- **Use the account key directly in the vendor's application instead.**: The key gives full access and is harder to revoke.\n- **Set the container's public access level to Blob for the vendor.**: Public access removes the need for a SAS and exposes the data.",
           "references": [
             {
               "title": "Shared access signatures",
@@ -1624,15 +1625,15 @@
           "domain": "Implement and manage storage",
           "prompt": "Windows users on domain-joined computers must open an Azure Files share with their existing identities and file-level NTFS permissions, instead of the storage account key. What should you configure?",
           "options": [
-            "Share the storage account key with all users.",
-            "Enable a static website on the account.",
-            "Identity-based authentication for the storage account (such as on-premises AD DS or Microsoft Entra Domain Services).",
-            "Create a SAS token for each user."
+            "Share the storage account key with all users and map the share with it.",
+            "Enable a static website on the account and publish the files through it.",
+            "Identity-based SMB authentication, such as AD DS.",
+            "Create a SAS token for each user and let them map the share with the token."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Identity-based authentication** lets users mount the share over SMB with directory credentials and honour NTFS ACLs.\n\n- **Share the storage account key with all users.**: This gives everyone full access, bypassing per-user permissions.\n- **Enable a static website on the account.**: This hosts web content and has no relation to Azure Files access.\n- **Create a SAS token for each user.**: SAS tokens do not apply per-user NTFS permissions.",
+          "explanation": "**Identity-based authentication** lets users mount the share over SMB with directory credentials and honour NTFS ACLs.\n\n- **Share the storage account key with all users and map the share with it.**: This gives everyone full access, bypassing per-user permissions.\n- **Enable a static website on the account and publish the files through it.**: This hosts web content and has no relation to Azure Files access.\n- **Create a SAS token for each user and let them map the share with the token.**: SAS tokens do not apply per-user NTFS permissions.",
           "references": [
             {
               "title": "Azure Files identity-based authentication",
@@ -1649,15 +1650,15 @@
           "domain": "Implement and manage storage",
           "prompt": "Blobs written to a storage account in East US must be copied asynchronously to an account in West US so that local readers there can read them. What should you configure?",
           "options": [
-            "Azure File Sync.",
-            "A lifecycle management rule.",
-            "A stored access policy.",
-            "Object replication between the source and destination containers."
+            "Azure File Sync between the two storage accounts.",
+            "A lifecycle management rule that copies the blobs.",
+            "A stored access policy on the source container.",
+            "Object replication between the two containers."
           ],
           "correct": [
             3
           ],
-          "explanation": "**Object replication** asynchronously copies block blobs between containers in different accounts. It needs blob versioning on both accounts and change feed on the source.\n\n- **Azure File Sync.**: It synchronises file shares with servers, not blob containers.\n- **A lifecycle management rule.**: It moves or deletes blobs by age; it doesn't copy them elsewhere.\n- **A stored access policy.**: It governs SAS tokens only.",
+          "explanation": "**Object replication** asynchronously copies block blobs between containers in different accounts. It needs blob versioning on both accounts and change feed on the source.\n\n- **Azure File Sync between the two storage accounts.**: It synchronises file shares with servers, not blob containers.\n- **A lifecycle management rule that copies the blobs.**: It moves or deletes blobs by age; it doesn't copy them elsewhere.\n- **A stored access policy on the source container.**: It governs SAS tokens only.",
           "references": [
             {
               "title": "Object replication",
@@ -1674,15 +1675,15 @@
           "domain": "Implement and manage storage",
           "prompt": "An application uses storage account key 1. You must rotate the keys without any downtime for the application. What is the correct order?",
           "options": [
-            "Regenerate key 1, then update the application.",
-            "Update the application to use key 2, then regenerate key 1.",
-            "Delete the storage account and recreate it.",
-            "Regenerate both keys at once."
+            "Regenerate key 1, then update the application to use it.",
+            "Switch the application to key 2, then regenerate key 1.",
+            "Delete the storage account and recreate it with new keys.",
+            "Regenerate both keys at once, then restart the application."
           ],
           "correct": [
             1
           ],
-          "explanation": "Accounts have two keys so you can switch clients to the **secondary key**, then regenerate the primary without breaking access.\n\n- **Regenerate key 1, then update the application.**: The app would fail between the two steps.\n- **Delete the storage account and recreate it.**: This causes data loss and downtime.\n- **Regenerate both keys at once.**: All clients using either key would lose access.",
+          "explanation": "Accounts have two keys so you can switch clients to the **secondary key**, then regenerate the primary without breaking access.\n\n- **Regenerate key 1, then update the application to use it.**: The app would fail between the two steps.\n- **Delete the storage account and recreate it with new keys.**: This causes data loss and downtime.\n- **Regenerate both keys at once, then restart the application.**: All clients using either key would lose access.",
           "references": [
             {
               "title": "Manage storage account access keys",
@@ -1695,15 +1696,15 @@
           "domain": "Implement and manage storage",
           "prompt": "A user accidentally deleted an Azure file share. You want to be able to recover deleted shares for 14 days in the future. What should you enable?",
           "options": [
-            "Blob versioning.",
+            "Blob versioning for 14 days.",
             "Locally redundant storage.",
-            "Soft delete for file shares with a 14-day retention period.",
-            "A static website."
+            "Share soft delete, 14 days.",
+            "A static website on the account."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Soft delete for file shares** keeps deleted shares for a retention period so they can be restored.\n\n- **Blob versioning.**: It applies to blobs, not file shares.\n- **Locally redundant storage.**: LRS is a redundancy option and offers no undelete.\n- **A static website.**: It has no relevance to recovery.",
+          "explanation": "**Soft delete for file shares** keeps deleted shares for a retention period so they can be restored.\n\n- **Blob versioning for 14 days.**: It applies to blobs, not file shares.\n- **Locally redundant storage.**: LRS is a redundancy option and offers no undelete.\n- **A static website on the account.**: It has no relevance to recovery.",
           "references": [
             {
               "title": "Prevent accidental deletion of Azure file shares",
@@ -1790,15 +1791,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "An administrator shuts down a VM from inside the operating system and expects compute charges to stop. The portal shows the status as Stopped. What is the situation?",
           "options": [
-            "Compute charges continue because the VM is not deallocated; use Stop in the portal or CLI to deallocate.",
-            "Compute charges stop and only the disks are billed.",
-            "All charges including disks and IP stop.",
-            "The VM is automatically deleted after 24 hours."
+            "Compute is still billed because the VM isn't deallocated; stop it from Azure instead.",
+            "Compute charges stop, and only the managed disks and the public IP address are billed.",
+            "All charges stop, including the disks and the IP address, until the VM is started again.",
+            "The VM is automatically deallocated and then deleted after 24 hours in the Stopped state."
           ],
           "correct": [
             0
           ],
-          "explanation": "Shutting down from the guest OS leaves the VM allocated (**Stopped**). Only a **Stopped (deallocated)** VM stops compute charges.\n\n- **Compute charges stop and only the disks are billed.**: That applies only to a deallocated VM.\n- **All charges including disks and IP stop.**: Disks and static public IPs continue to be billed.\n- **The VM is automatically deleted after 24 hours.**: Azure does not delete stopped VMs.",
+          "explanation": "Shutting down from the guest OS leaves the VM allocated (**Stopped**). Only a **Stopped (deallocated)** VM stops compute charges.\n\n- **Compute charges stop, and only the managed disks and the public IP address are billed.**: That applies only to a deallocated VM.\n- **All charges stop, including the disks and the IP address, until the VM is started again.**: Disks and static public IPs continue to be billed.\n- **The VM is automatically deallocated and then deleted after 24 hours in the Stopped state.**: Azure does not delete stopped VMs.",
           "references": [
             {
               "title": "States and billing status of Azure VMs",
@@ -1853,15 +1854,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "A web app on a Standard App Service plan is slow during traffic spikes because a single instance is overloaded. You want more capacity for handling concurrent requests. What should you do?",
           "options": [
-            "Scale in to one instance.",
-            "Delete the deployment slots.",
-            "Change the DNS TTL.",
+            "Scale in the plan to one instance.",
+            "Delete the app's deployment slots.",
+            "Lower the DNS TTL for the app's domain.",
             "Scale out the plan by adding instances."
           ],
           "correct": [
             3
           ],
-          "explanation": "**Scaling out** adds instances so requests are distributed. Scaling up changes the instance size and tier.\n\n- **Scale in to one instance.**: Reducing instances lowers capacity.\n- **Delete the deployment slots.**: Slots are unrelated to capacity.\n- **Change the DNS TTL.**: DNS TTL influences caching of names, not capacity.",
+          "explanation": "**Scaling out** adds instances so requests are distributed. Scaling up changes the instance size and tier.\n\n- **Scale in the plan to one instance.**: Reducing instances lowers capacity.\n- **Delete the app's deployment slots.**: Slots are unrelated to capacity.\n- **Lower the DNS TTL for the app's domain.**: DNS TTL influences caching of names, not capacity.",
           "references": [
             {
               "title": "Autoscale overview",
@@ -1878,15 +1879,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "You need free TLS for `www.contoso.com` on an App Service app that is on the Basic tier. The domain is already mapped and verified. What should you do?",
           "options": [
-            "Upgrade to the Free tier.",
-            "Create an App Service managed certificate for the domain and bind it to the hostname.",
-            "Install a certificate on the VM hosting the app.",
-            "Disable HTTPS only."
+            "Upgrade the plan to the Free tier, which includes certificates.",
+            "Create a free App Service managed certificate and bind it.",
+            "Install a certificate on the VM that hosts the app's instance.",
+            "Turn off HTTPS Only so that the browser negotiates TLS itself."
           ],
           "correct": [
             1
           ],
-          "explanation": "**App Service managed certificates** are free and auto-renewed for subdomains and require the Basic tier or higher.\n\n- **Upgrade to the Free tier.**: The Free tier doesn't support custom TLS bindings.\n- **Install a certificate on the VM hosting the app.**: App Service is a managed platform without VM access.\n- **Disable HTTPS only.**: That removes encryption rather than adding it.",
+          "explanation": "**App Service managed certificates** are free and auto-renewed for subdomains and require the Basic tier or higher.\n\n- **Upgrade the plan to the Free tier, which includes certificates.**: The Free tier doesn't support custom TLS bindings.\n- **Install a certificate on the VM that hosts the app's instance.**: App Service is a managed platform without VM access.\n- **Turn off HTTPS Only so that the browser negotiates TLS itself.**: That removes encryption rather than adding it.",
           "references": [
             {
               "title": "Map a custom domain to App Service",
@@ -1949,15 +1950,15 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "After deploying a Windows VM you need to automatically install IIS and copy a default web page, without logging on to the VM. Which feature should you use?",
           "options": [
-            "A network security group.",
-            "A virtual machine extension such as the Custom Script Extension.",
-            "Azure Policy with the Deny effect.",
-            "A management group."
+            "A network security group rule that runs the installer.",
+            "A VM extension, such as the Custom Script Extension.",
+            "Azure Policy with the Deny effect on the VM's group.",
+            "A management group with the IIS role assigned to it."
           ],
           "correct": [
             1
           ],
-          "explanation": "**VM extensions** run post-deployment configuration, and the **Custom Script Extension** runs your script on the VM.\n\n- **A network security group.**: NSGs filter traffic and do not run scripts.\n- **Azure Policy with the Deny effect.**: Deny blocks requests rather than installing software.\n- **A management group.**: It organises subscriptions.",
+          "explanation": "**VM extensions** run post-deployment configuration, and the **Custom Script Extension** runs your script on the VM.\n\n- **A network security group rule that runs the installer.**: NSGs filter traffic and do not run scripts.\n- **Azure Policy with the Deny effect on the VM's group.**: Deny blocks requests rather than installing software.\n- **A management group with the IIS role assigned to it.**: It organises subscriptions.",
           "references": [
             {
               "title": "Virtual machine extensions and features",
@@ -2044,15 +2045,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "A partner restricts API access by IP address. All VMs in subnet `snet-workers` must reach the partner from one fixed public IP, and you do not want to assign public IPs to each VM. What should you deploy?",
           "options": [
-            "A VPN gateway.",
-            "A NAT gateway associated with the subnet and a static public IP.",
-            "An Azure Bastion host.",
-            "A Traffic Manager profile."
+            "A VPN gateway in the virtual network, used for all outbound traffic.",
+            "A NAT gateway with a static public IP, associated with the subnet.",
+            "An Azure Bastion host in the virtual network for outbound access.",
+            "A Traffic Manager profile with the partner's API as its endpoint."
           ],
           "correct": [
             1
           ],
-          "explanation": "A **NAT gateway** provides outbound connectivity for a subnet through one or more static public IPs.\n\n- **A VPN gateway.**: It creates encrypted tunnels but is not used for outbound internet SNAT.\n- **An Azure Bastion host.**: It provides admin access to VMs, not outbound NAT.\n- **A Traffic Manager profile.**: It is DNS-based routing for inbound traffic.",
+          "explanation": "A **NAT gateway** provides outbound connectivity for a subnet through one or more static public IPs.\n\n- **A VPN gateway in the virtual network, used for all outbound traffic.**: It creates encrypted tunnels but is not used for outbound internet SNAT.\n- **An Azure Bastion host in the virtual network for outbound access.**: It provides admin access to VMs, not outbound NAT.\n- **A Traffic Manager profile with the partner's API as its endpoint.**: It is DNS-based routing for inbound traffic.",
           "references": [
             {
               "title": "What is Azure NAT Gateway?",
@@ -2065,15 +2066,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "VMs in a virtual network must resolve each other by hostname, and new VMs should register their names automatically. No custom DNS servers are wanted. What should you configure?",
           "options": [
-            "A public DNS zone with an A record for each VM.",
-            "A route table with 168.63.129.16 as next hop.",
-            "An NSG rule allowing UDP 53.",
-            "An Azure private DNS zone linked to the virtual network with auto-registration enabled."
+            "A public DNS zone with an A record created for each VM.",
+            "A route table with 168.63.129.16 as the next hop for DNS.",
+            "An NSG rule allowing UDP 53 between all of the VMs.",
+            "A private DNS zone with VNet auto-registration."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **private DNS zone** with **auto-registration** creates and removes records for VMs in the linked network.\n\n- **A public DNS zone with an A record for each VM.**: Public zones expose records on the internet and don't auto-register VMs.\n- **A route table with 168.63.129.16 as next hop.**: Routes do not provide name resolution.\n- **An NSG rule allowing UDP 53.**: Allowing traffic does not create records.",
+          "explanation": "A **private DNS zone** with **auto-registration** creates and removes records for VMs in the linked network.\n\n- **A public DNS zone with an A record created for each VM.**: Public zones expose records on the internet and don't auto-register VMs.\n- **A route table with 168.63.129.16 as the next hop for DNS.**: Routes do not provide name resolution.\n- **An NSG rule allowing UDP 53 between all of the VMs.**: Allowing traffic does not create records.",
           "references": [
             {
               "title": "What is Azure Private DNS?",
@@ -2090,15 +2091,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "You host the public DNS zone `contoso.com` in Azure DNS. The domain was registered with an external registrar. What must you do so that the internet resolves names through Azure DNS?",
           "options": [
-            "Create a private DNS zone with the same name.",
-            "Create a virtual network link to the registrar.",
-            "Update the name server (NS) records at the registrar to the Azure DNS name servers shown for the zone.",
-            "Change the subscription's default DNS suffix."
+            "Create a private DNS zone with the same name and link it to every virtual network.",
+            "Create a virtual network link from the public zone to the registrar's name servers.",
+            "Change the NS records at the registrar to the Azure DNS name servers for the zone.",
+            "Change the subscription's default DNS suffix to `contoso.com` in the portal settings."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Delegation** requires the registrar to point the domain to the name servers assigned to your Azure DNS zone.\n\n- **Create a private DNS zone with the same name.**: Private zones are not reachable from the internet.\n- **Create a virtual network link to the registrar.**: Registrars are not linked to virtual networks.\n- **Change the subscription's default DNS suffix.**: No such setting controls public delegation.",
+          "explanation": "**Delegation** requires the registrar to point the domain to the name servers assigned to your Azure DNS zone.\n\n- **Create a private DNS zone with the same name and link it to every virtual network.**: Private zones are not reachable from the internet.\n- **Create a virtual network link from the public zone to the registrar's name servers.**: Registrars are not linked to virtual networks.\n- **Change the subscription's default DNS suffix to `contoso.com` in the portal settings.**: No such setting controls public delegation.",
           "references": [
             {
               "title": "Delegate a domain to Azure DNS",
@@ -2115,15 +2116,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "All outbound internet traffic from `snet-app` must be inspected by a network virtual appliance at 10.0.2.4. What should you configure?",
           "options": [
-            "A route table with a route for 0.0.0.0/0 and next hop type Virtual appliance 10.0.2.4, associated with `snet-app`.",
-            "A route with next hop type Internet.",
-            "An NSG rule that denies internet access.",
-            "VNet peering to the appliance subnet."
+            "A route for 0.0.0.0/0 to virtual appliance 10.0.2.4, in a table on `snet-app`.",
+            "A route for 0.0.0.0/0 with next hop type Internet, in a table on `snet-app`.",
+            "An NSG rule on `snet-app` that denies outbound internet access from the subnet.",
+            "VNet peering from `snet-app` to the appliance subnet with forwarded traffic on."
           ],
           "correct": [
             0
           ],
-          "explanation": "A **user-defined route** overrides system routes and sends matching traffic to the specified next hop.\n\n- **A route with next hop type Internet.**: It sends traffic directly to the internet and bypasses the appliance.\n- **An NSG rule that denies internet access.**: It blocks traffic instead of redirecting it.\n- **VNet peering to the appliance subnet.**: Peering does not redirect traffic.",
+          "explanation": "A **user-defined route** overrides system routes and sends matching traffic to the specified next hop.\n\n- **A route for 0.0.0.0/0 with next hop type Internet, in a table on `snet-app`.**: It sends traffic directly to the internet and bypasses the appliance.\n- **An NSG rule on `snet-app` that denies outbound internet access from the subnet.**: It blocks traffic instead of redirecting it.\n- **VNet peering from `snet-app` to the appliance subnet with forwarded traffic on.**: Peering does not redirect traffic.",
           "references": [
             {
               "title": "Virtual network traffic routing",
@@ -2136,15 +2137,15 @@
           "domain": "Implement and manage virtual networking",
           "prompt": "You deployed a Standard public load balancer with a rule for port 80 and a health probe, and the backend VMs respond locally. Clients on the internet cannot connect. What is the most likely missing configuration?",
           "options": [
-            "An availability set for the backend VMs.",
-            "An NSG that allows inbound TCP 80 from the internet to the backend VMs' subnet or network interfaces.",
-            "A Basic SKU public IP.",
-            "A static website configuration."
+            "An availability set for the backend VMs, so the probe marks them healthy.",
+            "An NSG rule that allows inbound TCP 80 from the internet to the backend.",
+            "A Basic SKU public IP address in place of the Standard one on the frontend.",
+            "A static website configuration on the backend VMs' storage account."
           ],
           "correct": [
             1
           ],
-          "explanation": "**Standard** public IPs and load balancers are **secure by default**: inbound traffic is blocked unless an NSG explicitly allows it.\n\n- **An availability set for the backend VMs.**: Availability sets don't influence connectivity.\n- **A Basic SKU public IP.**: Basic SKU is not required and is on a retirement path.\n- **A static website configuration.**: This is for storage accounts.",
+          "explanation": "**Standard** public IPs and load balancers are **secure by default**: inbound traffic is blocked unless an NSG explicitly allows it.\n\n- **An availability set for the backend VMs, so the probe marks them healthy.**: Availability sets don't influence connectivity.\n- **A Basic SKU public IP address in place of the Standard one on the frontend.**: Basic SKU is not required and is on a retirement path.\n- **A static website configuration on the backend VMs' storage account.**: This is for storage accounts.",
           "references": [
             {
               "title": "What is Azure Load Balancer?",
@@ -2259,15 +2260,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "Security wants to keep Azure resource logs in a Log Analytics workspace for two years while keeping the interactive query window at 90 days to control cost. What should you configure?",
           "options": [
-            "Delete the workspace each quarter.",
-            "Disable the diagnostic settings.",
-            "Set the workspace (or table) retention so that data is kept in long-term retention beyond the interactive period.",
-            "Reduce the VM size."
+            "Export the workspace data to a new workspace each quarter.",
+            "Turn off the diagnostic settings after the first 90 days.",
+            "Set two years' total retention, 90 days interactive.",
+            "Reduce the daily cap so that less data is stored each day."
           ],
           "correct": [
             2
           ],
-          "explanation": "Workspaces separate **interactive retention** from **total retention**, which allows long-term storage at lower cost.\n\n- **Delete the workspace each quarter.**: This destroys the logs you want to keep.\n- **Disable the diagnostic settings.**: No new data would arrive.\n- **Reduce the VM size.**: VM size has no effect on log retention.",
+          "explanation": "Workspaces separate **interactive retention** from **total retention**, which allows long-term storage at lower cost.\n\n- **Export the workspace data to a new workspace each quarter.**: It adds work and cost, and doesn't change how long data is kept.\n- **Turn off the diagnostic settings after the first 90 days.**: No new data would arrive.\n- **Reduce the daily cap so that less data is stored each day.**: A cap stops collection when reached and has no effect on retention.",
           "references": [
             {
               "title": "Configure data retention in Log Analytics",
@@ -2284,15 +2285,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "You need to send the subscription's Activity Log to a Log Analytics workspace and keep a copy in a storage account for one year. What should you configure?",
           "options": [
-            "A budget alert.",
-            "A resource lock.",
-            "A diagnostic setting for the Activity Log with the workspace and storage account as destinations.",
-            "A deployment slot."
+            "A budget alert with the workspace as an action.",
+            "A resource lock on the Activity Log for a year.",
+            "An Activity Log diagnostic setting to both.",
+            "A data export rule from the storage account."
           ],
           "correct": [
             2
           ],
-          "explanation": "A **diagnostic setting** routes logs and metrics to Log Analytics, storage, Event Hubs and other destinations.\n\n- **A budget alert.**: Budgets monitor costs.\n- **A resource lock.**: Locks protect resources and don't route logs.\n- **A deployment slot.**: This is an App Service feature.",
+          "explanation": "A **diagnostic setting** routes logs and metrics to Log Analytics, storage, Event Hubs and other destinations.\n\n- **A budget alert with the workspace as an action.**: Budgets monitor costs.\n- **A resource lock on the Activity Log for a year.**: Locks protect resources and don't route logs.\n- **A data export rule from the storage account.**: Storage accounts don't collect the Activity Log; a diagnostic setting sends it.",
           "references": [
             {
               "title": "Diagnostic settings",
@@ -2309,15 +2310,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "An alert must email the operations team, send an SMS to the on-call engineer and call a webhook. How should you configure the notifications?",
           "options": [
-            "Create a budget with three thresholds.",
-            "Create three separate management groups.",
-            "Configure an NSG rule for each recipient.",
-            "Create one action group with email, SMS and webhook actions and attach it to the alert rule."
+            "Create a budget with three thresholds, one for each kind of notification.",
+            "Create three alert rules, each sending one notification to one recipient.",
+            "Configure an NSG rule for each recipient so that the alert can reach them.",
+            "Create one action group with email, SMS and webhook actions on the rule."
           ],
           "correct": [
             3
           ],
-          "explanation": "An **action group** is a reusable set of notification and action types that alert rules invoke.\n\n- **Create a budget with three thresholds.**: Budgets alert on cost.\n- **Create three separate management groups.**: They organise subscriptions.\n- **Configure an NSG rule for each recipient.**: NSGs don't send notifications.",
+          "explanation": "An **action group** is a reusable set of notification and action types that alert rules invoke.\n\n- **Create a budget with three thresholds, one for each kind of notification.**: Budgets alert on cost.\n- **Create three alert rules, each sending one notification to one recipient.**: Alert rules notify through action groups, and one action group can hold all three actions.\n- **Configure an NSG rule for each recipient so that the alert can reach them.**: NSGs don't send notifications.",
           "references": [
             {
               "title": "Action groups",
@@ -2334,15 +2335,15 @@
           "domain": "Monitor and maintain Azure resources",
           "prompt": "A user deleted a configuration file on a protected Azure VM yesterday. You need to restore only that file, without restoring the whole VM. What should you do?",
           "options": [
-            "Restore the entire VM over the production VM.",
-            "Use File Recovery from the VM's recovery point, running the provided script to mount the recovery point and copy the file.",
-            "Fail over the VM with Site Recovery.",
-            "Delete and recreate the Recovery Services vault."
+            "Restore the entire VM over the production VM from yesterday's point.",
+            "Use File Recovery: mount the recovery point and copy the file.",
+            "Fail over the VM with Site Recovery, then copy the file back to production.",
+            "Delete and recreate the Recovery Services vault, then run a new backup job."
           ],
           "correct": [
             1
           ],
-          "explanation": "**File recovery** mounts a recovery point as drives so you can copy individual files without a full restore.\n\n- **Restore the entire VM over the production VM.**: This would roll back all data on the VM.\n- **Fail over the VM with Site Recovery.**: Failover is for disaster recovery.\n- **Delete and recreate the Recovery Services vault.**: That would destroy the backups.",
+          "explanation": "**File recovery** mounts a recovery point as drives so you can copy individual files without a full restore.\n\n- **Restore the entire VM over the production VM from yesterday's point.**: This would roll back all data on the VM.\n- **Fail over the VM with Site Recovery, then copy the file back to production.**: Failover is for disaster recovery.\n- **Delete and recreate the Recovery Services vault, then run a new backup job.**: That would destroy the backups.",
           "references": [
             {
               "title": "Recover files from an Azure VM backup",
@@ -2360,14 +2361,14 @@
           "prompt": "Which Kusto query returns the average CPU percentage for each computer in five-minute intervals?",
           "options": [
             "`Perf | where CounterName == \"% Processor Time\" | summarize avg(CounterValue) by Computer, bin(TimeGenerated, 5m)`",
-            "`Perf | where CounterName == \"% Processor Time\" | count`",
-            "`Perf | summarize max(Computer) by CounterValue`",
-            "`Perf | project Computer | take 5`"
+            "`Perf | where CounterName == \"% Processor Time\" | summarize count() by Computer, CounterValue, bin(TimeGenerated, 1h)`",
+            "`Perf | where CounterName == \"% Processor Time\" | summarize max(Computer) by CounterValue, bin(TimeGenerated, 5m)`",
+            "`Perf | where CounterName == \"% Processor Time\" | project Computer, CounterValue, TimeGenerated | take 5`"
           ],
           "correct": [
             0
           ],
-          "explanation": "`summarize avg(...) by Computer, bin(TimeGenerated, 5m)` groups the readings per computer into five-minute buckets.\n\n- **`Perf | where CounterName == \"% Processor Time\" | count`**: It returns a single count of rows only.\n- **`Perf | summarize max(Computer) by CounterValue`**: It aggregates the wrong columns.\n- **`Perf | project Computer | take 5`**: It returns five names and no averages.",
+          "explanation": "`summarize avg(...) by Computer, bin(TimeGenerated, 5m)` groups the readings per computer into five-minute buckets.\n\n- **`Perf | where CounterName == \"% Processor Time\" | summarize count() by Computer, CounterValue, bin(TimeGenerated, 1h)`**: It returns a single count of rows only.\n- **`Perf | where CounterName == \"% Processor Time\" | summarize max(Computer) by CounterValue, bin(TimeGenerated, 5m)`**: It aggregates the wrong columns.\n- **`Perf | where CounterName == \"% Processor Time\" | project Computer, CounterValue, TimeGenerated | take 5`**: It returns five names and no averages.",
           "references": [
             {
               "title": "Log Analytics overview",
