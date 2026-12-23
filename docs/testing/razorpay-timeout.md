@@ -27,7 +27,7 @@ order with the same receipt, so a blind retry could have created two orders for 
 
 ## Fix
 
-- `razorpay_client.py`: timeouts `(4, 8)` s; a pooled connection idle over 60 s is closed before the next call;
+- `razorpay_client.py`: timeouts `(4, 6)` s; a pooled connection idle over 60 s is closed before the next call;
   `create_order` retries **only** timeouts and connection errors, up to 3 attempts within a 24 s budget (inside
   the checkout button's 30 s limit), and **before each retry looks up the order by receipt** (amount, currency and
   status `created` must match) and reuses it, so one checkout never gets two orders. A failed lookup still retries
@@ -56,9 +56,9 @@ see "Live check" below.
 
 | Check | Result |
 |---|---|
-| `tests/test_razorpay_client.py` (new, 14 tests, Razorpay mocked): success without lookup; read timeout then success; retry reuses the order found by receipt; lookup ignores other receipts, amounts, currencies, paid orders; failed lookup still retries; 3 attempts on connection errors then `RazorpayUnavailable`; time budget stops after 2 read timeouts (< 30 s); 4xx/5xx/other errors not retried; async wrapper; session timeout and idle reset; API returns 503 + message and logs it | pass |
-| Full backend suite locally (DB tests need CI Postgres) | 72 passed, DB tests skipped locally; CI runs them |
-| `test_premium_autopay.py::test_razorpay_calls_have_a_timeout` updated to the new `(4, 8)` | pass |
+| `tests/test_razorpay_client.py` (new, 17 tests, Razorpay mocked): success without lookup; read timeout then success; retry reuses the order found by receipt; lookup ignores other receipts, amounts, currencies, paid orders; failed lookup still retries; 3 attempts on connection errors then `RazorpayUnavailable`; time budget stops after 2 read timeouts (< 30 s); 4xx/5xx, certificate, proxy and other errors not retried; worst case under 30 s; async wrapper; session timeout and idle reset; API returns 503 + message and logs it | pass |
+| Full backend suite locally (DB tests need CI Postgres) | 75 passed, DB tests skipped locally; CI runs them |
+| `test_premium_autopay.py::test_razorpay_calls_have_a_timeout` updated to the new `(4, 6)` | pass |
 | `python -c "import app.main"`, script import, pyflakes | pass |
 | Frontend `tsc --noEmit`, `eslint` on the changed files | pass |
 | Migrations | none in this change |
@@ -67,7 +67,17 @@ see "Live check" below.
 
 ## Independent review
 
-REVIEW_PLACEHOLDER
+A separate agent reviewed the diff and found nothing blocking. It checked the SDK call path of the receipt lookup,
+that no double order or charge is possible, thread safety of the shared session and idle reset, that the 503
+handler wins over the generic 500 one, that all 5 callers are async, and that the script prints no personal data.
+Fixed after review:
+- the retry budget now counts connect time too (read 6 s, lookup (3, 3)), so the worst case is about 23 s, under
+  the button's 30 s
+- certificate and proxy errors are no longer retried
+- the script rejects a bad days argument
+
+Left as is: the old cart checkout (`createCartCheckoutAction`) still shows its generic message. Cart, monthly plans
+and classrooms are switched off; the live buy buttons (course, Premium, mock test) all show the new text.
 
 ## Live check
 

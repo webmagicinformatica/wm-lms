@@ -81,7 +81,7 @@ def test_connection_errors_get_three_attempts_then_unavailable(client):
 
 def test_retries_stop_at_the_time_budget(client, monkeypatch):
     # Each failed attempt "takes" a full read timeout: after the first
-    # (8 s) there is room for one more; after the second (16 s) there isn't,
+    # (6 s) there is room for one more; after the second (12 s) there isn't,
     # so the buyer gets an answer well inside the 30 s checkout limit.
     clock = {"t": 1000.0}
     monkeypatch.setattr(rzp.time, "monotonic", lambda: clock["t"])
@@ -97,12 +97,20 @@ def test_retries_stop_at_the_time_budget(client, monkeypatch):
     assert clock["t"] - 1000.0 < 30
 
 
+def test_worst_case_stays_inside_the_checkout_limit():
+    # First attempt, pause, lookup and second attempt, each at its worst.
+    worst = sum(rzp.RAZORPAY_TIMEOUT) + rzp.RETRY_BACKOFF_SECONDS[0] + sum(rzp.LOOKUP_TIMEOUT) + sum(rzp.RAZORPAY_TIMEOUT)
+    assert worst < 30
+
+
 @pytest.mark.parametrize(
     "exc",
     [
         __import__("razorpay").errors.BadRequestError("bad amount"),
         __import__("razorpay").errors.ServerError("500"),
         requests.exceptions.HTTPError("http"),
+        requests.exceptions.SSLError("bad certificate"),
+        requests.exceptions.ProxyError("proxy refused"),
         ValueError("bad json"),
     ],
 )

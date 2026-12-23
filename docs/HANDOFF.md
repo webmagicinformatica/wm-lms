@@ -949,7 +949,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 ## 9. Known gotchas
 
 - **Razorpay calls (checkout ReadTimeout, 14-23 Dec; RZ-01).** `services/razorpay_client.py`: every call has a
-  `(4, 8)` s (connect, read) timeout, and a pooled connection idle over 60 s is dropped before the next call (likely
+  `(4, 6)` s (connect, read) timeout, and a pooled connection idle over 60 s is dropped before the next call (likely
   cause: cloud NAT forgets idle TCP flows and a request on such a socket hangs to the read timeout). `create_order` retries only
   timeouts and connection errors, up to 3 attempts within ~24 s; before a retry it looks the order up by `receipt`
   (our order / cart checkout id) and reuses it, because Razorpay doesn't refuse a second order with the same

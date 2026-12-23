@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #PRNUM)
+## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #301)
 
 - Buying a course, Premium pass or mock-test pack no longer fails with a generic error when Razorpay is slow. The
   site tries again (up to three times in about 24 seconds, without ever creating a second order for one checkout)

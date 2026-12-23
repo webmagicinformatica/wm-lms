@@ -17,10 +17,10 @@ _client: razorpay.Client | None = None
 # timeout of its own, and some callers hold database locks while they wait
 # (Premium auto-pay); a timeout raises a requests exception, which callers
 # turn into a clean "try again" error (premium_autopay._razorpay -> 502).
-# Razorpay answers an order create in well under a second; 8 s read leaves
+# Razorpay answers an order create in well under a second; 6 s read leaves
 # room for a slow moment and still lets create_order retry within the
 # checkout button's 30 s limit (frontend SLOW_MS).
-RAZORPAY_TIMEOUT = (4, 8)
+RAZORPAY_TIMEOUT = (4, 6)
 
 # A pooled keep-alive connection that sat idle this long is dropped before
 # the next call instead of being reused. Cloud NAT / load balancers silently
@@ -36,7 +36,7 @@ CREATE_ORDER_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = (0.5, 1.5)
 RETRY_BUDGET_SECONDS = 24
 # The receipt lookup before a retry is a quick read; it gets less time.
-LOOKUP_TIMEOUT = (4, 4)
+LOOKUP_TIMEOUT = (3, 3)
 
 # What a buyer sees when Razorpay can't be reached (API returns 503 with this
 # detail and code; the checkout buttons show it as is).
@@ -44,8 +44,11 @@ PAYMENT_SLOW_MESSAGE = "Payment service is slow, please try again."
 PAYMENT_SLOW_CODE = "payment_provider_slow"
 
 # Network failures worth another attempt: the request may not have reached
-# Razorpay, or its answer was lost. Everything else (4xx, 5xx, bad data) is not.
+# Razorpay, or its answer was lost. Everything else (4xx, 5xx, bad data) is not,
+# nor are certificate and proxy errors (ConnectionError subclasses that a
+# retry can't fix).
 RETRYABLE = (requests.exceptions.Timeout, requests.exceptions.ConnectionError)
+NOT_RETRYABLE = (requests.exceptions.SSLError, requests.exceptions.ProxyError)
 
 
 class RazorpayUnavailable(Exception):
@@ -121,14 +124,17 @@ def create_order(amount_paise: int, currency: str, receipt: str) -> dict:
                 return existing
         try:
             return get_client().order.create(data=data)
+        except NOT_RETRYABLE:
+            raise
         except RETRYABLE as exc:
             last_exc = exc
             logger.warning("razorpay order create attempt %d/%d failed: %s", attempt, CREATE_ORDER_ATTEMPTS, type(exc).__name__)
             if attempt == CREATE_ORDER_ATTEMPTS:
                 break
             pause = RETRY_BACKOFF_SECONDS[min(attempt - 1, len(RETRY_BACKOFF_SECONDS) - 1)]
-            # Room for the pause, a receipt lookup and one more attempt (read waits).
-            if time.monotonic() - started + pause + LOOKUP_TIMEOUT[1] + RAZORPAY_TIMEOUT[1] > RETRY_BUDGET_SECONDS:
+            # Room for the pause, a receipt lookup and one more attempt, each at
+            # its worst (connect + read), so the buyer hears back inside 30 s.
+            if time.monotonic() - started + pause + sum(LOOKUP_TIMEOUT) + sum(RAZORPAY_TIMEOUT) > RETRY_BUDGET_SECONDS:
                 break
             time.sleep(pause)
     raise RazorpayUnavailable(f"Razorpay order create failed after retries: {type(last_exc).__name__}") from last_exc

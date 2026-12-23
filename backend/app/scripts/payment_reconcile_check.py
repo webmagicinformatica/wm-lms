@@ -149,4 +149,7 @@ async def main(days: int) -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main(int(sys.argv[1]) if len(sys.argv) > 1 else 30))
+    arg = sys.argv[1] if len(sys.argv) > 1 else "30"
+    if not arg.isdigit() or not 1 <= int(arg) <= 365:
+        sys.exit("usage: payment_reconcile_check [days, 1-365]")
+    asyncio.run(main(int(arg)))
