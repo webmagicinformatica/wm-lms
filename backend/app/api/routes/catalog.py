@@ -580,13 +580,23 @@ def _build_quiz_public(quiz: Quiz) -> QuizPublicRead:
     )
 
 
+async def _quiz_preview_open(db: AsyncSession, quiz_id: UUID) -> bool:
+    """A preview quiz opens to everyone if a Published course links it, or if no course does (a standalone quiz);
+    one only in Coming-soon or draft courses stays closed until published (BLUEPRINT v53, as for lessons and labs)."""
+    statuses = (await db.scalars(
+        select(Course.status).join(Section, Section.course_id == Course.id)
+        .join(SectionQuiz, SectionQuiz.section_id == Section.id).where(SectionQuiz.quiz_id == quiz_id)
+    )).all()
+    return not statuses or CourseStatus.PUBLISHED in statuses
+
+
 async def _authorize_quiz_access(
     db: AsyncSession, quiz: Quiz, course_id: UUID | None, user: User | None
 ) -> None:
     """Raises if the caller can't see this quiz's real content. Shared by the
     content-fetch and submit routes -- submit never trusts that reaching it
     means the student legitimately saw the quiz via get_quiz_content first."""
-    if quiz.is_preview and not await courses_hidden(db):
+    if quiz.is_preview and not await courses_hidden(db) and await _quiz_preview_open(db, quiz.id):
         return
 
     if user is None:

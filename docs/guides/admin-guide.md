@@ -369,6 +369,15 @@ To put a reviewed course on the site, merge that pull request: `wm-content` load
 you have published keeps its status, and lessons that already have videos keep them. Edit anything afterwards in
 the course editor as usual.
 
+### Free previews
+
+The first lesson and the first lab of every course are free previews (owner, 23 Dec): anyone, signed in or not,
+can open them once the course is **Published**; a Coming-soon course shows them locked until it is published. They
+are set for you when a course is imported from `wm-content` and when it is published with the setup script, and the
+**`set_free_previews`** setup script sets them on every course again (dry run first; see `docs/admin-scripts.md`).
+You can tick **Free preview** on more lessons or labs in the course editor; the script never switches one off. A
+lesson shared by several courses is one lesson, so a preview there is a preview in each course that uses it.
+
 ### Content import (the wm-content token)
 
 Courses are moving to a private GitHub repository, `wm-content`, which loads them into the site itself, without a

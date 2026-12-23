@@ -859,6 +859,34 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Free previews and paid AI courses (`FP-xx`) · improved before building (v53)
+
+Owner, 23 Dec: free previews for "all courses", and the three older AI courses stay paid with no "free" wording.
+
+- **What a free preview is today.** `Lesson.is_preview` and `Lab.is_preview` (quizzes have one too) let anyone,
+  logged out included, open the item; the course page and lesson sidebar show it as open. The flag is on the
+  lesson or lab row, and a row can be shared by several courses (P10-12), so a shared first lesson is a preview
+  wherever it appears. That is acceptable: it is free in one course already.
+- **The rule (one place, `services/free_previews.py`):** lesson 1 is the first lesson in course order (sections
+  by order, then lessons by order); lab 1 is the first lab attached to the course (its section's order, then its
+  own order; labs not in a section come last). A course with no lab gets only the lesson. The rule only sets
+  flags; previews already set by hand (e.g. Prompting's five) stay, and the script lists them.
+- **Where it runs:** a `set_free_previews` admin script (every Published and Coming-soon course, or named slugs;
+  dry run unless `--apply`; prints every change), the content importer at the end of every import (so courses
+  from wm-content get it on import), and `set_course_price_and_publish` (so a course published by script gets it
+  in the same run, even if it was imported before this rule).
+- **Improved before building: Coming soon stays closed.** The course page already hides previews of a Coming-soon
+  course, but the lesson and lab content routes only checked the flag, so a preview in a Coming-soon course would
+  have opened to anyone with its id. Now the preview carve-out applies only when a **Published** course links the
+  lesson, lab or quiz (a quiz in no course stays open); everything else still needs login and access.
+- **"Free" wording:** a `remove_free_wording` admin script for the three AI courses (slugs as arguments; dry run;
+  prints table, field, old and new). It removes claims that the course is free ("a free, hands-on course", "Free
+  Course Intro", "free on YouTube"), in title, description, page lists, SEO fields and section, lesson, lab and
+  quiz text. "Free" about other things (a free GitHub account, the free tier of ChatGPT, free local embeddings) is
+  correct and stays. Prices and videos are not touched (P8-27 re-makes the videos). These courses are not in
+  wm-content, so the database is the source. Site-wide copy (homepage, pricing, emails, footer) is checked with
+  `find_text` and the source.
+
 ### Course build: Azure AI Fundamentals (AI-901) Exam Prep (`azure-ai-fundamentals-ai-901-exam-prep`) · improved before building (v52)
 
 Owner (23 Dec, wave 4): build the next courses of `docs/curriculum-resume.md` end to end in their own sessions,
@@ -1685,6 +1713,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 22 Dec | **Courses written in Claude sessions, not with the API key** (owner, CB6 and wave 2: "no dont use keys for it / use claude code usage"): no paid Curriculum or `mock` runs; lessons, scripts, quizzes, labs and packs are written in session in the generator's formats (as CB1); free dry runs are fine. Cloud and DevOps Interview Prep is priced ₹129 (45 lessons) and published once every lesson has its video
 | 23 Dec | **Old courses off YouTube by re-rendering their own source** (owner: "just change the logo and get it re-rendered"): the five YouTube courses are re-rendered from the private source repo with WebMagic branding; lines in the owner's voice that mention dabeer.ai, YouTube or "free" are cut, never re-voiced; Kokoro lessons may be re-voiced in the same voice. Lab screen recordings have no source and stay on YouTube until the owner decides. Nothing is deleted from YouTube without the owner's OK. |
 | 23 Dec | **P8-27 changes (owner, v49):** (1) no video may say or show "dabeer.ai" in any form or "subscribe" (narration, screen, captions, chapters); (2) every re-rendered lesson is narrated with Kokoro `am_fenrir`, never the owner's voice clone, and the clone's recordings are never uploaded or published; (3) old lab screen recordings come off the site when their course switches (old links kept to put back) and are recorded again later with WebMagic branding. |
+| 23 Dec | **Free previews and paid AI courses (owner, v53):** (1) **free previews for all courses**: lesson 1 and lab 1 of every Published and Coming-soon course, set automatically by the importer and `set_course_price_and_publish` for new courses; previews of a Coming-soon course stay closed until it is published; (2) **wm-content stays public** (both repos public since 23 Dec, so GitHub Actions is free; Y-41 closed); (3) **AI for Beginners, Prompting for Professionals and AI Builder stay paid**: every "free" wording about these courses is removed; prices and videos unchanged. |
 
 ## 4. How we work
 
