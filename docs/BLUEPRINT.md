@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 68** · 23 Dec 2026
+**Version 69** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -1184,6 +1184,45 @@ Amazon Bedrock in Practice" (CB16-xx).
   - **English only**; renders dispatched by hand; published at **₹129** (49 lessons, the medium band) once every
     lesson has its video and the live checks pass.
 
+### Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep (`kcna-exam-prep`) · improved before building (v69)
+
+Owner (23 Dec, wave 7: "take more 5 course"): build row 38 of `docs/curriculum-resume.md` end to end and publish it,
+written in the session (no API key). Tracker: "Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep"
+(CB32-xx). Brief: `docs/briefs/cb32.md`.
+
+- **What was there:** a Coming-soon shell with no lessons, no enrolments and no orders (`course_learner_records`, run
+  51433561015), so the import simply fills it. No KCNA mock pack existed.
+- **Exam research (23 Dec 2026):** the CNCF curriculum (`KCNA_Curriculum.pdf`), the Linux Foundation certification
+  page and its "KCNA program changes" page, transcribed to wm-content `generator/inputs/exam-guides/kcna-exam-prep.md`.
+  **Changed recently:** for exams from 24 Nov 2025 the curriculum has four domains, not five: Kubernetes Fundamentals
+  44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12% (observability
+  folded into Architecture). Older 46/22/16/8/8 material is out of date. Online proctored multiple choice, 90 minutes,
+  US$250 with one retake, valid 2 years; question count and pass mark are not printed on the page (about 60 and 75%),
+  so lessons say "check the official page". Kubernetes v1.38 is current.
+- **Improved:**
+  - **One shared Kubernetes library for wave 7.** A registry (wm-content `generator/inputs/k8s-shared.md`, #69, #70,
+    #73, #71, #74) gives each session a family: `k8s-core.*` (CB31), `k8s-dev.*` (CB34), `k8s-security.*` (CB35),
+    `k8s-admin.*` (CB33) and `cloudnative.*` (CB32). KCNA writes only what the others don't: 15 `cloudnative.*` lessons
+    (cloud native principles, runtimes and the CRI, service mesh, the API request path, CI/CD, progressive delivery,
+    Argo CD vs Flux, serverless and Knative, open standards, telemetry on Kubernetes, cost, the CNCF and project
+    maturity, how Kubernetes is built, the landscape, cloud native roles), the library lesson `core-containers.07`
+    and four course-only lessons (exam overview, three rapid reviews). Everything else is reused: about 37 lessons
+    from CB31/CB34/CB35 and 16 already written (`core-exam`, `core-obs`, `obs-prometheus.01`, `gitops-argo.01`,
+    `core-security.10`, `k8s-security.01`/`.03`, `core-containers.03`).
+  - **Follows the curriculum.** 14 sections: start here; cloud native and containers; architecture, the API and
+    kubectl; workloads; configuration, resources and scheduling; networking and the mesh; security; storage;
+    troubleshooting and debugging; application delivery; cloud native architecture; observability; the community;
+    final review and exam day. Fundamentals (44%) gets four sections. About 74 lessons, so ₹149 by the size rule.
+  - **Built in two steps** so no session writes a brief for another's lesson: the outline script lists a shared
+    lesson only once its owner's `meta.json` is on `main`. The KCNA-only lessons are written first; the labs and
+    quizzes are written once every section is complete, so their section numbers never change.
+  - **Labs that cost nothing:** a kind cluster with kubectl in a GitHub Codespace or on the learner's computer, one
+    `kcna-lab/` folder: architecture tour, Deployments and rollouts, config and scheduling, Services, DNS and a
+    NetworkPolicy, RBAC and Pod Security, a PVC, fixing broken workloads, and Helm and Kustomize.
+  - **Mock tests:** two 60-question practice exams by weight 26/17/10/7, written in the session, reviewed
+    independently; the pack creates the `kubernetes-kcna` certification and links the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
+
 ### Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (`aws-certified-solutions-architect-associate`) · improved before building (v57)
 
 Owner (23 Dec, wave 5): build row 22 of `docs/curriculum-resume.md` end to end ("existing, content replaced"), refresh
@@ -2185,6 +2224,25 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
   screenshots of the pack page, the course card and admin on desktop and phone; report
   `docs/testing/mt-pack-purchase.md`; independent review.
 
+### Marketing: WhatsApp Status video for Premium (`MV-xx`) · improved before building (v69)
+
+Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before building:
+- **Formats:** 1080×1920 H.264 + AAC MP4, 30 s or less (one Status clip), a 15 s cut and a 1080×1920 poster PNG.
+- **Rendered in the session's container, no paid services:** HTML scenes in the site's brand (dark `#0b1120`,
+  amber `#fbbf24`/`#f5a800`, Geist from `frontend/public/fonts/og`, the cloud icon + "WebMagic / Informatica"
+  wordmark), captured frame by frame with Playwright's Chromium and encoded with ffmpeg. No Anthropic API or paid TTS
+  without the owner's yes and a stated cost.
+- **Captions carry the story** (most people watch muted); the key message in the first 2 s; text kept inside a safe
+  area (top 14 % and bottom 16 % kept free of key text, where WhatsApp draws its own bars).
+- **Every claim checked live on the day** (API `/api/catalog/courses`, `/api/mock-tests`, `/premium`, `/pricing`):
+  38 courses all in Premium, 26 certification mock-test packs, ₹499/month auto-pay or ₹2,999 for a year. No
+  testimonials, learner counts, ratings or discounts (the footer's "10K+ / 4.8 / 50+" are not used: not checked).
+  No vendor logos; exam codes as plain text only.
+- **Only what's sold now** (rule 10): courses, labs, mock tests, Premium Career tools. No live classes or events.
+- **Concepts first:** 2–3 hook + storyboard options go to the owner; render only the one picked.
+- **Check before handing over:** stills of every scene for typos, clipping and safe margins; ffprobe for size,
+  codec and length. Files go in `docs/marketing/whatsapp-status/` with a caption note. Nothing is posted.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -2259,6 +2317,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **CLF-C02 course replaced, enrolled learners keep access (owner rule "Same rule for all", CB29, v67):** the old 130-lesson `aws-certified-cloud-practitioner` (Coming soon; 69 active enrolments: 67 manual, 2 free; no money taken: 1 unpaid order, 2 ₹0 free orders; no progress) is replaced by the new 79-lesson CLF-C02 course through the safe import (`replace`, backup first); no enrolment is removed, so all 69 keep access at no charge, checked again afterwards. The short `aws-cloud-practitioner-clf-c02-prep` (no learners) is archived and redirected here. |
 | 23 Dec | **DOP-C02 course built new, no learners to move (owner rule "Same rule for all", CB25, v68):** `aws-devops-engineer-professional-exam-prep` had no lessons, enrolments or orders, so the new course imports without a replace; it teaches the current state of retired services (OpsWorks, Incident Manager, CodeGuru Security, CloudTrail Lake for new customers) and reused course-only lessons from other courses get shared-style outros. |
 | 23 Dec | **SAP-C03 course built new, no learners to move (owner rule "Same rule for all", CB24, v62):** `aws-solutions-architect-professional-exam-prep` had no lessons, enrolments or orders, so the new SAP-C03 course imports without a replace; the exam taught is SAP-C03 (SAP-C02 retired 16 Nov 2026). |
+| 23 Dec | **WhatsApp Status video (MV-00, v69):** concept C "Learn → Prove → Get hired"; Kokoro TTS voice Fenrir, rendered in the cloud container (no paid TTS); English captions only. |
 
 ## 4. How we work
 
