@@ -380,8 +380,8 @@ Written in the session, no API key. Reuses the wave-7 shared Kubernetes library 
 | CB32-06 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
 | CB32-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video (reused lessons wait on CB31/CB34/CB35) | Content | Claude |
 | CB32-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB32-09 | in_progress | Mock-test pack KCNA (none exists): 2 × 60 by domain weight (26/17/10/7), written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
-| CB32-10 | in_progress | Course cover (house style, `docs/design/course-images/render.js`, tool icons) and `set_course_images` | Content | Claude |
+| CB32-09 | in_progress | Mock-test pack KCNA (none exists): 2 × 60 by domain weight (26/17/10/7), written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification. Written (wm-content `claude/cb32-kcna`), mock checks pass; review: 2 MUST and 13 SHOULD findings (an ambiguous probes question, IPVS wording, repeats across exams, references) all fixed; site validator OK; pack copied to `backend/app/scripts/data/mock_tests/kubernetes-kcna.json` | Content | Claude |
+| CB32-10 | done | Course cover (house style, `docs/design/course-images/render.js`: Kubernetes centre mark; Helm, Argo, Prometheus, OpenTelemetry, containerd and Podman tiles) in #360; `set_course_images` run 51441844597 | Content | Claude |
 | CB32-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb32-kcna.md`; CHANGELOG | Quality | Claude |
 | CB32-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
@@ -403,7 +403,7 @@ Content lives in `wm-content`; this repo gets docs, the tracker and the mock-tes
 | CB25-06 | blocked | Import: wm-content PR #60 dry run green (37 new + 58 shared lessons); my merge was refused by the permission check, PR number sent to the parent to merge (Coming soon) | Content | Claude |
 | CB25-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
 | CB25-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB25-09 | in_progress | Mock-test pack DOP-C02 (none exists): 2 × 75 by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
+| CB25-09 | in_progress | Mock-test pack DOP-C02 (none exists): 2 × 75 by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification. Written (wm-content `claude/cb32-kcna`), mock checks pass; review: 2 MUST and 13 SHOULD findings (an ambiguous probes question, IPVS wording, repeats across exams, references) all fixed; site validator OK; pack copied to `backend/app/scripts/data/mock_tests/kubernetes-kcna.json` | Content | Claude |
 | CB25-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
 | CB25-11 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
