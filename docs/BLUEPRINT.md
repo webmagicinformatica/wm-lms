@@ -859,6 +859,39 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: CKAD: Certified Kubernetes Application Developer Exam Prep (`ckad-exam-prep`) · improved before building (v69)
+
+Owner (23 Dec, wave 7: "take more 5 course"): fill the existing Coming-soon CKAD course end to end, refresh the
+existing CKAD mock pack in place, render by hand and publish once every lesson has its video; written in this session,
+no API key (decision of 22 Dec). Tracker: "Course build: CKAD" (CB34-xx). Brief `docs/briefs/cb34.md`.
+
+- **What is live:** an empty Coming-soon shell at ₹0 (0 sections, lessons, enrolments, orders or progress;
+  `course_learner_records`, 23 Dec), so nothing is replaced. The mock pack `kubernetes-ckad` has 2 × 40 questions.
+- **Exam research (23 Dec):** CNCF CKAD curriculum v1.37 (github.com/cncf/curriculum) and the Linux Foundation page
+  and docs, transcribed into wm-content `generator/inputs/exam-guides/ckad-exam-prep.md`: Application Design and Build
+  20%, Application Deployment 20%, Application Observability and Maintenance 15%, Application Environment,
+  Configuration and Security 25%, Services and Networking 20%; 15-20 performance-based tasks in 2 hours on Kubernetes
+  v1.37, pass 66%, US$445 with a retake and two Killer.sh sessions. Current state taught: native sidecar containers,
+  EndpointSlices instead of the deprecated Endpoints API, Helm 4, Pod Security Admission, and the March 2026
+  retirement of the community Ingress NGINX controller (the Ingress API stays; Gateway API is the successor).
+- **Improved:**
+  - **One wave, one set of Kubernetes lessons.** Five sessions build Kubernetes courses at once, so the shared keys
+    are registered in wm-content `generator/inputs/k8s-shared.md` before writing (#69, #71, #74). CKAD writes the
+    application-developer family `k8s-dev.01`-`.18` (exam-speed kubectl, images with Docker and Podman, workload
+    choice, Jobs and CronJobs in depth, multi-container patterns, blue/green, canary, Helm charts, Kustomize overlays,
+    inspecting apps, kubectl debug, deprecated manifests, ConfigMaps and Secrets in depth, quotas, Service
+    troubleshooting, Ingress rules) and reuses 30 `k8s-core.*` introductions from CB31 and 7 `k8s-security.*`
+    lessons from CB35 (RBAC, service accounts, API access, securityContext, Secrets, NetworkPolicies) instead of
+    writing developer copies.
+  - **15 sections, one or two per domain competency group, 66 lessons** (21 written here: 18 shared, 3 course-only:
+    the exam and two timed drills), **15 labs on a free kind cluster** on the learner's computer (a second kind
+    cluster with Calico for NetworkPolicies), each an exam-style task with a check, ending in a 40-minute mini mock
+    exam; 15 quizzes of 10. Large course: **₹149** by the owner's size band.
+  - **Imported only when the shared lessons exist:** the course lists CB31's and CB35's lessons by key; its import
+    waits until they are on wm-content `main`, so no placeholder lesson is ever created.
+  - **Mock pack refreshed in place** (no duplicate): both 40-question exams checked against curriculum v1.37 and
+    current Kubernetes, reviewed independently, re-imported with `import_mock_tests`, linked to this course.
+
 ### Course build: Agentic DevOps Engineer Expert (AZ-401) Exam Prep (`designing-and-implementing-microsoft-devops-solutions`, was AZ-400) · improved before building (v66)
 
 Owner (23 Dec, wave 6: "Add more course like start work"): build CB28 end to end, written in this session (no API
