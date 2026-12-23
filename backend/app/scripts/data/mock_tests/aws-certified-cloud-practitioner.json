@@ -473,7 +473,7 @@
           "correct": [
             2
           ],
-          "explanation": "Every customer, including those on the free Basic plan, can use **AWS documentation, whitepapers and AWS re:Post** community Q&A, plus account and billing support and the AWS Health Dashboard.\n\n- Phone access to support engineers requires a paid plan.\n- Technical Account Managers are only part of the top-tier plans.\n- Infrastructure event management is a paid-plan feature.\n\nAWS has revised its plan names over time, so always check the current plan comparison page for exact inclusions.",
+          "explanation": "Every customer, including those on the free Basic plan, can use **AWS documentation, whitepapers and AWS re:Post** community Q&A, plus account and billing support and the AWS Health Dashboard.\n\n- Phone access to support engineers requires a paid plan.\n- Technical Account Managers are only part of the top-tier plans.\n- Infrastructure event management is a paid-plan feature.\n\nThe current plans are Basic, Business Support+, Enterprise Support and Unified Operations (Developer, Business and Enterprise On-Ramp Support closed to new customers in December 2025). Check the plan comparison page for exact inclusions.",
           "references": [
             {
               "title": "AWS Support plans",
@@ -1151,14 +1151,14 @@
           "prompt": "A gaming company needs a NoSQL database that delivers single-digit millisecond performance at any scale with no servers to manage. Which service should it use?",
           "options": [
             "Amazon DynamoDB",
-            "Amazon Quick Sight",
+            "Amazon Quick",
             "Amazon Redshift",
             "Amazon RDS for Oracle"
           ],
           "correct": [
             0
           ],
-          "explanation": "**DynamoDB** is a serverless NoSQL database with consistent single-digit millisecond latency at scale.\n\n- Redshift is a data warehouse for analytics.\n- RDS for Oracle is relational.\n- Quick Sight (formerly QuickSight) is a business intelligence and dashboard tool.",
+          "explanation": "**DynamoDB** is a serverless NoSQL database with consistent single-digit millisecond latency at scale.\n\n- Redshift is a data warehouse for analytics.\n- RDS for Oracle is relational.\n- Amazon Quick (formerly Amazon QuickSight) is for business intelligence dashboards and AI-assisted analysis.",
           "references": [
             {
               "title": "What is Amazon DynamoDB",
@@ -1873,7 +1873,7 @@
           "domain": "Billing, Pricing, and Support",
           "prompt": "A company wants to find third-party software, such as a firewall appliance, and purchase it with charges appearing on its AWS bill. Where should it look?",
           "options": [
-            "AWS Service Health Dashboard",
+            "AWS Health Dashboard",
             "AWS Organizations",
             "AWS Artifact",
             "AWS Marketplace"
@@ -2555,7 +2555,7 @@
           "domain": "Cloud Technology and Services",
           "prompt": "A company wants to create interactive dashboards and business intelligence reports from its data and share them with business users. Which service should it use?",
           "options": [
-            "Amazon Quick Sight",
+            "Amazon Quick",
             "Amazon Inspector",
             "AWS DataSync",
             "AWS CodeBuild"
@@ -2563,7 +2563,7 @@
           "correct": [
             0
           ],
-          "explanation": "**Amazon Quick Sight** (formerly Amazon QuickSight, now part of Amazon Quick) is a cloud BI service for interactive dashboards and visualisations that can be shared with business users.\n\n- CodeBuild compiles code, Inspector scans for vulnerabilities, and DataSync transfers data.",
+          "explanation": "**Amazon Quick** (formerly Amazon QuickSight) is AWS's business intelligence service for interactive dashboards and reports that can be shared with business users.\n\n- CodeBuild compiles code, Inspector scans for vulnerabilities, and DataSync transfers data.",
           "references": [
             {
               "title": "What is Amazon Quick Sight?",
@@ -2821,7 +2821,7 @@
           "correct": [
             1
           ],
-          "explanation": "**Amazon Q Developer** is a generative AI assistant for building, operating and troubleshooting on AWS.\n\n- Direct Connect, EBS and Config are networking, storage and configuration services.",
+          "explanation": "**Amazon Q Developer** is a generative AI assistant for building, operating and troubleshooting on AWS.\n\n- Direct Connect, EBS and Config are networking, storage and configuration services.\n\nThe Amazon Q Developer IDE plugins reach end of support on 30 April 2027, with Kiro as AWS's path for AI coding in the editor; Amazon Q in the AWS Management Console continues.",
           "references": [
             {
               "title": "What is Amazon Q Developer",
