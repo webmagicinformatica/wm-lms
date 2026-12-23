@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (GitHub Administration (GH-100) Exam Prep, CB8, wm-content #26)
+
+- New course **GitHub Administration (GH-100) Exam Prep**, ₹149: 15 sections and 79 lessons following the five
+  domains of Microsoft's GH-100 study guide.
+  - It covers identities and access (SAML SSO, SCIM, Enterprise Managed Users), the enterprise environment
+    (GitHub Enterprise Cloud and Server, licensing, support), secure development and compliance (rulesets,
+    GitHub Advanced Security, tokens and apps, the audit log), GitHub Actions policies, runners and secrets, and
+    monitoring and cost.
+  - It has 15 section quizzes and 21 hands-on labs in a free GitHub organization you own. Steps that need GitHub
+    Enterprise Cloud are marked optional.
+- New mock tests **GitHub Administration (GH-100)**: two 60-question practice exams weighted like the real exam
+  (100 minutes, 70% to pass), each answer explained with links to GitHub's documentation. They're included in
+  Premium.
+
 ## 23 Dec 2026 (AWS Certified Security – Specialty Exam Prep, CB5, wm-content #29)
 
 - New course **AWS Certified Security – Specialty (SCS-C03) Exam Prep**, live at ₹149. It has 14 sections and
