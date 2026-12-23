@@ -125,3 +125,48 @@ Before publishing (Coming soon):
 
 ![Coming soon, iPhone 13](screenshots/cb26-pre-course-iphone13.png)
 ![Mock-test pack, iPhone 13](screenshots/cb26-pack-iphone13.png)
+- Hand-dispatched `daily` run 51435397691 (limit 100), queued only once no other `daily` run was waiting. Together
+  with the runs other sessions dispatched, it rendered all 52 jobs; `state/published.json` holds all 52 lesson ids.
+- The 14 reused `az-core` lessons were rendered by AZ-900's jobs. The 5 `core-exam` lessons already had videos.
+- `course_learner_records` (run 51449549679) shows **all 71 lessons have video** (`S3: 71`) and enrolments are
+  still 389.
+- **Reused lessons' jobs (P10-41/44):**
+  - The 14 `az-core` jobs have an empty `course_title`.
+  - The 5 `core-exam` jobs still carry the old GH-900 `course_title`, but the renderer never draws it.
+  - A scan of all 19 scripts and scene plans for `this course|AZ-\d+|GH-\d+|GitHub Foundations|exam prep|next
+    section|next lesson` found nothing.
+- **Stills (P10-42):** the opening and end stills of all 19 reused jobs were rendered locally with
+  `RENDER_FAKE_VOICE=1 node src/cli.js render --job … --stills auto --no-voice`.
+  - Title cards show only "WebMagic Informatica", the lesson title and its subtitle.
+  - The official Azure product logos come from the renderer's logo library (P10-45 allows these).
+  - End cards say "Thanks for learning with us / See you in the next lesson".
+  - No course name appears.
+
+  ![Reused lessons, opening stills](screenshots/cb26-reused-stills-1.jpg)
+  ![Reused lessons, end stills](screenshots/cb26-reused-stills-2.jpg)
+
+## Publish (CB26-10)
+
+`set_course_price_and_publish microsoft-certified-azure-administrator-associate 149 publish`:
+- The dry run (51450077159) printed "price 8000.00 -> 149 INR; status COMING_SOON -> PUBLISHED".
+- `--apply` (51450433835) printed "saved; 0 launch announcement(s) sent".
+- 71 lessons is more than about 50, so the course takes the large price, ₹149.
+
+After publishing (after the 5-minute public cache):
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹149 "Buy just this course", no Coming soon, "71 video lessons (5 hr 33 min), 16 guided hands-on labs, 18 quizzes (180 questions)", "Practice for AZ-104" card; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 (exam introduction) | opens logged out, "Free preview", player 4:51; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 (lab subscription and Cloud Shell) | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lesson 02 (paid) | redirects to `/login`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Pack page | "Buy just this mock test" ₹199, Premium ₹499/month; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked: paid lessons and labs from inside, because there is no learner test login (as for earlier courses).
+
+![Published, desktop](screenshots/cb26-post-course-desktop.png)
+![Published, iPhone 13](screenshots/cb26-post-course-iphone13.png)
+![Lesson 01, logged out, iPhone 13](screenshots/cb26-post-lesson-iphone13.png)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb26-post-lab-iphone13.png)
+
+Live URL: https://webmagicinformatica.com/courses/microsoft-certified-azure-administrator-associate
