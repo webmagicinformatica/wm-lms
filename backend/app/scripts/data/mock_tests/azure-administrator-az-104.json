@@ -44,14 +44,14 @@
           "prompt": "A partner company's consultant needs to review the resources in a single resource group named `rg-sales` for two weeks. The consultant has an account in the partner's own Microsoft Entra tenant. What should you do to follow least-privilege principles?",
           "options": [
             "Create a new member user in your tenant and assign the Owner role on the subscription.",
-            "Invite the consultant as a guest and assign the Microsoft Entra Global Reader role.",
+            "Invite the consultant as a guest and assign the Microsoft Entra Global Reader role for `rg-sales`.",
             "Create a new Microsoft Entra tenant for the partner and link it to your subscription.",
             "Invite the consultant as a B2B guest and assign Reader at the `rg-sales` scope."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **B2B guest** lets the consultant sign in with their own identity, and **Reader** at the resource group scope grants read-only access to just that group.\n\n- **Create a new member user in your tenant and assign the Owner role on the subscription.**: Owner on the subscription is far more than the consultant needs and the account would be a full member.\n- **Invite the consultant as a guest and assign the Microsoft Entra Global Reader role.**: Entra roles control directory data, not Azure resources, and Global Reader is broad.\n- **Create a new Microsoft Entra tenant for the partner and link it to your subscription.**: A tenant cannot be 'linked' this way and it adds needless complexity; guests exist for this purpose.",
+          "explanation": "A **B2B guest** lets the consultant sign in with their own identity, and **Reader** at the resource group scope grants read-only access to just that group.\n\n- **Create a new member user in your tenant and assign the Owner role on the subscription.**: Owner on the subscription is far more than the consultant needs and the account would be a full member.\n- **Invite the consultant as a guest and assign the Microsoft Entra Global Reader role for `rg-sales`.**: Entra roles control directory data, not Azure resources, and Global Reader is broad.\n- **Create a new Microsoft Entra tenant for the partner and link it to your subscription.**: A tenant cannot be 'linked' this way and it adds needless complexity; guests exist for this purpose.",
           "references": [
             {
               "title": "Microsoft Entra B2B collaboration",
@@ -89,7 +89,7 @@
           "domain": "Manage Azure identities and governance",
           "prompt": "Help-desk staff must be able to restart virtual machines in the resource group `rg-prod`, but must not be able to create, delete or resize them. No built-in role fits. What should you do?",
           "options": [
-            "Assign the built-in Virtual Machine Contributor role at the `rg-prod` scope.",
+            "Assign the built-in Virtual Machine Contributor role at `rg-prod` so staff can restart VMs.",
             "Create a custom role with the VM restart and read actions at `rg-prod`.",
             "Assign the Reader role at `rg-prod` and let staff restart VMs from the portal.",
             "Assign the Owner role at `rg-prod` and add a CanNotDelete lock to each VM."
@@ -97,7 +97,7 @@
           "correct": [
             1
           ],
-          "explanation": "A **custom role** lets you list exactly the control-plane actions that are needed. Assigning it at the resource group limits the blast radius.\n\n- **Assign the built-in Virtual Machine Contributor role at the `rg-prod` scope.**: It allows creating, deleting and resizing VMs, which is more than required.\n- **Assign the Reader role at `rg-prod` and let staff restart VMs from the portal.**: Reader cannot perform actions such as restart.\n- **Assign the Owner role at `rg-prod` and add a CanNotDelete lock to each VM.**: Owner is excessive, and a lock does not stop resizing or creating resources.",
+          "explanation": "A **custom role** lets you list exactly the control-plane actions that are needed. Assigning it at the resource group limits the blast radius.\n\n- **Assign the built-in Virtual Machine Contributor role at `rg-prod` so staff can restart VMs.**: It allows creating, deleting and resizing VMs, which is more than required.\n- **Assign the Reader role at `rg-prod` and let staff restart VMs from the portal.**: Reader cannot perform actions such as restart.\n- **Assign the Owner role at `rg-prod` and add a CanNotDelete lock to each VM.**: Owner is excessive, and a lock does not stop resizing or creating resources.",
           "references": [
             {
               "title": "Azure custom roles",
@@ -130,7 +130,7 @@
             },
             {
               "title": "Azure Policy effects",
-              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effects"
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
             },
             {
               "title": "Use tags to organize resources",
@@ -257,7 +257,7 @@
           "prompt": "Which TWO statements about Azure resource tags are correct? (Choose two.)",
           "options": [
             "Tags applied to a resource group are automatically applied to every resource in it.",
-            "Tags applied to a resource group are not inherited by the resources in it unless you configure inheritance (for example with Azure Policy).",
+            "Tags on a resource group aren't inherited by its resources by default.",
             "A resource can have an unlimited number of tags.",
             "Tags prevent a resource from being deleted.",
             "Tags can be used to group and filter costs in Cost Management."
@@ -383,7 +383,7 @@
           "correct": [
             2
           ],
-          "explanation": "A **user delegation SAS** is signed with Entra-obtained keys, can be scoped to a blob with read-only permission and expires automatically.\n\n- **Share one of the storage account access keys for 24 hours, then rotate it.**: The key grants full access to the whole account.\n- **Set the container's public access level to Container for the next 24 hours.**: It exposes all blobs to anyone anonymously, and permanently.\n- **An account SAS with all permissions and no expiry, revoked by deleting it.**: Excess permissions and no expiry violate least privilege.",
+          "explanation": "A **user delegation SAS** is signed with Entra-obtained keys, can be scoped to a blob with read-only permission and expires automatically.\n\n- **Share one of the storage account access keys for 24 hours, then rotate it.**: The key grants full access to the whole account.\n- **Set the container's public access level to Container for the next 24 hours.**: It exposes all blobs to anyone anonymously until you change it back; anonymous access is also disallowed by default on new storage accounts.\n- **An account SAS with all permissions and no expiry, revoked by deleting it.**: Excess permissions and no expiry violate least privilege.",
           "references": [
             {
               "title": "Shared access signatures",
@@ -424,7 +424,7 @@
             "Attach a network security group that allows only `snet-app` to the storage account.",
             "Create a user-defined route in `snet-app` for the storage account's public IP address.",
             "Peer the virtual network with the storage account so traffic stays on the backbone.",
-            "Set the firewall to Selected networks with `snet-app` and its endpoint."
+            "Add `snet-app` as a VNet rule, with a Microsoft.Storage service endpoint."
           ],
           "correct": [
             3
@@ -594,7 +594,7 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "A line-of-business app runs on two VMs. The company needs the highest SLA that Azure offers for VMs in a single region. What should you do?",
           "options": [
-            "Deploy both VMs in the same availability set in one zone.",
+            "Deploy both VMs in the same availability set.",
             "Deploy a single VM with Premium SSD disks for every disk.",
             "Deploy the two VMs in different resource groups and plans.",
             "Deploy the VMs across two or more availability zones."
@@ -602,7 +602,7 @@
           "correct": [
             3
           ],
-          "explanation": "Two or more VMs deployed across **availability zones** carry the highest VM SLA (99.99%).\n\n- **Deploy both VMs in the same availability set in one zone.**: An availability set provides a lower SLA (99.95%).\n- **Deploy a single VM with Premium SSD disks for every disk.**: A single VM with premium storage has a lower SLA (99.9%).\n- **Deploy the two VMs in different resource groups and plans.**: Resource groups are only a management boundary and do not affect availability.",
+          "explanation": "Two or more VMs deployed across **availability zones** carry the highest VM SLA (99.99%).\n\n- **Deploy both VMs in the same availability set.**: An availability set provides a lower SLA (99.95%).\n- **Deploy a single VM with Premium SSD disks for every disk.**: A single VM with premium storage has a lower SLA (99.9%).\n- **Deploy the two VMs in different resource groups and plans.**: Resource groups are only a management boundary and do not affect availability.",
           "references": [
             {
               "title": "Availability options for Azure VMs",
@@ -888,7 +888,7 @@
           "correct": [
             2
           ],
-          "explanation": "VNet peering is **non-transitive**. A UDR sends spoke traffic to the hub firewall, which forwards it to the other spoke.\n\n- **Nothing: peering is transitive, so the two spokes can already reach each other through the hub.**: Peering is not transitive.\n- **Delete the hub peerings and recreate them with the Use remote gateways option turned on.**: That would also remove access to the hub.\n- **Add an NSG rule on each spoke subnet that allows all inbound traffic from the other spoke.**: NSG rules filter traffic but do not create a route between non-peered networks.",
+          "explanation": "VNet peering is **non-transitive**. A UDR sends spoke traffic to the hub firewall, which forwards it to the other spoke.\n\n- **Nothing: peering is transitive, so the two spokes can already reach each other through the hub.**: Peering is not transitive.\n- **Delete the hub peerings and recreate them with the Use remote gateways option turned on.**: Use remote gateways only lets a spoke send traffic through a VPN or ExpressRoute gateway in the hub (and needs Allow gateway transit there). It doesn't route traffic between spokes, so peering stays non-transitive.\n- **Add an NSG rule on each spoke subnet that allows all inbound traffic from the other spoke.**: NSG rules filter traffic but do not create a route between non-peered networks.",
           "references": [
             {
               "title": "Virtual network peering",
@@ -1039,7 +1039,7 @@
             0,
             2
           ],
-          "explanation": "A **private endpoint** places a network interface with a **private IP** in your subnet for the account's sub-resource. A **service endpoint** keeps the service's **public** endpoint but routes the subnet's traffic over the backbone and lets you allow that subnet with a **virtual network rule**.\n\n- **A service endpoint gives the storage account a private IP address in your subnet.**: Only private endpoints give the service a private IP address; service endpoints don't.\n- **A private endpoint requires a VPN gateway in the same virtual network before it can be created.**: Private endpoints don't need a VPN gateway; a gateway is only needed to reach them from on premises.",
+          "explanation": "A **private endpoint** places a network interface with a **private IP** in your subnet for the account's sub-resource. A **service endpoint** keeps the service's **public** endpoint but routes the subnet's traffic over the backbone and lets you allow that subnet with a **virtual network rule**.\n\n- **A service endpoint gives the storage account a private IP address in your subnet.**: Only private endpoints give the service a private IP address; service endpoints don't.\n- **A private endpoint requires a VPN gateway in the same virtual network before it can be created.**: Private endpoints don't need a VPN gateway; a VPN gateway or ExpressRoute is only needed to reach them from on premises.",
           "references": [
             {
               "title": "What is a private endpoint?",
@@ -1105,7 +1105,7 @@
             },
             {
               "title": "Azure Monitor metrics",
-              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-platform-metrics"
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics"
             }
           ]
         },
@@ -1122,7 +1122,7 @@
           "correct": [
             2
           ],
-          "explanation": "`summarize ... by Computer` groups rows per computer, and `max(TimeGenerated)` finds the latest heartbeat for each.\n\n- **`Heartbeat | summarize count() by TimeGenerated, Computer`**: It counts rows per timestamp, not the latest time per computer.\n- **`Heartbeat | where Computer == max(TimeGenerated) | take 1`**: This compares a computer name to a time value and is not valid logic.\n- **`Heartbeat | project Computer, TimeGenerated | distinct`**: It lists unique computers but returns no time information.",
+          "explanation": "`summarize ... by Computer` groups rows per computer, and `max(TimeGenerated)` finds the latest heartbeat for each.\n\n- **`Heartbeat | summarize count() by TimeGenerated, Computer`**: It counts rows per timestamp, not the latest time per computer.\n- **`Heartbeat | where Computer == max(TimeGenerated) | take 1`**: This compares a computer name to a time value and is not valid logic.\n- **`Heartbeat | project Computer, TimeGenerated | distinct`**: `distinct` needs column names; even as `distinct Computer, TimeGenerated` it returns every computer and time pair, not the latest time for each computer.",
           "references": [
             {
               "title": "Log Analytics overview",
@@ -1308,7 +1308,7 @@
           "options": [
             "Deny, so untagged resources are blocked",
             "Audit, so untagged resources are reported",
-            "Modify, with the built-in inherit-tag policy",
+            "Modify, with a built-in tag policy",
             "Disabled, with tags set by a remediation task"
           ],
           "correct": [
@@ -1318,7 +1318,7 @@
           "references": [
             {
               "title": "Azure Policy effects",
-              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effects"
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
             },
             {
               "title": "Use tags to organize resources",
@@ -1364,7 +1364,7 @@
           "references": [
             {
               "title": "Azure Policy effects",
-              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effects"
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
             },
             {
               "title": "What is Azure Policy?",
@@ -1503,7 +1503,7 @@
           "references": [
             {
               "title": "Azure Policy effects",
-              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effects"
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
             }
           ],
           "choose": 2
@@ -1833,7 +1833,7 @@
           "domain": "Deploy and manage Azure compute resources",
           "prompt": "A Virtual Machine Scale Set must pick up a new OS image version gradually, updating a few instances at a time while keeping the application available. Which upgrade policy should you choose?",
           "options": [
-            "Manual upgrade, with all instances deleted at once.",
+            "Manual upgrade policy, leaving instances to update on their own.",
             "Scale in to zero instances, then scale out.",
             "Rolling upgrade.",
             "Disable the autoscale profile."
@@ -1841,7 +1841,7 @@
           "correct": [
             2
           ],
-          "explanation": "A **rolling upgrade policy** updates instances in batches and uses health checks so the app remains available.\n\n- **Manual upgrade, with all instances deleted at once.**: Deleting all instances at once causes an outage.\n- **Scale in to zero instances, then scale out.**: This causes downtime.\n- **Disable the autoscale profile.**: Autoscale does not manage image versions.",
+          "explanation": "A **rolling upgrade policy** updates instances in batches and uses health checks so the app remains available.\n\n- **Manual upgrade policy, leaving instances to update on their own.**: In Manual mode, existing instances get the new model only when you upgrade each one yourself.\n- **Scale in to zero instances, then scale out.**: This causes downtime.\n- **Disable the autoscale profile.**: Autoscale does not manage image versions.",
           "references": [
             {
               "title": "Virtual Machine Scale Sets overview",
@@ -2064,7 +2064,7 @@
         {
           "type": "single",
           "domain": "Implement and manage virtual networking",
-          "prompt": "VMs in a virtual network must resolve each other by hostname, and new VMs should register their names automatically. No custom DNS servers are wanted. What should you configure?",
+          "prompt": "VMs in two peered virtual networks must resolve each other by name under the custom domain `corp.contoso.com`, and new VMs should register their names automatically. No custom DNS servers are wanted. What should you configure?",
           "options": [
             "A public DNS zone with an A record created for each VM.",
             "A route table with 168.63.129.16 as the next hop for DNS.",
@@ -2145,7 +2145,7 @@
           "correct": [
             1
           ],
-          "explanation": "**Standard** public IPs and load balancers are **secure by default**: inbound traffic is blocked unless an NSG explicitly allows it.\n\n- **An availability set for the backend VMs, so the probe marks them healthy.**: Availability sets don't influence connectivity.\n- **A Basic SKU public IP address in place of the Standard one on the frontend.**: Basic SKU is not required and is on a retirement path.\n- **A static website configuration on the backend VMs' storage account.**: This is for storage accounts.",
+          "explanation": "**Standard** public IPs and load balancers are **secure by default**: inbound traffic is blocked unless an NSG explicitly allows it.\n\n- **An availability set for the backend VMs, so the probe marks them healthy.**: Availability sets don't influence connectivity.\n- **A Basic SKU public IP address in place of the Standard one on the frontend.**: Basic SKU public IP addresses were retired on 30 September 2025, and a Basic IP can't be used with a Standard load balancer anyway.\n- **A static website configuration on the backend VMs' storage account.**: This is for storage accounts.",
           "references": [
             {
               "title": "What is Azure Load Balancer?",
@@ -2262,7 +2262,7 @@
           "options": [
             "Export the workspace data to a new workspace each quarter.",
             "Turn off the diagnostic settings after the first 90 days.",
-            "Set two years' total retention, 90 days interactive.",
+            "Set two years' total retention, 90 days analytics.",
             "Reduce the daily cap so that less data is stored each day."
           ],
           "correct": [
@@ -2293,11 +2293,11 @@
           "correct": [
             2
           ],
-          "explanation": "A **diagnostic setting** routes logs and metrics to Log Analytics, storage, Event Hubs and other destinations.\n\n- **A budget alert with the workspace as an action.**: Budgets monitor costs.\n- **A resource lock on the Activity Log for a year.**: Locks protect resources and don't route logs.\n- **A data export rule from the storage account.**: Storage accounts don't collect the Activity Log; a diagnostic setting sends it.",
+          "explanation": "A **diagnostic setting** routes logs and metrics to Log Analytics, storage, Event Hubs and other destinations.\n\n- **A budget alert with the workspace as an action.**: Budgets monitor costs.\n- **A resource lock on the Activity Log for a year.**: Locks protect resources and don't route logs.\n- **A data export rule from the storage account.**: Storage accounts don't collect the Activity Log; a diagnostic setting sends it.\n\nTo keep the storage copy for one year, use a lifecycle management rule on the storage account; retention settings in diagnostic settings are deprecated.",
           "references": [
             {
               "title": "Diagnostic settings",
-              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings"
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings"
             },
             {
               "title": "Log Analytics overview",
@@ -2368,7 +2368,7 @@
           "correct": [
             0
           ],
-          "explanation": "`summarize avg(...) by Computer, bin(TimeGenerated, 5m)` groups the readings per computer into five-minute buckets.\n\n- **`Perf | where CounterName == \"% Processor Time\" | summarize count() by Computer, CounterValue, bin(TimeGenerated, 1h)`**: It returns a single count of rows only.\n- **`Perf | where CounterName == \"% Processor Time\" | summarize max(Computer) by CounterValue, bin(TimeGenerated, 5m)`**: It aggregates the wrong columns.\n- **`Perf | where CounterName == \"% Processor Time\" | project Computer, CounterValue, TimeGenerated | take 5`**: It returns five names and no averages.",
+          "explanation": "`summarize avg(...) by Computer, bin(TimeGenerated, 5m)` groups the readings per computer into five-minute buckets.\n\n- **`Perf | where CounterName == \"% Processor Time\" | summarize count() by Computer, CounterValue, bin(TimeGenerated, 1h)`**: It counts rows per computer, counter value and hour; it doesn't average CPU and uses 1-hour bins instead of 5-minute ones.\n- **`Perf | where CounterName == \"% Processor Time\" | summarize max(Computer) by CounterValue, bin(TimeGenerated, 5m)`**: It aggregates the wrong columns.\n- **`Perf | where CounterName == \"% Processor Time\" | project Computer, CounterValue, TimeGenerated | take 5`**: It returns five names and no averages.",
           "references": [
             {
               "title": "Log Analytics overview",
@@ -2410,13 +2410,13 @@
             "Restore only the VM's NSG rules.",
             "Create a new virtual machine.",
             "Restore the VM into a different Microsoft Entra tenant.",
-            "Restore the disks to a storage account and create a VM from them."
+            "Restore the disks and create a VM from them."
           ],
           "correct": [
             2,
             4
           ],
-          "explanation": "The portal can **create a new VM** from the recovery point or **restore disks** that you then use to build or repair a VM.\n\n- **Restore the VM directly into an AWS EC2 instance.**: Restore targets Azure.\n- **Restore only the VM's NSG rules.**: Restores operate on the VM or its disks.\n- **Restore the VM into a different Microsoft Entra tenant.**: Restores stay within the subscription and its tenant.",
+          "explanation": "The portal can **create a new VM** from the recovery point or **restore disks** that you then use to build or repair a VM.\n\n- **Restore the VM directly into an AWS EC2 instance.**: Restore targets Azure.\n- **Restore only the VM's NSG rules.**: Restores operate on the VM or its disks.\n- **Restore the VM into a different Microsoft Entra tenant.**: Restores stay within the protected VM's Microsoft Entra tenant; cross-subscription restore is possible only inside that tenant.",
           "references": [
             {
               "title": "Restore VMs from backup",
