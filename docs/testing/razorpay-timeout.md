@@ -96,5 +96,5 @@ and classrooms are switched off; the live buy buttons (course, Premium, mock tes
 
 The 3 are **not** caused by the ReadTimeouts. Each has a Razorpay order the site created and sent to the browser,
 so order creation worked; the payment was then captured, but neither the browser's verify call nor the webhook
-marked the order PAID. Not looked into further and nobody's enrolment changed: tracker RZ-04 is waiting on the
-owner.
+marked the order PAID. Owner's decision (23 Dec, RZ-04): "Don't do anything": no investigation, enrolment or
+refund.

@@ -142,9 +142,10 @@ function PlansTab({
           <div>
             <h2 className="text-base font-semibold">Legacy plans: monthly subscriptions (Pricing page)</h2>
             <p className="text-sm text-muted">
-              Older auto-renewing plans on <span className="font-mono text-xs">/pricing</span>. Shown only while the Subscriptions
-              switch is on in <Link href="/admin/site-features" className="text-accent underline">Site Features</Link>; switch it off
-              and this section hides again (their data is kept).
+              Older auto-renewing plans. They are no longer sold (the Pricing page shows Premium, single courses and single mock
+              tests); existing subscribers keep theirs. Shown only while the Subscriptions switch is on in{" "}
+              <Link href="/admin/site-features" className="text-accent underline">Site Features</Link>; switch it off and this
+              section hides again (their data is kept).
             </p>
           </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl">

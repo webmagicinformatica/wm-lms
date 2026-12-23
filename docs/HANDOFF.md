@@ -196,8 +196,14 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
   (sidebar and phone bar) and compares the course price against Premium (₹/month, number of included courses from
   `GET /api/premium` `course_count`). "Buy just this course" carries on with the original click; "Get Premium" goes to
   `/premium?from=course-buy-dialog`. Shown only while Premium is on sale and the course is included.
-- **Pricing page.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and 1-year
-  pass only); without auto-pay keys the 30-day pass is the monthly option.
+- **Premium page checkout.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and
+  1-year pass only); without auto-pay keys the 30-day pass is the monthly option.
+- **`/pricing` (SR-01, v58).** No longer the old Trial/Standard subscription page: it shows what's sold, from live data
+  (Premium status, `/api/catalog/courses` lowest price, `/api/mock-tests` lowest on-sale pack), plus a FAQ (FAQPage
+  JSON-LD). Learners on an old Trial/Standard subscription see a note pointing to their profile. It 404s only while
+  the store is closed (`requireStoreOpenOrMember`), not on `subscriptions_enabled`.
+- **Premium price wording (SR-02).** Always `premiumPrice(premium)` from `lib/premium-status.ts`: "₹499/month" while
+  auto-pay is offered, "₹499 / 30 days" otherwise. Don't hard-code "/ 30 days" in upgrade prompts.
 
 ### Premium notifications (P2-23)
 

@@ -144,6 +144,10 @@ any course and start; it appears in **My Learning** with a small **Premium** tag
 lock again (your progress is kept) until you renew, or you can buy a single course to keep it for good. When you buy a
 single course, the site first shows how it compares with Premium; choose **Buy just this course** to carry on.
 
+**Pricing** (footer → Pricing, or `/pricing`) shows every way to pay on one page: Premium (₹499/month on auto-pay,
+cancel anytime, or ₹2,999 for a year), one course (pay once, yours for good), one mock test (₹199, pay once) and
+what's free (readiness checks, sample questions, preview lessons).
+
 Ways to pay on the Premium page:
 
 - **Monthly auto-pay, ₹499/month** (cancel anytime). You approve a mandate once in the Razorpay
