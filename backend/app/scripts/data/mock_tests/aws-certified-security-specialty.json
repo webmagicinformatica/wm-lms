@@ -1516,7 +1516,7 @@
             1,
             2
           ],
-          "explanation": "**AWS Audit Manager** continuously collects evidence from AWS services and maps it to the controls of a framework such as PCI DSS, producing assessment reports. **AWS Artifact** provides AWS's own compliance reports, including the PCI DSS attestation of compliance, for the customer's assessor. Trusted Advisor checks are not mapped to PCI DSS controls. A Well-Architected review is a design review, not an attestation. CloudTrail Lake stores activity logs but does not organize evidence by control.",
+          "explanation": "**AWS Audit Manager** continuously collects evidence from AWS services and maps it to the controls of a framework such as PCI DSS, producing assessment reports. **AWS Artifact** provides AWS's own compliance reports, including the PCI DSS attestation of compliance, for the customer's assessor. Trusted Advisor checks are not mapped to PCI DSS controls. A Well-Architected review is a design review, not an attestation. CloudTrail Lake stores activity logs but does not organize evidence by control.\n\nAWS Audit Manager closed to new customers on 30 Apr 2026 (existing customers keep using it; AWS suggests AWS Config conformance packs for new accounts). The exam guide still lists Audit Manager.",
           "references": [
             {
               "title": "What is AWS Audit Manager?",
@@ -1525,6 +1525,10 @@
             {
               "title": "What is AWS Artifact?",
               "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+            },
+            {
+              "title": "AWS Audit Manager availability change",
+              "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
             }
           ]
         },
