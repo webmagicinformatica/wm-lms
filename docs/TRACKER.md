@@ -378,9 +378,9 @@ the tracker. Not an exam course: no mock-test pack.
 | CB12-03 | done | Write the course with one subagent per section in the generator's formats (notes, English video scripts, labs, quizzes), each item saved through the generator's own checks. wm-content #21 | Content | Claude |
 | CB12-04 | done | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding. Validate 0/0, check 0; every finding fixed (wm-content #21) | Quality | Claude |
 | CB12-05 | done | Import (dry run on the PR, then merge): Coming soon. wm-content #21: 34 lessons new, 13 shared, 22 labs, 10 quizzes, 100 questions | Content | Claude |
-| CB12-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42). Renderer #90 merged (34 jobs), 34 claimed; `core-security.06` links the DevSecOps job: `""` in renderer #92, re-render next | Content | Claude |
-| CB12-07 | todo | Live checks on desktop and iPhone 13, test report `testing/cb12-ai-automation-n8n.md`, CHANGELOG | Quality | Claude |
-| CB12-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB12-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42). Renderer #90 merged (34 jobs), 34 claimed; `core-security.06` links the DevSecOps job: `""` in renderer #92; no re-render needed (all 13 reused videos re-made after the P10-41 cutoff, renderer never draws `course_title`). All 34 videos published (runs 51279729509, 51287397446); `claim_video_lessons` now claims 0 | Content | Claude |
+| CB12-07 | done | Live checks on desktop and iPhone 13, test report `testing/cb12-ai-automation-n8n.md`, CHANGELOG. No horizontal scroll, no console errors; PR #292 | Quality | Claude |
+| CB12-08 | done | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`). Published 23 Dec (run 51298393064), launch announcement sent; PR #292 | Publishing | Claude |
 ## Course build: AWS Certified Security – Specialty (SCS-C03) (owner, 22 Dec)
 
 `aws-certified-security-specialty-exam-prep`, row 3 of `curriculum-resume.md` ("new course"), written in Claude sessions (owner: no API keys) (plan: BLUEPRINT v41). Content lives in `wm-content`; this repo gets
