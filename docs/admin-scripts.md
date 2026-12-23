@@ -32,6 +32,7 @@ A run may take up to 40 minutes; every script is safe to run again.
 | `import_mock_tests` | Imports question banks from `backend/app/scripts/data/mock_tests/` (see docs/mock-tests.md); also possible from Admin → Mock Tests | none |
 | `setup_youtube_links` | Footer YouTube link and subscribe prompts | none |
 | `site_stats` | Prints site statistics | none |
+| `course_learner_counts` | Read-only learner-record counts on courses before a content replace: enrolments by status and source, orders by status, lesson and lab progress, quiz attempts, bookmarks, notes, ratings (rows and distinct learners; no personal data) (CB22) | one or more course slugs |
 | `self_paced_mode` | Self-paced wording and settings | none |
 | `create_ai_blog_posts`, `create_docker_zero_to_pro`, `tidy_footer_links`, `backfill_newsletter_from_enrollments` | One-off content/data scripts | none |
 
