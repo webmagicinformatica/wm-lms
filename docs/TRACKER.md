@@ -253,6 +253,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Google Cloud Generative AI Leader Exam Prep (owner, 23 Dec)
+
+`google-cloud-generative-ai-leader-exam-prep`, row 19 of `curriculum-resume.md` ("existing, content replaced"), wave 5,
+its own session (brief `briefs/cb20.md`; plan BLUEPRINT v54). **Written in the session, no API key** (owner, 22 Dec).
+Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB20-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons (CB2, core-ai); mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB20-01 | done | Exam research: certification page, exam guide and study guide read 23 Dec: 4 sections ~30/35/20/15%, 90 min, 50–60 questions, US$99; 2026 renames (Agent Platform, Agent Studio, Agent Search, Gemini Notebook); transcribed to wm-content `generator/inputs/exam-guides/`, notes in `generator/inputs/research/`. Live course: Coming-soon shell, 0 sections, 0 enrolments; linked to certification `google-cloud-certified-generative-ai-leader`; no mock pack yet | Planning | Claude |
+| CB20-02 | in_progress | Plan (BLUEPRINT v54): 14 sections, 57 lessons (17 reused, 5 new shared `gcp-ai.06–.10`, 35 course-only), 10 browser and document labs, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB20-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts; `tools/ingest_answers.py` | Content | Claude |
+| CB20-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB20-05 | todo | Import (dry run on the PR, then merge): Coming soon; the shell has no learner records, nothing to replace | Content | Claude |
+| CB20-06 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video | Content | Claude |
+| CB20-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
+| CB20-08 | todo | Mock-test pack: two 50-question practice exams by domain weight, written in-session, independent accuracy review, certification facts filled, course linked, `import_mock_tests` | Content | Claude |
+| CB20-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb20-gcp-genai-leader.md`; CHANGELOG | Quality | Claude |
+| CB20-10 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Azure AI Fundamentals (AI-901) Exam Prep (owner, 23 Dec)
 
 `azure-ai-fundamentals-ai-901-exam-prep`, row 17 of `curriculum-resume.md` ("existing, content replaced"), wave 4, its
@@ -361,10 +381,10 @@ mock-test pack.
 | CB10-03 | done | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts, saved through the generator's own checks. All 82 items saved; wm-content PR #30 | Content | Claude |
 | CB10-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. validate 0 errors, `check` 0 problems, unit tests pass; reviewers ran all 20 labs on Vault 2.2.3 in Docker and checked UI names on 2.2.3 and 1.19; about 40 findings fixed (wm-content PR #30) | Quality | Claude |
 | CB10-05 | done | Import (dry run on the PR, then merge): Coming soon. Imported 23 Dec as Coming soon (wm-content #30): 51 new lessons, 9 shared, 20 labs, 11 quizzes, 110 questions | Content | Claude |
-| CB10-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42). Renderer sync merged (renderer #91, 51 jobs); `claim_video_lessons` claimed 51 lessons; `daily` dispatched by hand under the queue rule. P10-41: core-security.04 done by renderer #88, core-security.06 in renderer #92 (CB12). | Content | Claude |
+| CB10-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42). Renderer sync merged (renderer #91, 51 jobs); `claim_video_lessons` claimed 51 lessons; `daily` dispatched by hand under the queue rule. P10-41: core-security.04 done by renderer #88, core-security.06 by renderer #92 (CB12). All 51 rendered and attached by daily run 51297807030 (23 Dec 11:30 UTC); 60/60 lessons have video, every job's `course_title` is `""` (wm-lms #305). | Content | Claude |
 | CB10-07 | done | Mock-test pack Vault Associate (003): two 54-question practice exams, 6 per objective (no published weights), written in the session, independent accuracy review (done: no wrong keys; 1 false fact, 2 ambiguous items, 6 duplicates and 6 weak distractors fixed; all 62 references load), pack copied to `backend/app/scripts/data/mock_tests/`, certification `hashicorp-vault-associate` created, `link_courses`, `import_mock_tests` Imported 23 Dec: Practice Exam 1 and 2, 54 questions each; course linked to `hashicorp-vault-associate` (wm-lms #269). | Content | Claude |
-| CB10-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb10-vault-associate.md`, CHANGELOG | Quality | Claude |
-| CB10-09 | todo | Price by size (60 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB10-08 | done | Live checks on desktop and iPhone 13, test report `testing/cb10-vault-associate.md`, CHANGELOG. Course, free-preview lesson and lab, and a locked lesson: no horizontal scroll, 0 console errors (wm-lms #305). | Quality | Claude |
+| CB10-09 | done | Price by size (60 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`). Dry run 51321763848, `--apply` 51322667511: published at ₹149, 1 launch announcement sent (wm-lms #305). | Publishing | Claude |
 
 ## Course build: AI Automation With n8n (No Code) (owner, 22 Dec)
 
