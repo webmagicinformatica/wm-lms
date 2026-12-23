@@ -19,7 +19,7 @@ checks). The mock pack was assembled offline with the mock stage's own functions
 Curriculum run was started: cost $0.
 
 **PRs:**
-- wm-lms: #241 (plan, BLUEPRINT v45), #264, #268, #271 (tracker), #266 (mock-test pack), and this report.
+- wm-lms: #241 (plan, BLUEPRINT v45), #264, #268, #271 (tracker), #266 (mock-test pack), #295 (this report).
 - wm-content: #28 (course, mock pack and reports).
 - wm-course-renderer: #91 ("Video jobs from wm-content", which carried CB11's 55 new English jobs; merged 04:52 UTC).
 
