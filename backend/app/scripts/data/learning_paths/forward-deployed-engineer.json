@@ -1,0 +1,65 @@
+{
+  "slug": "forward-deployed-engineer",
+  "outcomes": [
+    "Build LLM applications that answer from real documents (RAG), call tools safely and are measured with evaluations",
+    "Package and run AI apps with Docker and Docker Compose, ready to deploy in someone else's environment",
+    "Deploy and run workloads on AWS: accounts and IAM, networking, compute, storage, monitoring and cost",
+    "Design, deploy, secure and troubleshoot AI agents on Google Cloud with the Agent Development Kit",
+    "Prepare for the Google Cloud Professional Agentic Architect certification",
+    "Finish with working projects you can show in interviews: a RAG assistant with evals, a containerised app, an app on AWS and a deployed agent"
+  ],
+  "audience": "Software developers, cloud and DevOps engineers, and data engineers who want to move into Forward Deployed Engineer, AI deployment or applied AI engineering roles.\nStudents and freshers who already write code and want to build the skills these roles ask for.",
+  "prerequisites": "Comfortable writing basic Python: functions, packages and reading error messages.\nBasic command line and Git.\nNew to AI? Start with the optional AI for Beginners course.\nAWS and Google Cloud accounts for the labs. Labs use small resources and include clean-up steps; check each provider's free tier and pricing pages.",
+  "faqs": [
+    {
+      "question": "What does a Forward Deployed Engineer do?",
+      "answer": "A Forward Deployed Engineer works directly with a customer's team to get an AI or software product working on the customer's own data, systems and cloud. They understand the problem, build and integrate the solution, debug it in the customer's environment and show the results. AI companies and cloud providers hire for this role, often under titles such as Forward Deployed Engineer, AI Deployment Engineer or Applied AI Engineer."
+    },
+    {
+      "question": "Do I need to take the courses in order?",
+      "answer": "Mostly, yes. AI for Beginners is optional: skip it if you already use AI tools and write code. AI Builder is the core of the track. Docker and AWS Foundation can be taken in either order. The Google Cloud Agentic Architect course builds on AI Builder and Docker. Working With Customers, the last course, is coming soon."
+    },
+    {
+      "question": "Is this track for beginners?",
+      "answer": "It suits people who already write some code. Most Forward Deployed Engineer job ads ask for a few years of engineering experience, so this track gives you the skills and the projects, and works best alongside real experience or projects of your own. If you are new to AI, start with the optional first course."
+    },
+    {
+      "question": "What will I be able to show employers?",
+      "answer": "AI Builder, Docker: Zero to Pro, AWS Foundation and the Google Cloud Agentic Architect course each build a project you can show: a RAG document assistant with citations and evaluations, a full app containerised and shipped with Docker, an online shop deployed on AWS, and a support-desk agent deployed on Google Cloud with guardrails. They show that you can build, deploy, measure and secure an AI system. Interviews for these roles also look for experience working with customers and integrating with their systems."
+    },
+    {
+      "question": "Does this track include a certification?",
+      "answer": "Every available course gives you a certificate of completion. The Google Cloud Agentic Architect course prepares you for the Google Cloud Professional Agentic Architect exam, and there is a matching mock test under Mock tests. The exam itself is booked and taken with Google."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Optional: new to AI"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Build AI products"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Deploy them anywhere"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Deploy them anywhere"
+    },
+    {
+      "slug": "google-cloud-professional-agentic-architect-exam-prep",
+      "stage": "Deploy them anywhere"
+    },
+    {
+      "slug": "working-with-customers-fde-playbook",
+      "stage": "Work with customers"
+    }
+  ]
+}

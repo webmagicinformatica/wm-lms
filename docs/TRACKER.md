@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 210 | 8 | 13 | 26 |
+| 211 | 10 | 12 | 26 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -60,8 +60,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | What's needed | Where |
 |---|---|---|
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
-| Y-40 | **Decide on the FDE learning path review** (`docs/reviews/2026-12-22-fde-learning-path.md` §7, D1–D6): build the empty "Working With Customers" Playbook course; reorder the path and add Git or Linux; integrations and SQL content; the `/pricing` page still shows the old Standard plan (₹800/month); may Claude fill the path's outcomes, FAQs and certification link and remove "free" from 4 paid courses; show "₹497 separately vs Premium" on the path | Reply in chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
+| Y-44 | **Keep writing the "Working With Customers" Playbook course or stop it?** You said you're not sure it helps the FDE path; another session (CB15) had already started writing it on 23 Dec from the brief. Continue (the path keeps it as the last step, "Work with customers") or stop CB15 and take the course out of the path | Chat |
 | Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
 | Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
@@ -249,8 +249,9 @@ Owner: "review the FDE learning path" (`/learning-paths/forward-deployed-enginee
 |---|---|---|---|---|
 | REV-FDE-01 | done (#257) | Review of the path: role fit vs 25 real FDE job ads, each course (status, counts, videos, sample quality, video course names, price), the path page (desktop + iPhone 13, links, SEO), 12 ranked recommendations and decisions D1–D6. Report `reviews/2026-12-22-fde-learning-path.md` | Review | Claude |
 | REV-FDE-02 | done (#257) | Path page fixes (every path): "N learners in these courses" instead of "students enrolled" (the count is learners of the path's courses), phone price tile "course N" instead of "price", sign-in `next` straight to `/learning-paths/<slug>` | Frontend | Claude |
-| REV-FDE-03 | blocked | Owner decisions D1–D6 from the review (Y-40): build the Playbook course, path order and courses, integrations/SQL content, `/pricing` still shows the old Standard ₹800 plan, permission to fill the path's admin fields and remove "free" wording from 4 paid courses, path price story | Decision | You |
-| REV-FDE-04 | todo | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` default (16+ places in lessons and labs) → current Flash model; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
+| REV-FDE-03 | done | Owner decisions (23 Dec, in chat): **yes** to filling the path page (outcomes, audience, prerequisites, FAQs), changing the course order, fixing the GCP course's lab guides before they are recorded, and removing "free" from paid courses (already done by FP-02, #290/#293). /pricing was already fixed by SR-01 (#260). **The Playbook course (D1): the owner does not see how it helps the path** ("not sure by doing this playbook thing how will it help"); CB15 had already started writing it from the 23 Dec brief, so whether to continue or stop CB15 is asked again (Y-44). D3 and D6 not answered | Decision | You |
+| REV-FDE-04 | in_progress | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` (retired 20 Oct 2026) → `gemini-3.8-flash`, which is offered only at `global`/`us`/`eu`, so model calls move to `global` while Cloud Run, BigQuery and Model Armor stay in `us-central1`; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
+| REV-FDE-05 | in_progress | Path page filled and reordered: admin script `update_learning_path` (data file `scripts/data/learning_paths/forward-deployed-engineer.json`: outcomes, audience, prerequisites, 6 FAQs, course order with stage labels: Optional: new to AI → Build AI products → Deploy them anywhere (Docker, AWS, GCP Agentic Architect) → Work with customers (Playbook)); dry run then `--apply` through "Run a course setup script" | Content + backend | Claude |
 
 ## Video player: next lesson in full screen (owner, 22 Dec)
 

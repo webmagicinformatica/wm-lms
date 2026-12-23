@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Forward Deployed Engineer path page, REV-FDE-05, PR #PR)
+
+- The **Forward Deployed Engineer** path page now says what you'll be able to do, who it's for and what you need
+  before you start, and answers six questions (what an FDE does, course order, is it for beginners, what you can
+  show employers, certification, Premium).
+- The courses are grouped in a clearer order: **Optional: new to AI** (AI for Beginners) → **Build AI products**
+  (AI Builder) → **Deploy them anywhere** (Docker, AWS Foundation, Google Cloud Agentic Architect) → **Work with
+  customers** (coming soon).
+- New admin script `update_learning_path` sets a path's page text and order from a file (dry run first).
+
 ## 23 Dec 2026 (Pricing page and Premium wording, SR-01..02, PR #260)
 
 - **The Pricing page now shows what we actually sell**: Premium (₹499/month or ₹2,999/year), one course (pay once),
