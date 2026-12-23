@@ -306,10 +306,10 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB31-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
 | CB31-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding. Done in wm-content #76: 4 lab blockers and about 20 smaller findings fixed; check 0, validate 0/0, tests OK | Quality | Claude |
 | CB31-05 | done | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 173. wm-content #76 merged; replace removed the 32 old lessons with a Blob backup first; 45 lessons, 10 quizzes, 18 labs; enrolments 173 (172 manual, 1 free) | Content | Claude |
-| CB31-06 | in_progress | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
-| CB31-07 | in_progress | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
-| CB31-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb31-k8s-zero-to-pro.md`, CHANGELOG | Quality | Claude |
-| CB31-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB31-06 | done | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""`. Renderer #117 (38 jobs, all `course_title: ""`), 38 claimed, `daily` runs; videos 45/45 | Content | Claude |
+| CB31-07 | done | Cover image (render.js, tool icons) and `set_course_images`. #371; set on the site by `set_course_images` | Content | Claude |
+| CB31-08 | done | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb31-k8s-zero-to-pro.md`, CHANGELOG. Report `docs/testing/cb31-k8s-zero-to-pro.md`, CHANGELOG, this PR | Quality | Claude |
+| CB31-09 | done | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`). Published at ₹129 on 23 Dec (run 51463575626) | Publishing | Claude |
 
 ## Course build: CKS: Certified Kubernetes Security Specialist Exam Prep (owner, 23 Dec)
 

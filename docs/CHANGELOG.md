@@ -2,6 +2,28 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Kubernetes: Zero to Pro, CB31, wm-content #76, #371)
+
+- **Kubernetes: Zero to Pro** is rebuilt and published at ₹129: a hands-on path from containers to production on
+  current Kubernetes (v1.38). It has 10 sections, 45 video lessons (about 3.5 hours), 18 labs and 10 quizzes.
+- **Labs:** they build one app, step by step, on your own three-node kind cluster in a GitHub Codespace. They cover:
+  - Pods, probes and resources;
+  - rollouts and rollbacks;
+  - Services, DNS, Gateway API and NetworkPolicies;
+  - ConfigMaps, Secrets and Postgres storage;
+  - scheduling, autoscaling and drains;
+  - RBAC and the restricted Pod Security level;
+  - Helm, Kustomize and GitOps;
+  - a troubleshooting drill;
+  - a production capstone.
+- **Current to December 2026:**
+  - **Kubernetes:** native sidecars, in-place resize, kuberc, nftables kube-proxy.
+  - **Networking:** Gateway API v1.6 with Envoy Gateway, and what replaced Ingress NGINX.
+  - **Tools:** Helm 4 with OCI charts.
+- **Existing learners:** everyone already enrolled (173 learners) keeps access. The old lessons were replaced after a
+  backup.
+- **For other courses:** 36 new shared Kubernetes lessons (`k8s-core.*`, `core-containers.*`) are ready for the CKA,
+  CKAD, KCNA and CKS courses to reuse.
 ## 23 Dec 2026 (CKS: Certified Kubernetes Security Specialist Exam Prep, CB35, wm-content #69, #77, #365)
 
 - New course **CKS: Certified Kubernetes Security Specialist Exam Prep**, ₹149. It has 11 sections and 51 video
