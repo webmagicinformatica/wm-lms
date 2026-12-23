@@ -1075,9 +1075,9 @@ CB3 (AIF-C01, a foundational AI exam, v32) and CB18 (in-session writing, v52).
     Gemini Notebook and Google AI Studio with a personal Google account, one look-around lab in a Google Cloud trial
     project (budget alert, Model Garden, Agent Studio, clean-up), and three document labs that build one gen AI
     business case (data readiness, business case, responsible AI and security risk register).
-  - **14 sections, 57 lessons:** 17 reused (core-exam, core-ai, core-ai-risk.01/.02, gcp-ai.01/.02 from CB2), 5 new
+  - **14 sections, 59 lessons** (built; the plan said 57): 17 reused (core-exam, core-ai, core-ai-risk.01/.02, gcp-ai.01/.02 from CB2), 5 new
     shared Google lessons `gcp-ai.06–.10` (Google's foundation models, Agent Platform, pre-built AI APIs, SAIF,
-    AI-optimised infrastructure) written course-neutral for later Google courses, 35 course-only lessons. 10 labs,
+    AI-optimised infrastructure) written course-neutral for later Google courses, 37 course-only lessons. 10 labs,
     14 quizzes.
   - **Mock tests:** a new pack (2 × 50, 15/17/10/8 by the domain weights) on the existing certification slug
     `google-cloud-certified-generative-ai-leader` (fills its empty exam facts), course linked; written in-session,
