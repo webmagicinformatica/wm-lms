@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (HashiCorp Vault Associate Exam Prep, CB10, wm-content #30)
+
+- New course **HashiCorp Vault Associate Exam Prep**, ₹149 or with Premium: 11 sections and 60 video lessons
+  (4 h 33 min) following the nine objectives of the Vault Associate (003) exam: Vault architecture, seal and unseal,
+  auth methods and identity, policies, tokens and leases, KV and dynamic secrets, encryption as a service with
+  transit, deployment and replication, Vault Agent and the Vault Secrets Operator, and exam strategy.
+- 20 hands-on labs on your own computer at no cost (a Vault dev server in Docker or a free GitHub Codespace), and
+  11 section quizzes (110 questions). The first lesson and the first lab are free previews.
+- Two 54-question practice exams for the certification, linked from the certification page.
+
 ## 23 Dec 2026 (Linux Foundation Certified System Administrator (LFCS) Exam Prep, CB4, wm-content #27)
 
 - New course **Linux Foundation Certified System Administrator (LFCS) Exam Prep**, ₹149 or with Premium: 12 sections
