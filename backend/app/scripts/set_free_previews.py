@@ -17,32 +17,10 @@ import sys
 from sqlalchemy import select
 
 from app.database import AsyncSessionLocal
-from app.models.course import Course, CourseStatus, Section, SectionLesson
-from app.models.lab import CourseLabAttachment
-from app.services.free_previews import ensure_free_previews, preview_load_options
+from app.models.course import Course, CourseStatus
+from app.services.free_previews import ensure_free_previews, preview_load_options, shared_with
 
 STATUSES = (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
-
-
-async def _also_in(db, course: Course, lesson, lab) -> list[str]:
-    """Other courses that use the same lesson or lab row (the flag applies there too)."""
-    notes = []
-    if lesson is not None:
-        rows = (await db.execute(
-            select(Course.slug).join(Section, Section.course_id == Course.id)
-            .join(SectionLesson, SectionLesson.section_id == Section.id)
-            .where(SectionLesson.lesson_id == lesson.id, Course.id != course.id).distinct()
-        )).scalars().all()
-        if rows:
-            notes.append(f"lesson 1 is shared with: {', '.join(sorted(rows))}")
-    if lab is not None:
-        rows = (await db.execute(
-            select(Course.slug).join(CourseLabAttachment, CourseLabAttachment.course_id == Course.id)
-            .where(CourseLabAttachment.lab_id == lab.id, Course.id != course.id).distinct()
-        )).scalars().all()
-        if rows:
-            notes.append(f"lab 1 is shared with: {', '.join(sorted(rows))}")
-    return notes
 
 
 async def run(slugs: list[str], apply: bool) -> int:
@@ -73,7 +51,7 @@ async def run(slugs: list[str], apply: bool) -> int:
                 print("  no change")
             for other in plan.other_previews:
                 print(f"  also a preview (left as it is): {other}")
-            for note in await _also_in(db, course, plan.lesson, plan.lab):
+            for note in await shared_with(db, course, plan.lesson, plan.lab):
                 print(f"  note: {note}")
 
         if apply:

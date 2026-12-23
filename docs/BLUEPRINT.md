@@ -878,7 +878,7 @@ Owner, 23 Dec: free previews for "all courses", and the three older AI courses s
 - **Improved before building: Coming soon stays closed.** The course page already hides previews of a Coming-soon
   course, but the lesson and lab content routes only checked the flag, so a preview in a Coming-soon course would
   have opened to anyone with its id. Now the preview carve-out applies only when a **Published** course links the
-  lesson or lab; everything else still needs login and access.
+  lesson, lab or quiz (a quiz in no course stays open); everything else still needs login and access.
 - **"Free" wording:** a `remove_free_wording` admin script for the three AI courses (slugs as arguments; dry run;
   prints table, field, old and new). It removes claims that the course is free ("a free, hands-on course", "Free
   Course Intro", "free on YouTube"), in title, description, page lists, SEO fields and section, lesson, lab and

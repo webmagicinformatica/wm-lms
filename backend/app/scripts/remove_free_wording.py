@@ -32,19 +32,38 @@ from app.models.notifications import NotificationSettings
 
 DEFAULT_SLUGS = ["ai-for-beginners", "ai-at-work-prompting-for-professionals", "ai-builder"]
 
-# (pattern, replacement). Each removes a claim that the course (or its lessons) is free, and nothing else.
-RULES: list[tuple[re.Pattern, str]] = [
+def _article(article: str, word: str) -> str:
+    """'a' or 'an' (keeping the capital) for the word that now follows it; 'the' stays."""
+    if article.lower() == "the":
+        return article
+    an = word[:1].lower() in "aeiou"
+    return ("An" if an else "A") if article[0].isupper() else ("an" if an else "a")
+
+
+def _drop_free(m: re.Match) -> str:
+    """'A free, hands-on course' -> 'A hands-on course'; 'a free AI course' -> 'an AI course'."""
+    return f"{_article(m.group(1), m.group(2))} {m.group(2)} {m.group(3)}"
+
+
+def _cap(m: re.Match) -> str:
+    """'Free lessons' at the start keeps a capital: 'Our free course' -> 'Our course'."""
+    return m.group(1) + " " + m.group(2)
+
+
+# (pattern, replacement). Each removes a claim that THIS course (or its lessons) is free, and nothing else: generic
+# "a free course" could be someone else's (a free course on Coursera), so it is only printed as kept, for a person to
+# check in the dry run.
+RULES: list[tuple[re.Pattern, object]] = [
     # "100% free course" -> "course"
     (re.compile(r"\b100% [Ff]ree (?=[Cc]ourse)"), ""),
-    # "A free, hands-on course" / "is a free, practical course" / "is the free intermediate course"
-    (re.compile(r"\b([Aa]|[Tt]he) free, ([\w-]+) (course|study course|prep course)\b"), r"\1 \2 \3"),
-    (re.compile(r"\b([Aa]|[Tt]he) free ([\w-]+) (course|study course|prep course)\b"), r"\1 \2 \3"),
-    # "Free Course Intro", "free course", "free video course", "free lessons", "free AI course", "Free AI Course"
-    (re.compile(r"\b[Ff]ree (Course|course|Courses|courses|Lesson|lesson|Lessons|lessons)\b"), r"\1"),
-    (re.compile(r"\b[Ff]ree (AI|Video|video|Hands-On|hands-on|online|Online) (Course|course|Courses|courses)\b"),
-     r"\1 \2"),
-    # "free on YouTube" / "watch it free"
-    (re.compile(r",? (?:completely |totally )?free on YouTube\b"), ""),
+    # "A free, hands-on course" / "is a free, practical course" / "is the free intermediate course" (WebMagic's own
+    # descriptions: the course names itself just before)
+    (re.compile(r"\b([Aa]n?|[Tt]he) free,? ([\w-]+) (course|study course|prep course)\b(?= (?:by WebMagic|that|on|for))"),
+     _drop_free),
+    # "this free course", "our free lessons"
+    (re.compile(r"\b([Tt]his|[Oo]ur) free (course|lessons|video course|videos)\b"), _cap),
+    # the first lesson's title "…: Free Course Intro"
+    (re.compile(r"\bFree Course Intro\b"), "Course Intro"),
     # The practice-files link in Prompting's lessons ends "(free)." after the course name: not needed.
     (re.compile(r"(prompting-for-professionals</a>) \(free\)"), r"\1"),
 ]

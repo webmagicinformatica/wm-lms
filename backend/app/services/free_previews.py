@@ -3,7 +3,7 @@
 Lesson 1 and lab 1 of a course are free previews: anyone, logged out included, can open them once the course is
 Published. "Lesson 1" is the first lesson in course order (sections by order, then lessons by order); "lab 1" is the
 first lab attached to the course (its section's order, then its own order; labs not in a section come last). A
-course with no lab gets only the lesson.
+course with no lab gets only the lesson. Equal `order` values are broken by id (imports never write ties).
 
 The flag lives on the shared lesson/lab row, so a first lesson that another course also uses is a preview there too
 (it is free in one course already). The rule only ever turns flags on: previews set by hand stay.
@@ -76,6 +76,27 @@ def ensure_free_previews(course: Course) -> PreviewPlan:
         if attachment.lab.is_preview and attachment.lab is not plan.lab:
             plan.other_previews.append(f"lab {attachment.lab.title!r}")
     return plan
+
+
+async def shared_with(db, course: Course, lesson, lab) -> list[str]:
+    """Other courses that use the same lesson or lab row (the flag applies there too)."""
+    notes = []
+    if lesson is not None:
+        rows = (await db.execute(
+            select(Course.slug).join(Section, Section.course_id == Course.id)
+            .join(SectionLesson, SectionLesson.section_id == Section.id)
+            .where(SectionLesson.lesson_id == lesson.id, Course.id != course.id).distinct()
+        )).scalars().all()
+        if rows:
+            notes.append(f"lesson 1 is shared with: {', '.join(sorted(rows))}")
+    if lab is not None:
+        rows = (await db.execute(
+            select(Course.slug).join(CourseLabAttachment, CourseLabAttachment.course_id == Course.id)
+            .where(CourseLabAttachment.lab_id == lab.id, Course.id != course.id).distinct()
+        )).scalars().all()
+        if rows:
+            notes.append(f"lab 1 is shared with: {', '.join(sorted(rows))}")
+    return notes
 
 
 async def ensure_free_previews_for(db, course_id) -> PreviewPlan | None:

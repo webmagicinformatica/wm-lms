@@ -697,7 +697,8 @@ skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain
   `set_free_previews` admin script (all Published and Coming-soon courses, or named slugs).
 - Access (`core/access.py`): the preview carve-out in `authorize_lesson_access` / `authorize_lab_access` applies only
   when a **Published** course links the lesson or lab, so Coming-soon previews stay closed even by id (the catalog
-  detail already hid them). Quizzes' preview flag is unchanged.
+  detail already hid them). Preview quizzes (`catalog._authorize_quiz_access`) follow the same rule, except a quiz in no
+  course at all, which stays open. Importer runs log a note when the preview row is shared with other courses.
 - The flag is on the shared row: a shared lesson that is lesson 1 somewhere is a preview in every course using it.
 - Paid-course wording: `remove_free_wording` (dry run; `--site` for the welcome and launch emails and the
   new-course push) removes claims that a course is free. The email footer, the push default, the push opt-in,

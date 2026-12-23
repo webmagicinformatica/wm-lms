@@ -144,9 +144,36 @@ def test_rule_script_access_and_publish(monkeypatch):
                     assert r.status_code == 401
                     page = (await client.get(f"/api/catalog/courses/{soon.slug}")).json()
                     assert not any(les["is_preview"] for s in page["sections"] for les in s["lessons"])
+                    # an admin still opens a Coming-soon preview (course access, not the preview carve-out)
+                    from app.core.security import create_token
+                    auth = {"Authorization": f"Bearer {create_token(admin.id, 'ADMIN', 'access', has_phone=True)}"}
+                    r = await client.get(f"/api/lessons/{l_soon['s1-0']}/content?course_id={soon.id}", headers=auth)
+                    assert r.status_code == 200
                     page = (await client.get(f"/api/catalog/courses/{live.slug}")).json()
                     first = sorted(page["sections"], key=lambda s: s["order"])[0]
                     assert first["lessons"][0]["is_preview"]
+
+                # a lesson row shared by the Coming-soon course and a Published one opens (it is open in the
+                # Published course anyway); a preview quiz only in the Coming-soon course stays closed
+                from app.models.course import Quiz, Section, SectionLesson, SectionQuiz
+                sec = await db.scalar(select(Section).where(Section.course_id == live.id, Section.order == 1))
+                db.add(SectionLesson(section_id=sec.id, lesson_id=l_soon["s2-0"], order=9))
+                (await db.get(Lesson, l_soon["s2-0"])).is_preview = True
+                soon_sec = await db.scalar(select(Section).where(Section.course_id == soon.id, Section.order == 0))
+                quiz = Quiz(instructor_id=admin.id, title="Soon quiz", is_preview=True)
+                db.add(quiz)
+                await db.flush()
+                db.add(SectionQuiz(section_id=soon_sec.id, quiz_id=quiz.id, order=9))
+                quiz_id = quiz.id
+                await db.commit()
+                async with _client() as client:
+                    r = await client.get(f"/api/lessons/{l_soon['s2-0']}/content?course_id={soon.id}")
+                    assert r.status_code == 200
+                    r = await client.get(f"/api/quizzes/{quiz_id}/content?course_id={soon.id}")
+                    assert r.status_code == 401
+                await db.execute(SectionQuiz.__table__.delete().where(SectionQuiz.quiz_id == quiz_id))
+                await db.execute(Quiz.__table__.delete().where(Quiz.id == quiz_id))
+                await db.commit()
 
                 # publishing by script sets the previews of a course that has none yet
                 soon2, l_soon2, b_soon2 = await _course(db, admin.id, f"fp-soon2-{tag}", CourseStatus.COMING_SOON)
@@ -193,6 +220,12 @@ def test_importer_sets_previews(blob):
                     .where(Course.slug == slug).order_by(Section.order, SectionLesson.order)
                 )).all()
                 assert rows[0][0] is True and not any(r[0] for r in rows[1:])
+                from app.models.lab import CourseLabAttachment, Lab
+                labs = (await db.scalars(
+                    select(Lab.is_preview).join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
+                    .join(Course, Course.id == CourseLabAttachment.course_id).where(Course.slug == slug)
+                )).all()
+                assert labs == [True]
                 result = await imp.import_outline(slug, bundle=_bundle(slug))  # re-import: nothing new
                 assert result["stats"].get("free previews set", 0) == 0
             finally:
@@ -205,13 +238,17 @@ def test_remove_free_wording():
     from app.scripts.remove_free_wording import rewrite
 
     assert rewrite("<p>A free, hands-on course that takes you") == "<p>A hands-on course that takes you"
-    assert rewrite("<strong>AI Builder</strong> is the free intermediate course by") == \
-        "<strong>AI Builder</strong> is the intermediate course by"
+    assert rewrite("<strong>AI Builder</strong> is the free intermediate course by WebMagic") == \
+        "<strong>AI Builder</strong> is the intermediate course by WebMagic"
     assert rewrite("No Coding Needed: Free Course Intro") == "No Coding Needed: Course Intro"
     assert rewrite('prompting-for-professionals</a> (free).</em>') == 'prompting-for-professionals</a>.</em>'
+    assert rewrite("A free AI course for everyone") == "An AI course for everyone"  # article follows the next word
+    assert rewrite("This free course teaches") == "This course teaches"
     for kept in ("A Google account (for Colab and a free Gemini API key)", "Works with the free tiers of ChatGPT",
                  "Lab: Build a RAG Knowledge Base from Messy PDFs (Free, Local Embeddings), Part 1",
-                 "Lab: Set Up GitHub Codespaces: A Free Coding Workspace in Your Browser"):
+                 "Lab: Set Up GitHub Codespaces: A Free Coding Workspace in Your Browser",
+                 "Andrew Ng has a free course on Coursera", "The videos are free on YouTube.",
+                 "Free lessons every week."):
         assert rewrite(kept) == kept
 
     async def go():
@@ -229,7 +266,7 @@ def test_remove_free_wording():
                 les.title = "Welcome: Free Course Intro"
                 row = await db.get(Course, course.id)
                 row.prerequisites = ["A free ChatGPT account"]
-                row.highlights = ["A free course with labs"]
+                row.highlights = ["A free, hands-on course for beginners"]
                 await db.commit()
 
                 report = await script.run([course.slug], site=False, apply=False)
@@ -244,11 +281,21 @@ def test_remove_free_wording():
                 db.expire_all()
                 c = await db.get(Course, course.id)
                 assert c.description == "<p>A practical course on AI.</p>"
-                assert c.highlights == ["A course with labs"] and c.prerequisites == ["A free ChatGPT account"]
+                assert c.highlights == ["A hands-on course for beginners"] and c.prerequisites == ["A free ChatGPT account"]
                 assert c.price == Decimal("99")
                 assert (await db.get(Lesson, lessons["s1-0"])).title == "Welcome: Course Intro"
                 assert (await script.run([course.slug], site=False, apply=True)).changes == 0
             finally:
                 await _cleanup(db, admin)
+
+    run(go)
+
+
+def test_site_copy_dry_run():
+    async def go():
+        from app.scripts import remove_free_wording as script
+
+        report = await script.run([], site=True, apply=False)  # dry run on the seeded email templates
+        assert report.changes >= 2  # the welcome and launch email bodies
 
     run(go)
