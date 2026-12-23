@@ -19,11 +19,11 @@
     },
     {
       "name": "Describe Azure architecture and services",
-      "weight": 37
+      "weight": 38
     },
     {
       "name": "Describe Azure management and governance",
-      "weight": 35
+      "weight": 34
     }
   ],
   "exams": [
@@ -130,7 +130,7 @@
           "correct": [
             0
           ],
-          "explanation": "A **private cloud** is dedicated to one organisation. Shared provider-owned resources describe the public cloud, and the final option describes software as a service rather than a deployment model.",
+          "explanation": "A **private cloud** is dedicated to one organisation. Shared provider-owned resources describe the public cloud; a provider-owned application that users only sign in to is software as a service; and using two or more public providers is multicloud.",
           "references": [
             {
               "title": "Describe cloud computing (Microsoft Learn)",
@@ -1458,14 +1458,14 @@
           "prompt": "Which tool can an administrator use to quickly move gigabytes of files between a local disk and Azure Storage by using command-line commands?",
           "options": [
             "Azure Arc.",
-            "Azure Data Box Heavy.",
+            "Azure Data Box.",
             "Azure Advisor.",
             "AzCopy."
           ],
           "correct": [
             3
           ],
-          "explanation": "**AzCopy** is a command-line utility for copying data to and from Blob and File storage. Data Box Heavy is a physical appliance for very large offline transfers; Advisor and Arc do not copy data.",
+          "explanation": "**AzCopy** is a command-line utility for copying data to and from Blob and File storage. **Azure Data Box** is a physical appliance for large offline transfers, not a command-line copy tool; Advisor and Arc do not copy data.",
           "references": [
             {
               "title": "Get started with AzCopy",
@@ -1486,7 +1486,7 @@
           "correct": [
             1
           ],
-          "explanation": "**Azure Data Box** is an offline transfer appliance for large data sets. File Sync keeps file shares synchronised, Storage Explorer is a GUI client, and AzCopy over a slow link would take too long.",
+          "explanation": "**Azure Data Box** is an offline transfer appliance for large data sets (for example Data Box 120 or Data Box 525). File Sync keeps file shares synchronised, Storage Explorer is a GUI client, and AzCopy over a slow link would take too long.",
           "references": [
             {
               "title": "Azure Data Box overview",
