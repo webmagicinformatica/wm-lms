@@ -1,0 +1,2003 @@
+{
+  "certification_slug": "linux-foundation-lfcs",
+  "exam_code": "LFCS",
+  "duration_minutes": 120,
+  "pass_percent": 67,
+  "certification": {
+    "title": "Linux Foundation Certified System Administrator (LFCS)",
+    "description": "Shows that you can run Linux systems in production from the command line: deploy and operate services, software, containers and virtual machines, configure networking, storage, users and groups, and troubleshoot them. A hands-on, distribution-independent exam from The Linux Foundation.",
+    "official_url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
+    "exam_duration": "2 hours",
+    "exam_questions": "17 to 20 performance-based tasks on the Linux command line",
+    "exam_fee": "USD 445, one retake included",
+    "exam_delivery": "Online, remotely proctored (PSI)"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "lfcs-exam-prep"
+  ],
+  "domains": [
+    {
+      "name": "Operations Deployment",
+      "weight": 25
+    },
+    {
+      "name": "Networking",
+      "weight": 25
+    },
+    {
+      "name": "Storage",
+      "weight": 20
+    },
+    {
+      "name": "Essential Commands",
+      "weight": 20
+    },
+    {
+      "name": "Users and Groups",
+      "weight": 10
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "On host `node2`, `/etc/auto.master` contains `/shares  /etc/auto.shares`. A task asks you to make autofs mount the NFS export `nfs.example.com:/export/projects` read-write at `/shares/projects` when it is first accessed. Which line in `/etc/auto.shares` does that?",
+          "options": [
+            "`/shares/projects  -fstype=nfs,rw  nfs.example.com:/export/projects`",
+            "`projects  nfs.example.com:/export/projects  -fstype=nfs,rw`",
+            "`projects  -fstype=nfs,rw  nfs.example.com:/export/projects`",
+            "`nfs.example.com:/export/projects  -fstype=nfs,rw  projects`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "In an indirect map each line is key, options (starting with `-`), then location, and the key is the subdirectory created under the master map's mount point (`/shares`). After `systemctl restart autofs`, `ls /shares/projects` triggers the mount.\n\n- A full path as the key belongs in a direct map (listed as `/-` in the master map), not an indirect one.\n- The options must come before the location.\n- The third line swaps the key and the location.",
+          "references": [
+            {
+              "title": "autofs(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/autofs.5.html"
+            },
+            {
+              "title": "auto.master(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/auto.master.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On a RHEL 9 host, NetworkManager manages interface `eth1` through the connection profile `eth1`. A task asks you to give it the static address `192.0.2.10/24`, gateway `192.0.2.1` and DNS server `192.0.2.53`, now and after reboots. Which commands do that?",
+          "options": [
+            "```\nnmcli connection modify eth1 ipv4.method auto ipv4.dns 192.0.2.53\nnmcli connection up eth1\n```",
+            "```\nnmcli connection modify eth1 ipv4.method manual ipv4.addresses 192.0.2.10/24 ipv4.gateway 192.0.2.1 ipv4.dns 192.0.2.53\nnmcli connection up eth1\n```",
+            "```\nip addr add 192.0.2.10/24 dev eth1\nip route add default via 192.0.2.1\necho \"nameserver 192.0.2.53\" > /etc/resolv.conf\n```",
+            "```\nnmcli device modify eth1 ipv4.method manual ipv4.addresses 192.0.2.10/24 ipv4.gateway 192.0.2.1 ipv4.dns 192.0.2.53\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`nmcli connection modify` saves the settings in the connection profile, so they survive reboots, and `nmcli connection up` activates the changed profile now. `ipv4.method manual` turns off DHCP for IPv4.\n\n- `ip addr` and `ip route` change only the running kernel, and NetworkManager rewrites `/etc/resolv.conf`; all of it is lost at the next reboot or reconnect.\n- `nmcli device modify` changes the active device only, not the saved profile.\n- `ipv4.method auto` uses DHCP, so the host gets no static address.",
+          "references": [
+            {
+              "title": "RHEL 9: Configuring and managing networking",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_networking/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "A task on host `node2` asks you to mount the NFS export `/export/projects` from `nfs.example.com` at `/mnt/projects` at every boot. Which `/etc/fstab` line does that?",
+          "options": [
+            "`//nfs.example.com/export/projects  /mnt/projects  nfs  defaults,_netdev  0 0`",
+            "`/mnt/projects  nfs.example.com:/export/projects  nfs  defaults,_netdev  0 0`",
+            "`nfs.example.com:/export/projects  /mnt/projects  nfs  defaults,_netdev  0 0`",
+            "`nfs.example.com/export/projects  /mnt/projects  nfs  defaults,_netdev  0 0`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An NFS source is written `server:/path`, followed by the local mount point and the type `nfs`. `_netdev` marks it as needing the network. The NFS client package (`nfs-utils` on RHEL, `nfs-common` on Ubuntu) must be installed; `mount -a` and `findmnt /mnt/projects` test it.\n\n- `//server/share` is the syntax for SMB/CIFS shares.\n- The third line has the source and the mount point swapped.\n- Without the colon, `mount` cannot tell the server name from the path.",
+          "references": [
+            {
+              "title": "nfs(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/nfs.5.html"
+            },
+            {
+              "title": "fstab(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "On host `node3`, the XFS filesystem mounted at `/app` sits on the logical volume `/dev/vg_data/lv_app`, and the volume group has 20 GiB free. A task asks you to grow the filesystem by 5 GiB while it stays mounted. Which command or commands do that?",
+          "options": [
+            "`lvextend -L +5G /dev/vg_data/lv_app`, then `resize2fs /dev/vg_data/lv_app`",
+            "`lvextend -L 5G /dev/vg_data/lv_app`",
+            "`lvextend -r -L +5G /dev/vg_data/lv_app`",
+            "`xfs_growfs /app`, then `lvextend -L +5G /dev/vg_data/lv_app`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`-L +5G` adds 5 GiB to the logical volume, and `-r` (`--resizefs`) then grows the filesystem on it; for XFS that runs `xfs_growfs`, which works while mounted. Running `lvextend -L +5G` followed by `xfs_growfs /app` is equivalent.\n\n- `resize2fs` is for ext2/3/4 and cannot grow XFS.\n- `-L 5G` without `+` sets the total size to 5 GiB instead of adding to it, and nothing grows the filesystem.\n- `xfs_growfs` before `lvextend` finds no new space; the order is volume first, filesystem second.",
+          "references": [
+            {
+              "title": "lvextend(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/lvextend.8.html"
+            },
+            {
+              "title": "xfs_growfs(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/xfs_growfs.8.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "On host `app2`, which has 4 CPUs, `uptime` shows `load average: 7.85, 7.60, 6.90`. Which reading is correct?",
+          "options": [
+            "Load has been above the 4 CPUs for a while and is rising, so tasks are waiting for CPU or disk I/O.",
+            "Load is falling, because the first value is the 15-minute average and the last the 1-minute one.",
+            "The CPUs are 785% busy, because each value is a percentage of one CPU over the last minute.",
+            "The host is idle, because only processes blocked on disk I/O count towards the load average."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The three values are the 1-, 5- and 15-minute load averages: the average number of tasks that are runnable or in uninterruptible sleep (usually waiting for disk I/O). Values well above the CPU count, growing from 6.90 to 7.85, mean work is queuing. `top` or `ps -eo stat,pid,cmd` shows whether it is CPU-bound (`R`) or waiting on I/O (`D`).\n\n- Load averages are counts of tasks, not percentages.\n- The order is 1, 5, then 15 minutes, so the load is rising.\n- Runnable tasks count as well as tasks blocked on I/O.",
+          "references": [
+            {
+              "title": "proc_loadavg(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+            },
+            {
+              "title": "uptime(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/uptime.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "A task on host `node2` asks for a RAM-backed filesystem at `/scratch`, limited to 512 MiB and mounted at every boot. Which `/etc/fstab` line does that?",
+          "options": [
+            "`tmpfs  /scratch  tmpfs  size=512  0 0`",
+            "`tmpfs  /scratch  tmpfs  size=512M  0 0`",
+            "`tmpfs  /scratch  ramfs  size=512M  0 0`",
+            "`/scratch  tmpfs  tmpfs  size=512M  0 0`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`tmpfs` keeps files in memory (and swap), and its `size=` option caps how much it can hold; `512M` means 512 MiB. The fields are source, mount point, type, options, dump and fsck order. `findmnt /scratch` shows it after `mount -a` or a reboot.\n\n- `ramfs` has no size limit and ignores `size=`, so it could use all memory.\n- In the third line the mount point is in the first field, where the source belongs.\n- Without a unit, `size=512` means 512 bytes (rounded up to one page), not 512 MiB.",
+          "references": [
+            {
+              "title": "tmpfs(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/tmpfs.5.html"
+            },
+            {
+              "title": "fstab(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "A task on host `node1` asks you to set the kernel parameter `vm.swappiness` to `10`. The value must be active now and must still apply after a reboot. Which approach meets the task?",
+          "options": [
+            "Run `sysctl -w vm.swappiness=10`, then confirm the value with `sysctl vm.swappiness`.",
+            "Create `/etc/sysctl.d/90-swappiness` containing `vm.swappiness = 10`, then run `sysctl --system`.",
+            "Run `echo 10 > /proc/sys/vm/swappiness` and add the same command to root's `~/.bashrc`.",
+            "Create `/etc/sysctl.d/90-swappiness.conf` containing `vm.swappiness = 10`, then run `sysctl --system`."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Files in `/etc/sysctl.d/` are applied at every boot by `systemd-sysctl.service`, and `sysctl --system` loads them now, so the setting is both active and persistent. Only files whose names end in `.conf` are read.\n\n- `sysctl -w` and writing to `/proc/sys` change the running kernel only; the value is lost at the next reboot.\n- Root's `~/.bashrc` runs only when root opens an interactive shell, not at boot.\n- The file without the `.conf` suffix is ignored, so nothing is applied at boot.",
+          "references": [
+            {
+              "title": "sysctl.d(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/sysctl.d.5.html"
+            },
+            {
+              "title": "sysctl(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/sysctl.8.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Storage",
+          "prompt": "On host `node3`, you created the logical volume `/dev/vg_data/lv_swap` and ran `mkswap /dev/vg_data/lv_swap`. A task asks for this swap space to be in use now and after every reboot. Which TWO steps are needed? (Choose two.)",
+          "options": [
+            "Run `mount -t swap /dev/vg_data/lv_swap /swap`.",
+            "Run `swapon /dev/vg_data/lv_swap`.",
+            "Run `sysctl -w vm.swappiness=100`.",
+            "Add `/dev/vg_data/lv_swap` to the file `/proc/swaps`.",
+            "Add `/dev/vg_data/lv_swap  none  swap  defaults  0 0` to `/etc/fstab`."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "`swapon` activates the swap space now, and an `/etc/fstab` entry with type `swap` (and `none` as the mount point) activates it at every boot. `swapon --show` or `free -h` confirms it.\n\n- Swap is not mounted; `mount -t swap` fails.\n- `vm.swappiness` sets how eagerly the kernel swaps; it doesn't add swap space.\n- `/proc/swaps` is a read-only kernel view of the active swap areas.",
+          "references": [
+            {
+              "title": "swapon(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/swapon.8.html"
+            },
+            {
+              "title": "fstab(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On a RHEL 9 host, a task asks you to make `chronyd` synchronize with the time server `ntp.example.com`, also after reboots. Which change does that?",
+          "options": [
+            "Add `server ntp.example.com iburst` to `/etc/chrony.conf`, then run `systemctl restart chronyd`.",
+            "Run `chronyc add server ntp.example.com iburst`, then list the result with `chronyc sources`.",
+            "Add `server ntp.example.com iburst` to `/etc/ntp.conf`, then run `systemctl restart chronyd`.",
+            "Run `timedatectl set-ntp ntp.example.com`, then check the result with `timedatectl status`."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`chronyd` reads its sources from `/etc/chrony.conf` on RHEL (on Ubuntu, `/etc/chrony/chrony.conf` or a file in `/etc/chrony/sources.d/`, with the service named `chrony`). After the restart, `chronyc sources` shows the server, and `^*` marks the one in use.\n\n- `chronyc add server` adds a source to the running daemon only; it is gone after a restart.\n- `timedatectl set-ntp` takes `true` or `false` to switch time synchronization on or off; it does not take a server name.\n- `/etc/ntp.conf` belongs to the old `ntpd` and is not read by `chronyd`.",
+          "references": [
+            {
+              "title": "chrony.conf documentation",
+              "url": "https://chrony-project.org/doc/4.6/chrony.conf.html"
+            },
+            {
+              "title": "chronyc documentation",
+              "url": "https://chrony-project.org/doc/4.6/chronyc.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Operations Deployment",
+          "prompt": "A task on host `node1` says the service `report.service` must be running now and must start at every boot. Which TWO ways meet the task? (Choose two.)",
+          "options": [
+            "`systemctl enable report.service`, then `systemctl is-enabled report.service`",
+            "`systemctl enable --now report.service`",
+            "`systemctl enable report.service`, then `systemctl start report.service`",
+            "`systemctl restart report.service`, then `systemctl daemon-reload`",
+            "`systemctl start report.service`, then `systemctl is-active report.service`"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "`enable` creates the links that start the unit at boot (through its `[Install]` section), and `start` starts it now. `enable --now` does both in one command.\n\n- `start` plus `is-active` leaves the service running now but not enabled, so it is not started after a reboot.\n- `enable` plus `is-enabled` makes it start at the next boot but leaves it stopped now.\n- `restart` and `daemon-reload` don't enable anything.",
+          "references": [
+            {
+              "title": "systemctl(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "A task on host `web1` asks you to create a self-signed certificate for `www.example.com`, valid for 365 days, with a new 2048-bit RSA key that has no passphrase. The key must go to `site.key` and the certificate to `site.crt`. Which command does that?",
+          "options": [
+            "`openssl req -new -newkey rsa:2048 -nodes -keyout site.key -out site.crt -days 365 -subj \"/CN=www.example.com\"`",
+            "`openssl req -x509 -newkey rsa:2048 -keyout site.key -out site.crt -days 365 -subj \"/CN=www.example.com\"`",
+            "`openssl req -x509 -newkey rsa:2048 -nodes -keyout site.crt -out site.key -days 365 -subj \"/CN=www.example.com\"`",
+            "`openssl req -x509 -newkey rsa:2048 -nodes -keyout site.key -out site.crt -days 365 -subj \"/CN=www.example.com\"`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`openssl req -x509` writes a self-signed certificate instead of a request, `-newkey rsa:2048` creates the key, `-nodes` (named `-noenc` in OpenSSL 3) leaves the key unencrypted, and `-days 365` sets the validity. `openssl x509 -in site.crt -noout -subject -dates` checks the result.\n\n- Without `-x509`, the output is a certificate signing request, even though the file is named `site.crt`.\n- Without `-nodes`, OpenSSL asks for a passphrase and encrypts the key.\n- The last command swaps the files: the key ends up in `site.crt` and the certificate in `site.key`.",
+          "references": [
+            {
+              "title": "openssl-req (OpenSSL documentation)",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-req/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "A task on host `node1` asks you to create a service that runs `/opt/report/run.sh --daemon` as user `report`, restarts it when it fails, and starts it at boot. Which `/etc/systemd/system/report.service`, followed by `systemctl daemon-reload` and `systemctl enable --now report.service`, does that?",
+          "options": [
+            "```\n[Unit]\nDescription=Report daemon\nAfter=network.target\n\n[Service]\nUser=report\nExecStart=/opt/report/run.sh --daemon\nRestart=on-failure\n```",
+            "```\n[Unit]\nDescription=Report daemon\nAfter=network.target\n\n[Service]\nUser=report\nExecStart=/opt/report/run.sh --daemon\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target\n```",
+            "```\n[Unit]\nDescription=Report daemon\nAfter=network.target\n\n[Service]\nUser=report\nWorkingDirectory=/opt/report\nExecStart=run.sh --daemon\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target\n```",
+            "```\n[Unit]\nDescription=Report daemon\nAfter=network.target\n\n[Service]\nUser=report\nExecStart=/opt/report/run.sh --daemon\n\n[Install]\nWantedBy=multi-user.target\nRestart=on-failure\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`User=`, `ExecStart=` (with the program's absolute path) and `Restart=on-failure` belong in `[Service]`, and `WantedBy=multi-user.target` in `[Install]` is what `systemctl enable` uses to start the unit at boot.\n\n- `WorkingDirectory=` sets the current directory but is not searched for the program, so `run.sh` is not found.\n- `Restart=` is a `[Service]` setting; in `[Install]` it is ignored with a warning, so the service is never restarted.\n- Without an `[Install]` section, `systemctl enable` has nothing to link, so the service does not start at boot.",
+          "references": [
+            {
+              "title": "systemd.service (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+            },
+            {
+              "title": "systemd.unit (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "On host `node3`, the XFS filesystem on `/dev/vg_data/lv_reports` (mounted at `/reports`) is 20 GiB with 4 GiB used. A task asks you to reduce it to 10 GiB to free space in the volume group. Which approach works?",
+          "options": [
+            "Run `lvreduce -r -L 10G /dev/vg_data/lv_reports`, which shrinks the filesystem first and then the volume.",
+            "Run `lvreduce -L 10G /dev/vg_data/lv_reports` while mounted; XFS adjusts to the smaller device.",
+            "Unmount `/reports`, run `resize2fs /dev/vg_data/lv_reports 10G`, then run `lvreduce -L 10G` on it.",
+            "Back up the data, unmount `/reports`, recreate the volume at 10 GiB with a new XFS filesystem, and restore."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "XFS filesystems can grow but cannot be shrunk with the standard tools, so the way to make one smaller is to copy the data off (for example with `xfsdump` or `tar`), recreate a smaller volume and filesystem, and copy the data back.\n\n- `lvreduce -r` asks `fsadm` to shrink the filesystem first; for XFS that fails, so the volume is not reduced.\n- `resize2fs` works only on ext2/3/4.\n- Reducing the volume under a mounted filesystem cuts off part of it and destroys data.",
+          "references": [
+            {
+              "title": "xfs_growfs(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/xfs_growfs.8.html"
+            },
+            {
+              "title": "lvreduce(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/lvreduce.8.html"
+            },
+            {
+              "title": "RHEL 9: Managing file systems",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_file_systems/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "Host `node4` has two network cards connected to two separate switches that have no link aggregation configured. A task asks you to bond them so that only one link carries traffic at a time and the other takes over when it fails. Which bonding mode fits?",
+          "options": [
+            "`balance-rr`",
+            "`active-backup`",
+            "`802.3ad`",
+            "`balance-xor`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "In `active-backup` mode only one port is active, and the bond fails over to another when link monitoring (`miimon`) detects a failure; the switches need no special configuration. With NetworkManager: `nmcli connection add type bond con-name bond0 ifname bond0 bond.options \"mode=active-backup,miimon=100\"`, then add the two ports to it.\n\n- `802.3ad` needs LACP configured on the switch.\n- `balance-rr` and `balance-xor` send traffic over both links at once and need the switch ports grouped together.",
+          "references": [
+            {
+              "title": "Linux Ethernet bonding driver",
+              "url": "https://docs.kernel.org/networking/bonding.html"
+            },
+            {
+              "title": "RHEL 9: Configuring and managing networking",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_networking/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "On a RHEL 9 host with SELinux in enforcing mode, Apache serves files from a new directory `/srv/web`, and every request returns 403. `ls -Zd /srv/web` shows the type `var_t`. Which fix labels the content correctly and survives a full filesystem relabel?",
+          "options": [
+            "```\nsetenforce 0\nsystemctl restart httpd\n```",
+            "```\nsemanage fcontext -a -t httpd_sys_content_t \"/srv/web(/.*)?\"\nsystemctl restart httpd\n```",
+            "```\nsemanage fcontext -a -t httpd_sys_content_t \"/srv/web(/.*)?\"\nrestorecon -Rv /srv/web\n```",
+            "```\nchcon -R -t httpd_sys_content_t /srv/web\nsystemctl restart httpd\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`semanage fcontext -a` adds a persistent labelling rule to the policy, and `restorecon` applies it to the files that already exist.\n\n- `chcon` changes the labels directly, but a relabel or `restorecon` resets them to what the policy says (`var_t`).\n- `semanage fcontext` alone only records the rule; existing files keep `var_t` until `restorecon` runs.\n- `setenforce 0` switches the whole host to permissive mode until the next boot; it hides the problem rather than fixing the label.",
+          "references": [
+            {
+              "title": "restorecon(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/restorecon.8.html"
+            },
+            {
+              "title": "RHEL 9: Using SELinux",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On a Rocky Linux 9 host using firewalld, an application listens on TCP port `8081`. A task asks you to redirect connections that arrive on TCP port `80` to local port `8081` in the default zone, persistently. Which command, followed by `firewall-cmd --reload`, does that?",
+          "options": [
+            "`firewall-cmd --permanent --add-forward-port=port=8081:proto=tcp:toport=80`",
+            "`firewall-cmd --permanent --add-port=80-8081/tcp`",
+            "`firewall-cmd --permanent --add-masquerade`",
+            "`firewall-cmd --permanent --add-forward-port=port=80:proto=tcp:toport=8081`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A forward port rule redirects traffic arriving on `port=` to `toport=` (and to `toaddr=` if given; without it the target is the local host). Check it with `firewall-cmd --list-forward-ports`.\n\n- Swapping the numbers redirects port 8081 to port 80, the opposite of the task.\n- `--add-port=80-8081/tcp` opens a range of ports but redirects nothing.\n- Masquerading rewrites the source address of routed traffic (source NAT); it does not change the destination port.",
+          "references": [
+            {
+              "title": "RHEL 9: Configuring firewalls and packet filters",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_firewalls_and_packet_filters/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "A backup script `/usr/local/bin/backup.sh` on host `node1` must run at 02:30 every Monday to Friday. Which line in root's crontab (edited with `crontab -e`) schedules it?",
+          "options": [
+            "`2 30 * * 1-5 /usr/local/bin/backup.sh`",
+            "`30 2 * * 1-5 /usr/local/bin/backup.sh`",
+            "`30 2 * * 0-4 /usr/local/bin/backup.sh`",
+            "`30 2 1-5 * * /usr/local/bin/backup.sh`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The five time fields are minute, hour, day of month, month and day of week, so `30 2 * * 1-5` means 02:30 on Monday (1) to Friday (5).\n\n- `2 30` puts 30 in the hour field, which is out of range.\n- In the day-of-week field 0 is Sunday, so `0-4` means Sunday to Thursday.\n- `1-5` in the third field means the 1st to the 5th day of every month.",
+          "references": [
+            {
+              "title": "crontab(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "The virtual machine `web01` on KVM host `kvm1` is managed by libvirt. A task asks you to make `web01` start automatically whenever the host boots. Which command does that?",
+          "options": [
+            "`virsh autostart web01`",
+            "`virsh start web01`",
+            "`virsh managedsave web01`",
+            "`systemctl enable web01`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`virsh autostart` marks the domain to be started when the libvirt daemon starts at boot (the daemon itself must be enabled). `virsh dominfo web01` then shows `Autostart: enable`.\n\n- `virsh start` starts the VM now but does not change what happens at the next boot.\n- libvirt domains are not systemd units, so `systemctl enable web01` fails.\n- `managedsave` saves the VM's memory state and stops it.",
+          "references": [
+            {
+              "title": "virsh manual (libvirt)",
+              "url": "https://libvirt.org/manpages/virsh.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "On host `node2`, a running report job with PID `4321` is slowing down an interactive service. A task asks you to lower the job's CPU priority to a nice value of `10` without restarting it. Which command does that?",
+          "options": [
+            "`chrt -p 10 4321`",
+            "`nice -n 10 4321`",
+            "`kill -SIGSTOP 4321`",
+            "`renice -n 10 -p 4321`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`renice` changes the nice value of processes that are already running; `-p` selects them by PID. A higher nice value means a lower CPU priority.\n\n- `nice` starts a **new** command with an adjusted priority; here it would try to run a program called `4321`.\n- `SIGSTOP` pauses the process entirely instead of lowering its priority.\n- `chrt` changes real-time scheduling attributes, not the nice value of a normal process.",
+          "references": [
+            {
+              "title": "renice(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/renice.1.html"
+            },
+            {
+              "title": "nice(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/nice.1.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Operations Deployment",
+          "prompt": "Two hosts, one running Ubuntu and one running Rocky Linux, need a check that names the installed package that owns `/usr/bin/ssh-keygen`, so that the package can be reinstalled if the file is damaged. Which TWO commands answer that question on their distribution? (Choose two.)",
+          "options": [
+            "On Ubuntu: `dpkg -S /usr/bin/ssh-keygen`",
+            "On Ubuntu: `apt show /usr/bin/ssh-keygen`",
+            "On Rocky Linux: `rpm -qf /usr/bin/ssh-keygen`",
+            "On Rocky Linux: `rpm -ql /usr/bin/ssh-keygen`",
+            "On Ubuntu: `dpkg -L /usr/bin/ssh-keygen`"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "`rpm -qf FILE` (query by file) and `dpkg -S FILE` (search) look up which installed package owns a file.\n\n- `rpm -ql` and `dpkg -L` do the reverse: they take a **package** name and list its files.\n- `apt show` takes a package name and shows its metadata; it does not search by file path.",
+          "references": [
+            {
+              "title": "dpkg(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/dpkg.1.html"
+            },
+            {
+              "title": "RPM documentation: querying packages",
+              "url": "https://docs.rockylinux.org/books/admin_guide/13-softwares/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Networking",
+          "prompt": "As root on host `node2`, you need to find out which process is listening on TCP port `8443`. Which TWO commands show that? (Choose two.)",
+          "options": [
+            "`ss -tlnp | grep ':8443'`",
+            "`ip -s link show`",
+            "`ip route show table all`",
+            "`lsof -iTCP:8443 -sTCP:LISTEN`",
+            "`ss -tln | grep ':8443'`"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "`ss -tlnp` lists listening (`-l`) TCP (`-t`) sockets with numeric ports (`-n`) and the owning process (`-p`, which needs root to show other users' processes). `lsof -iTCP:8443 -sTCP:LISTEN` lists the processes that hold a listening TCP socket on that port.\n\n- Without `-p`, `ss` shows that the port is open but not which process owns it.\n- `ip -s link` shows interface counters, and `ip route` shows routes; neither shows sockets.",
+          "references": [
+            {
+              "title": "ss(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+            },
+            {
+              "title": "lsof(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "On host `node2`, a task asks you to run the image `docker.io/library/nginx:latest` as a detached Podman container named `web`, reachable from other hosts on port `8081`. nginx inside the container listens on port 80. Which command does that?",
+          "options": [
+            "`podman run -d --name web --expose 8081 docker.io/library/nginx:latest`",
+            "`podman run -d --name web -p 8081:80 docker.io/library/nginx:latest`",
+            "`podman run -d --name web -p 80:8081 docker.io/library/nginx:latest`",
+            "`podman create --name web -p 8081:80 docker.io/library/nginx:latest`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`-p HOST_PORT:CONTAINER_PORT` publishes the container's port 80 on the host's port 8081, and `-d` runs the container in the background.\n\n- `-p 80:8081` has the ports the wrong way round: it publishes host port 80 and forwards to 8081 in the container, where nothing listens.\n- `--expose` only records a port in the container's metadata; it publishes nothing on the host.\n- `podman create` creates the container but does not start it.",
+          "references": [
+            {
+              "title": "podman-run (Podman documentation)",
+              "url": "https://docs.podman.io/en/latest/markdown/podman-run.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Users and Groups",
+          "prompt": "User `bob` on host `node1` belongs to the supplementary groups `docker` and `backup`. A task asks you to add him to the group `developers` as well, without removing him from his other groups. Which command does that?",
+          "options": [
+            "`usermod --gid developers bob`",
+            "`usermod -G developers bob`",
+            "`useradd -G developers bob`",
+            "`usermod -aG developers bob`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`-G` sets the list of supplementary groups, and `-a` (append) adds to the current list instead of replacing it. `id bob` confirms the result; bob sees the new group at his next login. `gpasswd -a bob developers` does the same.\n\n- `-G` without `-a` replaces the list, so bob would lose `docker` and `backup`.\n- `--gid` (`-g`) changes his primary group instead.\n- `useradd` creates a new account and fails because `bob` already exists.",
+          "references": [
+            {
+              "title": "usermod(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/usermod.8.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "Users report slow writes on host `db1`, which has several disks. A task asks you to find which block device has high wait times and utilisation, sampled every second. Which command shows that per device?",
+          "options": [
+            "`iostat -xz 1`",
+            "`vmstat 1`",
+            "`df -h`",
+            "`lsblk -f`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`iostat -x` (from the `sysstat` package) prints extended statistics per device, including the average wait for reads and writes (`r_await`, `w_await`) and `%util`; `-z` hides idle devices and `1` repeats every second.\n\n- `vmstat` shows system-wide figures such as `wa` (I/O wait), not values per device.\n- `df -h` shows free space, not performance.\n- `lsblk -f` lists devices and their filesystems.",
+          "references": [
+            {
+              "title": "iostat(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/iostat.1.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Users and Groups",
+          "prompt": "The directory `/srv/project` on host `node1` is owned by `root:root` with mode `755`. A task asks you to give user `alice` read, write and execute access to the directory, and to make files and directories created in it later give her the same access, without changing its owner or mode bits. Which TWO commands are needed? (Choose two.)",
+          "options": [
+            "`setfacl -d -m u:alice:rwx /srv/project`",
+            "`chmod 777 /srv/project`",
+            "`setfacl -x u:alice /srv/project`",
+            "`setfacl -m u:alice:rwx /srv/project`",
+            "`chown alice /srv/project`"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "`setfacl -m u:alice:rwx` adds an access ACL entry for `alice` on the directory itself, and `-d` adds the same entry to the default ACL, which new files and subdirectories inherit. `getfacl /srv/project` shows both.\n\n- `chmod 777` changes the mode bits and gives everyone access.\n- `chown` changes the owner, which the task forbids.\n- `setfacl -x` removes an ACL entry instead of adding one.",
+          "references": [
+            {
+              "title": "setfacl(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/setfacl.1.html"
+            },
+            {
+              "title": "acl(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/acl.5.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "In a clone of the team's repository on host `node1`, you created the branch `fix-cron` with `git switch -c fix-cron` and committed a change. A task asks you to publish the branch to the remote `origin` and make it the branch's upstream, so that a plain `git push` works later. Which command does that?",
+          "options": [
+            "`git push origin`",
+            "`git push -u fix-cron origin`",
+            "`git branch -u origin/fix-cron`",
+            "`git push -u origin fix-cron`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`git push -u origin fix-cron` (`-u` is `--set-upstream`) creates `fix-cron` on `origin` and records `origin/fix-cron` as the local branch's upstream; `git status` then reports it as tracking `origin/fix-cron`.\n\n- The repository comes first and the branch second, so `fix-cron origin` fails.\n- With no upstream set, a plain `git push origin` stops with \"The current branch fix-cron has no upstream branch\".\n- `git branch -u origin/fix-cron` fails because that remote branch does not exist yet.",
+          "references": [
+            {
+              "title": "git-push documentation",
+              "url": "https://git-scm.com/docs/git-push"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Users and Groups",
+          "prompt": "A task on host `node3` asks you to make sure that no member of the group `developers` can run more than 200 processes at once, a limit users must not be able to raise. Which line in `/etc/security/limits.conf` (or a file in `/etc/security/limits.d/`) does that?",
+          "options": [
+            "`developers  hard  nproc  200`",
+            "`@developers  soft  nproc  200`",
+            "`@developers  hard  nproc  200`",
+            "`@developers  hard  nofile  200`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "In `limits.conf`, `@` before a name means a group, `hard` sets a ceiling that unprivileged users cannot raise, and `nproc` is the maximum number of processes. It applies at the next login through `pam_limits`; `ulimit -Hu` in a new session shows it.\n\n- Without `@`, the line applies to a **user** named `developers`.\n- A `soft` limit can be raised by the user up to the hard limit.\n- `nofile` limits open files, not processes.",
+          "references": [
+            {
+              "title": "limits.conf(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/limits.conf.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Users and Groups",
+          "prompt": "A task on host `node2` asks that every user's login shell have `HTTP_PROXY=http://proxy.example.com:3128` exported, including users created later, and without editing each user's files. Which change does that?",
+          "options": [
+            "Create `/etc/profile.d/proxy.sh` containing `export HTTP_PROXY=http://proxy.example.com:3128`.",
+            "Create `/etc/profile.d/proxy.conf` containing `export HTTP_PROXY=http://proxy.example.com:3128`.",
+            "Add `export HTTP_PROXY=http://proxy.example.com:3128` to root's `~/.bash_profile`.",
+            "Add `export HTTP_PROXY=http://proxy.example.com:3128` to `/etc/skel/.bash_profile`."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Login shells read `/etc/profile`, which sources every `*.sh` file in `/etc/profile.d/` on both Ubuntu and RHEL, so the variable reaches all users, present and future. Check with `su - someuser -c 'echo $HTTP_PROXY'`.\n\n- Only files ending in `.sh` are sourced, so `proxy.conf` is ignored.\n- `/etc/skel` is copied only into home directories created later, so existing users don't get it.\n- Root's `~/.bash_profile` affects root alone.",
+          "references": [
+            {
+              "title": "bash(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "A task on host `node1` says that `root` may log in over SSH with a key but never with a password, while other users keep password logins. Which line in `/etc/ssh/sshd_config.d/00-root.conf`, followed by `sshd -t` and a reload of the SSH service, meets the task?",
+          "options": [
+            "`PermitRootLogin prohibit-password`",
+            "`PermitRootLogin no`",
+            "`PasswordAuthentication no`",
+            "`PermitRootLogin forced-commands-only`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`prohibit-password` lets `root` log in with public keys (and other non-password methods) but not with a password. Current Ubuntu and RHEL configurations include `sshd_config.d/*.conf` near the top of `sshd_config`, and for most keywords the first value found wins, so the drop-in takes effect; the `00-` name sorts it before other drop-ins (the RHEL 9 installer can add `01-permitrootlogin.conf`).\n\n- `PermitRootLogin no` blocks root logins with keys too.\n- `PasswordAuthentication no` removes password logins for every user.\n- `forced-commands-only` allows root key logins only for keys that carry a `command=` option, so a normal key login is refused.",
+          "references": [
+            {
+              "title": "sshd_config(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/sshd_config.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On a RHEL 9 host, the network `10.20.0.0/16` is reachable through the router `192.0.2.254` on the connection `eth1`. A task asks you to add that route so it survives reboots, without changing the default route. Which commands do that?",
+          "options": [
+            "```\nnmcli connection modify eth1 +ipv4.routes \"192.0.2.254 10.20.0.0/16\"\nnmcli connection up eth1\n```",
+            "```\nip route add 10.20.0.0/16 via 192.0.2.254 dev eth1\nip route show 10.20.0.0/16\n```",
+            "```\nnmcli connection modify eth1 +ipv4.routes \"10.20.0.0/16 192.0.2.254\"\nnmcli connection up eth1\n```",
+            "```\nnmcli connection modify eth1 ipv4.gateway 192.0.2.254\nnmcli connection up eth1\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`ipv4.routes` takes the destination prefix followed by the next hop, and `+` adds the route to any existing ones. Stored in the profile, it is applied whenever the connection comes up; `ip route` then shows it.\n\n- `ip route add` changes only the running routing table, so the route is gone after a reboot.\n- `ipv4.gateway` sets the default gateway, which the task says must not change.\n- With the next hop first and the prefix second, the value is invalid.",
+          "references": [
+            {
+              "title": "RHEL 9: Configuring and managing networking",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_networking/index"
+            },
+            {
+              "title": "ip-route(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Essential Commands",
+          "prompt": "A task asks you to report when the certificate in `/etc/pki/tls/certs/site.crt` expires. Which TWO commands show the expiry date? (Choose two.)",
+          "options": [
+            "`openssl x509 -in /etc/pki/tls/certs/site.crt -noout -checkend 0`",
+            "`openssl verify /etc/pki/tls/certs/site.crt`",
+            "`openssl x509 -in /etc/pki/tls/certs/site.crt -noout -enddate`",
+            "`openssl x509 -in /etc/pki/tls/certs/site.crt -noout -text`",
+            "`openssl req -in /etc/pki/tls/certs/site.crt -noout -text`"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "`-enddate` prints the `notAfter=` line, and `-text` prints the whole certificate, including `Not After :` under `Validity`.\n\n- `openssl req` reads certificate signing requests and fails on a certificate.\n- `openssl verify` checks the chain of trust and prints `OK` or an error, not the date.\n- `-checkend 0` only says whether the certificate has expired (\"Certificate will not expire\"), without the date.",
+          "references": [
+            {
+              "title": "openssl-x509 (OpenSSL documentation)",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "The team's Git server moved. In an existing clone on host `node1`, `git remote -v` shows `origin` pointing at `https://git.example.com/old/app.git`, and the new address is `https://git.example.com/ops/app.git`. A task asks you to make `git pull` and `git push` in this clone use the new address. Which command does that?",
+          "options": [
+            "`git remote add origin https://git.example.com/ops/app.git`",
+            "`git push --mirror https://git.example.com/ops/app.git`",
+            "`git remote set-url origin https://git.example.com/ops/app.git`",
+            "`git config remote.origin.fetch https://git.example.com/ops/app.git`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`git remote set-url` changes the URL of an existing remote; `git remote -v` then shows the new address for fetch and push.\n\n- `git remote add` fails with \"remote origin already exists\".\n- `remote.origin.fetch` holds the refspec that maps remote branches to local ones, not the URL, so this breaks fetching.\n- `git push --mirror` copies refs to that address once but leaves `origin` unchanged.",
+          "references": [
+            {
+              "title": "git-remote documentation",
+              "url": "https://git-scm.com/docs/git-remote"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "On host `node3`, the volume group `vg_data` already holds some logical volumes and has 37 GiB free. A task asks you to create the logical volume `lv_logs` using all of the remaining free space in `vg_data`. Which command does that?",
+          "options": [
+            "`lvcreate -n lv_logs -l 100%FREE vg_data`",
+            "`lvcreate -n lv_logs -l 100 vg_data`",
+            "`lvcreate -n lv_logs -L 37 vg_data`",
+            "`lvcreate -n lv_logs --size 100%FREE vg_data`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Lower-case `-l` takes a number of extents or a percentage, and `100%FREE` means all free extents in the volume group. `lvs` and `vgs` confirm the result.\n\n- `--size` (`-L`) takes a size with a unit, such as `37G`; it does not accept percentages.\n- `-L 37` without a unit means 37 MiB (megabytes are the default unit), not 37 GiB.\n- `-l 100` means 100 extents (400 MiB with the default 4 MiB extent size), not 100 percent.",
+          "references": [
+            {
+              "title": "lvcreate(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/lvcreate.8.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "You edit `/etc/systemd/system/report.service` on host `node1` to change its `ExecStart=` line, then run `systemctl restart report.service`. The service still runs the old command, and `systemctl status report.service` warns that the unit file changed on disk. What is the most likely cause?",
+          "options": [
+            "systemd still uses its loaded copy of the unit; run `systemctl daemon-reload`, then restart the service.",
+            "systemd ignores units in `/etc/systemd/system`; the file must be moved to `/usr/lib/systemd/system`.",
+            "systemd reads unit files only once at boot, so the new `ExecStart=` applies after the host reboots.",
+            "`restart` reuses the previous command line; only `systemctl stop` followed by `start` reads the new one."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "systemd keeps the parsed unit files in memory. After you change a unit file, `systemctl daemon-reload` makes it read them again; the next restart then uses the new `ExecStart=`.\n\n- `/etc/systemd/system` is the right place for administrator units and takes precedence over `/usr/lib/systemd/system`.\n- `stop` plus `start` uses the same loaded definition as `restart`, so it doesn't help either.\n- A reboot would work, but it isn't needed: `daemon-reload` re-reads unit files at any time.",
+          "references": [
+            {
+              "title": "systemctl(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+            },
+            {
+              "title": "systemd.unit (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On a Rocky Linux 9 host whose `/etc/resolv.conf` lists the company's DNS servers, you add the line `10.0.0.20  db.internal` to `/etc/hosts`. `getent hosts db.internal` returns `10.0.0.20`, but `dig db.internal` returns no answer. What is the most likely cause?",
+          "options": [
+            "The entry is in the wrong order; in `/etc/hosts` the host name must come before the IP address.",
+            "`/etc/hosts` accepts only fully qualified names, so a name such as `db.internal` is skipped.",
+            "`dig` queries DNS servers directly and never reads `/etc/hosts`, so the entry is fine for normal programs.",
+            "The `hosts:` line in `/etc/nsswitch.conf` lists `dns` before `files`, so `/etc/hosts` is never read."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Programs that use the system resolver (`getent`, `ping`, `ssh`, most services) follow `/etc/nsswitch.conf`, which includes `files`, so they see `/etc/hosts`. `dig` is a DNS tool that sends queries straight to a name server, so it never sees `/etc/hosts` entries.\n\n- The address comes first in `/etc/hosts`, and `getent` already proves the entry works.\n- With `dns` before `files`, `getent` would still fall back to `/etc/hosts` when DNS has no answer; that wouldn't change what `dig` shows.\n- `/etc/hosts` accepts short and qualified names alike. (On Ubuntu, `dig` asks the local `systemd-resolved` stub at `127.0.0.53`, which does answer from `/etc/hosts`; that is why the host here matters.)",
+          "references": [
+            {
+              "title": "hosts(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/hosts.5.html"
+            },
+            {
+              "title": "nsswitch.conf(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html"
+            },
+            {
+              "title": "getent(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/getent.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "On host `node2`, `df -h /var` shows the filesystem 100% full, but `du -sh /var` reports only a few gigabytes in use. Earlier today someone deleted a large log file that a running service writes to. What is the most likely cause and fix?",
+          "options": [
+            "Blocks reserved for root make `df` report 100%; free them with `tune2fs -m 0` on the device.",
+            "The service still holds the deleted file open; find it with `lsof +L1` and restart that service.",
+            "The journal holds the space outside `/var`; free it with `journalctl --vacuum-size=100M`.",
+            "`du` skips hidden files whose names start with a dot; check them with `du -sh /var/.*`."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Deleting a file removes its name, but its blocks are freed only when the last process holding it open closes it. `du` adds up files it can find by name, while `df` counts used blocks, so the two disagree. `lsof +L1` lists open files with no remaining links; restarting (or reloading) the service releases the space.\n\n- `du` counts hidden files like any others.\n- Reserved blocks are a few percent of the filesystem and cannot explain most of it being missing from `du`.\n- Journal files are ordinary files under `/var/log/journal`, so `du` would count them.",
+          "references": [
+            {
+              "title": "lsof(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+            },
+            {
+              "title": "du(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/du.1.html"
+            },
+            {
+              "title": "df(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/df.1.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Networking",
+          "prompt": "On a Rocky Linux 9 host using firewalld, a task asks you to allow HTTPS in the default zone, now and after reboots. Which TWO command sequences meet the task? (Choose two.)",
+          "options": [
+            "`firewall-cmd --add-service=https`, then `firewall-cmd --reload`",
+            "`firewall-cmd --permanent --add-service=https`, then `firewall-cmd --reload`",
+            "`firewall-cmd --permanent --add-service=https`, then `firewall-cmd --list-services`",
+            "`firewall-cmd --add-service=https`, then `firewall-cmd --runtime-to-permanent`",
+            "`firewall-cmd --permanent --add-port=https`, then `firewall-cmd --reload`"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "firewalld has a runtime and a permanent configuration. Changing the permanent one and reloading makes it active; changing the runtime one and saving it with `--runtime-to-permanent` makes it persistent. Both end with HTTPS allowed now and after a reboot.\n\n- `--reload` replaces the runtime configuration with the permanent one, so a runtime-only change is lost.\n- `--permanent` without a reload doesn't change the running firewall, and `--list-services` shows the runtime configuration.\n- `--add-port=` needs a port and protocol such as `443/tcp`; `https` alone is not accepted.",
+          "references": [
+            {
+              "title": "RHEL 9: Configuring firewalls and packet filters",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_firewalls_and_packet_filters/index"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On host `lb1`, a task asks you to configure nginx to spread HTTP requests on port 80 across two application servers, `10.0.0.11:3000` and `10.0.0.12:3000`. Which configuration in the `http` context does that?",
+          "options": [
+            "```\nserver {\n    listen 80;\n    location / {\n        proxy_pass http://10.0.0.11:3000;\n        proxy_pass http://10.0.0.12:3000;\n    }\n}\n```",
+            "```\nupstream app {\n    server 10.0.0.11:3000;\n    server 10.0.0.12:3000;\n}\nserver {\n    listen 80;\n    location / {\n        proxy_pass http://app;\n    }\n}\n```",
+            "```\nupstream app {\n    server 10.0.0.11:3000;\n    server 10.0.0.12:3000;\n}\nserver {\n    listen 80;\n    location / {\n        proxy_pass app;\n    }\n}\n```",
+            "```\nserver {\n    listen 80;\n    upstream app {\n        server 10.0.0.11:3000;\n        server 10.0.0.12:3000;\n    }\n    location / {\n        proxy_pass http://app;\n    }\n}\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "An `upstream` block in the `http` context defines a group of servers, and `proxy_pass http://app;` sends requests to that group, round-robin by default. Check the syntax with `nginx -t` before reloading.\n\n- `proxy_pass` needs a URL with a scheme, so `proxy_pass app;` is rejected.\n- `upstream` is allowed only in the `http` context, not inside a `server` block.\n- `proxy_pass` may appear only once in a `location`; nginx rejects the duplicate.",
+          "references": [
+            {
+              "title": "nginx: ngx_http_upstream_module",
+              "url": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html"
+            },
+            {
+              "title": "nginx: ngx_http_proxy_module",
+              "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "The service `api.service` on host `app1` logs `Too many open files`. `/etc/security/limits.conf` already contains `api  -  nofile  65536`, but `/proc/<PID>/limits` for the service's main process still shows `Max open files  1024`. A task asks you to raise the service's limit persistently. Which fix works?",
+          "options": [
+            "Run `systemctl edit api.service`, add `LimitNOFILE=65536` under `[Service]`, then restart it.",
+            "Run `ulimit -n 65536` in a root shell, then run `systemctl restart api.service` from it.",
+            "Add `session required pam_limits.so` to `/etc/pam.d/sshd`, then restart the service.",
+            "Add `fs.file-max = 65536` to a file in `/etc/sysctl.d/` and run `sysctl --system`."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`limits.conf` is applied by `pam_limits` to login sessions; systemd services do not go through PAM and take their limits from the unit. `systemctl edit` creates a drop-in in `/etc/systemd/system/api.service.d/`, where `LimitNOFILE=` sets the open-files limit; after the restart, `/proc/<PID>/limits` shows it.\n\n- `ulimit` changes the limits of the current shell only; `systemctl` asks systemd to start the service, which doesn't inherit them.\n- `fs.file-max` is the system-wide maximum of open files, not the per-process limit.\n- PAM settings for `sshd` affect SSH logins, not services started by systemd.",
+          "references": [
+            {
+              "title": "systemd.exec (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+            },
+            {
+              "title": "limits.conf(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/limits.conf.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "Host `node3` stops in emergency mode at boot after a USB data disk was removed. Its `/etc/fstab` contains:\n\n```\nUUID=3f6d2c1e-8b1a-4c55-9a0e-5d2b7c9e1a42  /data  xfs  defaults  0 0\n```\n\nA task asks you to make the host boot normally when the disk is missing, while still mounting `/data` at boot when the disk is present. Which change to the options field does that?",
+          "options": [
+            "Change `defaults` to `defaults,ro`.",
+            "Change `defaults` to `defaults,noauto`.",
+            "Change `defaults` to `defaults,user`.",
+            "Change `defaults` to `defaults,nofail`."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With `nofail`, systemd treats the mount as wanted rather than required by `local-fs.target`, so a missing device no longer stops the boot; when the disk is present it is still mounted.\n\n- `noauto` keeps the host booting but never mounts `/data` at boot, which breaks the second requirement.\n- `ro` and `user` only change how the filesystem is mounted; the mount is still required, so the boot still fails.",
+          "references": [
+            {
+              "title": "fstab(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+            },
+            {
+              "title": "systemd.mount (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "The volume group `vg_data` on host `node3` uses `/dev/sdb` and `/dev/sdc`, and `/dev/sdc` has enough free extents to hold everything on `/dev/sdb`. A task asks you to take `/dev/sdb` out of the volume group without losing data, while the logical volumes stay online. Which commands do that?",
+          "options": [
+            "`pvremove /dev/sdb`, then `vgreduce vg_data /dev/sdb`",
+            "`vgreduce vg_data /dev/sdb`, then `pvmove /dev/sdb`",
+            "`vgreduce --removemissing vg_data`, then `pvs`",
+            "`pvmove /dev/sdb`, then `vgreduce vg_data /dev/sdb`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`pvmove` moves all allocated extents off `/dev/sdb` to free space elsewhere in the volume group while the volumes stay in use; once the disk is empty, `vgreduce` removes it from the group. `pvremove /dev/sdb` can then wipe the LVM label.\n\n- `vgreduce` refuses to remove a physical volume that still holds extents, so it must come after `pvmove`.\n- `pvremove` refuses a physical volume that still belongs to a volume group.\n- `--removemissing` deals with physical volumes that have disappeared; `/dev/sdb` is still present.",
+          "references": [
+            {
+              "title": "pvmove(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/pvmove.8.html"
+            },
+            {
+              "title": "vgreduce(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/vgreduce.8.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Essential Commands",
+          "prompt": "The `/var` filesystem on host `node3` is almost full. A task asks you to find what is using the space, without counting other filesystems mounted below `/var`. Which TWO commands help? (Choose two.)",
+          "options": [
+            "`find /var -xdev -type f -size +500M -exec ls -lh {} +`",
+            "`lsblk -f`",
+            "`du -xh --max-depth=1 /var | sort -h`",
+            "`df -h /var`",
+            "`fdisk -l`"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "`du -x` and `find -xdev` stay on one filesystem. The `du` command totals each top-level directory under `/var`, sorted by size, and the `find` command lists files larger than 500 MiB.\n\n- `df -h` shows how full the filesystem is, not what fills it.\n- `lsblk -f` and `fdisk -l` describe devices and partitions, not files.",
+          "references": [
+            {
+              "title": "du(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/du.1.html"
+            },
+            {
+              "title": "find(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/find.1.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "User `deploy` copied a public key into `~deploy/.ssh/authorized_keys` on host `node1`, but `ssh` still asks for a password. The server's log shows `Authentication refused: bad ownership or modes for directory /home/deploy`. Which fix is most likely to work?",
+          "options": [
+            "Run `chmod 644 ~deploy/.ssh/authorized_keys` so that the SSH server can read the key file.",
+            "Run `chmod go-w /home/deploy`, because the server rejects home directories others can write to.",
+            "Set `PasswordAuthentication no` in the server's configuration so that it has to accept the key.",
+            "Run `ssh-keygen -A` to create any missing host keys, then restart the SSH service."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "With `StrictModes yes` (the default), `sshd` ignores `authorized_keys` when the home directory, `~/.ssh` or the file can be written by other users. Removing group and other write permission from `/home/deploy` lets key authentication work; keep `~/.ssh` at `700` and the file at `600`.\n\n- Turning off password logins doesn't make a refused key acceptable; the user just can't log in at all.\n- The log complains about the home directory, so changing the key file's mode does not help.\n- Host keys identify the server; they play no part in checking a user's key.",
+          "references": [
+            {
+              "title": "sshd_config(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/sshd_config.5.html"
+            },
+            {
+              "title": "sshd(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/sshd.8.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "Host `gw1` routes traffic from the private network `10.10.0.0/24` on `eth1` to the internet on `eth0`. Its nftables ruleset is:\n\n```\ntable ip nat {\n    chain postrouting {\n        type nat hook postrouting priority srcnat; policy accept;\n        oifname \"eth0\" masquerade\n    }\n}\n```\n\nClients can ping `gw1` but nothing beyond it. What is the most likely cause?",
+          "options": [
+            "`masquerade` only works in a `prerouting` chain, where source addresses are rewritten.",
+            "NAT needs a table in the `inet` family; the kernel ignores `nat` tables in the `ip` family.",
+            "`net.ipv4.ip_forward` is `0`, so the kernel does not forward packets between interfaces.",
+            "The rule must match `iifname \"eth1\"`, because NAT rules match the incoming interface."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Masquerading only rewrites packets that the host forwards. With `net.ipv4.ip_forward = 0` the kernel drops packets that are not addressed to it, so nothing is routed; set it to `1` in a file in `/etc/sysctl.d/` and apply it with `sysctl --system`.\n\n- Source NAT belongs in `postrouting`, which is where this rule already is.\n- `oifname \"eth0\"` is the usual match for masquerading traffic leaving on the outside interface.\n- `ip` family `nat` tables work; `inet` is optional.",
+          "references": [
+            {
+              "title": "nftables wiki: Performing Network Address Translation (NAT)",
+              "url": "https://wiki.nftables.org/wiki-nftables/index.php/Performing_Network_Address_Translation_(NAT)"
+            },
+            {
+              "title": "IP sysctl (kernel documentation)",
+              "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "Host `node4` has two swap partitions: `/dev/nvme0n1p3` (fast) and `/dev/sdb2` (slow). A task asks that the fast one always be used before the slow one. Which `/etc/fstab` lines do that?",
+          "options": [
+            "```\n/dev/nvme0n1p3  none  swap  defaults  0 1\n/dev/sdb2       none  swap  defaults  0 2\n```",
+            "```\n/dev/nvme0n1p3  none  swap  defaults,pri=1   0 0\n/dev/sdb2       none  swap  defaults,pri=10  0 0\n```",
+            "```\n/dev/nvme0n1p3  none  swap  defaults,pri=10  0 0\n/dev/sdb2       none  swap  defaults,pri=1   0 0\n```",
+            "```\n/dev/nvme0n1p3  none  swap  defaults,pri=10  0 0\n/dev/sdb2       none  swap  defaults,pri=10  0 0\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Swap areas with a higher priority are used first, and a lower-priority area is used only when the higher ones are full. `swapon --show` shows the `PRIO` column after `swapoff -a && swapon -a` or a reboot.\n\n- The second pair gives the slow disk the higher priority.\n- Equal priorities make the kernel spread pages across both areas in turn.\n- The last field sets the `fsck` order at boot, which doesn't apply to swap and doesn't set a priority.",
+          "references": [
+            {
+              "title": "swapon(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/swapon.8.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "The VM `db01` on KVM host `kvm1` no longer responds and ignores `virsh shutdown db01`. A task asks you to power it off immediately while keeping its definition and disk image. Which command does that?",
+          "options": [
+            "`virsh undefine db01`",
+            "`virsh suspend db01`",
+            "`virsh destroy db01`",
+            "`virsh reboot db01`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Despite its name, `virsh destroy` only forces the running domain off, like pulling the power cord; the definition and the disk image stay, and `virsh start db01` boots it again.\n\n- `undefine` removes the VM's definition from libvirt.\n- `suspend` pauses the VM in memory; it stays allocated and is not powered off.\n- `reboot` asks the guest to restart, which an unresponsive guest ignores as it ignored `shutdown`.",
+          "references": [
+            {
+              "title": "virsh manual (libvirt)",
+              "url": "https://libvirt.org/manpages/virsh.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On an Ubuntu server, a task asks you to create the bridge `br0` on top of `enp2s0` for virtual machines, with the host's address `192.0.2.30/24` on the bridge. Which Netplan configuration is correct?",
+          "options": [
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp2s0:\n      dhcp4: false\n  bridges:\n    br0:\n      members: [enp2s0]\n      addresses: [192.0.2.30/24]\n```",
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp2s0:\n      dhcp4: false\n  bridges:\n    br0:\n      interfaces: [enp2s0]\n      addresses: [192.0.2.30/24]\n```",
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp2s0:\n      dhcp4: false\n  bonds:\n    br0:\n      interfaces: [enp2s0]\n      addresses: [192.0.2.30/24]\n```",
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp2s0:\n      addresses: [192.0.2.30/24]\n  bridges:\n    br0:\n      interfaces: [enp2s0]\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The physical interface becomes a port of the bridge (listed under `interfaces`) and carries no address of its own; the host's address goes on `br0`. `bridge link` or `ip -br addr` confirms the result.\n\n- An address on a port that belongs to a bridge doesn't work, because the bridge takes over the port's traffic.\n- `bonds` creates a bond (link aggregation), not a bridge.\n- Netplan lists a bridge's ports under `interfaces`; `members` is not a key.",
+          "references": [
+            {
+              "title": "Netplan YAML configuration reference",
+              "url": "https://netplan.readthedocs.io/en/stable/netplan-yaml/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "On host `node2`, the kernel log reports errors on the ext4 filesystem on `/dev/vg_data/lv_home`, mounted at `/home`. A task asks you to check and repair it. Which approach is correct?",
+          "options": [
+            "Unmount `/home`, then run `e2fsck -f /dev/vg_data/lv_home`.",
+            "Unmount `/home`, then run `fsck -N /dev/vg_data/lv_home`.",
+            "Keep `/home` mounted and run `e2fsck -f /dev/vg_data/lv_home`.",
+            "Unmount `/home`, then run `xfs_repair /dev/vg_data/lv_home`."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`e2fsck` checks and repairs ext2/3/4 filesystems, and `-f` forces a full check even when the filesystem looks clean. It must run on an unmounted filesystem (for `/` that means a rescue boot).\n\n- Running it on a mounted, writable filesystem can cause further corruption; `e2fsck` warns before it does so.\n- `xfs_repair` is for XFS and does not understand ext4.\n- `fsck -N` only prints what it would run; nothing is checked.",
+          "references": [
+            {
+              "title": "e2fsck(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/e2fsck.8.html"
+            },
+            {
+              "title": "fsck(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/fsck.8.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Networking",
+          "prompt": "Host `app1.internal.example.com` accepts SSH only from the bastion `bastion.example.com`, where you log in as `admin`. From your workstation you must log in to `app1` as `deploy` through the bastion. Which TWO approaches do that? (Choose two.)",
+          "options": [
+            "`ssh -A admin@bastion.example.com deploy@app1.internal.example.com`",
+            "`ssh -J admin@bastion.example.com deploy@app1.internal.example.com`",
+            "In `~/.ssh/config`:\n```\nHost app1\n    HostName app1.internal.example.com\n    User deploy\n    ForwardAgent yes\n```\nthen `ssh app1`",
+            "In `~/.ssh/config`:\n```\nHost app1\n    HostName app1.internal.example.com\n    User deploy\n    ProxyJump admin@bastion.example.com\n```\nthen `ssh app1`",
+            "`ssh -D 1080 admin@bastion.example.com`, then `ssh deploy@app1.internal.example.com`"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "`ssh -J` and the `ProxyJump` keyword connect to the bastion first and tunnel the connection to `app1` through it, so `app1` sees a connection from the bastion.\n\n- With `-A`, the last argument is run as a **command** on the bastion; it does not open a session on `app1`.\n- `-D` starts a SOCKS proxy, but the second `ssh` doesn't use it and connects directly.\n- `ForwardAgent` forwards your key agent but still connects straight to `app1`, which refuses it.",
+          "references": [
+            {
+              "title": "ssh(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/ssh.1.html"
+            },
+            {
+              "title": "ssh_config(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/ssh_config.5.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "A task on host `node2` asks that the NFS export `nfs.example.com:/export/archive` be mounted at `/archive` only when someone first accesses the directory, using systemd rather than autofs. Which `/etc/fstab` line does that?",
+          "options": [
+            "`nfs.example.com:/export/archive  /archive  autofs  x-systemd.automount,_netdev  0 0`",
+            "`nfs.example.com:/export/archive  /archive  nfs  noauto,_netdev  0 0`",
+            "`nfs.example.com:/export/archive  /archive  nfs  defaults,x-systemd.idle-timeout=600  0 0`",
+            "`nfs.example.com:/export/archive  /archive  nfs  noauto,x-systemd.automount,_netdev  0 0`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`x-systemd.automount` makes `systemd-fstab-generator` create an automount unit (`archive.automount`) that mounts the filesystem on first access; `noauto` stops the mount itself from being started at boot. Run `systemctl daemon-reload` and start `archive.automount` (or reboot) to activate it.\n\n- `noauto` without `x-systemd.automount` means the share is only mounted by hand.\n- The type must be the real filesystem type, `nfs`; `autofs` is not the type of the share.\n- `x-systemd.idle-timeout` only matters for automounts; without `x-systemd.automount` the share is mounted at boot.",
+          "references": [
+            {
+              "title": "systemd.mount (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html"
+            },
+            {
+              "title": "systemd.automount (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.automount.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "A task asks you to run `cleanup.service` every day at 03:15 with a systemd timer. If the host is powered off at 03:15, the job must run soon after the next boot. Which `[Timer]` section in `cleanup.timer` meets the task?",
+          "options": [
+            "```\n[Timer]\nOnCalendar=*-*-* 03:15:00\nPersistent=true\n```",
+            "```\n[Timer]\nOnBootSec=3h15min\nPersistent=true\n```",
+            "```\n[Timer]\nOnUnitActiveSec=24h\nPersistent=true\n```",
+            "```\n[Timer]\nOnCalendar=*-*-* 03:15:00\nAccuracySec=1us\n```"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`OnCalendar=` sets a wall-clock schedule, and `Persistent=true` stores the last run time on disk so that a run missed while the host was off happens right after the next boot. Enable it with `systemctl enable --now cleanup.timer`.\n\n- `OnBootSec=3h15min` runs once, 3 hours 15 minutes after each boot, not at 03:15.\n- `AccuracySec=` only makes the timer more precise; a missed run is not caught up.\n- `OnUnitActiveSec=24h` is relative to the last activation, so the time of day drifts, and `Persistent=` applies only to `OnCalendar=` timers.",
+          "references": [
+            {
+              "title": "systemd.timer (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html"
+            },
+            {
+              "title": "systemd.time (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "The service `web.service` runs as the unprivileged user `web` and must listen on TCP port 443. It fails with `bind: permission denied`. A task asks you to let it bind the port while it keeps running as `web`. Which setting in the `[Service]` section does that?",
+          "options": [
+            "`AmbientCapabilities=CAP_NET_BIND_SERVICE`",
+            "`PrivateNetwork=yes`",
+            "`NoNewPrivileges=yes`",
+            "`CapabilityBoundingSet=CAP_NET_BIND_SERVICE`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Ports below 1024 need the capability `CAP_NET_BIND_SERVICE`. `AmbientCapabilities=` grants capabilities to a process that runs as a non-root user, so the service can bind 443 without running as root.\n\n- `CapabilityBoundingSet=` only limits which capabilities the process may ever have; it grants none.\n- `PrivateNetwork=yes` gives the service its own network namespace with only a loopback interface.\n- `NoNewPrivileges=yes` stops the process from gaining privileges, the opposite of what is needed.",
+          "references": [
+            {
+              "title": "systemd.exec (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+            },
+            {
+              "title": "capabilities(7) manual page",
+              "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "A commit `a1b2c3d` that broke a configuration file was pushed to the shared branch `main` yesterday, and colleagues have already pulled it. A task asks you to undo its changes without rewriting the branch's history. Which command does that, before you push?",
+          "options": [
+            "`git checkout a1b2c3d`",
+            "`git commit --amend`",
+            "`git revert a1b2c3d`",
+            "`git reset --hard a1b2c3d~1`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`git revert` creates a new commit that applies the inverse of `a1b2c3d`. History only grows, so a normal `git push` works and colleagues can pull it without conflicts in their history.\n\n- `git reset --hard` moves the branch back and drops every later commit; publishing that needs a force-push, which rewrites shared history.\n- `git checkout a1b2c3d` only moves you to that commit in a detached HEAD state.\n- `git commit --amend` rewrites the latest commit, which may not be `a1b2c3d`, and also needs a force-push.",
+          "references": [
+            {
+              "title": "git-revert documentation",
+              "url": "https://git-scm.com/docs/git-revert"
+            },
+            {
+              "title": "git-reset documentation",
+              "url": "https://git-scm.com/docs/git-reset"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On host `node2`, `/etc/hosts` contains `10.0.0.30  app.example.com`, but `getent hosts app.example.com` returns the public address from DNS instead. Which line in `/etc/nsswitch.conf` explains this?",
+          "options": [
+            "`hosts: files dns`",
+            "`networks: dns files`",
+            "`hosts: dns files`",
+            "`hosts: files myhostname dns`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The `hosts:` line sets the order in which sources are asked; the first one that returns an answer wins. With `dns` first, the DNS answer is used and `/etc/hosts` is only read when DNS finds nothing. Putting `files` first fixes it.\n\n- `files dns` and `files myhostname dns` both read `/etc/hosts` first and would return `10.0.0.30`.\n- The `networks:` line controls network names, not host names.",
+          "references": [
+            {
+              "title": "nsswitch.conf(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html"
+            },
+            {
+              "title": "getent(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/getent.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "Browsers report that `https://www.example.com`, served by nginx on host `web1`, presents an expired certificate, although the file `/etc/nginx/ssl/site.crt` was renewed yesterday. A task asks you to see which certificate the server actually sends to clients for that name. Which command shows it?",
+          "options": [
+            "`openssl x509 -in /etc/nginx/ssl/site.crt -noout -subject -enddate`",
+            "`openssl s_client -connect www.example.com:443 -servername www.example.com`",
+            "`openssl verify -show_chain www.example.com:443`",
+            "`openssl s_server -accept 443 -cert /etc/nginx/ssl/site.crt`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`openssl s_client` opens a TLS connection as a browser does and prints the certificate chain the server sends; `-servername` sets the SNI name, so a server with several sites picks the right one. Piping its output (with `</dev/null` so it exits) to `openssl x509 -noout -subject -enddate` shows the expiry date. If it still shows the old certificate, nginx has not loaded the new file yet: `nginx -t && systemctl reload nginx`.\n\n- Reading the file shows the renewed certificate on disk, not what the running server sends.\n- `openssl verify` checks certificate files against trusted CAs; it does not connect to a server.\n- `openssl s_server` starts a test TLS server of its own; it says nothing about the certificate nginx sends, and port 443 is already in use.",
+          "references": [
+            {
+              "title": "openssl-s_client (OpenSSL documentation)",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-s_client/"
+            },
+            {
+              "title": "openssl-x509 (OpenSSL documentation)",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "A task asks you to put SELinux on host `node3` into permissive mode now and keep it permissive after every reboot. Which approach meets the task?",
+          "options": [
+            "Set `SELINUX=disabled` in `/etc/selinux/config`, then reboot the host.",
+            "Run `setenforce 0`, and set `SELINUXTYPE=permissive` in `/etc/selinux/config`.",
+            "Run `setenforce 0`, and set `SELINUX=permissive` in `/etc/selinux/config`.",
+            "Run `setenforce Permissive`, then confirm the new mode with `getenforce`."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`setenforce 0` switches to permissive mode at once, and `SELINUX=permissive` in `/etc/selinux/config` sets the mode used at boot. `getenforce` shows `Permissive` both now and after a reboot.\n\n- `SELINUX=disabled` turns SELinux off rather than putting it in permissive mode, and does nothing until the reboot.\n- `SELINUXTYPE=` names the policy (such as `targeted`), not the mode.\n- `setenforce` alone changes only the running system; the next boot reads the config file again.",
+          "references": [
+            {
+              "title": "selinux_config(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/selinux_config.5.html"
+            },
+            {
+              "title": "setenforce(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/setenforce.8.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Networking",
+          "prompt": "After configuring chrony on host `node3`, a task asks you to confirm that the system clock is actually synchronized to a time server. Which TWO commands show that? (Choose two.)",
+          "options": [
+            "`timedatectl status`",
+            "`hwclock --show`",
+            "`chronyc tracking`",
+            "`date --utc`",
+            "`chronyc makestep`"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "`chronyc tracking` shows the reference server in use, the current offset and `Leap status : Normal` once chronyd is synchronized. `timedatectl status` shows `System clock synchronized: yes` when the kernel's clock is marked as synchronized.\n\n- `chronyc makestep` steps the clock to correct an offset; it changes the time rather than confirming synchronization.\n- `hwclock --show` reads the hardware real-time clock.\n- `date` prints the time but says nothing about its source.",
+          "references": [
+            {
+              "title": "chronyc documentation",
+              "url": "https://chrony-project.org/doc/4.6/chronyc.html"
+            },
+            {
+              "title": "timedatectl (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On a RHEL 9 host with SELinux enforcing, nginx proxies requests to `http://10.0.0.11:3000`. Clients get `502 Bad Gateway`, and the nginx error log shows `connect() to 10.0.0.11:3000 failed (13: Permission denied) while connecting to upstream`. Which command fixes this persistently?",
+          "options": [
+            "`setsebool -P httpd_can_network_connect on`",
+            "`restorecon -Rv /etc/nginx`",
+            "`firewall-cmd --permanent --add-port=3000/tcp`",
+            "`setsebool httpd_can_network_connect on`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "nginx runs in the `httpd_t` SELinux domain, which by default may not open outgoing connections to arbitrary ports. The boolean `httpd_can_network_connect` allows it, and `-P` writes the change to the policy so it survives reboots.\n\n- Without `-P`, the boolean changes only until the next reboot.\n- Opening port 3000 in the proxy's firewall affects incoming traffic; the denial is SELinux blocking an outgoing connection.\n- `restorecon` fixes file labels; the problem is a network permission, not a file label.",
+          "references": [
+            {
+              "title": "RHEL 9: Using SELinux",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index"
+            },
+            {
+              "title": "nginx: ngx_http_proxy_module",
+              "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Users and Groups",
+          "prompt": "On a RHEL 9 host, you wrote `/etc/sssd/sssd.conf` to use the directory at `ldaps://ldap.example.com` and selected the `sssd` profile with `authselect`. `systemctl start sssd` fails, and the log says the configuration file could not be read. `ls -l` shows `-rw-r--r-- root root /etc/sssd/sssd.conf`. What is the most likely cause?",
+          "options": [
+            "SSSD refuses a config file that others can read; it must be owned by root with mode `0600`.",
+            "The `oddjob-mkhomedir` service is not running, so SSSD cannot create home directories.",
+            "`/etc/nsswitch.conf` lacks `sss` for `passwd`, so SSSD has no database to answer for.",
+            "`ldaps://` is not supported in `ldap_uri`; the URI must use `ldap://` and then STARTTLS."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Because the file can hold bind passwords, SSSD checks its ownership and mode and won't start if anyone other than root can read it. `chmod 600 /etc/sssd/sssd.conf`, then `systemctl restart sssd`; `getent passwd someuser` and `id someuser` then show directory users.\n\n- `ldaps://` URIs are supported.\n- A missing `sss` entry in `nsswitch.conf` stops lookups but does not stop the daemon from starting; the `sssd` authselect profile adds it anyway.\n- Creating home directories happens at login, long after the daemon has started.",
+          "references": [
+            {
+              "title": "SSSD documentation: introduction",
+              "url": "https://sssd.io/docs/introduction.html"
+            },
+            {
+              "title": "RHEL 9: Configuring authentication and authorization",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_authentication_and_authorization_in_rhel/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "After `systemctl start backup.service` on host `node1`, `systemctl status backup.service` shows `Main process exited, code=exited, status=203/EXEC`. What is the most likely cause?",
+          "options": [
+            "The program started, then exited with status 203 because its configuration file has an error.",
+            "systemd could not run the `ExecStart=` program: the path is wrong or it isn't executable.",
+            "Another process already listens on the service's port, so the program could not bind to it.",
+            "The service is not enabled, so systemd refuses to start it until `systemctl enable` is run."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Exit status 203 (`EXEC`) is set by systemd itself when it cannot execute the command in `ExecStart=`: a wrong path, a missing execute bit, a script with a bad interpreter line, or (on SELinux hosts) a wrong file label. `ls -l` on the path and `journalctl -u backup.service` show which.\n\n- 203/EXEC is reported before the program runs, so the program's own configuration was never read.\n- Enabling only affects boot; `systemctl start` works for units that are not enabled.\n- A port conflict happens inside the running program and gives its own exit status.",
+          "references": [
+            {
+              "title": "systemd.exec (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+            },
+            {
+              "title": "systemd.service (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "On host `mail1`, creating a new file in `/var/spool/app` fails with `No space left on device`, but `df -h /var` shows the filesystem only 40% full. Which command most likely shows the cause?",
+          "options": [
+            "`lsblk -f`",
+            "`df -i /var`",
+            "`free -h`",
+            "`du -sh /var/spool/app`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Each file needs an inode, and filesystems such as ext4 have a fixed number of them. Millions of small files can use them all while plenty of blocks remain; `df -i` shows `IUse%` at 100%. Removing the small files (often old spool or session files) fixes it.\n\n- `du` shows how much space the directory uses, which `df -h` already says is not the problem.\n- `lsblk -f` lists devices and filesystems, not their usage.\n- `free` reports memory, not disk space.",
+          "references": [
+            {
+              "title": "df(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/df.1.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Operations Deployment",
+          "prompt": "User `app` on host `node2` runs a rootless Podman container `web`. A task asks for the container to start at boot, before anyone logs in, and still run as the rootless user `app`. Which TWO steps are needed? (Choose two.)",
+          "options": [
+            "Run `loginctl enable-linger app` so that the systemd user instance of `app` starts at boot without a login",
+            "Copy the same Quadlet file to `/etc/containers/systemd/web.container` and run `systemctl daemon-reload` as root",
+            "Recreate the container as `app` with `podman run --restart=always` and add no systemd unit at all",
+            "Write a Quadlet file `~/.config/containers/systemd/web.container` for `app` with `WantedBy=default.target` under `[Install]`, then run `systemctl --user daemon-reload` as `app`",
+            "Run `systemctl enable --now podman.socket` as root so that the Podman API service starts at every boot"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Quadlet turns a `.container` file in `~/.config/containers/systemd/` into a user service when the user's systemd instance reloads; the `[Install]` section makes it start with that instance. Lingering starts the user's systemd instance at boot, so the container starts without anyone logging in. (Run the `systemctl --user` command in a real session of `app`, for example over `ssh`.)\n\n- `--restart=always` restarts a container that exits, but nothing starts it after a reboot.\n- Files in `/etc/containers/systemd/` become system services run by root, so the container would no longer be rootless.\n- `podman.socket` provides the Podman API; it does not start containers.",
+          "references": [
+            {
+              "title": "podman-systemd.unit (Quadlet)",
+              "url": "https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html"
+            },
+            {
+              "title": "loginctl (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/loginctl.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "On host `node1`, `systemctl start postfix.service` fails with `Unit postfix.service is masked.` A task asks you to make the service startable again. Which command removes the cause?",
+          "options": [
+            "`systemctl unmask postfix.service`",
+            "`systemctl enable postfix.service`",
+            "`systemctl reset-failed postfix.service`",
+            "`systemctl daemon-reload`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Masking links the unit name to `/dev/null` (usually in `/etc/systemd/system`), so it cannot be started by anyone or anything. `systemctl unmask` removes that link; then the service can be started and enabled.\n\n- `enable` refuses a masked unit.\n- `daemon-reload` re-reads unit files, but the mask link is still there afterwards.\n- `reset-failed` clears a unit's failed state; it does not remove a mask.",
+          "references": [
+            {
+              "title": "systemctl(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "On host `node2`, a hung process with PID `2210` keeps running after `kill 2210`. A task asks you to end it immediately. Which command does that?",
+          "options": [
+            "`kill -1 2210`",
+            "`kill -STOP 2210`",
+            "`kill -15 2210`",
+            "`kill -9 2210`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Signal 9 (`SIGKILL`) cannot be caught or ignored, so the kernel ends the process at once. Use it after the polite `SIGTERM` has failed, since the process gets no chance to clean up.\n\n- Signal 1 (`SIGHUP`) usually asks a daemon to reload, and can be ignored.\n- `SIGSTOP` pauses the process; it does not end it.\n- Signal 15 (`SIGTERM`) is what plain `kill` already sent.",
+          "references": [
+            {
+              "title": "kill(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/kill.1.html"
+            },
+            {
+              "title": "signal(7) manual page",
+              "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Storage",
+          "prompt": "The disk on host `db1` is busy, and you need to know which processes are doing the reads and writes. Which TWO commands show disk I/O per process? (Choose two.)",
+          "options": [
+            "`iostat -x 1`",
+            "`iotop -o`",
+            "`df -h`",
+            "`vmstat 1`",
+            "`pidstat -d 1`"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "`iotop -o` (run as root) shows only processes that are doing I/O, with their read and write rates. `pidstat -d 1` (from `sysstat`) prints read and write kilobytes per second for each process every second.\n\n- `iostat -x` reports per **device**, not per process.\n- `vmstat` reports system-wide figures.\n- `df -h` shows free space.",
+          "references": [
+            {
+              "title": "pidstat(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/pidstat.1.html"
+            },
+            {
+              "title": "iotop(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/iotop.8.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Users and Groups",
+          "prompt": "A task on host `node1` says user `bob` must change his password at least every 90 days, and his account must stop working after 31 March 2027. Which TWO commands meet the task? (Choose two.)",
+          "options": [
+            "`chage -I 90 bob`",
+            "`chage --mindays 90 bob`",
+            "`chage -E 2027-03-31 bob`",
+            "`chage -M 90 bob`",
+            "`chage -W 90 bob`"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "`chage -M` sets the maximum number of days a password stays valid, and `-E` sets the date on which the account expires. `chage -l bob` lists both.\n\n- `--mindays` (`-m`) sets the **minimum** number of days between password changes.\n- `-W` sets how many days before expiry the user is warned.\n- `-I` sets how many days after the password expires the account stays usable before it is locked; it is not a fixed date.",
+          "references": [
+            {
+              "title": "chage(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/chage.1.html"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "A task on host `db1` asks you to check which I/O scheduler the disk `sda` uses and to switch it to `mq-deadline` on the running system. Which file do you read and write?",
+          "options": [
+            "`/sys/block/sda/queue/scheduler`",
+            "`/proc/partitions`",
+            "`/dev/sda/queue/scheduler`",
+            "`/proc/sys/block/sda/scheduler`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "sysfs exposes block device settings under `/sys/block/<device>/queue/`. Reading `scheduler` lists the available schedulers with the active one in brackets, and `echo mq-deadline > /sys/block/sda/queue/scheduler` switches it. The change lasts until reboot; a udev rule makes it persistent.\n\n- There is no per-disk scheduler file under `/proc/sys`.\n- `/proc/partitions` only lists block devices and their sizes.\n- `/dev/sda` is a device node, not a directory.",
+          "references": [
+            {
+              "title": "Switching the I/O scheduler (kernel documentation)",
+              "url": "https://docs.kernel.org/block/switching-sched.html"
+            },
+            {
+              "title": "sysfs(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/sysfs.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "From host `app1`, `nc -zv 10.0.0.20 5432` immediately prints `Connection refused`, while `ping 10.0.0.20` works. What is the most likely cause?",
+          "options": [
+            "A firewall between the hosts silently drops TCP packets to port 5432 without sending any reply.",
+            "Nothing on `10.0.0.20` listens on TCP port 5432, so that host answers the connection with a reset.",
+            "There is no route from `app1` to `10.0.0.20`, so the kernel refuses to open the connection.",
+            "DNS cannot resolve the name `10.0.0.20`, so `nc` cannot work out which host to connect to."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "\"Connection refused\" means a TCP reset came back: the host is reachable but no socket listens on that port (or a firewall rule rejects with a TCP reset). On `10.0.0.20`, `ss -tln` shows whether the database listens on 5432, and on which address.\n\n- A firewall that drops packets makes the connection hang until it times out.\n- A missing route gives \"No route to host\" or \"Network is unreachable\", and `ping` would fail as well.\n- `10.0.0.20` is an IP address, so no DNS lookup is involved.",
+          "references": [
+            {
+              "title": "connect(2) manual page",
+              "url": "https://man7.org/linux/man-pages/man2/connect.2.html"
+            },
+            {
+              "title": "tcp(7) manual page",
+              "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Operations Deployment",
+          "prompt": "A task asks you to add the kernel boot parameter `audit=1` to every installed kernel so that it is used on all future boots. Which TWO approaches do that on their distribution? (Choose two.)",
+          "options": [
+            "On Ubuntu: add `audit=1` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub`, then run `update-grub`",
+            "On either: create `/etc/sysctl.d/90-audit.conf` with `audit=1`, then run `sysctl --system`",
+            "On either: append `audit=1` to the file `/proc/cmdline` as root",
+            "On RHEL 9: `grubby --update-kernel=ALL --args=\"audit=1\"`",
+            "On either: press `e` in the GRUB menu and add `audit=1` to the line that starts with `linux`"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Kernel boot parameters live in the boot loader configuration. On RHEL, `grubby --update-kernel=ALL --args=...` adds the parameter to every boot entry; on Ubuntu, `GRUB_CMDLINE_LINUX` in `/etc/default/grub` is written into `grub.cfg` by `update-grub`. After the next boot, `cat /proc/cmdline` shows it.\n\n- `sysctl.d` files set runtime kernel parameters under `/proc/sys`, not boot parameters.\n- `/proc/cmdline` is a read-only view of the current boot's command line.\n- Editing the entry in the GRUB menu affects that one boot only.",
+          "references": [
+            {
+              "title": "The kernel's command-line parameters",
+              "url": "https://docs.kernel.org/admin-guide/kernel-parameters.html"
+            },
+            {
+              "title": "RHEL 9: Managing, monitoring, and updating the kernel",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_monitoring_and_updating_the_kernel/index"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "On host `app3`, `free -h` shows the output below, and a colleague says the host is about to run out of memory. Which reading is correct?\n\n```\n               total        used        free      shared  buff/cache   available\nMem:            15Gi       3.1Gi       420Mi       210Mi        12Gi        12Gi\nSwap:          2.0Gi          0B       2.0Gi\n```",
+          "options": [
+            "Yes: memory in `buff/cache` is locked by applications and cannot be given to other ones.",
+            "No: the kernel always uses the 2 GiB of swap first, before it gives out any more RAM.",
+            "No: most memory is page cache the kernel can reclaim, and about 12 GiB is still available.",
+            "Yes: only 420 MiB is free, so the kernel's OOM killer will soon start stopping processes."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Linux uses otherwise idle memory as page cache, so `free` is usually small. The `available` column estimates how much memory new work can get without swapping, counting cache the kernel can drop; here it is about 12 GiB, and no swap is in use.\n\n- A low `free` value is normal; what matters is `available`.\n- Most of `buff/cache` can be reclaimed when applications need memory.\n- Swap is used when memory runs short, not before RAM.",
+          "references": [
+            {
+              "title": "free(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/free.1.html"
+            },
+            {
+              "title": "proc_meminfo(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/proc_meminfo.5.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "Host `node2` uses an nftables table `inet filter` with a chain `input` whose policy is `drop`. A task asks you to allow incoming SSH connections. Which command adds a correct rule?",
+          "options": [
+            "`nft add rule inet filter input dport 22 accept`",
+            "`nft add rule inet filter input tcp dport 22 accept`",
+            "`nft add rule ip filter input tcp dport 22 accept`",
+            "`nft add rule inet filter input tcp dport 22 allow`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A rule names the family, table and chain, then matches (`tcp dport 22`) and a verdict (`accept`). To keep it after a reboot, save it in the file loaded by `nftables.service` (`/etc/nftables.conf` on Ubuntu, a file included from `/etc/sysconfig/nftables.conf` on RHEL).\n\n- `dport` needs a protocol in front of it, such as `tcp`; on its own it is a syntax error.\n- `allow` is not an nftables verdict; the verdict is `accept`.\n- `ip filter` is a different table from `inet filter`, so the command fails or changes the wrong table.",
+          "references": [
+            {
+              "title": "nftables wiki: Quick reference",
+              "url": "https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes"
+            },
+            {
+              "title": "nftables wiki: Simple rule management",
+              "url": "https://wiki.nftables.org/wiki-nftables/index.php/Simple_rule_management"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Users and Groups",
+          "prompt": "On host `node2`, `getfacl /srv/reports/q4.csv` shows the output below. User `alice` cannot write to the file. What is the most likely cause?\n\n```\n# file: srv/reports/q4.csv\n# owner: root\n# group: finance\nuser::rw-\nuser:alice:rw-        #effective:r--\ngroup::r--\nmask::r--\nother::---\n```",
+          "options": [
+            "The `other::---` entry overrides every named-user entry in the ACL.",
+            "alice must also be in the owning group `finance` to use her entry.",
+            "Named-user entries apply only to directories, not to regular files.",
+            "The ACL mask is `r--`, which limits alice's named-user entry to read only."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The mask sets the maximum permissions for named users, named groups and the owning group, so alice's effective permissions are `r--` (which is why `getfacl` adds `#effective:r--` to her line). A `chmod g-w` on a file with an ACL lowers the mask. `setfacl -m m::rw /srv/reports/q4.csv` restores write access.\n\n- `other` applies only to users who match no other entry; alice matches her own.\n- Named-user entries work on files and directories alike.\n- A named-user entry needs no group membership.",
+          "references": [
+            {
+              "title": "acl(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/acl.5.html"
+            },
+            {
+              "title": "setfacl(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/setfacl.1.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Essential Commands",
+          "prompt": "The certificate authority returned `site.crt`, and its own certificate is in `ca.crt`. Before installing `site.crt`, a task asks you to confirm that it was issued by that CA and is currently valid. Which command does that?",
+          "options": [
+            "`openssl verify -CAfile site.crt ca.crt`",
+            "`openssl x509 -in ca.crt -noout -checkend 0`",
+            "`openssl verify -CAfile ca.crt site.crt`",
+            "`openssl x509 -in site.crt -noout -issuer`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`openssl verify` builds the chain from `site.crt` to a trusted certificate in `-CAfile`, checking the signatures and validity dates, and prints `site.crt: OK` on success.\n\n- With the files swapped, OpenSSL tries to verify the CA certificate against `site.crt` and fails.\n- `-issuer` prints the issuer's name, which anyone can copy; it does not check the signature or the dates.\n- `-checkend 0` on `ca.crt` only says whether the CA certificate has expired.",
+          "references": [
+            {
+              "title": "openssl-verify (OpenSSL documentation)",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-verify/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "A task on a Rocky Linux 9 host asks you to add the internal repository at `https://repo.example.com/el9/app/`, signed with the key at `https://repo.example.com/RPM-GPG-KEY-app`, so that `dnf install` can use it. Which file does that?",
+          "options": [
+            "`/etc/yum.repos.d/app.repo`:\n```\nname=Internal app repository\nbaseurl=https://repo.example.com/el9/app/\ngpgcheck=1\ngpgkey=https://repo.example.com/RPM-GPG-KEY-app\n```",
+            "`/etc/yum.repos.d/app.repo`:\n```\n[app]\nname=Internal app repository\nurl=https://repo.example.com/el9/app/\ngpgcheck=1\ngpgkey=https://repo.example.com/RPM-GPG-KEY-app\n```",
+            "`/etc/yum.repos.d/app.conf`:\n```\n[app]\nname=Internal app repository\nbaseurl=https://repo.example.com/el9/app/\ngpgcheck=1\ngpgkey=https://repo.example.com/RPM-GPG-KEY-app\n```",
+            "`/etc/yum.repos.d/app.repo`:\n```\n[app]\nname=Internal app repository\nbaseurl=https://repo.example.com/el9/app/\ngpgcheck=1\ngpgkey=https://repo.example.com/RPM-GPG-KEY-app\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "DNF reads repository definitions from files ending in `.repo` in `/etc/yum.repos.d/`. Each repository is an INI section whose header (`[app]`) is the repository ID, with `baseurl=` for its location and `gpgcheck=1` plus `gpgkey=` for signature checking. Check it with `dnf repolist`.\n\n- A file ending in `.conf` in that directory is not read.\n- Without a `[section]` header the file is not a valid repository definition.\n- `url=` is not a repository option; the location goes in `baseurl=` (or `mirrorlist=`/`metalink=`).",
+          "references": [
+            {
+              "title": "Rocky Linux admin guide: software management",
+              "url": "https://docs.rockylinux.org/books/admin_guide/13-softwares/"
+            },
+            {
+              "title": "RHEL 9: Managing software with the DNF tool",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Networking",
+          "prompt": "On an Ubuntu 24.04 server, a task asks you to give `enp1s0` the static addresses `192.0.2.20/24` and `2001:db8:10::20/64`, with the default gateways `192.0.2.1` and `2001:db8:10::1`. Which file in `/etc/netplan/`, applied with `netplan apply`, does that?",
+          "options": [
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp1s0:\n      addresses:\n        - 192.0.2.20/24\n        - \"2001:db8:10::20/64\"\n      routes:\n        - to: default\n          via: 192.0.2.1\n        - to: default\n          via: \"2001:db8:10::1\"\n```",
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp1s0:\n      addresses:\n        - 192.0.2.20/24\n        - \"2001:db8:10::20/64\"\n      routes:\n        - to: default\n          gateway: 192.0.2.1\n        - to: default\n          gateway: \"2001:db8:10::1\"\n```",
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp1s0:\n      addresses: [192.0.2.20/24]\n      addresses6: [\"2001:db8:10::20/64\"]\n      routes:\n        - to: default\n          via: 192.0.2.1\n        - to: default\n          via: \"2001:db8:10::1\"\n```",
+            "```yaml\nnetwork:\n  version: 2\n  ethernets:\n    enp1s0:\n      addresses:\n        - 192.0.2.20\n        - \"2001:db8:10::20\"\n      routes:\n        - to: default\n          via: 192.0.2.1\n        - to: default\n          via: \"2001:db8:10::1\"\n```"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Netplan takes IPv4 and IPv6 addresses in one `addresses` list, each with its prefix length, and default routes as `routes` entries with `to: default` and `via:`. `netplan try` or `netplan apply` activates the file, and `ip -6 addr` and `ip -6 route` confirm the result.\n\n- Addresses without a prefix length are rejected.\n- There is no `addresses6` key; IPv6 addresses go in `addresses`.\n- A route's next hop is set with `via:`; `gateway:` is not a route key.",
+          "references": [
+            {
+              "title": "Netplan YAML configuration reference",
+              "url": "https://netplan.readthedocs.io/en/stable/netplan-yaml/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "Host `node1` runs `nbd-server` with this `/etc/nbd-server/config`:\n\n```\n[generic]\n    user = nbd\n    group = nbd\n[disk1]\n    exportname = /srv/nbd/disk1.img\n```\n\nOn host `node2`, the `nbd` kernel module is loaded with `modprobe nbd`. A task asks you to attach the export as the block device `/dev/nbd0` on `node2`. Which command does that?",
+          "options": [
+            "`nbd-client node1 /dev/nbd0 -N /srv/nbd/disk1.img`",
+            "`mount -t nbd node1:disk1 /mnt/disk1`",
+            "`nbd-client -d /dev/nbd0 node1 -N disk1`",
+            "`nbd-client node1 /dev/nbd0 -N disk1`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Each section after `[generic]` in `/etc/nbd-server/config` defines one export, and the **section name** (`disk1`) is the export name a client asks for with `-N` (`-name`). Despite its name, `exportname =` is only the path of the file on the server. `nbd-client node1 /dev/nbd0 -N disk1` connects to `node1` on the default port 10809 and attaches the export as `/dev/nbd0`, which `lsblk` then shows and which you can format or mount like a local disk. To connect it at boot, add `nbd0 node1 disk1` to `/etc/nbdtab`.\n\n- The file path is not the export name, so the server has no export called `/srv/nbd/disk1.img`.\n- There is no `nbd` filesystem type: NBD provides a block device, which `nbd-client` must attach before anything can be mounted from it.\n- `-d` disconnects `/dev/nbd0`; it does not attach an export.",
+          "references": [
+            {
+              "title": "nbd-client(8) (Ubuntu manual pages)",
+              "url": "https://manpages.ubuntu.com/manpages/noble/man8/nbd-client.8.html"
+            },
+            {
+              "title": "nbd-server(5): /etc/nbd-server/config (Ubuntu manual pages)",
+              "url": "https://manpages.ubuntu.com/manpages/noble/man5/nbd-server.5.html"
+            },
+            {
+              "title": "Network Block Device (Linux kernel documentation)",
+              "url": "https://docs.kernel.org/admin-guide/blockdev/nbd.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "On a Rocky Linux 9 host with SELinux enforcing, a task asks you to make `sshd` listen on TCP port `2222`. After setting `Port 2222` and restarting the service, `journalctl -u sshd` shows `Bind to port 2222 on 0.0.0.0 failed: Permission denied.` Which command fixes the cause persistently?",
+          "options": [
+            "`semanage port -a -t http_port_t -p tcp 2222`",
+            "`setsebool -P ssh_sysadm_login on`",
+            "`restorecon -Rv /etc/ssh`",
+            "`semanage port -a -t ssh_port_t -p tcp 2222`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "SELinux lets `sshd` bind only to ports labelled `ssh_port_t` (by default 22). `semanage port -a` adds 2222 to that type in the policy, which persists across reboots; check it with `semanage port -l | grep ssh`. The firewall still has to allow the port too.\n\n- `http_port_t` is the type for web server ports, which `sshd` may not bind to.\n- The boolean `ssh_sysadm_login` controls logins as the `sysadm_r` role, not ports.\n- `restorecon` fixes file labels; the denial is about a network port.",
+          "references": [
+            {
+              "title": "RHEL 9: Using SELinux",
+              "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Storage",
+          "prompt": "On NFS server `nfs1`, `/etc/exports` contains the line below. After `exportfs -ra`, hosts outside `192.0.2.0/24` can mount `/srv/share` read-write, while hosts inside it can mount it only read-only. What is the most likely cause?\n\n```\n/srv/share 192.0.2.0/24 (rw,sync)\n```",
+          "options": [
+            "The space before `(rw,sync)` gives those options to every host; the subnet gets the defaults.",
+            "`sync` keeps the listed clients read-only until the export is changed to use `async`.",
+            "Re-exporting with `exportfs -ra` applies `root_squash`, which makes listed clients read-only.",
+            "Subnets must be written as `192.0.2.*`, because the NFS server ignores CIDR notation."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In `/etc/exports`, options must follow the client with no space: `192.0.2.0/24(rw,sync)`. With a space, `192.0.2.0/24` gets the default options (including `ro`), and `(rw,sync)` becomes an entry for all hosts. Fix the line and run `exportfs -ra`; `exportfs -v` shows the result.\n\n- `sync` controls when writes are committed to disk, not read-only access.\n- `root_squash` maps the remote root user to an unprivileged user; it doesn't make an export read-only.\n- CIDR notation is valid for client networks.",
+          "references": [
+            {
+              "title": "exports(5) manual page",
+              "url": "https://man7.org/linux/man-pages/man5/exports.5.html"
+            },
+            {
+              "title": "exportfs(8) manual page",
+              "url": "https://man7.org/linux/man-pages/man8/exportfs.8.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Operations Deployment",
+          "prompt": "A service that hangs during boot stops host `node3` from reaching a login prompt. At the GRUB menu you press `e` to edit the boot entry. What do you append to the line that starts with `linux` to boot into a root shell with only the basic system running?",
+          "options": [
+            "`systemctl isolate rescue.target`",
+            "`systemd.unit=multi-user.target`",
+            "`init=rescue.target`",
+            "`systemd.unit=rescue.target`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`systemd.unit=` on the kernel command line tells systemd which target to boot. `rescue.target` mounts local filesystems and starts a single-user root shell (after the root password) without the normal services, so you can disable the faulty one.\n\n- `multi-user.target` is the normal non-graphical boot, which would start the hanging service again.\n- `init=` expects the path of a program to run as PID 1, not a target name.\n- `systemctl isolate` is a command for a running system; it means nothing on the kernel command line.",
+          "references": [
+            {
+              "title": "kernel-command-line (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/kernel-command-line.html"
+            },
+            {
+              "title": "systemd.special (systemd documentation)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Users and Groups",
+          "prompt": "On an Ubuntu host, a task asks for the alias `ll='ls -alF --color=auto'` in every interactive bash shell of every user, including terminals that are not login shells. Which file should you add it to?",
+          "options": [
+            "`/etc/bashrc`",
+            "`/etc/bash.bashrc`",
+            "`/etc/profile`",
+            "`/etc/environment`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "On Ubuntu, interactive non-login bash shells read `/etc/bash.bashrc` (and then `~/.bashrc`), and Ubuntu's `/etc/profile` also sources it for login shells. On RHEL the equivalent file is `/etc/bashrc`, read from each user's `~/.bashrc`.\n\n- `/etc/profile` is read by login shells only, so new terminal windows that are not login shells miss the alias.\n- `/etc/bashrc` is the RHEL name; Ubuntu's bash does not read it.\n- `/etc/environment` holds plain `NAME=value` variables for `pam_env`; it is not a shell script and cannot define aliases.",
+          "references": [
+            {
+              "title": "bash(1) manual page",
+              "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
