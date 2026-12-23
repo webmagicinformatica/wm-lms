@@ -108,3 +108,36 @@ Before publishing (Coming soon):
 
 ![Coming soon, iPhone 13](screenshots/cb35-pre-courses_cks-exam-prep-iphone13.png)
 ![Mock-test pack, iPhone 13](screenshots/cb35-pre-mock-tests_kubernetes-cks-iphone13.png)
+
+## Videos in
+
+- Renderer `daily` run 51448126739: 43 jobs, all successful (plan, 41 videos, publish). The renderer's
+  `state/published.json` lists all 41 CKS lesson ids.
+- The live course API lists all 51 lessons as video with a duration, 3 hr 55 min in total.
+
+## Publish (CB35-12)
+
+`set_course_price_and_publish cks-exam-prep 149 publish`:
+- Dry run (51457855627): "price 0.00 -> 149 INR; status COMING_SOON -> PUBLISHED; launch announcement".
+- `--apply` (51458638771): "saved; 1 launch announcement(s) sent".
+- 51 lessons puts the course in the large size band (more than about 50 lessons), so ₹149.
+- Free previews: lesson 1 (the CKS exam overview) and lab 01-1 (building the practice cluster); `set_free_previews`
+  dry run (51458769053) found both already on.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹149, "Log in to enroll", no Coming soon, "Practice for" card, "51 video lessons (3 hr 55 min)"; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lesson 03 (paid) | redirects to `/login`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Pack page | "Buy just this mock test", 40 questions, 120 min, 67%; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked: paid lessons and labs from inside, because there is no learner test login. The labs were not run on a
+real cluster; steps whose details can change (Cilium ingress values, package sources) point to the current docs.
+
+![Published, desktop](screenshots/cb35-post-course-desktop.png)
+![Published, iPhone 13](screenshots/cb35-post-course-iphone13.png)
+![Lesson 01, logged out, iPhone 13](screenshots/cb35-post-lesson01-iphone13.png)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb35-post-lab01-iphone13.png)
