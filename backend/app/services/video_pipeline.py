@@ -245,6 +245,15 @@ def live_claim(row: VideoPipelineLesson | None, now: datetime) -> bool:
     return row is not None and row.status == "claimed" and row.claimed_at >= now - CLAIM_HOLD
 
 
+def youtube_move_claim(lesson: Lesson, row: VideoPipelineLesson | None, now: datetime) -> bool:
+    """A live claim from `claim_youtube_lessons` (P8-27) on a lesson that still plays the same YouTube video."""
+    from app.services.youtube import extract_youtube_video_id
+
+    return bool(
+        live_claim(row, now) and row.youtube_id and extract_youtube_video_id(lesson.video_url or "") == row.youtube_id
+    )
+
+
 def recently_attached_blob(row: VideoPipelineLesson | None, now: datetime) -> bool:
     return (
         row is not None and row.status == "blob" and row.attached_at is not None
@@ -369,6 +378,96 @@ async def claim_for_rerender(db: AsyncSession, lesson_ids: list[uuid.UUID], *, a
     else:
         await db.rollback()
     return out
+
+async def claim_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
+    """Lets the pipeline move lessons off YouTube (P8-27): the old dabeer.ai courses are re-rendered from their own
+    source and uploaded as Blob videos. A lesson qualifies when its video is a YouTube link, it is used only in
+    courses the pipeline works on, and it has no pipeline row or only a released or lapsed claim. It gets a 7-day
+    claim with its YouTube id kept on the row (`restore_youtube_lessons` puts it back). The YouTube video stays on the
+    lesson until the Blob video is attached. Commits only with `apply`."""
+    from app.models.course import VideoProvider
+    from app.services.youtube import extract_youtube_video_id
+
+    now = datetime.now(timezone.utc)
+    out: list[tuple[uuid.UUID, str]] = []
+    for lesson_id in lesson_ids:
+        lesson = await db.scalar(
+            select(Lesson).where(Lesson.id == lesson_id).with_for_update().execution_options(populate_existing=True)
+        )
+        if lesson is None:
+            out.append((lesson_id, "skipped: no such lesson"))
+            continue
+        yid = extract_youtube_video_id(lesson.video_url or "")
+        if yid is None or lesson.video_provider not in (VideoProvider.YOUTUBE, None):
+            out.append((lesson_id, "skipped: its video isn't a YouTube link"))
+            continue
+        if not in_work_courses(await lesson_course_statuses(db, lesson.id)):
+            out.append((lesson_id, "skipped: used in a course the pipeline doesn't work on"))
+            continue
+        row = await db.scalar(
+            select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == lesson.id).with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if row is not None and not (row.status == "released" or (row.status == "claimed" and (row.youtube_id in (None, yid)))):
+            out.append((lesson_id, f"skipped: the pipeline already has it ({row.status})"))
+            continue
+        if row is None:
+            row = VideoPipelineLesson(lesson_id=lesson.id)
+            db.add(row)
+        row.status = "claimed"
+        row.claimed_at = now
+        row.upload_id = None
+        row.youtube_id = yid
+        row.rerender_until = None
+        row.updated_at = now
+        out.append((lesson_id, "claimed for 7 days" if apply else "would claim (dry run)"))
+    if apply:
+        await db.commit()
+    else:
+        await db.rollback()
+    return out
+
+
+async def restore_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
+    """The way back for `claim_youtube_lessons` (P8-27): a lesson whose pipeline row keeps a YouTube id gets that
+    YouTube video back, its Blob upload (if any) is deleted and the row is released. Commits only with `apply`."""
+    from app.models.course import LessonType, VideoProvider
+
+    out: list[tuple[uuid.UUID, str]] = []
+    to_delete: list[str] = []
+    for lesson_id in lesson_ids:
+        lesson = await db.scalar(
+            select(Lesson).where(Lesson.id == lesson_id).with_for_update().execution_options(populate_existing=True)
+        )
+        row = await db.scalar(
+            select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == lesson_id).with_for_update()
+            .execution_options(populate_existing=True)
+        ) if lesson is not None else None
+        if lesson is None or row is None or not row.youtube_id or row.status not in ("claimed", "blob"):
+            out.append((lesson_id, "skipped: no saved YouTube video to put back"))
+            continue
+        url = f"https://www.youtube.com/watch?v={row.youtube_id}"
+        own = storage.pipeline_video_blob(lesson.video_url, lesson.id)
+        if own:
+            to_delete += storage.companion_blobs(own)
+        if row.upload_id is not None:
+            to_delete += storage.companion_blobs(storage.pipeline_blob_names(lesson.id, row.upload_id)[0])
+        lesson.video_url = url
+        lesson.video_provider = VideoProvider.YOUTUBE
+        lesson.type = LessonType.VIDEO
+        row.status = "released"
+        row.upload_id = None
+        row.rerender_until = None
+        row.updated_at = datetime.now(timezone.utc)
+        out.append((lesson_id, "YouTube video back" if apply else "would put the YouTube video back (dry run)"))
+    if apply:
+        await db.commit()
+        if to_delete:
+            await delete_unused_blobs(db, list(dict.fromkeys(to_delete)))
+    else:
+        await db.rollback()
+    return out
+
 
 async def remaining_by_course(db: AsyncSession, s: CourseStudioSettings) -> tuple[list[_Course], dict[uuid.UUID, int]]:
     """Lessons still waiting for a video (claimable now), per course."""

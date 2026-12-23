@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Old courses off YouTube, P8-27, part 1)
+
+- Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons`: a lesson that plays a YouTube video can now
+  take a Blob video from the video pipeline (the YouTube video plays until the new one is attached), and can be put
+  back to its YouTube video. They print lesson ids and a fingerprint, never video links. First use: the old
+  AI for Beginners, Prompting for Professionals, AI Builder, AWS Foundation and Docker lessons, re-rendered from their
+  own source with WebMagic branding.
+
 ## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
 
 - New course **Prometheus Certified Associate (PCA) Exam Prep**: 12 sections and 61 lessons covering the five exam
