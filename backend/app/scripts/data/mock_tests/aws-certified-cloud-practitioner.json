@@ -82,21 +82,21 @@
         {
           "type": "single",
           "domain": "Cloud Concepts",
-          "prompt": "Which statement describes an AWS Region?",
+          "prompt": "A company runs 40 EC2 instances that average 10 percent CPU utilisation. It wants to cut costs without hurting performance by matching instance types and sizes to what the workloads actually need. Which cloud economics concept is this?",
           "options": [
-            "A single data center that houses all AWS services for a country",
-            "A logical group of AWS accounts managed by one billing owner",
-            "A separate geographic area that contains multiple, isolated Availability Zones",
-            "A network of edge locations that cache content close to users"
+            "Over-provisioning for peak demand",
+            "Rightsizing",
+            "Scaling up to the largest instance size",
+            "Moving from variable to fixed costs"
           ],
           "correct": [
-            2
+            1
           ],
-          "explanation": "A **Region** is a physical location in the world with **multiple Availability Zones** (clusters of data centers).\n\n- A single data center is not a Region; Regions have at least three AZs in most cases.\n- Edge locations are part of the CloudFront and Route 53 edge network, not Regions.\n- Grouping accounts for billing describes AWS Organizations.",
+          "explanation": "**Rightsizing** matches resource types and sizes to actual workload needs at the lowest cost, for example moving under-used instances to smaller sizes. AWS Compute Optimizer and Cost Explorer can recommend changes.\n\n- Over-provisioning for peak is the on-premises habit that rightsizing removes.\n- Larger sizes raise cost for instances that are already under-used.\n- The cloud moves you from fixed to variable cost, not the reverse.",
           "references": [
             {
-              "title": "AWS Global Infrastructure",
-              "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+              "title": "Right Sizing: Provisioning Instances to Match Workloads",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-right-sizing/cost-optimization-right-sizing.html"
             }
           ]
         },
@@ -210,7 +210,7 @@
         },
         {
           "type": "single",
-          "domain": "Cloud Concepts",
+          "domain": "Cloud Technology and Services",
           "prompt": "A company has an on-premises data center and wants to run some workloads there while keeping others in AWS, connected together. Which deployment model is this?",
           "options": [
             "Hybrid",
@@ -340,17 +340,17 @@
         {
           "type": "single",
           "domain": "Cloud Concepts",
-          "prompt": "Which AWS service helps a team deploy the same set of resources repeatedly and consistently by describing them in a template, supporting the principle of infrastructure as code?",
+          "prompt": "A company builds each new test environment by hand, which takes days and often introduces configuration mistakes. It plans to define its environments as code with AWS CloudFormation. Which benefit of automation does this deliver?",
           "options": [
-            "AWS Artifact",
-            "Amazon Inspector",
-            "AWS CloudFormation",
-            "AWS Config"
+            "No charges for the resources the templates create",
+            "Repeatable provisioning with fewer errors and less manual effort",
+            "Guaranteed 100 percent availability for every resource",
+            "Responsibility for application security moves to AWS"
           ],
           "correct": [
-            2
+            1
           ],
-          "explanation": "**CloudFormation** provisions resources from templates, giving repeatable, version-controllable infrastructure.\n\n- Config records and evaluates resource configuration.\n- Inspector scans for vulnerabilities.\n- Artifact provides compliance reports.",
+          "explanation": "Automating provisioning with **infrastructure as code** makes environments quick to create, identical every time and less dependent on manual work, which lowers operational cost and error rates.\n\n- You still pay for the resources a template creates.\n- Automation does not guarantee availability.\n- Application security stays with the customer under the shared responsibility model.",
           "references": [
             {
               "title": "What is AWS CloudFormation",
@@ -385,7 +385,7 @@
           "prompt": "A company wants predictable discounts on EC2 usage in exchange for committing to a consistent amount of compute spend (measured in dollars per hour) for one or three years, with flexibility across instance families and Regions. Which option fits BEST?",
           "options": [
             "Dedicated Hosts on-demand",
-            "Standard On-Demand Instances",
+            "On-Demand Instances",
             "Compute Savings Plans",
             "Spot Instances"
           ],
@@ -476,7 +476,7 @@
           "correct": [
             2
           ],
-          "explanation": "Every customer, including those on the free Basic plan, can use **AWS documentation, whitepapers and AWS re:Post** community Q&A, plus account and billing support and the AWS Health Dashboard.\n\n- Phone access to support engineers requires a paid plan.\n- Technical Account Managers are only part of the top-tier plans.\n- Infrastructure event management is a paid-plan feature.\n\nThe current plans are Basic, Business Support+, Enterprise Support and Unified Operations (Developer, Business and Enterprise On-Ramp Support closed to new customers in December 2025). Check the plan comparison page for exact inclusions.",
+          "explanation": "Every customer, including those on the free Basic plan, can use **AWS documentation, whitepapers and AWS re:Post** community Q&A, plus account and billing support and the AWS Health Dashboard.\n\n- Phone access to support engineers requires a paid plan.\n- A designated Technical Account Manager comes with Enterprise Support and Unified Operations, not Business Support+.\n- Infrastructure event management is a paid-plan feature.\n\nThe current plans are Basic, Business Support+, Enterprise Support and Unified Operations (Developer, Business and Enterprise On-Ramp Support closed to new customers in December 2025 and end on 1 January 2027). Check the plan comparison page for exact inclusions.",
           "references": [
             {
               "title": "AWS Support plans",
@@ -521,7 +521,7 @@
             0,
             4
           ],
-          "explanation": "The AWS Free Tier includes **always-free offers** (monthly allowances on selected services that do not expire) and, for new customers, **credits** (up to USD 200) that cover eligible usage for the first months, plus short-term trials on some services.\n\n- No service is unlimited, and the free plan does not include every service.\n- Paid support plans are not part of the Free Tier; every account gets Basic Support.\n- Data transfer out is free only up to a monthly allowance.\n\nAccounts created before 15 July 2025 had the older 12-month free-trial model; check the Free Tier page for the current details.",
+          "explanation": "The AWS Free Tier includes **always-free offers** (monthly allowances on selected services that do not expire) and, for new customers, **credits** (up to USD 200) that cover eligible usage on the free plan for up to six months (or longer on a paid plan), plus short-term trials on some services.\n\n- No service is unlimited, and the free plan does not include every service.\n- Paid support plans are not part of the Free Tier; every account gets Basic Support.\n- Data transfer out is free only up to a monthly allowance.\n\nAccounts created before 15 July 2025 had the older 12-month free-trial model; check the Free Tier page for the current details.",
           "references": [
             {
               "title": "AWS Free Tier",
@@ -579,7 +579,7 @@
             "Create one shared IAM user for the whole team",
             "Share the root user credentials with the employee",
             "Give the employee the access keys of a senior administrator",
-            "Create an individual IAM identity for the employee and grant least privilege permissions"
+            "Give the employee their own IAM identity with least-privilege permissions"
           ],
           "correct": [
             3
@@ -961,22 +961,22 @@
         },
         {
           "type": "single",
-          "domain": "Cloud Technology and Services",
-          "prompt": "A company needs a virtual server in the cloud where it controls the operating system and installed software. Which service should it choose?",
+          "domain": "Cloud Concepts",
+          "prompt": "A company already owns Microsoft Windows Server licences and wants to use them on AWS instead of paying for licences again. Which licensing approach is this?",
           "options": [
-            "Amazon EC2",
-            "AWS Lambda",
-            "Amazon S3",
-            "Amazon Route 53"
+            "License-included instances",
+            "Bring Your Own License (BYOL)",
+            "Spot Instances",
+            "Pay-per-query pricing"
           ],
           "correct": [
-            0
+            1
           ],
-          "explanation": "**Amazon EC2** provides resizable virtual servers with OS-level control.\n\n- Lambda runs code without servers to manage, so you do not control an OS.\n- S3 stores objects.\n- Route 53 provides DNS.",
+          "explanation": "**BYOL** lets you use eligible licences you already own on AWS (sometimes on Dedicated Hosts, depending on the licence terms), so you do not pay for the licence twice. AWS License Manager helps track them.\n\n- License-included instances build the licence into the hourly price, which suits companies without existing licences.\n- Spot is a compute purchasing option, not a licensing model.\n- Pay-per-query describes services such as Amazon Athena.",
           "references": [
             {
-              "title": "What is Amazon EC2",
-              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+              "title": "What is AWS License Manager?",
+              "url": "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
             }
           ]
         },
@@ -1408,7 +1408,7 @@
           "correct": [
             3
           ],
-          "explanation": "**SageMaker AI** is a managed platform for building, training and deploying ML models.\n\n- Rekognition is a pre-trained image and video analysis service, not a platform for training your own models.\n- Glue is for data integration.\n- App Runner deploys web apps and APIs.",
+          "explanation": "**SageMaker AI** is a managed platform for building, training and deploying ML models.\n\n- Rekognition is a pre-trained image and video analysis API (Custom Labels can adapt it), not a general platform for building, training and deploying any ML model.\n- Glue is for data integration.\n- App Runner deploys web apps and APIs.",
           "references": [
             {
               "title": "What is Amazon SageMaker AI",
@@ -1468,9 +1468,9 @@
           "domain": "Cloud Concepts",
           "prompt": "A company expects steady growth but cannot predict how fast. It does not want to guess capacity and end up with idle servers or shortages. Which AWS Cloud advantage addresses this?",
           "options": [
-            "Avoid ever needing to monitor the application",
-            "Receive a fixed discount on all hardware purchases",
-            "Move all responsibility for application bugs to AWS",
+            "Avoid ever needing to monitor the application because AWS watches it for you",
+            "Receive a fixed discount on every hardware purchase made through AWS",
+            "Move all responsibility for application bugs and code quality over to AWS",
             "Stop guessing capacity because resources can be scaled to actual demand"
           ],
           "correct": [
@@ -1486,13 +1486,13 @@
         },
         {
           "type": "single",
-          "domain": "Cloud Concepts",
+          "domain": "Cloud Technology and Services",
           "prompt": "Which of the following describes an AWS edge location?",
           "options": [
             "A site used by services such as Amazon CloudFront to cache content closer to users",
-            "A partner data center where customers store backups",
-            "A virtual network you create in your account",
-            "A cluster of data centers that hosts Amazon EC2 instances"
+            "A partner-operated data center where customers keep their long-term backups",
+            "A logically isolated virtual network that you create inside your own AWS account",
+            "A cluster of data centers inside a Region that runs Amazon EC2 instances"
           ],
           "correct": [
             0
@@ -1508,21 +1508,21 @@
         {
           "type": "single",
           "domain": "Cloud Concepts",
-          "prompt": "Which statement about Availability Zones (AZs) is correct?",
+          "prompt": "Leadership asks which business outcomes the AWS Cloud Adoption Framework (AWS CAF) says a cloud transformation can deliver. Which of the following is one of them?",
           "options": [
-            "An AZ is a single global data center shared by all Regions",
-            "All AZs in a Region share one power supply",
-            "AZs are only available for on-premises customers",
-            "Each AZ has independent power, cooling and networking and AZs in a Region are connected by low-latency links"
+            "Reduced business risk",
+            "No further need for IT staff",
+            "Workloads that can never fail",
+            "An end to compliance obligations"
           ],
           "correct": [
-            3
+            0
           ],
-          "explanation": "AZs are physically separate locations inside a Region, with redundant power and networking, connected by fast private links to support high availability.\n\n- AZs belong to a specific Region.\n- A shared power supply would defeat the purpose of isolation.\n- AZs are AWS infrastructure, not on-premises.",
+          "explanation": "The AWS CAF names four business outcomes: **reduced business risk**, improved environmental, social and governance (ESG) performance, increased revenue and increased operational efficiency.\n\n- The cloud changes IT roles rather than removing them.\n- No platform makes failure impossible; you design for failure.\n- Compliance obligations remain under the shared responsibility model.",
           "references": [
             {
-              "title": "AWS Global Infrastructure",
-              "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+              "title": "AWS Cloud Adoption Framework",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html"
             }
           ]
         },
@@ -1678,7 +1678,7 @@
         },
         {
           "type": "single",
-          "domain": "Cloud Concepts",
+          "domain": "Cloud Technology and Services",
           "prompt": "A company needs to run applications on AWS infrastructure installed in its own on-premises data center to meet low latency and local processing needs. Which service provides this?",
           "options": [
             "AWS Direct Connect",
@@ -1700,7 +1700,7 @@
         {
           "type": "multiple",
           "choose": 2,
-          "domain": "Cloud Concepts",
+          "domain": "Cloud Technology and Services",
           "prompt": "Which are advantages of using AWS Local Zones? (Choose two.)",
           "options": [
             "Replace Availability Zones entirely",
@@ -1724,7 +1724,7 @@
         {
           "type": "single",
           "domain": "Cloud Concepts",
-          "prompt": "A company wants to gain the ability to deploy changes frequently, with small reversible changes. Which Well-Architected design principle supports this?",
+          "prompt": "A company wants each production release to carry less risk and to be easy to roll back if something goes wrong. Which Operational Excellence design principle supports this?",
           "options": [
             "Perform changes only on production without testing",
             "Make frequent, small, reversible changes",
@@ -1747,15 +1747,15 @@
           "domain": "Cloud Concepts",
           "prompt": "Which cloud concept means that an application continues operating at a reduced level or without interruption when some components fail?",
           "options": [
-            "High availability and fault tolerance",
+            "Fault tolerance",
             "Data residency",
-            "Vertical scaling only",
+            "Vertical scaling",
             "Capital expenditure"
           ],
           "correct": [
             0
           ],
-          "explanation": "**High availability / fault tolerance** describe a system's ability to keep working despite component failures, often via redundancy across AZs.\n\n- Vertical scaling changes the size of a resource.\n- Capital expenditure is a cost type.\n- Data residency concerns where data is stored.",
+          "explanation": "**Fault tolerance** (closely related to high availability) is a system's ability to keep working despite component failures, often via redundancy across AZs.\n\n- Vertical scaling changes the size of a resource.\n- Capital expenditure is a cost type.\n- Data residency concerns where data is stored.",
           "references": [
             {
               "title": "AWS Well-Architected Framework",
@@ -1981,10 +1981,10 @@
           "domain": "Security and Compliance",
           "prompt": "Which of the following is an example of 'inherited' controls in the shared responsibility model?",
           "options": [
-            "A customer's configuration of its security groups",
-            "A customer's own password policy for application users",
+            "A customer configuring the security group rules for its EC2 instances",
+            "A customer setting its own password policy for its application users",
             "A customer relying on AWS's physical and environmental security controls",
-            "A customer's patching of its guest operating systems"
+            "A customer patching the guest operating systems on its EC2 instances"
           ],
           "correct": [
             2
@@ -2005,7 +2005,7 @@
             "Shared administrator access",
             "Least privilege",
             "Separation of regions",
-            "Defence by obscurity"
+            "Security through obscurity"
           ],
           "correct": [
             1
@@ -2157,7 +2157,7 @@
           "correct": [
             1
           ],
-          "explanation": "**Security Hub** centralises findings and runs automated compliance checks.\n\n- Direct Connect is a network link, Glacier is archive storage, and Batch runs batch jobs.",
+          "explanation": "**AWS Security Hub** brings findings from GuardDuty, Inspector, Macie and partner tools into one place and prioritises them. Its automated best-practice and compliance checks (for example, AWS Foundational Security Best Practices) are now provided by **AWS Security Hub CSPM**, the name the original Security Hub took in December 2025. The exam guide still calls the service AWS Security Hub.\n\n- Direct Connect is a network link, Glacier is archive storage, and Batch runs batch jobs.",
           "references": [
             {
               "title": "What is AWS Security Hub",
@@ -2298,7 +2298,7 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Security and Compliance",
-          "prompt": "Which TWO security services analyse your resources to detect issues, as opposed to filtering or blocking requests? (Choose two.)",
+          "prompt": "Which TWO services detect and report security issues as findings, rather than filtering or blocking traffic? (Choose two.)",
           "options": [
             "Amazon Inspector",
             "Network ACLs",
@@ -2413,13 +2413,13 @@
           "options": [
             "Amazon Kinesis Data Streams",
             "Amazon Aurora",
-            "AWS Storage Gateway (File Gateway)",
+            "AWS Storage Gateway (Amazon S3 File Gateway)",
             "AWS Lambda"
           ],
           "correct": [
             2
           ],
-          "explanation": "**Storage Gateway** connects on-premises environments to cloud storage and caches data locally; the File Gateway exposes NFS and SMB.\n\n- Kinesis handles streaming data, Lambda runs code, and Aurora is a database.",
+          "explanation": "**AWS Storage Gateway** connects on-premises applications to cloud storage and caches frequently used data locally. **Amazon S3 File Gateway** presents NFS and SMB file shares backed by Amazon S3.\n\n- Kinesis handles streaming data, Lambda runs code, and Aurora is a database.\n\nAmazon FSx File Gateway closed to new customers in October 2024.",
           "references": [
             {
               "title": "What is AWS Storage Gateway",
@@ -2726,22 +2726,22 @@
         },
         {
           "type": "single",
-          "domain": "Cloud Technology and Services",
-          "prompt": "A company wants a relational database compatible with MySQL and PostgreSQL that delivers higher performance and availability than standard engines, as a managed AWS-built service. Which service fits?",
+          "domain": "Cloud Concepts",
+          "prompt": "A company is building a business case for leaving its own data center for AWS. Which cost does it pay directly on premises that, in AWS, is covered by the usage-based prices it pays?",
           "options": [
-            "AWS Lambda",
-            "Amazon S3",
-            "Amazon SQS",
-            "Amazon Aurora"
+            "Data center power, cooling and physical security",
+            "Developer time spent writing application features",
+            "Fees for registering the company's domain names",
+            "Training staff on the company's own business processes"
           ],
           "correct": [
-            3
+            0
           ],
-          "explanation": "**Aurora** is a cloud-built relational database compatible with MySQL and PostgreSQL with high performance and availability.\n\n- S3 is object storage, SQS is a queue, and Lambda is compute.",
+          "explanation": "On premises a company pays for the **facility, power, cooling, physical security and hardware refresh** itself. On AWS these are part of what AWS operates, and the customer pays for the capacity it uses.\n\n- Developers still write features in the cloud.\n- Domain fees and business-process training apply either way.",
           "references": [
             {
-              "title": "What is Amazon Aurora",
-              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+              "title": "Overview of Amazon Web Services",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
             }
           ]
         },
