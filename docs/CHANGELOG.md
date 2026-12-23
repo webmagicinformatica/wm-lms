@@ -19,6 +19,42 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   real exam, for the new certification "Microsoft Certified: Azure AI Apps and Agents Developer Associate", which
   is linked from the course page (#319).
 - Testing report: `docs/testing/cb19-azure-ai-103.md`.
+## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
+
+- New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),
+  following the four sections of Google's exam guide. No coding is needed.
+  - It covers gen AI fundamentals, data and the ML lifecycle, and Google's models (Gemini, Gemma, Imagen and Veo).
+  - It covers the 2026 product line-up: the Gemini app and Gems, Gemini Notebook, Gemini in Workspace, Gemini
+    Enterprise, Agent Search, customer engagement, and Gemini Enterprise Agent Platform with Agent Studio.
+  - It covers ways to improve model output (prompting, grounding, RAG, tuning) and business strategy, Secure AI
+    (SAIF) and Responsible AI.
+  - It has 10 guided hands-on labs (browser, document and one console lab with clean-up) and 14 quizzes
+    (140 questions).
+  - 17 lessons are shared with other AI and exam courses. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **Generative AI Leader Practice Exam 1** and **Practice Exam 2**: 50 questions in 90 minutes each,
+  weighted by domain like the real exam. They are linked from the course page ("Practice for Generative AI Leader"),
+  and the certification page lists the exam's duration, question count, fee and delivery (#318).
+- Fix: course durations just under a whole hour read like "4 hr 60 min". They now read "5 hr". Section badges and
+  clock times ("0:60") had the same rounding flaw and are fixed too.
+- Testing report: `docs/testing/cb20-gcp-genai-leader.md`.
+
+## 23 Dec 2026 (LLMOps: Running AI in Production, CB14, wm-content #35)
+
+- **LLMOps: Running AI in Production** is rebuilt from an empty Coming-soon shell: 10 sections and 46 video lessons
+  (about 3 hr 32 min).
+  - It covers where models run and how inference works (prefill, decode, KV cache, batching, quantization, GPU
+    sizing).
+  - It covers AI gateways with timeouts, retries, fallbacks and caching, plus prompts, model versions and output
+    schemas as code.
+  - It covers evaluation with LLM-as-judge and CI gates, and OpenTelemetry tracing with metrics, SLOs and incident
+    response.
+  - It covers token cost control, guardrails, the OWASP lists, AI supply-chain security (the 2026 LiteLLM
+    compromises), governance (EU AI Act dates) and safe releases on Kubernetes.
+  - It has 13 guided labs in a GitHub Codespace on small open models in Ollama, so no API key or cloud bill is
+    needed, and 10 quizzes (100 questions).
+  - 11 lessons are shared with other courses. No video names a course.
+- Testing report: `docs/testing/cb14-llmops.md`.
 ## 23 Dec 2026 (AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep, CB17, wm-content #36, #38)
 
 - New course **AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep**, ₹149: 16 sections and
@@ -39,7 +75,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
 
 - **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
-  2026). It replaces the old 27-lesson course and stays **Coming soon** until every lesson has its video.
+  2026). It replaces the old 27-lesson course and is **published at ₹149**.
   - All 179 enrolled learners keep access to the new version at no charge (owner decision, BLUEPRINT v60).
   - The old structure was backed up before the replace.
 - 13 sections with 71 video lessons:
