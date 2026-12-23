@@ -34,7 +34,8 @@ their resources and video tracks, quizzes with questions and resources, labs wit
 the sections, lessons, quizzes and labs that are not in the bundle, all in one transaction (a failed backup
 aborts with nothing changed). It locks those rows and refuses, changing nothing, when any learner record
 points at something it would remove (lesson progress, bookmarks, notes, ratings, community posts, quiz
-attempts, achievements, reference documents, video pipeline rows, video tracks). Lessons, quizzes or labs
+attempts, achievements, reference documents, video pipeline rows with an upload or video, video tracks; a bare
+render claim doesn't block and is removed with its lesson). Lessons, quizzes or labs
 that are also used by another course are only unlinked from this one. A lesson or lab that has a video
 (video_url, a pipeline upload or a video track) is never deleted: it is only unlinked, with a warning (run
 --dry-run first to see them).
@@ -341,6 +342,8 @@ async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list, 
         ("lesson notes", LessonNote, LessonNote.lesson_id, lesson_ids),
         ("lesson ratings", LessonRating, LessonRating.lesson_id, lesson_ids),
         ("community posts", CommunityPost, CommunityPost.lesson_id, lesson_ids),
+        # a bare claim (no upload, no YouTube id, nothing attached) is not learner data and holds no video: it
+        # doesn't block, and it goes with the lesson (ON DELETE CASCADE) (CB30, 23 Dec)
         ("video pipeline rows", VideoPipelineLesson, VideoPipelineLesson.lesson_id, lesson_ids),
         ("lesson video tracks", LessonVideoTrack, LessonVideoTrack.lesson_id, lesson_ids),
         ("quiz attempts", QuizAttempt, QuizAttempt.quiz_id, quiz_ids),
@@ -348,9 +351,14 @@ async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list, 
         ("achievements", Achievement, Achievement.quiz_id, quiz_ids),
         ("reference document attachments", CourseReferenceDocAttachment, CourseReferenceDocAttachment.section_id, section_ids),
     ]
+    claim_only = (VideoPipelineLesson.upload_id.is_(None) & VideoPipelineLesson.youtube_id.is_(None)
+                  & VideoPipelineLesson.attached_at.is_(None))
     for name, model, col, ids in checks:
         if ids:
-            n = await db.scalar(select(func.count()).select_from(model).where(col.in_(ids)))
+            q = select(func.count()).select_from(model).where(col.in_(ids))
+            if model is VideoPipelineLesson:
+                q = q.where(~claim_only)
+            n = await db.scalar(q)
             if n:
                 found[name] = n
     return found
