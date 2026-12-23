@@ -114,8 +114,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
 
 - New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
-  following the six domains of the DOP-C02 exam guide. It imports as Coming soon and is published at ₹149 once every
-  lesson has its video.
+  following the six domains of the DOP-C02 exam guide. Published at ₹149 with every lesson's video
+  (95/95); lesson 1 is a free preview.
   - It covers pipelines with CodePipeline V2 and CodeBuild, testing and scanning, and deployments to EC2, Lambda, ECS
     (native blue/green, linear and canary) and EKS.
   - It covers CloudFormation, CDK, StackSets, Control Tower and Systems Manager.

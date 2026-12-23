@@ -400,12 +400,13 @@ Content lives in `wm-content`; this repo gets docs, the tracker and the mock-tes
 | CB25-03 | done | Plan (BLUEPRINT v68): 18 sections, 95 lessons (33 new shared `aws-devops.*`, 4 course-only, 58 reused), 15 labs, 18 quizzes; outline script; shared keys registered (wm-content #49) | Planning | Claude |
 | CB25-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` (wm-content #60) | Content | Claude |
 | CB25-05 | done | Validate (0 errors), `check` (0 problems), unit tests OK; two independent reviews (sections 1–9, 10–18), every finding fixed, incl. shared-style outros for 13 reused Security Specialty lessons (wm-content #60) | Quality | Claude |
-| CB25-06 | blocked | Import: wm-content PR #60 dry run green (37 new + 58 shared lessons); my merge was refused by the permission check, PR number sent to the parent to merge (Coming soon) | Content | Claude |
-| CB25-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB25-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB25-09 | in_progress | Mock-test pack DOP-C02 (none exists): 2 × 75 by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification. Written (wm-content `claude/cb32-kcna`), mock checks pass; review: 2 MUST and 13 SHOULD findings (an ambiguous probes question, IPVS wording, repeats across exams, references) all fixed; site validator OK; pack copied to `backend/app/scripts/data/mock_tests/kubernetes-kcna.json` | Content | Claude |
-| CB25-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
-| CB25-11 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB25-06 | done | Import: wm-content #60 (dry run green; merged by the parent after my merge was refused by the permission check); import run 51401068751, Coming soon | Content | Claude |
+| CB25-07 | done | Renderer #112 (37 jobs, `course_title: ""`, slug in `jobs/order.txt`); `claim_video_lessons` 37; queued `daily` runs rendered all 37 (none dispatched by hand: a run was always pending); videos 95/95 | Content | Claude |
+| CB25-08 | done | No video names a course: all 58 reused lessons re-made after the 22 Dec cutoff; stills of start and end in the report. The 13 reused Security Specialty lessons got shared-style outros (wm-content #60, renderer #114) and are claimed for re-render; their `only` re-renders run one at a time after the wave-6 renders (agreed with the parent) | Quality | Claude |
+| CB25-09 | done | Mock pack DOP-C02: 2 × 75 by domain weight, independent accuracy review (no wrong keys, 10 fixes), wm-lms #342, `import_mock_tests` run 51403129651 (new pack, certification fields filled) | Content | Claude |
+| CB25-10 | done | Live checks desktop 1440 and iPhone 13 (course, lesson 1, a lab, pack, certification): 200, 0 console errors, no horizontal scroll; report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
+| CB25-11 | done | Published at ₹149 (`set_course_price_and_publish`, dry run then `--apply`, run 51452504603); launch announcement sent | Publishing | Claude |
+| CB25-12 | todo | Re-render the 13 reused Security Specialty videos with daily `only` runs, one at a time, once the wave-6 renders are done (claims last 7 days; renew with `rerender_video_lessons --apply` if they lapse) | Content | Claude |
 
 ## Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep (owner, 23 Dec)
 
