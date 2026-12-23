@@ -240,6 +240,24 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: LLMOps: Running AI in Production (owner, 23 Dec)
+
+`llmops-running-ai-in-production`, row 12 of `curriculum-resume.md` (existing Coming-soon shell, content replaced),
+wave 4, its own session (brief `docs/briefs/cb14.md`; plan BLUEPRINT v50). Written in the session, no API key. Not
+an exam course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB14-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons; render by hand; publish by size once every lesson has its video (46 lessons: ₹129) | Decision | You |
+| CB14-01 | done | Research 23 Dec: OTel GenAI conventions (Development, own repo), LiteLLM 2026 compromises, Promptfoo and Langfuse acquisitions, EU AI Act Digital Omnibus dates, OWASP LLM 2026 and Agentic Top 10, Inference Gateway, llm-d, KServe; live course: Coming-soon shell with no sections | Planning | Claude |
+| CB14-02 | done | Plan (BLUEPRINT v50): 10 sections, 46 lessons (11 reused, 35 course-only), 13 Codespace labs on small open models in Ollama (no API key), 10 quizzes; outline script `generator/inputs/outlines/llmops-running-ai-in-production.py` (wm-content branch `claude/cb14-llmops`); dry run 58 items (about US$13.68 with the API; not used) | Planning | Claude |
+| CB14-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (each run end to end against a real Ollama) and quizzes in the generator's formats with subagents (2 at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB14-04 | todo | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB14-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB14-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs checked for `course_title` (P10-41/42) | Content | Claude |
+| CB14-07 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), stills of reused videos, report `testing/cb14-llmops.md`, CHANGELOG | Quality | Claude |
+| CB14-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Working With Customers: The Forward Deployed Engineer's Playbook (owner, 23 Dec)
 
 `working-with-customers-fde-playbook`, row 13 of `curriculum-resume.md` (existing Coming-soon shell, content
