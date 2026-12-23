@@ -3,6 +3,16 @@ import { join } from "node:path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+
+/**
+ * Duplicate courses retired in favour of a main course (old slug -> main
+ * slug). The old course is archived with `retire_course`; its page, lessons
+ * and labs redirect permanently to the main course page.
+ */
+const RETIRED_COURSES: Record<string, string> = {
+  "aws-cloud-practitioner-clf-c02-prep": "aws-certified-cloud-practitioner",
+};
+
 const BLOB_ORIGIN = "https://webmagicprodobject.blob.core.windows.net";
 
 /**
@@ -154,6 +164,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...Object.entries(RETIRED_COURSES).flatMap(([oldSlug, mainSlug]) =>
+        [`/courses/${oldSlug}`, `/courses/${oldSlug}/:path*`].map((source) => ({
+          source,
+          destination: `/courses/${mainSlug}`,
+          permanent: true,
+        })),
+      ),
       {
         source: "/programs/:path*",
         destination: "/classrooms/:path*",
