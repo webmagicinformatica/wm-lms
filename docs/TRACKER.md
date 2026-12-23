@@ -613,10 +613,10 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB16-03 | done (wm-content #32) | Write 34 lessons (`lesson.md`, `video.json`), 13 lab guides and 10 quizzes in the generator's formats (answers to the free dry run's prompts, saved through `tools/ingest_answers.py`) | Content | Claude |
 | CB16-04 | done (wm-content #32) | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB16-05 | done (wm-content #32) | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
-| CB16-06 | done (#PRNUM) | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
-| CB16-07 | done (#PRNUM) | Every video names no course (P10-41/42): reused lessons' jobs checked (`course_title` ""), opening and end stills of reused videos | Quality | Claude |
-| CB16-08 | done (#PRNUM) | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb16-bedrock.md`; CHANGELOG | Quality | Claude |
-| CB16-09 | done (#PRNUM) | Price ₹129 (49 lessons, medium band) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB16-06 | done (#314) | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB16-07 | done (#314) | Every video names no course (P10-41/42): reused lessons' jobs checked (`course_title` ""), opening and end stills of reused videos | Quality | Claude |
+| CB16-08 | done (#314) | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb16-bedrock.md`; CHANGELOG | Quality | Claude |
+| CB16-09 | done (#314) | Price ₹129 (49 lessons, medium band) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 | CB16-10 | todo | Note for the owner/CB3: shared lesson `aws-ai.07` (AIF-C01) still presents Bedrock Agents as open to everyone; not reused here; a refresh is a separate item | Content | You |
 
 ## Course build: AI Coding Assistants for Engineers (owner, 22 Dec)

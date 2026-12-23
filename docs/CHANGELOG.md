@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 23 Dec 2026 (Generative AI on AWS: Amazon Bedrock in Practice, CB16, wm-content #32, #PRNUM)
+## 23 Dec 2026 (Generative AI on AWS: Amazon Bedrock in Practice, CB16, wm-content #32, #314)
 
 - New course **Generative AI on AWS: Amazon Bedrock in Practice**, published at ₹129. It replaces the Coming-soon shell
   with a hands-on Bedrock course that is current to December 2026.
