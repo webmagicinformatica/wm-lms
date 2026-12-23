@@ -4,7 +4,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api-client";
 import { publicFetch, visitorFetchOrNotFound } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
-import { CourseCatalogDetail, EnrollmentCheck, Subscription, SubscriptionPlanDefinition } from "@/lib/types";
+import { CourseCatalogDetail, EnrollmentCheck, Subscription } from "@/lib/types";
 import { pageMetadata, courseJsonLd, breadcrumbJsonLd, JsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 import { BuyCourseButton } from "@/components/checkout/buy-course-button";
@@ -51,7 +51,7 @@ import { isPracticeLab, LabKindIcon, PracticeBadge } from "@/components/lab-kind
 import { CourseCareerTeaser } from "@/components/career/course-career-teaser";
 import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 import type { PublicCourseCareer } from "@/lib/career";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, rupees, shouldUpsell } from "@/lib/premium-status";
 import type { MockPracticeCard } from "@/lib/mock-tests";
 import { PracticeCard } from "@/components/mock-tests/practice-card";
 import { PremiumChoiceGate, type PremiumOffer } from "@/components/premium/premium-choice-gate";
@@ -154,7 +154,7 @@ export default async function CourseDetailPage({
           "See the jobs it qualifies you for",
           "Practise the interview with an AI interviewer",
         ]}
-        price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
+        price={premium ? premiumPrice(premium) : undefined}
         from="course-complete"
       />
     ) : null;
@@ -173,28 +173,6 @@ export default async function CourseDetailPage({
   const careerTeaser = courseCareer ? (
     <CourseCareerTeaser career={courseCareer} locked={!premium?.active} showCta={upsell && !completionNudge} />
   ) : null;
-
-  // Cheapest plan's price is shown on the "or subscribe" card so students can
-  // compare it against the one-time price without leaving the page.
-  let cheapestPlan: SubscriptionPlanDefinition | null = null;
-  if (
-    features.subscriptions_enabled &&
-    !features.premium_enabled &&
-    course.included_in_subscription &&
-    !isEnrolled &&
-    !unlockedBySubscription
-  ) {
-    const plans = await publicFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
-      () => [] as SubscriptionPlanDefinition[],
-    );
-    // Exclude the free trial tier here -- "From INR 0" would be a misleading
-    // comparison against the one-time price; the paid starting price is what
-    // actually contrasts with "buy just this course".
-    cheapestPlan =
-      plans
-        .filter((p) => Number(p.price) > 0)
-        .sort((a, b) => Number(a.price) - Number(b.price))[0] ?? null;
-  }
 
   const isFree = effectivePrice(course.price, features) === 0;
   // Phase 9a: Premium includes every course. Offer it next to the one-time
@@ -469,32 +447,6 @@ export default async function CourseDetailPage({
             </>
           )}
 
-          {!isFree && course.included_in_subscription && cheapestPlan && (
-            <>
-              <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-border" />
-                <span className="text-[11px] font-semibold text-muted">OR</span>
-                <div className="h-px flex-1 bg-border" />
-              </div>
-
-              <div className="flex flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">
-                  Unlock with a subscription
-                </p>
-                <p className="text-sm text-foreground">Full catalog access, not just this course</p>
-                <p className="text-lg font-bold text-foreground">
-                  From {formatMoney(cheapestPlan.price, cheapestPlan.currency)}
-                  <span className="text-xs font-normal text-muted"> /month</span>
-                </p>
-                <Link
-                  href="/pricing"
-                  className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-                >
-                  View subscription plans
-                </Link>
-              </div>
-            </>
-          )}
         </div>
       )}
 

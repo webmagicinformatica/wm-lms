@@ -16,7 +16,7 @@ export function LockedAssistant({
   courseTitle: string;
   lessonTitle: string;
   dailyLimit: number;
-  /** e.g. "₹499 / 30 days" */
+  /** e.g. "₹499/month" (premiumPrice) */
   price?: string;
 }) {
   return (

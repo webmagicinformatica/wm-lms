@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 207 | 8 | 14 | 24 |
+| 210 | 8 | 13 | 26 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -59,7 +59,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-40 | **Decide on the FDE learning path review** (`docs/reviews/2026-12-22-fde-learning-path.md` §7, D1–D6): build the empty "Working With Customers" Playbook course; reorder the path and add Git or Linux; integrations and SQL content; the `/pricing` page still shows the old Standard plan (₹800/month); may Claude fill the path's outcomes, FAQs and certification link and remove "free" from 4 paid courses; show "₹497 separately vs Premium" on the path | Reply in chat |
+| Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
 | Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
 | Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
@@ -194,6 +196,16 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-44 | done | Decision (owner, 22 Dec): no video names a course | Decision | You |
 | P10-45 | done | Owner (22 Dec): lesson videos show **real product logos** (official files only, never drawn): logo library + manifest in the renderer, auto-matching on title cards, bullets and diagram nodes, `icon` field / `[icon:key]`, writers' guide, notes to CB4–CB13. 430 official logos; renderer #86, wm-content #24, wm-lms #254 and this PR; report `docs/testing/p10-45-product-logos.md` | Renderer + content | Claude |
 | P10-46 | done | Decision (owner, 22 Dec): real product logos only, never drawn or AI-made | Decision | You |
+
+## Website review fixes (owner, 23 Dec)
+
+Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| SR-01 | done (#260) | `/pricing` shows what's sold: Premium, one course, one mock test, free; old Trial/Standard cards removed | Frontend | Claude |
+| SR-02 | done (#260) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
+| SR-03 | blocked | AdSense: keep everywhere, limit to the blog, or remove (owner, Y-42; AdSense approval is pending, Y-06) | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
@@ -343,6 +355,27 @@ own session (brief `briefs/cb18.md`). **Written in the session, no API key** (ow
 | CB18-08 | in_progress | Mock-test pack AI-901: rewrite the live pack `azure-ai-fundamentals-ai-901` (2 × 45, written before the 15 Apr 2026 skills) in place by position, by the current domain weights, in-session; independent accuracy review; course linked; `import_mock_tests` | Content | Claude |
 | CB18-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb18-azure-ai-901.md`; CHANGELOG | Quality | Claude |
 | CB18-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
+## Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (owner, 23 Dec)
+
+`aws-certified-solutions-architect-associate`, row 22 of `curriculum-resume.md` ("existing, content replaced"), wave
+5, its own session (brief `docs/briefs/cb21.md`; plan BLUEPRINT v57). Written in the session, no API key. Content lives
+in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB21-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons and share AWS fundamentals with CB22/CB23; refresh the existing SAA-C03 mock pack in place; render by hand; publish by size once every lesson has its video (77 lessons: ₹149) | Decision | You |
+| CB21-01 | done | Research 23 Dec: official SAA-C03 guide v1.1 (29 Oct 2026) and certification page: 65 q (50 scored), 130 min, pass 720, US$150, domains 30/26/24/20%; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB21-02 | done | Plan (BLUEPRINT v57): 15 sections, 77 lessons (15 reused, 34 new shared AWS lessons registered for CB22/CB23 in wm-content #39, 28 course-only), 13 labs, 15 quizzes; outline script `generator/inputs/outlines/aws-certified-solutions-architect-associate.py` (wm-content branch `claude/cb21-saa-c03`) | Planning | Claude |
+| CB21-03 | done | Live course check before any replace: Coming soon, ₹3,000, 35 sections, 191 old lessons (no videos, none shared), 10 quizzes; `course_learner_records` (#302, run 51326778161): **507 enrolments, all MANUAL/ACTIVE; 0 orders; lesson progress 6 rows from 1 learner**; no bookmarks, notes, ratings, posts or quiz attempts. Counts sent to the parent | Quality | Claude |
+| CB21-03a | done | **Decision (owner, 23 Dec, via the parent): "Replace, keep their access".** The old 191 lessons are replaced by the new course; the 507 enrolled learners keep access to the new version at no charge; old lesson progress may be lost. Safe path: wm-content Import with `replace` + `clear_progress` (backup to Blob first), dry run before apply; no enrolment removed or downgraded (count checked before and after) | Decision | You |
+| CB21-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB21-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB21-06 | todo | Import (dry run on the PR, then merge): course stays Coming soon; then the manual Import with `replace` + `clear_progress` (dry run, then apply) per CB21-03a; enrolments still 507 afterwards | Content | Claude |
+| CB21-07 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
+| CB21-08 | todo | Mock pack SAA-C03 refreshed in place against guide 1.1 (3 × 65 by domain weight), independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB21-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb21-aws-saa-c03.md`; CHANGELOG | Quality | Claude |
+| CB21-10 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep (owner, 23 Dec)
 
@@ -685,7 +718,7 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P9-30 | done | Lab videos on the site: the video pipeline can upload and attach a lab's video (like lessons), labs get a Hindi track with the EN / हि switch, the lab page plays it in the site's own player (#181; also fixes lesson videos breaking when an admin saves the lesson form) | Full stack | Claude |
 | P9-31 | in_progress | Record the Azure Foundation short labs in the portal (identity blurred, frame-checked), narrate in English and Hindi, samples for owner approval first. Replaces P9-19. 19 Dec: owner signed in on the VM and chose the production subscription "Visual Studio 1" (only `rg-azlab*` groups created or deleted; other groups blurred). Recording on the VM; rendering in GitHub Actions (`wm-course-renderer` `lab-render`, renderer #26) from the private Blob container `lab-recordings`. Sample "Set up your lab environment" recorded, rendering for approval. Guide fixes for `setup` in labs.json: Budgets is under Cost Management → Monitoring → Budgets; reset period defaults to "Billing month" (pick Monthly); no "Validation passed" banner on resource group Review + create; a "Scope automatically selected" pop-up appears (Cancel keeps the scope); the creation toast vanishes fast (use Refresh) | Video | Claude |
 | P9-32 | todo | Lessons: sign a lesson's Blob video only when it is that lesson's own pipeline or studio upload (labs do this since #181), so a lesson can't be pointed at another course's video | Security | Claude |
-| P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
+| P9-05 | done (#260) | Streamlining review: what to cut, merge or hide so the site is simpler: `reviews/2026-12-22-site-review.md` (17 items; owner ticks, Y-43) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")
 

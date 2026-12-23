@@ -238,7 +238,7 @@ export function CareerSnapshot({
                   : "Turn your learning into job offers"
               }
               text="See every match with your score, track applications and practise AI mock interviews."
-              price={price ? `${price} / 30 days` : undefined}
+              price={price ?? undefined}
               from="dashboard-career"
             />
           </div>
