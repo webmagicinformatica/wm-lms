@@ -110,7 +110,13 @@ Agents that did not write the content reviewed it, split by sections. Every find
   ![Reused lessons, stills 1](screenshots/cb19-reused-stills-1.png)
   ![Reused lessons, stills 2](screenshots/cb19-reused-stills-2.png)
 
-RENDERS_PLACEHOLDER
+- **Renders (CB19-06):** I dispatched the renderer `daily` workflow by hand (limit 100), and only when no other
+  `daily` run was pending or queued.
+  - Run 51348176669 published 51 of the 58 new lessons. Run 51356884000 (dispatched by another session in the
+    queue) published the other 7.
+  - All 58 are in the renderer's `state/published.json` as uploaded videos (about 4 hr 44 min). The 29 shared
+    lessons already had their videos.
+  - No more runs were needed.
 
 ## Live checks (Playwright, Chromium, logged out)
 
@@ -122,4 +128,29 @@ Before publishing (Coming soon):
 
 ![Coming soon, iPhone 13](screenshots/cb19-pre-course-iphone13.png)
 
-PUBLISH_PLACEHOLDER
+## Publish (CB19-10)
+
+`set_course_price_and_publish azure-ai-apps-and-agents-developer-ai-103-exam-prep 149 publish`:
+- The dry run (51390618664) printed "price 0.00 -> 149 INR; status COMING_SOON -> PUBLISHED; launch announcement
+  (waitlist email and push)".
+- `--apply` (51390730441) printed "saved; 1 launch announcement(s) sent".
+- With 87 lessons the course is in the large size band, so it costs ₹149.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹149, "Log in to enroll", no Coming soon, 105 lesson and lab links, "87 video lessons (6 hr 59 min)", "17 guided hands-on labs", "13 quizzes"; 1440 = 1440; 0 errors | same; 390 = 390; 0 errors |
+| Lesson 01 | opens logged out (section 1 is a free preview), "Free preview" badge; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01 (first lab link, section 1) | opens logged out, "Free preview" badge, overview and steps; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| `/certifications` | lists "Microsoft Certified: Azure AI Apps and Agents Developer Associate"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+The only uses of "free" on the course page are "Free preview" and "Take the free readiness check". The course
+itself is never called free.
+
+Not checked: paid lessons and labs from inside, because there is no learner test login (as for CB18).
+
+![Published, desktop](screenshots/cb19-post-course-desktop.png)
+![Published, iPhone 13](screenshots/cb19-post-course-iphone13.png)
+![Lesson 01, logged out, iPhone 13](screenshots/cb19-post-lesson-iphone13.png)
+![Lab, logged out, iPhone 13](screenshots/cb19-post-lab-iphone13.png)
