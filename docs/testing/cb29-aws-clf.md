@@ -66,7 +66,7 @@ access.
 
 **Sections 1–7:** 2 high, 7 medium and 11 low findings, all fixed.
 - Changing the Support plan is no longer a root-only task (checked against the IAM root-user page).
-  - Also fixed in the shared lesson `aws-iam.01`, which 4 courses use. Its video is being re-rendered (CB29-07a).
+  - Also fixed in the shared lesson `aws-iam.01`, which 4 courses use. Its video was re-rendered (CB29-07a).
 - Application Discovery Service and Migration Hub closed to new customers on 7 Nov 2025; AWS Transform is named as
   the path. Oracle to Aurora PostgreSQL is labelled a refactor.
 - Security Hub CSPM wording. The GuardDuty trial is the "first time in an account and Region".
@@ -125,8 +125,8 @@ access.
     Secrets Manager, Cognito, building a data lake, processing data, and AI services for language.
   - One reused job (`core-exam.03`, in the GH-200 folder) still carries a `course_title`. The renderer never draws it
     (see `src/job.js`), and the still shows no course name.
-- **aws-iam.01 re-render:** renderer #107 updates the narration, and the lesson is claimed. A `daily` run with `only`
-  is dispatched when the render queue is clear (CB29-07a).
+- **aws-iam.01 re-render:** renderer #107 updates the narration, and the lesson was claimed. The renderer
+  `daily` run 51445044810 (`only` set to that job) re-rendered it and published the new video on 23 Dec (CB29-07a).
 
 ![Reused lessons, stills 1](screenshots/cb29-reused-stills-1.jpg)
 ![Reused lessons, stills 2](screenshots/cb29-reused-stills-2.jpg)
