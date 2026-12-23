@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 67** · 23 Dec 2026
+**Version 68** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -954,7 +954,7 @@ Expert (AZ-305) Exam Prep" (CB27-xx). Brief `docs/briefs/cb27.md`. Models: CB19 
 - **What is live:** Coming soon at ₹8,000 with 15 sections, 51 old lessons (no videos, none shared), 8 quizzes, 0
   labs; **317 enrolments** (316 MANUAL, 1 FREE), **1 order (PAID/FREE, ₹0 taken)**, lesson progress 1 row from 1
   learner, quiz attempts 1 row from 1 learner (`course_learner_records`, run 51351660082). No money was taken, but
-  progress is not zero, so the counts went to the parent before any replace (CB27-03a). No AZ-305 mock pack exists
+  progress is not zero, so the counts went to the parent before any replace (CB27-03a). **Owner (23 Dec, v68): replace;** clear the 1 progress row and 1 quiz attempt, backup first, everyone keeps access; standing rule: only stop if real money was paid or more than about 10 learners have progress. No AZ-305 mock pack exists
   on the site: a new one is made.
 - **Exam research (23 Dec):** study guide "skills measured as of 17 April 2026" (page updated 30 Nov 2026): four
   domains Design identity, governance, and monitoring solutions 25–30%, Design data storage solutions 20–25%, Design
@@ -2147,6 +2147,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 
 | Date | Decision |
 |---|---|
+| 23 Dec | **AZ-305 (CB27): replace the old lessons** (owner, via the parent: "Replace; tiny progress is fine"): replace on the safe import path, backup first; clear the 1 lesson-progress row and the 1 quiz attempt; everyone keeps access; enrolments checked still 317. Standing rule for course builds: stop and ask only if real money was paid or more than about 10 learners have progress. |
 | 23 Dec | **FDE learning path** (review `reviews/2026-12-22-fde-learning-path.md`): fill the path page (outcomes, audience, prerequisites, FAQs), reorder it (AI for Beginners optional; Build AI products → Deploy them anywhere → Work with customers), fix the GCP Agentic Architect lab guides before they are recorded (retired `gemini-2.5-flash` → `gemini-3.8-flash`, model calls at `global`). The owner questioned the value of the Playbook course; CB15 had already written it and published it the same day, so it stays as the last step (REV-FDE-03). |
 | 22 Dec | **Real product logos only, never drawn** (owner: "Don't draw product logo. Try to find a product logo and use it."): lesson videos show official logo files (AWS, Azure and Google Cloud icon kits, CNCF artwork, vendor marks via Simple Icons and devicon), each with its source recorded in the renderer's `assets/logos/`; a product with no official file gets no logo. Lab screen recordings are out of scope (P10-45, P10-46). |
 | 22 Dec | **Mock-test packs are sold one by one again, alongside Premium** (owner: "buy-just-this option"): **₹199 per pack, every published pack**, price and on/off editable per pack in admin; Premium stays the main offer and still includes every pack (MT-00). |
