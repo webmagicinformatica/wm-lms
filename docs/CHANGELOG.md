@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Linux Foundation Certified System Administrator (LFCS) Exam Prep, CB4, wm-content #27)
+
+- New course **Linux Foundation Certified System Administrator (LFCS) Exam Prep**, ₹149 or with Premium: 12 sections
+  and 66 video lessons covering the five official domains (Operations Deployment, Networking, Storage, Essential
+  Commands, Users and Groups) on both Ubuntu and Red Hat-family systems: systemd, packages, containers with Podman,
+  networking and nftables, LVM, RAID, NFS and quotas, SELinux, users, sudo and PAM, and exam strategy.
+- 25 hands-on labs written as exam-style tasks on your own two Ubuntu VMs (Multipass) plus a Rocky Linux VM, at no
+  cost, and 12 section quizzes (120 questions). The first lesson and the first lab are free previews.
+- Two 40-question practice exams for the certification (120 minutes, 67% to pass), weighted by domain and linked
+  from the certification page.
+
 ## 23 Dec 2026 (Google Cloud Professional Cloud DevOps Engineer Exam Prep, CB11, wm-content #28)
 
 - New course **Google Cloud Professional Cloud DevOps Engineer Exam Prep**, ₹149 or with Premium: 14 sections and
