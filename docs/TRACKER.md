@@ -253,6 +253,27 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: AWS Certified Developer – Associate (DVA-C03) Exam Prep (owner, 23 Dec)
+
+`aws-certified-developer-associate`, row 24 of `curriculum-resume.md` (existing Coming-soon course with 27 old lessons,
+content replaced), wave 5, its own session (brief `docs/briefs/cb23.md`; plan BLUEPRINT v55). Written in the session, no
+API key. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB23-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared AWS lessons and split new shared keys with CB21/CB22 (`aws-dev.*` is CB23's); mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB23-01 | done | Exam research: official DVA-C03 guide (PDF) and certification page read 23 Dec: 4 domains 30/26/22/22%, 65 questions (50 scored), 130 min, pass 720, US$150; DVA-C03 live since 1 Dec 2026 (DVA-C02 retired 30 Nov); new Task 2.3 (AI service security) and AI-tool skills; transcribed to wm-content `generator/inputs/exam-guides/`. Current state: Q Developer IDE plugins end of support 30 Apr 2027 (Kiro), X-Ray SDKs/daemon end of support 25 Feb 2027 (OpenTelemetry), Copilot CLI ended 12 Jun 2026, CodeCommit GA again | Planning | Claude |
+| CB23-02 | done | Learner records on the live course (`course_learner_records`, run 51326827102): Coming soon, ₹3000, 27 old lessons (no videos), 9 quizzes, 5 labs; 179 active enrolments (178 manual, 1 free); orders: 2 created and never paid, 1 ₹0 free order; 0 progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Reported to the parent; the replace waits for its OK | Planning | Claude |
+| CB23-03 | in_progress | Plan (BLUEPRINT v55): 13 sections, 71 lessons (52 new: 47 shared `aws-dev.01–.47` written course-neutral for CB21/CB22, 5 course-only; 19 reused), 12 labs in the learner's own AWS account with cost notes and clean-up, 13 quizzes; outline script `generator/inputs/outlines/aws-certified-developer-associate.py` (wm-content branch `claude/cb23-aws-dva`) | Planning | Claude |
+| CB23-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB23-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB23-06 | todo | Import (dry run on the PR, then merge): Coming soon; replace the old 27 lessons with a manual `replace` import only after the parent's OK (no learner records point at them) | Content | Claude |
+| CB23-07 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video | Content | Claude |
+| CB23-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
+| CB23-09 | todo | Mock-test pack DVA-C03: two 65-question practice exams by domain weight, written in-session, independent accuracy review, certification created, course linked, `import_mock_tests` | Content | Claude |
+| CB23-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb23-aws-dva.md`; CHANGELOG | Quality | Claude |
+| CB23-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Google Cloud Generative AI Leader Exam Prep (owner, 23 Dec)
 
 `google-cloud-generative-ai-leader-exam-prep`, row 19 of `curriculum-resume.md` ("existing, content replaced"), wave 5,
