@@ -2,6 +2,52 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (GitHub Administration (GH-100) Exam Prep, CB8, wm-content #26)
+
+- New course **GitHub Administration (GH-100) Exam Prep**, ₹149: 15 sections and 79 lessons following the five
+  domains of Microsoft's GH-100 study guide.
+  - It covers identities and access (SAML SSO, SCIM, Enterprise Managed Users), the enterprise environment
+    (GitHub Enterprise Cloud and Server, licensing, support), secure development and compliance (rulesets,
+    GitHub Advanced Security, tokens and apps, the audit log), GitHub Actions policies, runners and secrets, and
+    monitoring and cost.
+  - It has 15 section quizzes and 21 hands-on labs in a free GitHub organization you own. Steps that need GitHub
+    Enterprise Cloud are marked optional.
+- New mock tests **GitHub Administration (GH-100)**: two 60-question practice exams weighted like the real exam
+  (100 minutes, 70% to pass), each answer explained with links to GitHub's documentation. They're included in
+  Premium.
+
+## 23 Dec 2026 (AWS Certified Security – Specialty Exam Prep, CB5, wm-content #29)
+
+- New course **AWS Certified Security – Specialty (SCS-C03) Exam Prep**, live at ₹149. It has 14 sections and
+  86 video lessons that follow the six SCS-C03 domains: detection, incident response, infrastructure security,
+  identity and access management, data protection, and security foundations and governance. It covers IAM policy
+  evaluation, IAM Identity Center, Organizations, SCPs and RCPs, CloudTrail, GuardDuty, Security Hub, incident
+  response runbooks, AWS WAF and Shield, network firewalls, Amazon Inspector, Session Manager, KMS, CloudHSM, S3
+  Object Lock, Secrets Manager and securing generative AI apps.
+- It has 14 section quizzes and 22 short labs in the learner's own AWS account, each with a cost note and clean-up.
+- It links to the SCS-C03 mock tests (two 65-question practice exams), which are included in Premium.
+- It was checked against AWS as of December 2026: CloudTrail Lake and Audit Manager are closed to new customers and
+  CodeGuru Security has reached end of support, and the lessons say so.
+
+## 23 Dec 2026 (AI Coding Assistants for Engineers, CB13, wm-content #22)
+
+- New course **AI Coding Assistants for Engineers**, live at ₹129: 9 sections and 35 video lessons on using AI
+  coding assistants well in real engineering work. It covers context and project instruction files (AGENTS.md,
+  CLAUDE.md, Copilot instructions), prompting with a plan, agents in the IDE and the terminal with safe permissions,
+  MCP and reusable skills, and reviewing, testing, debugging and securing AI-written code. It also covers team
+  adoption and a capstone. It is vendor-neutral, with GitHub Copilot, Claude Code, OpenAI Codex and Grok Build
+  (formerly Cursor), and was checked against the tools as they are in December 2026. It has 9 section quizzes
+  (90 questions) and 11 hands-on labs in a GitHub Codespace on one sample Python repository, using GitHub Copilot
+  Free and Copilot CLI. 8 lessons are shared with the AI library courses.
+
+## 23 Dec 2026 (Old courses off YouTube, P8-27, part 1)
+
+- Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons`: a lesson that plays a YouTube video can now
+  take a Blob video from the video pipeline (the YouTube video plays until the new one is attached), and can be put
+  back to its YouTube video. They print lesson ids and a fingerprint, never video links. First use: the old
+  AI for Beginners, Prompting for Professionals, AI Builder, AWS Foundation and Docker lessons, re-rendered from their
+  own source with WebMagic branding.
+
 ## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
 
 - New course **Prometheus Certified Associate (PCA) Exam Prep**: 12 sections and 61 lessons covering the five exam

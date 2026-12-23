@@ -26,6 +26,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 - **Course builds, wave 2 (owner, 22 Dec): one session per course, end to end to published:** CB4 LFCS (`lfcs-exam-prep`), CB5 AWS Security Specialty (`aws-certified-security-specialty-exam-prep`), CB6 Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`), CB7 Prometheus PCA (`prometheus-certified-associate-pca-exam-prep`), CB8 GitHub Administration GH-100 (`github-administration-gh-100-exam-prep`): the next five in `curriculum-resume.md`. Each session adds its own CBn-xx rows. Renders are dispatched by hand as soon as jobs are in; published at ₹99–149 by size once every lesson has its video.
 - **Decision (owner, 22 Dec): no Anthropic API key for course writing.** Waves 2 and 3 (CB4–CB13) are written by the Claude Code sessions themselves, as CB1 was (lessons, scripts, labs, quizzes, mock tests); the paid Curriculum workflow and `mock` stage are not run. No API run had started when this was decided.
 - **Course builds, wave 3 (owner, 22 Dec: "more courses"):** CB9 Certified Argo Project Associate (`capa-argo-exam-prep`), CB10 HashiCorp Vault Associate (`hashicorp-vault-associate-exam-prep`), CB11 Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`), CB12 AI Automation With n8n (`ai-automation-with-n8n`), CB13 AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`): the next five in `curriculum-resume.md`, same rules as wave 2.
+- **Course builds, wave 4 (owner, 23 Dec: "pick up 5 more courses and do its prep work … once the rendering is done, it could be published"):** CB14 LLMOps (`llmops-running-ai-in-production`), CB15 Forward Deployed Engineer's Playbook (`working-with-customers-fde-playbook`), CB16 Generative AI on AWS Bedrock (`generative-ai-on-aws-bedrock`), CB17 AWS Generative AI Developer Professional AIP-C01 (`aws-generative-ai-developer-professional-exam-prep`), CB18 Azure AI Fundamentals AI-901 (`azure-ai-fundamentals-ai-901-exam-prep`): next five in `docs/curriculum-resume.md` order, one session each, written in-session (no API key). Briefs: `docs/briefs/cb14.md`…`cb18.md`.
 - **Course build: AWS Certified AI Practitioner (AIF-C01) (22 Dec, its own session):** rows CB3-xx. Done: published at ₹149 on 22 Dec, with every video and the AIF-C01 mock tests.
 - **Course build: Google Cloud Professional Agentic Architect (21 Dec, its own session):** rows CB2-xx. Written by the API (US$11.52), reviewed, imported, all 53 videos attached and **published at ₹149 on 22 Dec**.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
@@ -36,7 +37,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - Read HANDOFF "Video pipeline and our own player" first.
   - Azure Foundation: 42 lessons, still coming soon.
   - Next: P8-26 (delete the 9 YouTube copies after the 14 Dec run), P8-21 (daily writing session for the next empty
-    course, Google Cloud Foundation), P8-27 (waits on the owner's Takeout export, Y-26).
+    course, Google Cloud Foundation), P8-27 (re-rendering the old courses from their source, its own session, 23 Dec).
 - **Branch:** `claude/ecstatic-mendel-e2mmkl` (merge to `main` deploys; GitHub deletes the branch after a squash merge,
   so re-push it with `git push -u origin claude/ecstatic-mendel-e2mmkl` and sync with `git merge origin/main`).
 - **Phase 8 (13 Dec):** AI course studio shipped (branch `claude/quirky-euler-qohurr`). Spec `course-studio.md`,
@@ -64,7 +65,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
-| Y-26 | **Export the old YouTube videos** (P8-27): takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
+| Y-26 | **Not needed any more** (23 Dec): course lessons are re-rendered from their source and the lab videos will be recorded again (P8-41), so no Takeout export is needed | — |
 | Y-27 | Optional: remove the `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` secrets from `wm-course-renderer` and rotate the Google client secret (it was pasted in chat) once the 9 videos are deleted | GitHub, Google Cloud |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
@@ -238,6 +239,80 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Azure AI Fundamentals (AI-901) Exam Prep (owner, 23 Dec)
+
+`azure-ai-fundamentals-ai-901-exam-prep`, row 17 of `curriculum-resume.md` ("existing, content replaced"), wave 4, its
+own session (brief `briefs/cb18.md`). **Written in the session, no API key** (owner, 22 Dec). Content lives in
+`wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB18-00 | done | Decisions (owner, 22–23 Dec, from the parent session): written in the Claude Code session (at most 2 subagents at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB18-01 | done | Exam research: AI-901 study guide (skills measured as of 15 Apr 2026), exam and certification pages, the official AI-901 lab exercises and Foundry docs read 23 Dec; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB18-02 | done | Plan (BLUEPRINT v52): 11 sections, 57 lessons (18 reused, 16 new shared `az-ai.01–16`, 23 course-only), 13 labs (Foundry portal and Python in Cloud Shell), 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`. Live course: Coming-soon shell with no lessons | Planning | Claude |
+| CB18-03 | done (wm-content #33) | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts; `tools/ingest_answers.py` | Content | Claude |
+| CB18-04 | done (wm-content #33) | Validate, `check`, two independent reviews (split by sections); fix every finding: validate 0/0, check 0, review 1 found 9 and review 2 found 7, all fixed | Quality | Claude |
+| CB18-05 | in_progress | Import (dry run on the PR, then merge): Coming soon; check the live shell for learner records first | Content | Claude |
+| CB18-06 | todo | Renderer sync (English only), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB18-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked for `course_title`, opening and end stills of reused videos | Quality | Claude |
+| CB18-08 | in_progress | Mock-test pack AI-901: rewrite the live pack `azure-ai-fundamentals-ai-901` (2 × 45, written before the 15 Apr 2026 skills) in place by position, by the current domain weights, in-session; independent accuracy review; course linked; `import_mock_tests` | Content | Claude |
+| CB18-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb18-azure-ai-901.md`; CHANGELOG | Quality | Claude |
+| CB18-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
+## Course build: AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep (owner, 23 Dec)
+
+`aws-generative-ai-developer-professional-exam-prep`, row 16 of `curriculum-resume.md` ("existing, content replaced"), written in this Claude session (owner: no API key) (plan: BLUEPRINT v51). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Its own session (CB17, brief `docs/briefs/cb17.md`).
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB17-00 | done | Decisions (owner, 22-23 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API key**; English only; reuse shared lessons (shared Bedrock lessons coordinated with CB16); mock-test pack; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB17-01 | done | Exam research: official AIP-C01 guide and certification page read 23 Dec: 5 domains 31/26/20/12/11%, 75 questions (65 scored), 180 minutes (out of beta), pass 750/1000, US$300; transcribed to wm-content `generator/inputs/exam-guides/`; current Bedrock and AgentCore facts checked | Planning | Claude |
+| CB17-02 | done | Plan (BLUEPRINT v51): 16 sections, 87 lessons (19 reused, 10 new shared `aws-ai.10-.19` agreed with CB16, 58 course-only), 15 labs in the learner's own AWS account with cost notes and clean-up, 16 quizzes; outline script `generator/inputs/outlines/<slug>.py`; live course is a Coming-soon shell; certification exists (pack fills it) | Planning | Claude |
+| CB17-03 | done | Write lessons (notes + English script), quizzes and lab guides in the session (subagents, 2 at a time), saved through `tools/ingest_answers.py` (renderer `validate-jobs --strict`, style, quiz and lab checks). Done in wm-content #36 | Content | Claude |
+| CB17-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. Done in wm-content #36 | Quality | Claude |
+| CB17-05 | done | Import (dry run on the PR, then merge): Coming soon; replace the old shell's sections only if it has no learner records. Done in wm-content #36; shell had no sections, nothing replaced | Content | Claude |
+| CB17-06 | in_progress | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
+| CB17-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs `course_title: ""`; opening and end stills of reused lessons checked | Quality | Claude |
+| CB17-08 | in_progress | Mock-test pack AIP-C01: two 75-question practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, course linked, `import_mock_tests` | Content | Claude |
+| CB17-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb17-aws-aip-c01.md`; CHANGELOG | Quality | Claude |
+| CB17-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+
+## Course build: LLMOps: Running AI in Production (owner, 23 Dec)
+
+`llmops-running-ai-in-production`, row 12 of `curriculum-resume.md` (existing Coming-soon shell, content replaced),
+wave 4, its own session (brief `docs/briefs/cb14.md`; plan BLUEPRINT v50). Written in the session, no API key. Not
+an exam course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB14-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons; render by hand; publish by size once every lesson has its video (46 lessons: ₹129) | Decision | You |
+| CB14-01 | done | Research 23 Dec: OTel GenAI conventions (Development, own repo), LiteLLM 2026 compromises, Promptfoo and Langfuse acquisitions, EU AI Act Digital Omnibus dates, OWASP LLM 2026 and Agentic Top 10, Inference Gateway, llm-d, KServe; live course: Coming-soon shell with no sections | Planning | Claude |
+| CB14-02 | done | Plan (BLUEPRINT v50): 10 sections, 46 lessons (11 reused, 35 course-only), 13 Codespace labs on small open models in Ollama (no API key), 10 quizzes; outline script `generator/inputs/outlines/llmops-running-ai-in-production.py` (wm-content branch `claude/cb14-llmops`); dry run 58 items (about US$13.68 with the API; not used) | Planning | Claude |
+| CB14-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (each run end to end against a real Ollama) and quizzes in the generator's formats with subagents (2 at a time), saved through `tools/ingest_answers.py`. 35 lessons, 10 quizzes, 13 labs; 11 labs run end to end on a real Ollama, the kind lab checked statically (kind can't start in the sandbox: cgroup v1) | Content | Claude |
+| CB14-04 | done | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding. Validate 0/0, `check` 0, unit tests OK; fixed lesson/lab mismatches, actions moved to v6 (Node 24), YAML quoting in eval files, fallback answers no longer cached, blocker rule in the capstone, quiz giveaways (wm-content #35) | Quality | Claude |
+| CB14-05 | done | Import (dry run on the PR, then merge): Coming soon. wm-content #35, import run 51284680888: 10 sections, 35 new lessons, 11 shared, 13 labs, 10 quizzes (100 questions); nothing replaced | Content | Claude |
+| CB14-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs checked for `course_title` (P10-41/42). Renderer #97 merged (35 jobs, all `course_title: ""`, slug added to `order.txt`); 35 lessons claimed (run 51285853859). Reused: 9 jobs `""`; `core-ai-risk.04` and `core-cicd.05` still carry a title, which the renderer never draws (`src/job.js`), and both videos were rendered 22 Dec after the P10-43 cutoff | Content | Claude |
+| CB14-07 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), stills of reused videos, report `testing/cb14-llmops.md`, CHANGELOG | Quality | Claude |
+| CB14-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: Working With Customers: The Forward Deployed Engineer's Playbook (owner, 23 Dec)
+
+`working-with-customers-fde-playbook`, row 13 of `curriculum-resume.md` (existing Coming-soon shell, content
+replaced), wave 4, its own session (brief `docs/briefs/cb15.md`; plan BLUEPRINT v49). Written in the session, no API
+key. Not an exam course: no mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB15-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons; labs are realistic document exercises, not cloud labs; render by hand; publish by size once every lesson has its video (44 lessons: ₹129). Answers the FDE review's D1 (build it) and D3 option A (integrations and SQL inside this course) | Decision | You |
+| CB15-01 | done | Research: the FDE review's 25 job ads and explainers; data-protection state (DPDP Rules Nov 2025, phased); live course checked 23 Dec: Coming-soon shell, 0 sections, 0 enrolments | Planning | Claude |
+| CB15-02 | done | Plan (BLUEPRINT v49): 10 sections, 44 lessons (12 reused, 32 course-only), 15 document labs on one fictional engagement (SQL lab on a synthetic SQLite database), capstone, 10 quizzes; outline script `generator/inputs/outlines/working-with-customers-fde-playbook.py` (wm-content branch `claude/cb15-fde-playbook`); free dry run: 57 items (about US$13 with the API; not used) | Planning | Claude |
+| CB15-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats with subagents (2 at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB15-04 | todo | Validate, `check`, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB15-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
+| CB15-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs checked for `course_title` (P10-41/42) | Content | Claude |
+| CB15-07 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors), stills of reused videos, report `testing/cb15-fde-playbook.md`, CHANGELOG | Quality | Claude |
+| CB15-08 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Linux Foundation Certified System Administrator (LFCS) Exam Prep (owner, 22 Dec)
 
 `lfcs-exam-prep`, row 2 of `curriculum-resume.md` (new course), written with the Claude API (plan: BLUEPRINT
@@ -249,14 +324,15 @@ repo gets docs, the tracker and the mock-test pack.
 | CB4-00 | done | Decisions (owner, 22 Dec, from the parent session): **written in Claude sessions, no API key** (owner changed it on 22 Dec: "use Claude Code usage"); English only; reuse library lessons; mock-test pack; renders dispatched by hand; publish once every lesson has its video at ₹99/129/149 by size | Decision | You |
 | CB4-01 | done | Exam research: official LFCS page and LF docs read 22 Dec: 5 domains Operations Deployment 25%, Networking 25%, Storage 20%, Essential Commands 20%, Users and Groups 10%; 17–20 performance-based tasks, 2 hours, pass 67%, US$445 with one retake, 2-year validity, distribution-independent; man pages and /usr/share docs allowed; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
 | CB4-02 | done | Plan (BLUEPRINT v44): 12 sections, 66 lessons (21 reused Linux and exam lessons, 45 new), 25 hands-on labs on two local Ubuntu VMs (Multipass) plus a Rocky Linux VM for SELinux, 12 quizzes; outline script `generator/inputs/outlines/lfcs-exam-prep.py`. The course doesn't exist on the site yet, so nothing is replaced | Planning | Claude |
-| CB4-03 | in_progress | Write the 82 items (45 lessons with English video scripts, 25 lab guides, 12 quizzes) with parallel writer agents answering the generator's own prompts (the free dry run's prompts; it estimated US$9.42 had the API been used); answers pass the generator's checks and save code (renderer `validate-jobs`, style, quiz and lab checks) | Content | Claude |
-| CB4-04 | todo | Validate, `check`, two independent reviews (sections 1–6 and 7–12); every finding fixed | Quality | Claude |
-| CB4-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
-| CB4-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
-| CB4-07 | todo | Every video names this course or no course (P10-41/42): reused lessons' jobs and videos checked (stills), re-rendered where needed | Quality | Claude |
-| CB4-08 | todo | Mock-test pack LFCS: two practice exams by domain weight (scenario questions on the exam's tasks), written by the wm-content `mock` stage, independent accuracy review, certification facts, course linked, `import_mock_tests` | Content | Claude |
+| CB4-03 | done | Write the 82 items (45 lessons with English video scripts, 25 lab guides, 12 quizzes) with parallel writer agents answering the generator's own prompts (the free dry run's prompts; it estimated US$9.42 had the API been used); answers pass the generator's checks and save code (renderer `validate-jobs`, style, quiz and lab checks) | Content | Claude |
+| CB4-04 | done | Validate, `check`, two independent reviews (sections 1–6 and 7–12); every finding fixed | Quality | Claude |
+| CB4-05 | done | Import (dry run on the PR, then merge): Coming soon. wm-content #27 merged 23 Dec; import created 12 sections, 45 new lessons, 21 shared, 25 labs, 12 quizzes (120 questions) | Content | Claude |
+| CB4-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB4-07 | done | Every video names this course or no course (P10-41/42): reused lessons' jobs and videos checked (stills), re-rendered where needed. 21 reused jobs checked: `course_title` is never drawn (renderer `job.js`), no course name in narration or scenes, and the title and end stills of all 21 show none (`testing/screenshots/cb4-reused-stills-*.jpg`). `rerender_video_lessons` claimed them (`--course linux-for-beginners`: 38, `--course lfcs-exam-prep`: 21) | Quality | Claude |
+| CB4-08 | done | Mock-test pack LFCS: two practice exams by domain weight (80 scenario questions on the exam's tasks), written in-session in the `mock` stage's part format and assembled with its own `assemble`/`check_links` (no API key), independent accuracy review, certification facts, course linked, `import_mock_tests`. #274; `import_mock_tests` created the certification `linux-foundation-lfcs`, the pack (2 × 40) and linked the course | Content | Claude |
 | CB4-09 | todo | Live checks on desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb4-lfcs.md` | Quality | Claude |
 | CB4-10 | todo | Price (₹149 if over ~50 lessons) and publish with `set_course_price_and_publish` (dry run, then `--apply`), after every lesson has its video and CB4-07 passes | Publishing | Claude |
+| CB4-11 | in_progress | Course cover in the house style (`docs/design/course-images/render.js`, Linux mark with Ubuntu, Rocky Linux, Bash and Podman tiles) and `set_course_images lfcs-exam-prep` | Content | Claude |
 ## Course build: HashiCorp Vault Associate Exam Prep (owner, 22 Dec)
 
 `hashicorp-vault-associate-exam-prep`, row 8 of `curriculum-resume.md` (new course), written in Claude sessions
@@ -270,9 +346,9 @@ mock-test pack.
 | CB10-02 | done | Plan (BLUEPRINT v43): 11 sections, 60 lessons (9 reused: `core-exam.01/.02/.04/.06/.07/.08`, `core-security.03/.04/.06`; 51 course-only, no new shared lessons), 20 free labs on a Vault dev server in Docker (own computer or Codespace), 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`; generator dry run 82 items (the API would have cost ≈US$19.64) | Planning | Claude |
 | CB10-03 | done | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts, saved through the generator's own checks. All 82 items saved; wm-content PR #30 | Content | Claude |
 | CB10-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. validate 0 errors, `check` 0 problems, unit tests pass; reviewers ran all 20 labs on Vault 2.2.3 in Docker and checked UI names on 2.2.3 and 1.19; about 40 findings fixed (wm-content PR #30) | Quality | Claude |
-| CB10-05 | blocked | Import (dry run on the PR, then merge): Coming soon. wm-content PR #30 is ready; its checks can't start until Actions billing is fixed (Y-41) | Content | Claude |
-| CB10-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42) | Content | Claude |
-| CB10-07 | in_progress | Mock-test pack Vault Associate (003): two 54-question practice exams, 6 per objective (no published weights), written in the session, independent accuracy review (done: no wrong keys; 1 false fact, 2 ambiguous items, 6 duplicates and 6 weak distractors fixed; all 62 references load), pack copied to `backend/app/scripts/data/mock_tests/`, certification `hashicorp-vault-associate` created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB10-05 | done | Import (dry run on the PR, then merge): Coming soon. Imported 23 Dec as Coming soon (wm-content #30): 51 new lessons, 9 shared, 20 labs, 11 quizzes, 110 questions | Content | Claude |
+| CB10-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42). Renderer sync merged (renderer #91, 51 jobs); `claim_video_lessons` claimed 51 lessons; `daily` dispatched by hand under the queue rule. P10-41: core-security.04 done by renderer #88, core-security.06 in renderer #92 (CB12). | Content | Claude |
+| CB10-07 | done | Mock-test pack Vault Associate (003): two 54-question practice exams, 6 per objective (no published weights), written in the session, independent accuracy review (done: no wrong keys; 1 false fact, 2 ambiguous items, 6 duplicates and 6 weak distractors fixed; all 62 references load), pack copied to `backend/app/scripts/data/mock_tests/`, certification `hashicorp-vault-associate` created, `link_courses`, `import_mock_tests` Imported 23 Dec: Practice Exam 1 and 2, 54 questions each; course linked to `hashicorp-vault-associate` (wm-lms #269). | Content | Claude |
 | CB10-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb10-vault-associate.md`, CHANGELOG | Quality | Claude |
 | CB10-09 | todo | Price by size (60 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
@@ -306,11 +382,11 @@ docs, the tracker and the mock-test pack. Its own session (CB5).
 | CB5-03 | done | Write 75 lessons (notes + English script), 14 quizzes and 22 lab guides with 8 parallel writing agents, saved through the generator's own checks (renderer `validate-jobs --strict`, style, quiz and lab checks); 86 lessons, 22 labs (20 min max), 14 quizzes written in session; check 0 problems (wm-content 9c03a6f) | Content | Claude |
 | CB5-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding; check 0 problems, validate 0 errors; reviews of sections 1–7 and 8–14 fixed every finding (wm-content #29) | Quality | Claude |
 | CB5-05 | done | Import (dry run on the PR, then merge): Coming soon. Dry run on wm-content #29: would create, 75 new + 11 shared lessons, 22 labs, 14 quizzes; merged; import run 51247140924 `created` (Actions were blocked 02:05–04:20 UTC by billing, Y-41) | Content | Claude |
-| CB5-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video. Sync #89: 75 English jobs, 0 Hindi, all `course_title: ""`; claimed 75 (run 51247710177); daily run 51247910779 (limit 100) dispatched | Content | Claude |
+| CB5-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video. Sync #89: 75 English jobs; claimed 75; all 75 published by 07:46 UTC (run 51270911287 and the next); Video report 51279427679: 86/86 with English video | Content | Claude |
 | CB5-07 | done | Every video names this course or no course (P10-41): the course links the DevSecOps copies of core-security.04 and .10; renderer #88 set all 4 copies to `""`; all 11 reused jobs `""` and published after the 17:28Z cutoff; no course name in their narration or screen text | Quality | Claude |
 | CB5-08 | done | Mock-test pack SCS-C03: two 65-question exams by domain weight (10/9/12/13/12/9), written in the session, independent accuracy review, certification created, course linked, `import_mock_tests`; reviewed (no wrong keys, 6 questions rewritten, answer-length balanced), 159 URLs checked; wm-lms #263; `import_mock_tests` run 51249207239: certification created and published, course linked, 2 × 65 questions | Content | Claude |
-| CB5-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb5-aws-security-specialty.md` | Quality | Claude |
-| CB5-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+| CB5-09 | done | Live checks desktop 1440 + iPhone 13: course, lesson and lab (logged out: redirect to login), mock pack, certification; no horizontal scroll, 0 console errors; report `docs/testing/cb5-aws-security-specialty.md`; CHANGELOG | Quality | Claude |
+| CB5-10 | done | Published at ₹149 (86 lessons): dry run 51280288325, `--apply` 51280513347 ("saved; 1 launch announcement sent"); live course page shows ₹149 and "Log in to enroll" | Content | Claude |
 ## Course build: Certified Argo Project Associate (CAPA) Exam Prep (owner, 22 Dec)
 
 `capa-argo-exam-prep`, row 7 of `curriculum-resume.md` (new course), written in Claude sessions (owner: no API keys)
@@ -321,11 +397,11 @@ docs, the tracker and the mock-test pack. Its own session (CB5).
 | CB9-00 | done | Decisions (owner, 22 Dec, from the parent session): one session builds it end to end; **written in the session with subagents, no Anthropic API** (no paid run was started); English only; reuse shared lessons; mock-test pack; renders dispatched by hand; publish at ₹99–149 by size once every lesson has its video | Decision | You |
 | CB9-01 | done | Exam research: CNCF CAPA curriculum and Linux Foundation page read 22 Dec (Argo Workflows 36%, Argo CD 34%, Argo Rollouts 18%, Argo Events 12%; multiple choice, 90 min, US$250 with one retake, valid 2 years; ~60 questions and ~75% as reported); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
 | CB9-02 | done | Plan (BLUEPRINT v40): 11 sections, 54 lessons (6 reused `core-exam`, 22 new shared `gitops-argo.01-22`, 26 course-only), 17 free labs on a local kind cluster, 11 quizzes; outline script `generator/inputs/outlines/<slug>.py`; dry run 76 items (the API would have cost ≈US$18) | Planning | Claude |
-| CB9-03 | in_progress | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes), saved through the generator's own checks | Content | Claude |
-| CB9-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
-| CB9-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
-| CB9-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
-| CB9-07 | todo | Mock-test pack CAPA: two 60-question practice exams by domain weight (22/20/11/7), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB9-03 | done | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes), saved through the generator's own checks: 54 lessons, 17 labs, 11 quizzes (110 questions) (wm-content #25) | Content | Claude |
+| CB9-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. 23 Dec: validate 0 errors 0 warnings, `check` 0 problems, unit tests pass; review of sections 1–5 fixed 5 small points, review of sections 6–11 fixed 4 (wm-content #25) | Quality | Claude |
+| CB9-05 | done | Import (dry run on the PR, then merge): Coming soon. 23 Dec: imported after Actions came back (wm-content #25): 48 new lessons, 6 shared `core-exam` lessons, 17 labs, 11 quizzes | Content | Claude |
+| CB9-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused `core-exam` lessons' `course_title` checked (P10-41/42) | Content | Claude |
+| CB9-07 | in_progress | Mock-test pack CAPA: two 60-question practice exams by domain weight (22/20/11/7), written in the session, independent accuracy review, certification created, `link_courses`, `import_mock_tests`. 23 Dec: pack written and reviewed (2 accuracy fixes; right answer no longer favoured as the longest option), 114 reference links checked, added as `data/mock_tests/argo-capa.json`; `import_mock_tests` waits on Y-41 | Content | Claude |
 | CB9-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb9-capa-argo.md`, CHANGELOG | Quality | Claude |
 | CB9-09 | todo | Price by size (54 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
@@ -343,10 +419,10 @@ mock-test pack.
 | CB8-03 | done | Write the course with subagents in the generator's formats (notes, English video scripts, labs, quizzes): answers to the dry-run prompts saved through the generator's own checks and save code (wm-content #26) | Content | Claude |
 | CB8-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding: validate 0/0 with the renderer, `check` 0 problems, unit tests OK; four section reviewers found and fixed 58 issues against docs.github.com (wm-content #26) | Quality | Claude |
 | CB8-05 | done | Import (dry run on the PR, then merge): Coming soon. Dry run: would create, 44 new lessons, 35 shared, 21 labs, 15 quizzes; merged and imported 23 Dec (wm-content #26) | Content | Claude |
-| CB8-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42): 44 jobs synced with no course name (renderer #89, merged), 44 lessons claimed, renders running | Content | Claude |
-| CB8-07 | in_progress | Mock-test pack GH-100: two practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, `link_courses`, `import_mock_tests`: 2 × 60 questions (domains 11/8/18/15/8), review rewrote 5 duplicates and fixed 2 explanations, validator clean | Content | Claude |
-| CB8-08 | todo | Live checks on desktop and iPhone 13, test report `testing/cb8-github-gh-100.md`, CHANGELOG | Quality | Claude |
-| CB8-09 | todo | Price by size (79 lessons: ₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB8-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, renders dispatched by hand until every lesson has its video; reused lessons' `course_title` checked (P10-41/42): 44 jobs with no course name (renderer #89), 44 claimed, rendered in daily run 51270911287 (44/44); the 13 older reused videos re-rendered by P10-43; stills of all 35 reused lessons show no course name | Content | Claude |
+| CB8-07 | done | Mock-test pack GH-100: 2 × 60 questions (domains 11/8/18/15/8), independent review (5 duplicates rewritten, 2 explanations fixed), certification GitHub Administration created and published, course linked, imported (#267); pass mark set to 70% (700/1000) in this report's PR | Content | Claude |
+| CB8-08 | done | Live checks on desktop 1440 and iPhone 13 (course, a lesson and a lab redirect to login, mock pack, certification: no sideways scroll, 0 console errors), test report `testing/cb8-github-gh-100.md`, CHANGELOG | Quality | Claude |
+| CB8-09 | done | Published at ₹149 (79 lessons): `set_course_price_and_publish` dry run 51281119222, `--apply` 51281206200 (launch announcement sent) | Publishing | Claude |
 | CB8-10 | todo | Follow-up: the shared lesson `gh-security.22` (GH-500 and GH-100) video still says push protection bypass reviewers live on Global settings; the notes are fixed (wm-content #26). Re-render it with the next batch of shared-lesson fixes | Content | Claude |
 
 ## Course build: Cloud and DevOps Interview Prep (owner, 22 Dec)
@@ -414,13 +490,13 @@ exam course: no mock-test pack. Content lives in `wm-content`; this repo gets do
 | CB13-00 | done | Decisions (owner, 22 Dec, from the parent session): written in the Claude Code session (subagents write sections in parallel, different subagents review), **no API key and no paid Curriculum run**; English only; reuse shared lessons; no mock tests; vendor-neutral (Copilot, Claude Code, Cursor, Codex, Gemini CLI), labs on free tiers with a sample repository; render by hand as soon as jobs are in; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
 | CB13-01 | done | Research: current docs of each tool read 22 Dec (big 2026 changes: Cursor renamed Grok Build on 30 Nov; Copilot premium requests became AI credits and the coding agent is now Copilot cloud agent; Gemini CLI's free individual tier ended in June, so the free terminal agent in the labs is Copilot CLI) and sources for the risk facts (Veracode 2025, USENIX 2025 package hallucination, METR 2025, DORA 2025). Live course checked 22 Dec: a Coming-soon shell with no sections (nothing to replace) | Planning | Claude |
 | CB13-02 | done | Plan (BLUEPRINT v46): 9 sections, 35 lessons (8 reused with `course_title: ""`, 27 course-only), 11 Codespaces labs on Copilot Free and Copilot CLI building one `shoplite` repository, 9 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb13-ai-coding-assistants`); a free dry run writes each item's prompt (the API would have cost about US$10.81; not used) | Planning | Claude |
-| CB13-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats, in parallel subagents | Content | Claude |
-| CB13-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
-| CB13-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
-| CB13-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
-| CB13-07 | todo | Every video names this course or no course (P10-41): reused lessons' renderer jobs checked for `course_title` | Quality | Claude |
-| CB13-08 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb13-ai-coding-assistants.md`; CHANGELOG | Quality | Claude |
-| CB13-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+| CB13-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats, in parallel subagents. 27 lessons, 11 labs, 9 quizzes (wm-content #22) | Content | Claude |
+| CB13-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. 0 errors, 0 problems; all findings fixed (wm-content #22) | Quality | Claude |
+| CB13-05 | done | Import (dry run on the PR, then merge): Coming soon. Imported 23 Dec (wm-content #22) | Content | Claude |
+| CB13-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video. Renderer #89; daily runs 51259365194 and 51263882024 (27 of 27) | Content | Claude |
+| CB13-07 | done | Every video names this course or no course (P10-41): all 27 new jobs and the 8 reused lessons' jobs have `course_title: ""` (renderer #89) | Quality | Claude |
+| CB13-08 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb13-ai-coding-assistants.md`; CHANGELOG. Report docs/testing/cb13-ai-coding-assistants.md | Quality | Claude |
+| CB13-09 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video. Live at ₹129, 23 Dec | Publishing | Claude |
 
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
@@ -560,7 +636,19 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-24 | done | Renderer: YouTube switched off (renderer #4); claim-first 409 is a retryable failure (renderer #3) | Renderer | Claude |
 | P8-25 | done | Site video player: core controls, chapters, phone gestures and PiP, Media Session, watermark; `chapters_url` in lesson content and a chapters write link at upload | Full stack | Claude (#152) |
 | P8-26 | done | Renderer writes `chapters.vtt` from scenes. Move the 9 YouTube lessons to Blob, then delete them from YouTube | Renderer | Claude (renderer #5, #6; YouTube copies deleted 19 Dec) |
-| P8-27 | blocked | Old courses off YouTube: Takeout zip → Blob → admin switch per lesson (waits on Y-26) | Full stack | Claude |
+| P8-27 | in_progress | Old courses off YouTube, **re-rendered from their own source** with WebMagic branding (owner, 23 Dec; plan BLUEPRINT v48 "P8-27"). Sources found for all five courses' lessons; lab screen recordings have none. Items P8-30..P8-38 | Content | Claude |
+| P8-30 | done | Decision (owner, 23 Dec): reuse the source, change the logo, re-render; don't rewrite. Owner's-voice lines about dabeer.ai, YouTube or "free" are cut, never re-voiced | Decision | You |
+| P8-31 | in_progress | Inventory: which lessons and labs on the site still play from YouTube, matched to source folders | Content | Claude |
+| P8-32 | in_progress | Tools: `ops/yt-migration/` (brand shim, `prep.py` edits, edit specs) | Content | Claude |
+| P8-33 | done | Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons` (keep the YouTube id on the pipeline row, no links in logs). Reviewed by a second agent; fixed: a YouTube attach on a move claim is refused, restore never overwrites a video changed since and drops language tracks, the queue clears stale YouTube ids, odd ids skipped | Backend | Claude (#277) |
+| P8-34 | in_progress | Pilot: AI for Beginners "How This Course Works" and Prompting lesson 1, stills to the owner for a go-ahead. Redone with Kokoro `am_fenrir` (owner, 23 Dec) | Content | Claude |
+| P8-35 | todo | Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check | Content | Claude |
+| P8-36 | todo | AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
+| P8-37 | todo | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
+| P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
+| P8-39 | done | Decisions (owner, 23 Dec): no "dabeer.ai" or "subscribe" in any video (narration, screen, captions, chapters); Kokoro `am_fenrir` for every lesson, never the owner's voice; lab videos off the site until re-made | Decision | You |
+| P8-40 | todo | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back) | Backend | Claude |
+| P8-41 | todo | Re-make the ~50 lab videos as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
 

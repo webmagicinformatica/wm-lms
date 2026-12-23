@@ -1,0 +1,18 @@
+{
+ "_note": "Spoken respellings for words the cloned voice mispronounces. Applied to the TTS text only; captions keep the real spelling.",
+ "imagine": "imajin",
+ "API": "A P I",
+ "APIs": "A P Is",
+ "JSON": "Jason",
+ "CSV": "C S V",
+ "PDF": "P D F",
+ "PDFs": "P D Fs",
+ "URL": "U R L",
+ "LLM": "L L M",
+ "LLMs": "L L Ms",
+ "n8n": "n eight n",
+ "Colab": "Co-lab",
+ "SQL": "sequel",
+ "UI": "U I",
+ "AWS": "A.W.S."
+}
