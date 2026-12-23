@@ -59,3 +59,13 @@ export function rupees(price: string | number | undefined): string {
   const n = Number(price ?? 0);
   return `₹${n.toLocaleString("en-IN", { maximumFractionDigits: Number.isInteger(n) ? 0 : 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
 }
+
+/**
+ * The one way Premium's price is written (SR-02): "₹499/month" while monthly
+ * auto-pay is offered, "₹499 / 30 days" when only the 30-day pass is sold.
+ */
+export function premiumPrice(premium: Pick<PremiumStatus, "monthly_price" | "autopay_available">): string {
+  return premium.autopay_available === false
+    ? `${rupees(premium.monthly_price)} / 30 days`
+    : `${rupees(premium.monthly_price)}/month`;
+}

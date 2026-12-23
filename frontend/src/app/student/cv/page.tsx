@@ -6,7 +6,7 @@ import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import type { CvResponse } from "@/lib/cv";
 import { requireRole } from "@/lib/dal";
-import { getPremiumStatus, rupees } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice } from "@/lib/premium-status";
 import { getSiteFeatures } from "@/lib/site-features";
 
 export const metadata: Metadata = { title: "CV Builder", robots: { index: false } };
@@ -35,7 +35,7 @@ export default async function CvPage({ searchParams }: { searchParams: Promise<{
           title="The CV Builder is part of Premium"
           text="Upload your CV or build one from your verified skills, then download it in six professional templates."
           perks={["Six ATS-friendly templates with your choice of colour", "AI rewrites your summary and bullets", "Tailor your CV to every job in one click"]}
-          price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
+          price={premium ? premiumPrice(premium) : undefined}
           from="cv-builder"
         />
       </main>

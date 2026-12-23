@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 57** · 23 Dec 2026
+**Version 58** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -1773,6 +1773,26 @@ mode." Today a learner watching full screen must leave it to find the next lesso
   watching to the end still does.
 - Tests: Playwright on desktop and phone (inline, full screen, card, locked next, last lesson, Shift+N, re-entry),
   no horizontal scroll; report `docs/testing/vp-next-lesson-fullscreen.md`; independent review.
+
+### Website review fixes (`SR-xx`) · improved before building (v58)
+
+From the website review (`reviews/2026-12-22-site-review.md`, P9-05). The owner said yes to the top three (23 Dec).
+
+- **SR-01 `/pricing` shows what we sell.** The old Trial / Standard ₹800 / Premium plan cards go. The page becomes
+  "Ways to learn": **Premium** (₹499/month auto-pay or ₹2,999/year, everything included, the main card, linking to
+  `/premium?from=pricing`), **one course** (from the lowest live course price, one-time, lifetime access), **one mock
+  test** (₹199, one-time, yours for good) and **free** (readiness check, free preview lessons, sample questions).
+  Prices come from the live data (Premium status, catalog, mock packs), never hard-coded. A short FAQ (FAQPage
+  JSON-LD) answers "monthly or one-time?", "cancel?", "what does a single course or mock test include?". A learner on
+  an old Trial/Standard subscription still sees "You're on the Standard plan" and a link to manage it in their
+  profile. The page no longer depends on the `subscriptions_enabled` switch (it isn't a subscription page any more);
+  cards whose product is switched off (Premium off, store closed, no published packs) are left out. The page title
+  and description change to match.
+- **SR-02 One Premium price phrase.** A shared `premiumPrice(premium)` gives "₹499/month" while monthly auto-pay is
+  offered and "₹499 / 30 days" only when it isn't (then the 30-day pass is what's sold). Every upgrade prompt, the
+  header's Premium link and the Premium share image use it.
+- **SR-03 Ads.** Waiting on the owner (Y-42): the AdSense script is on every page for the pending AdSense approval
+  (Y-06), so removing it or limiting it to the blog is the owner's call.
 
 ### Mock tests: buy one pack alongside Premium (`MT-xx`) · improved before building (v47)
 

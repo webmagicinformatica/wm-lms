@@ -286,7 +286,7 @@ export default async function StudentProfilePage() {
           ) : (
             <p className={hintClass}>
               Resume upload is a Premium perk.{" "}
-              <Link href="/pricing" className="font-medium text-foreground underline underline-offset-2">
+              <Link href="/premium?from=profile-resume" className="font-medium text-foreground underline underline-offset-2">
                 Upgrade to Premium
               </Link>{" "}
               to add your resume and get discovered by recruiters.

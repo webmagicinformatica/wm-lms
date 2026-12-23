@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Pricing page and Premium wording, SR-01..02, PR #260)
+
+- **The Pricing page now shows what we actually sell**: Premium (₹499/month or ₹2,999/year), one course (pay once),
+  one mock test (₹199, pay once) and what's free. The old 7-day trial and ₹800 Standard plan cards are gone.
+- **Premium's price reads the same everywhere**: "₹499/month" on every upgrade prompt, the header and the share
+  image (previously "₹499 / 30 days" on some pages).
+
+## 23 Dec 2026 (Website review, P9-05, PR #260)
+
+- Review of the live site with what to fix, cut and polish: `docs/reviews/2026-12-22-site-review.md` (owner picks
+  what gets built).
+
 ## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #301)
 
 - Buying a course, Premium pass or mock-test pack no longer fails with a generic error when Razorpay is slow. The
@@ -14,6 +26,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   were held up too. Idle connections are now replaced, waits are shorter, and the wait no longer blocks the server.
 - New read-only admin script `payment_reconcile_check`: lists payments taken at Razorpay that didn't turn into a
   paid order or enrolment on the site (counts and dates only).
+
 ## 23 Dec 2026 (Certified Argo Project Associate (CAPA) Exam Prep, CB9, wm-content #25)
 
 - New course **Certified Argo Project Associate (CAPA) Exam Prep**, live at ₹149: 11 sections and 54 video lessons
