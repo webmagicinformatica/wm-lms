@@ -2,6 +2,23 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep, CB17, wm-content #36, #38)
+
+- New course **AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep**, ₹149: 16 sections and
+  87 video lessons (about 6 hr 53 min), following the five domains of AWS's AIP-C01 exam guide.
+  - It covers foundation model integration, data management and compliance (the Bedrock Converse API, model
+    selection and resilience, embeddings and vector stores, Bedrock Knowledge Bases).
+  - It covers implementation and integration (prompt management, Bedrock Flows, agents with Strands Agents and
+    Amazon Bedrock AgentCore, MCP).
+  - It covers AI safety, security and governance (Bedrock Guardrails, data privacy, CloudTrail and model
+    invocation logging), plus cost and latency optimisation, monitoring, evaluation and troubleshooting.
+  - It has 15 guided hands-on labs in the learner's own AWS account, each with cost notes and clean-up, and
+    16 quizzes (160 questions).
+  - 19 lessons are shared with other AWS and AI courses. No video names a course.
+- New mock tests **AIP-C01 Practice Exam 1** and **Practice Exam 2**: 75 questions each, weighted by domain like the
+  real exam. They are linked from the course page ("Practice for AIP-C01"), and the certification page now lists
+  the exam's duration, question count, fee and delivery (wm-lms #289).
+- Testing report: `docs/testing/cb17-aws-aip-c01.md`.
 ## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
 
 - **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
