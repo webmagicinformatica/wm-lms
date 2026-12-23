@@ -1,8 +1,21 @@
 {
   "certification_slug": "kubernetes-cka",
   "exam_code": "CKA",
-  "duration_minutes": 90,
+  "duration_minutes": 120,
   "pass_percent": 66,
+  "certification": {
+    "title": "Certified Kubernetes Administrator (CKA)",
+    "description": "Shows that you can install, run and troubleshoot production Kubernetes clusters: cluster architecture and installation with kubeadm, workloads and scheduling, services and networking including the Gateway API, storage, and troubleshooting. A hands-on exam from The Linux Foundation and the CNCF.",
+    "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+    "exam_duration": "2 hours",
+    "exam_questions": "15 to 20 performance-based tasks on live Kubernetes clusters",
+    "exam_fee": "USD 445, one retake and two simulator sessions included",
+    "exam_delivery": "Online, remotely proctored (PSI)"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "cka-exam-prep"
+  ],
   "domains": [
     {
       "name": "Storage",
@@ -107,15 +120,15 @@
           "domain": "Troubleshooting",
           "prompt": "`kubectl get nodes` fails with `The connection to the server 10.0.0.10:6443 was refused`. You can SSH to the control plane node. How do you inspect the API server?",
           "options": [
-            "Run `kubectl logs -n kube-system kube-apiserver-cp1` from your workstation.",
-            "On the control plane node, use the container runtime CLI, for example `crictl ps -a | grep kube-apiserver` and `crictl logs <container-id>`.",
-            "Run `kubectl describe node cp1` and read the conditions.",
-            "Reboot all worker nodes in sequence."
+            "Run `kubectl logs -n kube-system kube-apiserver-cp1` from your workstation to read the API server's static Pod log.",
+            "On the control plane node, use the runtime CLI: `crictl ps -a | grep kube-apiserver`, then `crictl logs <container-id>`.",
+            "Run `kubectl describe node cp1` from your workstation and read the conditions and events of the control plane node.",
+            "Reboot all worker nodes in sequence so their kubelets re-register with the API server and restore the connection."
           ],
           "correct": [
             1
           ],
-          "explanation": "If the API server is down, kubectl cannot help. The static Pod's container can still be examined directly with `crictl` (or check `/var/log/pods` and `journalctl -u kubelet`).\n\n- `kubectl` needs the very API that is down.\n- Worker reboots are unrelated.",
+          "explanation": "If the API server is down, kubectl cannot help. The static Pod's container can still be examined directly with `crictl` (or check `/var/log/pods` and `journalctl -u kubelet`).\n\n- `kubectl logs` and `kubectl describe` both need the very API that is down.\n- Worker reboots are unrelated; the API server runs on the control plane node.",
           "references": [
             {
               "title": "Troubleshooting Clusters",
@@ -189,7 +202,7 @@
           "correct": [
             2
           ],
-          "explanation": "Impersonating a ServiceAccount uses the user name `system:serviceaccount:<namespace>:<name>`.\n\n- `--as=ci` impersonates a plain user called `ci`.\n- The third option swaps namespace and name.\n- `--as-group` impersonates a group, not a ServiceAccount.",
+          "explanation": "Impersonating a ServiceAccount uses the user name `system:serviceaccount:<namespace>:<name>`.\n\n- `--as=ci` impersonates a plain user called `ci`.\n- `system:serviceaccount:ci:dev` swaps the namespace and the name.\n- `--as-group` impersonates a group, not a ServiceAccount.",
           "references": [
             {
               "title": "Using RBAC Authorization",
@@ -235,7 +248,7 @@
           "correct": [
             0
           ],
-          "explanation": "Pods that fail readiness are removed from Service endpoints while staying `Running`. The probe points at the wrong port, so it gets `connection refused`.\n\n- Ready Pods are added to Services normally.\n- The event concerns the readiness probe, and removing it would mark unready Pods as ready.\n- IP exhaustion prevents Pod creation, not probing.",
+          "explanation": "Pods that fail readiness are removed from Service endpoints while staying `Running`. The probe points at the wrong port, so it gets `connection refused`.\n\n- Ready Pods are added to Services normally.\n- Probes live in the container spec, not the Service; the event concerns the readiness probe, and removing it would let a broken Pod receive traffic.\n- IP exhaustion prevents Pod creation, not probing.",
           "references": [
             {
               "title": "Configure Liveness, Readiness and Startup Probes",
@@ -246,7 +259,7 @@
         {
           "type": "single",
           "domain": "Workloads and Scheduling",
-          "prompt": "A Deployment is configured as follows and has just started a rolling update.\n\n```yaml\nspec:\n  replicas: 4\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 2\n      maxUnavailable: 1\n```\n\nDuring the update, what are the maximum number of Pods that may exist and the minimum number that must stay available?",
+          "prompt": "A Deployment is configured as follows and has just started a rolling update.\n\n```yaml\nspec:\n  replicas: 4\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 2\n      maxUnavailable: 1\n```\n\nDuring the update, what is the maximum number of Pods that may exist, and the minimum number that must stay available?",
           "options": [
             "At most 6 Pods in total and at least 3 available.",
             "At most 5 Pods in total and at least 3 available.",
@@ -269,15 +282,15 @@
           "domain": "Troubleshooting",
           "prompt": "New Pods are not scheduled and stay `Pending` with no events. `kubectl -n kube-system get pods` shows `kube-scheduler-cp1` in `CrashLoopBackOff`; its log reports it cannot open the kubeconfig file `/etc/kubernetes/scheduler.cof`. How do you fix it on a kubeadm cluster?",
           "options": [
-            "Run `kubectl edit pod kube-scheduler-cp1 -n kube-system` and fix the argument.",
-            "Create a Deployment named `kube-scheduler` in `kube-system` that replaces it.",
-            "On the control plane node, correct the file path in `/etc/kubernetes/manifests/kube-scheduler.yaml`; the kubelet recreates the static Pod automatically.",
-            "Restart every worker node's kubelet."
+            "Run `kubectl edit pod kube-scheduler-cp1 -n kube-system`, fix the `--kubeconfig` argument and save the change.",
+            "Create a Deployment named `kube-scheduler` in `kube-system` that runs a second scheduler and takes over from the crashing Pod.",
+            "On the control plane node, fix the path in `/etc/kubernetes/manifests/kube-scheduler.yaml`; the kubelet recreates the static Pod.",
+            "Restart the kubelet on every worker node so each one reloads the scheduler configuration from the control plane."
           ],
           "correct": [
             2
           ],
-          "explanation": "The scheduler is a static Pod defined by a manifest on the control plane node. The visible Pod is only a read-only mirror; edits to the manifest take effect when the kubelet re-reads it.\n\n- Editing the mirror Pod does not change the source manifest.\n- A second scheduler Deployment is unnecessary and does not repair the first.\n- Worker kubelets are unrelated.",
+          "explanation": "The scheduler is a static Pod defined by a manifest on the control plane node. The visible Pod is only a read-only mirror; edits to the manifest take effect when the kubelet re-reads it.\n\n- Editing the mirror Pod does not change the source manifest.\n- A second scheduler Deployment does not repair the first, and its own Pods would need a running scheduler to be placed.\n- Worker kubelets are unrelated; the scheduler configuration lives only on the control plane node.",
           "references": [
             {
               "title": "Create static Pods",
@@ -322,10 +335,10 @@
           "domain": "Troubleshooting",
           "prompt": "A new Pod stays `Pending`. `kubectl describe pod` shows:\n\n```\nEvents:\n  Warning  FailedScheduling  12s  default-scheduler  0/3 nodes are available: 3 Insufficient cpu.\n```\n\nWhat is the most likely cause and fix?",
           "options": [
-            "The image cannot be pulled; fix the image name.",
+            "The image cannot be pulled from the registry; fix the image name or add an `imagePullSecrets` entry to the Pod.",
             "The Pod's CPU request is larger than the free allocatable CPU on every node; lower the request or add node capacity.",
-            "All nodes are tainted; add a toleration to the Pod.",
-            "The kubelet on each node is stopped; restart the kubelets."
+            "All three nodes carry a `NoSchedule` taint that the Pod does not tolerate; add a matching toleration to the Pod.",
+            "The kubelet on each node has stopped reporting free CPU to the scheduler; restart the kubelets on all three nodes."
           ],
           "correct": [
             1
@@ -368,9 +381,9 @@
           "domain": "Troubleshooting",
           "prompt": "`kubectl get nodes` shows `worker1` as `NotReady`, and `kubectl describe node worker1` reports `Kubelet stopped posting node status`. What should you check first?",
           "options": [
-            "Run `kubectl delete node worker1` so it re-registers with a clean status.",
-            "Restart the kube-scheduler on the control plane.",
-            "Run `kubectl drain worker1` and uncordon it again.",
+            "Run `kubectl delete node worker1` from the control plane so the node re-registers with a clean status.",
+            "Restart the kube-scheduler static Pod on the control plane, because the scheduler is what updates node status.",
+            "Run `kubectl drain worker1 --ignore-daemonsets` and then `kubectl uncordon worker1` to reset the node's condition.",
             "Log in to `worker1` and run `systemctl status kubelet` and `journalctl -u kubelet` to see why the kubelet is not running."
           ],
           "correct": [
@@ -412,17 +425,17 @@
         {
           "type": "single",
           "domain": "Services and Networking",
-          "prompt": "A Service named `web` returns `connection refused`. `kubectl get endpoints web` shows `<none>`. The manifests are:\n\n```yaml\n# Service\nspec:\n  selector:\n    app: web\n  ports:\n  - port: 80\n    targetPort: 8080\n---\n# Pod template in the Deployment\nmetadata:\n  labels:\n    app: webapp\n```\n\nWhat is the cause?",
+          "prompt": "A Service named `web` returns `connection refused`. `kubectl get endpointslices -l kubernetes.io/service-name=web` shows no endpoints. The manifests are:\n\n```yaml\n# Service\nspec:\n  selector:\n    app: web\n  ports:\n  - port: 80\n    targetPort: 8080\n---\n# Pod template in the Deployment\nmetadata:\n  labels:\n    app: webapp\n```\n\nWhat is the cause?",
           "options": [
-            "The `targetPort` must be identical to the Service `port`.",
-            "Services of the default type cannot select Pods from a Deployment.",
+            "The `targetPort` must be identical to the Service `port`, so traffic on port 80 is never forwarded to 8080.",
+            "Services of the default `ClusterIP` type cannot select Pods managed by a Deployment, only bare Pods.",
             "The Service selector `app: web` does not match the Pod label `app: webapp`, so no endpoints are created.",
-            "The kube-proxy DaemonSet is missing from the `kube-system` namespace."
+            "The kube-proxy DaemonSet is missing from `kube-system`, so no EndpointSlices are created for the Service."
           ],
           "correct": [
             2
           ],
-          "explanation": "Endpoints are built from Pods whose labels match the Service selector. With a mismatch the endpoint list is empty. Fix the selector or the Pod labels.\n\n- `port` and `targetPort` may differ.\n- Services select any Pods by label, whatever controller created them.\n- A missing kube-proxy would break forwarding but endpoints would still be listed.",
+          "explanation": "The EndpointSlices of a Service are built from Pods whose labels match the Service selector. With a mismatch the slices list no endpoints. Fix the selector or the Pod labels.\n\n- `port` and `targetPort` may differ.\n- Services select any Pods by label, whatever controller created them.\n- EndpointSlices are created by the EndpointSlice controller in kube-controller-manager, not by kube-proxy; a missing kube-proxy would break forwarding but the endpoints would still be listed.",
           "references": [
             {
               "title": "Service",
@@ -491,8 +504,8 @@
           "prompt": "An Ingress resource has been created for an application but `kubectl get ingress` shows an empty ADDRESS column and traffic does not reach the app. Which TWO actions are needed to make Ingress work? (Choose two.)",
           "options": [
             "Delete the default kube-proxy DaemonSet so the Ingress can bind port 80.",
-            "Install an Ingress controller (for example ingress-nginx) in the cluster.",
-            "Set `ingressClassName` on the Ingress to match an existing IngressClass served by that controller.",
+            "Install an Ingress controller (for example Traefik or HAProxy Ingress) in the cluster.",
+            "Make sure the Ingress targets an IngressClass served by that controller (set `ingressClassName`, or mark the class as the cluster default).",
             "Change the backing Service to type `NodePort` with a random port.",
             "Replace the Ingress with a NetworkPolicy that allows port 80."
           ],
@@ -500,7 +513,7 @@
             1,
             2
           ],
-          "explanation": "An Ingress object is only a set of rules. An **Ingress controller** must run to implement it, and the Ingress must target that controller's IngressClass (unless a default class is set).\n\n- Ingress backends normally use ClusterIP Services.\n- NetworkPolicies only filter traffic and cannot route it.\n- kube-proxy is unrelated to Ingress.",
+          "explanation": "An Ingress object is only a set of rules. An **Ingress controller** must run to implement it, and the Ingress must target an IngressClass served by that controller, either through `ingressClassName` or by marking the class as the cluster default.\n\n- Ingress backends normally use ClusterIP Services.\n- NetworkPolicies only filter traffic and cannot route it.\n- kube-proxy is unrelated to Ingress.",
           "references": [
             {
               "title": "Ingress",
@@ -542,15 +555,15 @@
           "domain": "Cluster Architecture, Installation and Configuration",
           "prompt": "You must take a backup of etcd on a kubeadm control plane node. etcd listens on `https://127.0.0.1:2379` and uses the default certificate paths. Which command creates a valid snapshot?",
           "options": [
-            "`ETCDCTL_API=3 etcdctl snapshot save /backup/etcd.db --endpoints=https://127.0.0.1:2379`",
-            "`ETCDCTL_API=3 etcdctl snapshot restore /backup/etcd.db --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key`",
-            "`ETCDCTL_API=3 etcdctl snapshot save /backup/etcd.db --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key`",
+            "`etcdctl snapshot save /backup/etcd.db --endpoints=https://127.0.0.1:2379`",
+            "`etcdctl snapshot restore /backup/etcd.db --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key`",
+            "`etcdctl snapshot save /backup/etcd.db --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key`",
             "`cp -r /var/lib/etcd /backup/etcd.db`"
           ],
           "correct": [
             2
           ],
-          "explanation": "kubeadm's etcd requires TLS client authentication, so `snapshot save` needs `--cacert`, `--cert` and `--key`.\n\n- Without the TLS flags the connection is rejected.\n- `snapshot restore` writes a data directory from a snapshot; it does not create one.\n- Copying the live data directory is not a consistent snapshot.",
+          "explanation": "kubeadm's etcd requires TLS client authentication, so `snapshot save` needs `--cacert`, `--cert` and `--key`. `ETCDCTL_API=3` has been the default since etcd 3.4.\n\n- Without the TLS flags the connection is rejected.\n- `snapshot restore` writes a data directory from a snapshot; it does not create one.\n- Copying the live data directory is not a consistent snapshot.",
           "references": [
             {
               "title": "Operating etcd clusters for Kubernetes",
@@ -563,15 +576,15 @@
           "domain": "Troubleshooting",
           "prompt": "Applications in the cluster fail DNS lookups. From a debug Pod, `nslookup kubernetes.default` times out. Which action is the best first step?",
           "options": [
-            "Delete and recreate every application Deployment.",
+            "Delete and recreate every application Deployment so the new Pods receive a fresh `/etc/resolv.conf` written by the kubelet on each node.",
             "Check the CoreDNS Pods and logs: `kubectl -n kube-system get pods -l k8s-app=kube-dns` and `kubectl -n kube-system logs -l k8s-app=kube-dns`.",
-            "Edit `/etc/hosts` in each container image.",
-            "Change every Service to `NodePort`."
+            "Edit `/etc/hosts` in each container image to add the cluster Service names and their ClusterIP addresses.",
+            "Change the `kube-dns` Service to `NodePort` so Pods can reach it through the node IP on port 53."
           ],
           "correct": [
             1
           ],
-          "explanation": "Cluster DNS is served by CoreDNS (labelled `k8s-app=kube-dns`). Confirm that its Pods are running, that the `kube-dns` Service has endpoints and read the logs.\n\n- Recreating applications does not repair the shared DNS service.\n- Hard-coding hosts files is a brittle workaround.\n- NodePort is unrelated to DNS resolution.",
+          "explanation": "Cluster DNS is served by CoreDNS (labelled `k8s-app=kube-dns`). Confirm that its Pods are running, that the `kube-dns` Service has endpoints and read the logs.\n\n- Recreating applications gives them the same resolver settings and does not repair the shared DNS service.\n- Hard-coding hosts files is a brittle workaround.\n- Pods already reach `kube-dns` on its ClusterIP; making it a `NodePort` does not fix a failing DNS service.",
           "references": [
             {
               "title": "Debugging DNS Resolution",
@@ -584,15 +597,15 @@
           "domain": "Troubleshooting",
           "prompt": "A Pod is in `ImagePullBackOff`. `kubectl describe pod` shows `Failed to pull image \"registry.example.com/team/app:2.1\": ... authorization failed: no basic auth credentials`. What is the correct fix?",
           "options": [
-            "Add `imagePullPolicy: Always` to the container.",
-            "Create a `docker-registry` Secret with the registry credentials and reference it in `imagePullSecrets` of the Pod or its ServiceAccount.",
-            "Increase the container memory limit.",
-            "Add a readiness probe so the registry becomes reachable."
+            "Add `imagePullPolicy: Always` to the container so the kubelet skips its cached layers and retries the registry with the node's default login.",
+            "Create a `docker-registry` Secret with the registry credentials and list it in `imagePullSecrets` on the Pod or its ServiceAccount.",
+            "Increase the container memory limit, because the image is too large to unpack within the current limit.",
+            "Add a readiness probe on the registry port so the kubelet waits until the registry is reachable before pulling."
           ],
           "correct": [
             1
           ],
-          "explanation": "The registry requires authentication. A Secret of type `kubernetes.io/dockerconfigjson` (for example from `kubectl create secret docker-registry`) referenced via `imagePullSecrets` lets the kubelet authenticate.\n\n- The pull policy does not provide credentials.\n- Memory limits and probes are unrelated to pulling images.",
+          "explanation": "The registry requires authentication. A Secret of type `kubernetes.io/dockerconfigjson` (for example from `kubectl create secret docker-registry`) referenced via `imagePullSecrets` lets the kubelet authenticate.\n\n- The pull policy only controls when the image is pulled; it does not provide credentials.\n- Memory limits and probes are unrelated to pulling images.",
           "references": [
             {
               "title": "Pull an Image from a Private Registry",
@@ -605,10 +618,10 @@
           "domain": "Cluster Architecture, Installation and Configuration",
           "prompt": "The control plane of a kubeadm cluster has already been upgraded to the next minor version, and the worker node `worker2` is still on the old one. Which sequence correctly upgrades the worker with kubeadm?",
           "options": [
-            "Run `kubeadm upgrade apply` on the worker, upgrade kubelet, drain the node, then uncordon it.",
-            "Upgrade the kubeadm package on the node, run `kubeadm upgrade node`, drain the node, upgrade kubelet and kubectl and restart kubelet, then uncordon the node.",
-            "Upgrade kubelet and restart it, run `kubeadm upgrade node`, upgrade kubeadm, then drain and uncordon.",
-            "Uncordon the node, upgrade kubelet, run `kubeadm upgrade node`, then drain it."
+            "Run `kubeadm upgrade apply` on the worker, upgrade the kubelet and kubectl packages, drain the node, then uncordon it.",
+            "Upgrade the kubeadm package, run `kubeadm upgrade node`, drain the node, upgrade kubelet and kubectl and restart kubelet, then uncordon it.",
+            "Upgrade kubelet and restart it, run `kubeadm upgrade node`, upgrade the kubeadm package, then drain and uncordon the node.",
+            "Uncordon the node, upgrade kubelet and kubectl and restart kubelet, run `kubeadm upgrade node`, then drain the node."
           ],
           "correct": [
             1
@@ -638,7 +651,7 @@
           "correct": [
             1
           ],
-          "explanation": "A claim with no `storageClassName` only binds to pre-created PVs without a class, or uses the **default** StorageClass. Because `fast` is not the default, nothing handles the claim. Naming the class (or marking `fast` as default with the `storageclass.kubernetes.io/is-default-class: \"true\"` annotation) enables dynamic provisioning.\n\n- Restarting the controller manager does not change the claim's inputs.\n- PVCs have no `nodeName` field; placement is a Pod concern.\n- Changing access modes does not select a StorageClass.",
+          "explanation": "A claim with no `storageClassName` only binds to pre-created PVs without a class, or uses the **default** StorageClass. Because `fast` is not the default, nothing handles the claim. Naming the class on the claim enables dynamic provisioning. Marking `fast` as default with the `storageclass.kubernetes.io/is-default-class: \"true\"` annotation also works: existing PVCs with no class pick up the default retroactively (GA since v1.28), so the claim would not need to be recreated. That changes the default for the whole cluster, though, so of the options listed, naming the class on the claim is the fix.\n\n- Restarting the controller manager does not change the claim's inputs.\n- PVCs have no `nodeName` field; placement is a Pod concern.\n- Changing access modes does not select a StorageClass.",
           "references": [
             {
               "title": "Storage Classes",
@@ -765,17 +778,17 @@
         {
           "type": "single",
           "domain": "Cluster Architecture, Installation and Configuration",
-          "prompt": "You want to deploy the `nginx` chart from the `bitnami` repository (already added) as a release called `web` in a new namespace `web`, with 3 replicas. Which command does that?",
+          "prompt": "You want to deploy the `podinfo` chart from the `podinfo` repository (already added) as a release called `web` in a new namespace `web`, with 3 replicas. Which command does that?",
           "options": [
-            "`helm template web bitnami/nginx --namespace web --set replicaCount=3`",
-            "`helm install bitnami/nginx web --namespace web --set replicaCount=3`",
-            "`helm install web bitnami/nginx --namespace web --create-namespace --set replicaCount=3`",
-            "`helm upgrade web bitnami/nginx --namespace web --set replicaCount=3`"
+            "`helm template web podinfo/podinfo --namespace web --set replicaCount=3`",
+            "`helm install podinfo/podinfo web --namespace web --set replicaCount=3`",
+            "`helm install web podinfo/podinfo --namespace web --create-namespace --set replicaCount=3`",
+            "`helm upgrade web podinfo/podinfo --namespace web --set replicaCount=3`"
           ],
           "correct": [
             2
           ],
-          "explanation": "`helm install RELEASE CHART` installs a release; `--create-namespace` creates the namespace and `--set` overrides values.\n\n- `helm template` only renders manifests locally.\n- Swapping the arguments would treat `bitnami/nginx` as the release name.\n- `helm upgrade` fails for a release that does not exist unless `--install` is added.",
+          "explanation": "`helm install RELEASE CHART` installs a release; `--create-namespace` creates the namespace and `--set` overrides values.\n\n- `helm template` only renders manifests locally.\n- Swapping the arguments would treat `podinfo/podinfo` as the release name.\n- `helm upgrade` fails for a release that does not exist unless `--install` is added.",
           "references": [
             {
               "title": "Using Helm",
@@ -884,15 +897,15 @@
           "domain": "Troubleshooting",
           "prompt": "`kubectl describe pod api-5d` shows:\n\n```\nLast State:     Terminated\n  Reason:       OOMKilled\n  Exit Code:    137\n```\n\nWhat does this mean?",
           "options": [
-            "The node ran out of disk space and evicted the Pod.",
-            "The container exited cleanly after finishing its work.",
+            "The node ran out of disk space, so the kubelet evicted the Pod and stopped its container with SIGKILL.",
+            "The container finished its work and exited cleanly; 137 is the normal exit code for a completed container.",
             "The container used more memory than its `limits.memory` and was killed; raise the limit or fix the memory use.",
-            "The image was pulled with a bad digest."
+            "The image was pulled with a bad digest, so the runtime killed the container as soon as it started."
           ],
           "correct": [
             2
           ],
-          "explanation": "`OOMKilled` with exit code 137 (128 + SIGKILL) means the container exceeded its memory limit and the kernel killed it.\n\n- Disk pressure causes `Evicted` Pods with a different reason.\n- A clean exit has code 0.\n- Image problems show pull errors.",
+          "explanation": "`OOMKilled` with exit code 137 (128 + SIGKILL) means the container exceeded its memory limit and the kernel killed it.\n\n- Disk pressure causes `Evicted` Pods with a different reason, not `OOMKilled`.\n- A clean exit has code 0.\n- Image problems show pull errors.",
           "references": [
             {
               "title": "Determine the Reason for Pod Failure",
@@ -952,14 +965,14 @@
           "prompt": "A platform team operates a shared `Gateway` that listens on port 443 for the whole cluster. An application team wants to route requests for the path `/shop` to its Service `shop-svc`. Which resource should the application team create?",
           "options": [
             "An `HTTPRoute` with `parentRefs` pointing to the shared Gateway, a `/shop` path match and `backendRefs` to `shop-svc`.",
-            "A new `GatewayClass` named `shop` that references the Service.",
-            "A second `Gateway` that also listens on port 443 and includes the path rule.",
-            "An `Ingress` with `gatewayRef` set to the shared Gateway."
+            "A new `GatewayClass` named `shop` that references `shop-svc` and inherits the shared Gateway's port 443 listener.",
+            "A second `Gateway` that also listens on port 443 and includes a `/shop` path rule pointing to `shop-svc`.",
+            "An `Ingress` with `gatewayRef` set to the shared Gateway and a `/shop` path rule with `shop-svc` as the backend."
           ],
           "correct": [
             0
           ],
-          "explanation": "Gateway API separates roles: infrastructure owners manage `GatewayClass` and `Gateway` (listeners), while application owners attach `HTTPRoute` objects to a Gateway through `parentRefs` and define the routing rules.\n\n- A GatewayClass defines a controller type, not routing.\n- Listeners are defined by a Gateway; paths are in routes.\n- `Ingress` has no `gatewayRef` field.",
+          "explanation": "Gateway API separates roles: infrastructure owners manage `GatewayClass` and `Gateway` (listeners), while application owners attach `HTTPRoute` objects to a Gateway through `parentRefs` and define the routing rules.\n\n- A GatewayClass defines a controller type; it has no listeners or routing.\n- A Gateway defines listeners only; path rules belong in routes.\n- `Ingress` has no `gatewayRef` field.",
           "references": [
             {
               "title": "Gateway API",
@@ -1002,15 +1015,15 @@
           "domain": "Troubleshooting",
           "prompt": "A new Pod stays Pending. The event reads: `0/3 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 2 node(s) didn't match Pod's node affinity/selector.` The Pod has `nodeSelector: {disk: nvme}`. What should you do?",
           "options": [
-            "Remove the control plane taint from all control plane nodes.",
+            "Remove the `node-role.kubernetes.io/control-plane` taint from all control plane nodes so the Pod can be scheduled there.",
             "Label a suitable worker node with `disk=nvme` or correct the Pod's `nodeSelector`; the control plane taint is expected.",
-            "Increase the Pod's memory request.",
-            "Restart the kube-scheduler."
+            "Increase the Pod's memory request so the scheduler places it on a larger node that has more free capacity.",
+            "Restart the kube-scheduler static Pod so it re-reads the node labels and taints from the API server."
           ],
           "correct": [
             1
           ],
-          "explanation": "Both worker nodes do not carry the label `disk=nvme`, so none match. The control plane taint is normal and should not be removed to work around this.\n\n- Removing the taint would put workloads on the control plane and the selector still would not match.\n- Memory requests are not mentioned.\n- The scheduler is working correctly.",
+          "explanation": "Neither worker node carries the label `disk=nvme`, so no node matches. The control plane taint is normal and should not be removed to work around this.\n\n- Removing the taint would put workloads on the control plane and the selector still would not match.\n- Memory requests are not mentioned in the event and do not affect label matching.\n- The scheduler is working correctly; it already sees the current labels and taints.",
           "references": [
             {
               "title": "Assigning Pods to Nodes",
@@ -1101,15 +1114,15 @@
           "domain": "Troubleshooting",
           "prompt": "You want to know how much CPU and memory is **requested** by Pods on `worker1` compared with what the node can allocate. Which command shows that summary?",
           "options": [
-            "`kubectl top node worker1`",
+            "`kubectl top node worker1` and compare its CPU% and MEMORY% columns with the node's allocatable values.",
             "`kubectl describe node worker1` and read the **Allocated resources** section.",
-            "`kubectl get node worker1 -o wide`",
-            "`kubectl cordon worker1`"
+            "`kubectl get node worker1 -o wide` and read the resource columns that `-o wide` adds to the output.",
+            "`kubectl get node worker1 -o jsonpath='{.status.capacity}'` and compare it with `kubectl top node worker1`."
           ],
           "correct": [
             1
           ],
-          "explanation": "`describe node` lists capacity, allocatable and the total requests and limits of Pods on the node.\n\n- `top node` shows actual usage, not reservations.\n- `-o wide` shows addresses and versions.\n- `cordon` marks the node unschedulable.",
+          "explanation": "`describe node` lists capacity, allocatable and the total requests and limits of Pods on the node.\n\n- `top node` shows actual usage, not reservations.\n- `-o wide` adds addresses, OS, kernel and runtime versions, not resource figures.\n- `.status.capacity` gives the node's total size and `top` gives actual usage; neither shows what Pods request.",
           "references": [
             {
               "title": "Troubleshooting Clusters",
@@ -1194,14 +1207,14 @@
           "prompt": "A PostgreSQL operator is installed and you create an object of `kind: PostgresCluster`. Which component is responsible for creating the StatefulSet and Pods the cluster needs?",
           "options": [
             "The operator's controller, which watches `PostgresCluster` objects and reconciles the required resources.",
-            "The kube-apiserver, as soon as the custom resource is stored.",
-            "The CustomResourceDefinition itself.",
-            "The kubelet on the node that stores the resource."
+            "The kube-apiserver, which expands the custom resource into its child objects as soon as it is stored in etcd.",
+            "The CustomResourceDefinition itself, whose schema lists the StatefulSet and Pods to create for each object.",
+            "The kubelet on the control plane node, which watches custom resources and starts the Pods they describe."
           ],
           "correct": [
             0
           ],
-          "explanation": "A CRD only defines the new API type. An operator is a controller that watches those custom resources and performs the operational work to match the desired state.\n\n- The API server stores objects, it does not act on them.\n- A CRD is a schema without logic.\n- The kubelet manages Pods on its node.",
+          "explanation": "A CRD only defines the new API type. An operator is a controller that watches those custom resources and performs the operational work to match the desired state.\n\n- The API server stores objects, it does not act on them.\n- A CRD is a schema without logic.\n- The kubelet runs the Pods assigned to its node and does not watch custom resources.",
           "references": [
             {
               "title": "Operator pattern",
@@ -1272,9 +1285,9 @@
           "prompt": "The kubelet on `worker4` logs `failed to run Kubelet: failed to create kubelet: ... connect: no such file or directory` for `/run/containerd/containerd.sock`, and the node is `NotReady`. What is the cause?",
           "options": [
             "The container runtime (containerd) is not running; start and enable it, then restart the kubelet.",
-            "The CNI plugin needs to be reinstalled on the control plane.",
-            "The node's Service CIDR is wrong.",
-            "The Pod security admission level is too strict."
+            "The CNI plugin on the control plane is missing, so the kubelet cannot create Pod sandboxes; reinstall it there.",
+            "The node's Service CIDR overlaps the Pod CIDR, so the kubelet cannot open its socket; correct the CIDR.",
+            "The Pod Security Admission level is too strict and blocks the kubelet's static Pods; relax the namespace label."
           ],
           "correct": [
             0
@@ -1347,21 +1360,25 @@
         {
           "type": "single",
           "domain": "Cluster Architecture, Installation and Configuration",
-          "prompt": "You are logged in with a kubeconfig that contains the context `prod`. You want all following `kubectl` commands in this context to use the namespace `payments` by default. Which command does this?",
+          "prompt": "The namespace `team-a` has the label `pod-security.kubernetes.io/enforce=restricted`. You apply a Deployment whose Pod template runs a container with `securityContext.privileged: true`. What happens?",
           "options": [
-            "`kubectl config use-context payments`",
-            "`kubectl set namespace payments`",
-            "`kubectl config set-context --current --namespace=payments`",
-            "`kubectl config set namespace payments`"
+            "`kubectl apply` is refused, and no Deployment is created.",
+            "The Deployment and its ReplicaSet are created, but the ReplicaSet's Pods are refused, so the Deployment shows 0 ready replicas.",
+            "The Pods are created and run, and a warning is written to the API server audit log.",
+            "The Pods are created with `privileged` changed to `false` by the admission controller."
           ],
           "correct": [
-            2
+            1
           ],
-          "explanation": "`set-context --current --namespace=` changes the namespace stored in the current context.\n\n- `use-context` switches between contexts, and `payments` is a namespace, not a context.\n- `kubectl set namespace` and `kubectl config set namespace` do not exist.",
+          "explanation": "Pod Security Admission checks **Pods**. A Deployment and its ReplicaSet aren't Pods, so they're admitted; the Pods the ReplicaSet tries to create are then refused, and `kubectl describe rs` shows why.\n\n- Only a bare Pod is refused at `kubectl apply` (the `warn` mode can print a warning for workloads).\n- Recording without refusing is the `audit` mode, not `enforce`.\n- Pod Security Admission validates; it never changes the Pod.",
           "references": [
             {
-              "title": "Organizing Cluster Access Using kubeconfig Files",
-              "url": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+              "title": "Pod Security Admission",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+            },
+            {
+              "title": "Pod Security Standards",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
             }
           ]
         },
@@ -1421,9 +1438,9 @@
           "prompt": "The database password is stored in a Secret and is rotated regularly. Running Pods must see the new value **without a restart**. How should the Secret be consumed?",
           "options": [
             "Mount it as a Secret volume (without `subPath`); the kubelet refreshes the projected files.",
-            "Expose it through `env` with `secretKeyRef`.",
-            "Expose it through `envFrom` with `secretRef`.",
-            "Mount it as a volume using `subPath` for the single file."
+            "Expose it through `env` with `secretKeyRef`; the kubelet updates the variable when the Secret changes.",
+            "Expose it through `envFrom` with `secretRef`, which re-reads every key of the Secret on each kubelet sync.",
+            "Mount it as a volume using `subPath` for the single file, so only that key is projected and refreshed."
           ],
           "correct": [
             0
@@ -1445,15 +1462,15 @@
           "domain": "Services and Networking",
           "prompt": "Pods must resolve `*.corp.example.com` through an internal DNS server `10.10.0.2` while normal cluster DNS keeps working. What should you change?",
           "options": [
-            "Set `hostNetwork: true` on every application Pod.",
-            "Edit the `coredns` ConfigMap in `kube-system` and add a server block for `corp.example.com:53` that uses `forward . 10.10.0.2`.",
-            "Delete the `kube-dns` Service so Pods use the node's DNS.",
-            "Add `dnsPolicy: None` to the CoreDNS Deployment."
+            "Set `hostNetwork: true` on every application Pod so they use the node's resolver, which can reach `10.10.0.2`.",
+            "Edit the `coredns` ConfigMap in `kube-system` and add a `corp.example.com:53` server block with `forward . 10.10.0.2`.",
+            "Delete the `kube-dns` Service in `kube-system` so Pods fall back to the node's DNS server for external names.",
+            "Set `dnsPolicy: Default` on every application Pod so `corp.example.com` lookups go to the node's resolver."
           ],
           "correct": [
             1
           ],
-          "explanation": "CoreDNS is configured through the Corefile in its ConfigMap. A per-zone server block with `forward` sends only that domain to the internal resolver.\n\n- Host networking changes Pod networking and is not needed.\n- Removing the Service breaks all cluster DNS.\n- `dnsPolicy: None` on CoreDNS would remove its own resolver settings.",
+          "explanation": "CoreDNS is configured through the Corefile in its ConfigMap. A per-zone server block with `forward` sends only that domain to the internal resolver.\n\n- Host networking with the default DNS policy makes Pods use the node's resolver, so cluster names stop resolving.\n- Removing the Service breaks all cluster DNS.\n- `dnsPolicy: Default` also sends every lookup to the node's resolver, so cluster Service names stop resolving.",
           "references": [
             {
               "title": "Customizing DNS Service",
@@ -1499,14 +1516,14 @@
           "prompt": "Draining `node01` for maintenance fails with `cannot delete DaemonSet-managed Pods` and `cannot delete Pods with local storage (use --delete-emptydir-data)`. Which command completes the drain?",
           "options": [
             "`kubectl drain node01 --ignore-daemonsets --delete-emptydir-data`",
-            "`kubectl drain node01 --force`",
-            "`kubectl drain node01 --grace-period=0`",
-            "`kubectl cordon node01`"
+            "`kubectl drain node01 --force --disable-eviction`",
+            "`kubectl drain node01 --grace-period=0 --timeout=60s`",
+            "`kubectl cordon node01 --ignore-daemonsets --delete-emptydir-data`"
           ],
           "correct": [
             0
           ],
-          "explanation": "`--ignore-daemonsets` skips DaemonSet Pods (they would be recreated immediately) and `--delete-emptydir-data` allows evicting Pods that use `emptyDir` volumes.\n\n- `--force` is for Pods not managed by a controller.\n- Changing the grace period does not remove either block.\n- `cordon` only marks the node unschedulable and evicts nothing.",
+          "explanation": "`--ignore-daemonsets` skips DaemonSet Pods (they would be recreated immediately) and `--delete-emptydir-data` allows evicting Pods that use `emptyDir` volumes.\n\n- `--force` is for Pods not managed by a controller, and `--disable-eviction` only bypasses PodDisruptionBudgets; neither clears the two blocks.\n- Changing the grace period or the timeout does not remove either block.\n- `cordon` does not accept the drain flags; it only marks the node unschedulable and evicts nothing.",
           "references": [
             {
               "title": "Safely Drain a Node",
@@ -1658,15 +1675,15 @@
           "domain": "Troubleshooting",
           "prompt": "Many Pods on `worker3` show `Evicted`. `kubectl describe node worker3` reports `DiskPressure True`. What is the right action?",
           "options": [
-            "Increase the memory limit of every Pod.",
-            "Add a toleration for `node.kubernetes.io/disk-pressure` to all workloads.",
-            "Free up disk on the node (for example unused images and container logs) or add storage, then clean up the evicted Pod records.",
-            "Delete the node object from the cluster."
+            "Increase the memory limit of every Pod on the node so the kubelet stops choosing them for eviction.",
+            "Add a toleration for `node.kubernetes.io/disk-pressure` to all workloads so the kubelet no longer evicts them from `worker3`.",
+            "Free disk on the node (for example unused images and old container logs) or add storage, then delete the evicted Pod records.",
+            "Delete the node object from the cluster so the kubelet re-registers it and clears the pressure condition."
           ],
           "correct": [
             2
           ],
-          "explanation": "`DiskPressure` triggers kubelet eviction because node storage is nearly full. Fix the cause; evicted Pods remain as terminated records until removed.\n\n- Memory limits do not address disk pressure.\n- Tolerating the taint would keep scheduling onto a failing node.\n- Deleting the object does not free disk.",
+          "explanation": "`DiskPressure` triggers kubelet eviction because node storage is nearly full. Fix the cause; evicted Pods remain as terminated records until removed.\n\n- Memory limits do not address disk pressure.\n- The toleration only allows scheduling onto the node; it does not stop kubelet eviction and adds load to a failing node.\n- Deleting the object does not free disk.",
           "references": [
             {
               "title": "Node-pressure Eviction",
@@ -1683,15 +1700,15 @@
           "domain": "Troubleshooting",
           "prompt": "After a NetworkPolicy was applied in namespace `prod`, the `frontend` Pods can no longer reach the `backend` Pods on port 8080. What is the best way to investigate?",
           "options": [
-            "Restart CoreDNS.",
-            "Run `kubectl describe networkpolicy -n prod` and check that a policy selecting the backend Pods has an ingress rule allowing the frontend Pods' labels on port 8080.",
-            "Scale the backend Deployment to more replicas.",
-            "Delete the kube-proxy Pods."
+            "Restart the CoreDNS Pods in `kube-system`, because a new NetworkPolicy invalidates cached Service records.",
+            "Run `kubectl describe networkpolicy -n prod` and check that a policy selecting the backend Pods allows the frontend Pods on port 8080.",
+            "Scale the backend Deployment to more replicas so that the new Pods start before the policy is applied to them.",
+            "Delete the kube-proxy Pods in `kube-system` so the DaemonSet recreates them and they reload iptables rules for the new NetworkPolicy."
           ],
           "correct": [
             1
           ],
-          "explanation": "A policy that selects the backend Pods isolates them for the listed policy types; traffic must be explicitly allowed. Check selectors, namespaces and ports.\n\n- DNS is not the issue if connections are blocked by policy.\n- More replicas get the same policy.\n- kube-proxy does not enforce NetworkPolicy.",
+          "explanation": "A policy that selects the backend Pods isolates them for the listed policy types; traffic must be explicitly allowed. Check selectors, namespaces and ports.\n\n- NetworkPolicies do not affect DNS records; DNS is not the issue if connections are blocked by policy.\n- New replicas match the same selector and get the same policy as soon as they start.\n- kube-proxy does not enforce NetworkPolicy; the CNI plugin does.",
           "references": [
             {
               "title": "Network Policies",
@@ -1754,15 +1771,15 @@
           "domain": "Services and Networking",
           "prompt": "On a bare-metal cluster with no cloud provider, a Service of `type: LoadBalancer` keeps `EXTERNAL-IP <pending>`. What is needed?",
           "options": [
-            "Restart kube-proxy on every node.",
-            "Add `externalTrafficPolicy: Local` to the Service.",
+            "Restart kube-proxy on every node so it allocates an external IP from the node address range for the Service.",
+            "Add `externalTrafficPolicy: Local` to the Service so each node advertises its own IP as the external address.",
             "A load balancer implementation for bare metal (for example MetalLB) that assigns external IPs to LoadBalancer Services.",
-            "Change the Service type to `ExternalName`."
+            "Change the Service type to `ExternalName` and set `externalName` to a node IP address to expose the app."
           ],
           "correct": [
             2
           ],
-          "explanation": "`LoadBalancer` Services depend on a controller that provisions an external IP. Cloud providers supply one; bare-metal clusters need an add-on.\n\n- kube-proxy only programs forwarding rules.\n- The traffic policy changes how traffic is routed, not how IPs are allocated.\n- `ExternalName` creates a DNS alias and has no load balancer.",
+          "explanation": "`LoadBalancer` Services depend on a controller that provisions an external IP. Cloud providers supply one; bare-metal clusters need an add-on.\n\n- kube-proxy only programs forwarding rules and never allocates external IPs.\n- The traffic policy changes how traffic is routed, not how IPs are allocated.\n- `ExternalName` creates a DNS alias to a host name, not an IP, and has no load balancer.",
           "references": [
             {
               "title": "Service",
@@ -1775,15 +1792,15 @@
           "domain": "Services and Networking",
           "prompt": "A default-deny **egress** NetworkPolicy has been applied to the namespace `app`, and now Pods cannot resolve names. Which additional policy rule restores DNS?",
           "options": [
-            "An ingress rule on the application Pods that allows port 53.",
-            "An egress rule allowing only TCP port 80 to all destinations.",
-            "Setting `dnsPolicy: None` on the application Pods.",
-            "An egress rule allowing traffic to the CoreDNS Pods (namespace `kube-system`, label `k8s-app=kube-dns`) on port 53 for both UDP and TCP."
+            "An ingress rule on the application Pods that allows UDP and TCP port 53 from the CoreDNS Pods in `kube-system`.",
+            "An egress rule allowing TCP port 80 to all destinations, because CoreDNS answers cluster queries over HTTP.",
+            "Setting `dnsPolicy: None` on the application Pods so their lookups bypass the policy and go through the node.",
+            "An egress rule to the CoreDNS Pods (namespace `kube-system`, label `k8s-app=kube-dns`) on port 53, UDP and TCP."
           ],
           "correct": [
             3
           ],
-          "explanation": "Name resolution is outbound traffic to CoreDNS, so egress to port 53 (UDP, with TCP for large answers) must be allowed.\n\n- Ingress on the application Pods does not control the Pod's outbound queries.\n- Port 80 is not used for DNS.\n- `dnsPolicy: None` would remove cluster DNS settings entirely.",
+          "explanation": "Name resolution is outbound traffic to CoreDNS, so egress to port 53 (UDP, with TCP for large answers) must be allowed.\n\n- Ingress on the application Pods does not control the Pod's outbound queries.\n- CoreDNS does not serve cluster queries on port 80; DNS uses port 53.\n- `dnsPolicy: None` removes the cluster DNS settings entirely and does not bypass the egress policy.",
           "references": [
             {
               "title": "Network Policies",
@@ -1800,9 +1817,9 @@
           "domain": "Services and Networking",
           "prompt": "You use Gateway API and want to send 90% of traffic to `app-v1` and 10% to `app-v2` for path `/`. How is this configured?",
           "options": [
-            "Create two Gateways, one per version, with listeners on ports 90 and 10.",
-            "Add the annotation `canary: 10` to the HTTPRoute.",
-            "Create two identical rules matching `/`; Kubernetes splits them 90/10.",
+            "Create two Gateways, one per version, with listeners on ports 90 and 10 so traffic is split by port weight.",
+            "Add the annotation `gateway.networking.k8s.io/canary-weight: \"10\"` to the HTTPRoute for `app-v2`.",
+            "Create two identical rules matching `/`, one per Service; Kubernetes splits traffic between them 90/10.",
             "In one `HTTPRoute` rule, list two `backendRefs` with `weight: 90` for `app-v1` and `weight: 10` for `app-v2`."
           ],
           "correct": [
@@ -1893,14 +1910,14 @@
           "prompt": "A StatefulSet named `db` with `serviceName: db` needs each Pod to have a stable DNS name such as `db-0.db`. Which kind of Service is required?",
           "options": [
             "A headless Service (`clusterIP: None`) named `db` that selects the Pods.",
-            "A `ClusterIP` Service with a virtual IP.",
-            "A `NodePort` Service on port 30000.",
-            "An `ExternalName` Service."
+            "A `ClusterIP` Service named `db` with a virtual IP that load-balances across the Pods.",
+            "A `NodePort` Service named `db` on port 30000 so each Pod is reachable by name.",
+            "An `ExternalName` Service named `db` that points to the StatefulSet's Pods."
           ],
           "correct": [
             0
           ],
-          "explanation": "A headless Service has no virtual IP; DNS returns the individual Pod records, so each StatefulSet Pod gets `pod-name.service-name`.\n\n- A normal ClusterIP load-balances behind one name and does not provide per-Pod records.\n- NodePort is for external exposure.\n- ExternalName maps to an outside DNS name.",
+          "explanation": "A headless Service has no virtual IP; DNS returns the individual Pod records, so each StatefulSet Pod gets `pod-name.service-name`.\n\n- A normal ClusterIP load-balances behind one name and does not provide per-Pod records.\n- NodePort is for external exposure.\n- ExternalName only maps a name to an outside DNS name and selects no Pods.",
           "references": [
             {
               "title": "StatefulSets",
