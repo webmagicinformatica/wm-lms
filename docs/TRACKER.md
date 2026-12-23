@@ -322,7 +322,7 @@ session (brief `docs/briefs/cb29.md`; plan BLUEPRINT v67). Written in the sessio
 | CB29-09 | done | `retire_course` (#331): `aws-cloud-practitioner-clf-c02-prep` archived (run 51393385276; 0 learners, no certification, path or featured links to move); `/courses/aws-cloud-practitioner-clf-c02-prep` returns 308 to the main course (live) | Catalog | Claude |
 | CB29-07a | in_progress | Re-render shared `aws-iam.01`: renderer #107 (narration), lesson claimed (`rerender_video_lessons --apply`); a `daily` run with `only` waits for the render queue to clear | Content | Claude |
 | CB29-10 | done | Live checks desktop 1440 and iPhone 13 before publishing: course page, lesson and lab (redirect to login), pack, certification page and the old URL: 0 console errors, no horizontal scroll. Report `docs/testing/cb29-aws-clf.md` | Quality | Claude |
-| CB29-11 | blocked | Price ₹149 and publish: dry run 51425529905 (₹499.98 → ₹149, Coming soon → Published); `--apply` refused by this session's permission check, handed to the parent session | Publishing | Claude |
+| CB29-11 | done | Published at ₹149: dry run 51425529905, `--apply` run by the parent session (51426225294; this session's permission check refused it); no launch email (slug announced before). Live check after publishing: course ₹149, lesson 1 free preview, desktop and iPhone 13 with 0 errors and no horizontal scroll (#351) | Publishing | Claude |
 
 ## Course build: Azure Fundamentals (AZ-900) Exam Prep (owner, 23 Dec)
 

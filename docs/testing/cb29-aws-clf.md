@@ -148,7 +148,24 @@ access.
 
 ## Publish
 
-- `set_course_price_and_publish aws-certified-cloud-practitioner 149 publish`: the dry run (51425529905) shows price
-  ₹499.98 → ₹149 and Coming soon → Published.
-- The `--apply` run was refused by this session's permission check, so it was handed to the parent session
-  (CB29-11).
+- `set_course_price_and_publish aws-certified-cloud-practitioner 149 publish`:
+  - The dry run (51425529905) showed price ₹499.98 → ₹149 and Coming soon → Published.
+  - This session's permission check refused `--apply`, so the parent session ran it (51426225294, success).
+- **No launch email was sent.** The slug had been announced before, and the script announces a course only once.
+
+## Live check after publishing (20:1x UTC)
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/aws-certified-cloud-practitioner` | 200, ₹149, "Enroll", 79 lessons; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| lesson 1 (free preview) | 200, opens logged out; 0 errors | 390 = 390, 0 errors |
+| lab 1 | redirects to `/login`; 0 errors | same |
+| `/mock-tests/aws-certified-cloud-practitioner` | 200; 0 errors | 390 = 390, 0 errors |
+| `/certifications/aws-certified-cloud-practitioner` | 200, ₹149; 0 errors. Its "Coming soon" is step 1 of the track (Cloud Computing Fundamentals), not this course | 390 = 390, 0 errors |
+| `/courses/aws-cloud-practitioner-clf-c02-prep` | 308 to the main course, ₹149; 0 errors | same |
+
+- The first desktop load right after publishing still showed the cached Coming-soon page. A reload a minute later
+  showed ₹149.
+
+![Published, desktop](screenshots/cb29-published-desktop.png)
+![Published, iPhone 13](screenshots/cb29-published-iphone13.png)
