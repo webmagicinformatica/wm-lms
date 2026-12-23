@@ -328,7 +328,7 @@
      "correct": [
       1
      ],
-     "explanation": "**Failover routing** sends traffic to the primary record while its **health check** passes, and to the secondary record when it fails. This is active-passive disaster recovery in DNS.\n\n- Weighted routing (A) doesn't fail over to a 0-weight record by design.\n- Geolocation (C) routes by user location.\n- Simple routing (D) can't use health checks.",
+     "explanation": "**Failover routing** sends traffic to the primary record while its **health check** passes, and to the secondary record when it fails. This is active-passive disaster recovery in DNS.\n\n- Weighted routing (A) is built for splitting traffic by proportion; it only reaches a 0-weight record when health checks mark every nonzero record unhealthy, and the option has no health checks. Failover routing is the purpose-built active-passive policy.\n- Geolocation (C) routes by user location.\n- Simple routing (D) can't use health checks.",
      "references": [
       {
        "title": "Choosing a routing policy",
@@ -409,14 +409,14 @@
      "prompt": "An application must store session data that has to survive the failure of any single web server. Sessions are read on every request and need sub-millisecond latency. Which solution is MOST appropriate?",
      "options": [
       "Store sessions on each instance's local EBS volume.",
-      "Store sessions in Amazon ElastiCache for Redis with Multi-AZ enabled.",
+      "Store sessions in Amazon ElastiCache for Redis OSS with Multi-AZ enabled.",
       "Store sessions in Amazon S3.",
       "Use sticky sessions on the Application Load Balancer."
      ],
      "correct": [
       1
      ],
-     "explanation": "**ElastiCache for Redis** keeps sessions in memory with sub-millisecond reads. **Multi-AZ with automatic failover** keeps them available, and web servers become stateless.\n\n- Local storage (A) and sticky sessions (D) lose sessions when an instance fails.\n- S3 (C) is durable but far too slow for per-request session reads.",
+     "explanation": "**ElastiCache for Redis OSS** keeps sessions in memory with sub-millisecond reads. **Multi-AZ with automatic failover** keeps them available, and web servers become stateless.\n\n- Local storage (A) and sticky sessions (D) lose sessions when an instance fails.\n- S3 (C) is durable but far too slow for per-request session reads.",
      "references": [
       {
        "title": "What is Amazon ElastiCache?",
@@ -799,12 +799,12 @@
       "Instance store volumes",
       "Amazon FSx for Lustre scratch file system",
       "Amazon EBS Multi-Attach volume",
-      "Amazon EFS with the Regional (Standard) storage class"
+      "Amazon EFS with a Regional file system"
      ],
      "correct": [
       3
      ],
-     "explanation": "**Amazon EFS (Regional)** stores data redundantly across multiple AZs, can be mounted from all AZs at once, and **scales automatically**.\n\n- EBS Multi-Attach (C) is limited to one AZ.\n- Instance store (A) is ephemeral.\n- Lustre scratch (B) isn't replicated.",
+     "explanation": "**Amazon EFS (Regional file system)** stores data redundantly across multiple AZs, can be mounted from all AZs at once, and **scales automatically**.\n\n- EBS Multi-Attach (C) is limited to one AZ.\n- Instance store (A) is ephemeral.\n- Lustre scratch (B) isn't replicated.",
      "references": [
       {
        "title": "What is Amazon EFS?",
@@ -886,7 +886,7 @@
       "An SNS standard topic.",
       "An SQS FIFO queue using the customer ID as the message group ID.",
       "An SQS standard queue.",
-      "Amazon Kinesis Data Firehose."
+      "Amazon Data Firehose."
      ],
      "correct": [
       1
@@ -1248,14 +1248,14 @@
      "prompt": "A company's development and test EC2 instances run 24/7, but developers only use them from 8 AM to 8 PM on weekdays. Which action reduces cost the MOST with little effort?",
      "options": [
       "Buy 3-year Reserved Instances for the dev instances.",
-      "Stop the instances outside working hours on a schedule (for example with AWS Instance Scheduler or EventBridge rules).",
+      "Stop the instances outside working hours on a schedule (for example with Instance Scheduler on AWS or EventBridge Scheduler).",
       "Switch the instances to a larger family for faster work.",
       "Move the instances to Dedicated Hosts."
      ],
      "correct": [
       1
      ],
-     "explanation": "Stopping instances outside the 60 working hours (out of 168 in a week) cuts compute cost by around **64%**. Scheduling them with **EventBridge Scheduler** or **AWS Instance Scheduler** takes little effort.\n\n- Reserved Instances (A) commit you to paying for all 168 hours.",
+     "explanation": "Stopping instances outside the 60 working hours (out of 168 in a week) cuts compute cost by around **64%**. Scheduling them with **EventBridge Scheduler** or **Instance Scheduler on AWS** takes little effort.\n\n- Reserved Instances (A) commit you to paying for all 168 hours.",
      "references": [
       {
        "title": "Amazon EventBridge Scheduler",
@@ -1363,7 +1363,7 @@
      "correct": [
       0
      ],
-     "explanation": "**Aurora Serverless v2** scales capacity (ACUs) up and down automatically with demand, and can scale to a very low minimum when idle, so infrequent, unpredictable dev usage costs little.\n\n- A large provisioned instance (B, D) pays for idle capacity.\n- Redshift (C) is a data warehouse.",
+     "explanation": "**Aurora Serverless v2** scales capacity (ACUs) up and down automatically with demand, and can scale down to 0 ACUs (automatic pause) when idle, so infrequent, unpredictable dev usage costs little.\n\n- A large provisioned instance (B, D) pays for idle capacity.\n- Redshift (C) is a data warehouse.",
      "references": [
       {
        "title": "Using Aurora Serverless v2",
@@ -1421,13 +1421,17 @@
       "Use S3 Transfer Acceleration over the existing link.",
       "Set up a Site-to-Site VPN and use AWS DataSync.",
       "Provision a 10 Gbps AWS Direct Connect connection.",
-      "Order an AWS Snowball Edge Storage Optimized device and ship the data."
+      "Copy the data to storage devices and upload it at an AWS Data Transfer Terminal."
      ],
      "correct": [
       3
      ],
-     "explanation": "For a **one-time, large transfer over a slow link**, **Snowball Edge** moves the data offline in days at low cost. At 100 Mbps, 50 TB would take well over a month.\n\n- Direct Connect (C) takes time to provision and is costly for a one-off.\n- Acceleration and VPN (A, B) are still limited by the 100 Mbps link.",
+     "explanation": "For a **one-time, large transfer over a slow, busy link**, moving the data **offline** is fastest. New customers use **AWS Data Transfer Terminal** (bring your own storage devices to an AWS location for a high-speed upload); AWS Snowball Edge, the older offline option, has been available only to existing customers since November 2025. At 100 Mbps, 50 TB would take well over a month.\n\n- Direct Connect (C) takes weeks to provision and is costly for a one-off.\n- Transfer Acceleration and a VPN (A, B) are still limited by the 100 Mbps link.",
      "references": [
+      {
+       "title": "AWS Data Transfer Terminal",
+       "url": "https://aws.amazon.com/data-transfer-terminal/"
+      },
       {
        "title": "What is AWS Snowball Edge?",
        "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
@@ -1613,17 +1617,17 @@
      "prompt": "A company needs a dashboard that aggregates security findings from GuardDuty, Inspector and Macie across all accounts and checks resources against the AWS Foundational Security Best Practices standard. Which service should be used?",
      "options": [
       "AWS Audit Manager",
-      "AWS Security Hub",
+      "AWS Security Hub CSPM",
       "AWS Trusted Advisor",
       "Amazon CloudWatch dashboards"
      ],
      "correct": [
       1
      ],
-     "explanation": "**AWS Security Hub** aggregates and normalises findings from AWS security services and partners across accounts, and runs **automated checks** against standards such as **AWS Foundational Security Best Practices** and CIS.\n\n- Trusted Advisor (C) gives general best-practice checks and doesn't aggregate findings.",
+     "explanation": "**AWS Security Hub CSPM** (formerly AWS Security Hub) aggregates and normalises findings from AWS security services and partners across accounts, and runs **automated checks** against standards such as **AWS Foundational Security Best Practices** and CIS.\n\n- Trusted Advisor (C) gives general best-practice checks and doesn't aggregate findings.",
      "references": [
       {
-       "title": "What is AWS Security Hub?",
+       "title": "Introduction to AWS Security Hub CSPM",
        "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
       }
      ]
@@ -1774,7 +1778,7 @@
      "correct": [
       0
      ],
-     "explanation": "An **interface VPC endpoint (PrivateLink)** for Secrets Manager lets the function reach the service privately, with no internet path needed.\n\n- Lambda functions can't have public IPs (C).\n- Hard-coding the secret (B) is insecure.\n- An internet gateway route (D) doesn't make a private subnet's resources reachable.",
+     "explanation": "An **interface VPC endpoint (PrivateLink)** for Secrets Manager lets the function reach the service privately, with no internet path needed.\n\n- Lambda functions can't have public IPs (C).\n- Hard-coding the secret (B) is insecure.\n- An internet gateway route (D) still gives no internet access, because Lambda network interfaces never get public IPs, and it opens an internet path the design is trying to avoid.",
      "references": [
       {
        "title": "Using Secrets Manager with VPC endpoints",
@@ -1937,7 +1941,7 @@
      "domain": "Design Resilient Architectures",
      "prompt": "A global application needs a database that accepts writes in multiple AWS Regions with single-digit-millisecond latency for local users, and keeps working if one Region is lost. Which solution fits BEST?",
      "options": [
-      "Amazon ElastiCache for Redis",
+      "Amazon ElastiCache for Redis OSS",
       "Amazon RDS Multi-AZ",
       "An Amazon Aurora single-Region cluster",
       "Amazon DynamoDB global tables"
@@ -1966,7 +1970,7 @@
      "correct": [
       3
      ],
-     "explanation": "**PITR** lets you restore a table to **any second in the last 35 days**, into a new table.\n\n- Streams (A) record changes for 24 hours but aren't a restore mechanism.\n- TTL (C) expires items.",
+     "explanation": "**PITR** lets you restore a table to **any second within its recovery period** (configurable, up to 35 days), into a new table.\n\n- Streams (A) record changes for 24 hours but aren't a restore mechanism.\n- TTL (C) expires items.",
      "references": [
       {
        "title": "Point-in-time recovery for DynamoDB",
@@ -2114,7 +2118,7 @@
      "options": [
       "AWS Batch",
       "Amazon SQS",
-      "Amazon Kinesis Data Firehose",
+      "Amazon Data Firehose",
       "Amazon EventBridge"
      ],
      "correct": [
@@ -2388,7 +2392,7 @@
      "domain": "Design High-Performing Architectures",
      "prompt": "A company needs fast full-text search with relevance ranking and faceted filters over millions of product descriptions. Which service is MOST appropriate?",
      "options": [
-      "Amazon S3 Select",
+      "Amazon Athena queries with LIKE filters over files in S3",
       "Amazon RDS with LIKE '%term%' queries",
       "Amazon DynamoDB scans",
       "Amazon OpenSearch Service"
@@ -2396,7 +2400,7 @@
      "correct": [
       3
      ],
-     "explanation": "**OpenSearch Service** is built for **full-text search**: inverted indexes, relevance scoring, facets and aggregations.\n\n- LIKE queries (B) and DynamoDB scans (C) are slow and have no relevance ranking.",
+     "explanation": "**OpenSearch Service** is built for **full-text search**: inverted indexes, relevance scoring, facets and aggregations.\n\n- LIKE queries (A, B) and DynamoDB scans (C) are slow and have no relevance ranking.",
      "references": [
       {
        "title": "What is Amazon OpenSearch Service?",
@@ -2880,7 +2884,7 @@
     {
      "type": "single",
      "domain": "Design Secure Architectures",
-     "prompt": "Regulations require that encryption keys be stored in dedicated, single-tenant hardware security modules validated at FIPS 140-2 Level 3 that the company fully controls. Which service should be used?",
+     "prompt": "Regulations require that encryption keys be stored in dedicated, single-tenant hardware security modules validated at FIPS 140-3 Level 3 that the company fully controls. Which service should be used?",
      "options": [
       "AWS CloudHSM",
       "SSE-S3",
@@ -2890,7 +2894,7 @@
      "correct": [
       0
      ],
-     "explanation": "**AWS CloudHSM** provides **dedicated, single-tenant HSMs** in your VPC, fully controlled by you and FIPS-validated.\n\n- KMS (D) is a multi-tenant managed service (it can use CloudHSM as a custom key store if needed).",
+     "explanation": "**AWS CloudHSM** provides **dedicated, single-tenant HSMs** in your VPC, fully controlled by you. The current hsm2m.medium HSMs are FIPS 140-3 Level 3 validated in FIPS mode.\n\n- KMS (D) is a multi-tenant managed service (it can use CloudHSM as a custom key store if needed).",
      "references": [
       {
        "title": "What is AWS CloudHSM?",
@@ -3082,7 +3086,7 @@
      "explanation": "**Amazon Detective** automatically builds a behaviour graph from CloudTrail, VPC Flow Logs and GuardDuty findings to help **investigate** security issues.\n\n- Macie (D) finds sensitive data in S3.",
      "references": [
       {
-       "title": "What is Amazon Detective?",
+       "title": "How Detective is used for investigation",
        "url": "https://docs.aws.amazon.com/detective/latest/userguide/detective-investigation-about.html"
       }
      ]
@@ -3425,7 +3429,7 @@
      "correct": [
       0
      ],
-     "explanation": "**Recovery Time Objective (RTO)** is how long you can be down. **Recovery Point Objective (RPO)** is how much data you can lose, for example \"the last 15 minutes\". Lower values usually mean higher cost.\n\n- Option B swaps the two definitions.",
+     "explanation": "**Recovery Time Objective (RTO)** is how long you can be down. **Recovery Point Objective (RPO)** is how much data you can lose, for example \"the last 15 minutes\". Lower values usually mean higher cost.\n\n- Option C swaps the two definitions.",
      "references": [
       {
        "title": "Disaster recovery objectives",
@@ -3436,7 +3440,7 @@
     {
      "type": "multiple",
      "domain": "Design Resilient Architectures",
-     "prompt": "Which TWO actions improve the resilience of a single-Region Amazon ElastiCache for Redis cluster used as a session store? (Choose two.)",
+     "prompt": "Which TWO actions improve the resilience of a single-Region Amazon ElastiCache for Redis OSS cluster used as a session store? (Choose two.)",
      "options": [
       "Disable backups to save cost.",
       "Run the cluster on instance store only.",
@@ -3875,7 +3879,7 @@
      "correct": [
       3
      ],
-     "explanation": "**Compute-optimized (B)** instances offer high-performance processors at the best price per vCPU for sustained CPU-bound work such as encoding.\n\n- T instances (C) are for workloads that only occasionally burst; sustained 100% CPU exhausts their credits.",
+     "explanation": "**Compute-optimized (D)** instances offer high-performance processors at the best price per vCPU for sustained CPU-bound work such as encoding.\n\n- T instances (C) are for workloads that only occasionally burst; sustained 100% CPU exhausts their credits.",
      "references": [
       {
        "title": "Amazon EC2 instance types",
@@ -4228,5 +4232,8 @@
     }
    ]
   }
+ ],
+ "link_courses": [
+  "aws-certified-solutions-architect-associate"
  ]
 }
