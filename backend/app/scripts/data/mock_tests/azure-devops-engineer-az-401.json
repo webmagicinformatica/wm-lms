@@ -261,21 +261,25 @@
         {
           "type": "single",
           "domain": "Design and implement a source control strategy",
-          "prompt": "Release 2.3 runs in production from the `release/2.3` branch, and `main` already contains work for 2.4. A critical bug is found in 2.3. What is the recommended way to fix it?",
+          "prompt": "Release 2.3 runs in production from the `release/2.3` branch, and `main` already contains work for 2.4. A critical bug is found in 2.3. Following Microsoft's release-flow guidance, how should you fix it?",
           "options": [
             "Fix the bug on `main` and deploy `main` to production now",
-            "Create a fix branch from `release/2.3`, merge the fix into `release/2.3` by pull request and release it, then cherry-pick the fix into `main`",
+            "Fix the bug in a topic branch merged into `main` by pull request, then cherry-pick the fix into `release/2.3` and release a patch",
             "Revert `main` to the 2.3 commit and fix it there",
-            "Commit the fix directly to `release/2.3` without review"
+            "Commit the fix directly to `release/2.3` without review and never apply it to `main`"
           ],
           "correct": [
             1
           ],
-          "explanation": "Fix where the release lives: branch from **`release/2.3`**, merge by pull request and ship a patch, then **cherry-pick** the change into `main` so the bug doesn't return in 2.4.\n\n- **Fix the bug on `main` and deploy `main` to production now**: Deploying `main` would ship unfinished 2.4 work along with the fix.\n- **Revert `main` to the 2.3 commit and fix it there**: Reverting `main` throws away or disrupts the 2.4 work in progress.\n- **Commit the fix directly to `release/2.3` without review**: Skipping review on a production hotfix bypasses the branch policies that protect quality.",
+          "explanation": "Microsoft's release flow is **upstream first**: fix the bug in `main` through a pull request so it can't be forgotten, then **cherry-pick** the change into `release/2.3` and ship a patch from there.\n\n- **Fix the bug on `main` and deploy `main` to production now**: Deploying `main` would ship unfinished 2.4 work along with the fix.\n- **Revert `main` to the 2.3 commit and fix it there**: Reverting `main` throws away or disrupts the 2.4 work in progress.\n- **Commit the fix directly to `release/2.3` without review and never apply it to `main`**: Skipping review bypasses branch policies, and the bug would come back in 2.4.",
           "references": [
             {
               "title": "Adopt a Git branching strategy",
               "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/git-branching-guidance"
+            },
+            {
+              "title": "Release Flow: how we do branching on the VSTS team",
+              "url": "https://learn.microsoft.com/en-us/devops/develop/how-microsoft-develops-devops"
             }
           ]
         },
