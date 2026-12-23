@@ -60,6 +60,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-44 | **Refresh shared lesson `aws-ai.07`?** (CB16-10) The AWS AI Practitioner lesson still presents Bedrock Agents as open to everyone; since 30 Jul 2026 it is "Agents Classic", closed to new accounts. Say whether a refresh (new script and re-render) should be scheduled | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
@@ -322,14 +323,14 @@ own session (brief `docs/briefs/cb24.md`; plan BLUEPRINT v62). Written in the se
 ## Course build: Azure Administrator (AZ-104) Exam Prep (owner, 23 Dec)
 
 `microsoft-certified-azure-administrator-associate`, wave 6, its own session (brief `docs/briefs/cb26.md`; plan
-BLUEPRINT v64). Written in the session, no API key. Content lives in `wm-content`; this repo gets docs, the tracker and
+BLUEPRINT v65). Written in the session, no API key. Content lives in `wm-content`; this repo gets docs, the tracker and
 the mock-test pack.
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | CB26-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; reuse shared lessons and share Azure lessons with CB27/CB28/CB30; refresh the existing AZ-104 mock pack in place; render by hand; publish by size once every lesson has its video (71 lessons: ₹149) | Decision | You |
 | CB26-01 | done | Research 23 Dec: AZ-104 study guide (skills measured as of 17 Apr 2026, page updated 30 Nov 2026) and certification page: 100 min, pass 700, skill areas 20-25/15-20/20-25/15-20/10-15%; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
-| CB26-02 | done | Plan (BLUEPRINT v64): 18 sections, 71 lessons (49 new shared `az-admin.01-.49` registered in wm-content #52, 14 of CB30's `az-core`, 5 `core-exam`, 3 course-only), 16 labs, 18 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb26-az-104`) | Planning | Claude |
+| CB26-02 | done | Plan (BLUEPRINT v65): 18 sections, 71 lessons (49 new shared `az-admin.01-.49` registered in wm-content #52, 14 of CB30's `az-core`, 5 `core-exam`, 3 course-only), 16 labs, 18 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb26-az-104`) | Planning | Claude |
 | CB26-03 | done | Live course check before any replace (`course_learner_records`, run 51351724674): Coming soon, ₹8,000, 7 sections, 55 old lessons (no videos, none shared), 10 quizzes, 5 labs; **389 enrolments (388 MANUAL, 1 FREE); 1 order PAID/FREE ₹0; no progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress**. Counts sent to the parent | Quality | Claude |
 | CB26-03a | done | **Decision (owner, 23 Dec, "Same rule for all"):** no money taken and no real progress, so the old lessons are replaced: wm-content Import with `replace` + `clear_progress` (Blob backup first), dry run then apply; all 389 enrolled keep access at no charge; enrolment count checked before and after | Decision | You |
 | CB26-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
@@ -406,6 +407,28 @@ API key. Content lives in `wm-content`; this repo gets docs, the tracker and the
 | CB23-09 | done | Mock-test pack DVA-C03: two 65-question practice exams by domain weight (20/17/14/14), written in-session, independent accuracy review (all findings fixed; 174 links checked); `import_mock_tests` (run 51344869642) created the certification and pack and linked the course; live on `/mock-tests/aws-certified-developer-associate`; wm-content #40, wm-lms #315 | Content | Claude |
 | CB23-10 | in_progress | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, mock pack and certification: no horizontal scroll, 0 console errors); report `testing/cb23-aws-dva.md`; CHANGELOG; the published page is checked after CB23-11 | Quality | Claude |
 | CB23-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
+## Course build: Azure Solutions Architect Expert (AZ-305) Exam Prep (owner, 23 Dec)
+
+`microsoft-azure-architect-design`, wave 6, its own session (brief `docs/briefs/cb27.md`; plan BLUEPRINT v64).
+Written in the session, no API key. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test
+pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB27-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons and coordinate the Azure registry with CB26/CB28/CB30; new or refreshed mock pack; render by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB27-01 | done | Research 23 Dec: AZ-305 study guide (skills measured as of 17 Apr 2026), exam and certification pages; four domains 25–30/20–25/15–20/30–35%, pass 700, prerequisite AZ-104; current-state notes on retirements and renames; transcribed to wm-content `generator/inputs/exam-guides/` and `research/` | Planning | Claude |
+| CB27-02 | done | Plan (BLUEPRINT v65): 15 sections, 70 lessons (6 reused, 6 new shared `az-arch.01–.06` registered in wm-content #55, 58 course-only), 9 labs, 15 quizzes; outline script `generator/inputs/outlines/microsoft-azure-architect-design.py` | Planning | Claude |
+| CB27-03 | done | Live course check before any replace: Coming soon, ₹8,000, 15 sections, 51 old lessons (no videos, none shared), 8 quizzes; `course_learner_records` (run 51351660082): **317 enrolments (316 MANUAL, 1 FREE); 1 order PAID/FREE with ₹0 taken; lesson progress 1 row from 1 learner; quiz attempts 1 row from 1 learner**; no bookmarks, notes, ratings, posts or lab progress. Counts sent to the parent | Quality | Claude |
+| CB27-03a | blocked | **Decision (owner, via the parent):** replace the old 51 lessons with everyone keeping access, or wait? No money was taken, but there is 1 progress row and 1 quiz attempt, so the brief says ask. Until then nothing is replaced (writing continues) | Decision | You |
+| CB27-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB27-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB27-06 | todo | Import (dry run on the PR, then merge): Coming soon; then, if CB27-03a allows, the manual Import with `replace` (backup first, dry run, then apply); enrolments still 317 afterwards | Content | Claude |
+| CB27-07 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB27-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
+| CB27-09 | todo | Mock pack AZ-305 (new): two 50-question practice exams by domain weight, written in the session, independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB27-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb27-azure-az-305.md`; CHANGELOG | Quality | Claude |
+| CB27-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
 ## Course build: Google Cloud Generative AI Leader Exam Prep (owner, 23 Dec)
 
