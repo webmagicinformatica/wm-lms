@@ -248,6 +248,8 @@ async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncS
             # allowed at any age: the Blob copy was the stand-in until YouTube.
             own = _own_blob(lesson)
         else:
+            if vp.youtube_move_claim(lesson, row, now):  # P8-27: that claim is for a Blob video only
+                raise _conflict("This lesson is being moved from YouTube to a Blob video; attach the Blob upload.")
             own = _replaceable_own_blob(lesson, row, now)
         if row is None or row.status not in ("claimed", "blob"):
             raise _conflict(NOT_CLAIMED)

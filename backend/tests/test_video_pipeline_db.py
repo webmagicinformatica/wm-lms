@@ -1231,6 +1231,9 @@ def test_youtube_move_claim_upload_attach_restore(pipe):
                     # Claiming again refreshes the same claim.
                     assert dict(await vp.claim_youtube_lessons(db, [yt], apply=True))[yt] == "claimed for 7 days"
 
+                    # The claim is for a Blob video: a YouTube attach can't swap in another video.
+                    r = await client.post(f"{BASE}/lessons/{yt}/attach", headers=tok, json={"source": "youtube", "youtube_id": "ccccccccccc"})
+                    assert r.status_code == 409, r.text
                     # Upload: the YouTube video stays on the lesson until the attach.
                     r = await client.post(f"{BASE}/lessons/{yt}/upload", headers=tok)
                     assert r.status_code == 200, r.text
@@ -1263,6 +1266,13 @@ def test_youtube_move_claim_upload_attach_restore(pipe):
                     assert row.status == "released"
                     # A released row can be claimed again for a second try.
                     assert dict(await vp.claim_youtube_lessons(db, [yt], apply=True))[yt] == "claimed for 7 days"
+                    # If someone changes the video meanwhile, restore never overwrites it.
+                    lesson.video_url = "https://www.youtube.com/watch?v=ddddddddddd"
+                    await db.commit()
+                    res = dict(await vp.restore_youtube_lessons(db, [yt], apply=True))
+                    assert "changed since the move" in res[yt]
+                    await db.refresh(lesson)
+                    assert lesson.video_url.endswith("ddddddddddd")
             finally:
                 await _finish(db, admin)
 

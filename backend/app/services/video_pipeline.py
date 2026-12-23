@@ -10,6 +10,7 @@ for one pipeline run. Nothing here calls an AI model.
 import asyncio
 import hashlib
 import logging
+import re
 import secrets
 import uuid
 from dataclasses import dataclass, field
@@ -314,7 +315,7 @@ async def claim_lessons(
             )
             stmt = stmt.on_conflict_do_update(
                 index_elements=[VideoPipelineLesson.lesson_id],
-                set_={"claimed_at": now, "status": "claimed", "upload_id": None, "updated_at": now},
+                set_={"claimed_at": now, "status": "claimed", "upload_id": None, "youtube_id": None, "updated_at": now},
                 where=or_(VideoPipelineLesson.status == "released", VideoPipelineLesson.claimed_at < cutoff),
             ).returning(VideoPipelineLesson.lesson_id)
             if (await db.execute(stmt)).first() is None:
@@ -379,6 +380,9 @@ async def claim_for_rerender(db: AsyncSession, lesson_ids: list[uuid.UUID], *, a
         await db.rollback()
     return out
 
+_YT_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+
+
 async def claim_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
     """Lets the pipeline move lessons off YouTube (P8-27): the old dabeer.ai courses are re-rendered from their own
     source and uploaded as Blob videos. A lesson qualifies when its video is a YouTube link, it is used only in
@@ -398,7 +402,7 @@ async def claim_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID], *
             out.append((lesson_id, "skipped: no such lesson"))
             continue
         yid = extract_youtube_video_id(lesson.video_url or "")
-        if yid is None or lesson.video_provider not in (VideoProvider.YOUTUBE, None):
+        if yid is None or not _YT_ID.fullmatch(yid) or lesson.video_provider not in (VideoProvider.YOUTUBE, None):
             out.append((lesson_id, "skipped: its video isn't a YouTube link"))
             continue
         if not in_work_courses(await lesson_course_statuses(db, lesson.id)):
@@ -430,8 +434,10 @@ async def claim_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID], *
 
 async def restore_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
     """The way back for `claim_youtube_lessons` (P8-27): a lesson whose pipeline row keeps a YouTube id gets that
-    YouTube video back, its Blob upload (if any) is deleted and the row is released. Commits only with `apply`."""
+    YouTube video back, its Blob upload and other-language tracks (if any) are deleted and the row is released.
+    Skipped when the lesson's video was changed by anyone else since. Commits only with `apply`."""
     from app.models.course import LessonType, VideoProvider
+    from app.services.youtube import extract_youtube_video_id
 
     out: list[tuple[uuid.UUID, str]] = []
     to_delete: list[str] = []
@@ -446,8 +452,20 @@ async def restore_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID],
         if lesson is None or row is None or not row.youtube_id or row.status not in ("claimed", "blob"):
             out.append((lesson_id, "skipped: no saved YouTube video to put back"))
             continue
-        url = f"https://www.youtube.com/watch?v={row.youtube_id}"
         own = storage.pipeline_video_blob(lesson.video_url, lesson.id)
+        same_yt = extract_youtube_video_id(lesson.video_url or "") == row.youtube_id
+        if not ((row.status == "claimed" and same_yt) or (row.status == "blob" and own)):
+            # Someone changed the lesson's video since the move started: never overwrite that.
+            out.append((lesson_id, "skipped: its video changed since the move; restore it by hand"))
+            continue
+        url = f"https://www.youtube.com/watch?v={row.youtube_id}"
+        for t in list(await db.scalars(select(LessonVideoTrack).where(LessonVideoTrack.lesson_id == lesson.id).with_for_update())):
+            # Other-language tracks belong to the Blob video; they must not play next to the YouTube one.
+            for b in (storage.pipeline_video_blob(t.video_url, lesson.id) if t.video_url else None,
+                      storage.pipeline_blob_names(lesson.id, t.upload_id)[0] if t.upload_id else None):
+                if b:
+                    to_delete += storage.companion_blobs(b)
+            await db.delete(t)
         if own:
             to_delete += storage.companion_blobs(own)
         if row.upload_id is not None:
