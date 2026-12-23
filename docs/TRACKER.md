@@ -23,6 +23,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
     added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses for new imports; 145 older copies have their own video on both sides and wait on the owner (Y-35, then P10-14). P10-13 done (20 Dec): wm-content's "Sync to renderer" writes renderer jobs after each import; Linux is queued. Next: P10-20 (uploads without claims, rerender).
   - Never touch the lab recording VM. Never force-push the renderer.
+- **Course covers (owner, 23 Dec: "update course image and share image with icon used for tools"):** rows CI-xx. Every course without a cover gets the house-style cover from `render.js`.
 - **Course builds, wave 2 (owner, 22 Dec): one session per course, end to end to published:** CB4 LFCS (`lfcs-exam-prep`), CB5 AWS Security Specialty (`aws-certified-security-specialty-exam-prep`), CB6 Cloud and DevOps Interview Prep (`cloud-devops-interview-prep`), CB7 Prometheus PCA (`prometheus-certified-associate-pca-exam-prep`), CB8 GitHub Administration GH-100 (`github-administration-gh-100-exam-prep`): the next five in `curriculum-resume.md`. Each session adds its own CBn-xx rows. Renders are dispatched by hand as soon as jobs are in; published at ₹99–149 by size once every lesson has its video.
 - **Decision (owner, 22 Dec): no Anthropic API key for course writing.** Waves 2 and 3 (CB4–CB13) are written by the Claude Code sessions themselves, as CB1 was (lessons, scripts, labs, quizzes, mock tests); the paid Curriculum workflow and `mock` stage are not run. No API run had started when this was decided.
 - **Course builds, wave 3 (owner, 22 Dec: "more courses"):** CB9 Certified Argo Project Associate (`capa-argo-exam-prep`), CB10 HashiCorp Vault Associate (`hashicorp-vault-associate-exam-prep`), CB11 Google Cloud Professional Cloud DevOps Engineer (`google-cloud-professional-cloud-devops-engineer-exam-prep`), CB12 AI Automation With n8n (`ai-automation-with-n8n`), CB13 AI Coding Assistants for Engineers (`ai-coding-assistants-for-engineers`): the next five in `curriculum-resume.md`, same rules as wave 2.
@@ -594,6 +595,21 @@ an exam course: no mock-test pack. Content lives in `wm-content`; this repo gets
 | CB14-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs checked for `course_title` (P10-41/42). Renderer #97 merged (35 jobs, all `course_title: ""`, slug added to `order.txt`); 35 lessons claimed (run 51285853859). Reused: 9 jobs `""`; `core-ai-risk.04` and `core-cicd.05` still carry a title, which the renderer never draws (`src/job.js`), and both videos were rendered 22 Dec after the P10-43 cutoff. Rendered by `daily` runs 51305812887 and 51333447520; `claim_video_lessons` then claimed 0 (run 51347581536): all 46 lessons have video | Content | Claude |
 | CB14-07 | done | Live checks desktop 1440 and iPhone 13 (course page; no horizontal scroll, 0 console errors), stills of the 11 reused videos (no course name), report `testing/cb14-llmops.md`, CHANGELOG | Quality | Claude |
 | CB14-08 | in_progress | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`). Dry run 51348103230 OK (0 → ₹129, Coming soon → Published, launch announcement); `--apply` waits for the owner's go-ahead in the CB14 session | Publishing | Claude |
+
+## Course covers: house-style cover for every course (owner, 23 Dec)
+
+Owner (23 Dec): "also update course image and share image with icon used for tools", then "check old course image".
+Many courses from the recent build waves had no cover, so the catalog showed a plain gradient. Every course gets the
+house-style cover (`docs/design/course-images/render.js`: navy grid, glowing centre tile with the main product mark,
+glass cards, white tiles with the tools the course teaches). The share image is generated from the cover.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CI-01 | in_progress | `set_course_images --missing` (read-only list of courses without a cover, with tools and sections); `set_course_images` skips courses that already have a cover unless `--replace` | Admin script | Claude |
+| CI-02 | todo | Render covers with `render.js` (one COURSES entry per course, Simple Icons marks only) and look at each | Design | Claude |
+| CI-03 | todo | Upload and set them with `set_course_images <slugs>` | Publishing | Claude |
+| CI-04 | todo | Live checks (catalog, course pages, share image) desktop 1440 and iPhone 13; independent review of the covers; report in `docs/testing/`, CHANGELOG | Quality | Claude |
+| CI-05 | todo | Course-build playbook and future briefs: "make the cover with render.js and run set_course_images before publishing" | Docs | Claude |
 
 ## Course build: Working With Customers: The Forward Deployed Engineer's Playbook (owner, 23 Dec)
 
