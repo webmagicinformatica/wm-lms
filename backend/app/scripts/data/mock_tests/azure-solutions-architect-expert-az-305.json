@@ -1,0 +1,2274 @@
+{
+  "certification_slug": "azure-solutions-architect-expert-az-305",
+  "exam_code": "AZ-305",
+  "duration_minutes": 100,
+  "pass_percent": 70,
+  "certification": {
+    "title": "Microsoft Certified: Azure Solutions Architect Expert",
+    "description": "Shows you can design cloud and hybrid solutions on Azure: identity, governance and monitoring; relational, semi-structured and unstructured data storage and integration; backup, disaster recovery and high availability; and compute, application architecture, migrations and networking, aligned with the Azure Well-Architected Framework and the Cloud Adoption Framework. Needs exam AZ-305 plus the Microsoft Certified: Azure Administrator Associate certification (AZ-104).",
+    "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
+    "exam_questions": "Multiple choice, case studies and other item types; 100 minutes; passing score 700 of 1,000",
+    "exam_fee": "Price varies by country; see the exam page",
+    "exam_delivery": "Pearson VUE test centre or online proctored"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "microsoft-azure-architect-design"
+  ],
+  "domains": [
+    {
+      "name": "Design identity, governance, and monitoring solutions",
+      "weight": 27
+    },
+    {
+      "name": "Design data storage solutions",
+      "weight": 23
+    },
+    {
+      "name": "Design business continuity solutions",
+      "weight": 17
+    },
+    {
+      "name": "Design infrastructure solutions",
+      "weight": 33
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A platform team deploys landing zone resources with Bicep. It wants resources removed from the template to be deleted automatically on the next deployment, and it wants to stop anyone from changing or deleting the managed resources by hand in the portal. What should you recommend?",
+          "options": [
+            "Deployment stacks with action-on-unmanage set to delete and deny settings",
+            "Template specs shared to every subscription",
+            "Azure Blueprints assignments with resource locking",
+            "Bicep deployments in complete mode with a CanNotDelete lock"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A deployment stack manages its resources as a set: with action-on-unmanage set to delete, resources removed from the template are deleted, and deny settings stop manual changes or deletions. Complete mode deletes unmanaged resources in a resource group but doesn't block manual edits, and a lock prevents deletion by the deployment too. Template specs store templates but don't manage resources. Azure Blueprints is being retired (phased from 31 July 2026, fully on 31 January 2027), and Microsoft directs customers to deployment stacks and template specs.",
+          "references": [
+            {
+              "title": "Deployment stacks",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A new event-driven function processes messages from a queue. Traffic is near zero at night and spikes to thousands of messages a minute during the day. The team needs virtual network integration and fast scale-out, and wants to pay only for what runs. Which Azure Functions hosting plan should you recommend?",
+          "options": [
+            "The Linux Consumption plan with a virtual network integration add-on",
+            "The Premium plan with five always-ready instances and no maximum",
+            "The Flex Consumption plan",
+            "A Dedicated App Service plan with three always-on instances"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Flex Consumption is the recommended serverless plan for new apps: it scales to zero, scales out fast, supports virtual network integration and bills for what runs. The Linux Consumption plan is legacy, doesn't support VNet integration and is retiring. A Dedicated plan or a Premium plan with many always-ready instances bills continuously even at night.",
+          "references": [
+            {
+              "title": "Azure Functions Flex Consumption plan hosting",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan"
+            },
+            {
+              "title": "Azure Functions hosting options",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A media company must move 400 TB of archived video from an on-premises NAS to Blob Storage within a month. Its internet link is 200 Mbps and is needed for daily work. After the bulk move, a few gigabytes of new files a day must be copied too. Which two tools should you recommend? (Choose two.)",
+          "options": [
+            "An ExpressRoute circuit provisioned only for the bulk copy",
+            "Azure Site Recovery for the NAS",
+            "Azure Database Migration Service for the files",
+            "AzCopy for the ongoing daily copies over the network",
+            "Azure Data Box devices for the bulk offline transfer"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "At 200 Mbps, 400 TB would take months online, so Data Box devices move the bulk offline. AzCopy then handles the small daily increments over the network. Site Recovery replicates machines, and Database Migration Service moves databases. A new ExpressRoute circuit takes time to provision and costs far more than Data Box for a one-time move.",
+          "references": [
+            {
+              "title": "What is Azure Data Box?",
+              "url": "https://learn.microsoft.com/en-us/azure/databox/data-box-overview"
+            },
+            {
+              "title": "Choose an Azure solution for data transfer",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-choose-data-transfer-solution"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A company runs 120 Hyper-V and VMware virtual machines on premises that must fail over to Azure if the datacentre is lost, with an RPO of minutes and recovery plans that start the machines in order. What should you recommend?",
+          "options": [
+            "Storage account snapshots copied to Azure every night",
+            "Azure Migrate server migration, run again for every machine after a disaster is declared",
+            "Azure Site Recovery replicating the machines to Azure, with recovery plans",
+            "Azure Backup with a daily policy and cross-region restore"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Site Recovery continuously replicates on-premises and Azure VMs to a target Azure region, gives RPOs measured in minutes or less, and recovery plans orchestrate the failover order. Daily backups give an RPO of up to a day. Azure Migrate moves servers once; it isn't a disaster recovery service. Nightly snapshots don't apply to on-premises VMs and give a long RPO.",
+          "references": [
+            {
+              "title": "About Site Recovery",
+              "url": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design data storage solutions",
+          "prompt": "A company is starting a new analytics platform. Business users want self-service reports in Power BI, engineers want lakehouse tables in open Delta format, and the company prefers one SaaS platform with unified governance over managing separate services. Which two statements describe what you should recommend? (Choose two.)",
+          "options": [
+            "Use Power BI in Fabric for the self-service reports on the same data",
+            "Build a new dedicated SQL pool in Azure Synapse Analytics as the main platform",
+            "Use Microsoft Fabric with a lakehouse stored in OneLake",
+            "Use Azure Cosmos DB analytical store as the lakehouse",
+            "Store the tables in Azure Files premium shares for the engineers"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Microsoft Fabric is a SaaS analytics platform where lakehouses store Delta tables in OneLake, and Power BI reports run on the same data with unified governance. Synapse is still supported, but Microsoft recommends Fabric for new analytics platforms. Azure Files isn't an analytics store, and the Cosmos DB analytical store serves operational data from Cosmos DB rather than acting as the company's lakehouse.",
+          "references": [
+            {
+              "title": "What is Microsoft Fabric?",
+              "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Design data storage solutions",
+          "prompt": "A media company uploads video files that are viewed heavily for 30 days, rarely after 90 days, and almost never after a year, but must be kept for five years. Files read after a year may wait several hours to become available. Which two actions should you recommend to minimize cost? (Choose two.)",
+          "options": [
+            "A lifecycle management rule that moves blobs to cool after 30 days, to cold after 90 days and to archive after one year",
+            "A lifecycle management rule action that deletes blobs five years after creation",
+            "Use premium block blob storage accounts for all files",
+            "Change the storage account redundancy to GZRS",
+            "Store every new upload directly in the archive tier"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "Lifecycle management moves blobs to cheaper tiers as access drops and deletes them when retention ends. Archive suits data that can wait hours for rehydration. Uploading straight to archive would make the first 30 days of heavy viewing slow and expensive. Premium accounts cost more and suit low-latency small objects. GZRS raises durability and cost; it doesn't lower it.",
+          "references": [
+            {
+              "title": "Optimize costs by automatically managing the data lifecycle",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+            },
+            {
+              "title": "Access tiers for blob data",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "An app runs on several Azure virtual machines and in an Azure Functions app. All of them need the same read access to one storage account, and the identity must keep its role assignments when the virtual machines are rebuilt from images. What should you recommend?",
+          "options": [
+            "A service principal with a client secret stored in app settings",
+            "The storage account's access keys in Azure Key Vault",
+            "One user-assigned managed identity attached to all the compute resources",
+            "A system-assigned managed identity on each VM and on the function app"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A user-assigned managed identity is a standalone resource, can be attached to many resources and survives their deletion, so its role assignments stay in place. System-assigned identities are tied to each resource and are deleted with it. A service principal with a secret, or account keys, means storing and rotating credentials, which managed identities avoid.",
+          "references": [
+            {
+              "title": "Managed identities for Azure resources",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A developer accidentally deleted rows from an Azure SQL Database table about three hours ago. The company wants to recover the data as it was just before the deletion with the least effort. What should you recommend?",
+          "options": [
+            "Restore from a long-term retention backup taken last week",
+            "Point-in-time restore of the database to a new database at a time just before the deletion",
+            "Geo-restore of the database to another region from the latest geo-replicated backup",
+            "Fail over the failover group to the secondary region"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Point-in-time restore uses the automatic backups to create a new database at any moment within the retention period, so the missing rows can be copied back. Geo-restore uses a backup that can be up to an hour or more behind and targets regional outages. A weekly long-term retention backup loses several days. A failover group replicates the deletion to the secondary, so failing over doesn't bring the rows back.",
+          "references": [
+            {
+              "title": "Restore a database from a backup",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/recovery-using-backups"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "An internal reporting database is used for a few hours at the start of each month and is idle the rest of the time. The finance team wants to pay as little as possible for compute and accepts a short delay on the first connection after idle periods. What should you recommend?",
+          "options": [
+            "SQL Server on a virtual machine that an administrator shuts down manually",
+            "An elastic pool sized for the monthly peak of the single database",
+            "Azure SQL Database General Purpose with serverless compute and auto-pause",
+            "Azure SQL Database Business Critical with provisioned compute and reserved capacity"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Serverless compute scales between a minimum and maximum, bills per second, and in General Purpose can auto-pause after inactivity so only storage is billed; the first connection waits while it resumes. Business Critical with provisioned compute bills continuously. An elastic pool for one database adds nothing. A manually stopped VM relies on people and still needs managing.",
+          "references": [
+            {
+              "title": "Serverless compute tier for Azure SQL Database",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A company wants every subscription to deny resources outside two EU regions, while its sandbox subscriptions must also block expensive VM sizes. Production and sandbox are managed by different teams. Which two actions should you recommend? (Choose two.)",
+          "options": [
+            "Create a sandbox management group and assign the allowed VM sizes policy there",
+            "Assign the allowed locations policy at a management group above all subscriptions",
+            "Create a separate Microsoft Entra tenant for the sandbox",
+            "Assign both policies to each resource group individually",
+            "Put production and sandbox resources in the same subscription and separate them with tags"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "Policy assignments inherit down the management group hierarchy, so the location rule assigned high up reaches every subscription, and a sandbox management group lets the extra rule apply only to sandbox subscriptions. Assigning to every resource group doesn't scale and misses new ones. Tags don't create policy or access boundaries. A separate tenant adds identity overhead the requirement doesn't need.",
+          "references": [
+            {
+              "title": "What are Azure management groups?",
+              "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview"
+            },
+            {
+              "title": "What is Azure Policy?",
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "An order-processing app runs on Azure SQL Database Business Critical. Long-running reports from the finance team slow down order inserts during the day. The company wants the cheapest fix that doesn't change the database design. What should you recommend?",
+          "options": [
+            "Shard the orders table across several databases by region",
+            "Add ApplicationIntent=ReadOnly to the reporting tool's connection string",
+            "Move the reporting queries to an elastic pool in the same server",
+            "Scale the database up to twice as many vCores during business hours"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Business Critical includes a readable replica at no extra cost, and connections with ApplicationIntent=ReadOnly are routed to it, so reports no longer compete with inserts. Scaling up costs more and doesn't separate the workloads. Sharding changes the design. An elastic pool shares resources between databases and doesn't offload reads from one database.",
+          "references": [
+            {
+              "title": "Use read-only replicas to offload read-only query workloads",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/read-scale-out"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A hospital says its patient portal can be unavailable for at most two hours after a regional disaster and may lose at most 15 minutes of data. How should you describe these targets when you design the recovery solution?",
+          "options": [
+            "A recovery time objective of two hours and a recovery point objective of 15 minutes",
+            "A recovery point objective of two hours and a recovery time objective of 15 minutes",
+            "An SLA of two hours and a mean time between failures of 15 minutes",
+            "A retention period of two hours and a backup frequency of 15 days"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The recovery time objective (RTO) is how long a service may be down, and the recovery point objective (RPO) is how much data, measured in time, may be lost. Swapping them reverses their meaning. An SLA is the provider's availability commitment, and retention and backup frequency are settings that help meet the objectives rather than the objectives themselves.",
+          "references": [
+            {
+              "title": "Recommendations for disaster recovery strategy",
+              "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "Ransomware attacks are a major concern. A company backs up its Azure VMs with Azure Backup and wants to ensure that an attacker who gains administrator access can't delete the backups or reduce their retention. What should you recommend for the Recovery Services vault?",
+          "options": [
+            "A CanNotDelete lock on the resource group that holds the VMs",
+            "An immutable vault, with soft delete always on and multi-user authorization",
+            "Locally redundant storage and a shorter retention period",
+            "A second vault in the same resource group with the same policy"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "An immutable vault prevents operations that would reduce backup protection, always-on soft delete keeps deleted backup data recoverable, and multi-user authorization requires permission on a Resource Guard owned by a separate security admin, ideally in another subscription or tenant, for critical operations. LRS and shorter retention weaken protection. A second vault under the same admins can be attacked the same way. A lock on the VMs' resource group doesn't protect the vault's recovery points.",
+          "references": [
+            {
+              "title": "Immutable vault for Azure Backup",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept"
+            },
+            {
+              "title": "Multi-user authorization using Resource Guard",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company is moving a set of containerised microservices to Azure. It wants automatic scaling, including to zero for quiet services, built-in Dapr and revisions for traffic splitting, and no Kubernetes cluster to operate. What should you recommend?",
+          "options": [
+            "Azure Container Apps",
+            "Virtual machine scale sets running Docker Engine",
+            "Azure Kubernetes Service with the cluster autoscaler and KEDA add-on",
+            "Azure Container Instances container groups behind a load balancer"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Container Apps is a serverless container platform built on Kubernetes that you don't operate, with KEDA-based scaling to zero, Dapr integration and revisions for traffic splitting. AKS gives full Kubernetes control but means running a cluster. Container Instances run single containers or groups without built-in microservice scaling or revisions. Scale sets with Docker leave orchestration to you.",
+          "references": [
+            {
+              "title": "Azure Container Apps overview",
+              "url": "https://learn.microsoft.com/en-us/azure/container-apps/overview"
+            },
+            {
+              "title": "Choose an Azure compute service",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A legacy Windows application needs full operating system access and runs on four VMs that must scale out automatically on CPU load and spread across availability zones. What should you recommend?",
+          "options": [
+            "Four individual virtual machines in an availability set, each resized by hand when CPU load rises",
+            "A virtual machine scale set with flexible orchestration across availability zones and autoscale rules",
+            "Azure App Service with the Windows container option",
+            "Azure Container Apps with a Windows image"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A virtual machine scale set with flexible orchestration manages identical VMs, spreads them across zones and scales them with autoscale rules while keeping full OS access. Individual VMs in an availability set don't scale automatically or span zones. App Service and Container Apps are platform services that don't give OS access, and Container Apps runs Linux containers.",
+          "references": [
+            {
+              "title": "Orchestration modes for virtual machine scale sets",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "An organization has hundreds of subscriptions and creates new ones every month. Every new storage account and key vault must send its resource logs to a central Log Analytics workspace without anyone configuring it by hand. What should you recommend?",
+          "options": [
+            "A resource lock on each subscription",
+            "An Azure Automation runbook that runs weekly and adds any missing diagnostic settings to new resources",
+            "Azure Policy definitions with the DeployIfNotExists effect assigned at a management group",
+            "Diagnostic settings created manually by each workload team"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Policy definitions with DeployIfNotExists deploy diagnostic settings automatically, and a remediation task fixes existing resources. Assigning them at a management group covers new subscriptions as soon as they are placed under it. A weekly runbook leaves gaps and needs maintenance. Manual settings depend on every team remembering. Locks prevent changes but don't create settings.",
+          "references": [
+            {
+              "title": "Create diagnostic settings at scale using Azure Policy",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostics-settings-policies-deployifnotexists"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A product catalogue API reads the same items from Azure SQL Database thousands of times a second. The team wants a managed in-memory cache to cut database load and response times for a new deployment. What should you recommend?",
+          "options": [
+            "Azure Cosmos DB with the integrated cache",
+            "Read scale-out on the database with ApplicationIntent=ReadOnly",
+            "A new Azure Cache for Redis Premium instance",
+            "Azure Managed Redis with a cache-aside pattern"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Azure Managed Redis is the current managed Redis service, and cache-aside keeps hot items in memory so most reads skip the database. Azure Cache for Redis is retiring and new caches are blocked, so new designs use Azure Managed Redis. Cosmos DB's integrated cache serves Cosmos DB, not SQL Database. Read scale-out moves reads to a replica but still hits a database.",
+          "references": [
+            {
+              "title": "What is Azure Managed Redis?",
+              "url": "https://learn.microsoft.com/en-us/azure/redis/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A company must collect Windows security events from 300 Azure virtual machines and 150 on-premises servers into one Log Analytics workspace, and drop noisy event IDs before ingestion to control cost. Which two components should you include? (Choose two.)",
+          "options": [
+            "Azure Event Hubs between the servers and the workspace",
+            "Azure Arc for the on-premises servers",
+            "A diagnostic setting on each virtual machine for guest logs",
+            "The Log Analytics agent (MMA) on every server",
+            "The Azure Monitor Agent with a data collection rule that includes a transformation"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "The Azure Monitor Agent collects guest data, and a data collection rule defines what to collect and can filter rows with a transformation before data lands. On-premises servers must be enabled with Azure Arc to use the agent and its rules. The Log Analytics agent retired in August 2024. Diagnostic settings route platform logs and metrics, not guest operating system events. Event Hubs adds a hop without filtering anything.",
+          "references": [
+            {
+              "title": "Azure Monitor Agent overview",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview"
+            },
+            {
+              "title": "Data collection rules in Azure Monitor",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A global web shop runs in two Azure regions. Users must be sent to the nearest healthy region over HTTPS, static content should be cached at the edge, and a web application firewall must block common attacks. What should you recommend?",
+          "options": [
+            "A cross-region Azure Load Balancer",
+            "Application Gateway with WAF in each region and no global service",
+            "Azure Traffic Manager with performance routing",
+            "Azure Front Door Premium with a WAF policy"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Front Door is a global layer 7 entry point that routes to the nearest healthy origin, caches at the edge and, in the Premium tier, applies managed WAF rules. Traffic Manager routes with DNS and has no caching or WAF. Application Gateway is regional, so it can't send users between regions on its own. A cross-region load balancer works at layer 4 without caching or WAF.",
+          "references": [
+            {
+              "title": "What is Azure Front Door?",
+              "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview"
+            },
+            {
+              "title": "Load-balancing options",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Application teams share one Log Analytics workspace. Each team must be able to query the logs of only the resources it already has read access to, without being granted any role on the workspace. What should you configure?",
+          "options": [
+            "An access control mode that allows resource-context access",
+            "A data collection rule per team that filters rows",
+            "A separate Log Analytics workspace for each application team and environment",
+            "Table-level RBAC on every table in the workspace"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With resource-context access, a user who can read a resource can query that resource's logs in the workspace without any workspace role. Separate workspaces work but add cost and complexity the requirement doesn't need. Table-level RBAC controls access to whole tables, not to rows by resource. Data collection rules shape data at ingestion and don't control who can read it.",
+          "references": [
+            {
+              "title": "Manage access to Log Analytics workspaces",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A retailer runs workloads in three Azure subscriptions in West Europe. One central operations team manages everything, there are no data residency differences, and the company wants the simplest querying across all resources and the best commitment-tier discount. How many Log Analytics workspaces should you recommend?",
+          "options": [
+            "One workspace per resource type",
+            "One workspace shared by all three subscriptions",
+            "One workspace per resource group",
+            "One workspace per subscription, each with its own commitment tier"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Microsoft's guidance is to start with as few workspaces as possible and add one only for a clear reason such as data sovereignty, separate billing or strict separation of teams. None applies here, so one shared workspace gives the simplest cross-resource queries and the largest volume for a commitment tier. A workspace per subscription or resource group splits the data for no benefit, and per resource type makes correlation across services harder.",
+          "references": [
+            {
+              "title": "Design a Log Analytics workspace architecture",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-design"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A bank needs a private connection from its two datacentres to Azure with predictable latency and no traffic over the public internet in normal operation, and it must keep connectivity, over an encrypted backup path if necessary, if the main circuit fails. Which two components should you recommend? (Choose two.)",
+          "options": [
+            "Point-to-site VPN for every employee",
+            "A site-to-site VPN gateway connection as a backup path",
+            "An ExpressRoute circuit with an ExpressRoute gateway in the hub virtual network",
+            "Azure Front Door between the datacentres and Azure",
+            "Public IP addresses on each virtual machine with network security groups"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "ExpressRoute gives a private, predictable connection that doesn't cross the public internet, and a site-to-site VPN provides a backup path if the circuit fails (it runs encrypted over the internet). Front Door is a global HTTP entry point, not site connectivity. Point-to-site VPN connects individual devices. Public IPs expose VMs instead of connecting networks privately.",
+          "references": [
+            {
+              "title": "What is Azure ExpressRoute?",
+              "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction"
+            },
+            {
+              "title": "Configure a site-to-site VPN as a failover path for ExpressRoute",
+              "url": "https://learn.microsoft.com/en-us/azure/expressroute/use-s2s-vpn-as-backup-for-expressroute-privatepeering"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "An operations team must be notified when the number of failed requests to a web app rises above a threshold, within a minute or two. The signal is already available as a platform metric. Which type of alert rule should you recommend?",
+          "options": [
+            "A log search alert rule that runs every 15 minutes",
+            "A service health alert rule",
+            "An activity log alert rule",
+            "A metric alert rule"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Metric alerts evaluate platform metrics in near real time, which meets the one-to-two-minute requirement. A log search alert depends on log ingestion and a schedule, so it reacts more slowly. Activity log alerts fire on control-plane events, not on request counts. Service health alerts report Microsoft-side incidents, not your app's failures.",
+          "references": [
+            {
+              "title": "Overview of Azure Monitor alerts",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A stateless web tier runs on Azure virtual machines in one region. It must keep serving users if a single datacentre fails, with the highest VM availability SLA that a single region offers. What should you recommend?",
+          "options": [
+            "A virtual machine scale set spread across availability zones behind a zone-redundant Standard load balancer",
+            "One larger virtual machine with Premium SSD v2 disks and a single-instance SLA in one zone",
+            "Two virtual machines in the same zone with Azure Site Recovery between them",
+            "Two virtual machines in an availability set with a Basic load balancer"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Spreading instances across availability zones protects against a datacentre failure and gives the highest VM SLA in a region, and a zone-redundant Standard load balancer keeps distributing traffic. An availability set protects against rack failures within one datacentre, and the Basic load balancer has retired. A single VM is a single point of failure. Site Recovery is for disaster recovery, not continuous availability.",
+          "references": [
+            {
+              "title": "Reliability in Azure Virtual Machines",
+              "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-virtual-machines"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Every Saturday from 02:00 to 06:00, a team patches its production servers. Alerts fire during the window and page the on-call engineer. The team wants no notifications during the window without editing or disabling each alert rule. What should you recommend?",
+          "options": [
+            "A second action group with no actions",
+            "Delete the action group every Saturday morning and recreate it each Sunday afternoon",
+            "An alert processing rule that suppresses notifications on a schedule",
+            "Lower the severity of every alert rule"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Alert processing rules act on fired alerts in a scope and can suppress their action groups on a recurring schedule, leaving the alert rules unchanged. Deleting and recreating the action group is error-prone. An empty action group still needs every rule edited to use it. Changing severity doesn't stop notifications.",
+          "references": [
+            {
+              "title": "Alert processing rules",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A company must protect a storage account's blobs so they can be restored even if the whole storage account is deleted or compromised by an attacker. What should you recommend?",
+          "options": [
+            "Blob soft delete with the longest retention period",
+            "Vaulted backup for blobs to a Backup vault",
+            "Blob versioning with lifecycle rules that delete old versions",
+            "Operational backup for blobs using point-in-time restore"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Vaulted backup copies blob data to a Backup vault outside the storage account, so it survives the account's deletion or compromise. Soft delete, operational backup and versioning all keep their data inside the storage account, so deleting the account removes them too.",
+          "references": [
+            {
+              "title": "Overview of Azure Blob backup",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "An order system must pass orders from a web front end to a fulfilment service. Duplicate orders must be detected and discarded, orders must be processed in order per customer, and orders that repeatedly fail must be set aside for investigation. What should you recommend?",
+          "options": [
+            "Azure Queue Storage with a visibility timeout",
+            "Azure Service Bus queues with sessions and dead-lettering",
+            "Azure Event Hubs with consumer groups per service",
+            "Azure Event Grid custom topics with retry policies"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Service Bus is designed for high-value business messages, with sessions for ordered processing per key, duplicate detection, transactions and a dead-letter queue for messages that fail repeatedly. Event Grid distributes events, not ordered commands. Event Hubs is for high-volume telemetry streams. Queue Storage is simple and cheap but lacks sessions and built-in ordering guarantees.",
+          "references": [
+            {
+              "title": "What is Azure Service Bus?",
+              "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview"
+            },
+            {
+              "title": "Compare Azure messaging services",
+              "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A research team runs thousands of independent simulation tasks each weekend. Tasks can be retried if interrupted, results are written to Blob Storage, and the team wants the lowest compute cost with job scheduling handled for it. What should you recommend?",
+          "options": [
+            "Azure Batch with pools that use Spot virtual machines",
+            "Azure Kubernetes Service with a single large system node pool",
+            "A virtual machine scale set of standard virtual machines left running all week",
+            "Azure Functions on the Premium plan with long timeouts"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Azure Batch schedules large numbers of parallel tasks on managed pools, and Spot VMs give deep discounts for interruptible work that can be retried. A scale set running all week wastes money and has no job scheduler. Functions aren't designed for long simulation runs at this scale. A single AKS node pool lacks Batch's job and task management and wouldn't use cheaper capacity.",
+          "references": [
+            {
+              "title": "What is Azure Batch?",
+              "url": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "An app in a spoke virtual network must reach a storage account and an Azure SQL database without any traffic going to their public endpoints, and both services must reject access from the internet. What should you recommend?",
+          "options": [
+            "Service endpoints on the subnet, with public network access still enabled",
+            "Network security groups that allow outbound traffic to the Storage and Sql service tags",
+            "Private endpoints with private DNS zones, and public network access disabled on both services",
+            "An Azure Firewall rule that allows the public endpoints"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Private endpoints give each service a private IP address in the virtual network, private DNS zones make the names resolve to those addresses, and disabling public network access rejects internet traffic. Service endpoints keep the services' public endpoints, only restricting them to the subnet. Service-tag rules and firewall rules still send traffic to public endpoints.",
+          "references": [
+            {
+              "title": "What is a private endpoint?",
+              "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design business continuity solutions",
+          "prompt": "A company stores product images in Blob Storage. It must keep serving images during a zone failure, and reads must continue from another region during a regional outage without waiting for a failover. Which two choices meet the requirements? (Choose two.)",
+          "options": [
+            "Use locally redundant storage with blob versioning",
+            "Use zone-redundant storage only",
+            "Enable blob soft delete for 30 days",
+            "Use read-access geo-zone-redundant storage (RA-GZRS) for the account",
+            "Configure the application to read from the secondary endpoint when the primary is unavailable"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "RA-GZRS keeps copies across zones in the primary region and in a secondary region, and the read-access option makes the secondary endpoint readable at all times, so an application that falls back to it keeps serving reads. LRS keeps copies in one datacentre. ZRS alone doesn't cover a regional outage. Soft delete recovers deletions but adds no availability.",
+          "references": [
+            {
+              "title": "Azure Storage redundancy",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+            },
+            {
+              "title": "Use geo-redundancy to design highly available applications",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/common/geo-redundant-design"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A clinic stores patients' national ID numbers in Azure SQL Database. Database administrators and Microsoft operators must never be able to see the values in plain text, but the application must still look up patients by exact national ID. What should you recommend?",
+          "options": [
+            "Always Encrypted with deterministic encryption on the national ID column",
+            "Dynamic data masking on the national ID column for all users",
+            "Row-level security that filters rows by the signed-in user",
+            "Transparent data encryption with a customer-managed key in Azure Key Vault"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Always Encrypted encrypts the column in the client driver, so the database engine and its administrators see only ciphertext, and deterministic encryption allows equality lookups. Dynamic data masking only hides values in query results and doesn't stop privileged users. TDE protects data at rest, but administrators still read plain values through queries. Row-level security limits which rows users see, not who can read a column.",
+          "references": [
+            {
+              "title": "Always Encrypted",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/always-encrypted-landing"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A fitness app stores workout sessions as JSON documents in Azure Cosmos DB for NoSQL. Almost every query asks for one user's sessions, and there are 20 million users with roughly even activity. Which partition key should you recommend?",
+          "options": [
+            "/sessionDate, so that each day forms a partition",
+            "/workoutType, so that similar sessions share a partition",
+            "/country, so that each country's users are stored together",
+            "/userId"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A good partition key has high cardinality, spreads reads and writes evenly and appears in most queries, so they hit one partition. User ID meets all three. Country and workout type have few values and create hot partitions. Dates concentrate all of today's writes in one partition.",
+          "references": [
+            {
+              "title": "Partitioning and horizontal scaling in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A company must copy data nightly from 40 on-premises SQL Server databases and an SAP system into Azure Data Lake Storage, with scheduling, monitoring and retries, and minimal custom code. What should you recommend?",
+          "options": [
+            "An Azure Functions app with a timer trigger for each source",
+            "A Logic Apps Standard workflow per database with a recurrence trigger and an on-premises data gateway",
+            "Azure Stream Analytics jobs reading from each database",
+            "Azure Data Factory pipelines with a self-hosted integration runtime on premises"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Data Factory orchestrates scheduled copy pipelines with built-in connectors, monitoring and retries, and a self-hosted integration runtime reaches sources inside the private network. Functions and Logic Apps would need custom work per source and lack Data Factory's copy and monitoring features at this scale. Stream Analytics processes streaming data, not nightly batch copies from databases.",
+          "references": [
+            {
+              "title": "What is Azure Data Factory?",
+              "url": "https://learn.microsoft.com/en-us/azure/data-factory/introduction"
+            },
+            {
+              "title": "Create and configure a self-hosted integration runtime",
+              "url": "https://learn.microsoft.com/en-us/azure/data-factory/create-self-hosted-integration-runtime"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "External consultants need access to a set of groups, an application and a SharePoint site for a six-month project. They should request access themselves, a project manager approves, and access must end automatically when the project ends. What should you recommend?",
+          "options": [
+            "Invite the consultants as guests and add them to each group, app and site by hand",
+            "A quarterly access review of the consultants' group memberships",
+            "An access package in entitlement management with an approval and an expiration",
+            "Privileged Identity Management eligible assignments for each resource"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An access package bundles groups, applications and sites, supports requests from external users with approval, and removes access when the assignment expires. Manual guest assignments don't expire on their own. PIM is for privileged roles and just-in-time activation, not bundled project access. An access review checks access periodically but doesn't handle requests or a fixed end date.",
+          "references": [
+            {
+              "title": "What is entitlement management?",
+              "url": "https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Security events from Azure Key Vault and Azure SQL Database must be streamed in near real time to a third-party SIEM that runs outside Azure. What should you include in the design?",
+          "options": [
+            "A diagnostic setting that sends the logs to Azure Event Hubs",
+            "A diagnostic setting that sends the logs to a storage account",
+            "The Azure Monitor Agent installed on the SQL servers",
+            "An activity log alert with an action group"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Diagnostic settings can send resource logs to Event Hubs, which external tools such as a SIEM read as a stream. A storage account is for archives, not streaming. Activity log alerts react to control-plane events and don't stream resource logs. Azure SQL Database is a platform service, so there is no server on which to install the Azure Monitor Agent.",
+          "references": [
+            {
+              "title": "Diagnostic settings in Azure Monitor",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A social app on Azure Cosmos DB must guarantee that users always see their own posts and edits immediately after saving them. Other users may see changes a moment later. The company wants the lowest latency and request unit cost that meet this. Which consistency level should you recommend?",
+          "options": [
+            "Bounded staleness",
+            "Session",
+            "Strong",
+            "Eventual"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Session consistency guarantees read-your-own-writes within a client session and is the default for this reason. Strong and bounded staleness give stronger guarantees than needed, with higher latency and about double the read cost. Eventual doesn't guarantee that users see their own writes.",
+          "references": [
+            {
+              "title": "Consistency levels in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A manufacturer with 6,000 users in Active Directory Domain Services is setting up hybrid identity for the first time. It wants the least on-premises infrastructure, highly available sync, and sign-in that keeps working if its datacentre is offline. What should you recommend?",
+          "options": [
+            "Microsoft Entra Connect Sync with federation through AD FS",
+            "Microsoft Entra Cloud Sync with password hash synchronization",
+            "Microsoft Entra Domain Services with a forest trust",
+            "Microsoft Entra Connect Sync on two servers with pass-through authentication"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Cloud Sync uses lightweight agents, several of which give high availability, and Microsoft recommends evaluating it first for new deployments. Password hash synchronization lets Microsoft Entra ID validate passwords itself, so sign-in works when on-premises servers are down. AD FS and pass-through authentication both depend on on-premises servers at sign-in. Domain Services provides managed domain services in Azure; it doesn't sync identities from on premises into Microsoft Entra ID.",
+          "references": [
+            {
+              "title": "What is Microsoft Entra Cloud Sync?",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync"
+            },
+            {
+              "title": "What is password hash synchronization?",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A new analytics database starts at 2 TB and is expected to reach 60 TB within three years. The team wants fast backups and restores regardless of size and the ability to add read replicas with their own compute. Which Azure SQL Database service tier should you recommend?",
+          "options": [
+            "Hyperscale",
+            "Business Critical with the built-in readable replica",
+            "Basic in the DTU purchasing model",
+            "General Purpose with provisioned compute and premium remote storage"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Hyperscale separates compute from distributed page servers, supports databases up to 128 TB, takes near-instant snapshot backups and offers named replicas with their own compute size. General Purpose and Business Critical have much lower size limits. Basic is a small DTU tier for light workloads.",
+          "references": [
+            {
+              "title": "Hyperscale service tier",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A financial services company requires that privileged administrators sign in with a method that can't be phished. Users already have Microsoft Entra ID P1 licences. What should you recommend?",
+          "options": [
+            "A Conditional Access policy that requires MFA with SMS or voice codes for every administrator role",
+            "Require administrators to change their passwords every 30 days",
+            "Turn on security defaults for the tenant",
+            "A Conditional Access policy that requires a phishing-resistant authentication strength for administrator roles"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A Conditional Access policy targeting administrator roles with the phishing-resistant MFA authentication strength allows only methods such as passkeys (FIDO2), Windows Hello for Business and certificate-based authentication. SMS codes can be phished. Security defaults are all-or-nothing and don't enforce phishing-resistant methods. Frequent password changes don't stop phishing.",
+          "references": [
+            {
+              "title": "Conditional Access authentication strengths",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "Data scientists run Spark jobs on Azure Databricks against hundreds of millions of files. They need real directories with fast renames and folder-level POSIX-style access control lists. What should you recommend?",
+          "options": [
+            "Azure NetApp Files volumes with NFS",
+            "Blob Storage without the hierarchical namespace, with containers per team",
+            "Azure Files premium shares mounted on the cluster nodes",
+            "A storage account with the hierarchical namespace enabled (Azure Data Lake Storage)"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Enabling the hierarchical namespace turns Blob Storage into Azure Data Lake Storage, with real directories, atomic directory operations and POSIX-style ACLs, which is the usual storage for Spark analytics. Azure Files and NetApp Files are file shares rather than an analytics data lake. Flat Blob Storage lacks directory ACLs and fast renames.",
+          "references": [
+            {
+              "title": "Azure Data Lake Storage introduction",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Auditors require that no one, including subscription owners, can permanently delete encryption keys in Azure Key Vault before the retention period ends. What should you enable on the vault?",
+          "options": [
+            "Purge protection",
+            "The vault access policy permission model",
+            "Soft delete with a 90-day retention period",
+            "A CanNotDelete resource lock"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Purge protection prevents anyone from permanently deleting a vault or its objects until the soft-delete retention period has passed, and it can't be turned off once enabled. Soft delete alone lets an administrator purge early. A resource lock can be removed by an owner and doesn't protect individual keys. The access policy model is the legacy permission model and doesn't stop purging.",
+          "references": [
+            {
+              "title": "Azure Key Vault soft-delete overview",
+              "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company must migrate a 2 TB SQL Server database to Azure SQL Managed Instance with only a few minutes of downtime at cutover. What should you recommend?",
+          "options": [
+            "Export a BACPAC file from SQL Server and import it into Managed Instance during a weekend outage",
+            "Azure Data Box to ship backup files, then restore them",
+            "Azure Site Recovery replication of the SQL Server VM",
+            "An online migration with the Managed Instance link or Azure Database Migration Service"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "An online migration keeps the target in sync with the source until a short cutover, which the Managed Instance link (based on distributed availability groups) and Database Migration Service in online mode both provide. A BACPAC export and import takes hours for 2 TB. Shipping backups with Data Box means a long gap before cutover. Site Recovery moves the VM, not the database to Managed Instance.",
+          "references": [
+            {
+              "title": "Managed Instance link overview",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/managed-instance-link-feature-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company exposes internal APIs to partners. Each partner needs its own key, a request quota per month and a developer portal with documentation, and the APIs run on App Service and AKS. What should you recommend?",
+          "options": [
+            "Azure API Management with products, subscription keys and quota policies",
+            "A shared API key stored in Azure Key Vault and given to all partners",
+            "Azure Front Door with WAF rate-limit rules",
+            "Application Gateway with path-based routing"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "API Management publishes APIs as products with per-subscriber keys, rate-limit and quota policies, and a developer portal, in front of any backend. Front Door and Application Gateway route and protect traffic but don't manage per-partner keys, quotas or a portal. A shared key can't be revoked or limited per partner.",
+          "references": [
+            {
+              "title": "About API Management",
+              "url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A company is moving a 12-year-old line-of-business app to Azure. It uses SQL Server Agent jobs, cross-database queries between three databases and Database Mail, and the vendor won't change the code. The company wants the least administrative effort. What should you recommend?",
+          "options": [
+            "SQL Server on an Azure virtual machine with automated patching",
+            "Azure SQL Database single databases in an elastic pool, with elastic jobs",
+            "Azure Database for PostgreSQL flexible server with a migration tool",
+            "Azure SQL Managed Instance"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "SQL Managed Instance offers near-full SQL Server compatibility, including SQL Agent, cross-database queries and Database Mail, as a managed service. Azure SQL Database lacks these instance features in the same form, so the code would need changes. A SQL Server VM would work but adds operating system and instance administration. Moving to PostgreSQL means rewriting the app.",
+          "references": [
+            {
+              "title": "What is Azure SQL Managed Instance?",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "Regulations require a financial company to keep monthly backups of its Azure SQL databases for seven years. What should you configure?",
+          "options": [
+            "Point-in-time restore retention set to seven years",
+            "A long-term retention policy with monthly backups kept for seven years",
+            "A daily export of each database to a BACPAC file kept in a file share",
+            "Geo-redundant backup storage only"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Long-term retention keeps weekly, monthly or yearly full backups for up to 10 years. Point-in-time restore retention is limited to 35 days. Geo-redundant backup storage controls where backups are replicated, not how long they're kept. Daily BACPAC exports are manual, slow and costly to manage.",
+          "references": [
+            {
+              "title": "Long-term retention for Azure SQL Database",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company plans to migrate 600 on-premises servers. Before deciding anything, it needs an inventory, dependency maps showing which servers talk to each other, right-sized Azure VM recommendations and cost estimates. What should you use?",
+          "options": [
+            "Azure Advisor cost and performance recommendations collected for each on-premises server",
+            "Azure Site Recovery replicating all servers to Azure",
+            "An Azure Migrate project with the appliance for discovery, assessment and dependency analysis",
+            "Azure Database Migration Service for every server"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Azure Migrate discovers servers with its appliance, analyses dependencies, and produces assessments with right-sized targets and cost estimates. Site Recovery replicates machines but doesn't assess them. Database Migration Service moves databases, not servers. Advisor analyses Azure resources, not on-premises servers.",
+          "references": [
+            {
+              "title": "About Azure Migrate",
+              "url": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A company ingests large volumes of verbose firewall and proxy logs that are queried only during occasional investigations. It wants to lower ingestion cost while keeping the data searchable for troubleshooting for a few weeks. What should you recommend?",
+          "options": [
+            "Send the logs to a second Log Analytics workspace in another region",
+            "Move the tables to the Basic table plan",
+            "Turn on long-term retention for 12 years on the Analytics plan",
+            "Keep the tables on the Analytics plan and set a daily cap"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The Basic table plan has a reduced ingestion price, a 30-day query window and per-query charges, which suits high-volume logs used only for troubleshooting. A daily cap stops ingestion and can lose data rather than lowering its price. A second workspace doesn't change the price per gigabyte. Long-term retention lowers storage cost after the interactive period but not ingestion cost.",
+          "references": [
+            {
+              "title": "Table plans in Azure Monitor Logs",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-table-plans"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "When a new invoice PDF is uploaded to Blob Storage, three independent services must react: one extracts text, one updates a search index and one notifies the customer. The company wants push delivery, filtering by file type and no polling. What should you recommend?",
+          "options": [
+            "A Service Bus queue that all three services read from",
+            "An Azure Functions timer trigger that lists new blobs every minute",
+            "Azure Event Grid with an event subscription per service and subject filters",
+            "Azure Event Hubs with the Capture feature enabled"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Event Grid pushes BlobCreated events to each subscriber, and subject filters such as ending in .pdf select the right files, so each service reacts independently without polling. A timer that lists blobs is polling. Event Hubs Capture archives streams to storage rather than notifying services. A single queue delivers each message to only one of the three services.",
+          "references": [
+            {
+              "title": "What is Azure Event Grid?",
+              "url": "https://learn.microsoft.com/en-us/azure/event-grid/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design business continuity solutions",
+          "prompt": "An online shop's Azure SQL Database must survive both a zone failure and a regional outage. After a regional failover, the application must keep using the same connection string. Which two features should you recommend? (Choose two.)",
+          "options": [
+            "Long-term retention backups in geo-redundant storage",
+            "Read scale-out with ApplicationIntent=ReadOnly",
+            "An elastic pool in the primary region",
+            "Zone redundancy for the database in the primary region",
+            "A failover group with a secondary server in another region"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "Zone redundancy places replicas in different availability zones so a datacentre failure doesn't take the database down. A failover group replicates to another region and provides listener names that keep pointing to the current primary after failover. Long-term retention is for compliance restores, read scale-out offloads reads, and an elastic pool shares resources; none of them gives regional failover with the same connection string.",
+          "references": [
+            {
+              "title": "Failover groups overview",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db"
+            },
+            {
+              "title": "Availability through redundancy for Azure SQL Database",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/high-availability-sla-local-zone-redundancy"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "Twenty microservices share settings such as service URLs and feature switches. The team wants one central store, the ability to turn features on for a percentage of users without redeploying, and secrets kept out of the store itself. What should you recommend?",
+          "options": [
+            "App settings duplicated in each App Service and Container App",
+            "Azure Key Vault secrets for every setting, including feature switches",
+            "A JSON file in a shared Blob Storage container",
+            "Azure App Configuration with feature flags and Key Vault references"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "App Configuration centralises settings and feature flags, with filters such as a percentage rollout, and Key Vault references point to secrets without storing them in App Configuration. Duplicated app settings drift and need redeployments. A shared JSON file has no feature management or access control per key. Key Vault is for secrets, not feature flags or general configuration.",
+          "references": [
+            {
+              "title": "What is Azure App Configuration?",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A bank's policy requires that it controls the key protecting its Azure SQL databases at rest and can revoke access to the data by disabling that key. What should you recommend?",
+          "options": [
+            "A minimum TLS version of 1.2 on the logical server",
+            "Transparent data encryption with a customer-managed key in Azure Key Vault",
+            "Always Encrypted with randomized encryption on every column",
+            "Transparent data encryption with the default service-managed key"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "TDE with a customer-managed key, sometimes called bring your own key, uses a TDE protector stored in Key Vault or Managed HSM, so the bank can rotate, audit and revoke it. The default service-managed key is controlled by Microsoft. Always Encrypted protects chosen columns in use, not the whole database at rest. TLS protects data in transit.",
+          "references": [
+            {
+              "title": "Transparent data encryption with customer-managed keys",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-byok-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design infrastructure solutions",
+          "prompt": "When an order is placed, the billing, shipping and loyalty services must each receive a copy, and the loyalty service only wants orders over 100 euros. Messages must be durable and processed reliably. Which two features should you recommend? (Choose two.)",
+          "options": [
+            "A Service Bus queue shared by the three services",
+            "Event Hubs Capture to Blob Storage for each service",
+            "An Azure Queue Storage queue per service filled by a timer",
+            "A SQL filter on the loyalty service's subscription",
+            "An Azure Service Bus topic with a subscription for each service"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "A Service Bus topic delivers a copy of each message to every subscription, so each service gets its own durable stream, and subscription filters such as a SQL filter on an amount property let the loyalty service receive only matching orders. A shared queue gives each message to only one consumer. Timer-filled queues are custom plumbing. Event Hubs Capture archives streams and has no per-subscriber filtering.",
+          "references": [
+            {
+              "title": "Service Bus queues, topics and subscriptions",
+              "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions"
+            },
+            {
+              "title": "Topic filters and actions",
+              "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/topic-filters"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A global gaming company stores player profiles in Azure Cosmos DB. Players in Europe, Asia and the Americas must get the lowest write latency from their own region, and the account must stay writable if one region fails. What should you recommend?",
+          "options": [
+            "A single write region with service-managed failover and two read regions",
+            "One Cosmos DB account per region with no replication between them",
+            "Strong consistency with all three regions as read regions",
+            "Multi-region writes across the three regions, with a conflict resolution policy"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With multi-region writes, every region accepts writes locally and the account stays writable if one region fails; a conflict resolution policy such as last writer wins settles concurrent updates. A single write region forces distant players to write across the world. Strong consistency can't be combined with multi-region writes. Separate accounts would split each player's data with no replication.",
+          "references": [
+            {
+              "title": "Distribute data globally with Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/distribute-data-globally"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design business continuity solutions",
+          "prompt": "A containerised API runs on Azure Kubernetes Service in one region. It must keep running if a datacentre in that region fails. Which two actions should you recommend? (Choose two.)",
+          "options": [
+            "Create the node pools across availability zones",
+            "Configure Azure Backup for AKS as the only availability measure",
+            "Run several replicas of the API with pod topology spread across zones",
+            "Use a single large node to reduce the number of failure points",
+            "Place all nodes in one proximity placement group"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Zone-spanning node pools put nodes in different datacentres, and several replicas spread across zones keep the API running when one zone fails. A single node is a single point of failure. Backup helps recovery after loss, not continuous availability. A proximity placement group keeps nodes close together, which works against zone resilience.",
+          "references": [
+            {
+              "title": "Availability zones in Azure Kubernetes Service",
+              "url": "https://learn.microsoft.com/en-us/azure/aks/availability-zones"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company uses Azure API Management, but some APIs run in an on-premises datacentre and in another cloud. Calls from local apps to those APIs must stay local for latency, while policies and analytics are still managed centrally. What should you recommend?",
+          "options": [
+            "Deploy API Management self-hosted gateways in the datacentre and the other cloud",
+            "Publish the on-premises APIs through Azure Front Door",
+            "Move all the APIs to Azure before using API Management",
+            "Create a second API Management instance in each location with no shared configuration"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The self-hosted gateway runs as a container next to the APIs, so local traffic stays local, while configuration, policies and analytics come from the central API Management instance. Moving every API first delays the project. Front Door sends traffic through Microsoft's edge rather than keeping it local. Separate instances lose central management.",
+          "references": [
+            {
+              "title": "Self-hosted gateway overview",
+              "url": "https://learn.microsoft.com/en-us/azure/api-management/self-hosted-gateway-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design business continuity solutions",
+          "prompt": "An e-commerce company's Azure Cosmos DB account runs in one region with single-region writes. The business wants the account to keep accepting writes automatically if that region fails, while keeping a single write region for simplicity. Which two actions should you take? (Choose two.)",
+          "options": [
+            "Add a second region to the account",
+            "Change the consistency level to eventual",
+            "Enable service-managed failover and set the failover priority",
+            "Increase the provisioned request units",
+            "Enable multi-region writes with a custom conflict resolution policy"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Adding a region replicates the data, and service-managed failover lets Cosmos DB promote that region to write region automatically, in the priority you set, if the write region fails. Weaker consistency changes read guarantees, not availability during a regional outage. Multi-region writes goes against the single-write-region requirement. More request units add throughput, not resilience.",
+          "references": [
+            {
+              "title": "High availability in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db-nosql"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "Call centre agents query a customer table in Azure SQL Database. They must see only the last four digits of each phone number, while the billing team, which has the UNMASK permission, sees full numbers. No application change is allowed. What should you recommend?",
+          "options": [
+            "Row-level security on the customer table",
+            "Transparent data encryption with a customer-managed key",
+            "Dynamic data masking with a partial mask on the phone number column",
+            "Always Encrypted on the phone number column"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Dynamic data masking returns masked values, such as a partial mask showing the last four digits, to users without the UNMASK permission, with no application change. Always Encrypted would need the client driver and keys and would hide data from everyone without the keys. TDE protects files at rest, not query results. Row-level security filters rows, not column values.",
+          "references": [
+            {
+              "title": "Dynamic data masking",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/dynamic-data-masking-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A line-of-business app runs on six Azure VMs in West Europe. If the region fails, the VMs must be running in North Europe within two hours with at most a few minutes of data loss, and the company wants to test failover without affecting production. What should you recommend?",
+          "options": [
+            "Availability zones for the six VMs in West Europe",
+            "Daily managed disk snapshots copied to North Europe by an Azure Automation runbook",
+            "Azure Site Recovery replication to North Europe, with test failovers to an isolated network",
+            "Azure Backup with cross-region restore enabled on the vault"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Site Recovery replicates Azure VMs continuously to another region, with RPOs of minutes, recovery plans for ordered failover and test failovers into an isolated virtual network. Cross-region restore of backups gives an RPO of up to a day and slower recovery. Daily snapshots also lose up to a day of data. Availability zones protect against datacentre failures, not a regional outage.",
+          "references": [
+            {
+              "title": "Azure to Azure disaster recovery architecture",
+              "url": "https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-architecture"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A retailer is launching a mobile app for millions of consumers. Customers must sign up with email or a social account, and their accounts must be kept separate from employee accounts. What should you recommend for new development?",
+          "options": [
+            "Microsoft Entra External ID in an external tenant",
+            "B2B collaboration guest accounts in the workforce tenant",
+            "Member accounts created in the workforce tenant by a provisioning script",
+            "Azure AD B2C, created as a new tenant"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Microsoft Entra External ID with an external tenant is the current platform for customer identity, with self-service sign-up and social providers, separate from the workforce tenant. Azure AD B2C is no longer available to new customers. B2B guests and member accounts live in the workforce tenant, which mixes customers with employees.",
+          "references": [
+            {
+              "title": "Microsoft Entra External ID overview",
+              "url": "https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A data team needs to clean and join several terabytes of semi-structured files each night with Python and Spark notebooks, using Delta Lake tables and collaborative development across data engineers and data scientists. What should you recommend?",
+          "options": [
+            "Azure SQL Database with T-SQL stored procedures",
+            "Azure Databricks with jobs that run the notebooks on a schedule",
+            "Azure Data Factory copy activities with no transformation",
+            "Azure Stream Analytics with a nightly input"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Azure Databricks is a Spark-based platform for large-scale transformation with Python notebooks, Delta Lake and collaboration, and its jobs run notebooks on a schedule. Copy activities move data without the needed transformation. Stream Analytics handles streams with a SQL-like language, not Spark notebooks. A relational database isn't designed for terabytes of semi-structured files processed with Spark.",
+          "references": [
+            {
+              "title": "What is Azure Databricks?",
+              "url": "https://learn.microsoft.com/en-us/azure/databricks/introduction/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "An Azure Migrate assessment shows that several servers have high CPU only during month-end, and the company wants cost estimates that reflect actual use rather than allocated cores. Which assessment setting should you use?",
+          "options": [
+            "The largest VM size in each family, chosen as a safety margin",
+            "Performance-based sizing with a suitable percentile and comfort factor",
+            "Sizing based on the number of installed applications",
+            "As-is on-premises sizing based on allocated cores and memory"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Performance-based sizing uses collected utilisation data, with a percentile and comfort factor, to right-size VMs and estimate cost on actual use. As-is sizing copies allocated cores and memory, which often overprovisions. Choosing the largest sizes overspends. Application counts don't determine compute size.",
+          "references": [
+            {
+              "title": "Assessment overview",
+              "url": "https://learn.microsoft.com/en-us/azure/migrate/concepts-assessment-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "An insurer has 200 workloads. The claims system needs an RTO of one hour, internal reporting can wait a day, and the archive app can wait a week. The CFO wants disaster recovery spending to match business impact. What should you do first?",
+          "options": [
+            "Back up all workloads daily and decide recovery targets after an incident",
+            "Apply the most expensive recovery design to every workload so all are protected equally",
+            "Choose Azure Site Recovery for every workload and set the shortest RPO",
+            "Group the workloads into tiers by RTO and RPO and design recovery per tier"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Defining recovery targets per workload and grouping them into tiers lets you spend on fast recovery only where the business needs it, for example replication for tier 1 and backup-and-restore for lower tiers. Protecting everything the same way overspends or underprotects. Deciding targets after an incident is too late to design for them.",
+          "references": [
+            {
+              "title": "Recommendations for disaster recovery strategy",
+              "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A team deploys a .NET web app several times a week. It wants to test each release in production with a small share of traffic and swap it in with no downtime, and roll back quickly if needed, without managing servers. What should you recommend?",
+          "options": [
+            "Azure Functions on the Flex Consumption plan",
+            "Azure Batch pools with a new pool per release",
+            "Azure virtual machines behind a load balancer with a blue and a green VM",
+            "Azure App Service with deployment slots and traffic routing"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "App Service deployment slots let you deploy to a staging slot, route a percentage of traffic to it, then swap it into production with no downtime and swap back to roll back. Managing blue and green VMs means running servers yourself. Functions suits event-driven code rather than a web app release process. Batch runs parallel jobs, not web apps.",
+          "references": [
+            {
+              "title": "Set up staging environments in Azure App Service",
+              "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "An internal line-of-business app runs on VMs in one region and uses a custom TCP protocol, not HTTP. Clients inside the virtual network need one private IP address with health probes and zone-redundant distribution. What should you recommend?",
+          "options": [
+            "Application Gateway v2 with path-based rules",
+            "An internal Standard Load Balancer with a zone-redundant frontend",
+            "Azure Traffic Manager with priority routing and endpoint monitoring",
+            "Azure Front Door Premium with a Private Link origin"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Azure Load Balancer works at layer 4 for any TCP or UDP protocol, and an internal Standard Load Balancer offers a private frontend IP, health probes and zone redundancy. Front Door and Application Gateway are HTTP(S) layer 7 services. Traffic Manager is DNS-based and global, not a private regional load balancer.",
+          "references": [
+            {
+              "title": "What is Azure Load Balancer?",
+              "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A platform team runs dozens of containerised services with custom admission controllers, a service mesh, GPU node pools and its own Kubernetes operators. It needs full access to the Kubernetes API. What should you recommend?",
+          "options": [
+            "Azure Container Apps with workload profiles and Dapr",
+            "Azure Container Instances with container groups per service",
+            "Azure Kubernetes Service",
+            "Azure App Service for Containers with deployment slots"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Azure Kubernetes Service gives a managed control plane with full Kubernetes API access, so teams can run operators, admission controllers, a service mesh and GPU node pools. Container Apps deliberately hides the Kubernetes API. Container Instances and App Service run containers without Kubernetes features.",
+          "references": [
+            {
+              "title": "What is Azure Kubernetes Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/aks/what-is-aks"
+            },
+            {
+              "title": "Choose an Azure container service",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/choose-azure-container-service"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A company wants to be told when Microsoft has an incident or planned maintenance that affects Azure SQL Database in the two regions it uses, even if its own resources show no errors yet. What should you configure?",
+          "options": [
+            "A log search alert on the AzureDiagnostics table",
+            "A metric alert on DTU percentage for each database in both regions, with an action group",
+            "A service health alert scoped to Azure SQL Database in those regions",
+            "Azure Advisor reliability recommendations"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Service health alerts notify you about service incidents, planned maintenance and health advisories for the services and regions you choose. Metric and log alerts depend on your own resources showing symptoms. Advisor gives recommendations, not incident notifications.",
+          "references": [
+            {
+              "title": "Service Health overview",
+              "url": "https://learn.microsoft.com/en-us/azure/service-health/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A SaaS provider stores all tenants in one Azure SQL database. A few large tenants now generate most of the writes and the database is near the largest size the tier allows. The provider wants to keep adding tenants without a single database limit. What should you recommend?",
+          "options": [
+            "Scale up the database to the largest vCore size in the tier and add more storage each quarter",
+            "Add ApplicationIntent=ReadOnly to every tenant's connection string",
+            "Move the database to the DTU Premium tier",
+            "Shard the data by tenant across databases with the elastic database client library, in an elastic pool"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Sharding by tenant spreads data and writes across many databases, with a shard map routing each request, and an elastic pool keeps many shards cost-effective. Read scale-out offloads reads, not writes or size. Scaling up only postpones the limit. The DTU Premium tier doesn't remove the single-database limit.",
+          "references": [
+            {
+              "title": "Scaling out with Azure SQL Database",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-scale-introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "VMs in a new spoke subnet must reach external package repositories, and partners must allow-list a fixed outbound IP address. The subnet was created as a private subnet with no default outbound access. What should you recommend?",
+          "options": [
+            "Give every VM its own public IP address",
+            "Attach a NAT gateway with a static public IP address to the subnet",
+            "Use a Basic SKU public load balancer for outbound rules",
+            "Rely on Azure's default outbound access for the VMs"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A NAT gateway gives a subnet scalable outbound connectivity through static public IPs that partners can allow-list. New virtual networks create private subnets by default, so default outbound access isn't available, and it never gave a fixed address. Public IPs per VM expose them inbound and create many addresses. The Basic load balancer is retired.",
+          "references": [
+            {
+              "title": "What is Azure NAT Gateway?",
+              "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview"
+            },
+            {
+              "title": "Default outbound access in Azure",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A GitHub Actions workflow running on GitHub-hosted runners deploys Bicep templates to Azure. Security policy forbids storing client secrets or certificates in GitHub. What should you recommend for the workflow's identity?",
+          "options": [
+            "Workload identity federation that trusts the GitHub OIDC token for that repository and branch",
+            "A service principal with a client secret saved as a GitHub secret",
+            "The personal account of the lead engineer, with MFA turned off for the workflow runs",
+            "A system-assigned managed identity on the GitHub runner"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Workload identity federation lets a Microsoft Entra application or user-assigned managed identity trust tokens from GitHub's OIDC issuer for a specific repository and branch, so no secret is stored. A client secret saved in GitHub breaks the policy. Personal accounts without MFA are insecure and not meant for automation. GitHub-hosted runners aren't Azure resources, so they can't have a system-assigned managed identity.",
+          "references": [
+            {
+              "title": "Workload identity federation",
+              "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A trading application runs on a group of VMs that exchange many small messages and needs the lowest network latency between them. What should you recommend?",
+          "options": [
+            "ExpressRoute FastPath between the VMs",
+            "Spreading the VMs across three availability zones with a zone-redundant load balancer",
+            "Azure Front Door Premium in front of the VMs, with a CDN profile for caching",
+            "Accelerated networking on the VMs, with the VMs in a proximity placement group"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Accelerated networking bypasses the host's virtual switch for lower latency and jitter, and a proximity placement group keeps the VMs physically close. Front Door and CDN speed up user traffic from the internet. FastPath improves on-premises-to-Azure paths over ExpressRoute. Spreading VMs across zones adds distance and latency.",
+          "references": [
+            {
+              "title": "Accelerated networking overview",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/accelerated-networking-overview"
+            },
+            {
+              "title": "Proximity placement groups",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/co-location"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A company runs PostgreSQL on Azure Database for PostgreSQL flexible server. It needs automatic failover with no data loss if a datacentre in the region fails. What should you recommend?",
+          "options": [
+            "A read replica in the same zone, promoted by an administrator when needed",
+            "Zone-redundant high availability with a standby server in another availability zone",
+            "Geo-redundant backup storage only",
+            "Stop and start the server during maintenance windows"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Zone-redundant high availability keeps a synchronously replicated standby in another zone and fails over automatically without data loss. Read replicas replicate asynchronously and need manual promotion. Geo-redundant backups support restore after an outage, not automatic failover. Stopping the server lowers cost but reduces availability.",
+          "references": [
+            {
+              "title": "High availability in Azure Database for PostgreSQL flexible server",
+              "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Sign-in and audit logs must be queryable with full KQL for 90 days and then kept at the lowest cost for seven years for compliance, with the option to search old data occasionally. What should you configure on the tables?",
+          "options": [
+            "The Basic plan with a 30-day query window only",
+            "An Analytics plan with seven years of interactive retention",
+            "Interactive retention of 90 days and a total retention of seven years using long-term retention",
+            "A daily cap on the workspace, with an archive copy exported to a storage account each night"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Interactive retention keeps data fully queryable for the set period, and long-term retention keeps it afterwards at low cost for a total of up to 12 years, with search jobs or restore to use it. Interactive retention on Analytics tables goes up to two years, not seven. A daily cap limits daily volume and has nothing to do with retention. A 30-day window doesn't meet the 90-day requirement.",
+          "references": [
+            {
+              "title": "Manage data retention in a Log Analytics workspace",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Finance needs every resource to carry the CostCenter tag of its resource group. Teams often forget to tag individual resources. What should you recommend?",
+          "options": [
+            "Use a resource lock on each resource group so that untagged resources can't be created there",
+            "Assign a policy with the modify effect that inherits CostCenter from the resource group, and run a remediation task",
+            "Add the tag to each resource group, because resources inherit resource group tags automatically",
+            "Ask each team to tag resources in their deployment scripts and review them monthly"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Tags aren't inherited by default, so a policy such as \"Inherit a tag from the resource group if missing\" with the modify effect adds the tag at creation, and a remediation task fixes existing resources. Locks prevent deletion or changes; they don't add tags. Manual tagging with monthly reviews leaves gaps.",
+          "references": [
+            {
+              "title": "Assign policy definitions for tag compliance",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "An engineering firm is closing file servers in eight branch offices. Files must be consolidated in Azure, users must keep fast local access to the files they use most, and existing NTFS permissions must keep working. What should you recommend?",
+          "options": [
+            "Azure Files shares with Azure File Sync and cloud tiering on a server in each branch",
+            "Azure Data Lake Storage with POSIX-style ACLs",
+            "Azure NetApp Files volumes in one region, mounted over the WAN",
+            "Blob Storage containers that branch users reach through SFTP clients on their laptops"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Azure Files holds the shares in Azure, and Azure File Sync caches frequently used files on a Windows Server in each branch while cloud tiering keeps the rest in Azure; NTFS permissions are preserved. NetApp Files over the WAN loses the local speed. SFTP to Blob Storage changes how users work and loses NTFS permissions. Data Lake Storage is for analytics, not SMB file shares.",
+          "references": [
+            {
+              "title": "Planning for an Azure File Sync deployment",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A company wants administrators to hold the Global Administrator and Owner roles only when needed, with approval, and wants managers to confirm every quarter that guests in sensitive groups still need access. Which two features should you recommend? (Choose two.)",
+          "options": [
+            "Privileged Identity Management with eligible role assignments and approval",
+            "Lifecycle workflows for new joiners",
+            "Recurring access reviews of the sensitive groups",
+            "A Conditional Access named location for the head office",
+            "Security defaults for the tenant"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Privileged Identity Management makes roles eligible so admins activate them just in time, with approval, MFA and an audit trail. Recurring access reviews ask reviewers to confirm who still needs access and can remove those denied. Security defaults turn on basic protections but don't manage roles or reviews. Named locations shape Conditional Access, and lifecycle workflows automate joiner, mover and leaver tasks rather than periodic reviews.",
+          "references": [
+            {
+              "title": "What is Microsoft Entra Privileged Identity Management?",
+              "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+            },
+            {
+              "title": "What are access reviews?",
+              "url": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "During planning with the Cloud Adoption Framework, a company reviews an ASP.NET web app that runs on IIS. It wants to move the app quickly to a managed platform with only configuration changes and no code rewrite. Which migration strategy is this?",
+          "options": [
+            "Retire the application",
+            "Replatform to Azure App Service",
+            "Rearchitect into microservices on AKS",
+            "Rehost to Azure virtual machines"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Replatforming moves a workload with small changes to a managed platform, such as an IIS web app to App Service. Rehosting keeps it on VMs as it is. Rearchitecting changes the architecture and the code. Retiring switches the app off.",
+          "references": [
+            {
+              "title": "Migration strategies",
+              "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/rationalization-strategies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A user is Contributor on a storage account and can change its settings, but gets an authorization error when reading blobs in the portal with Microsoft Entra authentication. Shared key access is disabled on the account. What should you do?",
+          "options": [
+            "Assign the user Storage Blob Data Reader at the container or account scope",
+            "Create a custom role that copies all of Contributor's actions at the account scope",
+            "Enable shared key access on the storage account",
+            "Make the user Owner of the storage account"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Contributor is a control-plane role: it manages the account but doesn't grant data actions on blobs. Storage Blob Data Reader is a data-plane role that grants read access to blob data. Owner is also a control-plane role. A copy of Contributor's actions still lacks data actions. Re-enabling shared key access weakens security and goes against the design.",
+          "references": [
+            {
+              "title": "Assign an Azure role for access to blob data",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A hub-and-spoke network must inspect and log all traffic between spokes and to the internet with central rules, including FQDN filtering for outbound web traffic. Which two components should you recommend? (Choose two.)",
+          "options": [
+            "Azure DDoS Protection as the only control",
+            "Network security groups only, with service tags",
+            "Azure Firewall in the hub virtual network",
+            "User-defined routes in each spoke that send traffic to the firewall",
+            "Virtual network peering directly between every pair of spokes"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "Azure Firewall provides central, stateful inspection, logging and FQDN filtering, and user-defined routes force spoke traffic through it. NSGs filter by IP, port and tag at the subnet but don't do FQDN filtering or central logging of all flows. Direct spoke peering bypasses the hub. DDoS Protection mitigates attacks but doesn't inspect or filter traffic.",
+          "references": [
+            {
+              "title": "What is Azure Firewall?",
+              "url": "https://learn.microsoft.com/en-us/azure/firewall/overview"
+            },
+            {
+              "title": "Hub-spoke network topology in Azure",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "Users edit files on an Azure Files share every day. They need to recover earlier versions of individual files themselves from Windows Explorer, and the company wants these copies managed by a backup policy with 30-day retention. What should you recommend?",
+          "options": [
+            "Azure Site Recovery for the file share",
+            "Copying the share to a second storage account each night with AzCopy",
+            "Azure Backup for Azure Files, which takes share snapshots on a schedule",
+            "Blob versioning on the storage account"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Azure Backup for Azure Files takes share snapshots on a schedule and manages their retention, and users can open snapshots as previous versions in Windows. Blob versioning applies to blobs, not file shares. Site Recovery replicates VMs, not shares. Nightly AzCopy copies are manual and don't give users previous versions.",
+          "references": [
+            {
+              "title": "About Azure Files backup",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A development team builds a new Cosmos DB for NoSQL app for an internal tool. Traffic is low with occasional unpredictable bursts, it runs in one region, and the team wants to pay only for the requests it actually uses. Which capacity mode should you recommend?",
+          "options": [
+            "Provisioned throughput with manual request units sized for the bursts",
+            "Provisioned throughput shared at the database level across containers",
+            "Provisioned throughput with autoscale and reserved capacity",
+            "Serverless"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Serverless bills per request unit consumed with nothing provisioned, which suits low, spiky traffic in a single region. Manual throughput sized for bursts wastes capacity most of the time. Autoscale still bills for at least 10% of its maximum every hour, and reserved capacity suits steady use. Shared database throughput is still provisioned capacity.",
+          "references": [
+            {
+              "title": "Azure Cosmos DB serverless",
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/serverless"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A web app runs on ten App Service instances. User session data is currently held in each instance's memory, so users are signed out when the load balancer sends them to another instance. The team wants sessions shared across instances with low latency. What should you recommend?",
+          "options": [
+            "Enable ARR affinity and keep sessions in instance memory",
+            "Store session state in Azure Managed Redis",
+            "Reduce the app to a single large instance",
+            "Store session state in a file on the App Service local disk"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A shared in-memory store such as Azure Managed Redis keeps sessions available to every instance with low latency. ARR affinity pins users to one instance, which breaks when it restarts or scales in. The local disk isn't shared between instances. A single instance removes scale and availability.",
+          "references": [
+            {
+              "title": "What is Azure Managed Redis?",
+              "url": "https://learn.microsoft.com/en-us/azure/redis/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company runs PostgreSQL 13 on premises and wants to move to Azure with the least ongoing administration, keeping the same engine, and with minimal downtime. What should you recommend as the target and tool?",
+          "options": [
+            "Azure Cosmos DB for NoSQL, migrated with Azure Data Factory",
+            "SQL Server on Azure virtual machines, migrated with native backup and restore",
+            "Azure SQL Database Hyperscale, migrated with Azure Database Migration Service offline",
+            "Azure Database for PostgreSQL flexible server, migrated with its migration service in online mode"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Azure Database for PostgreSQL flexible server keeps the same engine as a managed service, and its migration service supports online migration with minimal downtime. Moving to SQL Server or Azure SQL Database changes the engine and the code. Cosmos DB for NoSQL is a different data model.",
+          "references": [
+            {
+              "title": "Migration service in Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/en-us/azure/postgresql/migrate/migration-service/overview-migration-service-postgresql"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A company is moving 30 TB of SMB file shares from on-premises NAS devices to Azure Files over its network, in several waves, and wants a managed service that tracks each migration job and keeps file metadata. What should you recommend?",
+          "options": [
+            "Azure Storage Mover",
+            "Azure Site Recovery for the NAS devices",
+            "Azure Data Factory copy pipelines from each NAS",
+            "Azure Data Box Disk for each wave"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Azure Storage Mover is a managed migration service that runs agents near the source and moves file shares to Azure Storage in tracked jobs, preserving metadata. Data Box Disk is an offline option for one-time transfers. Site Recovery replicates machines, not NAS shares. Data Factory is a data integration service, not a file-share migration tool that preserves file metadata.",
+          "references": [
+            {
+              "title": "What is Azure Storage Mover?",
+              "url": "https://learn.microsoft.com/en-us/azure/storage-mover/service-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Design data storage solutions",
+          "prompt": "A brokerage stores trade confirmations in Blob Storage. Regulations require that nobody, including administrators, can change or delete them for seven years, and the data must survive both a zone failure and a regional disaster. Which two settings should you recommend? (Choose two.)",
+          "options": [
+            "A locked time-based retention policy of seven years on the container",
+            "Blob soft delete with a 365-day retention period",
+            "Locally redundant storage (LRS) with blob versioning",
+            "Geo-zone-redundant storage (GZRS) for the storage account",
+            "A CanNotDelete lock on the storage account"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "A locked time-based retention policy makes blobs immutable, so nobody can change or delete them until the period ends, and the policy itself can't be removed. GZRS keeps copies across zones in the primary region and in a secondary region. Soft delete only recovers deletions for a period. LRS keeps all copies in one datacentre. A resource lock can be removed by an owner and doesn't protect individual blobs.",
+          "references": [
+            {
+              "title": "Overview of immutable storage for blob data",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview"
+            },
+            {
+              "title": "Azure Storage redundancy",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A database server on an Azure VM needs backups several times a day, kept for 30 days, to limit data loss from corruption. The team wants to use Azure Backup for the whole VM. What should you configure?",
+          "options": [
+            "An enhanced backup policy with an hourly schedule that backs up every four hours",
+            "A standard backup policy, which supports several backups per day",
+            "Managed disk incremental snapshots taken by a runbook every hour",
+            "Azure Site Recovery with an app-consistent snapshot every hour"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Enhanced backup policies for Azure VMs support multiple backups per day, as often as every four hours, while standard policies allow one backup a day. Runbook-driven snapshots aren't managed by Azure Backup. Site Recovery is a replication service for disaster recovery, not a backup with 30-day retention for corruption.",
+          "references": [
+            {
+              "title": "Back up an Azure VM using Enhanced policy",
+              "url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-enhanced-policy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A bank operates in the EU and in India. Indian regulations require that operational logs about Indian customers stay in India, and one central team investigates incidents in both geographies. What should you recommend for Azure Monitor Logs?",
+          "options": [
+            "One Log Analytics workspace per application, all in Central India",
+            "One Log Analytics workspace in West Europe for all data, with table-level RBAC",
+            "A storage account in each geography instead of any Log Analytics workspace",
+            "One Log Analytics workspace in each geography, queried together when needed"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Data sovereignty is one of the clear reasons to add a workspace, so each geography's logs stay in a workspace in that geography, and cross-workspace queries let the central team investigate both. A single West Europe workspace breaks Indian residency, and table-level RBAC doesn't change where data is stored. A workspace per application in India moves EU data needlessly and multiplies workspaces. Storage accounts can't be queried and alerted on like a workspace.",
+          "references": [
+            {
+              "title": "Design a Log Analytics workspace architecture",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-design"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A payment provider must store its card-encryption keys in a single-tenant hardware security module service validated to FIPS 140-3 Level 3, managed by Azure. It doesn't need to store secrets or certificates there. What should you recommend?",
+          "options": [
+            "Azure Key Vault Standard",
+            "Customer-managed keys stored in a storage account",
+            "Azure Key Vault Managed HSM",
+            "Azure Key Vault Premium with HSM-protected keys"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Managed HSM is a fully managed, single-tenant HSM pool validated to FIPS 140-3 Level 3 that holds keys only. Key Vault Premium's HSM-protected keys are also FIPS 140-3 Level 3 validated, but the service is multi-tenant. Key Vault Standard uses software-protected keys. A storage account isn't a key store.",
+          "references": [
+            {
+              "title": "What is Azure Key Vault Managed HSM?",
+              "url": "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A fleet of 50,000 delivery vans sends GPS readings every few seconds. Several downstream systems, including a real-time dashboard and an archive, must read the same stream independently at their own pace. What should you recommend for ingestion?",
+          "options": [
+            "Azure Event Grid system topics on a storage account",
+            "Azure Service Bus queues with one queue per downstream system",
+            "Azure Queue Storage with a queue per van",
+            "Azure Event Hubs with a consumer group per downstream system"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Event Hubs ingests millions of events per second into partitions, and each consumer group reads the whole stream independently at its own position. Service Bus is for business messages and would need every reading copied to several queues. Event Grid delivers discrete events rather than a high-volume stream to replay. A queue per van doesn't scale and gives no shared stream.",
+          "references": [
+            {
+              "title": "What is Azure Event Hubs?",
+              "url": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A warehouse management package installs a Windows service and custom extended stored procedures on the SQL Server host, and the vendor supports it only on SQL Server 2019 with operating system access. The company is moving it to Azure. What should you recommend?",
+          "options": [
+            "Azure Database for MySQL flexible server with a migration service",
+            "Azure SQL Database Hyperscale with elastic jobs for the scheduled tasks",
+            "SQL Server 2019 on an Azure virtual machine registered with the SQL IaaS Agent extension",
+            "Azure SQL Managed Instance in the General Purpose tier"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The package needs the operating system and software installed on the server, which only SQL Server on a VM provides; the SQL IaaS Agent extension adds automated patching, backups and licence management. Azure SQL Database and Managed Instance are platform services without OS access. MySQL would mean replacing the database engine the vendor supports.",
+          "references": [
+            {
+              "title": "What is SQL Server on Azure Virtual Machines?",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Remote employees must reach an internal web app hosted in the company datacentre. The security team won't open any inbound firewall ports, and access must be protected by Conditional Access. What should you recommend?",
+          "options": [
+            "Microsoft Entra Domain Services in an Azure virtual network",
+            "A public load balancer in front of the web server",
+            "A site-to-site VPN from Azure to the datacentre",
+            "Microsoft Entra application proxy with a connector installed on premises"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Application proxy publishes internal web apps through a connector that makes only outbound connections, so no inbound ports are opened, and Conditional Access applies at sign-in. A public load balancer exposes the server directly. A site-to-site VPN connects networks, not remote users to one app. Domain Services provides managed domain services in Azure and doesn't publish on-premises apps.",
+          "references": [
+            {
+              "title": "Microsoft Entra application proxy",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A distributed app is built from an App Service front end, two Azure Functions apps and Azure SQL Database. Developers need to trace a slow request across the components and see a map of the calls and their failure rates. What should you recommend?",
+          "options": [
+            "VM insights with dependency maps enabled on every component of the app",
+            "Workspace-based Application Insights with OpenTelemetry instrumentation",
+            "Azure Monitor metric alerts on each component",
+            "Network Watcher connection monitor between the components"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Application Insights collects requests, dependencies and exceptions with end-to-end transaction tracing, and its application map shows components, calls and failure rates. VM insights is for virtual machines. Metric alerts notify on thresholds but don't trace requests. Connection monitor checks network reachability and latency, not application calls.",
+          "references": [
+            {
+              "title": "Application Insights overview",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "When an employee changes department in the HR system, the company wants their old group memberships removed, a new access package assigned and their manager notified, without a help desk ticket. What should you recommend?",
+          "options": [
+            "Lifecycle workflows with a mover workflow",
+            "A quarterly access review of all groups",
+            "Privileged Identity Management for every group",
+            "A Conditional Access policy based on the department attribute"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Lifecycle workflows automate joiner, mover and leaver tasks triggered by attribute changes, such as removing groups, assigning access packages and sending emails. A quarterly review is too slow and manual. PIM handles just-in-time activation of privileged roles. Conditional Access decides each sign-in; it doesn't change memberships.",
+          "references": [
+            {
+              "title": "What are lifecycle workflows?",
+              "url": "https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "Auditors want to see which administrator deleted a resource group 14 months ago. The company hasn't configured anything for the subscription yet. What should you recommend so the next audit can be answered?",
+          "options": [
+            "Install the Azure Monitor Agent on the administrators' workstations",
+            "Send the subscription's activity log to a Log Analytics workspace or storage account with a diagnostic setting",
+            "Rely on the activity log in the portal, which keeps every event indefinitely at no cost",
+            "Enable resource logs on every resource group and keep the default retention of the activity log"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The activity log records control-plane operations such as deletions, but the platform keeps it for only 90 days. A diagnostic setting on the subscription sends it to a workspace or storage account so it can be kept for longer. Resource groups don't emit resource logs. The Azure Monitor Agent collects guest data from machines, not Azure control-plane events.",
+          "references": [
+            {
+              "title": "Azure Monitor activity log",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A company standardising on Microsoft Fabric wants near real-time copies of its operational Azure SQL Database and Cosmos DB data in OneLake for analytics, without building or maintaining ETL pipelines. What should you recommend?",
+          "options": [
+            "Azure Synapse Link to a new dedicated SQL pool",
+            "Exporting the databases to CSV files in Blob Storage each hour",
+            "Nightly Data Factory copy pipelines into a Fabric warehouse",
+            "Mirroring in Microsoft Fabric for both sources"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Mirroring in Fabric continuously replicates supported databases, including Azure SQL Database and Cosmos DB, into OneLake in near real time without pipelines to build. Nightly pipelines aren't near real-time and need maintenance. Hourly CSV exports are custom ETL. A new dedicated SQL pool in Synapse goes against the Fabric standard and isn't recommended for new platforms.",
+          "references": [
+            {
+              "title": "What is Mirroring in Fabric?",
+              "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "An Azure SQL database uses geo-redundant backup storage but has no geo-replicas. Its region suffers a long outage. The business accepts an RPO of about an hour and an RTO of several hours, and wants the cheapest design that meets that. What should you use to recover?",
+          "options": [
+            "Geo-restore to a server in another region",
+            "A failover group failover",
+            "Restore from a long-term retention backup in the same region",
+            "Point-in-time restore within the same region"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Geo-restore creates a new database in any region from geo-replicated backups, with an RPO of about an hour and an RTO measured in hours, and costs nothing extra beyond geo-redundant backup storage. A failover group needs a secondary that wasn't set up and costs more. Point-in-time restore and LTR restores in the same region don't help while that region is down.",
+          "references": [
+            {
+              "title": "Restore a database from a backup",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/recovery-using-backups"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "An approval workflow calls three services in sequence, waits up to five days for a manager to respond, then runs final steps. Developers want to write it as code with state kept for them and pay only while it runs. What should you recommend?",
+          "options": [
+            "A virtual machine running a Windows service that sleeps between steps",
+            "An Azure Functions app with a timer trigger that checks a database every minute",
+            "Durable Functions orchestrations in a serverless Functions app",
+            "An Azure Container Instances container that runs for five days"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Durable Functions orchestrations keep state between steps, can wait for external events for days and bill only while code runs, in a serverless plan. A timer that polls a database adds cost and complexity. A VM or a long-running container pays for idle time and must manage state itself.",
+          "references": [
+            {
+              "title": "What are Durable Functions?",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design business continuity solutions",
+          "prompt": "A script ran by mistake and deleted a whole container of invoices in a storage account. Container soft delete was enabled with a 14-day retention period, and the deletion happened yesterday. What should you do?",
+          "options": [
+            "Fail over the storage account to the secondary region",
+            "Rehydrate the blobs from the change feed",
+            "Restore the soft-deleted container within the retention period",
+            "Restore the container from the archive tier"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Container soft delete keeps a deleted container and its blobs for the retention period, so it can be restored directly. A geo-failover would also show the deletion, because replication copies it. The archive tier and change feed don't restore deleted containers; the change feed only records changes.",
+          "references": [
+            {
+              "title": "Soft delete for containers",
+              "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design identity, governance, and monitoring solutions",
+          "prompt": "A healthcare company must show auditors how its Azure resources measure against ISO 27001 controls, with a pass or fail view per control and downloadable reports. What should you recommend?",
+          "options": [
+            "Azure Monitor workbooks built from the activity log",
+            "Resource tags that record the ISO control for each resource",
+            "The regulatory compliance dashboard in Microsoft Defender for Cloud with the ISO 27001 standard added",
+            "Azure Advisor security recommendations exported to a spreadsheet each month for the auditors"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Defender for Cloud's regulatory compliance dashboard maps assessments to the controls of standards such as ISO 27001, shows pass or fail per control and produces reports for auditors. Advisor gives best-practice recommendations without mapping them to a standard. Workbooks on the activity log don't assess controls. Tags record metadata but don't measure compliance.",
+          "references": [
+            {
+              "title": "Regulatory compliance in Defender for Cloud",
+              "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/regulatory-compliance-dashboard"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design infrastructure solutions",
+          "prompt": "A team deploys infrastructure with Bicep from GitHub Actions. Before any change reaches production, reviewers must see exactly which resources will be created, changed or deleted. What should you add to the pipeline?",
+          "options": [
+            "A what-if operation on the deployment, with its output shown for approval",
+            "An Azure Policy audit assignment on the production subscription",
+            "A manual export of the resource group template after each deployment",
+            "A deployment in complete mode straight to production"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The what-if operation previews the creates, changes and deletes a deployment would make, so reviewers can approve before applying. Complete mode applies changes, including deletions, without a preview. Exporting a template after deployment is too late. An audit policy reports compliance but doesn't preview a deployment.",
+          "references": [
+            {
+              "title": "Bicep deployment what-if operation",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Design data storage solutions",
+          "prompt": "A trading platform's database processes thousands of small transactions per second. It needs the lowest storage latency, the fastest failover within the region and a readable replica for reports, without paying for extra replicas. The company already owns SQL Server licences with Software Assurance. What should you recommend?",
+          "options": [
+            "The vCore purchasing model, Business Critical tier, with Azure Hybrid Benefit",
+            "The DTU purchasing model, Standard tier, with the largest DTU size",
+            "The vCore purchasing model, General Purpose tier, with serverless compute",
+            "The vCore purchasing model, Hyperscale tier, with no secondary replicas"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Business Critical uses local SSD storage with several replicas in an availability group, giving the lowest latency, fast failover and one readable replica included in the price. Azure Hybrid Benefit applies in the vCore model and lowers the cost with existing licences. DTU Standard uses remote storage and can't use Hybrid Benefit. General Purpose serverless has remote storage and may pause. Hyperscale without replicas lacks the included readable replica.",
+          "references": [
+            {
+              "title": "Business Critical service tier",
+              "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-business-critical"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
