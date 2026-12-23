@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 23 Dec 2026 (Forward Deployed Engineer path page, REV-FDE-05, PR #PR)
+## 23 Dec 2026 (Forward Deployed Engineer path page, REV-FDE-05, PR #312)
 
 - The **Forward Deployed Engineer** path page now says what you'll be able to do, who it's for and what you need
   before you start, and answers six questions (what an FDE does, course order, is it for beginners, what you can
