@@ -151,7 +151,7 @@
           "correct": [
             2
           ],
-          "explanation": "`ipBlock.except` removes ranges from the allowed CIDR.\n\n- NetworkPolicies have no deny rules; they only allow.\n- `except` exists only inside `ipBlock`.\n- The second option allows only the metadata service.",
+          "explanation": "`ipBlock.except` removes ranges from the allowed CIDR.\n\n- NetworkPolicies have no deny rules; they only allow.\n- `except` exists only inside `ipBlock`.\n- A `cidr` of `169.254.169.254/32` on its own allows only the metadata service.",
           "references": [
             {
               "title": "Network Policies",
