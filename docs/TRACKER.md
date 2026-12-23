@@ -303,8 +303,8 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB31-00 | done | Decisions (owner, 23 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; shared `k8s-core.*` lessons for wave 7; render by hand; publish by size once every lesson has its video. Learners: 173 enrolments, one ₹0 order, no progress (run 51433571181) → replace, everyone keeps access | Decision | You |
 | CB31-01 | done | Research 23 Dec: Kubernetes v1.38 (and 1.35–1.37) releases, deprecations and removals, Ingress NGINX retirement, Gateway API v1.6, kind v0.33, Helm 4; shared registry `k8s-core.01`-`.34` (wm-content #73) | Planning | Claude |
 | CB31-02 | done | Plan (BLUEPRINT v70): 10 sections, 45 lessons, 18 kind labs in a Codespace, 10 quizzes; outline script `generator/inputs/outlines/kubernetes-for-beginners.py` | Planning | Claude |
-| CB31-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| CB31-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB31-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB31-04 | in_progress | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
 | CB31-05 | todo | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 173 | Content | Claude |
 | CB31-06 | todo | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
 | CB31-07 | in_progress | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
