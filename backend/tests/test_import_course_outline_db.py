@@ -368,6 +368,58 @@ def test_clear_progress_backs_up_then_deletes_progress_and_replaces(blob):
     run(go)
 
 
+def test_clear_progress_backs_up_then_deletes_quiz_attempts(blob):
+    async def go():
+        import json
+
+        from sqlalchemy import delete, func, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import Quiz
+        from app.models.quiz_attempt import QuizAttempt
+        from app.models.user import Role, User
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            learner = User(name="Learner", email=f"l-{uuid.uuid4().hex[:8]}@example.com", role=Role.STUDENT)
+            db.add(learner)
+            await db.commit()
+            learner_id = learner.id
+            try:
+                old = await _legacy(db, admin, slug)
+                db.add(QuizAttempt(quiz_id=old["quiz"], user_id=learner_id, score=1, total=1, passed=True, answers=[]))
+                await db.commit()
+                # without --clear-progress the attempt still refuses the run
+                with pytest.raises(ImportRefused, match="1 quiz attempts"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                assert blob == {}
+                # a dry run changes nothing
+                await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True, dry_run=True,
+                                     log=lambda *_: None)
+                assert blob == {}
+                assert await db.scalar(select(func.count()).select_from(QuizAttempt)
+                                       .where(QuizAttempt.user_id == learner_id)) == 1
+                stats = await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
+                                             log=lambda *_: None)
+                assert stats["stats"].get("cleared quiz attempts") == 1
+                (_name, data), = blob.items()
+                saved = json.loads(data)["quiz_attempts"]
+                assert [(r["quiz_id"], r["user_id"]) for r in saved] == [(str(old["quiz"]), str(learner_id))]
+                assert await db.scalar(select(func.count()).select_from(QuizAttempt)
+                                       .where(QuizAttempt.user_id == learner_id)) == 0
+                assert await db.scalar(select(Quiz).where(Quiz.id == old["quiz"])) is None
+            finally:
+                await db.rollback()
+                await db.execute(delete(QuizAttempt).where(QuizAttempt.user_id == learner_id))
+                await db.execute(delete(User).where(User.id == learner_id))
+                await db.commit()
+                await _cleanup(db, admin)
+
+    run(go)
+
+
 def test_replace_refuses_when_a_lesson_has_a_video_track(blob):
     async def go():
         from app.database import AsyncSessionLocal
