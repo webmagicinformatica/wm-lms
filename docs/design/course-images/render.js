@@ -74,6 +74,22 @@ const COURSES = [
       colored(icon("argo"), "#EF7B4D"), colored(icon("containerd"), "#575757"), colored(icon("linux"), "#111827")],
     accent: "#60a5fa",
   },
+  {
+    slug: "prometheus-certified-associate-pca-exam-prep",
+    glow: "#e6522c", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#ff8a5c,#d9431f)", mark: colored(icon("prometheus"), "#fff") },
+    tiles: [colored(icon("grafana"), "#F46800"), colored(icon("docker"), "#2496ED"), colored(icon("kubernetes"), "#326CE5"),
+      colored(icon("opentelemetry"), "#425CC7"), g("server", "#E6522C"), colored(icon("linux"), "#111827")],
+    accent: "#fb923c",
+  },
+  {
+    slug: "lfcs-exam-prep",
+    glow: "#facc15", glow2: "#22c55e",
+    centre: { bg: "linear-gradient(145deg,#fde047,#eab308)", mark: colored(icon("linux"), "#111827") },
+    tiles: [colored(icon("ubuntu"), "#E95420"), colored(icon("rockylinux"), "#10B981"), colored(icon("gnubash"), "#4EAA25"),
+      colored(icon("podman"), "#892CA0"), g("server", "#EAB308"), g("shield", "#22C55E")],
+    accent: "#facc15",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover

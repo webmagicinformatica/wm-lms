@@ -651,6 +651,28 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
 - **First run (20 Dec):** renderer #42 queued Linux: Zero to Pro (37 English, 37 Hindi, and the Hindi job of the
   shared `core-security.01` next to its job in the DevSecOps folder); 37 lessons claimed; re-runs open no PR.
 
+### Product logos in lesson videos (P10-45, 23 Dec)
+
+Owner, 22 Dec: "use actual icons of the products … Don't draw product logo." The renderer
+(`wm-course-renderer`, PR #86) has a logo library and matches product names in scene plans automatically.
+Report: `docs/testing/p10-45-product-logos.md`.
+
+- **Library:** `assets/logos/<key>.svg` (430 files), `assets/logos/index.json` (key, name, aliases, source URL and
+  file, kind; `misses` lists products with no official file) and `assets/logos/LICENSES.md` (sources and terms).
+  Sources: AWS Architecture Icons, Azure Public Service Icons, Google Cloud icons, CNCF artwork, Simple Icons (CC0),
+  devicon (MIT). Files are copied unmodified. To add a product: add a line to `tools/logos/spec.py` pointing at an
+  official file, download the packages named in `spec.SOURCES`, run `python3 -I tools/logos/build.py <dir>`.
+  Never add a drawn, traced or AI-made file.
+- **Matching** (`src/logos.js`): aliases as whole words, case-insensitive, longest first; exact case for names that
+  are ordinary words; short names shared between clouds (`IAM`, `Cloud Run`, `AKS`) only in that cloud's lessons
+  (cloud from the course slug, else the title, else the narration). Logos go on title cards, bullets that start
+  with or bold a product, diagram boxes and compare headings; never on quiz, code or recap scenes.
+- **Writers:** `"icon": "<key>"` on a scene or the job, `[icon:<key>]` in an item, `"none"` to turn one off; an
+  unknown key fails `validate-jobs`. Guide: renderer `docs/script-guide.md` "Product logos"; wm-content's writing
+  guide points to it.
+- **Existing videos** are not re-rendered for logos on purpose; any video re-rendered after 23 Dec (P10-43 included)
+  gets them.
+
 ### Lesson, lab and course HTML is cleaned on save (P10-01, 19 Dec)
 
 Lesson bodies, lab instructions and course descriptions are shown as HTML, so every write is cleaned by
@@ -782,6 +804,12 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   `generator/inputs/mock-tests/<course-slug>.json`: live calls per section and exam, each finished part saved under
   `mock-tests/parts/` (a re-run never pays for it twice), checks, link checks, `mock-tests/<cert-slug>.json`. Copy
   it to `backend/app/scripts/data/mock_tests/` after an independent review and run `import_mock_tests`.
+- **Writing a course without the API** (CB7, 23 Dec; owner: "use Claude Code usage"): run the generator's free dry
+  run (`content <slug> --dry-run --batch`, and `mock --dry-run`) for the prompts in `courses/<slug>/_dry-run/`, write each
+  answer in a Claude Code session in the prompt's JSON or Markdown format to `courses/<slug>/_answers/` (git-ignored:
+  `lesson_<key>.json`, `quiz_NN.json`, `lab_NN-K.md`), then `python3 tools/ingest_answers.py <slug> [items] [--force]`
+  runs the same checks and save path as the content stage, with no API client (`--check-only` to check; `--mock` saves
+  the mock parts and, once all exist, assembles the pack and its report). First used for Prometheus PCA (wm-content #31).
 - **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.

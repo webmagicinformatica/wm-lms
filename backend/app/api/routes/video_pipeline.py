@@ -112,7 +112,7 @@ LOCKED_IN = "This lesson's pipeline video was attached more than 3 days ago, so 
 
 
 def _replaceable_own_blob(lesson: Lesson, row: VideoPipelineLesson | None, now: datetime) -> str | None:
-    """None when the lesson has no video. When its video is this lesson's
+    """None when the lesson has no video, or its YouTube video is being moved to Blob (P8-27). When its video is this lesson's
     pipeline Blob, its blob name, but only while the pipeline may still
     replace it (attached within 3 days, still claimed, or claimed for a
     re-render by `rerender_video_lessons`); 409 otherwise,
@@ -121,6 +121,8 @@ def _replaceable_own_blob(lesson: Lesson, row: VideoPipelineLesson | None, now: 
         return None
     own = _own_blob(lesson)
     if own is None:
+        if vp.youtube_move_claim(lesson, row, now):  # P8-27: its YouTube video stays until the Blob one is attached
+            return None
         raise _conflict(HAS_VIDEO)
     if not (vp.recently_attached_blob(row, now) or vp.live_claim(row, now) or vp.rerender_claim(row, now)):
         raise _conflict(LOCKED_IN)
@@ -246,6 +248,8 @@ async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncS
             # allowed at any age: the Blob copy was the stand-in until YouTube.
             own = _own_blob(lesson)
         else:
+            if vp.youtube_move_claim(lesson, row, now):  # P8-27: that claim is for a Blob video only
+                raise _conflict("This lesson is being moved from YouTube to a Blob video; attach the Blob upload.")
             own = _replaceable_own_blob(lesson, row, now)
         if row is None or row.status not in ("claimed", "blob"):
             raise _conflict(NOT_CLAIMED)

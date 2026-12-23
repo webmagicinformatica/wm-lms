@@ -2,6 +2,45 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Old courses off YouTube, P8-27, part 1)
+
+- Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons`: a lesson that plays a YouTube video can now
+  take a Blob video from the video pipeline (the YouTube video plays until the new one is attached), and can be put
+  back to its YouTube video. They print lesson ids and a fingerprint, never video links. First use: the old
+  AI for Beginners, Prompting for Professionals, AI Builder, AWS Foundation and Docker lessons, re-rendered from their
+  own source with WebMagic branding.
+
+## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
+
+- New course **Prometheus Certified Associate (PCA) Exam Prep**: 12 sections and 61 lessons covering the five exam
+  domains (observability concepts, Prometheus fundamentals, PromQL, instrumentation and exporters, alerting and
+  dashboarding) on Prometheus 3. It also has 12 section quizzes and 10 free hands-on labs on one Docker Compose
+  stack (Prometheus, node exporter, Grafana, a small instrumented app, blackbox exporter, Pushgateway, Alertmanager)
+  that run in a Codespace or on your own computer. It starts as Coming soon while its videos render.
+- New mock tests **Prometheus Certified Associate (PCA)**: two 60-question practice exams weighted like the real
+  exam (90 minutes, 75% to pass), each answer explained with links to the official docs.
+
+## 23 Dec 2026 (AWS Certified Security – Specialty mock tests, CB5-08)
+
+- **Mock tests for AWS Certified Security – Specialty (SCS-C03)**: two 65-question practice exams in 170 minutes,
+  split across the six exam domains by their official weights (detection, incident response, infrastructure
+  security, identity and access management, data protection, and security foundations and governance). Each has
+  scenario questions with one or more correct answers, explained answers and links to the AWS documentation.
+  Pass mark 75%, matching AWS's 750 of 1,000. They're included in Premium.
+- The pack creates the certification page "AWS Certified Security – Specialty" and links it to the course
+  `aws-certified-security-specialty-exam-prep`, which arrives as Coming soon.
+
+## 23 Dec 2026 (Real product logos in lesson videos, P10-45, renderer PR #86)
+
+- Lesson videos now show the **real logo** of the products they teach: on the lesson's title card, beside bullets
+  that name a product, on diagram boxes and on comparison headings. Every logo is an official file (AWS, Azure and
+  Google Cloud icon kits, CNCF project artwork, vendor marks), never drawn (owner, 22 Dec).
+- 430 products are covered, from Amazon S3, Cloud Run and Azure Key Vault to Kubernetes, Prometheus, Argo, Vault,
+  Terraform, GitHub Actions, Copilot, Docker, Linux distributions, n8n and Claude. Products without an official
+  file (OpenAI/ChatGPT, Entra ID, Kustomize and a few more) show no logo.
+- Existing lesson scripts need no edits: videos rendered from now on pick logos up automatically (about half of
+  today's lessons gain at least one).
+
 ## 22 Dec 2026 (Learning path page wording, REV-FDE-02, PR #257)
 
 - Learning path pages with several courses now say **"N learners in these courses"** instead of "N students

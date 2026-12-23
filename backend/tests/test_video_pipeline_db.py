@@ -1188,3 +1188,92 @@ def test_rerender_claim_replaces_own_old_video(pipe):
                 await _finish(db, admin)
 
     run(scenario)
+
+
+def test_youtube_move_claim_upload_attach_restore(pipe):
+    """P8-27: claim_youtube_lessons lets the pipeline replace a lesson's YouTube video with a Blob upload; the YouTube
+    video stays until the attach; restore_youtube_lessons puts it back and deletes the Blob files; other videos,
+    other lessons and dry runs are not touched."""
+
+    async def scenario():
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus, Lesson, VideoProvider
+        from app.models.course_studio import VideoPipelineLesson
+        from app.services import storage
+        from app.services import video_pipeline as vp
+
+        yt_url = "https://www.youtube.com/watch?v=bbbbbbbbbbb"
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                course, (ids,) = await _course(
+                    db, admin, CourseStatus.PUBLISHED,
+                    lessons=[[("On YouTube", LONG, yt_url), ("No video", LONG, None), ("Other link", LONG, "https://cdn.example.com/a.mp4")]],
+                )
+                yt, empty, other = ids
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    # Without a claim the YouTube lesson refuses an upload.
+                    r = await client.post(f"{BASE}/lessons/{yt}/upload", headers=tok)
+                    assert r.status_code == 409 and "already has a video" in r.json()["detail"], r.text
+
+                    # Dry run: nothing changes.
+                    res = dict(await vp.claim_youtube_lessons(db, [yt, empty, other, uuid.uuid4()], apply=False))
+                    assert res[yt].startswith("would claim")
+                    assert "isn't a YouTube link" in res[empty] and "isn't a YouTube link" in res[other]
+                    assert await db.get(VideoPipelineLesson, yt) is None
+
+                    res = dict(await vp.claim_youtube_lessons(db, [yt, empty], apply=True))
+                    assert res[yt] == "claimed for 7 days" and res[empty].startswith("skipped")
+                    row = await db.get(VideoPipelineLesson, yt)
+                    await db.refresh(row)
+                    assert row.status == "claimed" and row.youtube_id == "bbbbbbbbbbb"
+                    # Claiming again refreshes the same claim.
+                    assert dict(await vp.claim_youtube_lessons(db, [yt], apply=True))[yt] == "claimed for 7 days"
+
+                    # The claim is for a Blob video: a YouTube attach can't swap in another video.
+                    r = await client.post(f"{BASE}/lessons/{yt}/attach", headers=tok, json={"source": "youtube", "youtube_id": "ccccccccccc"})
+                    assert r.status_code == 409, r.text
+                    # Upload: the YouTube video stays on the lesson until the attach.
+                    r = await client.post(f"{BASE}/lessons/{yt}/upload", headers=tok)
+                    assert r.status_code == 200, r.text
+                    up = r.json()["upload_id"]
+                    lesson = await db.get(Lesson, yt)
+                    await db.refresh(lesson)
+                    assert lesson.video_url == yt_url
+                    r = await client.post(f"{BASE}/lessons/{yt}/attach", headers=tok, json={"source": "blob", "upload_id": up, "duration_seconds": 181})
+                    assert r.status_code == 200, r.text
+                    await db.refresh(lesson)
+                    assert lesson.video_provider == VideoProvider.S3 and up in lesson.video_url and lesson.duration_seconds == 181
+                    await db.refresh(row)
+                    assert row.status == "blob" and row.youtube_id == "bbbbbbbbbbb"
+                    # The other lesson's video was never touched.
+                    o = await db.get(Lesson, other)
+                    await db.refresh(o)
+                    assert o.video_url == "https://cdn.example.com/a.mp4"
+
+                    # Restore: dry run first, then the YouTube video is back and the Blob files are deleted.
+                    res = dict(await vp.restore_youtube_lessons(db, [yt, empty], apply=False))
+                    assert res[yt].startswith("would put") and res[empty].startswith("skipped")
+                    await db.refresh(lesson)
+                    assert lesson.video_provider == VideoProvider.S3
+                    res = dict(await vp.restore_youtube_lessons(db, [yt], apply=True))
+                    assert res[yt] == "YouTube video back"
+                    await db.refresh(lesson)
+                    assert lesson.video_url == yt_url and lesson.video_provider == VideoProvider.YOUTUBE
+                    assert storage.pipeline_blob_names(yt, uuid.UUID(up))[0] in pipe.deleted
+                    await db.refresh(row)
+                    assert row.status == "released"
+                    # A released row can be claimed again for a second try.
+                    assert dict(await vp.claim_youtube_lessons(db, [yt], apply=True))[yt] == "claimed for 7 days"
+                    # If someone changes the video meanwhile, restore never overwrites it.
+                    lesson.video_url = "https://www.youtube.com/watch?v=ddddddddddd"
+                    await db.commit()
+                    res = dict(await vp.restore_youtube_lessons(db, [yt], apply=True))
+                    assert "changed since the move" in res[yt]
+                    await db.refresh(lesson)
+                    assert lesson.video_url.endswith("ddddddddddd")
+            finally:
+                await _finish(db, admin)
+
+    run(scenario)
