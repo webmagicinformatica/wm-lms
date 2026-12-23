@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 56** · 23 Dec 2026
+**Version 57** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,42 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (`aws-certified-solutions-architect-associate`) · improved before building (v57)
+
+Owner (23 Dec, wave 5): build row 22 of `docs/curriculum-resume.md` end to end ("existing, content replaced"), refresh
+the existing SAA-C03 mock pack, render by hand and publish once every lesson has its video; written in this session,
+no API key (decision of 22 Dec). Tracker: "Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam
+Prep" (CB21-xx). Brief `docs/briefs/cb21.md`. Models: CB5 (v41) and CB17 (v51).
+
+- **What is live:** the course exists as **Coming soon** at ₹3,000 with 35 sections and 191 old lessons (two old
+  outlines stacked, no labs, 10 quizzes) and **507 enrolments**. Before any replace, the learner records (progress,
+  purchases) are counted with the new read-only `course_learner_records` script (#302) and reported to the parent;
+  nothing old is removed without the parent's OK. **Counts (23 Dec): 507 enrolments, all manual; 0 orders; 1 learner with progress on 6 lessons. Owner decision: "Replace, keep their access"**: the new course replaces the old lessons through the Import's `replace` + `clear_progress` (Blob backup first); every enrolment stays, so the 507 learners get the new course at no charge. The mock pack `aws-solutions-architect-associate` (P0-09) has 3 × 65
+  questions by domain weight.
+- **Exam research (23 Dec):** the official guide (version 1.1, 29 Oct 2026) and the certification page were read and
+  transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: still SAA-C03 (no SAA-C04 announced); 65
+  questions (50 scored), 130 minutes, pass 720 of 1,000, US$150; Design Secure Architectures 30%, Resilient 26%,
+  High-Performing 24%, Cost-Optimized 20%. 1.1 removed Amazon Elastic Transcoder from scope; the guide uses current
+  names (Amazon Quick, Amazon SageMaker AI, AWS Health Dashboard).
+- **Improved:**
+  - **One clean course instead of two stacked old outlines,** following the guide's four domains: start here; secure
+    access; Amazon VPC; protecting applications and data; EC2, Auto Scaling and ELB; serverless and containers;
+    decoupling; storage; databases; DNS and content delivery; HA, DR and operations; data and analytics; migration and
+    hybrid; cost; final review. Every lesson is tagged with its domains.
+  - **77 lessons:** 15 reused (`core-exam.01/.02/.04/.06/.07/.08`, `aws-iam.01/.02/.03/.06`, `aws-net.01`,
+    `aws-security.03/.04`, `aws-ai.01/.02`), **34 new shared AWS fundamentals lessons** (`aws-core.01-.02`,
+    `aws-net.02-.09`, `aws-compute.01-.05`, `aws-storage.01-.06`, `aws-db.01-.04`, `aws-int.01-.04`, `aws-ops.03-.04`,
+    `aws-security.05-.06`, `aws-cost.01`) written course-neutral for CB22 (SOA-C03) and CB23 (DVA-C03), registered in
+    wm-content `generator/inputs/aws-associate-shared.md` (wm-content #39), and 28 course-only decision and review
+    lessons. Large course: **₹149** by the owner's size band.
+  - **13 labs that cost cents** in the learner's own account (us-east-1, console and CloudShell), each with a cost
+    note and clean-up: account and budget, an assumed role, a two-tier VPC with an S3 endpoint, KMS and Secrets
+    Manager, an Auto Scaling group behind an ALB, a Lambda HTTP API, SNS-to-SQS fan-out with a DLQ, S3 versioning and
+    lifecycle, DynamoDB with a GSI and TTL, CloudFront with OAC, CloudFormation with a CloudWatch alarm, Athena and
+    Parquet, cost allocation tags. No NAT gateways, Direct Connect, Shield Advanced or database instances (cost).
+  - **Mock pack refreshed in place** (no duplicate): every question checked against guide 1.1 and current names
+    (Amazon Data Firehose, Amazon Quick, discontinued Snow devices), reviewed independently, re-imported with
+    `import_mock_tests`, course linked to the certification.
 ### Course build: Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep (`azure-ai-apps-and-agents-developer-ai-103-exam-prep`) · improved before building (v56)
 
 Owner (23 Dec, wave 5: "Work on new course 5 more"): build CB19 end to end in its own session, written in-session (no
@@ -1826,6 +1862,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **P8-27 changes (owner, v49):** (1) no video may say or show "dabeer.ai" in any form or "subscribe" (narration, screen, captions, chapters); (2) every re-rendered lesson is narrated with Kokoro `am_fenrir`, never the owner's voice clone, and the clone's recordings are never uploaded or published; (3) old lab screen recordings come off the site when their course switches (old links kept to put back) and are recorded again later with WebMagic branding. |
 | 23 Dec | **Free previews and paid AI courses (owner, v53):** (1) **free previews for all courses**: lesson 1 and lab 1 of every Published and Coming-soon course, set automatically by the importer and `set_course_price_and_publish` for new courses; previews of a Coming-soon course stay closed until it is published; (2) **wm-content stays public** (both repos public since 23 Dec, so GitHub Actions is free; Y-41 closed); (3) **AI for Beginners, Prompting for Professionals and AI Builder stay paid**: every "free" wording about these courses is removed; prices and videos unchanged. |
 | 23 Dec | **No "free" on any paid course (owner, later on 23 Dec, v53):** the "free" wording clean-up covers every paid course, not only the three AI courses (Docker: Zero to Pro, AWS Foundation, the Kubernetes, CLF-C02, AZ-900 and Terraform prep courses and any other): `remove_free_wording --all --site`. "Free" about other things (a free Azure or GitHub account, the free readiness check) stays. |
+| 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
 
 ## 4. How we work
 
