@@ -315,6 +315,76 @@ and two DevSecOps lessons. Content lives in `wm-content`; this repo gets docs, t
 | CB35-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb35-cks.md`; CHANGELOG | Quality | Claude |
 | CB35-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
+## Course build: CKAD: Certified Kubernetes Application Developer Exam Prep (owner, 23 Dec)
+
+`ckad-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb34.md`; plan
+BLUEPRINT "Course build: CKAD"). Written in the session, no API key. Shares Kubernetes lessons with CB31-CB35 through
+wm-content `generator/inputs/k8s-shared.md`: writes `k8s-dev.01-.18`, reuses CB31's `k8s-core.*` and CB35's
+`k8s-security.*`. Content lives in `wm-content`; this repo gets docs, the tracker and the CKAD mock pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB34-00 | done | Decisions (owner, 22-23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; shared `k8s-*` lessons via the registry; refresh the CKAD mock pack in place; existing learners "Replace; tiny progress is fine"; render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
+| CB34-01 | done | Learner records (`course_learner_records`, run 51433556903): Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, 0 orders, 0 progress or other records; sent to the parent. Nothing to replace: the import fills the shell. (`kubernetes-essentials-cka-ckad`: 35 lessons, 1 ₹0 free enrolment, 0 progress; its retirement is CB33's) | Planning | Claude |
+| CB34-02 | done | Exam research 23 Dec: CNCF CKAD curriculum v1.37 (cncf/curriculum), domains 20/20/15/25/20%; LF page and docs: 15-20 tasks, 2 h, pass 66%, US$445 with a retake and 2 Killer.sh sessions, Kubernetes v1.37, allowed docs kubernetes.io/docs, /blog, helm.sh/docs. Current state: native sidecars GA, EndpointSlices (Endpoints deprecated), Helm 4, Ingress NGINX retired March 2026. Transcribed to wm-content `generator/inputs/exam-guides/ckad-exam-prep.md` | Planning | Claude |
+| CB34-03 | done | Plan: 15 sections, 66 lessons (18 new shared `k8s-dev.*`, 3 course-only, 30 `k8s-core.*` from CB31, 7 `k8s-security.*` from CB35, 8 reused library lessons), 15 labs on a local kind cluster, 15 quizzes; registry rows (wm-content #71, #74); outline `generator/inputs/outlines/ckad-exam-prep.py` | Planning | Claude |
+| CB34-04 | done | Write the 21 lessons (`lesson.md`, `video.json`), 15 lab guides and 15 quizzes in the session, saved through `tools/ingest_answers.py`: wm-content #75 (draft until CB31/CB35 lessons are on main) | Content | Claude |
+| CB34-05 | done | Validate (0 errors), `check` (0 problems), unit tests OK; two independent reviews split by sections: sections 1-8 (17 findings: 16 fixed, Helm 3 support date confirmed correct) and sections 9-15 (20 findings: 3 errors fixed (envFrom key skipping, `pods` quota and completed Pods, no-endpoints Service gives Connection refused), all minor fixed; the NetworkPolicy lab now uses kind's own plugin, kindnet, which enforces policies, instead of a second Calico cluster): wm-content #75 | Quality | Claude |
+| CB34-06 | todo | Import: dry run on the PR, merge once CB31's `k8s-core.*` and CB35's `k8s-security.*` lessons are on main (Coming soon) | Content | Claude |
+| CB34-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB34-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB34-09 | in_progress | Mock pack CKAD (`kubernetes-ckad`, 2 × 40, 8/8/6/10/8 per exam by domain weight) checked against curriculum v1.37 and refreshed in place: 4 questions replaced (Podman OCI archive, CronJob `timeZone`, Helm chart from an OCI registry, Gateway API HTTPRoute), the endpoints question moved to EndpointSlices, the right answer no longer the clearly longest option (24 → 0), exam facts (15-20 tasks, retake and two simulator sessions); validator: valid. Independent accuracy review (80 questions): 2 key fixes (EndpointSlice readiness question reworded, `get hpa` distractor replaced), 3 explanation errors fixed (port-forward targetPort, `logs deployment web`, no `create limitrange`), 9 minor (two giveaways, references, neutral class and chart names); validator valid. Then `import_mock_tests` and linked to the course | Content | Claude |
+| CB34-10 | in_progress | Course cover (house style, `docs/design/course-images/render.js`: Kubernetes centre; Helm, Docker, Podman, Bash, key and shield tiles) rendered to `course_images/ckad-exam-prep.jpg`; `set_course_images` after the import | Content | Claude |
+| CB34-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb34-ckad.md`; CHANGELOG | Quality | Claude |
+| CB34-12 | todo | Price ₹149 (66 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
+## Course build: CKA: Certified Kubernetes Administrator Exam Prep (owner, 23 Dec)
+
+`cka-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb33.md`).
+Written in the session, no API key. Reuses CB31's shared `k8s-core.*` lessons and adds the shared admin module
+`k8s-admin.*` (registry wm-content `generator/inputs/k8s-shared.md`). Content lives in `wm-content`; this repo gets
+docs, the tracker, the CKA mock-test pack and the short course's retirement.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB33-00 | done | Decisions (owner, 22-23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared Kubernetes lessons; existing learners "Same rule for all"; rebuild this course and retire the short `kubernetes-essentials-cka-ckad`; refresh the CKA mock pack in place; render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
+| CB33-01 | done | Learner records (`course_learner_records`, run 51433797697): `cka-exam-prep` Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, orders or records (nothing to replace). Short course `kubernetes-essentials-cka-ckad`: Coming soon, ₹0, 10 sections, 35 lessons (no videos, none shared), 9 quizzes, 0 labs, 1 active FREE enrolment from one ₹0 FREE order, 0 progress or other records. Counts sent to the parent | Planning | Claude |
+| CB33-02 | done | Exam research 23 Dec: CKA curriculum v1.37 (github.com/cncf/curriculum) and the Linux Foundation page: Kubernetes v1.37; 5 domains Cluster Architecture, Installation and Configuration 25%, Workloads and Scheduling 15%, Services and Networking 20%, Storage 10%, Troubleshooting 30%; online proctored, performance-based tasks on the command line, 2 hours, pass 66%, US$445 with one retake and two simulator sessions, valid 2 years. Current state taught: Gateway API (Ingress NGINX retired March 2026), kube-proxy IPVS deprecated (v1.37), cgroup v2 required by default (v1.35), static Pods can't reference Secrets/ConfigMaps (v1.37), HPA scale to zero beta, `metrics.k8s.io` v1 | Planning | Claude |
+| CB33-03 | done | Plan (BLUEPRINT): sections, lessons (reused `k8s-core.*`, new shared `k8s-admin.*`, course-only), labs, quizzes; outline script; shared keys registered in `k8s-shared.md` with CB31/CB34/CB35. BLUEPRINT v70: 14 sections, ~75 lessons (25 `k8s-admin.*` + 4 course-only written here, ~46 reused), 15 local labs, 14 quizzes; registry wm-content #72 | Planning | Claude |
+| CB33-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py`. 23 Dec: 29 lessons and 15 lab guides written and checked; quizzes wait for the full outline (reused lessons from CB31/CB34/CB35 not on main yet). Found: Kubernetes v1.36+ needs containerd 2 (Ubuntu apt has 1.7), k8s-admin.02 and the labs install the official binaries | Content | Claude |
+| CB33-05 | todo | Validate (0 errors), `check` (0 problems), unit tests; two independent reviews split by sections, every finding fixed | Quality | Claude |
+| CB33-06 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB33-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB33-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB33-09 | in_progress | Mock pack CKA refreshed in place (`kubernetes-cka.json`: 120 min, v1.37 topics, certification facts, `link_courses`); independent accuracy review; `import_mock_tests`. Refreshed: 120 min, certification facts, `link_courses`, a PSA question, no Ingress NGINX/Bitnami; independent review (0 wrong answers) and its fixes applied: EndpointSlices, explanations, option lengths balanced. Import after merge | Content | Claude |
+| CB33-10 | in_progress | Retire `kubernetes-essentials-cka-ckad` into `cka-exam-prep` (`retire_course`); the `RETIRED_COURSES` redirect PR goes to the parent. Redirect PR #361 sent to the parent; `retire_course` runs after the import | Catalog | Claude |
+| CB33-11 | in_progress | Course cover in the house style (`docs/design/course-images/render.js`, Kubernetes, Helm, etcd, containerd tiles) and `set_course_images cka-exam-prep`. Cover rendered (`course_images/cka-exam-prep.jpg`: Kubernetes, Helm, containerd, etcd, Linux, Ubuntu); `set_course_images` before publishing | Content | Claude |
+| CB33-12 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb33-cka.md`; CHANGELOG | Quality | Claude |
+| CB33-13 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
+## Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep (owner, 23 Dec)
+
+`kcna-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb32.md`).
+Written in the session, no API key. Reuses the wave-7 shared Kubernetes library (`k8s-core.*` CB31, `k8s-dev.*` CB34,
+`k8s-security.*` CB35; registry wm-content `generator/inputs/k8s-shared.md`) and writes `cloudnative.01–.15` and
+`core-containers.07`. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB32-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared Kubernetes lessons; mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video; existing learners "Replace; tiny progress is fine" | Decision | You |
+| CB32-01 | done | Learner records (`course_learner_records`, run 51433561015): Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, 0 orders, 0 progress or other learner records; sent to the parent. Nothing to replace, so the import simply fills the shell | Planning | Claude |
+| CB32-02 | done | Exam research: KCNA curriculum (cncf/curriculum `KCNA_Curriculum.pdf`, LF exam page and "KCNA program changes", read 23 Dec 2026): updated on or after 24 Nov 2025 to 4 domains, Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12% (observability moved under Architecture); online proctored multiple choice, 90 min, US$250 with one retake, valid 2 years; transcribe to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB32-03 | done | Plan (BLUEPRINT v69): 14 sections, ~74 lessons (20 written here: `cloudnative.01–.15`, `core-containers.07`, 4 course-only; ~54 reused), 8 kind labs, 14 quizzes; shared keys registered (wm-content #70); outline script `generator/inputs/outlines/kcna-exam-prep.py` | Planning | Claude |
+| CB32-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session | Content | Claude |
+| CB32-05 | todo | Validate (0 errors), `check`, unit tests; two independent reviews (split by sections), every finding fixed | Quality | Claude |
+| CB32-06 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB32-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video (reused lessons wait on CB31/CB34/CB35) | Content | Claude |
+| CB32-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB32-09 | in_progress | Mock-test pack KCNA (none exists): 2 × 60 by domain weight (26/17/10/7), written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
+| CB32-10 | in_progress | Course cover (house style, `docs/design/course-images/render.js`, tool icons) and `set_course_images` | Content | Claude |
+| CB32-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb32-kcna.md`; CHANGELOG | Quality | Claude |
+| CB32-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep (owner, 23 Dec)
 
 `aws-devops-engineer-professional-exam-prep` (existing Coming-soon shell, no lessons), wave 6, its own session (brief

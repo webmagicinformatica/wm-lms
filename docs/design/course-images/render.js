@@ -29,6 +29,22 @@ const g = (name, color) => glyph[name].replace("<svg ", `<svg style="color:${col
 
 const COURSES = [
   {
+    slug: "cka-exam-prep",
+    glow: "#326ce5", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("containerd"), "#575757"), g("database", "#419EDA"),
+      colored(icon("linux"), "#111827"), colored(icon("ubuntu"), "#E95420"), g("shield", "#16A34A")],
+    accent: "#fbbf24",
+  },
+  {
+    slug: "kcna-exam-prep",
+    glow: "#326ce5", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#6aa0ff,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("argo"), "#EF7B4D"), colored(icon("prometheus"), "#E6522C"),
+      colored(icon("opentelemetry"), "#425CC7"), colored(icon("containerd"), "#575757"), colored(icon("podman"), "#892CA0")],
+    accent: "#22d3ee",
+  },
+  {
     slug: "aws-cloud-practitioner-clf-c02-prep",
     glow: "#ff9900", glow2: "#3b82f6",
     centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: colored(icon("amazonwebservices"), "#fff") },
@@ -73,6 +89,14 @@ const COURSES = [
     tiles: [colored(icon("helm"), "#0F1689"), colored(icon("docker"), "#2496ED"), colored(icon("prometheus"), "#E6522C"),
       colored(icon("argo"), "#EF7B4D"), colored(icon("containerd"), "#575757"), colored(icon("linux"), "#111827")],
     accent: "#60a5fa",
+  },
+  {
+    slug: "ckad-exam-prep",
+    glow: "#326ce5", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#6d9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("docker"), "#2496ED"), colored(icon("podman"), "#892CA0"),
+      colored(icon("gnubash"), "#4EAA25"), g("shield", "#16A34A"), g("key", "#D97706")],
+    accent: "#818cf8",
   },
   {
     slug: "prometheus-certified-associate-pca-exam-prep",
