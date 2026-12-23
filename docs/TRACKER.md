@@ -408,6 +408,29 @@ API key. Content lives in `wm-content`; this repo gets docs, the tracker and the
 | CB23-10 | in_progress | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, mock pack and certification: no horizontal scroll, 0 console errors); report `testing/cb23-aws-dva.md`; CHANGELOG; the published page is checked after CB23-11 | Quality | Claude |
 | CB23-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
+## Course build: Agentic DevOps Engineer Expert (AZ-401) Exam Prep (owner, 23 Dec; was AZ-400)
+
+`designing-and-implementing-microsoft-devops-solutions`, row 32 of `curriculum-resume.md` ("existing, content
+replaced"), wave 6, its own session (brief `briefs/cb28.md`). Written in the session, no API key. Shares GitHub, CI/CD
+and DevSecOps lessons; Azure shared lessons are registered in wm-content `generator/inputs/azure-shared.md` with
+CB26/CB27/CB30. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB28-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons; refresh or build the mock pack; render by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB28-01 | done | Learner records (`course_learner_records`, run 51351718934): Coming soon, ₹8,000, 12 sections, 109 old lessons (no videos, none shared), 9 quizzes, 0 labs; 106 enrolments (105 MANUAL/ACTIVE, 1 FREE/ACTIVE); orders 1 PAID/FREE ₹0 and 1 CANCELLED/RAZORPAY (no money taken); progress, bookmarks, notes, ratings, posts, quiz attempts, labs all 0. Counts sent to the parent. Under "Same rule for all": replace, all 106 keep access | Quality | Claude |
+| CB28-02 | done | Exam research 23 Dec: AZ-401 study guide (updated 30 Nov 2026; 15–20/10–15/35–40/15–20/15–20%, pass 700; exam and certification still "(beta)", English only, no Practice Assessment, AZ-401 the only listed exam); AZ-400 guide (27 Jul 2026) for the change lesson; **AZ-400 retires 1 Feb 2027**. Both transcribed to wm-content `generator/inputs/exam-guides/`; research notes with sources (Agentic Workflows GA Oct 2026, Azure SRE Agent GA Mar 2026, remote Azure DevOps MCP server GA Aug 2026, Copilot coding agent renamed Copilot cloud agent, Observability Agent core GA with issues in preview) in `generator/inputs/research/` | Planning | Claude |
+| CB28-03 | done | **Decision (owner, 23 Dec, via the parent): "Switch to AZ-401" (option A).** Same slug (enrolments and SEO stay), retitled "Agentic DevOps Engineer Expert (AZ-401) Exam Prep"; one short lesson says AZ-400 closes on 1 Feb 2027; an AZ-401 mock pack; AZ-401 is still **beta** on Microsoft Learn (23 Dec: cert and exam titled "(beta)", English only, no Practice Assessment, AZ-401 the only listed exam), said plainly on the course page. Replace OK: no money taken, no progress; all 106 keep access | Decision | You |
+| CB28-04 | in_progress | Shared lessons: `az-devops.01–.30` registered in wm-content `generator/inputs/azure-shared.md` (wm-content #50, stacked on CB30's #48 and next to CB26's #52); reuses CB30 `az-core.30/.33` and CB26 `az-admin.18/.27/.29/.43` once they are on main (the outline adds them on re-run) | Planning | Claude |
+| CB28-05 | done | Plan (BLUEPRINT v66): 16 sections, 100 lessons once the sibling lessons are on main (94 today): 30 new shared `az-devops.*`, 31 course-only, 33 reused library lessons (GitHub Actions, GHAS, Copilot, Git, CI/CD, DevSecOps, exam skills) + 6 sibling Azure lessons; 15 labs; 16 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb28-az-400`). ₹149 band | Planning | Claude |
+| CB28-06 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` | Content | Claude |
+| CB28-07 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB28-08 | todo | Import (dry run on the PR, then merge) as Coming soon; then a manual `replace` import (backup first, dry run, then apply); enrolments still 106 afterwards | Content | Claude |
+| CB28-09 | todo | Renderer sync (English only, `course_title: ""`), renderer PR merged, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand under the queue rule until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
+| CB28-10 | todo | Mock-test pack: two practice exams by domain weight, written in-session, independent accuracy review, certification facts, course linked, `import_mock_tests` for AZ-401 (no AZ-400 or AZ-401 pack exists in `backend/app/scripts/data/mock_tests/`) | Content | Claude |
+| CB28-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb28-azure-az-400.md` (file name kept from the brief); CHANGELOG | Quality | Claude |
+| CB28-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Azure Solutions Architect Expert (AZ-305) Exam Prep (owner, 23 Dec)
 
 `microsoft-azure-architect-design`, wave 6, its own session (brief `docs/briefs/cb27.md`; plan BLUEPRINT v64).
