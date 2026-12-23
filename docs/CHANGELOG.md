@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Certified Argo Project Associate (CAPA) Exam Prep, CB9, wm-content #25)
+
+- New course **Certified Argo Project Associate (CAPA) Exam Prep**, live at ₹149: 11 sections and 54 video lessons
+  on the four exam domains (Argo Workflows, Argo CD, Argo Rollouts and Argo Events), with 11 section quizzes
+  (110 questions) and 17 free hands-on labs on a local kind cluster or a GitHub Codespace. Its first lesson and first
+  lab are free previews.
+- New certification page **Certified Argo Project Associate (CAPA)**, with two 60-question practice exams weighted
+  like the real exam (90 minutes), each answer explained with links to the official docs. They're included in Premium.
+
 ## 23 Dec 2026 (Linux Foundation Certified System Administrator (LFCS) Exam Prep, CB4, wm-content #27)
 
 - New course **Linux Foundation Certified System Administrator (LFCS) Exam Prep**, ₹149 or with Premium: 12 sections
