@@ -427,6 +427,46 @@ def test_clear_progress_backs_up_then_deletes_quiz_attempts(blob):
     run(go)
 
 
+def test_replace_ignores_bare_video_claims_but_not_uploads(blob):
+    async def go():
+        import uuid as _uuid
+
+        from sqlalchemy import delete, func, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import Lesson
+        from app.models.course_studio import VideoPipelineLesson
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            try:
+                old = await _legacy(db, admin, slug)
+                # claim_video_lessons claimed the old lessons; one has an upload in progress
+                db.add(VideoPipelineLesson(lesson_id=old["lessons"][0], status="claimed"))
+                db.add(VideoPipelineLesson(lesson_id=old["lessons"][1], status="claimed", upload_id=_uuid.uuid4()))
+                await db.commit()
+                with pytest.raises(ImportRefused, match="1 video pipeline rows"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                await db.execute(delete(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == old["lessons"][1]))
+                await db.execute(delete(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == old["lessons"][0]))
+                db.add(VideoPipelineLesson(lesson_id=old["lessons"][0], status="released"))
+                db.add(VideoPipelineLesson(lesson_id=old["lessons"][1], status="claimed"))
+                await db.commit()
+                await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["lessons"][0])) is None
+                assert await db.scalar(select(func.count()).select_from(VideoPipelineLesson)
+                                       .where(VideoPipelineLesson.lesson_id.in_(old["lessons"][:2]))) == 0
+            finally:
+                await db.rollback()
+                await db.execute(delete(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id.in_(old["lessons"])))
+                await db.commit()
+                await _cleanup(db, admin)
+
+    run(go)
+
+
 def test_replace_refuses_when_a_lesson_has_a_video_track(blob):
     async def go():
         from app.database import AsyncSessionLocal
