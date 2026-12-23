@@ -16,6 +16,10 @@ cd <work> && node render.js ai0.1 --stills 3,20 && node render.js ai0.1 --parall
 - `brand/brand.js`: loaded after the source's `assets/logo.js`; the dabeer.ai logo becomes the WebMagic lockup and the
   Instagram/YouTube handles become the site address.
 - `prep.py`: copies the engine and one lesson into the work tree, patches the engine (dropped lines take no time,
-  captions also as `.vtt`), applies the spec: `drop`, `cut` (word ranges, cut at Whisper word times with 25 ms
-  fades), `text`, `revoice` (Kokoro lessons only), `hide`, `replace`, `css`.
-- Owner's voice lessons (AI for Beginners, Prompting): cut only, never re-voiced.
+  captions also as `.vtt`), applies the spec (`drop`, `text`, `hide`, `replace`, `css`) and narrates with Kokoro
+  `am_fenrir` through the renderer's own `src/voice.py` (needs a Python 3.12 venv with the renderer's
+  `requirements.txt` and `espeak-ng`; paths in `TTS_PY` and `RENDERER_VOICE`).
+- `pronounce.json`: the source's respellings (Kokoro skips "imagine").
+- Never the owner's voice (owner, 23 Dec): lessons recorded in his voice clone are narrated again in full, and those
+  recordings are never copied out of the source checkout, uploaded or published.
+- Before upload, check: no "dabeer" or "subscribe" in `script.json`, the `.vtt` or the lesson's HTML.
