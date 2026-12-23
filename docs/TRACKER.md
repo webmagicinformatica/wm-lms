@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 207 | 8 | 14 | 24 |
+| 208 | 7 | 14 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -59,6 +59,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| RZ-04 | 3 payments on 19 Dec were taken by Razorpay but the orders never became paid on the site (unrelated to the timeouts). Say whether Claude should find out why and enrol those buyers, or whether you'll refund them | Razorpay dashboard, 19 Dec |
 | Y-40 | **Decide on the FDE learning path review** (`docs/reviews/2026-12-22-fde-learning-path.md` §7, D1–D6): build the empty "Working With Customers" Playbook course; reorder the path and add Git or Linux; integrations and SQL content; the `/pricing` page still shows the old Standard plan (₹800/month); may Claude fill the path's outcomes, FAQs and certification link and remove "free" from 4 paid courses; show "₹497 separately vs Premium" on the path | Reply in chat |
 | Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
 | Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
@@ -213,7 +214,8 @@ Plan: BLUEPRINT v47.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | RZ-01 | done (#301) | Cause and fix: shorter timeouts, idle connections replaced, `create_order` retried on timeouts/connection errors only with a receipt lookup (no second order), off the event loop; 503 "Payment service is slow, please try again." shown by the course, Premium and mock-test checkout buttons | Full stack | Claude |
-| RZ-02 | in_progress | Read-only `payment_reconcile_check` admin script; run it on the live site and report counts (nobody's enrolment changed without the owner) | Ops | Claude |
+| RZ-02 | done (#301, run 51330055647) | Read-only `payment_reconcile_check` admin script, run on the live site (30 days): 21 captured payments, 18 matched, 0 paid orders without enrolment, 0 left by the timeouts; **3 payments on 19 Dec captured at Razorpay with the site order not PAID** (not from the timeouts) | Ops | Claude |
+| RZ-04 | blocked | Decide how to handle the 3 payments of 19 Dec that Razorpay captured but the site never marked paid (find why verify and webhook missed them; then enrol, or refund). Nothing changed until the owner says | Payments | You |
 | RZ-03 | done (#301) | Unit tests (mocked timeouts), typecheck, lint, report, review, docs (HANDOFF, guides, admin-scripts, CHANGELOG) | QA + Docs | Claude |
 
 ## Free previews and "free" wording (owner, 23 Dec)
