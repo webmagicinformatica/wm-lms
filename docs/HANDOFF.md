@@ -686,6 +686,24 @@ importers and scripts are all covered because the model does it; a bulk `update(
 so don't write these columns that way. Rows saved before 19 Dec, and after any database restore (a restore
 skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain-text views use `stripHtml` in `frontend/src/lib/seo.tsx`, which decodes `&amp;` and friends.
 
+### Free previews (FP-01, 23 Dec)
+
+- Owner rule: **lesson 1 and lab 1 of every course are free previews** (`Lesson.is_preview`, `Lab.is_preview`).
+  One implementation: `backend/app/services/free_previews.py` (`first_items`, `ensure_free_previews`,
+  `ensure_free_previews_for`). Lesson 1 = sections by `order`, then `SectionLesson.order`; lab 1 = the attachment's
+  section position, then `CourseLabAttachment.order`, labs without a section last. Flags are only switched on.
+- Called by: `import_course_outline.import_outline` after every import (so the content library API and wm-content
+  merges set it; the stat is "free previews set"), `set_course_price_and_publish` for every listed course, and the
+  `set_free_previews` admin script (all Published and Coming-soon courses, or named slugs).
+- Access (`core/access.py`): the preview carve-out in `authorize_lesson_access` / `authorize_lab_access` applies only
+  when a **Published** course links the lesson or lab, so Coming-soon previews stay closed even by id (the catalog
+  detail already hid them). Quizzes' preview flag is unchanged.
+- The flag is on the shared row: a shared lesson that is lesson 1 somewhere is a preview in every course using it.
+- Paid-course wording: `remove_free_wording` (dry run; `--site` for the welcome and launch emails and the
+  new-course push) removes claims that a course is free. The email footer, the push default, the push opt-in,
+  the Notify-me box, the mock-test "Courses that prepare you" cards, the PWA manifest and the LinkedIn share text no
+  longer call courses free.
+
 ### Content library import (P10-11, 19 Dec)
 
 The private repo `webmagicinformatica/wm-content` loads courses into the site through an API, so course content

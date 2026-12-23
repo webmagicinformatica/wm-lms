@@ -63,6 +63,7 @@ from sqlalchemy import delete, func, inspect, select, text, update
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
+from app.services.free_previews import ensure_free_previews_for
 from app.models.achievement import Achievement
 from app.models.community import CommunityPost
 from app.models.course import (
@@ -1043,6 +1044,12 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             stats["sections not in the bundle (left in place)"] += 1
             log(f"note: section {title!r} is not in the bundle; left in place (use --replace to remove it)")
 
+        await db.flush()
+        # Owner, 23 Dec (BLUEPRINT v53): lesson 1 and lab 1 of every course are free previews.
+        previews = await ensure_free_previews_for(db, course.id)
+        for change in previews.changes:
+            log(f"free preview: {change}")
+        stats["free previews set"] += len(previews.changes)
         await db.flush()
         status_name = course.status.value
         if dry_run:

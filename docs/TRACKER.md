@@ -58,7 +58,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-41 | **GitHub Actions stopped on the private repos (23 Dec, ~02:05 UTC)**: jobs show "The job was not started because recent account payments have failed or your spending limit needs to be increased". Fix the payment method or raise the Actions spending limit in github.com → organization **webmagicinformatica** → Settings → Billing and plans. Until then no course can import, claim videos, deploy or publish (CB6, CB8 and the other course builds wait on it) | GitHub billing |
 | Y-40 | **Decide on the FDE learning path review** (`docs/reviews/2026-12-22-fde-learning-path.md` §7, D1–D6): build the empty "Working With Customers" Playbook course; reorder the path and add Git or Linux; integrations and SQL content; the `/pricing` page still shows the old Standard plan (₹800/month); may Claude fill the path's outcomes, FAQs and certification link and remove "free" from 4 paid courses; show "₹497 separately vs Premium" on the path | Reply in chat |
 | Y-39 | **Give the Search Console robot read access** (SEO-06): search.google.com/search-console → property **webmagicinformatica.com** (Domain) → Settings → Users and permissions → Add user → `wmi-search-console@webmagic-prod.iam.gserviceaccount.com`, permission **Restricted** → Add. The key and API are already set up (checked 22 Dec); then tell Claude | Search Console |
 | Y-38 | **Optional: rename Azure Foundation for search?** (SEO-05) The course name and H1 stay "Azure Foundation"; its search title now says "Azure Course with Hands-On Labs". Options: (a) keep the name (default), (b) rename the course, e.g. "Azure Course: Hands-On Microsoft Azure" (changes the H1, certificates and emails from then on) | Tell Claude |
@@ -205,6 +204,18 @@ Plan: BLUEPRINT v47.
 | MT-01 | done (#255) | Backend: `sold_separately` per pack (migration, prices to ₹199), sale rule in `order_pack`, `sales_open` on pack reads, admin read/update, 402 wording, importer default | Backend | Claude |
 | MT-02 | done (#255) | Pack page "Buy just this mock test · ₹199" under Get Premium; course/lesson card secondary link; admin price field + "Sell on its own" | Frontend | Claude |
 | MT-03 | done (#255) | Tests, screenshots, report `testing/mt-pack-purchase.md`, review, docs (mock-tests.md, guides, CHANGELOG) | Docs + QA | Claude |
+
+## Free previews and "free" wording (owner, 23 Dec)
+
+Owner decisions from the parent chat (23 Dec). Plan: BLUEPRINT v53 "Free previews and paid AI courses".
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| FP-00 | done | Decisions (owner, 23 Dec): (1) free previews **"Yes, all courses"**: lesson 1 and lab 1 of every published and Coming-soon course, automatic for new courses; (2) wm-content **"Keep public"**, Y-41 closed; (3) AI for Beginners, Prompting for Professionals and AI Builder **stay paid**: every "free" wording about them goes, prices and videos untouched | Decision | You |
+| FP-01 | in_progress | Free previews: one rule (`services/free_previews.py`) used by a new `set_free_previews` admin script (dry run, `--apply`), the content importer and `set_course_price_and_publish`; preview items open to logged-out visitors only through a Published course | Backend | Claude |
+| FP-02 | in_progress | `remove_free_wording` admin script: removes "free" claims about the course from title, description, page lists, SEO, section, lesson, lab and quiz text of the three AI courses (prints old and new); site-wide check of homepage, pricing, emails and footer | Content | Claude |
+| FP-03 | todo | Run both scripts on the live site (dry run, then `--apply`) | Ops | Claude |
+| FP-04 | todo | Tests, live check (desktop 1440 + iPhone 13, logged out, two courses), report `testing/free-previews.md`, independent review, docs (admin-scripts, guides, HANDOFF, CHANGELOG) | QA + Docs | Claude |
 
 ## Review: Forward Deployed Engineer learning path (owner, 22 Dec)
 

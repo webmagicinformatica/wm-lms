@@ -31,7 +31,7 @@ export function addToProfileUrl(origin: string, cert: ShareableCertificate): str
 export function sharePostText(origin: string, cert: ShareableCertificate): string {
   return (
     `I just completed "${cert.title}" on ${ISSUER} and earned my certificate! 🎉\n\n` +
-    `Hands-on labs, quizzes and real practice. The course is free if you want to start too:\n` +
+    `Hands-on labs, quizzes and real practice. Start the course yourself:\n` +
     `${verifyUrl(origin, cert.certificate_number)}\n\n#learning #cloud #devops #ai`
   );
 }

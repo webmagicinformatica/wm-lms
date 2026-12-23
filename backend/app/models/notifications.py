@@ -48,7 +48,7 @@ class NotificationSettings(Base):
     new_course_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
     new_course_title: Mapped[str] = mapped_column(String(120), default="New course: {{course_title}}")
     new_course_body: Mapped[str] = mapped_column(
-        String(300), default="Start learning for free. Video lessons, hands-on labs and a certificate."
+        String(300), default="Start learning today. Video lessons, hands-on labs and a certificate."
     )
 
     # "Come back" reminder for students who haven't opened a lesson lately.

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "WebMagic Informatica",
     short_name: "WebMagic",
-    description: "Free, hands-on courses in Cloud, DevOps and AI.",
+    description: "Hands-on courses in Cloud, DevOps and AI.",
     start_url: "/student/my-courses",
     scope: "/",
     display: "standalone",
