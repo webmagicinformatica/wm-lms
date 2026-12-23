@@ -279,6 +279,28 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep (owner, 23 Dec)
+
+`aws-certified-cloud-practitioner`, row 21 of `curriculum-resume.md` ("existing, content replaced"), wave 6, its own
+session (brief `docs/briefs/cb29.md`; plan BLUEPRINT v64). Written in the session, no API key. Content lives in
+`wm-content`; this repo gets docs, the tracker, the mock-test pack and the short course's retirement.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB29-00 | done | Decisions (owner, 22-23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared AWS lessons; existing learners "Same rule for all"; rebuild this course and retire the short `aws-cloud-practitioner-clf-c02-prep`; refresh the CLF-C02 mock pack in place; render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
+| CB29-01 | done | Exam research 23 Dec: CLF-C02 guide v1.3 (29 Oct 2026) and certification page: still CLF-C02; 65 q (50 scored), 90 min, pass 700, US$100; domains 24/30/34/12%; transcribed to wm-content `generator/inputs/exam-guides/`. Current state: Support plans Basic / Business Support+ / Enterprise / Unified Operations (Developer, Business, Enterprise On-Ramp end 1 Jan 2027); Free Tier credits since 15 Jul 2025; Amazon Quick; Q Business closed to new customers 31 Jul 2026; Q Developer IDE plugins end 30 Apr 2027 | Planning | Claude |
+| CB29-02 | done | Learner records (`course_learner_records`, run 51351637622): main course Coming soon, ₹499.98, 17 sections, 130 old lessons (no videos, none shared), 9 quizzes, 46 labs; **69 active enrolments (67 manual, 2 free); orders: 1 created and never paid, 2 ₹0 free; 0 progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress**. Short course: Coming soon, ₹0, 18 lessons, 4 quizzes, 0 labs, 0 enrolments, orders or records. Counts sent to the parent | Quality | Claude |
+| CB29-02a | done | **Decision (owner rule "Same rule for all", v64):** no money taken and no progress, so replace the 130 old lessons on the safe import path (backup first); all 69 enrolled keep access at no charge; enrolment count checked afterwards. The short course has no learners to move | Decision | You |
+| CB29-03 | done | Plan (BLUEPRINT v64): 16 sections, 79 lessons (47 reused, 28 new shared registered in wm-content #51, 4 course-only), 13 labs, 16 quizzes; outline `generator/inputs/outlines/aws-certified-cloud-practitioner.py` (wm-content branch `claude/cb29-aws-clf`) | Planning | Claude |
+| CB29-04 | in_progress | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py` | Content | Claude |
+| CB29-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB29-06 | todo | Import (dry run on the PR, then merge): Coming soon; then the manual Import with `replace` (dry run, then apply; backup first) per CB29-02a; enrolments still 69 afterwards | Content | Claude |
+| CB29-07 | todo | Renderer sync (English only, `course_title: ""`), renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand under the queue rule until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
+| CB29-08 | todo | Mock pack CLF-C02 refreshed in place against guide 1.3 (2 × 65 by domain weight 16/19/22/8), independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB29-09 | todo | Retire the short course `aws-cloud-practitioner-clf-c02-prep`: archive it (hidden from the catalog), permanent redirect from its URL to this course, its certification/mock links moved here (no learners to enrol) | Content | Claude |
+| CB29-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb29-aws-clf.md`; CHANGELOG | Quality | Claude |
+| CB29-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Azure Fundamentals (AZ-900) Exam Prep (owner, 23 Dec)
 
 `microsoft-azure-fundamentals` (existing Coming-soon course, content replaced), written in this Claude session (owner: no API key) (plan: BLUEPRINT "Course build: Azure Fundamentals (AZ-900)"). Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack. Its own session (CB30, brief `docs/briefs/cb30.md`). Shared Azure lessons `az-core.01`-`.33` are registered in wm-content `generator/inputs/azure-shared.md` (#48) for CB26/CB27/CB28.

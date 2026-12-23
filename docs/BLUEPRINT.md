@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 63** · 23 Dec 2026
+**Version 64** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,49 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep (`aws-certified-cloud-practitioner`) · improved before building (v64)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): rebuild the existing Coming-soon CLF-C02 course end to
+end, refresh the existing CLF-C02 mock pack in place, retire the short duplicate `aws-cloud-practitioner-clf-c02-prep`,
+render by hand and publish once every lesson has its video; written in this session, no API key (decision of 22 Dec).
+Tracker: "Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep" (CB29-xx). Brief `docs/briefs/cb29.md`.
+Models: CB21 (v57) and CB23 (v55).
+
+- **What is live:** Coming soon at ₹499.98, 17 sections, 130 old lessons (no videos, none shared), 9 quizzes, 46 labs;
+  69 active enrolments (67 manual, 2 free); orders: 1 created and never paid, 2 paid at ₹0 (free); no lesson progress,
+  bookmarks, notes, ratings, posts, quiz attempts or lab progress (`course_learner_records`, run 51351637622). No money
+  taken and no progress, so the owner's rule ("Same rule for all") applies directly: replace, everyone keeps access.
+  The short prep course: Coming soon, ₹0, 18 lessons, 4 quizzes, no enrolments, orders or records.
+- **Exam research (23 Dec):** the CLF-C02 guide version 1.3 (29 Oct 2026; versions 1.0-1.3 since 24 Jun 2026) and the
+  certification page, transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: still **CLF-C02**; 65
+  questions (50 scored), 90 minutes, pass 700, US$100; Cloud Concepts 24%, Security and Compliance 30%, Cloud
+  Technology and Services 34%, Billing, Pricing, and Support 12%. Current state taught: AWS Support plans are now
+  Basic, **Business Support+**, Enterprise and **Unified Operations** (Developer, Business and Enterprise On-Ramp end
+  1 Jan 2027); the Free Tier credits model (since 15 Jul 2025); **Amazon Quick**; Amazon Q Business closed to new
+  customers (31 Jul 2026) and Q Developer IDE plugins end 30 Apr 2027 (Kiro).
+- **Improved:**
+  - **One section per task group of the guide** (16 sections), every lesson tagged with its domain, every task
+    statement taught: start here; cloud concepts and Well-Architected; adoption, migration and economics; shared
+    responsibility, compliance and governance; IAM; security services and help; deploying and operating across AZs and
+    Regions; compute; databases; networking; storage; analytics and AI/ML; other services (integration, business apps,
+    end-user computing, developer tools, IoT, governance); pricing and billing; support, resources and Partners; final
+    review.
+  - **79 lessons, mostly reused:** 47 already written (AWS shared modules, `core-exam.*`, and six Solutions Architect -
+    Associate lessons placed so each one's spoken "next" topic follows it), **28 new shared foundational lessons**
+    (`aws-core.03-.14`, `aws-security.07-.11`, `aws-iam.07`, `aws-compute.06`, `aws-db.05`, `aws-storage.07`, new module
+    `aws-apps.01-.02`, `aws-ops.18-.19`, `aws-cost.02-.04`) registered in wm-content `aws-associate-shared.md` (#51), and
+    4 course-only lessons (the exam, the service-matching drill, two final reviews). Large course: **₹149**.
+  - **13 labs that cost nothing or cents**, console-first, each with a cost note and clean-up: a safe account, a
+    Well-Architected Tool review, Artifact/CloudTrail/credential report, least-privilege IAM, GuardDuty sample findings
+    and Trusted Advisor, a CloudFormation stack, an EC2 web server, a Lambda function, a DynamoDB table, S3 versioning
+    and lifecycle, AI services in the console, SNS to SQS, and Pricing Calculator with Cost Explorer.
+  - **Mock pack refreshed in place** (`aws-certified-cloud-practitioner`, no duplicate): two 65-question practice exams
+    by domain weight (16/19/22/8), written in-session against guide 1.3, independently reviewed, re-imported with
+    `import_mock_tests`, linked to this course.
+  - **The short course is retired** (owner: "Rebuild main one, retire short one"): hidden from the catalog (archived),
+    its URL redirected permanently to this course, its certification and mock links moved here; it has no learners, so
+    nobody needs enrolling.
 
 ### Course build: Azure Fundamentals (AZ-900) Exam Prep (`microsoft-azure-fundamentals`) · improved before building (v63)
 
@@ -2042,6 +2085,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
 | 23 Dec | **DVA-C03 course replaced, enrolled learners keep access (owner, CB23, v60):** the old 27-lesson `aws-certified-developer-associate` (Coming soon; 179 active enrolments: 178 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 71-lesson DVA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 179 learners get the new version at no charge; the enrolment count is checked again afterwards. |
 | 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
+| 23 Dec | **CLF-C02 course replaced, enrolled learners keep access (owner rule "Same rule for all", CB29, v64):** the old 130-lesson `aws-certified-cloud-practitioner` (Coming soon; 69 active enrolments: 67 manual, 2 free; no money taken: 1 unpaid order, 2 ₹0 free orders; no progress) is replaced by the new 79-lesson CLF-C02 course through the safe import (`replace`, backup first); no enrolment is removed, so all 69 keep access at no charge, checked again afterwards. The short `aws-cloud-practitioner-clf-c02-prep` (no learners) is archived and redirected here. |
 | 23 Dec | **SAP-C03 course built new, no learners to move (owner rule "Same rule for all", CB24, v62):** `aws-solutions-architect-professional-exam-prep` had no lessons, enrolments or orders, so the new SAP-C03 course imports without a replace; the exam taught is SAP-C03 (SAP-C02 retired 16 Nov 2026). |
 
 ## 4. How we work
