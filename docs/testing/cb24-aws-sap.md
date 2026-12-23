@@ -6,6 +6,7 @@ PRs:
 - wm-content #54: shared lesson registry.
 - wm-content #58: course and mock pack.
 - wm-content #64: shared Associate lessons made neutral.
+- wm-content #66: CB25's 7 `aws-devops` lessons added.
 - wm-lms #327: plan, BLUEPRINT v62.
 - wm-lms #339: mock pack and tracker.
 - Renderer #106 and #108.
@@ -50,16 +51,16 @@ Curriculum and `mock` workflows and the API key were not used.
   - All three were run again after every round of fixes.
 - **Bundle:**
   - 15 sections.
-  - 96 lessons:
+  - 103 lessons:
     - 25 new shared lessons, `aws-arch.01`–`.25`. They are course-neutral: no course or exam name and no next-topic
       outro, and they are registered in the AWS shared registry (wm-content #54).
     - 3 course-only lessons.
     - 68 lessons reused from the Associate, Security, SysOps, Developer, AI and exam-skills courses.
+    - 7 lessons from CB25's shared `aws-devops` module.
   - 12 guided labs in the learner's own account, each with its cost and clean-up.
   - 15 quizzes (150 questions).
-- **CB25 lessons:** 7 lessons from CB25's new `aws-devops` module (.03 .06 .09 .12 .13 .21 .23) are named in the
-  outline but were not on wm-content main yet. The outline leaves them out until they land, and a re-run then adds
-  them.
+- **CB25 lessons:** 7 lessons from CB25's new `aws-devops` module (.03 .06 .09 .12 .13 .21 .23) were added after
+  they landed on main, by re-running the outline (wm-content #66). That brought the course to 103 lessons.
 - **Live data before the import:** `course_learner_records` run 51351708550 found an empty Coming-soon shell with
   0 enrolments, 0 orders and no progress. Nothing was replaced.
 - **Import (wm-content #58, run 51392227995):** 28 lessons new, 68 shared by key, 12 labs new, 15 quizzes
@@ -132,8 +133,10 @@ ingested again with `--force` before the merge.
   - Merged.
 - **Claims:** `claim_video_lessons aws-solutions-architect-professional-exam-prep` (run 51394775229) claimed
   28 lessons.
-- **Daily run 51395059297** (started by another session after our merge, limit 100; it included all 28 of our jobs):
-  RESULT_PENDING
+- **Daily run 51395059297** (started by another session after our merge, limit 100): all 28 of our jobs succeeded.
+- **CB25's 7 `aws-devops` lessons:** they joined the course with wm-content #66 (103 lessons). Their jobs are in
+  CB25's folder (renderer #112), and CB25 claimed and rendered them. Their stills (below) show no course or exam
+  name, and a narration search found none.
 - **Reused lessons:** the 68 reused lessons already had their videos. Their jobs live in other courses' folders
   (Associate, Security, SysOps, Developer, AI Practitioner, AIP-C01, GH-200 exam skills).
 - **Course-name search:** the 68 narrations were searched for
@@ -143,7 +146,8 @@ ingested again with `--force` before the merge.
   - Shared lessons name no exam, so wm-content #64 changed the wording to "scenario questions" in both places, and
     renderer #108 updated the 3 jobs.
   - `rerender_video_lessons` claimed the 3 for re-render: dry run 51397548919, then `--apply` 51397853987.
-  - RERENDER_PENDING
+  - Each job was re-rendered with `daily` `only=<job>`, dispatched only when no `daily` run was waiting: runs
+    51409651745, 51410986133 and 51423489790, all published.
 - **Stills (P10-42):** the opening and end stills of all 68 reused jobs were rendered locally with
   `RENDER_FAKE_VOICE=1 node src/cli.js render --job … --stills auto --no-voice`.
   - Title cards show only "WebMagic Informatica", the official AWS service icon where the job has one, the lesson
@@ -155,6 +159,9 @@ ingested again with `--force` before the merge.
   ![Reused lessons, stills 1](screenshots/cb24-reused-stills-1.jpg)
   ![Reused lessons, stills 2](screenshots/cb24-reused-stills-2.jpg)
   ![Reused lessons, stills 3](screenshots/cb24-reused-stills-3.jpg)
+  ![CB25's aws-devops lessons, stills](screenshots/cb24-reused-stills-4.jpg)
+
+- The live course API lists all 103 lessons as video, 17 hr 29 min in total.
 
 ## Live checks (Playwright, Chromium, logged out)
 
@@ -168,4 +175,29 @@ Before publishing (Coming soon):
 ![Coming soon, iPhone 13](screenshots/cb24-pre-course-iphone13.png)
 ![Mock-test pack, iPhone 13](screenshots/cb24-pack-iphone13.png)
 
-PUBLISH_PENDING
+## Publish (CB24-11)
+
+`set_course_price_and_publish aws-solutions-architect-professional-exam-prep 149 publish`:
+- The dry run (51433740853) printed "price 0.00 -> 149 INR; status COMING_SOON -> PUBLISHED; launch announcement".
+- `--apply` (51433905834) printed "saved; 1 launch announcement(s) sent".
+- 103 lessons puts the course in the large size band, so it gets the large price, ₹149.
+- The free previews are lesson 1 (the SAP-C03 exam overview) and lab 01-1 (preparing the lab account).
+- The pack page now lists the course under related courses.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹149, "Log in to enroll", no Coming soon, "Practice for" card; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lesson 03 (paid) | redirects to `/login`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Pack page | "Buy just this mock test"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked: paid lessons and labs from inside, because there is no learner test login.
+
+![Published, desktop](screenshots/cb24-post-course-desktop.png)
+![Published, iPhone 13](screenshots/cb24-post-course-iphone13.png)
+![Lesson 01, logged out, iPhone 13](screenshots/cb24-post-lesson01-iphone13.png)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb24-post-lab01-iphone13.png)
+
