@@ -311,7 +311,7 @@ and two DevSecOps lessons. Content lives in `wm-content`; this repo gets docs, t
 | CB35-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
 | CB35-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
 | CB35-09 | todo | Mock-test pack CKS: 2 practice exams by domain weight, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
-| CB35-10 | todo | Course cover in the house style (`docs/design/course-images/render.js`, Kubernetes mark with the tools the course teaches) and `set_course_images cks-exam-prep` | Content | Claude |
+| CB35-10 | in_progress | Course cover in the house style (`docs/design/course-images/render.js`, Kubernetes mark with the tools the course teaches) and `set_course_images cks-exam-prep`. Cover rendered: Kubernetes centre with Falco, Cilium, Trivy, Istio, etcd and containerd tiles (Simple Icons, CC0); upload after merge | Content | Claude |
 | CB35-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb35-cks.md`; CHANGELOG | Quality | Claude |
 | CB35-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 

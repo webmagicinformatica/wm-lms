@@ -90,6 +90,14 @@ const COURSES = [
       colored(icon("podman"), "#892CA0"), g("server", "#EAB308"), g("shield", "#22C55E")],
     accent: "#facc15",
   },
+  {
+    slug: "cks-exam-prep",
+    glow: "#326ce5", glow2: "#00aec7",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1e40af)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("falco"), "#00AEC7"), colored(icon("cilium"), "#D9A70F"), colored(icon("trivy"), "#1904DA"),
+      colored(icon("istio"), "#466BB0"), colored(icon("etcd"), "#419EDA"), colored(icon("containerd"), "#575757")],
+    accent: "#22d3ee",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover
