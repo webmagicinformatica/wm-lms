@@ -1,0 +1,43 @@
+{
+ "voice": "am_fenrir",
+ "dir": "voice-out",
+ "speed": 1.05,
+ "lines": [
+  {
+   "id": "hook",
+   "spoken": "Turn what you learn into a job offer."
+  },
+  {
+   "id": "learn",
+   "spoken": "Learn: thirty-eight courses, with short video lessons."
+  },
+  {
+   "id": "practise",
+   "spoken": "Practise in hands-on labs, with real tools."
+  },
+  {
+   "id": "prove",
+   "spoken": "Prove it, with timed mock tests for twenty-six certifications."
+  },
+  {
+   "id": "hired",
+   "spoken": "Then get hired: matched jobs, an A.I. CV builder, and mock interviews."
+  },
+  {
+   "id": "price",
+   "spoken": "It's all in WebMagic Premium. Four ninety-nine rupees a month, or twenty-nine ninety-nine for a year."
+  },
+  {
+   "id": "cta",
+   "spoken": "Join at web magic informatica dot com."
+  },
+  {
+   "id": "s_all",
+   "spoken": "Thirty-eight courses, hands-on labs, mock tests for twenty-six certifications, and career tools."
+  },
+  {
+   "id": "s_price",
+   "spoken": "All in WebMagic Premium, from four ninety-nine rupees a month."
+  }
+ ]
+}

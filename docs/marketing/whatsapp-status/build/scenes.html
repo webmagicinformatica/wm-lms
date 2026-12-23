@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebMagic Premium · WhatsApp Status scenes</title>
+<!--
+  One 1080×1920 stage. render.js loads this page, calls window.setup(cut) once and window.frame(t) for every
+  frame, and screenshots the stage. Cuts: "full" (30 s), "short" (15 s), "poster" (one still).
+  Brand: the site's dark theme (globals.css), amber accent, Geist, the cloud icon + wordmark from site-header.tsx.
+  Safe area: key text stays between y=290 and y=1590 (WhatsApp draws over the top ~14 % and bottom ~16 %).
+-->
+<style>
+  @font-face { font-family: Geist; src: url(assets/Geist-Medium.ttf); font-weight: 500; }
+  @font-face { font-family: Geist; src: url(assets/Geist-Bold.ttf); font-weight: 700; }
+  :root { --bg:#0b1120; --surface:#131b2e; --border:#263149; --fg:#e2e8f0; --muted:#94a3b8; --amber:#fbbf24; --amber2:#f5a800; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: Geist, sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(900px 700px at 85% 8%, rgba(251,191,36,.16), transparent 70%),
+                radial-gradient(800px 800px at 0% 100%, rgba(99,102,241,.14), transparent 70%), var(--bg); }
+  .grid { position: absolute; inset: 0; opacity: .35;
+    background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 60px 60px; mask-image: linear-gradient(to bottom, #000, transparent 75%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .x { position: absolute; left: 80px; right: 80px; will-change: transform, opacity; }
+  .center { text-align: center; }
+  .chip { display: inline-flex; align-items: center; gap: 14px; height: 62px; padding: 0 28px; border-radius: 999px;
+    background: rgba(251,191,36,.14); color: var(--amber); font-weight: 700; font-size: 30px; letter-spacing: .14em; }
+  .chip b { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--amber); color: #171410; letter-spacing: 0; font-size: 24px; }
+  h1 { font-weight: 700; font-size: 84px; line-height: 1.06; letter-spacing: -.025em; }
+  h1 em, .amber { font-style: normal; color: var(--amber); }
+  .sub { font-weight: 500; font-size: 40px; color: var(--muted); line-height: 1.25; }
+  .logo { display: inline-flex; align-items: center; gap: 18px; }
+  .logo svg { width: 84px; height: 84px; color: var(--amber); }
+  .logo .w { display: flex; flex-direction: column; line-height: 1; text-align: left; }
+  .logo .w b { font-weight: 700; font-size: 50px; letter-spacing: -.02em; color: #fff; }
+  .logo .w span { font-weight: 500; font-size: 17px; letter-spacing: .34em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
+  /* phone */
+  .phone { position: absolute; left: 240px; width: 600px; height: 1300px; border-radius: 76px; padding: 16px;
+    background: linear-gradient(160deg, #334155, #0f172a 40%, #1e293b); box-shadow: 0 40px 120px rgba(0,0,0,.6), 0 0 0 2px #475569 inset; }
+  .phone .scr { position: relative; width: 568px; height: 1268px; border-radius: 62px; overflow: hidden; background: #0b1120; }
+  .phone .scr img { position: absolute; left: 0; top: 70px; width: 568px; will-change: transform, opacity; }
+  .phone .scr::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 70px; background: #0b1120; z-index: 2; }
+  .phone .notch { position: absolute; top: 30px; left: 50%; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; z-index: 3; }
+  .phone .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(transparent, rgba(11,17,32,.9)); z-index: 2; }
+  /* cards */
+  .card { border-radius: 40px; background: var(--surface); border: 2px solid var(--border); padding: 40px 48px; }
+  .card.hi { border-color: rgba(251,191,36,.7); background: linear-gradient(150deg, rgba(251,191,36,.16), rgba(19,27,46,1) 60%); }
+  .price { font-weight: 700; font-size: 132px; letter-spacing: -.04em; line-height: 1; color: #fff; }
+  .price small { font-size: 50px; color: var(--muted); letter-spacing: 0; font-weight: 500; }
+  .tag { font-weight: 700; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin-bottom: 18px; }
+  .note { font-weight: 500; font-size: 36px; color: var(--muted); margin-top: 16px; }
+  .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; font-weight: 500; font-size: 38px; }
+  .ticks div { display: flex; align-items: center; gap: 16px; }
+  .ticks div::before { content: ""; flex: none; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171410' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/26px no-repeat; }
+  .btn { display: inline-flex; align-items: center; gap: 18px; height: 128px; padding: 0 64px; border-radius: 999px;
+    background: var(--amber); color: #171410; font-weight: 700; font-size: 54px; box-shadow: 0 20px 60px rgba(251,191,36,.35); }
+  .url { font-weight: 700; font-size: 74px; letter-spacing: -.02em; line-height: 1.08; }
+  .steps { display: flex; justify-content: center; gap: 14px; font-weight: 700; font-size: 26px; letter-spacing: .12em; color: #94a3b8; }
+  .steps span.on { color: var(--amber); }
+  .big { font-weight: 700; font-size: 128px; line-height: 1.02; letter-spacing: -.035em; }
+  .stat { display: flex; align-items: baseline; gap: 22px; font-weight: 700; font-size: 60px; line-height: 1.12; }
+  .stat .n { color: var(--amber); min-width: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid"></div>
+  <div id="scenes"></div>
+</div>
+<script>
+const CLOUD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 8.02 4 4 0 0 0 7 18Z" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOGO = `<div class="logo">${CLOUD}<div class="w"><b>WebMagic</b><span>Informatica</span></div></div>`;
+// phone screen: 568 px wide showing a 390-css-px page; assets are 780 px wide (2 px per css px)
+const K = 568 / 390;
+const STEPS = ['LEARN', 'PRACTISE', 'PROVE', 'GET HIRED'];
+
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const inout = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const clamp = (x) => Math.min(1, Math.max(0, x));
+
+function stepHead(i, title, sub) {
+  const steps = STEPS.map((s, k) => `<span class="${k === i ? 'on' : ''}">${s}</span>`).join('<span>·</span>');
+  return `
+    <div class="x" data-in="0.05" style="top:290px"><div class="chip"><b>${i + 1}</b>${STEPS[i]}</div></div>
+    <div class="x" data-in="0.12" style="top:378px"><h1>${title}</h1></div>
+    <div class="x" data-in="0.22" style="top:568px"><div class="sub">${sub}</div></div>`;
+}
+function phone(top, shots) {
+  // shots: [{src, y0, y1, a, b}] css-px scroll from y0 to y1 between local times a..b; crossfades at the joins
+  return `<div class="phone" data-in="0.18" data-rise="120" style="top:${top}px"><div class="scr"><div class="notch"></div>
+    ${shots.map((s, k) => `<img src="assets/${s.src}.jpg" data-shot='${JSON.stringify(s)}'>`).join('')}
+    <div class="fade"></div></div></div>`;
+}
+
+// ---- the 30 s cut (concept C) — times in seconds; voice clips are placed by render.js from the same table ----
+const FULL = [
+  { at: 0.0, dur: 2.6, html: () => `
+      <div class="x center" data-in="0" style="top:330px">${LOGO}</div>
+      <div class="x center" data-in="0" data-rise="60" style="top:640px"><div class="big">Turn what<br>you learn into<br><span class="amber">a job offer.</span></div></div>
+      <div class="x center" data-in="0.35" style="top:1200px"><div class="chip">WEBMAGIC PREMIUM</div></div>
+      <div class="x center" data-in="0.6" style="top:1310px"><div class="steps">${STEPS.map(s => `<span>${s}</span>`).join('<span>→</span>')}</div></div>` },
+  { at: 2.6, dur: 4.0, html: () => stepHead(0, '38 courses,<br><em>short video lessons</em>', 'Cloud · DevOps · AI · Security') +
+      phone(690, [{ src: 'courses', y0: 40, y1: 300, a: 0.2, b: 2.0 }, { src: 'player', y0: 0, y1: 0, a: 2.0, b: 4.0 }]) },
+  { at: 6.6, dur: 3.6, html: () => stepHead(1, 'Hands-on labs<br><em>with real tools</em>', '774 labs across the courses') +
+      phone(690, [{ src: 'lab', y0: 60, y1: 430, a: 0.2, b: 3.6 }]) },
+  { at: 10.2, dur: 4.4, html: () => stepHead(2, 'Mock tests for<br><em>26 certifications</em>', 'Timed like the real exam · course certificates') +
+      phone(690, [{ src: 'mocks', y0: 260, y1: 400, a: 0.2, b: 2.2 }, { src: 'mockpack', y0: 40, y1: 330, a: 2.2, b: 4.4 }]) },
+  { at: 14.6, dur: 5.2, html: () => stepHead(3, 'Matched jobs, AI CV,<br><em>mock interviews</em>', 'Premium Career, built on your skills') +
+      phone(690, [{ src: 'premium', y0: 120, y1: 470, a: 0.3, b: 5.0 }]) },
+  { at: 19.8, dur: 7.0, html: () => `
+      <div class="x" data-in="0.05" style="top:300px"><h1>It's all in<br><em>WebMagic Premium</em></h1></div>
+      <div class="x card hi" data-in="0.35" data-rise="80" style="top:560px"><div class="tag">Monthly auto-pay</div>
+        <div class="price">₹499<small> /month</small></div><div class="note">Cancel anytime</div></div>
+      <div class="x card" data-in="2.6" data-rise="80" style="top:950px"><div class="tag">1-year pass</div>
+        <div class="price">₹2,999<small> for 1 year</small></div><div class="note">One-time payment</div></div>
+      <div class="x ticks" data-in="4.2" style="top:1350px"><div>All 38 courses</div><div>Hands-on labs</div><div>Mock tests: 26 certs</div><div>Premium Career</div></div>` },
+  { at: 26.8, dur: 3.2, html: ctaScene },
+];
+function ctaScene() { return `
+      <div class="x center" data-in="0" style="top:420px">${LOGO}</div>
+      <div class="x center" data-in="0.1" style="top:640px"><h1>Get Premium</h1></div>
+      <div class="x center" data-in="0.25" data-rise="60" style="top:820px"><div class="url">webmagicinformatica.com<br><span class="amber">/premium</span></div></div>
+      <div class="x center" data-in="0.5" style="top:1110px"><div class="btn">Start learning →</div></div>
+      <div class="x center" data-in="0.7" style="top:1330px"><div class="sub">₹499/month or ₹2,999 for a year</div></div>`; }
+
+// ---- the 15 s cut ----
+const SHORT = [
+  { at: 0.0, dur: 2.3, html: FULL[0].html },
+  { at: 2.3, dur: 6.1, html: () => `
+      <div class="x" data-in="0.05" style="top:290px"><div class="stat"><span class="n">38</span><span>courses</span></div></div>
+      <div class="x" data-in="0.9" style="top:372px"><div class="stat"><span class="n">774</span><span>hands-on labs</span></div></div>
+      <div class="x" data-in="1.9" style="top:454px"><div class="stat"><span class="n">26</span><span>certs with mock tests</span></div></div>
+      <div class="x" data-in="3.4" style="top:536px"><div class="stat"><span class="n">+</span><span>career tools</span></div></div>` +
+      phone(690, [{ src: 'player', y0: 0, y1: 0, a: 0, b: 1.4 }, { src: 'lab', y0: 100, y1: 330, a: 1.4, b: 2.8 },
+                  { src: 'mocks', y0: 260, y1: 380, a: 2.8, b: 4.4 }, { src: 'premium', y0: 120, y1: 320, a: 4.4, b: 6.1 }]) },
+  { at: 8.4, dur: 4.0, html: () => `
+      <div class="x" data-in="0.05" style="top:300px"><h1>All in<br><em>WebMagic Premium</em></h1></div>
+      <div class="x card hi" data-in="0.3" data-rise="80" style="top:560px"><div class="tag">Monthly auto-pay</div>
+        <div class="price">₹499<small> /month</small></div><div class="note">Cancel anytime</div></div>
+      <div class="x card" data-in="1.2" data-rise="80" style="top:950px"><div class="tag">1-year pass</div>
+        <div class="price">₹2,999<small> for 1 year</small></div><div class="note">One-time payment</div></div>
+      <div class="x ticks" data-in="2.0" style="top:1350px"><div>All 38 courses</div><div>Hands-on labs</div><div>Mock tests: 26 certs</div><div>Premium Career</div></div>` },
+  { at: 12.4, dur: 2.6, html: ctaScene },
+];
+
+// ---- the poster ----
+const POSTER = [{ at: 0, dur: 1, html: () => `
+      <div class="x" style="top:290px">${LOGO}</div>
+      <div class="x" style="top:430px"><h1 style="font-size:96px">Turn what you learn<br>into <em>a job offer.</em></h1></div>
+      <div class="x" style="top:660px"><div class="sub" style="font-size:38px;line-height:1.5">38 courses · 774 hands-on labs<br>Mock tests for 26 certifications<br>Jobs, AI CV and mock interviews</div></div>
+      <div class="phone" style="top:930px;left:548px;width:480px;height:1040px;border-radius:62px;padding:13px;transform:rotate(4deg)"><div class="scr" style="width:454px;height:1014px;border-radius:50px"><div class="notch"></div><img src="assets/player.jpg" style="width:454px"></div></div>
+      <div class="x" style="top:960px;right:auto;width:430px"><div class="card hi" style="padding:34px 36px"><div class="tag">WebMagic Premium</div>
+        <div class="price" style="font-size:104px">₹499<small style="font-size:38px"> /mo</small></div>
+        <div class="note" style="font-size:32px">or ₹2,999 for a year<br>Cancel anytime</div></div></div>
+      <div class="x" style="top:1350px;right:auto;width:440px"><div class="sub" style="font-size:34px;color:#fff">webmagicinformatica.com<br><span class="amber">/premium</span></div></div>` }];
+
+let SCENES = [];
+window.setup = (cut) => {
+  SCENES = cut === 'short' ? SHORT : cut === 'poster' ? POSTER : FULL;
+  const root = document.getElementById('scenes');
+  root.innerHTML = SCENES.map((s, i) => `<div class="scene" id="s${i}">${s.html()}</div>`).join('');
+  return Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })))
+    .then(() => document.fonts.ready).then(() => SCENES.reduce((m, s) => Math.max(m, s.at + s.dur), 0));
+};
+window.frame = (t) => {
+  const FADE = 0.28;
+  SCENES.forEach((s, i) => {
+    const el = document.getElementById('s' + i);
+    const lt = t - s.at, last = i === SCENES.length - 1;
+    // crossfade: a scene fades out over FADE before the next one starts, the next fades in over the same span
+    let o = lt < 0 || lt > s.dur + (last ? 99 : 0) ? 0 : 1;
+    if (i > 0 && lt >= 0 && lt < FADE) o = ease(lt / FADE);
+    if (!last && lt > s.dur - FADE && lt <= s.dur) o = Math.min(o, clamp((s.dur - lt) / FADE));
+    el.style.opacity = o;
+    if (!o) return;
+    el.querySelectorAll('[data-in]').forEach((n) => {
+      const k = ease((lt - parseFloat(n.dataset.in)) / 0.45), rise = parseFloat(n.dataset.rise || 36);
+      if (i === 0 && s.at === 0 && parseFloat(n.dataset.in) === 0) {
+        // the hook is readable from the very first frame (Status thumbnails and fast skippers): settle, don't fade in
+        n.style.opacity = 1; n.style.transform = `scale(${0.94 + 0.06 * k})`; return;
+      }
+      n.style.opacity = k;
+      n.style.transform = `translateY(${(1 - k) * rise}px)`;
+    });
+    el.querySelectorAll('img[data-shot]').forEach((im, k, all) => {
+      const sh = JSON.parse(im.dataset.shot), X = 0.25;
+      const p = inout((lt - sh.a) / Math.max(0.01, sh.b - sh.a));
+      im.style.transform = `translateY(${-(sh.y0 + (sh.y1 - sh.y0) * p) * K}px)`;
+      let a = 1;
+      if (k > 0) a = clamp((lt - sh.a + X / 2) / X);
+      // the outgoing shot stays opaque under the incoming one, then goes: no double-exposed text
+      if (k < all.length - 1 && lt > sh.b + X / 2) a = 0;
+      im.style.opacity = a;
+    });
+  });
+};
+</script>
+</body>
+</html>
