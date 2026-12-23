@@ -19,7 +19,7 @@ per section wrote the notes, English video scripts, labs and quiz in the generat
 through the generator's own checks (`ContentRun.check()` / `save()`). No paid Curriculum run was started.
 
 **PRs:**
-- wm-lms: #247 (plan, BLUEPRINT v42), #273 (tracker), and this report.
+- wm-lms: #247 (plan, BLUEPRINT v42), #273 (tracker), #292 (this report).
 - wm-content: #21 (course).
 - wm-course-renderer: #90 (34 new English jobs and `jobs/order.txt`), #92 (`core-security.06` job: `course_title: ""`).
 
