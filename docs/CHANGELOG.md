@@ -12,6 +12,16 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - New mock tests **Prometheus Certified Associate (PCA)**: two 60-question practice exams weighted like the real
   exam (90 minutes, 75% to pass), each answer explained with links to the official docs.
 
+## 23 Dec 2026 (AWS Certified Security – Specialty mock tests, CB5-08)
+
+- **Mock tests for AWS Certified Security – Specialty (SCS-C03)**: two 65-question practice exams in 170 minutes,
+  split across the six exam domains by their official weights (detection, incident response, infrastructure
+  security, identity and access management, data protection, and security foundations and governance). Each has
+  scenario questions with one or more correct answers, explained answers and links to the AWS documentation.
+  Pass mark 75%, matching AWS's 750 of 1,000. They're included in Premium.
+- The pack creates the certification page "AWS Certified Security – Specialty" and links it to the course
+  `aws-certified-security-specialty-exam-prep`, which arrives as Coming soon.
+
 ## 23 Dec 2026 (Real product logos in lesson videos, P10-45, renderer PR #86)
 
 - Lesson videos now show the **real logo** of the products they teach: on the lesson's title card, beside bullets
