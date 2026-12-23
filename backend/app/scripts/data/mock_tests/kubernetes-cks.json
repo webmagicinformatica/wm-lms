@@ -312,12 +312,12 @@
             "Upgrade kubelet, `kubeadm upgrade apply v1.37.x`, restart kubelet, then drain and uncordon",
             "Uncordon, `kubeadm upgrade node`, upgrade kubelet and kubectl, restart kubelet, then drain",
             "`kubeadm reset`, upgrade the kubeadm and kubelet packages, then `kubeadm join` again",
-            "Drain, upgrade kubeadm, `kubeadm upgrade node`, upgrade kubelet and kubectl, restart kubelet, uncordon"
+            "Upgrade kubeadm, `kubeadm upgrade node`, drain, upgrade kubelet and kubectl, restart kubelet, uncordon"
           ],
           "correct": [
             3
           ],
-          "explanation": "Workers use `kubeadm upgrade node`; `kubeadm upgrade apply` is only for the first control plane node. Drain first so pods move, and uncordon last.",
+          "explanation": "Workers use `kubeadm upgrade node`; `kubeadm upgrade apply` is only for the first control plane node. Drain before the kubelet upgrade so pods move, and uncordon last.",
           "references": [
             {
               "title": "Upgrading kubeadm clusters",
