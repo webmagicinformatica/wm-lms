@@ -81,4 +81,4 @@ and classrooms are switched off; the live buy buttons (course, Premium, mock tes
 
 ## Live check
 
-LIVE_PLACEHOLDER
+Run after the #301 deploy (Actions → Run a course setup script → `payment_reconcile_check`); counts added in a follow-up PR.
