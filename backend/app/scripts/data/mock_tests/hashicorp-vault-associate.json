@@ -1,0 +1,2526 @@
+{
+  "certification_slug": "hashicorp-vault-associate",
+  "exam_code": "Vault Associate (003)",
+  "duration_minutes": 60,
+  "certification": {
+    "title": "HashiCorp Certified: Vault Associate (003)",
+    "description": "Shows that you know the basic concepts, skills and use cases of HashiCorp Vault: authentication methods and identity, policies, tokens and leases, static and dynamic secrets engines, encryption as a service, seal and unseal, deployment architecture with self-managed and HCP Vault Dedicated clusters, and Vault Agent and the Vault Secrets Operator. For cloud engineers in security, development or operations. Version 003 tests Vault 1.19.",
+    "official_url": "https://developer.hashicorp.com/certifications/security-automation",
+    "exam_duration": "1 hour",
+    "exam_questions": "True/false, multiple choice and multiple answer (HashiCorp publishes no question count)",
+    "exam_fee": "USD 70.50 plus local taxes and fees",
+    "exam_delivery": "Online proctored"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "hashicorp-vault-associate-exam-prep"
+  ],
+  "domains": [
+    {
+      "name": "Authentication methods",
+      "weight": 11
+    },
+    {
+      "name": "Vault policies",
+      "weight": 11
+    },
+    {
+      "name": "Vault tokens",
+      "weight": 11
+    },
+    {
+      "name": "Vault leases",
+      "weight": 11
+    },
+    {
+      "name": "Secrets engines",
+      "weight": 11
+    },
+    {
+      "name": "Encryption as a Service",
+      "weight": 11
+    },
+    {
+      "name": "Vault architecture fundamentals",
+      "weight": 11
+    },
+    {
+      "name": "Vault deployment architecture",
+      "weight": 11
+    },
+    {
+      "name": "Access management architecture",
+      "weight": 11
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "Each instance of a web application needs its own PostgreSQL username and password, valid for one hour and removed from the database automatically afterwards. Which secrets engine should the team use?",
+          "options": [
+            "KV version 2, with one secret per instance",
+            "Transit, with one encryption key per instance",
+            "Database, with a role that creates users on demand",
+            "Cubbyhole, with one entry per application token"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **database secrets engine** generates **dynamic, unique credentials** on request from a role, with a lease. When the lease expires or is revoked, Vault removes the user from the database.\n\n- KV stores static values that someone has to create and rotate by hand.\n- Transit encrypts data; it does not create database users.\n- Cubbyhole is private storage for one token and generates nothing.",
+          "references": [
+            {
+              "title": "Database secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/databases"
+            },
+            {
+              "title": "Secrets engines",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Secrets engines",
+          "prompt": "A team is moving from long-lived shared database passwords to dynamic secrets with short TTLs. Which two benefits will they gain? (Choose two.)",
+          "options": [
+            "Each client gets its own credentials, so audit logs and database activity can be traced to one client",
+            "Vault no longer needs any database account of its own to connect to the database",
+            "Leaked credentials stop working when their lease expires or is revoked, limiting the window of misuse",
+            "The credentials are kept in KV indefinitely, so they can be recovered later if needed",
+            "Applications no longer need Vault policies, because the credentials expire anyway"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Short-lived dynamic secrets are **unique per client**, which makes activity **traceable**, and they are **revoked automatically** when the lease ends, which **limits the blast radius** of a leak.\n\n- The engine still needs a database account with permission to create and drop users.\n- Dynamic credentials are generated on demand and are not stored in KV.\n- Policies still decide which clients may request credentials from which role.",
+          "references": [
+            {
+              "title": "Database secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/databases"
+            },
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault leases",
+          "prompt": "Which two statements about Vault leases are true? (Choose two.)",
+          "options": [
+            "A lease ID can be used in place of a Vault token to authenticate the application",
+            "A lease ID begins with the path the secret was requested from, which allows prefix-based revocation",
+            "Batch tokens can be renewed with `vault lease renew` using the token's lease ID",
+            "Renewing a lease changes the username and password of the database credentials",
+            "When a lease reaches its max TTL, Vault revokes it and the client must request a new secret"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "**Lease IDs are prefixed with the request path**, which is what makes `vault lease revoke -prefix` possible, and a lease **cannot be renewed past its max TTL**: when it gets there, Vault revokes it and the client must read a new secret.\n\n- A lease ID is not a credential and cannot authenticate to Vault.\n- Batch tokens have no lease of their own to renew and are not renewable.\n- Renewing a lease only extends its lifetime; the contents of the secret stay the same.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            },
+            {
+              "title": "lease renew command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/renew"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "A legacy application on a virtual machine reads its database password from a configuration file at startup and cannot be changed to call the Vault API. Which Vault Agent feature lets it use secrets from Vault?",
+          "options": [
+            "Auto-auth on its own, writing a token to a file sink",
+            "The API proxy, so the application can query Vault locally",
+            "Templating, rendering the secret into the configuration file",
+            "Response wrapping of the secret by the Vault server itself"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Vault Agent **templating** renders user-supplied templates with secrets from Vault, using the token from auto-auth, and writes the result to a **file the application already reads**. The application does not need to know about Vault.\n\n- Auto-auth alone gives a token, but the application would still have to call Vault with it.\n- An API proxy still needs the application to make Vault API calls.\n- Response wrapping protects a secret in transit; someone still has to unwrap it with the API.",
+          "references": [
+            {
+              "title": "Vault Agent",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent"
+            },
+            {
+              "title": "Vault Agent templates",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/template"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault deployment architecture",
+          "prompt": "Which two statements describe how Vault uses Shamir's Secret Sharing? (Choose two.)",
+          "options": [
+            "Each share decrypts a separate part of the data in the storage backend",
+            "It is required in addition to the KMS key when auto unseal is configured",
+            "The shares are kept in the storage backend, encrypted with the root key",
+            "It splits the unseal key into shares and a set threshold of them rebuilds it",
+            "No single operator can unseal Vault alone when the threshold is above one"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "**Shamir's Secret Sharing** splits the **unseal key into shares**, and a **threshold** of shares is needed to rebuild it. This spreads trust: **no single key holder** can unseal Vault alone when the threshold is greater than one.\n\n- Shares rebuild the unseal key; they do not each decrypt a part of storage.\n- With auto unseal, the seal device protects the root key and operators get recovery keys instead.\n- Vault does not store the shares; they are handed to operators at initialization.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "True or false: if the primary cluster is lost, a Vault Enterprise disaster recovery (DR) secondary can be promoted to become the new primary, and existing client tokens keep working.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** A DR secondary mirrors the primary, **including tokens and leases**, so after **promotion** clients can keep using the tokens they already hold.",
+          "references": [
+            {
+              "title": "Vault Enterprise replication",
+              "url": "https://developer.hashicorp.com/vault/docs/enterprise/replication"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault architecture fundamentals",
+          "prompt": "A CI pipeline runs `vault kv get` commands without any command-line flags for the server address or the token. Which two environment variables let the CLI reach the right server and authenticate? (Choose two.)",
+          "options": [
+            "`VAULT_ADDR`",
+            "`VAULT_TOKEN`",
+            "`VAULT_FORMAT`",
+            "`VAULT_CLIENT_TIMEOUT`",
+            "`VAULT_LOG_LEVEL`"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "**`VAULT_ADDR`** sets the address of the Vault server and **`VAULT_TOKEN`** supplies the token the CLI sends with each request.\n\n- `VAULT_FORMAT` changes the output format (for example `json`), not the server or the identity.\n- `VAULT_CLIENT_TIMEOUT` changes how long the client waits for a response.\n- `VAULT_LOG_LEVEL` controls server or agent log verbosity, not CLI authentication.",
+          "references": [
+            {
+              "title": "Vault CLI environment variables",
+              "url": "https://developer.hashicorp.com/vault/docs/commands#environment-variables"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "A token has only this policy attached:\n\n```hcl\npath \"secret/data/app/*\" {\n  capabilities = [\"read\"]\n}\n```\n\nWhich request does the policy allow?",
+          "options": [
+            "Read `secret/data/app`",
+            "Read `secret/data/application/db`",
+            "Read `secret/data/app/db/creds`",
+            "Read `secret/metadata/app/db`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A trailing **`*`** is a **prefix glob**, so `secret/data/app/*` matches every path that starts with **`secret/data/app/`**, at any depth, including `secret/data/app/db/creds`.\n\n- `secret/data/app`: has no trailing `/`, so it does not start with the prefix `secret/data/app/`.\n- `secret/data/application/db`: `application/` does not start with `app/`.\n- `secret/metadata/app/db`: the metadata path is a different path and is not covered.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A team is comparing HCP Vault Dedicated with running Vault Enterprise themselves. Which responsibility moves to HashiCorp when they choose HCP Vault Dedicated?",
+          "options": [
+            "Writing the ACL policies that their applications need",
+            "Choosing and configuring auth methods for their workloads",
+            "Running the infrastructure, upgrades, and backups of the cluster",
+            "Deciding which secrets engines each team is allowed to enable"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**HCP Vault Dedicated** is Vault Enterprise **operated by HashiCorp**: HashiCorp runs the **infrastructure**, handles **upgrades** and **backups**, and manages features such as auto unseal. The customer still configures how Vault is used.\n\n- Policies are still written by the customer for their own applications.\n- Auth method choice and configuration remain the customer's job.\n- Which secrets engines to enable, and for whom, is still a customer decision.",
+          "references": [
+            {
+              "title": "What is HCP Vault Dedicated?",
+              "url": "https://developer.hashicorp.com/vault/cloud"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "A new team member asks what an auth method actually does when a client logs in to Vault. Which statement best describes its purpose?",
+          "options": [
+            "It stores the client's credentials so that Vault can replay them to secrets engines",
+            "It encrypts the client's requests before they are sent to the storage backend",
+            "It verifies the client's identity and returns a token with the policies that apply",
+            "It generates dynamic credentials for the client from an external system"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Auth methods **verify a client's identity** against a trusted source (Vault itself, LDAP, a cloud provider, Kubernetes, and so on) and then Vault issues a **token** with the **policies** mapped to that identity. Every later request uses the token.\n\n- Storing and replaying credentials: auth methods do not pass user credentials on to secrets engines.\n- Encrypting requests to storage: that is the job of Vault's barrier, not of an auth method.\n- Generating dynamic credentials: that is what secrets engines such as database or AWS do.",
+          "references": [
+            {
+              "title": "Authentication",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/auth"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Encryption as a Service",
+          "prompt": "An operator reads the configuration of a transit key:\n\n```\n$ vault read transit/keys/payments\nKey                       Value\n---                       -----\ndeletion_allowed          false\nlatest_version            3\nmin_decryption_version    2\nmin_encryption_version    0\nname                      payments\ntype                      aes256-gcm96\n```\n\nWhich two statements are true for this key? (Choose two.)",
+          "options": [
+            "Ciphertext that begins with `vault:v1:` can be decrypted",
+            "New encryption requests use key version 2",
+            "Ciphertext that begins with `vault:v2:` can be decrypted",
+            "New encryption requests use key version 3",
+            "The key can be deleted with `vault delete transit/keys/payments`"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "**`min_decryption_version 2`** means ciphertext from **version 2 and later** can be decrypted, and with `min_encryption_version 0` new encryptions use the **latest version (3)**.\n\n- Version 1 is below the minimum decryption version, so `vault:v1:` ciphertext is refused.\n- New encryptions always use the latest version (3) unless a request asks for an older version with `key_version`; `min_encryption_version` only sets the lowest version a request may ask for.\n- `deletion_allowed false` blocks deleting the key until it is changed in the key's config.",
+          "references": [
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A team is building a self-managed production Vault cluster. They want high availability but do not want to deploy and operate a separate storage system. Which storage option fits best?",
+          "options": [
+            "Consul storage backend running on a dedicated Consul cluster",
+            "Integrated storage, which uses Raft and is built into Vault",
+            "Filesystem storage backend on a shared network file share",
+            "In-memory storage backend, replicated across the Vault nodes"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Integrated storage** (Raft) is **built into Vault**: each node keeps a copy of the data on local disk and the nodes replicate it with the **Raft consensus protocol**. It supports **HA** with no external storage system to run.\n\n- Consul storage supports HA but means operating a separate Consul cluster.\n- The filesystem backend does not support high availability.\n- In-memory storage is not durable and is meant for development and testing.",
+          "references": [
+            {
+              "title": "Integrated storage",
+              "url": "https://developer.hashicorp.com/vault/docs/internals/integrated-storage"
+            },
+            {
+              "title": "Storage configuration",
+              "url": "https://developer.hashicorp.com/vault/docs/configuration/storage"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "A Vault administrator must enable the LDAP auth method at the path `corp-ldap/` so that it does not clash with an existing `ldap/` mount. Which command does this?",
+          "options": [
+            "`vault secrets enable -path=corp-ldap ldap`",
+            "`vault auth enable -path=corp-ldap ldap`",
+            "`vault login -method=ldap -path=corp-ldap`",
+            "`vault auth tune -description=corp-ldap ldap/`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`vault auth enable` enables an auth method, and the **`-path`** flag mounts it at a **custom path** instead of the default (the method type). Clients then log in with `vault login -method=ldap -path=corp-ldap`.\n\n- `vault secrets enable`: enables a secrets engine (the LDAP secrets engine), not an auth method.\n- `vault login -method=ldap -path=corp-ldap`: logs in to an existing mount; it does not create one.\n- `vault auth tune`: changes settings of an auth method that is already enabled.",
+          "references": [
+            {
+              "title": "auth enable command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/auth/enable"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "An application reads database credentials from Vault:\n\n```\n$ vault read database/creds/readonly\nKey                Value\n---                -----\nlease_id           database/creds/readonly/EXAMPLE2f6a614c\nlease_duration     1h\nlease_renewable    true\npassword           EXAMPLE-password\nusername           v-approle-readonly-EXAMPLE\n```\n\nThe job needs the credentials for longer than the current lease allows. Which command requests that the lease expire two hours from now?",
+          "options": [
+            "`vault token renew -increment=2h database/creds/readonly/EXAMPLE2f6a614c`",
+            "`vault read -ttl=2h database/creds/readonly/EXAMPLE2f6a614c`",
+            "`vault lease renew -increment=2h database/creds/readonly/EXAMPLE2f6a614c`",
+            "`vault lease extend -ttl=2h database/creds/readonly/EXAMPLE2f6a614c`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Leases of dynamic secrets are extended with **`vault lease renew`** and the **lease ID**. The `-increment` flag requests a TTL measured from the current time, and Vault may cap or ignore it (for example at the role's max TTL).\n\n- `vault token renew` renews a token, not the lease of a secret.\n- `vault read` on the lease ID path would not renew anything; `-ttl` is not a renewal option.\n- There is no `vault lease extend` command.",
+          "references": [
+            {
+              "title": "lease renew command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/renew"
+            },
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Authentication methods",
+          "prompt": "A security engineer is reviewing how Vault's identity system links users who log in with more than one auth method. Which two statements are true? (Choose two.)",
+          "options": [
+            "Entities must be created by an administrator before anyone can log in",
+            "An entity can have several aliases, one for each auth method mount the person uses",
+            "Identity groups are available only in Vault Enterprise",
+            "Policies attached to an entity or its groups apply to its tokens in addition to the token's own policies",
+            "A group can contain entities but cannot contain other groups"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "An **entity** represents one person or system, and each login method is linked to it through an **alias** (one alias per auth mount). Policies set on the **entity** or on **groups** the entity belongs to apply **in addition** to the token's own policies; they are evaluated at request time and shown as `identity_policies`.\n\n- Entities are created **automatically** on first login if none exists; manual creation is optional.\n- Identity groups are part of **Community Edition**.\n- Groups can contain **subgroups** as well as entities.",
+          "references": [
+            {
+              "title": "Identity: entities and groups",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/identity"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "True or false: AppRole is designed mainly for human operators who log in interactively through the Vault UI.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "False. AppRole is a **machine-oriented** method for applications and automation. Human users normally use methods such as **userpass, LDAP, OIDC or GitHub**, which suit interactive logins.",
+          "references": [
+            {
+              "title": "AppRole auth method",
+              "url": "https://developer.hashicorp.com/vault/docs/auth/approle"
+            },
+            {
+              "title": "Auth methods",
+              "url": "https://developer.hashicorp.com/vault/docs/auth"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "An intrusion is detected on the hosts that use the `readonly` database role. The security team wants to revoke every credential Vault has issued from `database/creds/readonly`, without affecting other roles on the same mount. Which command does this?",
+          "options": [
+            "`vault lease revoke -prefix database/creds/readonly`",
+            "`vault secrets disable database`",
+            "`vault lease revoke database/creds/readonly`",
+            "`vault token revoke -mode=path database/creds/readonly`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Lease IDs always **start with the path the secret was requested from**, so **`vault lease revoke -prefix`** revokes every lease under `database/creds/readonly` at once. The prefix endpoint needs `sudo`.\n\n- Disabling the mount revokes the leases of every role on it, not just `readonly`, and removes the engine.\n- Without `-prefix`, the argument is treated as one exact lease ID, which this path is not.\n- `vault token revoke -mode=path` revokes tokens created under an auth path, not secret leases.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            },
+            {
+              "title": "lease revoke command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/revoke"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A self-managed Vault cluster uses integrated storage with five voting nodes. How many nodes can fail while the cluster keeps quorum and continues to serve requests?",
+          "options": [
+            "One node, because Raft needs four of five nodes for quorum",
+            "Three nodes, because quorum needs only two of five nodes",
+            "Four nodes, as long as the active node stays healthy",
+            "Two nodes, because quorum needs three of five nodes"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Raft needs a **majority (quorum)** of voters, which for five nodes is **three**, so the cluster tolerates **two failures**. This is why odd-sized clusters of three or five voters are common.\n\n- A majority of five is three, not four.\n- Two of five is not a majority, so quorum would be lost.\n- With only one node left there is no majority, whatever role it held.",
+          "references": [
+            {
+              "title": "Integrated storage",
+              "url": "https://developer.hashicorp.com/vault/docs/internals/integrated-storage"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "A CI system has to deliver an AppRole secret ID to a new application. The security team wants to make sure that only one party can ever read the secret ID, and to be able to tell if it was intercepted on the way. What should the CI system use?",
+          "options": [
+            "Encrypt the secret ID with a transit key and send the ciphertext",
+            "Response wrapping, so the application receives a wrapping token",
+            "Store the secret ID in KV version 2 so every read is versioned",
+            "A batch token that contains the secret ID in its metadata fields"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Response wrapping** puts the response in the cubbyhole of a **single-use wrapping token** with a short TTL. Only one party can unwrap it, and if the application finds the token already used, it knows the secret ID was **intercepted**.\n\n- Transit ciphertext could be decrypted by anyone with decrypt permission, and gives no sign of interception.\n- KV versioning keeps history; it does not limit who reads the value or show who read it first.\n- Token metadata is visible to anyone who can look up the token and offers no single-use guarantee.",
+          "references": [
+            {
+              "title": "Response wrapping",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/response-wrapping"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "After rotating the transit key `payments`, the security team wants all stored ciphertext moved to the latest key version. The batch job doing this must never handle plaintext. Which endpoint should the job call for each value?",
+          "options": [
+            "`transit/rewrap/payments` with the existing ciphertext",
+            "`transit/decrypt/payments`, then `transit/encrypt/payments`",
+            "`transit/keys/payments/config` with `min_encryption_version`",
+            "`transit/keys/payments/trim` with `min_available_version`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Rewrap** decrypts and re-encrypts **inside Vault** with the **latest key version** and returns new ciphertext. It **never returns plaintext**, so it can be given to jobs that must not see the data.\n\n- Decrypting and encrypting again would expose plaintext to the job.\n- `min_encryption_version` controls which version new encryptions use; it does not touch existing ciphertext.\n- Trimming permanently deletes old key versions and does not update any ciphertext.",
+          "references": [
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            },
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "True or false: once a Vault node that uses a Shamir seal has been unsealed, it stays unsealed after the Vault process is restarted.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**False.** A node stays unsealed only until it is resealed through the API, **restarted**, or hits an unrecoverable storage error. After a restart it starts **sealed** and needs the threshold of key shares again.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "True or false: when a Vault token is revoked, Vault also revokes the leases of the dynamic secrets that were created using that token.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** Leases are tied to the token that created them. When a token is revoked (or expires), Vault revokes its leases, and the leases of its child tokens, so the dynamic credentials are invalidated as well.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            },
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault tokens",
+          "prompt": "A long-running service needs a token that will keep working even if the administrator's token that created it is revoked. Which two commands create such a token? (Choose two.)",
+          "options": [
+            "`vault token create -policy=svc -orphan`",
+            "`vault token create -policy=svc -period=24h`",
+            "`vault token create -policy=svc -type=batch`",
+            "`vault token create -policy=svc -use-limit=100`",
+            "`vault write auth/token/create-orphan policies=svc`"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Both **`vault token create -orphan`** (which needs **sudo**) and the **`auth/token/create-orphan`** endpoint create an **orphan token** with no parent, so revoking the administrator's token does not affect it. A token role with `orphan=true` is another option.\n\n- `-period=24h`: creates a periodic token that is still a child of the creator.\n- `-type=batch`: a batch token that is not an orphan stops working when its parent is revoked.\n- `-use-limit=100`: limits the number of uses and does not change the parent relationship.",
+          "references": [
+            {
+              "title": "token create command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/token/create"
+            },
+            {
+              "title": "Token auth method API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/auth/token"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "True or false: the transit secrets engine stores the plaintext and ciphertext it processes, so an application can retrieve them later.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**False.** Transit **does not store the data** it encrypts or decrypts. The application keeps the ciphertext in its own storage; Vault stores only the encryption keys.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "True or false: when several path rules in a token's policies match a request, Vault always applies the rule that appears last in the policy file.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "False. Vault applies the **most specific match** using its **priority matching** rules (for example, an exact path beats a glob, and a longer prefix beats a shorter one). The order of rules in a file does not matter. If the same pattern appears in several policies, their capabilities are combined.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "A developer asks why Vault returned a `lease_id` along with a set of dynamic database credentials. What is the purpose of the lease ID?",
+          "options": [
+            "It is a second credential that the application must send to the database with the username and password",
+            "It identifies the lease so that the secret can be looked up, renewed or revoked before it expires",
+            "It is the accessor of the token that requested the secret and can be used to revoke that token",
+            "It is the key version Vault used to encrypt the credentials before returning them to the client"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The lease ID **identifies the lease** attached to a dynamic secret. Clients and operators pass it to `vault lease lookup`, `vault lease renew` and `vault lease revoke` to manage that secret's lifetime.\n\n- The database never sees the lease ID; it only receives the generated username and password.\n- A token accessor is a different value, returned by token creation and `vault token lookup`.\n- Lease IDs have nothing to do with encryption key versions; credentials are returned over TLS, not encrypted with a key version.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "A KV version 2 secrets engine is mounted at `secret/`. Which HTTP API request reads the current version of the secret `app/config`?",
+          "options": [
+            "`GET /v1/secret/app/config`",
+            "`GET /v1/secret/metadata/app/config`",
+            "`GET /v1/sys/secret/app/config`",
+            "`GET /v1/secret/data/app/config`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "KV version 2 reads secret data under the **`data/`** prefix: **`/v1/<mount>/data/<path>`**, with the token in the `X-Vault-Token` header. (`vault kv get` adds the prefix for you.)\n\n- Without `data/` is the KV version 1 path layout.\n- `metadata/` returns versions and timestamps, not the secret values.\n- `/sys/` is for Vault system configuration, not for KV data.",
+          "references": [
+            {
+              "title": "KV v2 secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2"
+            },
+            {
+              "title": "KV secrets engine - version 2",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "A team uses the Vault Secrets Operator (VSO) to sync a database password into their Kubernetes namespace. With VSO's standard sync, how do the application pods consume the secret?",
+          "options": [
+            "They call the Vault API with a token that VSO places in a sidecar",
+            "They read a native Kubernetes Secret, as env vars or a volume",
+            "They read a file rendered by a Vault Agent that VSO injects",
+            "They receive the value over a gRPC stream from the operator pod"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "VSO watches its **custom resources** and **syncs secret data from Vault into a native Kubernetes Secret**. Pods consume it like any other Secret, through **environment variables or a mounted volume**, without being Vault-aware.\n\n- VSO does not inject sidecars or hand Vault tokens to application pods.\n- Rendering files through injected agents is the Vault Agent Injector approach, not VSO.\n- The operator writes to Kubernetes Secrets; it does not stream secrets to pods.\n\n(VSO Enterprise also offers a CSI driver that mounts secrets directly into pods.)",
+          "references": [
+            {
+              "title": "Vault Secrets Operator",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "A platform engineer must give team A its own KV version 2 secrets engine mounted at `team-a/`. Which CLI command does this?",
+          "options": [
+            "`vault secrets enable -path=team-a kv-v2`",
+            "`vault kv enable -version=2 team-a`",
+            "`vault secrets create -path=team-a kv-v2`",
+            "`vault policy write team-a kv-v2`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Secrets engines are enabled with **`vault secrets enable`**, with **`-path`** for the mount path and the plugin type. **`kv-v2`** selects KV version 2 (`-version=2 kv` is the equivalent form).\n\n- `vault kv` works with data in a KV engine; it has no `enable` subcommand.\n- There is no `vault secrets create` command.\n- `vault policy write` creates a policy, not a secrets engine.",
+          "references": [
+            {
+              "title": "secrets enable command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/secrets/enable"
+            },
+            {
+              "title": "Set up the KV v2 plugin",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2/setup"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "After initialising a production cluster, the security team asks how root tokens should be handled. Which approach follows Vault's recommended practice?",
+          "options": [
+            "Keep the initial root token in a password manager and use it for daily administration",
+            "Revoke the initial root token after setup, and generate a new one with a key quorum only when needed",
+            "Rely on root tokens expiring automatically after the system maximum TTL of 32 days",
+            "Disable root tokens permanently after setup, because Vault has no way to create a new one once initialised"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Root tokens can do **anything** and **never expire**. Use the initial root token only for **initial setup**, **revoke** it, and when root access is needed again, generate a new root token with **`vault operator generate-root`**, which needs a **quorum of unseal or recovery key holders**. Revoke that token as soon as the task is done.\n\n- Daily use of the root token: breaks least privilege; admins should use tokens with admin policies.\n- Expiring after 32 days: root tokens have no TTL.\n- Cannot create a new one: `vault operator generate-root` exists for this purpose.",
+          "references": [
+            {
+              "title": "Tokens: root tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens#root-tokens"
+            },
+            {
+              "title": "operator generate-root command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/operator/generate-root"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "A platform runs thousands of short-lived serverless functions, each needing a Vault token for a few minutes. The team wants tokens that are lightweight, are not written to Vault's storage, and do not need to be renewed. Which type of token fits best?",
+          "options": [
+            "Periodic service tokens",
+            "Orphan service tokens",
+            "Root tokens with a short TTL",
+            "Batch tokens"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Batch tokens** are encrypted blobs that are **not persisted to storage**, so they cost far less to create at high volume. They have a **fixed TTL**, cannot be renewed and are ideal for short, high-volume workloads.\n\n- Periodic service tokens: written to storage and designed for long-running services that renew.\n- Orphan service tokens: still service tokens written to storage; orphan status only changes revocation with the parent.\n- Root tokens: unrestricted and never appropriate for application workloads.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "A team syncs a KV v2 secret with a `VaultStaticSecret` resource that has `refreshAfter: 1h`. They want the Kubernetes Secret updated within moments of a change in Vault, not up to an hour later. Their cluster runs Vault Enterprise. What should they do?",
+          "options": [
+            "Turn on the encrypted client cache so VSO keeps secrets in memory",
+            "Add `rolloutRestartTargets` so the Deployment restarts every hour",
+            "Switch the resource to `VaultDynamicSecret` so it renews its lease",
+            "Set `syncConfig.instantUpdates: true` and allow event subscription"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Instant updates** use **Vault event notifications** (a **Vault Enterprise** feature): Vault notifies VSO when the secret changes and VSO updates the Kubernetes Secret right away. Set **`syncConfig.instantUpdates: true`** and give the VaultAuth role's policy `read`, `list` and `subscribe` (with `subscribe_event_types = [\"*\"]`) on the KV mount path, `read` on `sys/events/subscribe/kv*` and `read` on `sys/mounts/*`. For KV secrets this requires Vault Enterprise 1.13 or later. Keeping a periodic refresh is still recommended because event delivery is not guaranteed.\n\n- The client cache stores Vault client tokens and leases; it does not detect secret changes.\n- `rolloutRestartTargets` restarts workloads after a sync; it does not make the sync happen sooner.\n- `VaultDynamicSecret` is for dynamic, lease-based credentials, not static KV secrets.",
+          "references": [
+            {
+              "title": "VSO instant updates",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso/sources/vault/instant-updates"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "An application has stored thousands of values encrypted with version 1 of the transit key `payments`. An operator runs `vault write -f transit/keys/payments/rotate`. The key's `min_decryption_version` is 1. What happens to the stored `vault:v1:` ciphertext?",
+          "options": [
+            "It is re-encrypted by Vault in place with key version 2",
+            "It can no longer be decrypted, so the data must be re-encrypted",
+            "It is decrypted only after an operator restores version 1 from backup",
+            "It can still be decrypted, while new encryptions use key version 2"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Rotating** adds a **new key version** that is used for **new encryptions**. Older versions are kept, so ciphertext from version 1 **still decrypts** as long as `min_decryption_version` allows it.\n\n- Vault never sees the stored ciphertext, which lives in the application's database, so it cannot re-encrypt it.\n- Older versions stay available for decryption after a rotation.\n- Version 1 is not removed by a rotation, so there is nothing to restore.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "An administrator creates a token for an application:\n\n```shell-session\n$ vault token create -policy=app\nKey                  Value\n---                  -----\ntoken                hvs.EXAMPLEtoken1234\ntoken_accessor       EXAMPLEaccessor5678\ntoken_duration       768h\ntoken_renewable      true\ntoken_policies       [\"app\" \"default\"]\n```\n\nThe administrator records only the `token_accessor` value. What can be done later with that value alone?",
+          "options": [
+            "Look up the token's properties and revoke it, without knowing the token itself",
+            "Log in to Vault with the same policies as the application",
+            "Recover the token value from the audit log by searching for the accessor",
+            "Create child tokens that inherit the application's policies"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **token accessor** is a reference to a token that allows **limited actions**: **looking up** the token's properties (without its ID), looking up its capabilities, **renewing** it and **revoking** it. It is useful for revoking tokens, for example in incident response, without handling the secret token value.\n\n- Log in: an accessor cannot be used to authenticate.\n- Recover the token from audit logs: audit logs store HMACs of token values, and the accessor does not reveal the token.\n- Create child tokens: only a token itself can create child tokens.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "A database role has a default TTL of 1 hour and a max TTL of 4 hours. An application renewed its lease several times, and the lease was issued 3 hours ago. It now runs `vault lease renew -increment=2h <lease_id>`. What is the result?",
+          "options": [
+            "The lease is extended to expire 2 hours from now, because the requested increment is honoured",
+            "The request is rejected and Vault revokes the lease at once because the max TTL was exceeded",
+            "The lease is extended to expire 5 hours after it was issued, because increments add to the TTL",
+            "The lease is extended to expire about 1 hour from now, because the TTL is capped at the max TTL"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A renewal can never take a lease past its **max TTL**. Vault **caps** the new TTL at the time left before the max TTL (about 1 hour here) and returns a warning; it does not reject the request.\n\n- A 2-hour TTL would end 5 hours after issue, beyond the 4-hour max TTL.\n- Increments are measured from the current time, and are still capped by the max TTL.\n- Vault does not revoke a lease because a renewal asked for too much; it caps the TTL.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "A team runs a batch application on virtual machines in its own data centre. The application needs to log in to Vault automatically, without a person typing a password, and the team wants the login to use a role identifier plus a separately delivered secret. Which auth method fits best?",
+          "options": [
+            "AppRole",
+            "Userpass",
+            "GitHub",
+            "OIDC"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**AppRole** is designed for **machines and applications**: the client logs in with a **RoleID** (like a username) and a **SecretID** (like a password) that can be delivered separately, limited in uses and time, and bound to CIDR ranges.\n\n- Userpass: a username and password method intended for people.\n- GitHub: authenticates people with a GitHub personal access token.\n- OIDC: a browser-based single sign-on flow for people.",
+          "references": [
+            {
+              "title": "AppRole auth method",
+              "url": "https://developer.hashicorp.com/vault/docs/auth/approle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "A developer decrypts a value with the transit engine:\n\n```\n$ vault write transit/decrypt/orders ciphertext=\"vault:v1:EXAMPLE8SDd/H1NrZ1rd0NFVcVyAeSwMBRNnRRKFXmZPOt\"\nKey          Value\n---          -----\nplaintext    bXkgc2VjcmV0IGRhdGE=\n```\n\nWhat must the application do with the `plaintext` value?",
+          "options": [
+            "Decrypt it again, because transit returns it wrapped with the latest key",
+            "Send it to `transit/rewrap/orders`, because it is still encrypted",
+            "Base64-decode it to get the original data",
+            "Hex-decode it, because transit returns raw key bytes"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Transit **returns plaintext base64-encoded**, because the data it encrypts may be binary. The application **base64-decodes** the value to get the original data (`my secret data` here).\n\n- The value is already decrypted; decrypting again would fail.\n- Rewrap takes ciphertext and returns ciphertext under the latest key version.\n- The encoding is base64, not hex, and the value is the data, not key material.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            },
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "An auditor asks how Vault protects secrets that it writes to its storage backend. Which statement is accurate?",
+          "options": [
+            "The barrier encrypts data with AES-256-GCM before it leaves Vault for storage",
+            "The storage backend encrypts each entry with a key that Vault passes to it at startup",
+            "Vault relies on the TLS connection to the storage backend to keep stored data private",
+            "Vault writes plaintext entries and relies on ACL policies to block access to storage"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Vault treats the storage backend as **untrusted**. Everything passes through the **barrier**, which encrypts data with **AES-256-GCM** before it is sent to storage, so a copy of the storage contains only ciphertext.\n\n- Vault never hands its keys to the storage backend; storage only ever sees encrypted data.\n- TLS protects data in transit, not data at rest in the storage backend.\n- ACL policies control API requests to Vault; they do not protect the raw data in storage.",
+          "references": [
+            {
+              "title": "Architecture",
+              "url": "https://developer.hashicorp.com/vault/docs/internals/architecture"
+            },
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "During unsealing, Vault reconstructs the unseal key from key shares. What does Vault use the unseal key to decrypt?",
+          "options": [
+            "The keyring entries directly, without any intermediate key",
+            "The root key, which in turn decrypts the encryption keyring",
+            "The private key of the TLS certificate on the API listener",
+            "The recovery keys that operators received at initialization"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Vault uses a key hierarchy: the **unseal key** decrypts the **root key**, and the root key decrypts the **keyring** that holds the encryption key used for data in storage.\n\n- The unseal key does not decrypt the keyring directly; the root key sits in between.\n- TLS certificates and keys are configured on the listener and are not protected by the seal.\n- Recovery keys belong to auto unseal and are not decrypted by an unseal key.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            },
+            {
+              "title": "Architecture",
+              "url": "https://developer.hashicorp.com/vault/docs/internals/architecture"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "True or false: in the Vault UI, an operator can enable a secrets engine by choosing the engine type and entering a mount path, which calls the same `sys/mounts` API as `vault secrets enable`.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** The UI offers the same operation as `vault secrets enable`: the operator chooses the **engine type** and a **mount path**, and Vault mounts it through `POST /v1/sys/mounts/:path`.",
+          "references": [
+            {
+              "title": "Set up the KV v2 plugin",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2/setup"
+            },
+            {
+              "title": "Secrets engines",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A company runs Vault Enterprise in Europe and opens an office in Asia. Applications in Asia should read secrets from a nearby Vault cluster to cut latency, while the European cluster remains the system of record. Which feature fits?",
+          "options": [
+            "Performance replication with an Asia cluster as a performance secondary",
+            "Disaster recovery replication with an Asia cluster as a DR secondary",
+            "Daily integrated storage snapshots restored into a cluster in Asia",
+            "Adding standby nodes in Asia to the existing European Raft cluster"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Performance replication** (Vault Enterprise) creates **secondary clusters that serve client requests** locally, handling reads and forwarding writes for replicated data to the primary.\n\n- A DR secondary does not serve client requests until it is promoted.\n- Restored snapshots would be a separate, stale copy, not a replicated cluster.\n- Standby nodes in one cluster forward requests to the active node, so they do not cut latency; stretching Raft across regions also adds latency to every write.",
+          "references": [
+            {
+              "title": "Vault Enterprise replication",
+              "url": "https://developer.hashicorp.com/vault/docs/enterprise/replication"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Access management architecture",
+          "prompt": "Which two capabilities are features of Vault Agent? (Choose two.)",
+          "options": [
+            "Unsealing the Vault servers it connects to when they restart",
+            "Syncing secrets into Kubernetes Secret objects through CRDs",
+            "Auto-auth that logs in to Vault and keeps the resulting token renewed",
+            "Replicating secrets to a local Raft store for offline reads",
+            "Running a child process with secrets passed as environment variables"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "Vault Agent provides **auto-auth** (log in and manage token renewal), templating, caching, and **process supervisor mode**, which runs a child process with Vault secrets injected as **environment variables**.\n\n- Vault Agent is a client daemon; it does not unseal servers.\n- Syncing secrets into Kubernetes Secrets through CRDs is what the Vault Secrets Operator does.\n- Vault Agent does not run a Raft store or replicate Vault data.",
+          "references": [
+            {
+              "title": "Vault Agent",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent"
+            },
+            {
+              "title": "Process supervisor mode",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/process-supervisor"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "Review this Vault Agent configuration.\n\n```hcl\nauto_auth {\n  method \"approle\" {\n    config = {\n      role_id_file_path   = \"/etc/vault/role-id\"\n      secret_id_file_path = \"/etc/vault/secret-id\"\n    }\n  }\n\n  sink \"file\" {\n    config = {\n      path = \"/home/app/.vault-token\"\n    }\n  }\n}\n```\n\nWhat does the `sink` block do?",
+          "options": [
+            "Writes the token that auto-auth obtains to the file, each time it changes",
+            "Reads an existing token from the file and uses it in place of AppRole",
+            "Stores the AppRole secret ID in the file after the agent reads it",
+            "Caches the secrets the agent reads so they survive an agent restart"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Auto-auth has two parts: the **method** gets a token (here AppRole) and the **sink** is where the agent **writes the token whenever it changes**, so local clients can use it.\n\n- The sink is an output; the method is what authenticates.\n- The secret ID is read from `secret_id_file_path`; the sink does not store it.\n- A sink holds the auto-auth token only; it does not cache secrets.",
+          "references": [
+            {
+              "title": "Auto-authentication",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "A transit key named `payments` exists. Which command encrypts the value `4111-EXAMPLE` correctly?",
+          "options": [
+            "`vault write transit/encrypt/payments plaintext=\"4111-EXAMPLE\"`",
+            "`vault write transit/encrypt/payments plaintext=$(echo -n \"4111-EXAMPLE\" | base64)`",
+            "`vault kv put transit/payments plaintext=$(echo -n \"4111-EXAMPLE\" | base64)`",
+            "`vault read transit/encrypt/payments plaintext=$(echo -n \"4111-EXAMPLE\" | base64)`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Transit expects the **plaintext to be base64-encoded**, and encryption is a **write** to **`transit/encrypt/<key>`**. The response contains ciphertext such as `vault:v1:...` for the application to store.\n\n- Raw text that is not base64 fails with a base64 decoding error.\n- `vault kv put` writes to a KV engine; transit does not store data.\n- Encryption is a write operation; `vault read` does not send plaintext to be encrypted.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            },
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "An operator runs the following command, which prompts for a password:\n\n```shell-session\n$ vault login -method=userpass username=alice\nPassword (will be hidden):\n```\n\nWhich HTTP API request does the CLI send to Vault to complete this login?",
+          "options": [
+            "`GET /v1/auth/userpass/users/alice` with the password in a header",
+            "`POST /v1/sys/auth/userpass` with the username and password in the body",
+            "`POST /v1/auth/token/create` with the username and password as metadata",
+            "`POST /v1/auth/userpass/login/alice` with the password in the request body"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The userpass login endpoint is **`auth/<mount>/login/<username>`**, called with **`POST`** and the **password** in the JSON body. `vault login -method=userpass` simply wraps this API call and stores the returned token.\n\n- `GET auth/userpass/users/alice`: reads the user's configuration and needs admin rights; it does not log in.\n- `POST sys/auth/userpass`: enables an auth method at that path; it is not a login.\n- `POST auth/token/create`: creates a child token from an existing token and does not check a password.",
+          "references": [
+            {
+              "title": "Userpass auth method",
+              "url": "https://developer.hashicorp.com/vault/docs/auth/userpass"
+            },
+            {
+              "title": "login command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/login"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "True or false: the Vault Secrets Operator can persist its Vault client cache in Kubernetes and encrypt it with the Vault transit secrets engine, so that dynamic secret leases survive operator restarts.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** By default the client cache is not persisted. VSO can **persist the client cache and encrypt it with transit**, which HashiCorp recommends when using **dynamic secrets** so leases are kept through restarts and upgrades.",
+          "references": [
+            {
+              "title": "VSO encrypted client cache",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso/sources/vault/client-cache"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "An auditor asks how Vault decides whether a token may perform a request. Which statement describes Vault's policy model?",
+          "options": [
+            "Access is allowed by default, and policies list the paths a token is denied",
+            "Access is denied by default, and an explicit deny overrides any grant",
+            "Access is denied by default, and when rules conflict the policy attached to the token first wins",
+            "Access is denied by default, and the most permissive matching rule wins, even over a `deny`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Vault is **deny by default**: a token can do nothing on a path unless one of its policies **explicitly grants** a capability there, and a **`deny`** capability takes precedence over any grant on the path it matches.\n\n- Allowed by default: the opposite of how Vault works.\n- First attached policy wins: the order in which policies are attached to a token has no effect.\n- Most permissive rule wins: a `deny` on a path cannot be overridden by a grant on that path.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "True or false: an orphan batch token created on a performance primary can be used on that primary's performance secondaries.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** **Orphan batch tokens** can be used across performance replication clusters. **Service tokens** cannot, because each performance secondary issues and manages its own.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "An operator runs the commands below on a workstation.\n\n```shell\n$ export VAULT_ADDR=https://vault.example.com:8200\n$ vault status\nError checking seal status: Get \"https://vault.example.com:8200/v1/sys/seal-status\":\ntls: failed to verify certificate: x509: certificate signed by unknown authority\n```\n\nThe server certificate is issued by the company's internal CA, and the CA file is at `/etc/pki/example-ca.pem`. Which environment variable fixes the error while keeping certificate verification on?",
+          "options": [
+            "`VAULT_SKIP_VERIFY=true`",
+            "`VAULT_CLIENT_CERT=/etc/pki/example-ca.pem`",
+            "`VAULT_CACERT=/etc/pki/example-ca.pem`",
+            "`VAULT_TLS_SERVER_NAME=example-ca.pem`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**`VAULT_CACERT`** points the CLI at a PEM-encoded CA certificate used to **verify the server's TLS certificate**, so the CLI trusts the internal CA without turning verification off.\n\n- `VAULT_SKIP_VERIFY` disables certificate verification, which removes the protection rather than fixing trust.\n- `VAULT_CLIENT_CERT` sets a client certificate for mutual TLS; it does not add a trusted CA.\n- `VAULT_TLS_SERVER_NAME` sets the name used for SNI when connecting; it does not supply a CA.",
+          "references": [
+            {
+              "title": "Vault CLI environment variables",
+              "url": "https://developer.hashicorp.com/vault/docs/commands#environment-variables"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "An operator checks a node after a restart.\n\n```shell\n$ vault status\nKey                Value\n---                -----\nSeal Type          shamir\nInitialized        true\nSealed             true\nTotal Shares       5\nThreshold          3\nUnseal Progress    1/3\nUnseal Nonce       0f2b6c1e-EXAMPLE\nVersion            1.19.0\nStorage Type       raft\nHA Enabled         true\n```\n\nWhat is still needed to unseal this node?",
+          "options": [
+            "Three more unseal key shares, because progress resets after a restart",
+            "One more unseal key share and the initial root token",
+            "Four more unseal key shares, one from each remaining key holder",
+            "Two more unseal key shares, each different from the one already given"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **threshold is 3** and **unseal progress is 1/3**, so **two more distinct key shares** are needed. Vault then reconstructs the unseal key and unseals the node.\n\n- Progress shows 1/3 now, so one share has already been accepted for this unseal attempt.\n- The root token is not part of unsealing; only key shares are.\n- Only the threshold (3) is needed, not all 5 shares.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "An operator's policy grants `update` on `sys/seal`, but `vault operator seal` still returns `permission denied`. Which capability must be added on `sys/seal`?",
+          "options": [
+            "`sudo`",
+            "`create`",
+            "`patch`",
+            "`list`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`sys/seal` is a **root-protected** path. Besides the normal capability (`update`), the policy must grant **`sudo`** for the request to succeed.\n\n- `create`: allows creating new data; it does not unlock root-protected paths.\n- `patch`: allows partial updates of existing data.\n- `list`: allows listing keys and is not used by the seal operation.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            },
+            {
+              "title": "Tutorial: Vault policies",
+              "url": "https://developer.hashicorp.com/vault/tutorials/policies/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "An application token shows the following:\n\n```shell-session\n$ vault token lookup\nKey                 Value\n---                 -----\ncreation_ttl        1h\nexplicit_max_ttl    4h\nnum_uses            0\norphan              false\npolicies            [app default]\nrenewable           true\nttl                 52m10s\ntype                service\n```\n\nThe application renews the token every 30 minutes. What happens to the token?",
+          "options": [
+            "It never expires, because each renewal resets the 1-hour TTL",
+            "It stops working after 1 hour, because renewals cannot extend the creation TTL",
+            "It expires 4 hours after creation, because renewals cannot pass the explicit max TTL",
+            "It expires after 4 renewals, because `explicit_max_ttl` counts renewals"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Renewing a service token **resets its TTL**, but never beyond its **maximum TTL**. Here **`explicit_max_ttl` is 4h**, a hard limit measured **from creation** that renewals cannot extend, so the token is revoked 4 hours after it was created.\n\n- Never expires: renewals are capped by the max TTL; only periodic tokens without a max TTL can live indefinitely.\n- Stops after 1 hour: renewals do extend the TTL up to the maximum.\n- Counts renewals: the max TTL is a duration, and `num_uses` (0 here, meaning unlimited) is a different limit.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault policies",
+          "prompt": "Developers must be able to read the secrets under `team-a/` in the KV version 2 engine mounted at `secret/`, and see their names with `vault kv list secret/team-a/`, but must not change them. Which two policy blocks together meet this requirement with least privilege? (Choose two.)",
+          "options": [
+            "`path \"secret/team-a/*\" { capabilities = [\"read\", \"list\"] }`",
+            "`path \"secret/data/team-a/*\" { capabilities = [\"read\"] }`",
+            "`path \"secret/metadata/team-a/*\" { capabilities = [\"list\"] }`",
+            "`path \"secret/data/team-a/*\" { capabilities = [\"read\", \"update\"] }`",
+            "`path \"secret/metadata/team-a/*\" { capabilities = [\"list\", \"sudo\"] }`"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "KV version 2 uses separate API paths: secret values are read under **`secret/data/`** and key names are listed under **`secret/metadata/`**. So the policy needs **`read` on `secret/data/team-a/*`** and **`list` on `secret/metadata/team-a/*`**.\n\n- `secret/team-a/*`: the `kv` CLI hides the `data/` and `metadata/` segments, but policies must use the real API paths.\n- `read` and `update` on `data/`: `update` would let developers change secrets.\n- `list` and `sudo` on `metadata/`: `sudo` is not needed and breaks least privilege.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            },
+            {
+              "title": "KV version 2 secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "An administrator has written the rules for a new policy in the file `app-read.hcl`. Which command uploads it to Vault as a policy named `app-read`?",
+          "options": [
+            "`vault policy create app-read app-read.hcl`",
+            "`vault policy fmt app-read app-read.hcl`",
+            "`vault write sys/policy app-read.hcl`",
+            "`vault policy write app-read app-read.hcl`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**`vault policy write <name> <file>`** creates the policy, or replaces it if it already exists. `vault policy list` and `vault policy read app-read` confirm the result.\n\n- `vault policy create`: there is no `create` subcommand for policies.\n- `vault policy fmt`: formats an HCL file locally and does not upload anything.\n- `vault write sys/policy app-read.hcl`: the API needs the policy name in the path and the rules in a `policy` field, so this command is incomplete.",
+          "references": [
+            {
+              "title": "policy write command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/policy/write"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "A cluster uses AWS KMS auto unseal. The KMS key was deleted by mistake, and the nodes restarted and are now sealed. The operators still hold the recovery keys from initialization. What is true?",
+          "options": [
+            "The recovery keys can unseal the nodes once a threshold of them is entered",
+            "The recovery keys can decrypt the root key if the seal is migrated to Shamir",
+            "Vault falls back to the Shamir seal and asks for the recovery keys instead",
+            "The recovery keys cannot unseal the nodes, as they cannot decrypt the root key"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With auto unseal, **recovery keys** authorize operations such as generating a root token, but they **cannot decrypt the root key**. If the seal mechanism is lost, the recovery keys **cannot unseal** Vault.\n\n- Recovery keys are not a replacement for the KMS key when unsealing.\n- Seal migration still needs the current seal to be available to decrypt the root key.\n- Vault does not fall back to Shamir automatically; it depends on the configured seal.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            },
+            {
+              "title": "Seal configuration",
+              "url": "https://developer.hashicorp.com/vault/docs/configuration/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "True or false: with the transit secrets engine, an application can encrypt and decrypt data without ever having access to the encryption key itself.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** The keys stay **inside Vault**. The application sends plaintext or ciphertext to the transit endpoints and gets the result back, so the key never has to be distributed to the application.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "The transit key `payments` is at version 3. All stored ciphertext has been rewrapped to version 3, and the security team now wants to stop anyone decrypting ciphertext made with versions 1 and 2. Which command does this?",
+          "options": [
+            "`vault write -f transit/keys/payments/rotate`",
+            "`vault delete transit/keys/payments`",
+            "`vault write transit/keys/payments/config min_encryption_version=3`",
+            "`vault write transit/keys/payments/config min_decryption_version=3`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**`min_decryption_version`** sets the **oldest key version allowed to decrypt**. Setting it to 3 makes Vault refuse `vault:v1:` and `vault:v2:` ciphertext while version 3 keeps working.\n\n- Rotating creates version 4 and leaves older versions able to decrypt.\n- Deleting the key would make all ciphertext undecryptable, and is blocked while `deletion_allowed` is false.\n- `min_encryption_version` sets the lowest version a request may encrypt with; it does not change which versions can decrypt.",
+          "references": [
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault policies",
+          "prompt": "A team is writing policies and wants to be sure what each capability allows. Which two statements about Vault policy capabilities are true? (Choose two.)",
+          "options": [
+            "`write` grants both `create` and `update` on a path",
+            "`read` on a path also lets a token list the keys under it",
+            "`list` lets a token list keys at a path but not read their values",
+            "`sudo` on its own lets a token read any secret in Vault",
+            "`patch` allows partial updates to existing data at a path"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "**`list`** returns key names only and does **not** return values. **`patch`** allows **partial updates** of existing data (for example, `vault kv patch`).\n\n- `write`: is not a Vault capability; the write capabilities are `create` and `update`.\n- `read` does not include `list`; each must be granted separately.\n- `sudo` only adds access to root-protected paths when combined with another capability; it grants nothing on its own.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Access management architecture",
+          "prompt": "Which two statements about the Vault Secrets Operator (VSO) are true? (Choose two.)",
+          "options": [
+            "It watches its custom resources and syncs Vault data to Kubernetes Secrets",
+            "It needs a Vault Agent sidecar in every application pod",
+            "It works only with Vault Enterprise or HCP Vault Dedicated",
+            "It can roll out a restart of a Deployment when a synced secret changes",
+            "It supports only KV version 2 as a source of secret data"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "VSO **watches its CRDs** and **writes secret data from Vault into Kubernetes Secrets**, keeping them in sync. It can also **restart Deployments, ReplicaSets, and StatefulSets** after a secret rotates.\n\n- VSO runs as an operator; application pods need no sidecar.\n- VSO works with Vault Community Edition, Vault Enterprise, and HCP Vault Dedicated; only some features, such as instant updates, need Enterprise.\n- VSO syncs KV version 1 and 2 secrets (`VaultStaticSecret`), credentials from dynamic engines (`VaultDynamicSecret`) and PKI certificates (`VaultPKISecret`).",
+          "references": [
+            {
+              "title": "Vault Secrets Operator",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso"
+            },
+            {
+              "title": "VSO with Vault as a secret source",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso/sources/vault"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "CI administrators must create tokens for pipelines that carry the `ci` policy and keep working after the administrator's own token is revoked. The administrators must not be granted `sudo`. What should be set up?",
+          "options": [
+            "A token role `auth/token/roles/ci` with `orphan=true` and `allowed_policies=ci`, plus `update` on `auth/token/create/ci`",
+            "`sudo` and `update` on `auth/token/create`, so the administrators can pass `-orphan` when they create each token",
+            "Batch tokens that each administrator creates for the pipelines with `vault token create -type=batch -policy=ci`",
+            "Child tokens that each administrator creates for the pipelines with `-use-limit=0`, so that uses are never exhausted"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **token role** with **`orphan=true`** makes every token created through it an **orphan**, and **`allowed_policies`** limits what those tokens can carry. The administrators only need **`update` on `auth/token/create/ci`**, not `sudo`.\n\n- `sudo` with `-orphan`: works, but the requirement rules out granting `sudo`.\n- Batch tokens: a batch token that is not an orphan stops working when its parent is revoked.\n- `-use-limit=0`: removes the use limit but the token is still a child, so it is revoked with its parent.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            },
+            {
+              "title": "Token auth method API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/auth/token"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "True or false: the token auth method is built in and is available at `auth/token/` without an administrator having to enable it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "True. The **token auth method** is **built in** and automatically available at `auth/token/`. Every other auth method ultimately issues a token, and the token method is also used to create, look up and revoke tokens.",
+          "references": [
+            {
+              "title": "Token auth method",
+              "url": "https://developer.hashicorp.com/vault/docs/auth/token"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "A token has only this policy attached:\n\n```hcl\npath \"kv/data/+/config\" {\n  capabilities = [\"read\"]\n}\n```\n\nWhich path can the token read?",
+          "options": [
+            "`kv/data/payments/eu/config`",
+            "`kv/data/config`",
+            "`kv/metadata/payments/config`",
+            "`kv/data/payments/config`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "In a policy path, **`+`** matches **exactly one path segment**, so `kv/data/+/config` matches `kv/data/payments/config`.\n\n- `kv/data/payments/eu/config`: has two segments where `+` allows only one.\n- `kv/data/config`: has no segment where the `+` is.\n- `kv/metadata/payments/config`: starts with `kv/metadata/`, not `kv/data/`.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "A company wants its engineers to sign in to the Vault UI through the corporate identity provider, using single sign-on in the browser. The identity provider supports OpenID Connect. Which auth method meets this need?",
+          "options": [
+            "AppRole",
+            "JWT/OIDC",
+            "AWS",
+            "TLS certificates"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **JWT/OIDC** auth method supports the **OIDC browser flow**: the UI (or `vault login -method=oidc`) redirects the user to the identity provider and Vault issues a token after a successful sign-in. This suits **human** users and single sign-on.\n\n- AppRole: a machine method based on RoleID and SecretID.\n- AWS: authenticates AWS IAM principals or EC2 instances, not people through a browser.\n- TLS certificates: authenticates with client certificates and does not provide single sign-on with an identity provider.",
+          "references": [
+            {
+              "title": "JWT/OIDC auth method",
+              "url": "https://developer.hashicorp.com/vault/docs/auth/jwt"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "A developer is comparing token types for a new workload. Which statement is true of batch tokens compared with service tokens?",
+          "options": [
+            "They are written to storage and can be renewed up to a maximum TTL",
+            "They have no accessor and cannot be renewed or create child tokens",
+            "They can be periodic, so they never expire while they are renewed",
+            "They can be created as root tokens for emergency access"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Batch tokens** are lightweight and are not stored. Compared with service tokens they have **no accessor**, **cannot be renewed**, **cannot create child tokens**, cannot be periodic and cannot be root tokens. They have a **fixed TTL**.\n\n- Written to storage and renewable: that describes service tokens.\n- Periodic: only service tokens can be periodic.\n- Root tokens: root tokens are always service tokens.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "True or false: while a Vault node is sealed, it can still report its seal status and accept unseal key shares, but it cannot serve secrets.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** Before unsealing, the only operations Vault allows are **checking status** and **unsealing**. It can reach its storage but cannot decrypt anything until the root key is recovered.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "A Vault Enterprise user works only inside the `team-a` namespace and is tired of adding `-namespace=team-a` to every CLI command. Which environment variable removes the need for the flag?",
+          "options": [
+            "`VAULT_CLUSTER_ADDR=team-a`",
+            "`VAULT_NAMESPACE=team-a`",
+            "`VAULT_AGENT_ADDR=team-a`",
+            "`VAULT_ADDR=team-a`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**`VAULT_NAMESPACE`** sets the default **namespace** for CLI requests, the same as the `-namespace` flag. Namespaces are a **Vault Enterprise** feature (also available on HCP Vault Dedicated).\n\n- `VAULT_CLUSTER_ADDR` is a server setting for the address used for cluster traffic.\n- `VAULT_AGENT_ADDR` points the CLI at a local Vault Agent listener.\n- `VAULT_ADDR` takes the server URL, not a namespace name.",
+          "references": [
+            {
+              "title": "Vault CLI environment variables",
+              "url": "https://developer.hashicorp.com/vault/docs/commands#environment-variables"
+            },
+            {
+              "title": "Namespaces",
+              "url": "https://developer.hashicorp.com/vault/docs/enterprise/namespaces"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "An automation pipeline enables secrets engines through the HTTP API. Which request enables a transit secrets engine at `transit/`?",
+          "options": [
+            "`POST /v1/sys/auth/transit` with the body `{\"type\": \"transit\"}`",
+            "`POST /v1/transit/enable` with the body `{\"path\": \"transit\"}`",
+            "`POST /v1/sys/mounts/transit` with the body `{\"type\": \"transit\"}`",
+            "`PUT /v1/sys/policies/acl/transit` with the body `{\"type\": \"transit\"}`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Secrets engines are mounted through the **`/sys/mounts/:path`** endpoint, with the engine **`type`** in the body. This is what `vault secrets enable` calls.\n\n- `/sys/auth/:path` enables auth methods, not secrets engines.\n- There is no `enable` endpoint inside a mount path.\n- `/sys/policies/acl/:name` writes ACL policies.",
+          "references": [
+            {
+              "title": "/sys/mounts API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/system/mounts"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Secrets engines",
+          "prompt": "Which two statements describe dynamic secrets, as opposed to static secrets in the KV engine? (Choose two.)",
+          "options": [
+            "They must be written to Vault by an operator before an application can read them",
+            "They are generated on demand when a client requests them",
+            "They come with a lease, so Vault can renew or revoke them",
+            "They never expire unless an operator deletes them from Vault",
+            "They are available only in Vault Enterprise and HCP Vault Dedicated"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "**Dynamic secrets** do not exist until they are **read**: the engine **generates** them for that client, and each one comes with a **lease** that Vault can renew or revoke.\n\n- Writing a value into Vault first describes static KV secrets.\n- Static KV secrets persist until deleted; dynamic secrets expire with their lease.\n- Dynamic secrets engines such as database and AWS are part of Vault Community Edition.",
+          "references": [
+            {
+              "title": "Secrets engines",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets"
+            },
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "An automation script must revoke one specific lease through the HTTP API. Which request does this?",
+          "options": [
+            "`DELETE /v1/database/creds/readonly` with the lease ID in the request body",
+            "`POST /v1/sys/leases/revoke` with the lease ID in the `lease_id` parameter",
+            "`POST /v1/auth/token/revoke` with the lease ID in the `token` parameter",
+            "`POST /v1/sys/leases/tidy` with the lease ID in the `lease_id` parameter"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Single leases are revoked through **`/sys/leases/revoke`**, passing the **`lease_id`**. This is what `vault lease revoke` calls.\n\n- The `creds` path of the database engine generates credentials; it is not a revocation endpoint.\n- `auth/token/revoke` revokes tokens, and a lease ID is not a token.\n- `/sys/leases/tidy` cleans up invalid lease entries in storage; it does not revoke a chosen lease.",
+          "references": [
+            {
+              "title": "/sys/leases API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/system/leases"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "An engineer looks up a token found in an old deployment script:\n\n```shell-session\n$ vault token lookup hvs.EXAMPLEoldtoken\nKey                 Value\n---                 -----\ndisplay_name        root\nexpire_time         <nil>\nexplicit_max_ttl    0s\nnum_uses            0\norphan              true\npath                auth/token/root\npolicies            [root]\nttl                 0s\ntype                service\n```\n\nWhich statement about this token is correct?",
+          "options": [
+            "It is a batch token that will expire when the Vault servers restart",
+            "It expired as soon as it was created, because its TTL is 0s",
+            "It is a root token that never expires and should be revoked",
+            "It can be used only once, because `num_uses` is 0"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **`root`** policy, the `auth/token/root` path and a **TTL of 0s** with no expire time show a **root token that does not expire**. Root tokens should exist only while a task needs them, so this one should be **revoked**.\n\n- Batch token: the type is `service`, and root tokens are always service tokens.\n- Expired at creation: for a root token, a TTL of 0s means no expiry.\n- Used only once: `num_uses` of 0 means unlimited uses.",
+          "references": [
+            {
+              "title": "Tokens: root tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens#root-tokens"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "An operator looks up a lease:\n\n```\n$ vault lease lookup aws/creds/deploy/EXAMPLE9a1c27b8\nKey             Value\n---             -----\nexpire_time     2026-12-22T11:55:50Z\nid              aws/creds/deploy/EXAMPLE9a1c27b8\nissue_time      2026-12-22T11:45:50Z\nlast_renewal    <nil>\nrenewable       false\nttl             9m52s\n```\n\nThe application will need AWS credentials for another hour. What should it do?",
+          "options": [
+            "Run `vault lease renew -increment=1h` on the lease ID before it expires",
+            "Run `vault token renew` so the lease is extended along with the token",
+            "Run `vault lease lookup` again to reset the TTL to its original value",
+            "Request new credentials from `aws/creds/deploy` before this lease expires"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The lookup shows **`renewable  false`**, so this lease **cannot be extended**. The application must **read a new secret** from `aws/creds/deploy` and use the new credentials.\n\n- Renewing a non-renewable lease fails.\n- Renewing the token does not extend the TTL of a secret's lease.\n- A lookup only reports on the lease; it never changes the TTL.",
+          "references": [
+            {
+              "title": "lease lookup command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/lookup"
+            },
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "An application on a virtual machine reads its API key only from an environment variable when it starts. The team wants it restarted with the new value whenever the secret changes in Vault, without changing the application. Which Vault Agent setup fits?",
+          "options": [
+            "A file template that writes the key to a file, with a token file sink",
+            "Process supervisor mode with an `env_template` and an `exec` block",
+            "A response-wrapped file sink that the application unwraps at start",
+            "An API proxy listener that the application queries on every start"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Process supervisor mode** renders `env_template` blocks into **environment variables** for the child process in the **`exec`** block, and by default **restarts the process when a secret changes** (`restart_on_secret_changes = \"always\"`).\n\n- A file template writes a file, but this application only reads environment variables.\n- Unwrapping a token would require the application to call the Vault API.\n- An API proxy still needs the application to make Vault API calls.",
+          "references": [
+            {
+              "title": "Process supervisor mode",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/process-supervisor"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "A security standard requires the team to replace the key that encrypts data written to the storage backend, without changing the unseal key shares held by operators. Which command meets this requirement?",
+          "options": [
+            "`vault operator rotate`",
+            "`vault operator rekey`",
+            "`vault operator generate-root`",
+            "`vault operator step-down`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**`vault operator rotate`** adds a **new encryption key to the keyring**. New writes use the new key, and older entries can still be decrypted with the earlier keys. The unseal keys and root key are unchanged.\n\n- `vault operator rekey` generates a new root key and new unseal key shares, which the requirement rules out.\n- `vault operator generate-root` creates a new root token; it does not touch encryption keys.\n- `vault operator step-down` makes the active node give up its role in an HA cluster.",
+          "references": [
+            {
+              "title": "Key rotation",
+              "url": "https://developer.hashicorp.com/vault/docs/internals/rotation"
+            },
+            {
+              "title": "operator rotate",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/operator/rotate"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "Which statement best describes secrets engines in Vault?",
+          "options": [
+            "They verify the identity of clients and assign policies to the tokens they receive",
+            "They store, generate or encrypt data, and each one is enabled at its own path",
+            "They write Vault's encrypted data to disk or to a cloud storage service",
+            "They record every request and response that Vault handles for later review"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Secrets engines** are components that **store, generate or encrypt data**. Each is **enabled at a path**, and Vault routes requests to the engine by path prefix, so the same engine type can be mounted several times.\n\n- Verifying identity and assigning policies is the job of auth methods.\n- Persisting encrypted data is the job of the storage backend.\n- Recording requests and responses is the job of audit devices.",
+          "references": [
+            {
+              "title": "Secrets engines",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "A security lead wants one consistent way to control what users and applications can do in Vault, whether they log in with LDAP, AppRole or Kubernetes. Why do Vault policies meet this need?",
+          "options": [
+            "Each auth method has its own policy language that is translated into ACLs",
+            "Tokens carry policies that grant path-based access the same way for every auth method",
+            "Policies are enforced by the storage backend, so they apply even when Vault is sealed",
+            "Each auth method mount stores its own policies, so they apply only to tokens from that mount"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Every auth method maps an identity to **policy names**, and the resulting **token** carries those policies. Policies are written once in **HCL** against **API paths**, so access control works the same way whatever auth method was used, which supports **least privilege**.\n\n- Per-method languages: there is one policy language for all methods.\n- Enforced by storage: Vault core enforces policies, and a sealed Vault serves no requests.\n- Per-mount policies: policies are stored centrally and any auth method can map identities to them.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A developer starts Vault with `vault server -dev` on a laptop, writes some secrets, and stops the server. What happens to the secrets?",
+          "options": [
+            "They persist in a local Raft directory and reload on the next start",
+            "They are written to a file in the home directory and stay encrypted",
+            "They are lost, because dev mode keeps all data in memory only",
+            "They persist, because dev mode writes to a filesystem backend under `/tmp` by default"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **dev server** uses **in-memory storage**, starts unsealed with a known root token, and **loses all data when it stops**. It must never be used in production.\n\n- Dev mode does not configure integrated storage on disk.\n- Dev mode does not write data to a file backend.\n- Nothing is written under `/tmp`; a filesystem backend has to be configured explicitly in a server configuration file.",
+          "references": [
+            {
+              "title": "Dev server mode",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/dev-server"
+            },
+            {
+              "title": "Storage configuration",
+              "url": "https://developer.hashicorp.com/vault/docs/configuration/storage"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "True or false: revoking a lease with `vault lease revoke <lease_id>` also revokes the token that requested the secret.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**False.** Revocation flows **from a token to its leases**, not from a lease to its token. Revoking one lease invalidates that secret only; the token stays valid.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            },
+            {
+              "title": "lease revoke command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/revoke"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "An application encrypts a value:\n\n```\n$ vault write transit/encrypt/customers plaintext=$(echo -n \"EXAMPLE\" | base64)\nKey            Value\n---            -----\nciphertext     vault:v4:EXAMPLEm7HrHA6gPSaB1JNHBSU0JQYqfyLJWsLrNo2wJ0w==\nkey_version    4\n```\n\nWhat does `v4` in the ciphertext tell you?",
+          "options": [
+            "The value was encrypted with version 4 of the `customers` key",
+            "The value was encrypted with the fourth transit key created on this mount",
+            "The value was encrypted with version 4 of the transit API",
+            "The ciphertext can be decrypted only while the key's `latest_version` is 4"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The ciphertext prefix **`vault:v<N>:`** records the **key version** used. Here **version 4** of `customers` was used, which is how Vault knows which version to decrypt with later.\n\n- The number is a version of the named key, not a count of the keys on the mount.\n- The API version is in the URL (`/v1/`), not in the ciphertext.\n- After a rotation, version 4 ciphertext can still be decrypted unless `min_decryption_version` is raised above 4.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault tokens",
+          "prompt": "A CI job needs a token that can be used for at most 3 requests and that must stop working no later than 10 minutes after it is created, even if the job tries to renew it. Which two `vault token create` flags meet these requirements? (Choose two.)",
+          "options": [
+            "`-period=10m`",
+            "`-orphan`",
+            "`-renewable=true`",
+            "`-use-limit=3`",
+            "`-explicit-max-ttl=10m`"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "**`-use-limit=3`** revokes the token automatically after its third use, and **`-explicit-max-ttl=10m`** sets a **hard limit** from creation that **renewals cannot extend**.\n\n- `-period=10m`: creates a periodic token whose TTL resets on each renewal, so it could live much longer.\n- `-orphan`: removes the parent relationship and sets no limit.\n- `-renewable=true`: allows renewal, which works against the requirement.",
+          "references": [
+            {
+              "title": "token create command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/token/create"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A platform team plans to move from a self-managed Vault Enterprise cluster to HCP Vault Dedicated. They worry about rewriting their automation. Which statement is accurate?",
+          "options": [
+            "HCP Vault Dedicated has its own API, so CLI scripts must be rewritten",
+            "It runs the Vault Enterprise binary, so the same CLI, API, and UI work",
+            "HCP clusters need operators to enter unseal keys after each upgrade",
+            "HCP clusters run in the customer's cloud account, run by their team"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**HCP Vault Dedicated** uses the **same binary as Vault Enterprise**, so teams use the **same CLI, API, and UI**. HashiCorp operates the cluster, including auto unseal and upgrades.\n\n- The API is the same Vault API, so existing automation keeps working.\n- Auto unseal is managed by HashiCorp, so operators do not enter unseal keys.\n- HashiCorp manages the cloud provider account dedicated to the organization, not the customer's team.",
+          "references": [
+            {
+              "title": "What is HCP Vault Dedicated?",
+              "url": "https://developer.hashicorp.com/vault/cloud"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "Compliance requires the transit key `payments` to be rotated every 30 days without anyone running a command. Which command configures this?",
+          "options": [
+            "`vault write transit/keys/payments/rotate period=720h`",
+            "`vault write transit/keys/payments/config auto_rotate_period=720h`",
+            "`vault secrets tune -default-lease-ttl=720h transit/`",
+            "`vault write transit/keys/payments/config min_encryption_version=720h`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**`auto_rotate_period`** on the key's **`config`** endpoint makes Vault **rotate the key automatically** at that interval (at least one hour; `0` turns it off).\n\n- The `rotate` endpoint rotates once, immediately; it takes no schedule.\n- Lease TTLs on the mount have nothing to do with key rotation.\n- `min_encryption_version` takes a key version number, not a duration.",
+          "references": [
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            },
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "An automation tool configures Vault only through the HTTP API. It must enable the GitHub auth method at the default path. Which request does this?",
+          "options": [
+            "`POST /v1/auth/github/config` with `organization` in the body",
+            "`POST /v1/sys/mounts/github` with `type` set to `github`",
+            "`POST /v1/sys/policies/acl/github` with `type` set to `github`",
+            "`POST /v1/sys/auth/github` with `type` set to `github`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Auth methods are enabled with **`POST /v1/sys/auth/<path>`** and the method **`type`** in the body. This is the API equivalent of `vault auth enable github`.\n\n- `auth/github/config`: configures the GitHub method after it has been enabled.\n- `sys/mounts/github`: enables a secrets engine, not an auth method.\n- `sys/policies/acl/github`: creates an ACL policy.",
+          "references": [
+            {
+              "title": "/sys/auth API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/system/auth"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "A platform engineer is setting up the Vault Secrets Operator. Which custom resource holds the Vault server address and the TLS settings that VSO uses to reach Vault?",
+          "options": [
+            "`VaultAuth`",
+            "`VaultStaticSecret`",
+            "`VaultConnection`",
+            "`SecretTransformation`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**`VaultConnection`** holds the details for **connecting to a Vault server**: its address, TLS settings such as the CA certificate secret, and optional headers.\n\n- `VaultAuth` defines how VSO authenticates (method, mount, role) and references a `VaultConnection`.\n- `VaultStaticSecret` describes a static secret to sync and where to write it.\n- `SecretTransformation` holds shared templates and filters for secret data.",
+          "references": [
+            {
+              "title": "VSO with Vault as a secret source",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso/sources/vault"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "A DBA dropped several Vault-generated users directly in the database. Now `vault lease revoke -prefix database/creds/app` fails because the database plugin cannot revoke users that no longer exist. The leases must be removed from Vault anyway. Which command should the operator use?",
+          "options": [
+            "`vault lease renew -increment=0 database/creds/app`",
+            "`vault secrets tune -max-lease-ttl=0 database/`",
+            "`vault lease revoke -force -prefix database/creds/app`",
+            "`vault token revoke -self` with the operator's token"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**`-force`** deletes the leases from Vault **even if the secrets engine's revocation fails**. It is meant for recovery cases like this one, where the secret was already removed in the target system, and it **requires `-prefix`**.\n\n- Renewing with an increment does not remove leases from Vault.\n- Tuning the mount's max TTL affects future leases and does not clear failing revocations.\n- Revoking the operator's own token has nothing to do with leases created by the application.",
+          "references": [
+            {
+              "title": "lease revoke command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/revoke"
+            },
+            {
+              "title": "/sys/leases API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/system/leases"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Encryption as a Service",
+          "prompt": "An HR application must be able to encrypt employee records with the transit key `hr`, but must not be able to decrypt them. Which policy rule gives exactly that permission?",
+          "options": [
+            "`path \"transit/encrypt/hr\" { capabilities = [\"read\"] }`",
+            "`path \"transit/keys/hr\" { capabilities = [\"read\"] }`",
+            "`path \"transit/encrypt/hr\" { capabilities = [\"update\"] }`",
+            "`path \"transit/decrypt/hr\" { capabilities = [\"update\"] }`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Encryption is a **write** to **`transit/encrypt/hr`**, which needs the **`update`** capability on that path. Without a rule for `transit/decrypt/hr`, the application cannot decrypt.\n\n- `read` does not allow the write that encryption needs.\n- Reading `transit/keys/hr` shows key information but does not allow encryption.\n- This rule allows decryption, which is the opposite of what is needed.\n\n`create` would also allow encryption, and would additionally create (upsert) the key if it did not exist; `update` alone is least privilege.",
+          "references": [
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            },
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "A script logs in to Vault with AppRole through the HTTP API:\n\n```shell-session\n$ curl --request POST \\\n    --data '{\"role_id\":\"EXAMPLE-ROLE-ID\",\"secret_id\":\"EXAMPLE-SECRET-ID\"}' \\\n    https://vault.example.com:8200/v1/auth/approle/login\n```\n\nWhere in the JSON response does the script find the Vault token to use on later requests?",
+          "options": [
+            "`data.token`",
+            "`auth.accessor`",
+            "`auth.client_token`",
+            "`wrap_info.token`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A successful login returns an **`auth`** block, and the token itself is in **`auth.client_token`**. The script sends it on later requests in the `X-Vault-Token` header.\n\n- `data.token`: login responses put the token in `auth`, not in `data`.\n- `auth.accessor`: a reference to the token that cannot be used to authenticate.\n- `wrap_info.token`: appears only when the response is wrapped, and it is a wrapping token, not the login token.",
+          "references": [
+            {
+              "title": "AppRole auth method (API)",
+              "url": "https://developer.hashicorp.com/vault/api-docs/auth/approle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "A KV version 2 secrets engine is mounted at `secret/`. A script needs only the value of the `password` key from the secret `app/db`, with nothing else in the output. Which command should it run?",
+          "options": [
+            "`vault kv get -format=password secret/app/db`",
+            "`vault kv metadata get -field=password secret/app/db`",
+            "`vault kv get -version=password secret/app/db`",
+            "`vault kv get -field=password secret/app/db`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**`vault kv get -field=<key>`** prints **only the value of that key**, which suits scripts. `-mount=secret app/db` is an equivalent way to name the path.\n\n- `-format` selects an output format such as `json` or `table`, not a key.\n- `kv metadata get` returns version metadata, not secret values.\n- `-version` selects a numbered version of the secret.",
+          "references": [
+            {
+              "title": "kv get command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/kv/get"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "A self-managed Vault Community Edition cluster runs three nodes with integrated storage. A client sends a read request to a standby node. How is the request handled by default?",
+          "options": [
+            "The standby node reads the secret from its local Raft copy and replies",
+            "The standby node rejects the request and the client must retry",
+            "The standby node unseals itself fully and becomes the active node",
+            "The standby node forwards the request to the active node"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "In HA mode one node is **active** and the others are **standby**. By default, standby nodes **forward requests to the active node** (or redirect the client, depending on configuration).\n\n- Serving reads locally on a standby is the **performance standby** feature, which needs Vault Enterprise.\n- Standby nodes do not reject requests by default; they forward or redirect them.\n- Standby nodes are already unsealed; a node only becomes active after a leadership change.",
+          "references": [
+            {
+              "title": "High availability mode",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/ha"
+            },
+            {
+              "title": "Performance standby nodes",
+              "url": "https://developer.hashicorp.com/vault/docs/enterprise/performance-standby"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "A long-running service must hold one token for as long as it runs, possibly for many months, provided it renews the token at least once a day. Which command creates a suitable token?",
+          "options": [
+            "`vault token create -policy=monitor -period=24h`",
+            "`vault token create -policy=monitor -ttl=24h -explicit-max-ttl=0`",
+            "`vault token create -policy=monitor -type=batch -ttl=24h`",
+            "`vault token create -policy=monitor -use-limit=24`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **periodic token** (`-period=24h`) has **no maximum TTL** by default: each renewal resets its TTL to the period, so it lives as long as it is renewed within each period. This suits long-running services. Setting a period needs `sudo` or a token role that allows it.\n\n- `-ttl=24h -explicit-max-ttl=0`: no explicit max is set, but the mount or system max TTL (32 days by default) still caps the token.\n- `-type=batch`: batch tokens cannot be renewed.\n- `-use-limit=24`: limits uses and does not keep the token alive.",
+          "references": [
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            },
+            {
+              "title": "token create command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/token/create"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "A token has two policies attached:\n\n```hcl\n# policy: kv-admin\npath \"secret/data/*\" {\n  capabilities = [\"create\", \"read\", \"update\", \"delete\", \"list\"]\n}\n\n# policy: no-admin-secrets\npath \"secret/data/admin/*\" {\n  capabilities = [\"deny\"]\n}\n```\n\nWhat happens when the token tries to read `secret/data/admin/root-creds`?",
+          "options": [
+            "The request is denied, because the deny rule matches the path",
+            "The request is allowed, because `kv-admin` grants read on `secret/data/*`",
+            "The request is allowed only if the token also has `sudo`",
+            "The result depends on which policy was attached to the token first"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**`deny`** always **takes precedence** over other capabilities, and here the more specific path `secret/data/admin/*` is also the rule Vault applies. The read is **denied**.\n\n- Allowed by `kv-admin`: the broader glob does not override a more specific deny.\n- Allowed with `sudo`: `sudo` does not bypass a deny.\n- Order of attachment: Vault does not consider the order in which policies were attached.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault deployment architecture",
+          "prompt": "A Vault Enterprise customer is choosing between disaster recovery (DR) and performance replication for a second cluster. Which two needs point to DR replication? (Choose two.)",
+          "options": [
+            "Failing over without forcing clients to authenticate again",
+            "Keeping a copy of local mounts as well as shared mounts",
+            "Serving read requests to applications close to the second region",
+            "Using path filters to keep some secrets out of a region",
+            "Scaling read-heavy transit encryption across clusters"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "A **DR secondary mirrors everything** on the primary, **including tokens, leases, and local mounts**, so after promotion **clients keep their existing tokens**.\n\n- Serving clients in another region is what performance replication is for.\n- Path filters are supported by performance replication, not DR replication.\n- Scaling read-heavy or encryption-heavy workloads is a performance replication use case.",
+          "references": [
+            {
+              "title": "Vault Enterprise replication",
+              "url": "https://developer.hashicorp.com/vault/docs/enterprise/replication"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "True or false: a response-wrapping token can be unwrapped any number of times until its TTL expires.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**False.** A wrapping token is **single-use**. Once it has been unwrapped it cannot be used again, which is what lets the intended recipient detect that someone else unwrapped it first.",
+          "references": [
+            {
+              "title": "Response wrapping",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/response-wrapping"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "Review this Vault Secrets Operator resource.\n\n```yaml\napiVersion: secrets.hashicorp.com/v1beta1\nkind: VaultDynamicSecret\nmetadata:\n  name: app-db\n  namespace: app\n  annotations:\n    myapp.config/db-host: db.example.com:5432\nspec:\n  mount: database\n  path: creds/app\n  destination:\n    create: true\n    name: app-db-secret\n    transformation:\n      excludes:\n        - .*\n      templates:\n        url:\n          text: |\n            {{- printf \"postgresql://%s:%s@%s/app\" (get .Secrets \"username\") (get .Secrets \"password\") (get .Annotations \"myapp.config/db-host\") -}}\n```\n\nWhich keys does the Kubernetes Secret `app-db-secret` contain?",
+          "options": [
+            "Only `url`, holding the rendered connection string",
+            "`username` and `password`, plus the `url` key",
+            "No keys, because the exclude pattern removes all data",
+            "`username`, `password`, and `myapp.config/db-host`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "VSO **secret transformation** builds the destination data from **templates** and **filters**. The `excludes: [.*]` pattern drops every **source** field, and excludes are **never applied to templated keys**, so the Secret holds **only `url`**.\n\n- `username` and `password` are matched by the exclude pattern and removed.\n- Excludes apply to the source fields only, so the templated `url` key is kept.\n- Annotations are template input; they are not copied into the Secret as keys.",
+          "references": [
+            {
+              "title": "VSO secret data transformation",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso/secret-transformation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "True or false: Vault Proxy can render secrets into files with templates in the same way as Vault Agent.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**False.** **Templating** and process supervisor mode are **Vault Agent only**. Vault Proxy offers the API proxy and static secret caching.",
+          "references": [
+            {
+              "title": "Vault Agent and Vault Proxy",
+              "url": "https://developer.hashicorp.com/vault/docs/agent-and-proxy"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Encryption as a Service",
+          "prompt": "Which two statements about decrypting data with the transit engine are true? (Choose two.)",
+          "options": [
+            "Once the key has been rotated, `vault:v1:` ciphertext can no longer be decrypted",
+            "Ciphertext from a key version below `min_decryption_version` is refused",
+            "Any key on the transit mount can decrypt the ciphertext",
+            "Decryption needs `sudo` on the transit decrypt path",
+            "Ciphertext must be decrypted with the same named key that encrypted it"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Transit **refuses ciphertext from versions below `min_decryption_version`**, and ciphertext can only be decrypted with **the same named key** that encrypted it.\n\n- Rotating the key adds a new version; older versions still decrypt until `min_decryption_version` is raised above them.\n- Each named key has its own key material, so other keys cannot decrypt it.\n- Decryption needs `update` on `transit/decrypt/<key>`, not `sudo`.",
+          "references": [
+            {
+              "title": "Transit secrets engine API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+            },
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Access management architecture",
+          "prompt": "A team deploys the Vault Agent Injector on Kubernetes and annotates a pod with `vault.hashicorp.com/agent-inject: \"true\"`. How do the application containers receive their secrets?",
+          "options": [
+            "The injector writes the secrets into a native Kubernetes Secret object",
+            "The injector sets the secrets as environment variables on the container",
+            "The application calls the injector's API at startup to fetch each secret",
+            "Injected Vault Agent containers render them to a shared memory volume"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **Vault Agent Injector** is a **mutating admission webhook**. It adds **Vault Agent init and sidecar containers** that use templates to render secrets into a **shared memory volume** mounted at `/vault/secrets`.\n\n- Writing native Kubernetes Secrets is how the Vault Secrets Operator works.\n- The injector delivers secrets as files in the shared volume, not as container environment variables.\n- The application reads files; it does not call the injector at runtime.",
+          "references": [
+            {
+              "title": "Vault Agent Injector",
+              "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/injector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "An administrator who prefers the Vault UI needs to add a new ACL policy. Which workflow does this?",
+          "options": [
+            "Open Access, select Entities, edit an entity and type the HCL rules into its Policies field",
+            "Open Secrets Engines, select the mount, and add the rules under Configuration",
+            "Open the ACL policies list (under Policies in Vault 1.19, or Access control in newer UIs), create a policy, and enter a name and the rules",
+            "Open Tools, choose Wrap, and paste the rules so Vault stores them as a policy"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "In the UI, policies are managed in the **ACL policies** list: **Policies > ACL Policies > Create ACL policy** in Vault 1.19, and **Access control > ACL policies > + Create a policy** in Vault 2.0 and later. Creating a policy takes a **name** and the **HCL rules**. This writes the same `sys/policies/acl/<name>` endpoint that `vault policy write` uses.\n\n- Access > Entities: manages identity entities; policies can be assigned to entities but are not created there.\n- Secrets engine configuration: sets engine options, not access policies.\n- Tools > Wrap: response-wraps data; it does not create policies.",
+          "references": [
+            {
+              "title": "ACL policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            },
+            {
+              "title": "Create and manage policies",
+              "url": "https://developer.hashicorp.com/vault/tutorials/policies/policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Authentication methods",
+          "prompt": "Applications running in Kubernetes pods must log in to Vault using the credentials Kubernetes already gives each pod, without the team distributing any extra secrets. Which auth method should the team enable?",
+          "options": [
+            "Kubernetes, which validates the pod's service account token",
+            "Userpass, with one username for each deployment",
+            "AppRole, with the SecretID baked into the container image",
+            "Token, with a long-lived token stored in a ConfigMap"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The **Kubernetes auth method** lets a pod log in with its **service account token**, which Vault validates with the Kubernetes API (TokenReview). No additional secret has to be distributed.\n\n- Userpass: intended for people and needs a password to be distributed.\n- AppRole with the SecretID in the image: puts a secret in the image, which is exactly what the team wants to avoid.\n- A long-lived token in a ConfigMap: stores a secret in plain configuration and does not use the pod's identity.",
+          "references": [
+            {
+              "title": "Kubernetes auth method",
+              "url": "https://developer.hashicorp.com/vault/docs/auth/kubernetes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "An application logs in to a Vault Enterprise performance primary and receives a service token. It then sends a read request with that token to a performance secondary in another region. What happens?",
+          "options": [
+            "The request fails, since each performance secondary issues its own tokens",
+            "The request succeeds, since replication copies tokens to every secondary",
+            "The secondary forwards the read to the primary and returns the result",
+            "The request succeeds only if the token is periodic"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Tokens and leases are local data**: a **performance secondary issues and manages its own tokens**, so the application must **authenticate to the secondary** to use it.\n\n- Only DR secondaries receive copies of the primary's tokens and leases.\n- Secondaries forward writes to replicated data, but the token is still not known to them.\n- Periodic tokens are still service tokens, so they are not valid on the secondary either.\n\nException: orphan batch tokens created on the primary can be used on performance secondaries.",
+          "references": [
+            {
+              "title": "Vault Enterprise replication",
+              "url": "https://developer.hashicorp.com/vault/docs/enterprise/replication"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault architecture fundamentals",
+          "prompt": "A three-node cluster uses the default Shamir seal. Which two statements about unsealing it are true? (Choose two.)",
+          "options": [
+            "All shares must be entered by one operator in a single CLI session",
+            "The initial root token can be entered in place of one key share",
+            "Key shares can be entered in any order, from different machines",
+            "Each node must be unsealed with the threshold of key shares",
+            "Unsealing the leader node unseals the standby nodes automatically"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "The unseal process is **stateful**: shares can be entered **one at a time, in any order, from different clients**. With a Shamir seal, **each node must be unsealed** separately, because Vault does not share partial unseal progress across the cluster.\n\n- Different operators can submit their shares from their own machines.\n- The root token is not an unseal key share.\n- Standby nodes are not unsealed automatically when one node is unsealed with Shamir.",
+          "references": [
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault architecture fundamentals",
+          "prompt": "An attacker copies the entire integrated storage data directory from a sealed Vault server. What can the attacker read from this copy?",
+          "options": [
+            "The KV secrets, because integrated storage keeps values in plaintext",
+            "The policies and auth configuration, but not the KV secret values",
+            "Only ciphertext, because the barrier encrypted everything before storage",
+            "The root key, because Vault stores it unencrypted beside the data"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Every entry is encrypted by the **barrier** before it reaches storage, and the root key stored with the data is itself **encrypted by the unseal key**. Without the unseal key the copy is **ciphertext only**.\n\n- Integrated storage receives already-encrypted data; it does not hold plaintext secrets.\n- Policies and auth method configuration are also stored inside the barrier and are encrypted too.\n- The root key is stored encrypted, which is why unsealing is needed to read it.",
+          "references": [
+            {
+              "title": "Architecture",
+              "url": "https://developer.hashicorp.com/vault/docs/internals/architecture"
+            },
+            {
+              "title": "Seal/Unseal",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/seal"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault deployment architecture",
+          "prompt": "True or false: the filesystem storage backend supports high availability, so several Vault nodes can share one directory on network storage as an HA cluster.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**False.** The **filesystem backend does not support high availability**. It suits a single durable server or local development; use integrated storage (or Consul) for HA.",
+          "references": [
+            {
+              "title": "Filesystem storage backend",
+              "url": "https://developer.hashicorp.com/vault/docs/configuration/storage/filesystem"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault leases",
+          "prompt": "A lease has 30 minutes left and is well within its max TTL. The application runs `vault lease renew -increment=1h <lease_id>`, and Vault honours the request. When does the lease now expire?",
+          "options": [
+            "About 1 hour from now",
+            "About 1 hour 30 minutes from now",
+            "In 30 minutes, as before",
+            "At the role's default TTL from issue"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The increment is **measured from the current time, not added to the end of the current TTL**. Asking for `1h` sets the remaining TTL to about one hour.\n\n- Adding the increment to the 30 minutes left is the common misunderstanding the docs warn about.\n- The renewal was honoured, so the expiry changed.\n- Renewal does not reset the lease to the role's default TTL measured from issue time.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            },
+            {
+              "title": "lease renew command",
+              "url": "https://developer.hashicorp.com/vault/docs/commands/lease/renew"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secrets engines",
+          "prompt": "A payroll application stores employee bank details in its own database. The team wants Vault to encrypt the values before they are written, without Vault storing the data. Which secrets engine fits?",
+          "options": [
+            "Transit",
+            "KV version 2",
+            "Database",
+            "Cubbyhole"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The **transit** engine provides **encryption as a service**: the application sends plaintext and stores the returned ciphertext itself. **Transit does not store the data.**\n\n- KV would store the bank details inside Vault, which is not what the team wants.\n- The database engine generates database credentials; it does not encrypt application data.\n- Cubbyhole stores data in Vault for a single token.",
+          "references": [
+            {
+              "title": "Transit secrets engine",
+              "url": "https://developer.hashicorp.com/vault/docs/secrets/transit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault policies",
+          "prompt": "True or false: the built-in `root` policy cannot be modified or removed, while the built-in `default` policy can be modified but cannot be removed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "True. **`root`** cannot be modified or removed, and any token with it can do anything. **`default`** cannot be removed but **can be modified**, and it is attached to tokens by default unless excluded at token creation.",
+          "references": [
+            {
+              "title": "Policies",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Authentication methods",
+          "prompt": "An administrator is planning identity groups so that policies can be managed by team instead of by user. Which two statements about Vault identity groups are true? (Choose two.)",
+          "options": [
+            "An internal group's members are added and removed explicitly in Vault",
+            "Each entity can belong to only one group at a time",
+            "An external group maps, through a group alias, to a group from a provider such as LDAP",
+            "A group can include only entities that log in with the same auth method",
+            "Policies set on a group apply only to tokens created by a root token"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "**Internal groups** have their membership managed **explicitly** in Vault (entities and subgroups are added by an administrator). **External groups** map to a group in an **external identity provider** through a **group alias**, and Vault updates membership as users log in or renew.\n\n- An entity can belong to **many** groups.\n- Groups can contain entities whatever auth methods those entities use.\n- Group policies apply to the tokens of all member entities, whoever created them.",
+          "references": [
+            {
+              "title": "Identity: entities and groups",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/identity"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Vault tokens",
+          "prompt": "True or false: an administrator whose policy grants `list` and `sudo` on `auth/token/accessors`, and `update` on `auth/token/revoke-accessor`, can list token accessors and revoke tokens with them without ever seeing the token values.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**True.** Listing accessors (`vault list auth/token/accessors`) needs both **`list` and `sudo`**; `sudo` alone grants nothing. `vault token revoke -accessor` calls **`auth/token/revoke-accessor`**, which needs `update`, and neither step exposes the token value.",
+          "references": [
+            {
+              "title": "Token auth method API",
+              "url": "https://developer.hashicorp.com/vault/api-docs/auth/token"
+            },
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Vault leases",
+          "prompt": "An application reads dynamic database credentials with its token and never renews the lease. Which two events cause Vault to revoke the lease? (Choose two.)",
+          "options": [
+            "An operator runs `vault lease lookup` on the lease ID",
+            "The lease reaches the end of its TTL",
+            "Vault is sealed and then unsealed by the operators",
+            "The application's token, which created the lease, is revoked",
+            "The application's token, which created the lease, is renewed"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "A lease is revoked **when its TTL runs out** without being renewed, and **when the token that created it is revoked**, because leases are tied to their parent token.\n\n- A lookup only reads lease information.\n- Sealing and unsealing does not revoke leases; they are kept in storage and expire on schedule.\n- Renewing the token extends the token, but does not end or renew the secret's lease.",
+          "references": [
+            {
+              "title": "Lease, renew, and revoke",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/lease"
+            },
+            {
+              "title": "Tokens",
+              "url": "https://developer.hashicorp.com/vault/docs/concepts/tokens"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
