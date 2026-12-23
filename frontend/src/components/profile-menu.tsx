@@ -14,7 +14,7 @@ export type ProfileMenuPlan = {
   active: boolean;
   /** ISO date the pass runs until (null when unknown or not active). */
   activeUntil: string | null;
-  /** Display price, e.g. "₹499 / 30 days". */
+  /** Display price, e.g. "₹499/month" (premiumPrice). */
   price: string;
 };
 

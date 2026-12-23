@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import type { MockAttempt } from "@/lib/mock-tests";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import { ExamResult } from "@/components/mock-tests/exam-result";
 import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 
@@ -34,7 +34,7 @@ export default async function MockResultPage({
           "A study plan after every exam, weakest domains first",
           "Every certification mock test included",
         ]}
-        price={`${rupees(premium.monthly_price)} / 30 days`}
+        price={premiumPrice(premium)}
         from={`mock-result-${attempt.certification_slug}`}
       />
     ) : null;

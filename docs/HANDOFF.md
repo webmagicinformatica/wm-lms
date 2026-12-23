@@ -196,8 +196,14 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
   (sidebar and phone bar) and compares the course price against Premium (₹/month, number of included courses from
   `GET /api/premium` `course_count`). "Buy just this course" carries on with the original click; "Get Premium" goes to
   `/premium?from=course-buy-dialog`. Shown only while Premium is on sale and the course is included.
-- **Pricing page.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and 1-year
-  pass only); without auto-pay keys the 30-day pass is the monthly option.
+- **Premium page checkout.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and
+  1-year pass only); without auto-pay keys the 30-day pass is the monthly option.
+- **`/pricing` (SR-01, v58).** No longer the old Trial/Standard subscription page: it shows what's sold, from live data
+  (Premium status, `/api/catalog/courses` lowest price, `/api/mock-tests` lowest on-sale pack), plus a FAQ (FAQPage
+  JSON-LD). Learners on an old Trial/Standard subscription see a note pointing to their profile. It 404s only while
+  the store is closed (`requireStoreOpenOrMember`), not on `subscriptions_enabled`.
+- **Premium price wording (SR-02).** Always `premiumPrice(premium)` from `lib/premium-status.ts`: "₹499/month" while
+  auto-pay is offered, "₹499 / 30 days" otherwise. Don't hard-code "/ 30 days" in upgrade prompts.
 
 ### Premium notifications (P2-23)
 
@@ -948,6 +954,16 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 9. Known gotchas
 
+- **Razorpay calls (checkout ReadTimeout, 14-23 Dec; RZ-01).** `services/razorpay_client.py`: every call has a
+  `(4, 6)` s (connect, read) timeout, and a pooled connection idle over 60 s is dropped before the next call (likely
+  cause: cloud NAT forgets idle TCP flows and a request on such a socket hangs to the read timeout). `create_order` retries only
+  timeouts and connection errors, up to 3 attempts within ~24 s; before a retry it looks the order up by `receipt`
+  (our order / cart checkout id) and reuses it, because Razorpay doesn't refuse a second order with the same
+  receipt. Async routes call `create_order_async` (the SDK blocks; inline it froze the worker). When every attempt
+  fails it raises `RazorpayUnavailable`: `main.py` answers 503 `{detail: "Payment service is slow, please try
+  again.", code: "payment_provider_slow"}`, logs it (source `razorpay`), and the checkout buttons show that text
+  (`frontend/src/lib/payment-errors.ts`). The SDK's own retry stays off (it retries POSTs blindly). Read-only check
+  for paid-but-not-fulfilled: admin script `payment_reconcile_check`.
 - **Error log and alerts (P6-08).** Every unhandled error goes through `services/error_log.py` `record_error`
   (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
   `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests

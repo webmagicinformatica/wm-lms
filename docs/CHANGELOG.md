@@ -2,6 +2,116 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
+
+- **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
+  2026). It replaces the old 27-lesson course and stays **Coming soon** until every lesson has its video.
+  - All 179 enrolled learners keep access to the new version at no charge (owner decision, BLUEPRINT v60).
+  - The old structure was backed up before the replace.
+- 13 sections with 71 video lessons:
+  - Development with AWS services: SDKs, Lambda, API Gateway, messaging, streaming, DynamoDB, S3 and caching.
+  - AI services and Kiro.
+  - Security: IAM, Cognito, KMS, secrets, sensitive data and securing AI services.
+  - Packaging, SAM, CDK, testing and CI/CD.
+  - Logging, metrics, tracing, troubleshooting and optimisation.
+  - Two final reviews.
+- 47 new shared `aws-dev` lessons can be reused by the other AWS associate courses.
+- 12 hands-on labs in the learner's own AWS account, each with a cost note and clean-up.
+- 13 section quizzes (130 questions).
+- New **DVA-C03 mock tests**: two 65-question practice exams weighted by domain (130 minutes, 72 % pass mark). The new
+  AWS Certified Developer – Associate certification page links the course.
+- No video names the course. Test report: `docs/testing/cb23-aws-dva.md`.
+
+## 23 Dec 2026 (Google Cloud Agentic Architect labs on a current Gemini model, REV-FDE-04, wm-content #43)
+
+- The **Google Cloud Professional Agentic Architect Exam Prep** labs and code examples now use **`gemini-3.8-flash`**
+  (Google retired `gemini-2.5-flash` on 20 Oct 2026). Current Gemini models are offered at `global`, so the labs send
+  model calls there and keep BigQuery, Cloud Run, Model Armor and evaluations in `us-central1`.
+- "Agent Platform Studio" is now **Agent Studio**; the Agents CLI lesson and quiz use the real `-i` and `-y` flags; the
+  Model Armor lesson and lab gained small corrections. Lesson videos are unchanged for now (REV-FDE-06).
+
+## 23 Dec 2026 (Generative AI on AWS: Amazon Bedrock in Practice, CB16, wm-content #32, #314)
+
+- New course **Generative AI on AWS: Amazon Bedrock in Practice**, published at ₹129. It replaces the Coming-soon shell
+  with a hands-on Bedrock course that is current to December 2026.
+- 10 sections with 49 video lessons, 15 of them shared with the AWS AI Practitioner and AI fundamentals courses:
+  - Models and inference.
+  - Calling Bedrock from code: the Converse API, streaming and tool use.
+  - Prompt Management.
+  - RAG with Managed Knowledge Bases.
+  - Agents with Strands and the AgentCore harness (Bedrock Agents is now "Agents Classic").
+  - Guardrails and Automated Reasoning.
+  - Evaluations.
+  - Security.
+  - Cost and operations.
+- 13 guided labs in the learner's own AWS account, building one help desk end to end. Each lab has a cost note and a
+  clean-up step, and the last lab tears everything down.
+- 10 section quizzes (100 questions).
+- No video names the course. Test report: `docs/testing/cb16-bedrock.md`.
+
+## 23 Dec 2026 (Forward Deployed Engineer path page, REV-FDE-05, PR #312)
+
+- The **Forward Deployed Engineer** path page now says what you'll be able to do, who it's for and what you need
+  before you start, and answers six questions (what an FDE does, course order, is it for beginners, what you can
+  show employers, certification, Premium).
+- The courses are grouped in a clearer order: **Optional: new to AI** (AI for Beginners) → **Build AI products**
+  (AI Builder) → **Deploy them anywhere** (Docker, AWS Foundation, Google Cloud Agentic Architect) → **Work with
+  customers** (Working With Customers: The FDE's Playbook).
+- New admin script `update_learning_path` sets a path's page text and order from a file (dry run first).
+
+## 23 Dec 2026 (Azure AI Fundamentals (AI-901) Exam Prep, CB18, wm-content #33, #285)
+
+- New course **Azure AI Fundamentals (AI-901) Exam Prep**, published at ₹149. It replaces the Coming-soon shell with
+  content for the current AI-901 exam (skills measured as of 15 Apr 2026, which replaced AI-900 in 2026).
+- 11 sections with 57 video lessons:
+  - AI concepts: generative models, tokens, choosing and configuring a model, AI workloads and responsible AI.
+  - Microsoft Foundry hands-on: prompts and the Foundry SDK in Python, agents with tools and knowledge, Azure Language,
+    Azure Speech and Voice Live, multimodal and image generation models, and Content Understanding for documents,
+    images, audio and video.
+  - Exam strategy.
+- 13 guided labs in the learner's own Azure subscription (Foundry portal and Python in Cloud Shell, each with a cost
+  note and clean-up), and 11 quizzes with 110 questions.
+- The AI-901 mock tests were rewritten for the current skills: two practice exams of 45 questions, by domain weight.
+  The course is linked to the certification.
+- Report: `docs/testing/cb18-azure-ai-901.md`.
+
+## 23 Dec 2026 (Working With Customers: The Forward Deployed Engineer's Playbook, CB15, wm-content #34)
+
+- New course **Working With Customers: The Forward Deployed Engineer's Playbook**: 10 sections and 44 video lessons
+  on the customer half of the Forward Deployed Engineer job: discovery calls and problem statements, scoping a pilot
+  with baselines, success metrics and kill criteria, working in a customer's environment (access, data handling,
+  security reviews), integrating with customer systems (APIs, webhooks, OAuth, SQL, tools and MCP with least
+  privilege), evaluations on the customer's own examples, debugging and incident communication, demos, executive
+  updates, the business case and readout, handover and the product feedback loop, then a capstone and FDE interview
+  practice. 10 section quizzes (100 questions) and 15 practical labs that run one fictional engagement from first call
+  to handover, including a SQL lab on a sample database. 12 lessons are shared with the library. Live at ₹129, with
+  the launch email sent to its waitlist.
+
+## 23 Dec 2026 (Pricing page and Premium wording, SR-01..02, PR #260)
+
+- **The Pricing page now shows what we actually sell**: Premium (₹499/month or ₹2,999/year), one course (pay once),
+  one mock test (₹199, pay once) and what's free. The old 7-day trial and ₹800 Standard plan cards are gone.
+- **Premium's price reads the same everywhere**: "₹499/month" on every upgrade prompt, the header and the share
+  image (previously "₹499 / 30 days" on some pages).
+
+## 23 Dec 2026 (Website review, P9-05, PR #260)
+
+- Review of the live site with what to fix, cut and polish: `docs/reviews/2026-12-22-site-review.md` (owner picks
+  what gets built).
+
+## 23 Dec 2026 (Checkout: Razorpay timeouts, RZ-01, #301)
+
+- Buying a course, Premium pass or mock-test pack no longer fails with a generic error when Razorpay is slow. The
+  site tries again (up to three times in about 24 seconds, without ever creating a second order for one checkout)
+  and, if Razorpay still doesn't answer, shows **"Payment service is slow, please try again."** Nobody is charged
+  in that case.
+- Cause of the "ReadTimeout on POST /api/orders" alerts (7 times, 14-23 Dec): the site waited 20 seconds for
+  Razorpay to create the order and then gave up without trying again; most likely it was reusing a connection that
+  had sat idle for minutes and been silently dropped by the network, so no answer could ever come. While it waited, other visitors' requests on the same server worker
+  were held up too. Idle connections are now replaced, waits are shorter, and the wait no longer blocks the server.
+- New read-only admin script `payment_reconcile_check`: lists payments taken at Razorpay that didn't turn into a
+  paid order or enrolment on the site (counts and dates only).
+
 ## 23 Dec 2026 (Certified Argo Project Associate (CAPA) Exam Prep, CB9, wm-content #25)
 
 - New course **Certified Argo Project Associate (CAPA) Exam Prep**, live at ₹149: 11 sections and 54 video lessons

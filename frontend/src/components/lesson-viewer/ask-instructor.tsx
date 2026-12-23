@@ -30,7 +30,7 @@ export async function AskInstructorContent({ course }: { course: CourseCatalogDe
           the Premium plan.
         </p>
         <Link
-          href="/pricing"
+          href="/premium?from=ask-instructor"
           className="inline-flex min-h-10 items-center self-start rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
         >
           Upgrade to Premium

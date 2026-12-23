@@ -1,0 +1,2580 @@
+{
+  "certification_slug": "google-cloud-certified-generative-ai-leader",
+  "exam_code": "Generative AI Leader",
+  "duration_minutes": 90,
+  "certification": {
+    "title": "Google Cloud Certified Generative AI Leader",
+    "description": "Shows business-level knowledge of generative AI and of Google Cloud's gen AI offerings: gen AI fundamentals, Gemini and Google's foundation models, Gemini Enterprise, Gemini Enterprise Agent Platform and the Customer Engagement Suite, techniques to improve model output, and strategies for secure, responsible gen AI adoption. For anyone in any job role, with or without hands-on technical experience.",
+    "official_url": "https://cloud.google.com/learn/certification/generative-ai-leader",
+    "exam_duration": "90 minutes",
+    "exam_questions": "50 to 60 multiple-choice questions",
+    "exam_fee": "USD 99 (plus tax where applicable)",
+    "exam_delivery": "Online-proctored or onsite-proctored (Pearson VUE test centre)"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "google-cloud-generative-ai-leader-exam-prep"
+  ],
+  "domains": [
+    {
+      "name": "Fundamentals of gen AI",
+      "weight": 30
+    },
+    {
+      "name": "Google Cloud's gen AI offerings",
+      "weight": 35
+    },
+    {
+      "name": "Techniques to improve gen AI model output",
+      "weight": 20
+    },
+    {
+      "name": "Business strategies for a successful gen AI solution",
+      "weight": 15
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "An HR assistant grounded on the company's policy documents gives different answers to the same question about parental leave. Investigation shows that the document store holds both the current policy and an older version with different entitlements. Which data quality characteristic is the main problem?",
+          "options": [
+            "Consistency: the sources contradict each other, so answers vary.",
+            "Cost: the documents are too expensive to store alongside the assistant.",
+            "Availability: the policy documents cannot be reached by the assistant.",
+            "Format: the policy documents are stored in a file type the model cannot read."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Quality data is complete, **consistent** and relevant. Two versions of the same policy that disagree make the data inconsistent, so the assistant's answers vary. Removing the outdated version fixes the cause.\n\n- Availability is not the issue: the assistant can read both documents.\n- The format is readable, since answers come from both versions.\n- Storage cost does not explain contradictory answers.",
+          "references": [
+            {
+              "title": "What is retrieval-augmented generation (RAG)?",
+              "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A bank's contact-centre managers listen to a handful of recorded calls each week and guess at the main reasons customers are unhappy. They want to analyse every conversation for topics, sentiment and rising trends, so they can fix root causes and coach agents. Which product fits?",
+          "options": [
+            "Gemini Notebook, which answers from documents uploaded as sources.",
+            "Conversational Insights, which analyses all customer conversations.",
+            "Agent Assist, which suggests replies to human agents during each call.",
+            "Conversational Agents, which answer routine questions around the clock."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Conversational Insights** (the study guide calls it Customer Experience Insights) analyses **all** customer conversations for **topics, sentiment and trends**, replacing small samples with the full picture.\n\n- Agent Assist helps agents in the moment; it is not an analytics tool across all conversations.\n- Conversational Agents serve customers; they do not report on conversation trends.\n- Gemini Notebook works over sources a person adds, not over the whole contact-centre conversation history.",
+          "references": [
+            {
+              "title": "Conversational Insights (CX Insights) documentation",
+              "url": "https://docs.cloud.google.com/contact-center/insights/docs"
+            },
+            {
+              "title": "Gemini Enterprise for Customer Experience",
+              "url": "https://cloud.google.com/gemini/customer-experience"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A retailer's fraud model performs well in testing but poorly in production. The team finds that \"average order value over 30 days\" is calculated one way in the training data and a different way by the live application. Which Agent Platform capability helps prevent this?",
+          "options": [
+            "Grounding with Google Search, which adds current public information to each new prediction.",
+            "Agent Platform Feature Store, which serves the same features to training and production.",
+            "Model Armor, which screens the prompts and responses that pass through the model.",
+            "Model Registry, which stores each trained model as a separate version."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **feature** is a prepared input value a model uses. **Agent Platform Feature Store** defines and serves features **consistently**, so the model sees the same values in training and in production.\n\n- Model Registry tracks versions; it does not make feature calculations consistent.\n- Grounding with Google Search adds public web information to gen AI answers.\n- Model Armor screens prompts and responses for security risks.",
+          "references": [
+            {
+              "title": "Feature Store overview",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview"
+            },
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A manufacturer has collected 200,000 photos of parts from its production line and wants a supervised model that flags defective parts. None of the photos has been marked as defective or good. What is the main data gap the team must close before training?",
+          "options": [
+            "The dataset is too large, so most of the photos should be deleted before training begins.",
+            "The photos are unstructured, so a supervised model can never be trained on images.",
+            "The photos are structured data and must first be converted into a different file format.",
+            "The photos are unlabeled, so examples must be tagged with the right answer first."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Supervised** learning needs **labeled** data: examples with the right answer attached, such as \"defective\" or \"good\". The photos are unlabeled, so labeling them is the gap, and it costs time and money.\n\n- Photos are unstructured, not structured, and the format is not the problem.\n- A large dataset is an advantage once it is labeled.\n- Supervised models are trained on images all the time; being unstructured does not prevent it.",
+          "references": [
+            {
+              "title": "What is supervised learning?",
+              "url": "https://cloud.google.com/discover/what-is-supervised-learning"
+            },
+            {
+              "title": "Beginner's guide to AutoML",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning/beginner/beginners-guide"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "Business analysts at a retailer have no coding skills, but they want to build simple AI-powered tools for their own teams. The IT lead wants to point them to options on Google's platforms that need no code. Which two options fit? (Choose two.)",
+          "options": [
+            "Workflow Builder in Gemini Enterprise, to build agents by describing the steps.",
+            "Custom training on Agent Platform with the team's own framework.",
+            "The RAG Engine APIs, to design chunking and retrieval in code.",
+            "Running Gemma on their own servers and writing the serving layer.",
+            "AppSheet, to build business apps that use AI without writing code."
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Google Cloud **democratises** AI with a ladder from no-code to full code. **Workflow Builder** in Gemini Enterprise lets business users build agents without code, and **AppSheet** builds apps without code.\n\n- Custom training, the RAG Engine APIs and self-hosting Gemma are for developers and data scientists who write code.",
+          "references": [
+            {
+              "title": "Workflow Builder",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder"
+            },
+            {
+              "title": "Gemini Enterprise documentation",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/docs"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A CFO notices that one Gemini model can summarise reports, translate contracts and answer questions about spreadsheets, even though the finance team never trained it on any of these tasks. Which explanation is correct?",
+          "options": [
+            "It is a rule-based system with a separate set of hand-written rules for each type of request.",
+            "The model was trained separately on the finance team's data for each task before it was released.",
+            "It is a foundation model, pre-trained on broad and diverse data so it adapts to many tasks.",
+            "It is a reinforcement learning agent that learned these tasks from the finance team's rewards."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **foundation model** is trained on broad, diverse data and can be adapted to many tasks, often through prompting alone. That is why one model can summarise, translate and analyse without task-specific training by the customer.\n\n- No task-specific training on the finance team's data happened.\n- Rule-based systems cannot handle open-ended language tasks this flexibly.\n- The model was not trained from the finance team's rewards.",
+          "references": [
+            {
+              "title": "What are foundation models?",
+              "url": "https://cloud.google.com/discover/what-are-foundation-models"
+            },
+            {
+              "title": "Large language models (LLMs) on Google Cloud",
+              "url": "https://cloud.google.com/ai/llms"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A marketing team's assistant writes weekly briefings on consumer trends. Leaders want each briefing to reflect what has been published in the past few days and to include links to the sources. The company has no internal data on these trends. Which Google Cloud grounding offering fits?",
+          "options": [
+            "Agent Search over the company's own marketing archive.",
+            "The RAG APIs with a custom index of past briefings.",
+            "Grounding with Google Search for fresh public facts.",
+            "Agent Platform Feature Store with trend features."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Grounding with Google Search** bases answers on **fresh, public web information** and returns source links. It needs no data of your own, which suits current trends.\n\n- Agent Search and the RAG APIs ground answers in your own content, which does not contain the latest public trends.\n- Feature Store manages input features for ML models, not grounding sources for gen AI answers.",
+          "references": [
+            {
+              "title": "Grounding with Google Search",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding/grounding-with-google-search"
+            },
+            {
+              "title": "Grounding overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A children's education company is building a homework helper on Agent Platform. The product lead wants the platform's built-in protections against harmful content to be stricter than they would be for an internal research tool, and wants to test answers for quality and safety before launch. Which platform capabilities address this?",
+          "options": [
+            "Model Registry versions that are pinned for every lesson.",
+            "Agent Platform Feature Store with features for each student.",
+            "AI Hypercomputer capacity reserved exclusively for the homework helper.",
+            "Adjustable safety filters and evaluation tools on Agent Platform."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Google Cloud's platform is **responsible** by design: **safety filters** block harmful categories with thresholds you can adjust (stricter for a children's app), and **evaluation** tools test answers for quality and safety before and after launch. People should still review sensitive answers.\n\n- AI Hypercomputer is about compute capacity, not content safety.\n- Feature Store keeps model input features consistent; it does not filter content.\n- Model Registry tracks versions; it does not set safety thresholds or evaluate answers.",
+          "references": [
+            {
+              "title": "Configure safety filters",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/configure-safety-filters"
+            },
+            {
+              "title": "Gen AI evaluation",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/evaluation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A retailer already uses a model that gives each customer a churn-risk score based on past purchases. The marketing director now wants a system that writes a personalised retention email for each at-risk customer. A board member asks how the two systems relate. Which explanation is accurate?",
+          "options": [
+            "The churn model predicts from data patterns; the email system is generative AI, a subset of ML that creates new content.",
+            "The churn model is generative AI because it learns from customer data; the email system is rule-based natural language processing.",
+            "Both systems are generative AI, because both learn from the same historical customer data in the same way.",
+            "The email system needs reinforcement learning, which sits outside machine learning in the wider field of AI."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "AI is the broad field, machine learning learns patterns from data, and **generative AI** is a subset of ML that creates new content such as text. The churn model predicts an outcome (a score), so it is predictive ML; writing new emails is generative AI.\n\n- Calling the churn model generative is wrong: it produces a score, not new content.\n- Both being generative ignores that only one creates content.\n- Reinforcement learning is a type of machine learning, not something outside it, and the task does not need it.",
+          "references": [
+            {
+              "title": "AI vs. machine learning",
+              "url": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning"
+            },
+            {
+              "title": "Generative AI on Google Cloud",
+              "url": "https://cloud.google.com/ai/generative-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A support organisation will launch an AI assistant for its agents next month. The CFO says she will only fund a wider rollout if the team can prove the assistant improved resolution time and customer satisfaction. What should the team do before launch?",
+          "options": [
+            "Compare the assistant's model benchmark scores with other models in Model Garden.",
+            "Record baseline values for resolution time and satisfaction, with targets and an owner.",
+            "Wait until after launch and ask agents whether they feel the assistant saves time.",
+            "Report the number of prompts sent each week as the main measure of the assistant's business value."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "To show impact you need a **baseline** recorded **before** launch, plus a target and an owner for each metric. Then efficiency and quality measures can be compared at checkpoints.\n\n- Opinions after launch, without a baseline, cannot prove change.\n- Prompt counts show activity, not value.\n- Benchmark scores do not measure business results in this organisation.",
+          "references": [
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            },
+            {
+              "title": "Gen AI evaluation",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/evaluation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A hospital group wants to run a language model on its own servers so that patient notes never leave its data centre. Its data science team wants to adapt the model to medical vocabulary and is ready to operate the model itself. Which Google model family best fits these requirements?",
+          "options": [
+            "Gemini, Google's managed multimodal model family that is called through an API.",
+            "Veo, Google's model family that generates video clips from text prompts or images.",
+            "Imagen, Google's text-to-image model family available through Agent Platform.",
+            "Gemma, Google's lightweight open models that teams can run and customise."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Gemma** models are **open** and lightweight, so the hospital can run them on its own hardware and customise them, in exchange for operating them itself.\n\n- Veo and Imagen generate video and images, not text from patient notes.\n- Gemini is Google's managed multimodal family, normally used as a service that Google operates; the wish to run, adapt and operate the model in-house points to open models.",
+          "references": [
+            {
+              "title": "Use Gemma open models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/use-gemma"
+            },
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A CTO is worried about being locked in to a single AI model vendor. She wants the freedom to compare and switch between Google's own models, partner models and open models as the market changes, without moving to a different cloud platform. Which aspect of Google Cloud's AI offering addresses this concern most directly?",
+          "options": [
+            "Its AI Hypercomputer, which gives access to Google-designed TPUs for training large models.",
+            "Its Security Command Center, which shows risky settings across the CTO's projects.",
+            "Its open approach: Model Garden offers Google, partner and open models on one platform.",
+            "Its Gemini app, which lets each employee choose a personal assistant for daily work."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Google Cloud's **open approach** gives choice and reduces lock-in: **Model Garden** on Agent Platform offers Google's first-party models, partner models and open models such as Gemma, and Google supports open standards for agents.\n\n- AI Hypercomputer is about infrastructure performance, not model choice.\n- The Gemini app is an end-user assistant; it does not let a company switch the models behind its own solutions.\n- Security Command Center is a security tool, unrelated to vendor choice.",
+          "references": [
+            {
+              "title": "Model Garden",
+              "url": "https://cloud.google.com/model-garden"
+            },
+            {
+              "title": "Gemini Enterprise Agent Platform",
+              "url": "https://cloud.google.com/gemini/platform"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A broadcaster wants to make its archive searchable. It needs written transcripts of the speech in thousands of recorded programmes and a list of objects and scenes that appear in the video, and it prefers ready-made APIs over training models. Which two Google Cloud APIs fit? (Choose two.)",
+          "options": [
+            "Text-to-Speech API, to create spoken audio from text.",
+            "Document AI API, to extract fields from scanned forms.",
+            "Natural Language API, to analyse sentiment in text.",
+            "Speech-to-Text API, to transcribe the spoken audio.",
+            "Video Intelligence API, to detect objects and scenes."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "Match the input to the API: audio to **Speech-to-Text**, video content to **Video Intelligence**. Both are pre-built, ready to call, with no model training.\n\n- Text-to-Speech works the other way, turning text into audio.\n- Natural Language analyses text meaning and sentiment, not audio or video.\n- Document AI processes documents such as forms and invoices.",
+          "references": [
+            {
+              "title": "Speech-to-Text documentation",
+              "url": "https://docs.cloud.google.com/speech-to-text/docs"
+            },
+            {
+              "title": "Video Intelligence documentation",
+              "url": "https://docs.cloud.google.com/video-intelligence/docs"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A telecom company lists the data it could use for a gen AI project. Which two items are unstructured data? (Choose two.)",
+          "options": [
+            "Customer support emails stored as free text.",
+            "CRM records with defined fields for each account.",
+            "A spreadsheet of tariffs with one row per plan.",
+            "Recordings of customer service phone calls.",
+            "A BigQuery table of monthly bills with fixed columns."
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "**Unstructured** data has no fixed rows and columns: emails, PDFs, images, audio and video. Free-text emails and call recordings are unstructured, and gen AI is well suited to working with them.\n\n- The BigQuery table, the tariff spreadsheet and the CRM records all have a defined schema of rows, columns or fields, so they are **structured** data.",
+          "references": [
+            {
+              "title": "What is BigQuery?",
+              "url": "https://docs.cloud.google.com/bigquery/docs/introduction"
+            },
+            {
+              "title": "Generative AI on Google Cloud",
+              "url": "https://cloud.google.com/ai/generative-ai"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "An airline's contact centre wants to classify millions of short customer messages each month into ten categories, and the answer must come back within moments. Tests show that a fast, low-cost Gemini model and a larger Gemini model give similar accuracy on this task. Which model choice is most appropriate?",
+          "options": [
+            "The fast, low-cost Gemini model, because it meets the accuracy need at lower cost and latency.",
+            "The larger Gemini model, because a bigger model is always the safer choice for customer-facing work.",
+            "An image model such as Imagen, because classification of messages is a visual task.",
+            "A self-hosted Gemma model, because open models always cost less than managed models."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Model choice weighs **performance** (quality and latency) and **cost** against the need. When a smaller, faster model meets the quality bar for a simple, high-volume task, it is the better fit: cheaper per request and quicker to respond.\n\n- \"Bigger is always safer\" ignores cost and latency when quality is already equal.\n- Self-hosting Gemma adds infrastructure and operations costs; it is chosen for control, not because it is always cheaper.\n- Imagen creates images; it is not used to classify text messages.",
+          "references": [
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            },
+            {
+              "title": "Models on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A retailer's customer chat assistant was tricked by a carefully worded message into revealing internal discount rules. The security team wants to screen every prompt going into the model and every response coming out for prompt injection, jailbreak attempts and sensitive data, across several AI applications. Which Google Cloud tool fits?",
+          "options": [
+            "Model Armor, which screens prompts and responses against policies.",
+            "Agent Platform Feature Store, which serves consistent model inputs.",
+            "Security Command Center, which reports misconfigured cloud resources.",
+            "Cloud IAM, which decides who and what can use each resource."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Model Armor** screens **prompts** and **responses** for prompt injection, jailbreaks, sensitive data and harmful content, according to policies you set. Because it sits outside the model, it can protect several models and applications in the same way.\n\n- IAM controls access, but an allowed customer can still send a malicious prompt.\n- Security Command Center gives a central view of posture, vulnerabilities and threats; it does not filter each conversation.\n- Feature Store manages model input features.",
+          "references": [
+            {
+              "title": "Model Armor overview",
+              "url": "https://docs.cloud.google.com/model-armor/overview"
+            },
+            {
+              "title": "Securing AI on Google Cloud",
+              "url": "https://cloud.google.com/security/securing-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A telecom company replaces customer names and phone numbers in its support chats with codes such as \"Customer 4821\". A small privacy team keeps a separate key that links each code back to the real customer, so faults can be followed up. How should the company treat this data under laws such as the GDPR?",
+          "options": [
+            "As anonymised data, which is no longer personal data once the names and numbers are removed.",
+            "As synthetic data, which was generated by a model and describes no real customers.",
+            "As public data, which can be shared with any partner because it contains only codes.",
+            "As pseudonymised data, which is still personal data because the key can re-identify people."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Replacing identifiers with codes while keeping a **separate key** is **pseudonymisation**. Because someone with the key can re-identify people, the data is **still personal data** and the usual protections apply.\n\n- Anonymisation is irreversible; a key that links back rules it out.\n- Codes linked to a key are not public data.\n- The chats are real customer conversations, not synthetic data.",
+          "references": [
+            {
+              "title": "Pseudonymization",
+              "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization"
+            },
+            {
+              "title": "Sensitive Data Protection overview",
+              "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A sales operations team wants AI to turn each long client-call transcript into a follow-up email. A single prompt that asks for everything at once gives muddled results. The team wants to first summarise the call, then extract agreed actions from the summary, and then draft the email from those actions. Which technique is this?",
+          "options": [
+            "Chain-of-thought prompting, which asks the model to show its reasoning steps.",
+            "Role prompting, in which the model is told to act as an experienced sales manager.",
+            "Zero-shot prompting, which gives the model one instruction with no examples.",
+            "Prompt chaining, in which each step's output becomes input to the next prompt."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Prompt chaining** splits a multi-step task into several prompts, feeding each answer into the next. Each step is simpler, easier to check and easier to improve.\n\n- Zero-shot is a single instruction without examples, the approach that is already failing.\n- Role prompting sets tone and expertise but does not split the task.\n- Chain-of-thought asks for step-by-step reasoning within one answer, not a sequence of separate prompts.",
+          "references": [
+            {
+              "title": "Prompt design strategies",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies"
+            },
+            {
+              "title": "What is prompt engineering?",
+              "url": "https://cloud.google.com/discover/what-is-prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A lender wants to use an AI model to recommend whether to approve small-business loans. The regulator expects applicants to receive the main reasons for a decision and expects the lender to be able to show who is responsible for the system. Which approach should the lender take?",
+          "options": [
+            "Keep the model's workings confidential so applicants cannot learn how to game it.",
+            "Use explainable outputs, human review of decisions, documentation and a named owner.",
+            "Let the model make final decisions automatically, because AI is more consistent than people.",
+            "Raise the temperature so that each recommendation reflects a wider range of views."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "High-impact decisions need **explainability** (reasons people can understand), **human review**, **documentation** such as model cards, and **accountability** through a named owner who reviews and corrects the system.\n\n- Fully automatic decisions remove the human review that high-impact decisions need.\n- Hiding how decisions are made conflicts with transparency.\n- Temperature does not make decisions fairer or explainable.",
+          "references": [
+            {
+              "title": "Explainable AI overview",
+              "url": "https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview"
+            },
+            {
+              "title": "Google AI Principles",
+              "url": "https://ai.google/principles/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A media company wants a model that can take a full recorded two-hour panel discussion (video with audio) and produce a written summary in a single request. Which two model selection criteria decide whether a candidate model can do this task at all? (Choose two.)",
+          "options": [
+            "Context window: the model must be able to consider the whole long recording at once.",
+            "Open weights, because only a self-hosted model can process recorded media files.",
+            "Price per output token, because a written summary produces many output tokens.",
+            "Modality: the model must accept video and audio as input, not text alone.",
+            "Support for fine-tuning, because summaries must be tuned on the company's examples first."
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Start with the criteria that rule models out. The input is **video with audio**, so the model needs the right **modality**, and the recording is long, so the **context window** must be large enough to consider all of it in one request.\n\n- Price matters when comparing models that can do the job, but it does not decide whether a model can do it.\n- Fine-tuning is optional; summarisation works with prompting.\n- Managed multimodal models such as Gemini process media; open weights are not required.",
+          "references": [
+            {
+              "title": "Long context",
+              "url": "https://ai.google.dev/gemini-api/docs/long-context"
+            },
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A retailer's demand-forecasting model was retrained last week, and since then store managers report clearly worse forecasts. The team cannot say which model version is live or how to go back to the previous one. Which Google Cloud capability should they have used to avoid this?",
+          "options": [
+            "Pub/Sub, which streams sales events into the data platform so the model always receives fresh data.",
+            "Model Registry on Agent Platform, which tracks model versions so the team can roll back.",
+            "Dataflow, which processes large batch and streaming pipelines when the training data is prepared.",
+            "Agent Platform AutoML, which trains a new model on labeled data with little or no code each week."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Keeping track of versions belongs to the **model management** stage of the ML lifecycle. **Model Registry** records each model version, shows which one is deployed and makes rollback possible.\n\n- Pub/Sub is an ingestion tool for event streams; it does not track model versions.\n- AutoML is a training route; retraining again does not tell you which version is live.\n- Dataflow belongs to data preparation and processing, not version management.",
+          "references": [
+            {
+              "title": "Introduction to Model Registry",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction"
+            },
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A car insurer wants one model that reads a customer's written description of an accident and also looks at the photos of the damage, then drafts a first assessment for an adjuster to review. Which type of model fits this requirement?",
+          "options": [
+            "A multimodal foundation model, which understands text and images together in one request.",
+            "A supervised classifier, which assigns each photo to one fixed damage category only.",
+            "A text-only large language model, which reads the description and ignores the attached photos.",
+            "A diffusion model, which creates new images of the damaged car from a written description."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **multimodal** foundation model, such as Gemini, can take text and images in the same request and reason over both, which is what the assessment needs.\n\n- A text-only LLM cannot use the photos.\n- A diffusion model generates images; it does not interpret existing photos and text to write an assessment.\n- A classifier could label damage types but cannot combine the description and photos into a written draft.",
+          "references": [
+            {
+              "title": "What are foundation models?",
+              "url": "https://cloud.google.com/discover/what-are-foundation-models"
+            },
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An airline is designing an agent that rebooks passengers after cancellations. The security team requires that the airline's own code checks every rebooking request before any change is made to a booking. The model should decide when a rebooking is needed and with which values. Which type of agent tool fits?",
+          "options": [
+            "An extension, which connects the agent directly to a public weather API.",
+            "A data store, which gives the agent policy documents to ground its answers.",
+            "A function, which the model selects and the airline's own code executes.",
+            "A safety setting, which blocks harmful content in the agent's responses."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "With **functions**, you define actions such as `rebook_passenger`; the **model decides** when to use one and with which values, and **your code runs it**, so the airline can validate each request before anything changes.\n\n- A data store provides grounding information; it does not perform actions.\n- An extension calls an external API directly; it does not put the airline's own validation code in the path.\n- Safety settings filter harmful content; they are not tools for taking actions.",
+          "references": [
+            {
+              "title": "Function calling with the Gemini API",
+              "url": "https://ai.google.dev/gemini-api/docs/function-calling"
+            },
+            {
+              "title": "What are AI agents?",
+              "url": "https://cloud.google.com/discover/what-are-ai-agents"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A marketing manager writes product descriptions in the Gemini app several times a week. Each time she retypes the same background: the brand's tone, British spelling, a 120-word limit and a closing call to action. She wants colleagues to get the same consistent results. What should she do?",
+          "options": [
+            "Ask each colleague to start a new chat and type the full background from memory each time.",
+            "Move the work to Gemini Notebook so answers come only from the product catalogue.",
+            "Create a Gem with these instructions and the brand style guide, and share it with colleagues.",
+            "Fine-tune a Gemini model on Agent Platform with past product descriptions from the company website."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **Gem** is a saved custom version of Gemini with its own **instructions** and optional **knowledge files**. It is prompt engineering saved for reuse, so the team gets consistent output, and Gems can be shared where the plan allows it.\n\n- Retyping the background is the problem she wants to remove.\n- Fine-tuning is far more effort than the need justifies.\n- Gemini Notebook answers from sources; it does not save writing instructions for a repeated task.",
+          "references": [
+            {
+              "title": "Use Gems in Gemini Apps",
+              "url": "https://support.google.com/gemini/answer/15146780"
+            },
+            {
+              "title": "Tips for creating custom Gems",
+              "url": "https://support.google.com/gemini/answer/15235603"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A phone maker's support assistant, built on a foundation model with no grounding, tells customers that the company's newest model does not exist. The phone launched two months ago, after the model's training data was collected. What is the limitation, and what is the recommended fix?",
+          "options": [
+            "An edge case; add a human reviewer for every product question customers ask.",
+            "Hallucination caused by a high temperature; lower the temperature for more focused answers.",
+            "Bias in the training data; retrain the model with more balanced customer examples.",
+            "The knowledge cutoff; ground the model in current product content, for example with RAG."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A model only knows what was in its training data up to its **knowledge cutoff**, so it cannot know about a product launched later. The fix is **grounding**, for example retrieval-augmented generation over current product content.\n\n- Temperature affects how varied the answer is, not whether the model knows recent facts.\n- Bias is about unfair treatment of groups, not missing recent information.\n- A newly launched product is not a rare edge case, and reviewing every answer does not give the model the missing knowledge.",
+          "references": [
+            {
+              "title": "Grounding overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding"
+            },
+            {
+              "title": "What is retrieval-augmented generation (RAG)?",
+              "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A security team is mapping AI threats to the stages of the ML lifecycle for a new fraud model. Which two threats can occur before any customer ever sends a request to the deployed model? (Choose two.)",
+          "options": [
+            "Jailbreak prompts from a public user.",
+            "Data poisoning of the training data.",
+            "Prompt injection in a customer message.",
+            "Sensitive data revealed in a response.",
+            "Theft of the model's trained weights."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Secure AI covers the **whole lifecycle**: data, training, deployment and use. **Data poisoning** targets the data and training stages, and **model theft** can happen during training or deployment, before customers use the model.\n\n- Prompt injection, jailbreaks and sensitive data disclosure in responses happen at the **use** stage, when requests reach the model.",
+          "references": [
+            {
+              "title": "Secure AI Framework (SAIF)",
+              "url": "https://saif.google/secure-ai-framework"
+            },
+            {
+              "title": "Securing AI on Google Cloud",
+              "url": "https://cloud.google.com/security/securing-ai"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An outdoor equipment retailer finds that shoppers who type requests such as \"waterproof boots for wide feet\" often get no results, because product pages say \"broad fit\". It wants search by meaning over its catalogue, recommendations and short answers with links to product pages, without building a search engine itself. What should it use?",
+          "options": [
+            "Conversational Insights, to analyse what shoppers ask in contact-centre chats.",
+            "Agent Platform AutoML, to train a custom product classifier on labeled data.",
+            "Grounding with Google Search, to base answers on current public web pages.",
+            "Agent Search, Google Cloud's managed search over the retailer's own content."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Agent Search** is Google Cloud's managed search over **your own content**: it understands meaning rather than exact keywords, offers recommendations and generates answers with citations, without the retailer building search itself.\n\n- Grounding with Google Search uses public web information, not the retailer's catalogue.\n- Conversational Insights analyses conversations; it does not power website search.\n- A custom classifier would not provide search, recommendations or generative answers.",
+          "references": [
+            {
+              "title": "Agent Search",
+              "url": "https://cloud.google.com/products/gemini-enterprise-agent-platform/agent-search"
+            },
+            {
+              "title": "Agent Search documentation",
+              "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A developer at a three-person start-up wants to try Gemini prompts this afternoon with made-up data, compare a few settings and get an API key and sample code for a prototype. The company has no Google Cloud project yet and no budget approved. Where should the developer start?",
+          "options": [
+            "Gemini Enterprise, with connectors to the start-up's document storage.",
+            "Google AI Studio, a free browser-based tool that needs only a Google account.",
+            "Model Garden, deploying a Gemma model to a dedicated endpoint first.",
+            "Agent Studio on Agent Platform, configured with IAM roles and a chosen region."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Google AI Studio** is **free**, browser-based and needs only a **Google account**. It is built for quick prototyping: try prompts, adjust settings, and get an API key and code.\n\n- Agent Studio is for production on Google Cloud, with IAM, data residency and monitoring; the start-up does not need that yet and has no project.\n- Gemini Enterprise is an employee productivity product, not a prompt prototyping tool.\n- Deploying Gemma to an endpoint is more work than a same-day prompt test.",
+          "references": [
+            {
+              "title": "Google AI Studio",
+              "url": "https://ai.google.dev/aistudio"
+            },
+            {
+              "title": "Studio overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/studio"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An insurer's legal team asks how the company keeps its claims data under its own control when it uses Gemini models on Agent Platform. Which two capabilities should the AI lead point to? (Choose two.)",
+          "options": [
+            "Grounding with Google Search keeps all prompts inside the insurer's network.",
+            "Prompts are shared with Google by default to improve its public models.",
+            "Regions can be chosen so that data is stored and processed where required.",
+            "IAM controls which people and services can use which models and data.",
+            "Model Garden fine-tunes Gemini on the claims data automatically for privacy."
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "Enterprise control comes from **Cloud IAM** (who and what can use which models, data and tools) and **data residency** choices (the regions where data is stored and processed). Google Cloud also states that customer prompts and data are not used to train its models without permission.\n\n- Sharing prompts by default contradicts those commitments.\n- Grounding with Google Search adds public web information; it is not a data-control feature.\n- Model Garden does not tune models automatically, and tuning is not a privacy control.",
+          "references": [
+            {
+              "title": "IAM overview",
+              "url": "https://docs.cloud.google.com/iam/docs/overview"
+            },
+            {
+              "title": "Data governance and zero data retention",
+              "url": "https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "An operations team asks a Gemini model to turn delivery complaints into a summary line for a dashboard. Answers are accurate, but the format changes every time: sometimes a sentence, sometimes bullet points, sometimes a table. The team wants a consistent format without changing the model. What should it do first?",
+          "options": [
+            "Fine-tune the model on thousands of labeled complaint summaries.",
+            "Ground the model with Google Search so it can see public formats online.",
+            "Raise the temperature so the model explores more output formats.",
+            "Add a few examples of correctly formatted summaries to the prompt."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Few-shot prompting** shows the model a few examples of the input and the desired output, which is an effective, cheap way to get a **consistent format**. Prompt engineering is the first and cheapest fix.\n\n- Fine-tuning changes the model and costs far more than the problem needs.\n- A higher temperature makes output more varied, the opposite of what is needed.\n- Public web grounding adds facts, not a house format.",
+          "references": [
+            {
+              "title": "Include few-shot examples",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/few-shot-examples"
+            },
+            {
+              "title": "Prompt design strategies",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A law firm wants a contract tool that finds exactly the right clause across thousands of agreements. Its developers need to control how documents are split, which retrieval results count and how answers are built, because generic search ranking has not met their accuracy needs. Which Google Cloud offering fits best?",
+          "options": [
+            "Agent Search, the managed out-of-the-box search and answer service.",
+            "Gemini Notebook, with each lawyer uploading the agreements as sources.",
+            "The RAG APIs on Agent Platform, such as RAG Engine and Vector Search.",
+            "Grounding with Google Search, for fresh public information from the web."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **RAG APIs** on Agent Platform (for example **RAG Engine**, **Vector Search**, embeddings, ranking and grounded generation) are building blocks for developers who need **control over each step** of retrieval and generation.\n\n- Agent Search is the managed option, fastest to value but with less control over each step, and generic ranking has already fallen short.\n- Grounding with Google Search uses the public web, not the firm's agreements.\n- Gemini Notebook is a personal research tool, not a configurable retrieval system for thousands of agreements.",
+          "references": [
+            {
+              "title": "RAG Engine overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview"
+            },
+            {
+              "title": "Vector Search overview",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A logistics company's developers need an agent that calls the company's own shipment APIs, applies custom business logic and goes through full automated testing before release. Once approved, employees should be able to find and use the agent alongside other agents at work. Which approach fits?",
+          "options": [
+            "Build the agent in code on Agent Platform and make it available in Gemini Enterprise.",
+            "Create a Gem in the Gemini app with instructions about the shipment process.",
+            "Build the agent in Workflow Builder by describing each of its steps without writing code.",
+            "Use Google AI Studio to prototype the agent and share the browser link with staff."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "When an agent needs **custom tools, custom logic and full testing control**, developers build it with code on **Agent Platform** (for example with the Agent Development Kit) and can then make it available to employees in **Gemini Enterprise**.\n\n- Workflow Builder suits business users building simpler agents without code; custom code and testing point to the code route.\n- A Gem saves instructions; it cannot call company APIs with custom logic.\n- Google AI Studio is for quick prototypes, not governed production agents.",
+          "references": [
+            {
+              "title": "Agents overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/agents"
+            },
+            {
+              "title": "Gemini Enterprise documentation",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A telecom company's human agents keep customers waiting while they search five systems for the right policy. The company wants the right help article and a suggested reply to appear on the agent's screen during the live call, plus an automatic summary at the end. Which part of the Customer Engagement Suite fits?",
+          "options": [
+            "Agent Assist, which helps human agents during live conversations.",
+            "Conversational Agents, which answer customers without a human agent.",
+            "Conversational Insights, which analyses topics and sentiment afterwards.",
+            "Contact Center as a Service, which routes calls across channels."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Agent Assist** supports **live human agents** with suggested answers, relevant knowledge articles, live transcripts and end-of-call summaries. The human stays in charge but works faster.\n\n- Conversational Agents serve customers directly, without a human agent.\n- Conversational Insights analyses conversations to find patterns, not to help during a live call.\n- Contact Center as a Service handles routing and channels, not in-call suggestions.",
+          "references": [
+            {
+              "title": "Agent Assist",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist"
+            },
+            {
+              "title": "Gemini Enterprise for Customer Experience",
+              "url": "https://cloud.google.com/gemini/customer-experience"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A sales team spends a lot of time writing notes after client video calls in Google Meet and drafting follow-up emails in Gmail. The sales director wants AI help inside the tools the team already uses, with no new application to learn. Which offering fits?",
+          "options": [
+            "Gemini for Google Workspace, which adds AI to Meet, Gmail, Docs and other apps.",
+            "Gemini for Google Cloud, which helps engineers work in the Google Cloud console.",
+            "Conversational Insights, which analyses customer conversations for trends.",
+            "Agent Search, which adds search by meaning to a public website or app."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Gemini for Google Workspace** puts AI inside **Gmail, Docs, Sheets, Slides, Meet** and Chat, for example taking meeting notes in Meet and drafting replies in Gmail, so people meet AI in the tools they already use.\n\n- Conversational Insights is for analysing contact-centre conversations.\n- Agent Search powers search over your content; it does not write meeting notes.\n- Gemini for Google Cloud helps technical teams with cloud work, not sales email.",
+          "references": [
+            {
+              "title": "Gemini in Google Workspace",
+              "url": "https://workspace.google.com/solutions/ai/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "An insurance company receives thousands of claim forms each day. A gen AI solution will read each form, pull out the policy number, the date of loss and the claim amount, and route the claim to the right team. Which of the four things gen AI does for a business does this use case mainly represent?",
+          "options": [
+            "Create: producing new marketing content for claim customers.",
+            "Summarize: condensing long claim histories into short overviews.",
+            "Automate: extracting data and routing work done by hand.",
+            "Discover: finding answers to questions across company documents."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Gen AI can **create, summarize, discover and automate**. Extracting fields from forms and routing each claim replaces a manual, repetitive process, so it is **automate**.\n\n- Create is about generating new content such as text or images.\n- Summarize condenses long content; the forms are not being condensed.\n- Discover is about finding information and answers across sources, not processing each form into a workflow.",
+          "references": [
+            {
+              "title": "Generative AI on Google Cloud",
+              "url": "https://cloud.google.com/ai/generative-ai"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A bank has five years of card transactions, and each one is marked as fraudulent or genuine after investigation. The fraud team wants a model that flags new transactions that look like past fraud. Which machine learning approach fits this requirement?",
+          "options": [
+            "Reinforcement learning, which learns by receiving rewards and penalties from trial-and-error actions.",
+            "Supervised learning, which learns from the marked examples to predict the label of new transactions.",
+            "Unsupervised learning, which groups the transactions into clusters without using the fraud marks.",
+            "A diffusion model, which generates synthetic transactions that resemble the historical ones."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The historical data is **labeled** (fraudulent or genuine) and the goal is to predict a known outcome for new records, which is **supervised learning**.\n\n- Unsupervised learning finds groups in unlabeled data; it would ignore the labels the bank already has.\n- Reinforcement learning learns from rewards in an environment, not from a labeled history.\n- A diffusion model generates new content such as images; it does not classify transactions.",
+          "references": [
+            {
+              "title": "What is supervised learning?",
+              "url": "https://cloud.google.com/discover/what-is-supervised-learning"
+            },
+            {
+              "title": "What is machine learning?",
+              "url": "https://cloud.google.com/learn/what-is-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A bank's document-summary assistant is in production. The model provider announces a newer model version that may change behaviour. The AI owner wants to keep quality stable and catch problems early. Which two practices should the owner follow? (Choose two.)",
+          "options": [
+            "Remove human reviewers once the launch metrics have looked good for a week.",
+            "Retrain the foundation model from scratch every month on new bank data.",
+            "Track agreed KPIs over time on a dashboard with alerts for the owner.",
+            "Accept every automatic upgrade at once so the bank gets improvements sooner.",
+            "Pin the current version, then retest on a fixed test set before switching."
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "Google-recommended practice is to **pin a version** for stability, plan upgrades and **retest on a test set before switching**, and to **track KPIs** with performance tracking and alerts so the owner sees when quality moves.\n\n- Accepting upgrades without testing risks unnoticed behaviour changes.\n- Removing reviewers early weakens oversight for a sensitive task.\n- Retraining a foundation model from scratch is unnecessary and impractical for this need.",
+          "references": [
+            {
+              "title": "Gen AI evaluation",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/evaluation"
+            },
+            {
+              "title": "Model Monitoring overview",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A logistics company's leadership team is excited about gen AI. One executive wants to start by picking the largest available model; another wants to build a custom agent right away. As the AI lead, what should you recommend as the first step?",
+          "options": [
+            "Define the business problem, the success metric and the constraints before any choice.",
+            "Build a custom agent on Agent Platform first, then look for a business problem it could solve.",
+            "Run pilots in every department at once and keep whichever ones staff like best.",
+            "Choose the largest model in Model Garden so that any future use case is covered."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Google-recommended practice is to **start with the business problem and how success will be measured**, then weigh needs (scale, customisation, user interaction, privacy, latency, connectivity) and resources (people, money, time) before choosing to buy, configure or build.\n\n- Picking the biggest model first ignores cost and fit.\n- Building before defining a problem risks a solution with no value.\n- Scattered pilots without focus waste resources and rarely reach production.",
+          "references": [
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            },
+            {
+              "title": "Generative AI on Google Cloud",
+              "url": "https://cloud.google.com/ai/generative-ai"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A pharmaceutical company is planning grounding sources for a research assistant. Which two sources are first-party data? (Choose two.)",
+          "options": [
+            "Current public news found through web search.",
+            "Internal standard operating procedures.",
+            "A partner's industry dataset shared under contract.",
+            "A medical database licensed from a publisher.",
+            "The company's own clinical trial reports."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "**First-party** data is the organisation's **own** data, such as its documents and databases. The trial reports and internal procedures are first-party.\n\n- A licensed medical database and a partner's dataset are **third-party** data.\n- Current public news is **world data**, for example through Grounding with Google Search.",
+          "references": [
+            {
+              "title": "Grounding overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding"
+            },
+            {
+              "title": "What is retrieval-augmented generation (RAG)?",
+              "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A research organisation plans to train and serve very large models. It wants an integrated system from Google Cloud that combines performance-optimised hardware (TPUs and GPUs), open software and flexible ways to consume capacity, rather than assembling each part itself. Which offering matches this description?",
+          "options": [
+            "Cloud Run, which runs containers without managing any servers.",
+            "Model Garden, the catalogue of Google, partner and open foundation models.",
+            "AI Hypercomputer, Google Cloud's integrated AI supercomputing system.",
+            "Agent Platform Pipelines, which automates the steps of ML workflows."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**AI Hypercomputer** is Google Cloud's integrated architecture for AI workloads: performance-optimised hardware such as **TPUs** and GPUs, open software and flexible consumption models, designed to work together.\n\n- Model Garden is for choosing models, not providing compute.\n- Pipelines automate ML workflow steps; they run on infrastructure but are not it.\n- Cloud Run runs containerised applications and is not a system for training very large models.",
+          "references": [
+            {
+              "title": "AI Infrastructure on Google Cloud",
+              "url": "https://cloud.google.com/ai-infrastructure"
+            },
+            {
+              "title": "AI Hypercomputer documentation",
+              "url": "https://docs.cloud.google.com/ai-hypercomputer/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A professional services firm with no developers wants its staff to draft emails, summarise meetings and analyse spreadsheets with AI within the next few weeks. Leadership accepts that it will have little control over the underlying model. At which layer of the gen AI landscape should the firm adopt AI?",
+          "options": [
+            "The platform layer, by building custom solutions on Agent Platform.",
+            "The model layer, by selecting and tuning a foundation model in Model Garden.",
+            "The infrastructure layer, by renting GPUs and TPUs to run its own models.",
+            "The application layer, by turning on Gemini in the tools staff already use."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Higher layers give **faster time to value** with **less control** and fewer skills needed. A firm with no developers that wants results in weeks should use ready-made **applications**, such as Gemini in Google Workspace.\n\n- Infrastructure, model and platform layers give more control but need technical skills and more time, which the firm does not have.",
+          "references": [
+            {
+              "title": "Gemini in Google Workspace",
+              "url": "https://workspace.google.com/solutions/ai/"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "Six months after announcing \"AI for everyone\", an insurer has forty pilots, each using a different tool, nobody sure which data is allowed and none in real use. The CEO asks how to get value from gen AI. Which approach should you recommend?",
+          "options": [
+            "Double the number of pilots so that more teams can experiment before anything is chosen.",
+            "Combine top-down priorities, guardrails and funding with bottom-up ideas from staff.",
+            "Stop all central guidance and let every team keep choosing its own tools and data rules.",
+            "Ban gen AI across the company until a single vendor can deliver every use case at once."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The recommended approach combines **top-down** leadership (vision, priorities, guardrails, funding) with **bottom-up** input (employee ideas and feedback), and focuses on a few valuable use cases rather than many scattered pilots.\n\n- Removing central guidance repeats the current problem.\n- A ban pushes staff toward unapproved tools and delays value.\n- More pilots without focus spreads resources even thinner.",
+          "references": [
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            },
+            {
+              "title": "Responsible AI",
+              "url": "https://cloud.google.com/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A sales organisation keeps contracts in Google Drive, account history in Salesforce, tickets in ServiceNow and email in Microsoft 365. Reps want to ask one question and get one cited answer across all of these, and the security team insists that nobody sees records they cannot open in the source system. Which product fits?",
+          "options": [
+            "Gemini Enterprise, with connectors that respect each user's access rights.",
+            "Google AI Studio, with a prompt that pastes each system's records in turn.",
+            "Gemini Notebook, with every rep uploading the records into a shared notebook.",
+            "Gemini in Google Workspace, because it adds AI to Gmail, Docs and Sheets."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Gemini Enterprise** searches across company systems through **connectors** (Google Workspace, Microsoft 365, Salesforce, ServiceNow and many more) and returns cited answers, and its results **respect each user's access rights** in the source systems.\n\n- Gemini in Workspace works inside Workspace apps; it is not a search layer across Salesforce, ServiceNow and Microsoft 365.\n- Copying records into a shared notebook would bypass source permissions.\n- Google AI Studio is a prototyping tool, not an enterprise search product.",
+          "references": [
+            {
+              "title": "Gemini Enterprise documentation",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/docs"
+            },
+            {
+              "title": "Gemini for business",
+              "url": "https://cloud.google.com/gemini"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A health insurer uses gen AI to draft letters that explain claim decisions to patients. A wrong statement in a letter could harm a patient and break regulations. The compliance team wants to stop errors from ever reaching patients. Which human-in-the-loop practice fits?",
+          "options": [
+            "Post-generation review, in which patients rate the letters after they have received them.",
+            "A higher temperature, so that each letter is written in a more natural style.",
+            "Pre-generation review, in which a qualified person approves each letter before sending.",
+            "Automatic model upgrades, so the newest model version drafts every letter."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Human in the loop** is essential for sensitive and high-risk outputs. **Pre-generation review** means a person checks, edits or approves output **before** it reaches users, which stops errors from reaching patients.\n\n- Post-generation feedback improves the system over time, but errors would already have reached patients.\n- Newer model versions can change behaviour and do not replace review.\n- Temperature does not make letters accurate.",
+          "references": [
+            {
+              "title": "Responsible AI and safety",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A logistics company wants software that decides the order in which its warehouse robots pick items. There is no labeled dataset of correct routes. Instead, the system can try routes in a simulation and receive a better score when orders are picked faster and with fewer collisions. Which approach matches this design?",
+          "options": [
+            "Reinforcement learning, because the system learns from rewards and penalties over many trials.",
+            "Supervised learning, because the faster routes act as labels for each pick order in the data.",
+            "Unsupervised learning, because the robots group similar items together without needing any labels.",
+            "Prompt engineering, because the routes can be described to a foundation model in text."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Learning by **trial and error** with **rewards and penalties** is **reinforcement learning**. The simulation score is the reward signal.\n\n- Supervised learning needs a labeled set of correct answers, which the company does not have.\n- Unsupervised learning finds patterns or groups in data; it does not optimise actions toward a reward.\n- Prompt engineering guides a model's output with instructions; it does not learn a policy from rewards.",
+          "references": [
+            {
+              "title": "What is reinforcement learning?",
+              "url": "https://cloud.google.com/discover/what-is-reinforcement-learning"
+            },
+            {
+              "title": "What is machine learning?",
+              "url": "https://cloud.google.com/learn/what-is-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A bank's security, risk, legal and AI teams keep talking past each other about how to secure new AI projects. The CISO wants a shared conceptual framework, based on industry practice, that the teams can use as a common language and as a checklist for each AI use case. What should the CISO adopt?",
+          "options": [
+            "Security Command Center, installed as the bank's AI security policy.",
+            "Model Armor templates as the full framework for every AI project.",
+            "Google's Secure AI Framework (SAIF) and its six core elements.",
+            "Agent Platform AutoML, so that models are trained without code."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**SAIF** is Google's **conceptual framework** for securing AI systems, with six core elements. It gives teams a common language and a checklist; it is a way of thinking, not a product you install.\n\n- Security Command Center is a security product that gives a central view of posture and threats, not a framework.\n- Model Armor protects prompts and responses, one control among many.\n- AutoML is a training tool, unrelated to AI security governance.",
+          "references": [
+            {
+              "title": "Secure AI Framework (SAIF)",
+              "url": "https://saif.google/secure-ai-framework"
+            },
+            {
+              "title": "Securing AI on Google Cloud",
+              "url": "https://cloud.google.com/security/securing-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A new compliance manager receives forty policies, audit reports and contracts and must brief her director on the main risks by Friday. She needs answers that come only from these documents, with citations that open the exact passage, so the director can check each point. Which tool fits best?",
+          "options": [
+            "Agent Platform AutoML, which trains a classifier on her labeled documents.",
+            "Gemini Notebook, which answers from the sources she adds and cites each passage.",
+            "Grounding with Google Search, which links answers to current public web pages.",
+            "The Gemini app without any files, which answers from its broad general knowledge."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Gemini Notebook** answers from the **sources you add**, with **citations** that open the exact passage. Grounding in her documents reduces hallucinations, and citations make each point checkable. It can also produce a briefing document.\n\n- The Gemini app on its own draws on general knowledge, not only her documents.\n- Grounding with Google Search uses the public web, not internal documents.\n- AutoML trains predictive models; it does not answer questions with citations.",
+          "references": [
+            {
+              "title": "Learn about Gemini Notebook",
+              "url": "https://support.google.com/notebooklm/answer/16164461"
+            },
+            {
+              "title": "What is Gemini Notebook for business?",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A travel company's marketing team wants to turn a storyboard image and a short text description into short promotional video clips for social media. Which Google model family is designed for this task?",
+          "options": [
+            "Imagen, which generates still images from text descriptions.",
+            "Gemma, which provides open models to run on your own hardware.",
+            "Gemini Nano, which runs on mobile devices without a connection.",
+            "Veo, which generates video from text prompts or images."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Veo** is Google's video generation model family: it creates video from **text** or from **images**, which matches a storyboard plus a description.\n\n- Imagen creates still images, not video clips.\n- Gemma is a family of open models for running and customising yourself.\n- Gemini Nano is for on-device tasks; it is not a video generation model.",
+          "references": [
+            {
+              "title": "Generate videos with Veo",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/video"
+            },
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "An accounts team uses a Gemini model to extract the supplier name, invoice number and total from invoices. When the same invoice is processed twice, the wording of the output sometimes differs, which breaks a downstream system. Which setting change helps most?",
+          "options": [
+            "Raise the output length limit so each answer can be much longer.",
+            "Lower the temperature for more focused and repeatable output.",
+            "Raise the temperature so the model considers more possible tokens.",
+            "Turn off the safety settings so that no output is ever blocked."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Temperature** controls randomness. A **low temperature** gives focused, repeatable output, which suits extraction and classification; a high temperature gives varied, creative output.\n\n- Raising temperature increases variation, making the problem worse.\n- A longer output limit does not make answers more consistent.\n- Safety settings block harmful content; turning them off does not affect consistency and removes a protection.",
+          "references": [
+            {
+              "title": "Adjust parameter values",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/adjust-parameter-values"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A finance team uses a Gemini model to work out discounted prices that combine a volume discount, a loyalty discount and a currency conversion. The final numbers are often wrong, and the team cannot see where the mistake happens. Which prompting technique should it try?",
+          "options": [
+            "One-shot prompting, giving the model a single example of a final price only.",
+            "Chain-of-thought prompting, asking the model to reason step by step first.",
+            "Metaprompting, asking the model to write an improved version of the prompt.",
+            "Role prompting, asking the model to answer as a senior finance analyst."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Chain-of-thought** prompting asks the model to work through the problem **step by step** before answering. It helps with maths, logic and multi-step decisions, and the visible steps make errors easier to find. The reasoning still needs checking.\n\n- Role prompting changes tone and perspective, not calculation accuracy.\n- One example of a final price shows the format, not the reasoning.\n- Metaprompting improves the prompt itself; it does not make the model show its working on a multi-step calculation.",
+          "references": [
+            {
+              "title": "Prompt design strategies",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies"
+            },
+            {
+              "title": "What is prompt engineering?",
+              "url": "https://cloud.google.com/discover/what-is-prompt-engineering"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A retailer runs an ageing on-premises contact centre and wants to stop buying and maintaining its hardware. It needs one cloud-native system that routes customers across voice, chat and messaging to the virtual agent or the right human agent, keeping context when the conversation moves. Which offering fits?",
+          "options": [
+            "Conversational Insights for all conversations.",
+            "Agent Search on the retailer's public website.",
+            "Google Cloud Contact Center as a Service.",
+            "Gemini Enterprise with a ticketing connector."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Google Cloud Contact Center as a Service** (CCaaS) is a **cloud-native contact centre** that handles **routing and channels** and keeps context as conversations move between virtual and human agents, with no contact-centre hardware to run.\n\n- Conversational Insights analyses conversations; it does not route them.\n- Agent Search powers search over content.\n- Gemini Enterprise is for employees' search and agents, not customer routing.",
+          "references": [
+            {
+              "title": "Contact Center as a Service documentation",
+              "url": "https://docs.cloud.google.com/contact-center/ccai-platform/docs"
+            },
+            {
+              "title": "Gemini Enterprise for Customer Experience",
+              "url": "https://cloud.google.com/gemini/customer-experience"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A company wants employees to use Google-made agents, such as a deep research agent, together with agents from software partners and agents built by its own staff, all from one place. Administrators must decide which agents and data sources each group can use. Which product fits?",
+          "options": [
+            "Gemini Enterprise, with an agent gallery and admin controls over agents and connectors.",
+            "Agent Platform Pipelines, which automates the steps of training and deploying models.",
+            "The Gemini app free tier, with each employee choosing agents from a personal Google account.",
+            "Conversational Agents, built in CX Agent Studio to answer customers by chat or voice."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Gemini Enterprise** gives employees one place for chat, search and **agents**: Google-made, partner-built, no-code and developer-built. **Admins** decide which agents, connectors and data sources are available and to whom.\n\n- Personal accounts give no central admin control over agents.\n- Conversational Agents serve external customers in the contact centre.\n- Pipelines automate ML workflows; they are not an agent hub for employees.",
+          "references": [
+            {
+              "title": "Gemini Enterprise documentation",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/docs"
+            },
+            {
+              "title": "Workflow Builder",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A product team prototyped a review-summary assistant in Google AI Studio. Before it runs on real customer data, the security team lists its requirements. Which two requirements point to moving the work to Agent Studio on Agent Platform? (Choose two.)",
+          "options": [
+            "The team wants an API key to test a personal side project.",
+            "The application must run under the company's Google Cloud enterprise terms, with quotas and SLAs.",
+            "The prompt should be tested with made-up reviews first.",
+            "A developer wants a free account to try a new prompt today.",
+            "Access to the models and data must be controlled with Cloud IAM."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "**Agent Studio** on Agent Platform is for **production** in your Google Cloud project: access is controlled with **Cloud IAM**, and the work runs under Google Cloud's **enterprise terms**, with enterprise data protection, quotas, SLAs, data residency choices and monitoring.\n\n- A free account to try a prompt, an API key for a side project and testing with made-up data are all signals for **Google AI Studio**, the quick prototyping tool.",
+          "references": [
+            {
+              "title": "Studio overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/studio"
+            },
+            {
+              "title": "Google AI Studio",
+              "url": "https://ai.google.dev/aistudio"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A pharmaceutical company's data scientists want to train a model with their own code in the framework they already use, on Google-managed GPUs or TPUs, and keep full control of the model architecture. Which training route on Agent Platform fits?",
+          "options": [
+            "Model Monitoring, which alerts the team when live data drifts from training data.",
+            "Gemini Notebook, which answers questions from the sources the team uploads.",
+            "Custom training, which runs the team's own training code on managed accelerators.",
+            "Agent Platform AutoML, which trains a model from labeled data with little or no code."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "On Agent Platform there are two main training routes. **Custom training** runs your own code in any framework on managed GPUs or TPUs and gives full control, which the data scientists want.\n\n- AutoML suits teams with good data but few data scientists; it limits control over the architecture.\n- Gemini Notebook is a research tool, not a training service.\n- Model Monitoring watches deployed models; it does not train them.",
+          "references": [
+            {
+              "title": "Custom training overview",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview"
+            },
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A hospital group's risk committee asks what makes Google Cloud's AI platform enterprise-ready for a patient-letter assistant that must be reliable, scalable and safe. Which two features should the AI lead highlight? (Choose two.)",
+          "options": [
+            "Managed, autoscaling serving on Google's global infrastructure, so capacity grows with demand.",
+            "Processing in a single global region to simplify compliance.",
+            "Service level agreements that give written uptime commitments.",
+            "Production quotas that never need to be planned or managed.",
+            "Automatic sharing of prompts with Google to improve its models."
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "An **enterprise-ready** platform is reliable, scalable, secure, private and responsible. **SLAs** give written uptime commitments (reliability), and **managed, autoscaling serving** on Google's global infrastructure lets capacity grow with demand (scalability).\n\n- Google Cloud states that prompts and data are not used to train its models without permission.\n- Customers choose regions for data residency rather than one global region.\n- Quotas exist and must be planned for production traffic.",
+          "references": [
+            {
+              "title": "Gemini Enterprise Agent Platform",
+              "url": "https://cloud.google.com/gemini/platform"
+            },
+            {
+              "title": "AI Infrastructure on Google Cloud",
+              "url": "https://cloud.google.com/ai-infrastructure"
+            },
+            {
+              "title": "Data governance and zero data retention",
+              "url": "https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A data analytics team spends a lot of time writing SQL in BigQuery, and its platform engineers want help writing code and troubleshooting cloud resources. The CTO wants AI assistance inside the Google Cloud tools these technical teams already use. Which offering fits?",
+          "options": [
+            "Agent Assist, with suggestions shown to agents during live calls.",
+            "Gemini for Google Cloud, with assistance such as Gemini in BigQuery.",
+            "Gemini for Google Workspace, with AI inside Gmail, Docs, Sheets and Meet.",
+            "Gemini Notebook, with the team's SQL files uploaded as sources."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Gemini for Google Cloud** helps engineers, developers, analysts and security teams inside Google Cloud, for example with **Gemini Code Assist**, **Gemini Cloud Assist** and **Gemini in BigQuery**.\n\n- Gemini for Workspace helps with email, documents and meetings, not BigQuery or cloud resources.\n- Gemini Notebook answers from sources; it is not integrated into BigQuery or the console.\n- Agent Assist supports contact-centre agents.",
+          "references": [
+            {
+              "title": "Gemini for Google Cloud overview",
+              "url": "https://docs.cloud.google.com/gemini/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A bank in a country with strict data laws is choosing a foundation model for an assistant that handles customer account questions. The regulator requires customer data to be processed only inside the country. Which criterion should the bank check first?",
+          "options": [
+            "Security and data residency: where data is processed and whether prompts train models.",
+            "Output creativity: whether the model writes more varied and imaginative answers to customers.",
+            "Modality breadth: whether the model can also create video and images for marketing.",
+            "Model size: whether the model is the largest one available in Model Garden."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In regulated industries, **security and privacy**, including **data residency**, often decide first, because a model that cannot meet them is ruled out however good it is. The bank must confirm the model is available in a region that keeps data in the country.\n\n- Creativity is not a requirement for account questions.\n- Video and image generation is not needed for this assistant.\n- The largest model is not a criterion in itself.",
+          "references": [
+            {
+              "title": "Data governance and zero data retention",
+              "url": "https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention"
+            },
+            {
+              "title": "Models on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A law firm's assistant drafted a memo that cited a court ruling with a convincing name, date and quotation. A paralegal checked and found that the ruling does not exist. The partners want to reduce the risk of this happening again. What is the limitation, and which approach addresses it?",
+          "options": [
+            "Data drift; enable Model Monitoring so that the model is retrained automatically every week.",
+            "A knowledge cutoff; switch to the newest model version as soon as it is released.",
+            "A hallucination; ground answers in trusted sources, cite them and keep a human check.",
+            "A safety filter error; lower the safety thresholds so that fewer answers are blocked."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A confident but invented answer is a **hallucination**. Grounding in verified sources, asking for **citations** and keeping a **human check** for important outputs reduce the risk; none removes it completely.\n\n- The ruling never existed, so this is not about missing recent information.\n- Drift describes production data changing over time; it does not explain an invented ruling.\n- Safety filters block harmful content; they do not cause or prevent fabricated citations.",
+          "references": [
+            {
+              "title": "What are AI hallucinations?",
+              "url": "https://cloud.google.com/discover/what-are-ai-hallucinations"
+            },
+            {
+              "title": "Grounding overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An AI research lab compares accelerators on Google Cloud for training a large model. The head of the lab asks which option is Google's own custom-designed chip, built specifically for machine learning workloads. What should the infrastructure lead answer?",
+          "options": [
+            "Graphics processing units (GPUs), designed by Google for rendering video at scale.",
+            "Model Garden endpoints, designed by Google for hosting partner foundation models.",
+            "Tensor Processing Units (TPUs), designed by Google for ML training and serving.",
+            "Cloud Run instances, designed by Google for serving containers without servers."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**TPUs** (Tensor Processing Units) are **Google's custom-designed AI accelerators**, built for machine learning training and inference, and are part of AI Hypercomputer.\n\n- Google Cloud offers GPUs too, but they are designed by partner chip makers, not Google.\n- Cloud Run is a serverless container platform, not a chip.\n- Model Garden is a model catalogue; its endpoints run on underlying infrastructure but are not accelerators.",
+          "references": [
+            {
+              "title": "Introduction to Cloud TPU",
+              "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+            },
+            {
+              "title": "AI Infrastructure on Google Cloud",
+              "url": "https://cloud.google.com/ai-infrastructure"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A publisher wants a model to write book summaries in a very specific house style. Detailed instructions and few-shot examples have improved results but still fall short across thousands of titles. The publisher has several thousand approved example summaries. The facts come from each book, which is supplied in the prompt. Which approach should it consider next?",
+          "options": [
+            "Grounding with Google Search, so summaries use current public information.",
+            "Raising the temperature so that each summary sounds more original.",
+            "Fine-tuning the model on the approved summaries to learn the house style.",
+            "Agent Search over the publisher's catalogue to improve the facts."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Start with prompting, add grounding for facts, and consider **fine-tuning** when you need a consistent **behaviour or style** that prompting cannot achieve and you have quality labeled examples. Here the facts are already supplied; the gap is style.\n\n- Grounding with Google Search adds public facts, which is not the gap.\n- A higher temperature increases variation, not consistency of style.\n- Agent Search improves access to facts, which are already in the prompt.",
+          "references": [
+            {
+              "title": "Tuning overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning"
+            },
+            {
+              "title": "Prompt design strategies",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A voice assistant performs well for customers in one region but often misunderstands customers who speak other dialects of the same language. Investigation shows that almost all the examples used to adapt the model came from the first region. Which limitation does this show?",
+          "options": [
+            "Context window: the customers' requests are too long for the model to consider.",
+            "Hallucination: the model invents words that do not exist in any of the regional dialects.",
+            "Data dependency: the model reflects the gaps and imbalance in its training data.",
+            "Knowledge cutoff: the model's training ended before the other dialects existed."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Models depend on their data: output quality and fairness reflect what was in the training data. Examples mostly from one region create a gap that shows up as poor performance for others, which is **data dependency** and can become a **fairness** problem. The fix is more representative data and testing across groups.\n\n- The dialects existed long before training, so this is not a cutoff issue.\n- Misunderstanding is not the same as inventing facts.\n- Short spoken requests do not exceed a context window.",
+          "references": [
+            {
+              "title": "What are AI hallucinations?",
+              "url": "https://cloud.google.com/discover/what-are-ai-hallucinations"
+            },
+            {
+              "title": "Responsible AI and safety",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A team reports that its new contract-review assistant saves 2,000 hours of lawyer time a year and calculates the return on investment using only the software licence fees as cost. The CFO questions the result. What should the team change?",
+          "options": [
+            "Replace the hours saved with the number of contracts uploaded to the assistant.",
+            "Include all costs, such as usage, people, integration and change management.",
+            "Remove the licence fees from the calculation, because they are already covered by the IT budget.",
+            "Stop measuring return on investment, because gen AI value cannot be quantified."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**ROI = (value − cost) ÷ cost**, and the cost must include **all** costs: licences, usage, people, integration and change management. Counting only licences overstates the return.\n\n- Removing costs makes the figure even less accurate.\n- Upload counts measure activity, not value.\n- Gen AI value can be measured with efficiency, quality, growth and adoption metrics.",
+          "references": [
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A company runs AI workloads in dozens of Google Cloud projects. The security team wants one central view of risky settings, such as data open to the public, known vulnerabilities and signs of active threats, so it can decide what to fix first. Which tool fits?",
+          "options": [
+            "Security Command Center, a central view of security posture and threats.",
+            "Cloud IAM, which grants roles to people and services on each resource.",
+            "Model Armor, which screens each prompt and response in an AI application.",
+            "Sensitive Data Protection, which masks personal data in documents and logs."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Security Command Center** gives a **central view** of **posture** (risky settings), **vulnerabilities** and **threats** across Google Cloud resources, including AI workloads, so teams can prioritise fixes.\n\n- IAM controls access but does not give a central view of risks.\n- Model Armor protects individual AI interactions.\n- Sensitive Data Protection finds and de-identifies sensitive data.",
+          "references": [
+            {
+              "title": "Security Command Center overview",
+              "url": "https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An energy supplier wants customers to check balances, submit meter readings and report outages by chat or phone at any hour, without waiting for a member of staff to become free. Which part of the Customer Engagement Suite fits?",
+          "options": [
+            "Agent Assist, which suggests answers to human agents during live calls.",
+            "Conversational Insights, which analyses sentiment across past customer conversations.",
+            "Gemini in Google Workspace, which adds AI to the supplier's internal email.",
+            "Conversational Agents, which serve customers directly by chat or voice at any hour."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Conversational Agents** are virtual agents for **chat and voice** that serve customers **directly**, around the clock. Built in **CX Agent Studio**, they answer questions and complete self-service tasks such as balance checks, meter readings and outage reports, and hand over to a human when needed.\n\n- Agent Assist helps human agents rather than serving customers directly.\n- Conversational Insights analyses conversations after they happen.\n- Gemini in Workspace is for employee productivity.",
+          "references": [
+            {
+              "title": "CX Agent Studio",
+              "url": "https://cloud.google.com/gemini-enterprise-cx/cx-agent-studio"
+            },
+            {
+              "title": "Gemini Enterprise for Customer Experience",
+              "url": "https://cloud.google.com/gemini/customer-experience"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A bank is designing a customer agent. Before any change to an account, identity must be verified through the same predefined steps every time so auditors can follow them. For everything else, customers should be able to ask open questions in their own words. Which type of agent fits?",
+          "options": [
+            "A reinforcement learning agent, rewarded each time a customer ends the chat very quickly.",
+            "A deterministic agent, with predefined paths for every part of the conversation.",
+            "A hybrid agent, with fixed steps where rules demand and generative answers elsewhere.",
+            "A generative agent, with natural-language instructions for every part of it."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **hybrid** agent combines **deterministic** paths (predictable and auditable, for identity checks) with **generative** conversation (flexible, for open questions). Most business agents end up hybrid.\n\n- A purely deterministic agent could not handle open questions flexibly.\n- A purely generative agent gives up the fixed, auditable identity steps.\n- Rewarding short chats is not an agent design for these requirements and could harm customers.",
+          "references": [
+            {
+              "title": "Generative and deterministic agent features",
+              "url": "https://docs.cloud.google.com/dialogflow/cx/docs/generative-deterministic"
+            },
+            {
+              "title": "What are AI agents?",
+              "url": "https://cloud.google.com/discover/what-are-ai-agents"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A brand team uses a Gemini model to brainstorm campaign slogans. The suggestions are accurate but repetitive and very similar each time. Which two setting changes make the output more varied? (Choose two.)",
+          "options": [
+            "Lower the top-p value.",
+            "Raise the temperature.",
+            "Shorten the output length.",
+            "Lower the temperature to zero.",
+            "Raise the top-p value."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "A **higher temperature** makes token choices more random, and a **higher top-p** keeps more candidate tokens in play, so both increase variety, which suits creative tasks.\n\n- Lowering temperature or top-p makes output more focused and repetitive.\n- A shorter output length limits size, not variety.",
+          "references": [
+            {
+              "title": "Adjust parameter values",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/adjust-parameter-values"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A company is deciding where to place human reviewers in its gen AI systems. Reviewer time is limited, so it wants people where their judgement matters most. Which two uses most need a human in the loop? (Choose two.)",
+          "options": [
+            "Sorting incoming support emails by the language they are written in.",
+            "Final decisions on whether to approve a customer's loan application.",
+            "Moderating borderline user posts that may break community rules.",
+            "Drafting first versions of meeting agendas for internal teams.",
+            "Suggesting subject lines for internal team newsletters."
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "**Human in the loop** matters most for **high-risk decisions**, such as loan approvals, and for **content moderation** of borderline cases, along with other sensitive areas such as health and legal work.\n\n- Newsletter subject lines, language sorting and draft agendas are low-risk tasks where an occasional error causes little harm, so they are poor uses of limited reviewer time.",
+          "references": [
+            {
+              "title": "Responsible AI and safety",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A utility company has a trained model that predicts which customers are likely to miss a payment. It wants to score all of its four million customers once every night so that the collections team has a list each morning. Nobody waits for an individual prediction. How should the model be deployed?",
+          "options": [
+            "Grounding with Google Search, so each score reflects current public information.",
+            "Online predictions from an endpoint, called once for each customer as they log in.",
+            "A Gem in the Gemini app, given the customer list as a knowledge file each night.",
+            "Batch predictions, scoring the whole set of customers in one scheduled job."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Batch predictions** score a large set of records in one job, which suits nightly scoring when nobody is waiting. **Online predictions** from an endpoint are for requests that need an answer within moments.\n\n- Online predictions per login would not produce a full list each morning.\n- A Gem is a saved assistant for people, not a way to deploy a predictive model.\n- Grounding with Google Search adds public web information; it does not deploy a model.",
+          "references": [
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A CIO values that the same Gemini models appear in Google Search, Android, Chrome, Google Workspace and Google Cloud, so employees meet AI in tools they already use and IT manages fewer separate AI vendors. Which Google Cloud strength is the CIO describing?",
+          "options": [
+            "An open approach, with partner and open models available in Model Garden on one platform.",
+            "A comprehensive AI ecosystem, with gen AI integrated across Google's products and services.",
+            "Secure-by-design infrastructure, with encryption by default for data at rest and in transit.",
+            "AI Hypercomputer, with performance-optimised TPUs and GPUs for large training workloads."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Google's **ecosystem** advantage is gen AI **integrated across its products and services**: Search, Android, Chrome, Workspace and Google Cloud. People meet AI where they already work.\n\n- Secure-by-design infrastructure is about security foundations.\n- AI Hypercomputer is about compute for AI workloads.\n- The open approach is about model choice and avoiding lock-in, not integration across Google's own products.",
+          "references": [
+            {
+              "title": "Gemini for business",
+              "url": "https://cloud.google.com/gemini"
+            },
+            {
+              "title": "Gemini in Google Workspace",
+              "url": "https://workspace.google.com/solutions/ai/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A software company's support team wants an internal assistant that answers questions from its product manuals in Cloud Storage, with citations and respect for which manuals each team may read. It has no ML engineers and wants something working within weeks. Which offering fits?",
+          "options": [
+            "Custom training of a new model on the full text of the manuals.",
+            "Agent Search, as managed out-of-the-box RAG over the company's data.",
+            "Grounding with Google Search, using public pages about the products.",
+            "The RAG APIs, building chunking, embeddings and ranking step by step."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Agent Search** is **pre-built RAG**: connect the data stores and it handles indexing, retrieval, ranking and cited answers, and it can respect document permissions. It is the fastest route to value with little or no code.\n\n- The RAG APIs give control but need developer skills and more time.\n- Public web pages may not match the internal manuals.\n- Training a model on manuals is slow, costly and goes out of date; grounding is the better fit.",
+          "references": [
+            {
+              "title": "Agent Search documentation",
+              "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs"
+            },
+            {
+              "title": "What is retrieval-augmented generation (RAG)?",
+              "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A legal team is reviewing proposals to improve an AI assistant. Its policy requires a separate approval whenever the model's own parameters are changed. Which proposal would need that approval?",
+          "options": [
+            "Fine-tuning the model on a set of the firm's labeled question-and-answer examples.",
+            "Grounding the answers in the firm's document store with retrieval-augmented generation.",
+            "Rewriting the system instructions to give the assistant a clearer role and output format.",
+            "Adding three worked examples of good answers to the prompt as few-shot examples."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Fine-tuning** trains the model further on your examples and **changes its parameters**. Prompt engineering, few-shot examples and grounding all leave the model itself unchanged: they only change what is sent to it.\n\n- System instructions and few-shot examples are prompt engineering.\n- Grounding with RAG adds retrieved content to the prompt at request time.",
+          "references": [
+            {
+              "title": "Tuning overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning"
+            },
+            {
+              "title": "Introduction to prompting",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/introduction-prompt-design"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A bank wants to build its own mortgage-support agent. The risk team insists that every model call is logged, that access is controlled per team and that the bank can choose and switch models. Which layer of the gen AI landscape provides these capabilities?",
+          "options": [
+            "The agent layer alone, because each agent manages its own logging and access.",
+            "The application layer, such as Gemini in Google Workspace used by staff.",
+            "The infrastructure layer, such as TPUs and GPUs in Google data centres.",
+            "The platform layer, such as Agent Platform with governance and model choice."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **platform** layer sits between models and what you build. It provides APIs, model choice, data management, deployment and **governance** (access control, logging), which is what **Agent Platform** offers.\n\n- Ready-made applications give little control over how a custom agent is governed.\n- Infrastructure provides compute, not access policies for model calls.\n- Agents are built on a platform that supplies these controls; leaving each agent to manage its own would be inconsistent.",
+          "references": [
+            {
+              "title": "Gemini Enterprise Agent Platform",
+              "url": "https://cloud.google.com/gemini/platform"
+            },
+            {
+              "title": "Agents overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/agents"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A company plans an assistant that answers questions from its maintenance manuals. The manuals are accurate and up to date, but they exist only as scanned images in a file share that the project team has no permission to read. Which aspect of the data is the main obstacle?",
+          "options": [
+            "Bias: the manuals favour one group of users over another group.",
+            "Accuracy: the manuals contain errors that would mislead the assistant.",
+            "Relevance: the manuals cover topics unrelated to the assistant's purpose.",
+            "Accessibility: the data is not available to the team or usable."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Accessible data is **available**, affordable and in a **usable format**. Here the content is good, but the team cannot reach it and the scanned images need converting (for example with document processing) before use. That is an accessibility problem, not a quality one.\n\n- The manuals are described as accurate, so accuracy is not the issue.\n- They are on topic, so relevance is fine.\n- Nothing suggests unfair treatment of a group.",
+          "references": [
+            {
+              "title": "Document AI overview",
+              "url": "https://docs.cloud.google.com/document-ai/docs/overview"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A support team's assistant sends the full 300-page product manual to a Gemini model with every customer question. Answers are good, but the monthly bill is far higher than planned. What best explains the high cost?",
+          "options": [
+            "Long inputs force the model to be fine-tuned again before each answer can be returned.",
+            "Models are priced by the number of users, and the manual adds extra users to each request.",
+            "Gen AI models are usually priced per token, and every request carries a very large input.",
+            "The manual makes the model use reinforcement learning, which is billed at a higher rate."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Models process and are usually priced by **tokens**, for input and output. Sending a very long manual with every question means a huge number of input tokens per request. Retrieving only the relevant passages (grounding with RAG) would cut the cost.\n\n- Pricing is not per user in this way.\n- Long inputs do not trigger reinforcement learning.\n- Long inputs do not cause the model to be retrained or tuned.",
+          "references": [
+            {
+              "title": "Understand and count tokens",
+              "url": "https://ai.google.dev/gemini-api/docs/tokens"
+            },
+            {
+              "title": "Long context",
+              "url": "https://ai.google.dev/gemini-api/docs/long-context"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A grocery chain trains a demand forecast on sales history from all its stores. Later the team learns that half of the stores stopped sending data six months ago because of a system change, so those months are missing. Forecasts for those stores are poor. Which data quality characteristic is mainly affected?",
+          "options": [
+            "Completeness: records are missing for part of the stores and period.",
+            "Consistency: the same product appears with two different names in the data.",
+            "Labeling: the sales records are missing human-written product reviews.",
+            "Format: the sales history is stored as tables instead of documents."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Completeness** means the data includes everything the task needs. Six months of missing sales for half the stores leaves gaps, so the model learns from an incomplete picture.\n\n- Inconsistent product names would be a consistency problem, which is not described.\n- Tables are the right format for sales history.\n- Product reviews are not needed to forecast demand.",
+          "references": [
+            {
+              "title": "What is machine learning?",
+              "url": "https://cloud.google.com/learn/what-is-machine-learning"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A team's assistant writes product comparison reports. Many reports stop in the middle of a sentence, while the content that does appear is accurate. The team recently changed a setting to reduce costs. Which setting is the most likely cause?",
+          "options": [
+            "The top-p value was set too high, so the model loses its place.",
+            "The safety settings were relaxed, so the model skips some words.",
+            "The temperature was set too low, so the model stops writing its answers early.",
+            "The maximum output length was set too low, so responses are cut off."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **output length** setting (maximum output tokens) caps the size and cost of a response. Set too low, it **cuts answers off** mid-sentence.\n\n- A low temperature makes output more focused, not shorter.\n- Top-p controls which tokens are considered, not where the response stops.\n- Relaxing safety settings blocks less content; it does not truncate responses.",
+          "references": [
+            {
+              "title": "Adjust parameter values",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/adjust-parameter-values"
+            },
+            {
+              "title": "Understand and count tokens",
+              "url": "https://ai.google.dev/gemini-api/docs/tokens"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A design agency's creative director asks how a text-to-image model produces a new picture that did not exist before. Which description is accurate?",
+          "options": [
+            "It sorts existing photos into groups and returns the group that fits the prompt.",
+            "It starts from random noise and removes it step by step, guided by the prompt.",
+            "It copies the closest matching image from its training data and edits the colours.",
+            "It searches the public web for a matching image and returns that image unchanged."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Text-to-image models such as Imagen are **diffusion models**: they start from random noise and refine it step by step into an image that matches the text prompt.\n\n- They generate new images rather than copying or editing a stored one.\n- They do not retrieve images from the web.\n- Grouping existing photos describes clustering, an unsupervised technique, not image generation.",
+          "references": [
+            {
+              "title": "Imagen overview",
+              "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/overview"
+            },
+            {
+              "title": "What are foundation models?",
+              "url": "https://cloud.google.com/discover/what-are-foundation-models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A utility launches a chat assistant on its website. Customers later complain that they thought they were talking to a person and that nobody told them the assistant could make mistakes. Which responsible AI practice was missing?",
+          "options": [
+            "Data minimisation: collect only the customer data that the assistant needs.",
+            "Transparency: tell users they are talking to AI and explain its limits.",
+            "Least privilege: give the assistant only the access its job requires.",
+            "Drift monitoring: alert the owner when live inputs change over time."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Transparency** means disclosing when people interact with AI, documenting the system and **explaining its limits**. Customers should know they are using an AI assistant that can make mistakes.\n\n- Data minimisation, least privilege and drift monitoring are good practices, but none addresses customers not being told they were talking to AI.",
+          "references": [
+            {
+              "title": "Google AI Principles",
+              "url": "https://ai.google/principles/"
+            },
+            {
+              "title": "Responsible AI",
+              "url": "https://cloud.google.com/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A busy executive has added twelve market research reports to Gemini Notebook. She wants to absorb the main themes during her commute, when she cannot read a screen. Which Gemini Notebook output fits this need?",
+          "options": [
+            "A study guide with key terms, questions and answers to read.",
+            "A mind map, which shows the topics and how they connect visually.",
+            "An audio overview, a podcast-style discussion of her sources.",
+            "A briefing document with a structured written overview."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Gemini Notebook can turn sources into several outputs. An **audio overview** is a podcast-style discussion of the sources by two AI voices, which suits listening while commuting.\n\n- A mind map, a study guide and a briefing document are all visual or written outputs that need a screen.",
+          "references": [
+            {
+              "title": "Learn about Gemini Notebook",
+              "url": "https://support.google.com/notebooklm/answer/16164461"
+            },
+            {
+              "title": "What is Gemini Notebook for business?",
+              "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A software company's assistant explains technical release notes to customers. Product managers say the answers are correct but too technical and uneven in tone. They want answers that sound like a patient, friendly support specialist writing for non-technical users. Which prompting technique addresses this most directly?",
+          "options": [
+            "Prompt chaining, splitting the answer into several separate prompts.",
+            "Role prompting, telling the model who it is and who its audience is.",
+            "Zero-shot prompting, removing all extra instructions from the prompt.",
+            "ReAct prompting, letting the model call tools and observe the results."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Role prompting** assigns the model a role and audience, such as \"You are a friendly support specialist writing for non-technical customers\", which sets **tone and expertise**. System instructions are a common place to put it.\n\n- Prompt chaining splits a task into steps; it does not set tone.\n- ReAct adds tool use, which is not the problem here.\n- Removing instructions would make tone less controlled.",
+          "references": [
+            {
+              "title": "System instructions",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/system-instructions"
+            },
+            {
+              "title": "Prompt design strategies",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A company reviews its datasets for a supervised learning project. Which two datasets are labeled? (Choose two.)",
+          "options": [
+            "Website clickstream logs with no record of what users bought.",
+            "Raw call recordings with no notes or outcomes attached.",
+            "Support tickets, each with the category the agent finally assigned.",
+            "A folder of supplier contracts that nobody has reviewed.",
+            "Product photos, each tagged by an inspector as damaged or undamaged."
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "**Labeled** data has an answer or tag attached to each example, which supervised learning learns from. Photos tagged as damaged or undamaged and tickets with their final category are labeled.\n\n- Raw recordings, unreviewed contracts and clickstream logs without outcomes have no answer attached, so they are unlabeled. Whether data is structured or unstructured is a separate question.",
+          "references": [
+            {
+              "title": "What is supervised learning?",
+              "url": "https://cloud.google.com/discover/what-is-supervised-learning"
+            },
+            {
+              "title": "What is machine learning?",
+              "url": "https://cloud.google.com/learn/what-is-machine-learning"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "An insurer's claim-triage model worked well for a year. After a new claim form was introduced, its accuracy slowly fell, and nobody noticed for weeks. The team wants an alert when incoming data starts to differ from the data the model was built on. Which Agent Platform capability should it use?",
+          "options": [
+            "Agent Search, which indexes the new claim forms so they can be searched.",
+            "Model Garden, which lists newer Google, partner and open models for the team to choose from.",
+            "Agent Platform AutoML, which trains a fresh model with little or no code.",
+            "Model Monitoring, which watches for drift and alerts when a threshold is crossed."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Drift** is when production data changes from the data a model was built and tested on, so quality slips. **Model Monitoring** on Agent Platform watches for drift and alerts you when it crosses a threshold you set.\n\n- Model Garden helps you choose models; it does not watch a deployed one.\n- AutoML can retrain, but it does not detect that retraining is needed.\n- Agent Search makes content searchable; it does not monitor model inputs.",
+          "references": [
+            {
+              "title": "Model Monitoring overview",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+            },
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A hospital wants to share statistics from patient feedback with external researchers. The researchers never need to know who any patient is, and the hospital never needs to link the records back to patients. Which approach fits, and what should the team check?",
+          "options": [
+            "Pseudonymise the data with tokens and give the key to the researchers for any follow-up.",
+            "Anonymise the data irreversibly and check rare combinations cannot identify anyone.",
+            "Encrypt the raw feedback and send the researchers the decryption key with the data.",
+            "Share the raw feedback, because statistics alone never reveal personal information."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "When nobody needs to re-identify people, **anonymisation** fits: it removes or generalises identifiers so the result **cannot be reversed**. It is harder than it looks, so check that rare combinations of details cannot point to one person.\n\n- Pseudonymised data with a shared key is still personal data and re-identifiable.\n- Raw feedback contains personal data, and small groups in statistics can reveal individuals.\n- Encryption with the key shared gives the researchers full access to the personal data.",
+          "references": [
+            {
+              "title": "Sensitive Data Protection overview",
+              "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview"
+            },
+            {
+              "title": "Pseudonymization",
+              "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "During a review, a security team finds that an HR policy agent on Agent Platform can read the payroll database, although it only needs the policy documents. The team wants each agent to have only the access its job requires. What should they do?",
+          "options": [
+            "Rely on Model Armor alone to stop the agent from reading payroll data.",
+            "Move the payroll database into the agent's grounding data store.",
+            "Share one administrator account between all of the agents to simplify auditing.",
+            "Give the agent its own identity in IAM and grant only the access it needs."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Cloud IAM** decides who and what can use which resources. Apply **least privilege**: give the agent its own identity (on Agent Platform, an **Agent Identity** managed in IAM) and grant only the access it needs, such as the policy documents.\n\n- A shared administrator account gives every agent far too much access and blurs accountability.\n- Model Armor screens prompts and responses; it does not replace access control.\n- Adding payroll data to the data store widens exposure.",
+          "references": [
+            {
+              "title": "IAM overview",
+              "url": "https://docs.cloud.google.com/iam/docs/overview"
+            },
+            {
+              "title": "Securing AI on Google Cloud",
+              "url": "https://cloud.google.com/security/securing-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "Three months after rolling out Gemini in Google Workspace, a company sees that only a small share of employees use it each week. Surveys show staff are unsure what it is good for and worry about using it wrongly. Which action should leaders take?",
+          "options": [
+            "Switch to a different AI product, because low use proves that the current one does not work.",
+            "Run change management: explain why, train on real tasks, involve champions, share wins.",
+            "Remove the guardrails on data use so that staff feel less restricted in their choices.",
+            "Make use mandatory and measure each employee by the number of prompts they send."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Adoption depends on **change management**: communicating why, **training** on real tasks, involving users and champions, and celebrating wins. The surveys point to uncertainty, not a product failure.\n\n- Switching products does not fix the uncertainty behind low use.\n- Counting prompts rewards activity, not value, and does not address the worries.\n- Removing guardrails increases risk; clear guidance on safe use helps adoption more.",
+          "references": [
+            {
+              "title": "Gemini in Google Workspace",
+              "url": "https://workspace.google.com/solutions/ai/"
+            },
+            {
+              "title": "Generative AI Leader exam study guide",
+              "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An insurer receives scanned invoices from repair shops and thousands of free-text customer reviews each month. It wants to pull totals and dates from the invoices and measure whether each review is positive or negative, using ready-made APIs. Which two APIs fit? (Choose two.)",
+          "options": [
+            "Document AI API, to extract fields from the scanned invoices.",
+            "Speech-to-Text API, to transcribe the reviews into written text.",
+            "Natural Language API, to analyse the sentiment of each review.",
+            "Video Intelligence API, to detect objects in the invoice images.",
+            "Text-to-Speech API, to read each invoice aloud to an assessor."
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Match the input to the API: documents such as invoices to **Document AI**, which extracts structured fields; text meaning and **sentiment** to **Natural Language**.\n\n- Speech-to-Text transcribes audio; the reviews are already text.\n- Video Intelligence analyses video, not scanned documents.\n- Text-to-Speech creates audio and does not extract or analyse anything.",
+          "references": [
+            {
+              "title": "Document AI overview",
+              "url": "https://docs.cloud.google.com/document-ai/docs/overview"
+            },
+            {
+              "title": "Natural Language documentation",
+              "url": "https://docs.cloud.google.com/natural-language/docs"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An HR agent answers employee questions about leave, benefits and expenses. Leaders want its answers to be based on the current policy documents rather than on what the model learned in training. Which type of agent tool provides this?",
+          "options": [
+            "A plugin, which adds a calendar integration for booking meeting rooms.",
+            "An extension, which connects the agent to an external weather service.",
+            "A function, which the agent's own code runs to change employee payroll records.",
+            "A data store, which gives the agent information to ground its answers."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Data stores** give an agent **information for grounding**, such as policies and help articles, so its answers are based on your current content.\n\n- Functions perform defined actions in your code; changing payroll is not what is needed.\n- An extension calling a weather service adds an external API, not policy content.\n- A calendar plugin adds a skill, not grounding in policies.",
+          "references": [
+            {
+              "title": "Agents overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/agents"
+            },
+            {
+              "title": "Agent Search documentation",
+              "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "An online furniture retailer wants to create lifestyle images of its sofas in different room styles from written descriptions, for use in product pages and email campaigns. Which Google model family is designed for this?",
+          "options": [
+            "Veo, a video generation model family for short clips.",
+            "Gemini Nano, an on-device model family for mobile phones.",
+            "Gemma, an open model family for running models yourself.",
+            "Imagen, a text-to-image model family based on diffusion."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Imagen** creates **images from text** using diffusion, which matches lifestyle images from written descriptions.\n\n- Veo generates video, not still images.\n- Gemma is an open model family for teams that want to run and customise models themselves.\n- Gemini Nano runs on devices for tasks such as offline assistance, not for creating marketing images.",
+          "references": [
+            {
+              "title": "Imagen overview",
+              "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/overview"
+            },
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A travel agent built on Gemini must answer \"Can I still get a refund on my booking?\" It needs to think about what it needs, look up the booking in one system, check the fare rules in another, consider the results and repeat until it can answer. Which prompting pattern describes this behaviour?",
+          "options": [
+            "ReAct, in which the model reasons, acts with tools, observes and repeats.",
+            "Role prompting, in which the model answers as an experienced travel agent.",
+            "Few-shot prompting, in which examples set the format of the answer.",
+            "Metaprompting, in which the model writes a better prompt for itself first."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**ReAct** (reason and act) interleaves **reasoning** with **actions** such as tool calls, then **observes** the results and continues. It is the pattern behind agents' reasoning loops.\n\n- Few-shot examples shape the format, not tool use.\n- Role prompting sets tone and expertise.\n- Metaprompting uses a model to write or improve prompts; it does not look up bookings.",
+          "references": [
+            {
+              "title": "What are AI agents?",
+              "url": "https://cloud.google.com/discover/what-are-ai-agents"
+            },
+            {
+              "title": "Prompt design strategies",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A company tests an AI tool that ranks job applications and finds that applicants from one group are ranked lower than equally qualified applicants from another. The tool was trained on ten years of past hiring decisions. Which two actions should the company take? (Choose two.)",
+          "options": [
+            "Raise the temperature so that the rankings become more varied.",
+            "Hide the ranking logic so that applicants cannot challenge the results.",
+            "Test outcomes across groups before launch and keep monitoring after it.",
+            "Remove all human reviewers so that human bias cannot affect results.",
+            "Review and rebalance the training data and labels that carry past bias."
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "Bias often comes from **data and labels**: past hiring decisions can repeat past unfairness, so **fix the data**, not only the output. **Test fairness across groups** before launch with agreed metrics, then monitor.\n\n- Temperature adds randomness; it does not remove bias.\n- High-impact decisions need human review, not less of it.\n- Hiding the logic conflicts with transparency and explainability.",
+          "references": [
+            {
+              "title": "Responsible AI and safety",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai"
+            },
+            {
+              "title": "Google AI Principles",
+              "url": "https://ai.google/principles/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A retailer has three years of labeled data on which promotions led to returns, but it has no data scientists. The operations director wants a custom prediction model trained on this data with little or no code, managed on Google Cloud. Which option fits?",
+          "options": [
+            "Gemini in Google Sheets, asking it to estimate which of the promotions cause returns.",
+            "Custom training on Agent Platform with code the retailer writes itself.",
+            "Agent Platform AutoML, which trains a model on the labeled data with little code.",
+            "Model Armor, which screens prompts and responses for sensitive data."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Agent Platform AutoML** trains a custom model on **your own labeled data** with **little or no code**, which suits a team with good data but no data scientists.\n\n- Custom training needs people who write training code.\n- An assistant in Sheets can help analyse data, but it does not train and manage a custom prediction model.\n- Model Armor is a security tool, unrelated to training.",
+          "references": [
+            {
+              "title": "Beginner's guide to AutoML",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning/beginner/beginners-guide"
+            },
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A data team is building a model to predict equipment failures. It has collected raw sensor readings and maintenance logs in Cloud Storage and BigQuery. Which two activities belong to the data preparation stage of the ML lifecycle? (Choose two.)",
+          "options": [
+            "Registering the trained model as a new version.",
+            "Serving predictions from an online endpoint.",
+            "Watching live inputs for drift after launch.",
+            "Labeling past readings with whether a failure followed.",
+            "Cleaning the data by removing errors and duplicate readings."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "**Data preparation** turns raw data into data a model can learn from: **cleaning** it (removing errors and duplicates), **labeling** examples and transforming it into the right shape.\n\n- Registering a model version is part of model management.\n- Serving predictions from an endpoint is model deployment.\n- Watching for drift is model management after deployment.",
+          "references": [
+            {
+              "title": "Machine learning on Agent Platform",
+              "url": "https://docs.cloud.google.com/gemini/platform/machine-learning"
+            },
+            {
+              "title": "Dataflow overview",
+              "url": "https://docs.cloud.google.com/dataflow/docs/overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A board member asks what Google Cloud means when it describes Google as taking an AI-first approach, and why that should matter to the company's AI strategy. Which answer is accurate?",
+          "options": [
+            "Google's research, such as the Transformer architecture, is turned quickly into products customers can use.",
+            "Google offers only its own models on Google Cloud, so customers do not need to compare models from other vendors.",
+            "Google builds AI features only for Google Cloud customers and keeps them out of consumer products.",
+            "Google requires customers to train their own models on TPUs before they can use any gen AI service."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Google's **AI-first** approach means years of research, such as the **Transformer** architecture and work by Google DeepMind, flows quickly into products, so customers benefit from leading research in enterprise-ready services.\n\n- Google Cloud also offers partner and open models in Model Garden.\n- Customers can use managed models without training their own.\n- Google builds AI into consumer products such as Search and Android as well as Google Cloud.",
+          "references": [
+            {
+              "title": "Generative AI on Google Cloud",
+              "url": "https://cloud.google.com/ai/generative-ai"
+            },
+            {
+              "title": "Gemini for business",
+              "url": "https://cloud.google.com/gemini"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "A consultant uses the free tier of the Gemini app for drafting and summarising. She now wants Google's most capable models, a longer context window for large documents and higher usage limits, as an individual subscriber. Which option fits?",
+          "options": [
+            "The paid tier of the Gemini app, which the exam guide calls Gemini Advanced.",
+            "Agent Studio, configured in a new Google Cloud project with IAM roles.",
+            "Gemini Enterprise, deployed by her employer's IT team across the whole company.",
+            "Gemma, downloaded and run on her laptop as an open model."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The **paid tier of the Gemini app** (the exam guide's **Gemini Advanced**, now sold as Google AI plans) adds access to the most capable models, a **longer context window**, more features and higher limits.\n\n- Gemini Enterprise is a company-wide product rolled out by IT, not an individual upgrade.\n- Agent Studio is for building production applications on Google Cloud.\n- Running Gemma locally does not give her Google's most capable models.",
+          "references": [
+            {
+              "title": "Gemini app",
+              "url": "https://gemini.google/"
+            },
+            {
+              "title": "Use Gems in Gemini Apps",
+              "url": "https://support.google.com/gemini/answer/15146780"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "A consulting firm wants to add a language model to its proposal-drafting tool. It has no ML engineers and does not want to run servers, GPUs or model updates; it wants to call a model through an API and pay for what it uses. Which choice fits?",
+          "options": [
+            "Gemini on Agent Platform, a managed model that Google hosts, scales and updates.",
+            "Gemma on the firm's own GPU servers, which its team would host, scale and patch.",
+            "Imagen on Agent Platform, a managed model family that generates images from text.",
+            "A new model trained from scratch on past proposals and run on the firm's servers."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Gemini** models are offered as a **managed service**: Google runs the infrastructure, scaling and model updates, and the firm simply calls the model through an API and pays for usage.\n\n- Gemma is an open model family; its control and flexibility come with hosting, scaling and maintaining it yourself, which the firm wants to avoid.\n- Imagen generates images, not proposal text.\n- Training a model from scratch needs ML skills, large datasets and infrastructure the firm does not have.",
+          "references": [
+            {
+              "title": "Google models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/google-models"
+            },
+            {
+              "title": "Use Gemma open models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/use-gemma"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "An online retailer has purchase histories for two million customers but no predefined customer types. The marketing team wants to discover natural groups of customers with similar buying behaviour so it can design targeted campaigns. Which machine learning approach fits?",
+          "options": [
+            "Supervised learning, trained on customer types that the marketing team defines in advance.",
+            "Unsupervised learning, which finds groups and patterns in data that has no labels.",
+            "Reinforcement learning, which rewards campaigns that lead to more purchases over time.",
+            "Prompt tuning, which adjusts the prompt of a foundation model to match each customer."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Finding **groups or segments** in data **without labels** is **unsupervised learning**, for example clustering customers by behaviour.\n\n- Supervised learning needs predefined labels, which the retailer does not have.\n- Reinforcement learning optimises actions through rewards; it is not used to discover segments in existing data.\n- Prompt tuning adapts how a foundation model is prompted; it does not discover customer groups.",
+          "references": [
+            {
+              "title": "What is unsupervised learning?",
+              "url": "https://cloud.google.com/discover/what-is-unsupervised-learning"
+            },
+            {
+              "title": "What is machine learning?",
+              "url": "https://cloud.google.com/learn/what-is-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Fundamentals of gen AI",
+          "prompt": "Employees at an engineering firm spend hours looking for answers in thousands of project reports, specifications and lessons-learned documents. Leadership wants staff to ask a question in plain language and get an answer with links to the source documents. Which of the four things gen AI does for a business does this use case represent?",
+          "options": [
+            "Discover: finding information and answers across large amounts of content.",
+            "Create: generating new designs and drawings for future engineering projects.",
+            "Automate: running an end-to-end workflow without any human involvement.",
+            "Summarize: turning one long report into a short overview for a single reader."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Discover** is about finding information and insights across large collections of content, and answers from company documents usually point to grounding on those documents.\n\n- Create produces new content; the staff want existing knowledge.\n- Automate replaces a manual process end to end; here people ask questions.\n- Summarize condenses a given text; the challenge here is finding the right documents across thousands.",
+          "references": [
+            {
+              "title": "Generative AI on Google Cloud",
+              "url": "https://cloud.google.com/ai/generative-ai"
+            },
+            {
+              "title": "Agent Search",
+              "url": "https://cloud.google.com/products/gemini-enterprise-agent-platform/agent-search"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Google Cloud's gen AI offerings",
+          "prompt": "An outdoor-gear retailer's shopping assistant gets questions such as \"Is this tent rated for this weekend's forecast in the Lake District?\" Good answers need both the retailer's own product specifications and current public facts such as weather forecasts. Which grounding approach fits?",
+          "options": [
+            "Agent Search over its product data, plus Grounding with Google Search for public facts.",
+            "Agent Search alone, with weather pages copied into the product data store once a month.",
+            "Fine-tuning the model on the product catalogue so that it no longer needs any grounding.",
+            "Grounding with Google Search alone, relying on public web pages about the retailer's tents."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The answers need **two kinds of grounding**: **first-party data** (the retailer's own product specifications) through **Agent Search**, and **world data** (current public facts such as forecasts) through **Grounding with Google Search**. Combining them keeps answers both accurate about the products and up to date.\n\n- Public web pages may not match the retailer's exact specifications.\n- Monthly copies of weather pages are out of date within days.\n- Fine-tuning does not add current facts and goes out of date as the catalogue changes.",
+          "references": [
+            {
+              "title": "Grounding overview",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding"
+            },
+            {
+              "title": "Agent Search documentation",
+              "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs"
+            },
+            {
+              "title": "Grounding with Google Search",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/tools/grounding/grounding-with-google-search"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Techniques to improve gen AI model output",
+          "prompt": "A retailer's assistant uses retrieval-augmented generation over its help-centre articles. Customers report that it quotes a 14-day returns window, but the policy changed to 30 days last month. Investigation shows the model correctly repeats what it retrieved. What is the most likely cause?",
+          "options": [
+            "The model's temperature is too high, so it invents a different number.",
+            "The indexed help-centre article is outdated, so retrieval returns old content.",
+            "The model's knowledge cutoff is too old, so it ignores all of the retrieved content.",
+            "The context window is too small to hold a short returns policy article."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "RAG is **only as good as the retrieved content**. If the indexed article still says 14 days, the model will faithfully repeat it. Updating the source content, and re-indexing it, fixes the answer.\n\n- The model repeats the retrieved number, so it is not inventing one.\n- With RAG, answers come from retrieved content, not from the model's training data.\n- A short policy article easily fits in the context window.",
+          "references": [
+            {
+              "title": "What is retrieval-augmented generation (RAG)?",
+              "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation"
+            },
+            {
+              "title": "Agent Search documentation",
+              "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Business strategies for a successful gen AI solution",
+          "prompt": "A mining company wants an AI assistant on rugged tablets that helps engineers diagnose equipment faults deep underground, where there is no network connection. Answers must come back quickly, and the data must stay on the device. Which approach fits these constraints?",
+          "options": [
+            "Grounding with Google Search, so answers include current public manuals.",
+            "Gemini Enterprise, with connectors to the company's maintenance systems.",
+            "A large Gemini model called through Agent Platform from each tablet.",
+            "A small on-device model, such as Gemini Nano or a compact Gemma model."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Connectivity** and **latency** needs rule out cloud-only options. A small model that runs **on the device**, such as **Gemini Nano** or a compact **Gemma** model, works offline, answers quickly and keeps data local.\n\n- A cloud-hosted model needs a network connection.\n- Gemini Enterprise is a cloud service that needs connectivity.\n- Grounding with Google Search needs internet access.",
+          "references": [
+            {
+              "title": "Google AI Edge",
+              "url": "https://ai.google.dev/edge"
+            },
+            {
+              "title": "Use Gemma open models",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/open-models/use-gemma"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

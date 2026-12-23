@@ -3,7 +3,7 @@ import { requireStoreOpenOrMember } from "@/lib/site-features";
 import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import { TrophyIcon } from "@/components/ui/icons";
 import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 
@@ -47,7 +47,7 @@ export default async function JobsLockedPage() {
             <UpgradeNudge
               title="Unlock Job Opportunities with Premium"
               perks={PERKS}
-              price={`${rupees(premium.monthly_price)} / 30 days`}
+              price={premiumPrice(premium)}
               from="jobs-locked"
             />
           </div>

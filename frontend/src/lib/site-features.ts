@@ -78,10 +78,9 @@ export function effectivePrice(price: string | number, features: SiteFeatures): 
 export function hiddenPathPrefixes(features: SiteFeatures): string[] {
   const prefixes: string[] = [];
   if (!features.live_training_enabled) prefixes.push("/talk-to-advisor", "/events", "/classrooms");
-  if (!features.subscriptions_enabled) prefixes.push("/pricing");
   // P6-22 / P6-26: everything that's sold goes when the store is closed.
   if (!features.courses_visible)
-    prefixes.push("/courses", "/learning-paths", "/career-tracks", "/certifications", "/mock-tests", "/jobs", "/premium");
+    prefixes.push("/courses", "/learning-paths", "/career-tracks", "/certifications", "/mock-tests", "/jobs", "/premium", "/pricing");
   return prefixes;
 }
 
