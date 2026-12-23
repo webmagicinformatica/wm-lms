@@ -58,7 +58,40 @@ Sections 6–9:
 
 After the fixes: validate 0 errors, check 0 problems.
 
-## Live checks
+## Renders
 
-Pending (after import): course page, a lesson and a lab at desktop 1440 and iPhone 13; no horizontal scroll,
-no console errors. Renders and publish results to follow.
+- Renderer sync PR #89 (27 CB13 jobs, all with `course_title: ""`), merged; `claim_video_lessons`: 27 claimed.
+- Daily runs 51259365194 (20 videos) and 51263882024 (7 videos): all 27 CB13 video jobs succeeded. A re-run of
+  `claim_video_lessons` claims 0. The 8 reused lessons already had their videos.
+
+## Live checks (Playwright, Chromium, logged out)
+
+Before publishing (Coming soon):
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | Coming soon, "Notify me"; scrollWidth 1440 = clientWidth; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 (by id) | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+![Coming soon, iPhone 13](screenshots/cb13-pre-course-iphone13.png)
+
+## Publish (CB13-09)
+
+`set_course_price_and_publish ai-coding-assistants-for-engineers 129 publish`: dry run printed
+"price 0.00 -> 129 INR; status COMING_SOON -> PUBLISHED; launch announcement"; `--apply` printed "saved; 1 launch
+announcement(s) sent". 35 lessons, so the medium price, ₹129.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹129, "Log in to enroll", no Coming soon, 47 lesson and lab links; 1440 = 1440; 0 errors | same; 390 = 390; 0 errors |
+| A lesson | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| A lab | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked: lesson and lab pages from inside, because there is no learner test login (as for CB1). No free preview
+lesson is ticked yet; suggested to the owner: lesson 01 and lab 01-1.
+
+![Published, desktop](screenshots/cb13-post-course-desktop.png)
+![Published, iPhone 13](screenshots/cb13-post-course-iphone13.png)
+![Lab, logged out, iPhone 13](screenshots/cb13-post-lab-iphone13.png)

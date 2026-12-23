@@ -474,10 +474,10 @@ exam course: no mock-test pack. Content lives in `wm-content`; this repo gets do
 | CB13-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats, in parallel subagents. 27 lessons, 11 labs, 9 quizzes (wm-content #22) | Content | Claude |
 | CB13-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. 0 errors, 0 problems; all findings fixed (wm-content #22) | Quality | Claude |
 | CB13-05 | done | Import (dry run on the PR, then merge): Coming soon. Imported 23 Dec (wm-content #22) | Content | Claude |
-| CB13-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB13-06 | done | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video. Renderer #89; daily runs 51259365194 and 51263882024 (27 of 27) | Content | Claude |
 | CB13-07 | done | Every video names this course or no course (P10-41): all 27 new jobs and the 8 reused lessons' jobs have `course_title: ""` (renderer #89) | Quality | Claude |
-| CB13-08 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb13-ai-coding-assistants.md`; CHANGELOG | Quality | Claude |
-| CB13-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+| CB13-08 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb13-ai-coding-assistants.md`; CHANGELOG. Report docs/testing/cb13-ai-coding-assistants.md | Quality | Claude |
+| CB13-09 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video. Live at ₹129, 23 Dec | Publishing | Claude |
 
 ## Course build: AWS Certified AI Practitioner (AIF-C01) (owner, 22 Dec)
 
