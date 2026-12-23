@@ -415,9 +415,9 @@ exam course: no mock-test pack. Content lives in `wm-content`; this repo gets do
 | CB13-02 | done | Plan (BLUEPRINT v46): 9 sections, 35 lessons (8 reused with `course_title: ""`, 27 course-only), 11 Codespaces labs on Copilot Free and Copilot CLI building one `shoplite` repository, 9 quizzes; outline script `generator/inputs/outlines/<slug>.py` (wm-content branch `claude/cb13-ai-coding-assistants`); a free dry run writes each item's prompt (the API would have cost about US$10.81; not used) | Planning | Claude |
 | CB13-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the generator's formats, in parallel subagents. 27 lessons, 11 labs, 9 quizzes (wm-content #22) | Content | Claude |
 | CB13-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. 0 errors, 0 problems; all findings fixed (wm-content #22) | Quality | Claude |
-| CB13-05 | blocked | Import (dry run on the PR, then merge): Coming soon. Dry run green; merge held until GitHub Actions billing works again | Content | Claude |
-| CB13-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
-| CB13-07 | todo | Every video names this course or no course (P10-41): reused lessons' renderer jobs checked for `course_title` | Quality | Claude |
+| CB13-05 | done | Import (dry run on the PR, then merge): Coming soon. Imported 23 Dec (wm-content #22) | Content | Claude |
+| CB13-06 | in_progress | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, daily renders dispatched by hand until every lesson has its video | Content | Claude |
+| CB13-07 | done | Every video names this course or no course (P10-41): all 27 new jobs and the 8 reused lessons' jobs have `course_title: ""` (renderer #89) | Quality | Claude |
 | CB13-08 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab; no horizontal scroll, no console errors); report `testing/cb13-ai-coding-assistants.md`; CHANGELOG | Quality | Claude |
 | CB13-09 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
 
