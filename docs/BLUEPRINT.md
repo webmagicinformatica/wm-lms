@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 70** · 23 Dec 2026
+**Version 71** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,39 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: CKAD: Certified Kubernetes Application Developer Exam Prep (`ckad-exam-prep`) · improved before building (v71)
+
+Owner (23 Dec, wave 7: "take more 5 course"): fill the existing Coming-soon CKAD course end to end, refresh the
+existing CKAD mock pack in place, render by hand and publish once every lesson has its video; written in this session,
+no API key (decision of 22 Dec). Tracker: "Course build: CKAD" (CB34-xx). Brief `docs/briefs/cb34.md`.
+
+- **What is live:** an empty Coming-soon shell at ₹0 (0 sections, lessons, enrolments, orders or progress;
+  `course_learner_records`, 23 Dec), so nothing is replaced. The mock pack `kubernetes-ckad` has 2 × 40 questions.
+- **Exam research (23 Dec):** CNCF CKAD curriculum v1.37 (github.com/cncf/curriculum) and the Linux Foundation page
+  and docs, transcribed into wm-content `generator/inputs/exam-guides/ckad-exam-prep.md`: Application Design and Build
+  20%, Application Deployment 20%, Application Observability and Maintenance 15%, Application Environment,
+  Configuration and Security 25%, Services and Networking 20%; 15-20 performance-based tasks in 2 hours on Kubernetes
+  v1.37, pass 66%, US$445 with a retake and two Killer.sh sessions. Current state taught: native sidecar containers,
+  EndpointSlices instead of the deprecated Endpoints API, Helm 4, Pod Security Admission, and the March 2026
+  retirement of the community Ingress NGINX controller (the Ingress API stays; Gateway API is the successor).
+- **Improved:**
+  - **One wave, one set of Kubernetes lessons.** Five sessions build Kubernetes courses at once, so the shared keys
+    are registered in wm-content `generator/inputs/k8s-shared.md` before writing (#69, #71, #74). CKAD writes the
+    application-developer family `k8s-dev.01`-`.18` (exam-speed kubectl, images with Docker and Podman, workload
+    choice, Jobs and CronJobs in depth, multi-container patterns, blue/green, canary, Helm charts, Kustomize overlays,
+    inspecting apps, kubectl debug, deprecated manifests, ConfigMaps and Secrets in depth, quotas, Service
+    troubleshooting, Ingress rules) and reuses 30 `k8s-core.*` introductions from CB31 and 7 `k8s-security.*`
+    lessons from CB35 (RBAC, service accounts, API access, securityContext, Secrets, NetworkPolicies) instead of
+    writing developer copies.
+  - **15 sections, one or two per domain competency group, 66 lessons** (21 written here: 18 shared, 3 course-only:
+    the exam and two timed drills), **15 labs on a free kind cluster** on the learner's computer (a second kind
+    cluster with Calico for NetworkPolicies), each an exam-style task with a check, ending in a 40-minute mini mock
+    exam; 15 quizzes of 10. Large course: **₹149** by the owner's size band.
+  - **Imported only when the shared lessons exist:** the course lists CB31's and CB35's lessons by key; its import
+    waits until they are on wm-content `main`, so no placeholder lesson is ever created.
+  - **Mock pack refreshed in place** (no duplicate): both 40-question exams checked against curriculum v1.37 and
+    current Kubernetes, reviewed independently, re-imported with `import_mock_tests`, linked to this course.
 
 ### Course build: Agentic DevOps Engineer Expert (AZ-401) Exam Prep (`designing-and-implementing-microsoft-devops-solutions`, was AZ-400) · improved before building (v66)
 
@@ -2360,6 +2393,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 | 23 Dec | **DOP-C02 course built new, no learners to move (owner rule "Same rule for all", CB25, v68):** `aws-devops-engineer-professional-exam-prep` had no lessons, enrolments or orders, so the new course imports without a replace; it teaches the current state of retired services (OpsWorks, Incident Manager, CodeGuru Security, CloudTrail Lake for new customers) and reused course-only lessons from other courses get shared-style outros. |
 | 23 Dec | **SAP-C03 course built new, no learners to move (owner rule "Same rule for all", CB24, v62):** `aws-solutions-architect-professional-exam-prep` had no lessons, enrolments or orders, so the new SAP-C03 course imports without a replace; the exam taught is SAP-C03 (SAP-C02 retired 16 Nov 2026). |
 | 23 Dec | **WhatsApp Status video (MV-00, v69):** concept C "Learn → Prove → Get hired"; Kokoro TTS voice Fenrir, rendered in the cloud container (no paid TTS); English captions only. |
+| 23 Dec | **CKAD course content replaced, no learners to move (owner rule "Replace; tiny progress is fine", CB34, v71):** `ckad-exam-prep` was a Coming-soon shell with 0 lessons, enrolments or orders (`course_learner_records` run 51433556903), so it is rebuilt in place against curriculum v1.37 with 18 shared `k8s-dev.*` lessons; the `kubernetes-ckad` mock pack is refreshed in place; price by size (66 lessons: ₹149) |
 
 ## 4. How we work
 
