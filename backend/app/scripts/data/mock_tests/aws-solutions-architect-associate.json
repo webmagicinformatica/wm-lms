@@ -409,14 +409,14 @@
      "prompt": "An application must store session data that has to survive the failure of any single web server. Sessions are read on every request and need sub-millisecond latency. Which solution is MOST appropriate?",
      "options": [
       "Store sessions on each instance's local EBS volume.",
-      "Store sessions in Amazon ElastiCache for Redis with Multi-AZ enabled.",
+      "Store sessions in Amazon ElastiCache for Redis OSS with Multi-AZ enabled.",
       "Store sessions in Amazon S3.",
       "Use sticky sessions on the Application Load Balancer."
      ],
      "correct": [
       1
      ],
-     "explanation": "**ElastiCache for Redis** keeps sessions in memory with sub-millisecond reads. **Multi-AZ with automatic failover** keeps them available, and web servers become stateless.\n\n- Local storage (A) and sticky sessions (D) lose sessions when an instance fails.\n- S3 (C) is durable but far too slow for per-request session reads.",
+     "explanation": "**ElastiCache for Redis OSS** keeps sessions in memory with sub-millisecond reads. **Multi-AZ with automatic failover** keeps them available, and web servers become stateless.\n\n- Local storage (A) and sticky sessions (D) lose sessions when an instance fails.\n- S3 (C) is durable but far too slow for per-request session reads.",
      "references": [
       {
        "title": "What is Amazon ElastiCache?",
@@ -886,7 +886,7 @@
       "An SNS standard topic.",
       "An SQS FIFO queue using the customer ID as the message group ID.",
       "An SQS standard queue.",
-      "Amazon Kinesis Data Firehose."
+      "Amazon Data Firehose."
      ],
      "correct": [
       1
@@ -1421,13 +1421,17 @@
       "Use S3 Transfer Acceleration over the existing link.",
       "Set up a Site-to-Site VPN and use AWS DataSync.",
       "Provision a 10 Gbps AWS Direct Connect connection.",
-      "Order an AWS Snowball Edge Storage Optimized device and ship the data."
+      "Copy the data to storage devices and upload it at an AWS Data Transfer Terminal."
      ],
      "correct": [
       3
      ],
-     "explanation": "For a **one-time, large transfer over a slow link**, **Snowball Edge** moves the data offline in days at low cost. At 100 Mbps, 50 TB would take well over a month.\n\n- Direct Connect (C) takes time to provision and is costly for a one-off.\n- Acceleration and VPN (A, B) are still limited by the 100 Mbps link.",
+     "explanation": "For a **one-time, large transfer over a slow, busy link**, moving the data **offline** is fastest. New customers use **AWS Data Transfer Terminal** (bring your own storage devices to an AWS location for a high-speed upload); AWS Snowball Edge, the older offline option, has been available only to existing customers since November 2025. At 100 Mbps, 50 TB would take well over a month.\n\n- Direct Connect (C) takes weeks to provision and is costly for a one-off.\n- Transfer Acceleration and a VPN (A, B) are still limited by the 100 Mbps link.",
      "references": [
+      {
+       "title": "AWS Data Transfer Terminal",
+       "url": "https://aws.amazon.com/data-transfer-terminal/"
+      },
       {
        "title": "What is AWS Snowball Edge?",
        "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
@@ -1937,7 +1941,7 @@
      "domain": "Design Resilient Architectures",
      "prompt": "A global application needs a database that accepts writes in multiple AWS Regions with single-digit-millisecond latency for local users, and keeps working if one Region is lost. Which solution fits BEST?",
      "options": [
-      "Amazon ElastiCache for Redis",
+      "Amazon ElastiCache for Redis OSS",
       "Amazon RDS Multi-AZ",
       "An Amazon Aurora single-Region cluster",
       "Amazon DynamoDB global tables"
@@ -2114,7 +2118,7 @@
      "options": [
       "AWS Batch",
       "Amazon SQS",
-      "Amazon Kinesis Data Firehose",
+      "Amazon Data Firehose",
       "Amazon EventBridge"
      ],
      "correct": [
@@ -3436,7 +3440,7 @@
     {
      "type": "multiple",
      "domain": "Design Resilient Architectures",
-     "prompt": "Which TWO actions improve the resilience of a single-Region Amazon ElastiCache for Redis cluster used as a session store? (Choose two.)",
+     "prompt": "Which TWO actions improve the resilience of a single-Region Amazon ElastiCache for Redis OSS cluster used as a session store? (Choose two.)",
      "options": [
       "Disable backups to save cost.",
       "Run the cluster on instance store only.",
@@ -4228,5 +4232,8 @@
     }
    ]
   }
+ ],
+ "link_courses": [
+  "aws-certified-solutions-architect-associate"
  ]
 }
