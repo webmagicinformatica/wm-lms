@@ -2,6 +2,19 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified Security – Specialty Exam Prep, CB5, wm-content #29)
+
+- New course **AWS Certified Security – Specialty (SCS-C03) Exam Prep**, live at ₹149. It has 14 sections and
+  86 video lessons that follow the six SCS-C03 domains: detection, incident response, infrastructure security,
+  identity and access management, data protection, and security foundations and governance. It covers IAM policy
+  evaluation, IAM Identity Center, Organizations, SCPs and RCPs, CloudTrail, GuardDuty, Security Hub, incident
+  response runbooks, AWS WAF and Shield, network firewalls, Amazon Inspector, Session Manager, KMS, CloudHSM, S3
+  Object Lock, Secrets Manager and securing generative AI apps.
+- It has 14 section quizzes and 22 short labs in the learner's own AWS account, each with a cost note and clean-up.
+- It links to the SCS-C03 mock tests (two 65-question practice exams), which are included in Premium.
+- It was checked against AWS as of December 2026: CloudTrail Lake and Audit Manager are closed to new customers and
+  CodeGuru Security has reached end of support, and the lessons say so.
+
 ## 23 Dec 2026 (AI Coding Assistants for Engineers, CB13, wm-content #22)
 
 - New course **AI Coding Assistants for Engineers**, live at ₹129: 9 sections and 35 video lessons on using AI
