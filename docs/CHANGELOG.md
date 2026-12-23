@@ -58,7 +58,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
 
 - **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
-  2026). It replaces the old 27-lesson course and stays **Coming soon** until every lesson has its video.
+  2026). It replaces the old 27-lesson course and is **published at ₹149**.
   - All 179 enrolled learners keep access to the new version at no charge (owner decision, BLUEPRINT v60).
   - The old structure was backed up before the replace.
 - 13 sections with 71 video lessons:
