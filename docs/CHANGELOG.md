@@ -2,6 +2,72 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep, CB22, wm-content #41, #320)
+
+- New **AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep**, published at ₹149. It replaces the old
+  Coming-soon SysOps course: 13 sections, 74 video lessons, 17 hands-on labs in your own AWS account and 13 quizzes,
+  following the five domains of the current SOA-C03 guide (monitoring and remediation, reliability, deployment and
+  automation, security, networking).
+- Current to December 2026: CloudWatch Database Insights, AWS DevOps Agent and Kiro, S3 Files, Terraform and the CDK,
+  the new CloudFront wizard, and EBS volumes that can change four times a day.
+- New **SOA-C03 practice tests**: two timed 65-question exams weighted like the real one, every answer explained with
+  AWS documentation links, plus the free readiness check.
+- Everyone already enrolled (181 learners) keeps access to the new course at no charge.
+- 20 new shared AWS operations lessons (CloudWatch, EventBridge, Systems Manager, AWS Backup, CloudFormation, VPC,
+  Route 53, CloudFront, flow logs) are ready for the other AWS courses to reuse.
+
+## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
+
+- New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
+  following the six domains of the DOP-C02 exam guide. It imports as Coming soon and is published at ₹149 once every
+  lesson has its video.
+  - It covers pipelines with CodePipeline V2 and CodeBuild, testing and scanning, and deployments to EC2, Lambda, ECS
+    (native blue/green, linear and canary) and EKS.
+  - It covers CloudFormation, CDK, StackSets, Control Tower and Systems Manager.
+  - It covers resilience, scaling, backup and DR, monitoring and logging, event-driven response, troubleshooting,
+    and identity, data protection and detection at scale.
+  - It teaches the current state of retired and renamed services: OpsWorks, Incident Manager, CodeGuru Security,
+    CloudTrail Lake for new customers, CodeConnections, Security Hub CSPM and the X-Ray SDK.
+  - It has 15 hands-on labs that cost cents, with clean-up, and 18 quizzes (180 questions).
+- New **DOP-C02 practice exams**: two 75-question exams by domain weight, 180 minutes, linked to the course and the
+  certification page.
+- 33 new shared AWS DevOps lessons (`aws-devops.*`) that other AWS courses can reuse; the SAP-C03 course already does.
+- 13 Security Specialty lessons that are also used here now end without a "next lesson" pointer, so they read right
+  in both courses.
+
+## 23 Dec 2026 (Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep, CB19, wm-content #46, #319)
+
+- New course **Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep**, ₹149: 13 sections and 87 video
+  lessons (about 6 hr 59 min), following the five domains of Microsoft's AI-103 study guide (AI-103 replaced
+  AI-102).
+  - Planning and managing Microsoft Foundry: projects, model deployments, keyless access with managed
+    identities and Entra roles, guardrails, monitoring and evaluation.
+  - Generative AI and agents: Foundry Agent Service and its tools, Foundry IQ knowledge with Azure AI Search, the
+    agent object model and publishing to Microsoft 365 Copilot and Teams, and Microsoft Agent Framework.
+  - Computer vision, text analysis and speech, and information extraction with Content Understanding.
+  - 17 guided hands-on labs in the learner's own Azure subscription (Foundry portal and Python in Cloud Shell,
+    keyless), each with cost notes and clean-up. 13 quizzes (130 questions).
+  - 29 lessons are shared with other Azure, AI and GitHub courses. No video names a course.
+- New AI-103 mock tests **Practice Exam 1** and **Practice Exam 2**: 50 questions each, weighted by domain like the
+  real exam, for the new certification "Microsoft Certified: Azure AI Apps and Agents Developer Associate", which
+  is linked from the course page (#319).
+- Testing report: `docs/testing/cb19-azure-ai-103.md`.
+## 23 Dec 2026 (AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep, CB21, wm-content #47)
+
+- **AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep** is rebuilt for exam guide v1.1 and published
+  at ₹149: 15 sections and 77 video lessons (about 8 hr 2 min).
+  - It follows the four exam domains: secure, resilient, high-performing and cost-optimized architectures.
+  - It covers IAM and multi-account security, VPC networking, EC2 and Auto Scaling, load balancers, Lambda and
+    containers, SQS, SNS, EventBridge and Step Functions, S3, EBS, EFS and FSx, and RDS, Aurora, DynamoDB and
+    ElastiCache.
+  - It also covers Route 53 and CloudFront, disaster recovery, analytics, migration and cost optimization.
+  - It has 13 guided labs in the learner's own AWS account and 15 quizzes (150 questions).
+  - The old 191-lesson draft was replaced. Every enrolled learner keeps access.
+- The SAA-C03 mock-test pack (3 × 65) was refreshed for current service names and facts after an independent review.
+  It is linked to the course, and the certification page now shows the exam facts.
+- 15 lessons are reused from other courses, and 34 new AWS lessons are written so other courses can reuse them. No
+  video names a course.
+- Testing report: `docs/testing/cb21-aws-saa-c03.md`.
 ## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
 
 - New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),
