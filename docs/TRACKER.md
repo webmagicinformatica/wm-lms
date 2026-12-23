@@ -264,14 +264,14 @@ docs, the tracker and the mock-test pack.
 |---|---|---|---|---|
 | CB22-00 | done | Decisions (owner, 22–23 Dec, from the parent session): written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared AWS lessons (coordinated with CB21/CB23); mock-test pack; renders dispatched by hand; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
 | CB22-01 | in_progress | Learner records on the live course before any replace: `site_stats` shows Coming soon, 181 active enrolments; new read-only `course_learner_counts` script (enrolments by source, orders, progress, quiz attempts; counts only) run and reported to the parent; replace waits for the parent's OK if anyone bought it or has progress | Content | Claude |
-| CB22-02 | todo | Exam research: current SOA-C03 guide (domains, weights, format) and certification page; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
-| CB22-03 | todo | Plan (BLUEPRINT): sections, lessons (reused / new shared `aws-*` / course-only), labs, quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
-| CB22-04 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` | Content | Claude |
-| CB22-05 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
-| CB22-06 | todo | Import (dry run on the PR, then merge): Coming soon; old lessons removed only as the parent agrees (learner records) | Content | Claude |
+| CB22-02 | done | Exam research: current SOA-C03 guide (domains, weights, format) and certification page; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB22-03 | done | Plan (BLUEPRINT): sections, lessons (reused / new shared `aws-*` / course-only), labs, quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB22-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` | Content | Claude |
+| CB22-05 | done | Validate, `check`, two independent reviews (split by sections); fix every finding (review 1: 10 findings, review 2: 19, all fixed; validate 0/0, pytest 103 passed) | Quality | Claude |
+| CB22-06 | in_progress | Import (dry run on the PR, then merge; wm-content PR #41, dry run: would update, 55 new lessons, 19 shared linked, 8 old sections left in place): Coming soon; old lessons removed only as the parent agrees (learner records) | Content | Claude |
 | CB22-07 | todo | Renderer sync (English only, `course_title: ""`), renderer PR, `jobs/order.txt`, `claim_video_lessons`, daily renders by hand until every lesson has its video | Content | Claude |
 | CB22-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
-| CB22-09 | todo | Mock-test pack SOA-C03: two practice exams by domain weight, written in-session, independent accuracy review, certification, course linked, `import_mock_tests` | Content | Claude |
+| CB22-09 | in_progress | Mock-test pack SOA-C03: two practice exams by domain weight, written in-session, independent accuracy review, certification, course linked, `import_mock_tests` | Content | Claude |
 | CB22-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb22-aws-soa-c03.md`; CHANGELOG | Quality | Claude |
 | CB22-11 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
