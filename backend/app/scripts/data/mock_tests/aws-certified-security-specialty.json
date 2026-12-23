@@ -1855,11 +1855,15 @@
           "correct": [
             1
           ],
-          "explanation": "**CloudTrail Lake** stores events in immutable event data stores and supports SQL queries, including joins across event data stores, such as CloudTrail events with **AWS Config configuration items**.\n\n- Event history covers 90 days and one account and Region at a time.\n- Detective is useful for visual investigation, but it does not provide SQL joins with configuration items.\n- Config advanced queries return the current configuration of resources; they do not contain API call history.",
+          "explanation": "**CloudTrail Lake** stores events in immutable event data stores and supports SQL queries, including joins across event data stores, such as CloudTrail events with **AWS Config configuration items**.\n\n- Event history covers 90 days and one account and Region at a time.\n- Detective is useful for visual investigation, but it does not provide SQL joins with configuration items.\n- Config advanced queries return the current configuration of resources; they do not contain API call history.\n\nCloudTrail Lake closed to new customers on 31 May 2026; existing customers such as this company keep using it, and AWS recommends Amazon CloudWatch for new accounts. The exam guide still lists CloudTrail Lake.",
           "references": [
             {
               "title": "Working with AWS CloudTrail Lake",
               "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html"
+            },
+            {
+              "title": "CloudTrail Lake availability change",
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html"
             }
           ]
         },
