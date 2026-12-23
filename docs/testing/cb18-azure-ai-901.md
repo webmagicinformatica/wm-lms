@@ -97,7 +97,9 @@ Agents that did not write the content reviewed it. Every finding was fixed befor
   ![Reused lessons, stills 1](screenshots/cb18-reused-stills-1.png)
   ![Reused lessons, stills 2](screenshots/cb18-reused-stills-2.png)
 
-RENDERS_TBD
+- Daily run 51305812887 (hand-dispatched, limit 100): all 39 AI-901 video jobs succeeded, and `state/published.json`
+  holds 39 of 39. A re-run of `claim_video_lessons` (run 51333052297) claimed 0. The 18 reused lessons already had their
+  videos.
 
 ## Live checks (Playwright, Chromium, logged out)
 
@@ -110,4 +112,23 @@ Before publishing (Coming soon):
 
 ![Coming soon, iPhone 13](screenshots/cb18-pre-course-iphone13.png)
 
-PUBLISH_TBD
+## Publish (CB18-10)
+
+`set_course_price_and_publish azure-ai-fundamentals-ai-901-exam-prep 149 publish`:
+- The dry run (51333136857) printed "price 0.00 -> 149 INR; status COMING_SOON -> PUBLISHED; launch announcement".
+- `--apply` (51333252290) printed "saved; 1 launch announcement(s) sent".
+- 57 lessons puts the course in the large size band, so it gets the large price, ₹149.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹149 "Buy just this course", "Log in to enroll", no Coming soon, 70 lesson and lab links, "57 video lessons (4 hr 22 min), 13 guided hands-on labs, 11 quizzes (110 questions)"; 1440 = 1440; 0 errors | same; 390 = 390; 0 errors |
+| Lesson 01 | opens logged out (section 1 is a free preview); 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 | opens logged out, "Free preview" badge, overview and steps; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked: paid lessons and labs from inside, because there is no learner test login (as for CB1 and CB13).
+
+![Published, desktop](screenshots/cb18-post-course-desktop.png)
+![Published, iPhone 13](screenshots/cb18-post-course-iphone13.png)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb18-post-lab-iphone13.png)
