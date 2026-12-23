@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 68** · 23 Dec 2026
+**Version 71** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,39 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: CKAD: Certified Kubernetes Application Developer Exam Prep (`ckad-exam-prep`) · improved before building (v71)
+
+Owner (23 Dec, wave 7: "take more 5 course"): fill the existing Coming-soon CKAD course end to end, refresh the
+existing CKAD mock pack in place, render by hand and publish once every lesson has its video; written in this session,
+no API key (decision of 22 Dec). Tracker: "Course build: CKAD" (CB34-xx). Brief `docs/briefs/cb34.md`.
+
+- **What is live:** an empty Coming-soon shell at ₹0 (0 sections, lessons, enrolments, orders or progress;
+  `course_learner_records`, 23 Dec), so nothing is replaced. The mock pack `kubernetes-ckad` has 2 × 40 questions.
+- **Exam research (23 Dec):** CNCF CKAD curriculum v1.37 (github.com/cncf/curriculum) and the Linux Foundation page
+  and docs, transcribed into wm-content `generator/inputs/exam-guides/ckad-exam-prep.md`: Application Design and Build
+  20%, Application Deployment 20%, Application Observability and Maintenance 15%, Application Environment,
+  Configuration and Security 25%, Services and Networking 20%; 15-20 performance-based tasks in 2 hours on Kubernetes
+  v1.37, pass 66%, US$445 with a retake and two Killer.sh sessions. Current state taught: native sidecar containers,
+  EndpointSlices instead of the deprecated Endpoints API, Helm 4, Pod Security Admission, and the March 2026
+  retirement of the community Ingress NGINX controller (the Ingress API stays; Gateway API is the successor).
+- **Improved:**
+  - **One wave, one set of Kubernetes lessons.** Five sessions build Kubernetes courses at once, so the shared keys
+    are registered in wm-content `generator/inputs/k8s-shared.md` before writing (#69, #71, #74). CKAD writes the
+    application-developer family `k8s-dev.01`-`.18` (exam-speed kubectl, images with Docker and Podman, workload
+    choice, Jobs and CronJobs in depth, multi-container patterns, blue/green, canary, Helm charts, Kustomize overlays,
+    inspecting apps, kubectl debug, deprecated manifests, ConfigMaps and Secrets in depth, quotas, Service
+    troubleshooting, Ingress rules) and reuses 30 `k8s-core.*` introductions from CB31 and 7 `k8s-security.*`
+    lessons from CB35 (RBAC, service accounts, API access, securityContext, Secrets, NetworkPolicies) instead of
+    writing developer copies.
+  - **15 sections, one or two per domain competency group, 66 lessons** (21 written here: 18 shared, 3 course-only:
+    the exam and two timed drills), **15 labs on a free kind cluster** on the learner's computer (a second kind
+    cluster with Calico for NetworkPolicies), each an exam-style task with a check, ending in a 40-minute mini mock
+    exam; 15 quizzes of 10. Large course: **₹149** by the owner's size band.
+  - **Imported only when the shared lessons exist:** the course lists CB31's and CB35's lessons by key; its import
+    waits until they are on wm-content `main`, so no placeholder lesson is ever created.
+  - **Mock pack refreshed in place** (no duplicate): both 40-question exams checked against curriculum v1.37 and
+    current Kubernetes, reviewed independently, re-imported with `import_mock_tests`, linked to this course.
+
 ### Course build: Agentic DevOps Engineer Expert (AZ-401) Exam Prep (`designing-and-implementing-microsoft-devops-solutions`, was AZ-400) · improved before building (v66)
 
 Owner (23 Dec, wave 6: "Add more course like start work"): build CB28 end to end, written in this session (no API
@@ -1183,6 +1216,86 @@ Amazon Bedrock in Practice" (CB16-xx).
     saved through `tools/ingest_answers.py`); two other agents review, split by sections.
   - **English only**; renders dispatched by hand; published at **₹129** (49 lessons, the medium band) once every
     lesson has its video and the live checks pass.
+
+### Course build: CKA: Certified Kubernetes Administrator Exam Prep (`cka-exam-prep`) · improved before building (v70)
+
+Owner (23 Dec, wave 7): build the CKA course end to end and publish it, written in the session (no API key), refresh
+the CKA mock pack in place and retire the short `kubernetes-essentials-cka-ckad` course into it. Tracker: "Course
+build: CKA: Certified Kubernetes Administrator Exam Prep" (CB33-xx). Brief: `docs/briefs/cb33.md`.
+
+- **What was there:** `cka-exam-prep` was an empty Coming-soon shell (₹0, no lessons, no enrolments). The short
+  `kubernetes-essentials-cka-ckad` course is Coming soon at ₹0 with 35 lessons without videos, 9 quizzes and one free
+  enrolment with no progress (`course_learner_records`, run 51433797697), so it can be retired with no loss.
+- **Exam research (23 Dec 2026):** the CNCF curriculum (github.com/cncf/curriculum, CKA v1.37, last changed 11 Dec)
+  and the Linux Foundation page, transcribed to wm-content `generator/inputs/exam-guides/cka-exam-prep.md`: Kubernetes
+  v1.37; 15 to 20 performance-based tasks in 2 hours; pass 66%; US$445 with one retake and two simulator sessions;
+  valid 2 years. Domains: Troubleshooting 30%, Cluster Architecture, Installation and Configuration 25%, Services and
+  Networking 20%, Workloads and Scheduling 15%, Storage 10%. Allowed docs: kubernetes.io/docs and the blog,
+  helm.sh/docs and gateway-api.sigs.k8s.io. Current facts taught: the Gateway API alongside Ingress (Ingress NGINX
+  retired in March 2026), Helm and Kustomize, CRDs and operators, kube-proxy `ipvs` mode and kube-dns deprecated,
+  cgroup v1 refused by default, static Pods without Secrets or ConfigMaps.
+- **Improved:**
+  - **Shared admin module.** CB33 owns `k8s-admin.*` in the wave-7 registry (wm-content #72): 25 course-neutral
+    lessons on a Multipass practice cluster, node prep, pkgs.k8s.io, `kubeadm init` and join, CRI/CNI/CSI, static Pods
+    and the kubelet, upgrades, etcd backup and restore, certificates, HA control planes, admission and Pod Security,
+    the Pod network, Services under the hood, CoreDNS, the Gateway API (two lessons), StorageClasses and PVs for
+    administrators, a troubleshooting method, container output on the node, node, control plane and network
+    troubleshooting, and Ingress to Gateway API with ingress2gateway. Everything else is reused: about 42 lessons
+    from `k8s-core.*` (CB31), `k8s-dev.*` (CB34), `k8s-security.*` (CB35) and four `core-exam` lessons. Four
+    course-only lessons: the exam overview, two domain reviews and a routine for working tasks.
+  - **Follows the domains, weighted to troubleshooting.** 14 sections, about 75 lessons: start here; the cluster
+    from an administrator's view; installing with kubeadm; cluster lifecycle; access control; Helm, Kustomize and
+    CRDs; workloads; resources, autoscaling and scheduling; Pod networking, Services and CoreDNS; Ingress, the
+    Gateway API and Network Policies; storage; two troubleshooting sections (30%); final review and exam strategy.
+    ₹149 by the size rule.
+  - **Built in two steps**, as KCNA: the outline lists a reused lesson only once its owner's `meta.json` is on
+    `main`; the CKA lessons are written first, the 14 quizzes and 15 labs once every section is complete.
+  - **Labs that cost nothing:** three Multipass VMs (`cp1`, `w1`, `w2`) on the learner's computer, built in section
+    1 and used for every lab: install, join, upgrade, back up and restore etcd, break and fix nodes and the control
+    plane, Gateway API routes, storage.
+  - **Mock tests:** the existing `kubernetes-cka` pack (2 × 40) is refreshed in place: 120 minutes, certification
+    facts, linked to the course, a Pod Security Admission question, no retired Ingress NGINX or Bitnami examples;
+    independent accuracy review before import.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
+
+### Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep (`kcna-exam-prep`) · improved before building (v69)
+
+Owner (23 Dec, wave 7: "take more 5 course"): build row 38 of `docs/curriculum-resume.md` end to end and publish it,
+written in the session (no API key). Tracker: "Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep"
+(CB32-xx). Brief: `docs/briefs/cb32.md`.
+
+- **What was there:** a Coming-soon shell with no lessons, no enrolments and no orders (`course_learner_records`, run
+  51433561015), so the import simply fills it. No KCNA mock pack existed.
+- **Exam research (23 Dec 2026):** the CNCF curriculum (`KCNA_Curriculum.pdf`), the Linux Foundation certification
+  page and its "KCNA program changes" page, transcribed to wm-content `generator/inputs/exam-guides/kcna-exam-prep.md`.
+  **Changed recently:** for exams from 24 Nov 2025 the curriculum has four domains, not five: Kubernetes Fundamentals
+  44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12% (observability
+  folded into Architecture). Older 46/22/16/8/8 material is out of date. Online proctored multiple choice, 90 minutes,
+  US$250 with one retake, valid 2 years; question count and pass mark are not printed on the page (about 60 and 75%),
+  so lessons say "check the official page". Kubernetes v1.38 is current.
+- **Improved:**
+  - **One shared Kubernetes library for wave 7.** A registry (wm-content `generator/inputs/k8s-shared.md`, #69, #70,
+    #73, #71, #74) gives each session a family: `k8s-core.*` (CB31), `k8s-dev.*` (CB34), `k8s-security.*` (CB35),
+    `k8s-admin.*` (CB33) and `cloudnative.*` (CB32). KCNA writes only what the others don't: 15 `cloudnative.*` lessons
+    (cloud native principles, runtimes and the CRI, service mesh, the API request path, CI/CD, progressive delivery,
+    Argo CD vs Flux, serverless and Knative, open standards, telemetry on Kubernetes, cost, the CNCF and project
+    maturity, how Kubernetes is built, the landscape, cloud native roles), the library lesson `core-containers.07`
+    and four course-only lessons (exam overview, three rapid reviews). Everything else is reused: about 37 lessons
+    from CB31/CB34/CB35 and 16 already written (`core-exam`, `core-obs`, `obs-prometheus.01`, `gitops-argo.01`,
+    `core-security.10`, `k8s-security.01`/`.03`, `core-containers.03`).
+  - **Follows the curriculum.** 14 sections: start here; cloud native and containers; architecture, the API and
+    kubectl; workloads; configuration, resources and scheduling; networking and the mesh; security; storage;
+    troubleshooting and debugging; application delivery; cloud native architecture; observability; the community;
+    final review and exam day. Fundamentals (44%) gets four sections. About 74 lessons, so ₹149 by the size rule.
+  - **Built in two steps** so no session writes a brief for another's lesson: the outline script lists a shared
+    lesson only once its owner's `meta.json` is on `main`. The KCNA-only lessons are written first; the labs and
+    quizzes are written once every section is complete, so their section numbers never change.
+  - **Labs that cost nothing:** a kind cluster with kubectl in a GitHub Codespace or on the learner's computer, one
+    `kcna-lab/` folder: architecture tour, Deployments and rollouts, config and scheduling, Services, DNS and a
+    NetworkPolicy, RBAC and Pod Security, a PVC, fixing broken workloads, and Helm and Kustomize.
+  - **Mock tests:** two 60-question practice exams by weight 26/17/10/7, written in the session, reviewed
+    independently; the pack creates the `kubernetes-kcna` certification and links the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
 
 ### Course build: AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep (`aws-certified-solutions-architect-associate`) · improved before building (v57)
 
@@ -2185,10 +2298,30 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
   screenshots of the pack page, the course card and admin on desktop and phone; report
   `docs/testing/mt-pack-purchase.md`; independent review.
 
+### Marketing: WhatsApp Status video for Premium (`MV-xx`) · improved before building (v69)
+
+Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before building:
+- **Formats:** 1080×1920 H.264 + AAC MP4, 30 s or less (one Status clip), a 15 s cut and a 1080×1920 poster PNG.
+- **Rendered in the session's container, no paid services:** HTML scenes in the site's brand (dark `#0b1120`,
+  amber `#fbbf24`/`#f5a800`, Geist from `frontend/public/fonts/og`, the cloud icon + "WebMagic / Informatica"
+  wordmark), captured frame by frame with Playwright's Chromium and encoded with ffmpeg. No Anthropic API or paid TTS
+  without the owner's yes and a stated cost.
+- **Captions carry the story** (most people watch muted); the key message in the first 2 s; text kept inside a safe
+  area (top 14 % and bottom 16 % kept free of key text, where WhatsApp draws its own bars).
+- **Every claim checked live on the day** (API `/api/catalog/courses`, `/api/mock-tests`, `/premium`, `/pricing`):
+  38 courses all in Premium, 26 certification mock-test packs, ₹499/month auto-pay or ₹2,999 for a year. No
+  testimonials, learner counts, ratings or discounts (the footer's "10K+ / 4.8 / 50+" are not used: not checked).
+  No vendor logos; exam codes as plain text only.
+- **Only what's sold now** (rule 10): courses, labs, mock tests, Premium Career tools. No live classes or events.
+- **Concepts first:** 2–3 hook + storyboard options go to the owner; render only the one picked.
+- **Check before handing over:** stills of every scene for typos, clipping and safe margins; ffprobe for size,
+  codec and length. Files go in `docs/marketing/whatsapp-status/` with a caption note. Nothing is posted.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
 |---|---|
+| 23 Dec | **Retire the short `kubernetes-essentials-cka-ckad` course into CKA Exam Prep (CB33)** (owner brief `docs/briefs/cb33.md`): it had 35 lessons without videos and one free enrolment with no progress, so `retire_course` moves it to `cka-exam-prep`; the old URL redirects through `RETIRED_COURSES` (site PR sent to the parent). CKA is written in the session, no API key, English only, ₹149 by size. |
 | 23 Dec | **AZ-305 (CB27): replace the old lessons** (owner, via the parent: "Replace; tiny progress is fine"): replace on the safe import path, backup first; clear the 1 lesson-progress row and the 1 quiz attempt; everyone keeps access; enrolments checked still 317. Standing rule for course builds: stop and ask only if real money was paid or more than about 10 learners have progress. |
 | 23 Dec | **FDE learning path** (review `reviews/2026-12-22-fde-learning-path.md`): fill the path page (outcomes, audience, prerequisites, FAQs), reorder it (AI for Beginners optional; Build AI products → Deploy them anywhere → Work with customers), fix the GCP Agentic Architect lab guides before they are recorded (retired `gemini-2.5-flash` → `gemini-3.8-flash`, model calls at `global`). The owner questioned the value of the Playbook course; CB15 had already written it and published it the same day, so it stays as the last step (REV-FDE-03). |
 | 22 Dec | **Real product logos only, never drawn** (owner: "Don't draw product logo. Try to find a product logo and use it."): lesson videos show official logo files (AWS, Azure and Google Cloud icon kits, CNCF artwork, vendor marks via Simple Icons and devicon), each with its source recorded in the renderer's `assets/logos/`; a product with no official file gets no logo. Lab screen recordings are out of scope (P10-45, P10-46). |
@@ -2259,6 +2392,8 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **CLF-C02 course replaced, enrolled learners keep access (owner rule "Same rule for all", CB29, v67):** the old 130-lesson `aws-certified-cloud-practitioner` (Coming soon; 69 active enrolments: 67 manual, 2 free; no money taken: 1 unpaid order, 2 ₹0 free orders; no progress) is replaced by the new 79-lesson CLF-C02 course through the safe import (`replace`, backup first); no enrolment is removed, so all 69 keep access at no charge, checked again afterwards. The short `aws-cloud-practitioner-clf-c02-prep` (no learners) is archived and redirected here. |
 | 23 Dec | **DOP-C02 course built new, no learners to move (owner rule "Same rule for all", CB25, v68):** `aws-devops-engineer-professional-exam-prep` had no lessons, enrolments or orders, so the new course imports without a replace; it teaches the current state of retired services (OpsWorks, Incident Manager, CodeGuru Security, CloudTrail Lake for new customers) and reused course-only lessons from other courses get shared-style outros. |
 | 23 Dec | **SAP-C03 course built new, no learners to move (owner rule "Same rule for all", CB24, v62):** `aws-solutions-architect-professional-exam-prep` had no lessons, enrolments or orders, so the new SAP-C03 course imports without a replace; the exam taught is SAP-C03 (SAP-C02 retired 16 Nov 2026). |
+| 23 Dec | **WhatsApp Status video (MV-00, v69):** concept C "Learn → Prove → Get hired"; Kokoro TTS voice Fenrir, rendered in the cloud container (no paid TTS); English captions only. |
+| 23 Dec | **CKAD course content replaced, no learners to move (owner rule "Replace; tiny progress is fine", CB34, v71):** `ckad-exam-prep` was a Coming-soon shell with 0 lessons, enrolments or orders (`course_learner_records` run 51433556903), so it is rebuilt in place against curriculum v1.37 with 18 shared `k8s-dev.*` lessons; the `kubernetes-ckad` mock pack is refreshed in place; price by size (66 lessons: ₹149) |
 
 ## 4. How we work
 

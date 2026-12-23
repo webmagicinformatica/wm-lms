@@ -43,11 +43,11 @@ that are also used by another course are only unlinked from this one. A lesson o
 
 Usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH [--replace [--clear-progress]] [--dry-run]
 
---clear-progress (with --replace; owner decision 14 Dec 2026): learner *lesson progress* on removed lessons no
-longer blocks the replace; those rows are saved in the backup and deleted (progress on a lesson that is also
-linked from another course stays, like the lesson). Lesson *bookmarks* on those lessons are handled the same way
-(owner decision 23 Dec 2026, CB30): saved in the backup and deleted. Every other learner record
-(notes, ratings, quiz attempts, video tracks...) still refuses the run.
+--clear-progress (with --replace; owner decisions 14 Dec 2026, and 23 Dec for bookmarks (CB30) and quiz attempts
+(CB27)): learner *lesson progress* and *lesson bookmarks* on removed lessons, and *quiz attempts* on removed quizzes,
+no longer block the replace; those rows are saved in the backup and deleted (progress or bookmarks on a lesson, or
+attempts on a quiz, that is also linked from another course stay, like the lesson or quiz). Every other learner
+record (notes, ratings, achievements, video tracks...) still refuses the run.
 """
 
 from __future__ import annotations
@@ -416,7 +416,8 @@ async def snapshot(db, course: Course) -> dict:
     }
 
 
-async def backup(db, course: Course, progress_lesson_ids: list | None = None) -> str:
+async def backup(db, course: Course, progress_lesson_ids: list | None = None,
+                 attempt_quiz_ids: list | None = None) -> str:
     snap = await snapshot(db, course)
     if progress_lesson_ids:
         # --clear-progress: the learner progress and bookmark rows that are about to be deleted, so they can be restored
@@ -424,6 +425,10 @@ async def backup(db, course: Course, progress_lesson_ids: list | None = None) ->
         snap["lesson_progress"] = [_row(r) for r in rows]
         marks = (await db.scalars(select(LessonBookmark).where(LessonBookmark.lesson_id.in_(progress_lesson_ids)))).all()
         snap["lesson_bookmarks"] = [_row(r) for r in marks]
+    if attempt_quiz_ids:
+        # --clear-progress: the quiz attempts that are about to be deleted, so they can be restored
+        rows = (await db.scalars(select(QuizAttempt).where(QuizAttempt.quiz_id.in_(attempt_quiz_ids)))).all()
+        snap["quiz_attempts"] = [_row(r) for r in rows]
     data = json.dumps(snap, ensure_ascii=False, indent=1).encode("utf-8")
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     name = f"course-backups/{course.slug}-{stamp}-{secrets.token_hex(6)}.json"
@@ -778,6 +783,17 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                                                  .where(LessonProgress.lesson_id.in_(progress_ids)))
                     bookmark_n = await db.scalar(select(func.count()).select_from(LessonBookmark)
                                                  .where(LessonBookmark.lesson_id.in_(progress_ids)))
+            attempt_ids: list = []
+            attempts_n = 0
+            if clear_progress and refs.pop("quiz attempts", 0):
+                # only quizzes that are really deleted: a quiz also linked from another course stays, and so do
+                # its attempts
+                shared_q = await _used_elsewhere(db, SectionQuiz, SectionQuiz.quiz_id, quiz_ids,
+                                                 {link.id for link in plan["quiz_links"]})
+                attempt_ids = [qid for qid in quiz_ids if qid not in shared_q]
+                if attempt_ids:
+                    attempts_n = await db.scalar(select(func.count()).select_from(QuizAttempt)
+                                                 .where(QuizAttempt.quiz_id.in_(attempt_ids)))
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
                 raise ImportRefused(
@@ -794,10 +810,13 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 if progress_n or bookmark_n:
                     log(f"dry run: would back up and delete {progress_n} lesson progress rows and {bookmark_n} "
                         "lesson bookmarks on removed lessons")
+                if attempts_n:
+                    log(f"dry run: would back up and delete {attempts_n} quiz attempts on removed quizzes")
             else:
                 # written before anything is removed; if the upload fails the exception aborts the run and
                 # the transaction is rolled back with nothing changed
-                name = await backup(db, course, progress_ids if (progress_n or bookmark_n) else None)
+                name = await backup(db, course, progress_ids if (progress_n or bookmark_n) else None,
+                                    attempt_ids if attempts_n else None)
                 log(f"backup: {name}")
             if progress_n:
                 res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(progress_ids)))
@@ -807,6 +826,10 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 res = await db.execute(delete(LessonBookmark).where(LessonBookmark.lesson_id.in_(progress_ids)))
                 log(f"cleared {res.rowcount} lesson bookmarks on removed lessons (they are in the backup)")
                 stats["cleared lesson bookmarks"] = res.rowcount
+            if attempts_n:
+                res = await db.execute(delete(QuizAttempt).where(QuizAttempt.quiz_id.in_(attempt_ids)))
+                log(f"cleared {res.rowcount} quiz attempts on removed quizzes (they are in the backup)")
+                stats["cleared quiz attempts"] = res.rowcount
             removed = await apply_removals(db, plan, log)
             stats.update({f"removed {k}": v for k, v in removed.items()})
             await db.flush()

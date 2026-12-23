@@ -41,6 +41,22 @@ const W = (name) => colored(icon(name), "#fff"); // brand mark in white, for the
 
 const COURSES = [
   {
+    slug: "cka-exam-prep",
+    glow: "#326ce5", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("containerd"), "#575757"), g("database", "#419EDA"),
+      colored(icon("linux"), "#111827"), colored(icon("ubuntu"), "#E95420"), g("shield", "#16A34A")],
+    accent: "#fbbf24",
+  },
+  {
+    slug: "kcna-exam-prep",
+    glow: "#326ce5", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#6aa0ff,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("argo"), "#EF7B4D"), colored(icon("prometheus"), "#E6522C"),
+      colored(icon("opentelemetry"), "#425CC7"), colored(icon("containerd"), "#575757"), colored(icon("podman"), "#892CA0")],
+    accent: "#22d3ee",
+  },
+  {
     slug: "aws-cloud-practitioner-clf-c02-prep",
     glow: "#ff9900", glow2: "#3b82f6",
     centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: colored(icon("amazonwebservices"), "#fff") },
@@ -85,6 +101,14 @@ const COURSES = [
     tiles: [colored(icon("helm"), "#0F1689"), colored(icon("docker"), "#2496ED"), colored(icon("prometheus"), "#E6522C"),
       colored(icon("argo"), "#EF7B4D"), colored(icon("containerd"), "#575757"), colored(icon("linux"), "#111827")],
     accent: "#60a5fa",
+  },
+  {
+    slug: "ckad-exam-prep",
+    glow: "#326ce5", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#6d9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("docker"), "#2496ED"), colored(icon("podman"), "#892CA0"),
+      colored(icon("gnubash"), "#4EAA25"), g("shield", "#16A34A"), g("key", "#D97706")],
+    accent: "#818cf8",
   },
   {
     slug: "prometheus-certified-associate-pca-exam-prep",
@@ -237,27 +261,6 @@ const COURSES = [
     centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
     tiles: [c("awslambda", "#FF9900"), c("amazoneks", "#FF9900"), c("awsorganizations", "#E7157B"), c("amazonroute53", "#8C4FFF"), c("amazons3", "#569A31"), g("globe", "#2563EB")],
     accent: "#ff9900",
-  },
-  {
-    slug: "kcna-exam-prep",
-    glow: "#326ce5", glow2: "#22d3ee",
-    centre: { bg: "linear-gradient(145deg,#5b8ff0,#2457c5)", mark: W("kubernetes") },
-    tiles: [c("cncf", "#231F20"), c("docker", "#2496ED"), c("helm", "#0F1689"), c("prometheus", "#E6522C"), c("argo", "#EF7B4D"), c("containerd", "#575757")],
-    accent: "#60a5fa",
-  },
-  {
-    slug: "cka-exam-prep",
-    glow: "#326ce5", glow2: "#14b8a6",
-    centre: { bg: "linear-gradient(145deg,#5b8ff0,#2457c5)", mark: W("kubernetes") },
-    tiles: [c("etcd", "#419EDA"), c("containerd", "#575757"), c("helm", "#0F1689"), c("cilium", "#F8C517"), c("linux", "#111827"), g("terminal", "#326CE5")],
-    accent: "#60a5fa",
-  },
-  {
-    slug: "ckad-exam-prep",
-    glow: "#326ce5", glow2: "#a855f7",
-    centre: { bg: "linear-gradient(145deg,#5b8ff0,#2457c5)", mark: W("kubernetes") },
-    tiles: [c("docker", "#2496ED"), c("helm", "#0F1689"), c("podman", "#892CA0"), g("terminal", "#326CE5"), g("chart", "#16A34A"), g("key", "#D97706")],
-    accent: "#60a5fa",
   },
   {
     slug: "cks-exam-prep",
