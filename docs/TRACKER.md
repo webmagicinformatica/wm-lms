@@ -273,8 +273,8 @@ own session (brief `briefs/cb18.md`). **Written in the session, no API key** (ow
 | CB17-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. Done in wm-content #36 | Quality | Claude |
 | CB17-05 | done | Import (dry run on the PR, then merge): Coming soon; replace the old shell's sections only if it has no learner records. Done in wm-content #36; shell had no sections, nothing replaced | Content | Claude |
 | CB17-06 | in_progress | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
-| CB17-07 | done | Every video names no course (P10-41/42): reused lessons' jobs `course_title: ""`; opening and end stills of reused lessons checked | Quality | Claude |
-| CB17-08 | done | Mock-test pack AIP-C01: two 75-question practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, course linked, `import_mock_tests` | Content | Claude |
+| CB17-07 | done | Every video names no course (P10-41/42): reused lessons' jobs `course_title: ""`; opening and end stills of reused lessons checked. Done in renderer #101 | Quality | Claude |
+| CB17-08 | done | Mock-test pack AIP-C01: two 75-question practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, course linked, `import_mock_tests`. Done in wm-content #38, wm-lms #289 | Content | Claude |
 | CB17-09 | in_progress | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb17-aws-aip-c01.md`; CHANGELOG | Quality | Claude |
 | CB17-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
 
