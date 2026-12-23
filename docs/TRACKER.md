@@ -309,7 +309,7 @@ docs, the tracker and the mock-test pack. Its own session (CB5).
 | CB5-05 | todo | Import (dry run on the PR, then merge): Coming soon | Content | Claude |
 | CB5-06 | todo | Renderer sync (English only), merge the renderer PR, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
 | CB5-07 | todo | Every video names this course or no course (P10-41): check `course_title` of every reused lesson's job; fix and re-render where needed | Quality | Claude |
-| CB5-08 | in_progress | Mock-test pack SCS-C03: two 65-question exams by domain weight (10/9/12/13/12/9), written in the session, independent accuracy review, certification created, course linked, `import_mock_tests` | Content | Claude |
+| CB5-08 | in_progress | Mock-test pack SCS-C03: two 65-question exams by domain weight (10/9/12/13/12/9), written in the session, independent accuracy review, certification created, course linked, `import_mock_tests`; pack PR open, import after merge | Content | Claude |
 | CB5-09 | todo | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb5-aws-security-specialty.md` | Quality | Claude |
 | CB5-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
 ## Course build: Certified Argo Project Associate (CAPA) Exam Prep (owner, 22 Dec)
