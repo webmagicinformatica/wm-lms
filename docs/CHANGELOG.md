@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Prometheus Certified Associate (PCA) Exam Prep, CB7, wm-content #31)
+
+- New course **Prometheus Certified Associate (PCA) Exam Prep**: 12 sections and 61 lessons covering the five exam
+  domains (observability concepts, Prometheus fundamentals, PromQL, instrumentation and exporters, alerting and
+  dashboarding) on Prometheus 3. It also has 12 section quizzes and 10 free hands-on labs on one Docker Compose
+  stack (Prometheus, node exporter, Grafana, a small instrumented app, blackbox exporter, Pushgateway, Alertmanager)
+  that run in a Codespace or on your own computer. It starts as Coming soon while its videos render.
+- New mock tests **Prometheus Certified Associate (PCA)**: two 60-question practice exams weighted like the real
+  exam (90 minutes, 75% to pass), each answer explained with links to the official docs.
+
 ## 23 Dec 2026 (Real product logos in lesson videos, P10-45, renderer PR #86)
 
 - Lesson videos now show the **real logo** of the products they teach: on the lesson's title card, beside bullets
