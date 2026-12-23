@@ -89,5 +89,18 @@ A Coming-soon page links no lessons or labs. Those are checked after publishing,
 - **Price:** ₹129 (46 lessons, the medium band; owner-authorised in the brief).
 - **Dry run** (`set_course_price_and_publish llmops-running-ai-in-production 129 publish`, run 51348103230):
   price 0.00 → 129 INR, COMING_SOON → PUBLISHED, launch announcement (waitlist email and push).
-- **`--apply`:** waiting for the owner's go-ahead in the session (the session's permission check stopped the
-  launch-email run).
+- **`--apply`:** run 51431617314, started by the parent session while this session's run waited on a permission
+  prompt. Its log, checked here, reads "price 0.00 -> 129 INR; status COMING_SOON -> PUBLISHED … saved; 1 launch
+  announcement(s) sent".
+- **Live check after publishing** (Playwright, logged out):
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹129, "Log in to enroll", no "Coming soon", 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| A lesson (`…/lessons/c414e7f4-…`) | loads, 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| A lab (`…/labs/8a67cb19-…`) | loads, 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+
+![Published, desktop](screenshots/cb14-published-desktop.png)
+![Published, iPhone 13](screenshots/cb14-published-iphone13.png)
+![Lesson, iPhone 13](screenshots/cb14-lesson-iphone13.png)
+![Lab, iPhone 13](screenshots/cb14-lab-iphone13.png)
