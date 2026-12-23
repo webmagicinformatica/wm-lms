@@ -253,6 +253,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Google Cloud Generative AI Leader Exam Prep (owner, 23 Dec)
+
+`google-cloud-generative-ai-leader-exam-prep`, row 19 of `curriculum-resume.md` ("existing, content replaced"), wave 5,
+its own session (brief `briefs/cb20.md`; plan BLUEPRINT v54). **Written in the session, no API key** (owner, 22 Dec).
+Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB20-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons (CB2, core-ai); mock-test pack; renders dispatched by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB20-01 | done | Exam research: certification page, exam guide and study guide read 23 Dec: 4 sections ~30/35/20/15%, 90 min, 50–60 questions, US$99; 2026 renames (Agent Platform, Agent Studio, Agent Search, Gemini Notebook); transcribed to wm-content `generator/inputs/exam-guides/`, notes in `generator/inputs/research/`. Live course: Coming-soon shell, 0 sections, 0 enrolments; linked to certification `google-cloud-certified-generative-ai-leader`; no mock pack yet | Planning | Claude |
+| CB20-02 | in_progress | Plan (BLUEPRINT v54): 14 sections, 57 lessons (17 reused, 5 new shared `gcp-ai.06–.10`, 35 course-only), 10 browser and document labs, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB20-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session against the generator's dry-run prompts; `tools/ingest_answers.py` | Content | Claude |
+| CB20-04 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB20-05 | todo | Import (dry run on the PR, then merge): Coming soon; the shell has no learner records, nothing to replace | Content | Claude |
+| CB20-06 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video | Content | Claude |
+| CB20-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
+| CB20-08 | todo | Mock-test pack: two 50-question practice exams by domain weight, written in-session, independent accuracy review, certification facts filled, course linked, `import_mock_tests` | Content | Claude |
+| CB20-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb20-gcp-genai-leader.md`; CHANGELOG | Quality | Claude |
+| CB20-10 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Azure AI Fundamentals (AI-901) Exam Prep (owner, 23 Dec)
 
 `azure-ai-fundamentals-ai-901-exam-prep`, row 17 of `curriculum-resume.md` ("existing, content replaced"), wave 4, its
