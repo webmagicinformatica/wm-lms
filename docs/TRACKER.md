@@ -60,6 +60,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-45 | **AZ-400 course: which exam?** (CB28-03) Microsoft retires AZ-400 and DevOps Engineer Expert on 1 Feb 2027; the successor is AZ-401 (Agentic DevOps Engineer Expert, GA planned Dec 2026). (A, recommended) retarget the course to AZ-401, keeping the slug; (B) build AZ-400 as briefed; (C) an AZ-401 course plus an AZ-400 mock pack | Chat (via the parent) |
 | Y-44 | **Refresh shared lesson `aws-ai.07`?** (CB16-10) The AWS AI Practitioner lesson still presents Bedrock Agents as open to everyone; since 30 Jul 2026 it is "Agents Classic", closed to new accounts. Say whether a refresh (new script and re-render) should be scheduled | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
@@ -345,6 +346,29 @@ API key. Content lives in `wm-content`; this repo gets docs, the tracker and the
 | CB23-09 | done | Mock-test pack DVA-C03: two 65-question practice exams by domain weight (20/17/14/14), written in-session, independent accuracy review (all findings fixed; 174 links checked); `import_mock_tests` (run 51344869642) created the certification and pack and linked the course; live on `/mock-tests/aws-certified-developer-associate`; wm-content #40, wm-lms #315 | Content | Claude |
 | CB23-10 | in_progress | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, mock pack and certification: no horizontal scroll, 0 console errors); report `testing/cb23-aws-dva.md`; CHANGELOG; the published page is checked after CB23-11 | Quality | Claude |
 | CB23-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
+## Course build: DevOps Engineer Expert (AZ-400) Exam Prep (owner, 23 Dec)
+
+`designing-and-implementing-microsoft-devops-solutions`, row 32 of `curriculum-resume.md` ("existing, content
+replaced"), wave 6, its own session (brief `briefs/cb28.md`). Written in the session, no API key. Shares GitHub, CI/CD
+and DevSecOps lessons; Azure shared lessons are registered in wm-content `generator/inputs/azure-shared.md` with
+CB26/CB27/CB30. Content lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB28-00 | done | Decisions (owner, 22–23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons; refresh or build the mock pack; render by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB28-01 | done | Learner records (`course_learner_records`, run 51351718934): Coming soon, ₹8,000, 12 sections, 109 old lessons (no videos, none shared), 9 quizzes, 0 labs; 106 enrolments (105 MANUAL/ACTIVE, 1 FREE/ACTIVE); orders 1 PAID/FREE ₹0 and 1 CANCELLED/RAZORPAY (no money taken); progress, bookmarks, notes, ratings, posts, quiz attempts, labs all 0. Counts sent to the parent. Under "Same rule for all": replace, all 106 keep access | Quality | Claude |
+| CB28-02 | in_progress | Exam research 23 Dec: AZ-400 study guide (skills as of 27 Jul 2026: 10–15/10–15/50–55/10–15/5–10%, pass 700). **AZ-400 and DevOps Engineer Expert retire on 1 Feb 2027**; the successor is AZ-401 "Designing and Implementing Microsoft Agentic DevOps Solutions" (Agentic DevOps Engineer Expert; beta Nov, GA planned Dec 2026; prerequisite AZ-104 or GH-300; 15–20/10–15/35–40/15–20/15–20%). Both guides transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB28-03 | blocked | **Owner decision (asked via the parent, 23 Dec): which exam the course targets.** A (recommended) retarget to AZ-401, keeping the slug, retitled, AZ-401 mock pack; B build AZ-400 as briefed (about 5 weeks before retirement); C a course written to AZ-401 plus an AZ-400 mock pack for anyone sitting it before 1 Feb | Decision | You |
+| CB28-04 | in_progress | Shared lessons: Azure registry `generator/inputs/azure-shared.md` (new; coordinated with CB26/CB27/CB30); reuse `gh-*`, `core-*`, `devsecops-*` lessons | Planning | Claude |
+| CB28-05 | todo | Plan (BLUEPRINT): sections, lessons (reused / new shared / course-only), labs, quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB28-06 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py` | Content | Claude |
+| CB28-07 | todo | Validate, `check`, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB28-08 | todo | Import (dry run on the PR, then merge) as Coming soon; then a manual `replace` import (backup first, dry run, then apply); enrolments still 106 afterwards | Content | Claude |
+| CB28-09 | todo | Renderer sync (English only, `course_title: ""`), renderer PR merged, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand under the queue rule until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
+| CB28-10 | todo | Mock-test pack: two practice exams by domain weight, written in-session, independent accuracy review, certification facts, course linked, `import_mock_tests` (no AZ-400 pack exists in `backend/app/scripts/data/mock_tests/`) | Content | Claude |
+| CB28-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page; no horizontal scroll, no console errors); report `testing/cb28-azure-az-400.md`; CHANGELOG | Quality | Claude |
+| CB28-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
 ## Course build: Google Cloud Generative AI Leader Exam Prep (owner, 23 Dec)
 
