@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
+import { paymentSlowMessage } from "@/lib/payment-errors";
 import type { CourseOrder } from "@/app/courses/[slug]/order-actions";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -11,6 +12,8 @@ function fail(err: unknown, fallback: string): { ok: false; error: string } {
   if (err instanceof ApiError) {
     const detail = (err.body as { detail?: unknown } | null)?.detail;
     if (err.status === 401) return { ok: false, error: "Please log in again." };
+    const slow = paymentSlowMessage(err.status, err.body);
+    if (slow) return { ok: false, error: slow };
     if (err.status < 500 && typeof detail === "string") return { ok: false, error: detail };
   }
   return { ok: false, error: fallback };

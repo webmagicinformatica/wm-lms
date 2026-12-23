@@ -145,7 +145,7 @@ def wrap_email(body: str, *, preheader: str = "") -> str:
         <a href="{site}/contact" style="color:{MUTED};text-decoration:underline">Contact us</a>
       </p>
       <p style="margin:0;font-family:{FONT};font-size:12px;line-height:1.5;color:#94a3b8">
-        WebMagic Informatica · Free, hands-on courses in Cloud, DevOps and AI<br>
+        WebMagic Informatica · Hands-on courses in Cloud, DevOps and AI<br>
         © {year} WebMagic Informatica
       </p>
     </td></tr>

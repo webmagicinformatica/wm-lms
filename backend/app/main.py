@@ -12,6 +12,7 @@ from app.services.availability import generate_all_slots
 from app.services.db_backup import fail_orphaned_backups_on_startup, maybe_run_scheduled_backup
 from app.services.daily_report import maybe_send_daily_report
 from app.services.error_log import record_error
+from app.services.razorpay_client import PAYMENT_SLOW_CODE, PAYMENT_SLOW_MESSAGE, RazorpayUnavailable
 from app.services.career_tools import maybe_send_weekly_alerts
 from app.services.course_studio.worker import course_studio_loop
 from app.services.job_feed import maybe_run_daily as maybe_run_job_feed
@@ -130,6 +131,18 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
+
+@app.exception_handler(RazorpayUnavailable)
+async def razorpay_unavailable_handler(request: Request, exc: RazorpayUnavailable) -> JSONResponse:
+    """Razorpay didn't answer after create_order's retries: the buyer gets a
+    clear "try again" (503, shown as is by the checkout buttons), and it is
+    still logged to /admin/errors so slow spells stay visible. Nothing was
+    charged: the buyer never reached the payment window."""
+    logger.warning("razorpay unavailable on %s %s", request.method, request.url.path)
+    route = getattr(request.scope.get("route"), "path", None)
+    await record_error(exc, source="razorpay", method=request.method, path=request.url.path, route=route)
+    return JSONResponse(status_code=503, content={"detail": PAYMENT_SLOW_MESSAGE, "code": PAYMENT_SLOW_CODE})
 
 
 @app.exception_handler(Exception)

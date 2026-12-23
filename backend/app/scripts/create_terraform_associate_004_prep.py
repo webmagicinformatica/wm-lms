@@ -1,6 +1,6 @@
 """Creates (or updates in place) the "Terraform Associate (004) Prep" course.
 
-A free, self-paced, written prep course: one section per official exam domain
+A self-paced, written prep course: one section per official exam domain
 (the same names as data/mock_tests/hashicorp-terraform-associate.json, so the
 study plan can match them), written lessons with HCL and CLI examples, a
 five-question quiz per section and a closing "Check your readiness" lesson.
@@ -21,7 +21,7 @@ CERT_SLUGS = ["hashicorp-terraform-associate"]
 
 COPY = {
     "description": (
-        "<p>A free, self-paced prep course for the <strong>HashiCorp Certified: Terraform Associate (004)</strong> exam. "
+        "<p>A self-paced prep course for the <strong>HashiCorp Certified: Terraform Associate (004)</strong> exam. "
         "It follows the official exam domains one by one, so you always know which objective you are studying: infrastructure "
         "as code, Terraform fundamentals, the core workflow, configuration, modules, state, maintaining infrastructure and "
         "HCP Terraform.</p>"
@@ -56,9 +56,9 @@ COPY = {
         "Import, move and remove resources, and detect and fix drift",
         "Describe what HCP Terraform adds: workspaces, runs, policies, variable sets and the private registry",
     ],
-    "seo_title": "Terraform Associate (004) Prep | Free Study Course",
+    "seo_title": "Terraform Associate (004) Prep | Study Course",
     "seo_description": (
-        "Free Terraform Associate (004) prep course: every exam domain explained with HCL examples, exam tips, quizzes "
+        "Terraform Associate (004) prep course: every exam domain explained with HCL examples, exam tips, quizzes "
         "and a free readiness check."
     ),
     "tools": ["Terraform", "HCP Terraform", "HCL"],

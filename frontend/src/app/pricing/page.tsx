@@ -25,7 +25,7 @@ import {
 import { getMySubscriptionAction } from "./actions";
 
 /**
- * /pricing (SR-01, BLUEPRINT v48): what we actually sell, with live prices:
+ * /pricing (SR-01, BLUEPRINT v58): what we actually sell, with live prices:
  * Premium (the main offer), one course, one mock test, and what's free. The
  * old Trial / Standard plan cards are gone; a learner still on one of those
  * plans sees a note pointing to their profile.

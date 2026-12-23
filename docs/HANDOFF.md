@@ -198,7 +198,7 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
   `/premium?from=course-buy-dialog`. Shown only while Premium is on sale and the course is included.
 - **Premium page checkout.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and
   1-year pass only); without auto-pay keys the 30-day pass is the monthly option.
-- **`/pricing` (SR-01, v48).** No longer the old Trial/Standard subscription page: it shows what's sold, from live data
+- **`/pricing` (SR-01, v58).** No longer the old Trial/Standard subscription page: it shows what's sold, from live data
   (Premium status, `/api/catalog/courses` lowest price, `/api/mock-tests` lowest on-sale pack), plus a FAQ (FAQPage
   JSON-LD). Learners on an old Trial/Standard subscription see a note pointing to their profile. It 404s only while
   the store is closed (`requireStoreOpenOrMember`), not on `subscriptions_enabled`.
@@ -657,6 +657,28 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
 - **First run (20 Dec):** renderer #42 queued Linux: Zero to Pro (37 English, 37 Hindi, and the Hindi job of the
   shared `core-security.01` next to its job in the DevSecOps folder); 37 lessons claimed; re-runs open no PR.
 
+### Product logos in lesson videos (P10-45, 23 Dec)
+
+Owner, 22 Dec: "use actual icons of the products … Don't draw product logo." The renderer
+(`wm-course-renderer`, PR #86) has a logo library and matches product names in scene plans automatically.
+Report: `docs/testing/p10-45-product-logos.md`.
+
+- **Library:** `assets/logos/<key>.svg` (430 files), `assets/logos/index.json` (key, name, aliases, source URL and
+  file, kind; `misses` lists products with no official file) and `assets/logos/LICENSES.md` (sources and terms).
+  Sources: AWS Architecture Icons, Azure Public Service Icons, Google Cloud icons, CNCF artwork, Simple Icons (CC0),
+  devicon (MIT). Files are copied unmodified. To add a product: add a line to `tools/logos/spec.py` pointing at an
+  official file, download the packages named in `spec.SOURCES`, run `python3 -I tools/logos/build.py <dir>`.
+  Never add a drawn, traced or AI-made file.
+- **Matching** (`src/logos.js`): aliases as whole words, case-insensitive, longest first; exact case for names that
+  are ordinary words; short names shared between clouds (`IAM`, `Cloud Run`, `AKS`) only in that cloud's lessons
+  (cloud from the course slug, else the title, else the narration). Logos go on title cards, bullets that start
+  with or bold a product, diagram boxes and compare headings; never on quiz, code or recap scenes.
+- **Writers:** `"icon": "<key>"` on a scene or the job, `[icon:<key>]` in an item, `"none"` to turn one off; an
+  unknown key fails `validate-jobs`. Guide: renderer `docs/script-guide.md` "Product logos"; wm-content's writing
+  guide points to it.
+- **Existing videos** are not re-rendered for logos on purpose; any video re-rendered after 23 Dec (P10-43 included)
+  gets them.
+
 ### Lesson, lab and course HTML is cleaned on save (P10-01, 19 Dec)
 
 Lesson bodies, lab instructions and course descriptions are shown as HTML, so every write is cleaned by
@@ -669,6 +691,25 @@ also show inside catalog cards, use the narrower `clean_rich_html` (no pictures 
 importers and scripts are all covered because the model does it; a bulk `update(...)` statement skips validators,
 so don't write these columns that way. Rows saved before 19 Dec, and after any database restore (a restore
 skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain-text views use `stripHtml` in `frontend/src/lib/seo.tsx`, which decodes `&amp;` and friends.
+
+### Free previews (FP-01, 23 Dec)
+
+- Owner rule: **lesson 1 and lab 1 of every course are free previews** (`Lesson.is_preview`, `Lab.is_preview`).
+  One implementation: `backend/app/services/free_previews.py` (`first_items`, `ensure_free_previews`,
+  `ensure_free_previews_for`). Lesson 1 = sections by `order`, then `SectionLesson.order`; lab 1 = the attachment's
+  section position, then `CourseLabAttachment.order`, labs without a section last. Flags are only switched on.
+- Called by: `import_course_outline.import_outline` after every import (so the content library API and wm-content
+  merges set it; the stat is "free previews set"), `set_course_price_and_publish` for every listed course, and the
+  `set_free_previews` admin script (all Published and Coming-soon courses, or named slugs).
+- Access (`core/access.py`): the preview carve-out in `authorize_lesson_access` / `authorize_lab_access` applies only
+  when a **Published** course links the lesson or lab, so Coming-soon previews stay closed even by id (the catalog
+  detail already hid them). Preview quizzes (`catalog._authorize_quiz_access`) follow the same rule, except a quiz in no
+  course at all, which stays open. Importer runs log a note when the preview row is shared with other courses.
+- The flag is on the shared row: a shared lesson that is lesson 1 somewhere is a preview in every course using it.
+- Paid-course wording: `remove_free_wording` (dry run; `--site` for the welcome and launch emails and the
+  new-course push) removes claims that a course is free. The email footer, the push default, the push opt-in,
+  the Notify-me box, the mock-test "Courses that prepare you" cards, the PWA manifest and the LinkedIn share text no
+  longer call courses free.
 
 ### Content library import (P10-11, 19 Dec)
 
@@ -788,6 +829,12 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   `generator/inputs/mock-tests/<course-slug>.json`: live calls per section and exam, each finished part saved under
   `mock-tests/parts/` (a re-run never pays for it twice), checks, link checks, `mock-tests/<cert-slug>.json`. Copy
   it to `backend/app/scripts/data/mock_tests/` after an independent review and run `import_mock_tests`.
+- **Writing a course without the API** (CB7, 23 Dec; owner: "use Claude Code usage"): run the generator's free dry
+  run (`content <slug> --dry-run --batch`, and `mock --dry-run`) for the prompts in `courses/<slug>/_dry-run/`, write each
+  answer in a Claude Code session in the prompt's JSON or Markdown format to `courses/<slug>/_answers/` (git-ignored:
+  `lesson_<key>.json`, `quiz_NN.json`, `lab_NN-K.md`), then `python3 tools/ingest_answers.py <slug> [items] [--force]`
+  runs the same checks and save path as the content stage, with no API client (`--check-only` to check; `--mock` saves
+  the mock parts and, once all exist, assembles the pack and its report). First used for Prometheus PCA (wm-content #31).
 - **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.
@@ -907,6 +954,16 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 9. Known gotchas
 
+- **Razorpay calls (checkout ReadTimeout, 14-23 Dec; RZ-01).** `services/razorpay_client.py`: every call has a
+  `(4, 6)` s (connect, read) timeout, and a pooled connection idle over 60 s is dropped before the next call (likely
+  cause: cloud NAT forgets idle TCP flows and a request on such a socket hangs to the read timeout). `create_order` retries only
+  timeouts and connection errors, up to 3 attempts within ~24 s; before a retry it looks the order up by `receipt`
+  (our order / cart checkout id) and reuses it, because Razorpay doesn't refuse a second order with the same
+  receipt. Async routes call `create_order_async` (the SDK blocks; inline it froze the worker). When every attempt
+  fails it raises `RazorpayUnavailable`: `main.py` answers 503 `{detail: "Payment service is slow, please try
+  again.", code: "payment_provider_slow"}`, logs it (source `razorpay`), and the checkout buttons show that text
+  (`frontend/src/lib/payment-errors.ts`). The SDK's own retry stays off (it retries POSTs blindly). Read-only check
+  for paid-but-not-fulfilled: admin script `payment_reconcile_check`.
 - **Error log and alerts (P6-08).** Every unhandled error goes through `services/error_log.py` `record_error`
   (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
   `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests

@@ -1,6 +1,6 @@
 # Test report: Pricing page and Premium wording (SR-01..02)
 
-Date: 23 Dec 2026 · Branch `claude/site-review-fixes` · Plan: BLUEPRINT v48 · From the website review (P9-05)
+Date: 23 Dec 2026 · Branch `claude/site-review-fixes` · Plan: BLUEPRINT v58 · From the website review (P9-05)
 
 ## What changed
 

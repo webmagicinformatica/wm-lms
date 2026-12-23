@@ -1,6 +1,6 @@
 """Creates (or updates in place) the "Kubernetes Essentials for CKA and CKAD" course.
 
-A free, self-paced, written prep course shared by two certifications. It has
+A self-paced, written prep course shared by two certifications. It has
 one section per official exam domain of the CKA and of the CKAD (the same names
 as data/mock_tests/kubernetes-cka.json and kubernetes-ckad.json; "Services and
 Networking" is shared by both exams, so it appears once), written lessons with
@@ -23,7 +23,7 @@ CERT_SLUGS = ["kubernetes-cka", "kubernetes-ckad"]
 
 COPY = {
     "description": (
-        "<p>A free, self-paced course that prepares you for the <strong>Certified Kubernetes Administrator (CKA)</strong> and the "
+        "<p>A self-paced course that prepares you for the <strong>Certified Kubernetes Administrator (CKA)</strong> and the "
         "<strong>Certified Kubernetes Application Developer (CKAD)</strong> exams in one place. The two exams share a lot of ground, so the "
         "course covers the official domains of both: cluster architecture and installation, workloads and scheduling, services and networking, "
         "storage and troubleshooting for the CKA, and application design, deployment, observability, configuration and security for the CKAD.</p>"
@@ -59,9 +59,9 @@ COPY = {
         "Add probes, read logs and metrics, and handle API deprecations",
         "Configure applications with ConfigMaps and Secrets, and secure them with ServiceAccounts and security contexts",
     ],
-    "seo_title": "Kubernetes Essentials for CKA and CKAD | Free Prep Course",
+    "seo_title": "Kubernetes Essentials for CKA and CKAD | Prep Course",
     "seo_description": (
-        "Free Kubernetes prep course for the CKA and CKAD exams: every official domain explained with kubectl and YAML "
+        "Kubernetes prep course for the CKA and CKAD exams: every official domain explained with kubectl and YAML "
         "examples, exam tips, quizzes and a free readiness check."
     ),
     "tools": ["Kubernetes", "kubectl", "kubeadm", "Helm", "Kustomize", "etcd"],
