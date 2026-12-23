@@ -29,6 +29,14 @@ const g = (name, color) => glyph[name].replace("<svg ", `<svg style="color:${col
 
 const COURSES = [
   {
+    slug: "cka-exam-prep",
+    glow: "#326ce5", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("containerd"), "#575757"), g("database", "#419EDA"),
+      colored(icon("linux"), "#111827"), colored(icon("ubuntu"), "#E95420"), g("shield", "#16A34A")],
+    accent: "#fbbf24",
+  },
+  {
     slug: "kcna-exam-prep",
     glow: "#326ce5", glow2: "#22d3ee",
     centre: { bg: "linear-gradient(145deg,#6aa0ff,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },

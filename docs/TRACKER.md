@@ -315,6 +315,30 @@ wm-content `generator/inputs/k8s-shared.md`: writes `k8s-dev.01-.18`, reuses CB3
 | CB34-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb34-ckad.md`; CHANGELOG | Quality | Claude |
 | CB34-12 | todo | Price ₹149 (66 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
+## Course build: CKA: Certified Kubernetes Administrator Exam Prep (owner, 23 Dec)
+
+`cka-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb33.md`).
+Written in the session, no API key. Reuses CB31's shared `k8s-core.*` lessons and adds the shared admin module
+`k8s-admin.*` (registry wm-content `generator/inputs/k8s-shared.md`). Content lives in `wm-content`; this repo gets
+docs, the tracker, the CKA mock-test pack and the short course's retirement.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB33-00 | done | Decisions (owner, 22-23 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared Kubernetes lessons; existing learners "Same rule for all"; rebuild this course and retire the short `kubernetes-essentials-cka-ckad`; refresh the CKA mock pack in place; render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
+| CB33-01 | done | Learner records (`course_learner_records`, run 51433797697): `cka-exam-prep` Coming soon, ₹0, 0 sections/lessons/quizzes/labs, 0 enrolments, orders or records (nothing to replace). Short course `kubernetes-essentials-cka-ckad`: Coming soon, ₹0, 10 sections, 35 lessons (no videos, none shared), 9 quizzes, 0 labs, 1 active FREE enrolment from one ₹0 FREE order, 0 progress or other records. Counts sent to the parent | Planning | Claude |
+| CB33-02 | done | Exam research 23 Dec: CKA curriculum v1.37 (github.com/cncf/curriculum) and the Linux Foundation page: Kubernetes v1.37; 5 domains Cluster Architecture, Installation and Configuration 25%, Workloads and Scheduling 15%, Services and Networking 20%, Storage 10%, Troubleshooting 30%; online proctored, performance-based tasks on the command line, 2 hours, pass 66%, US$445 with one retake and two simulator sessions, valid 2 years. Current state taught: Gateway API (Ingress NGINX retired March 2026), kube-proxy IPVS deprecated (v1.37), cgroup v2 required by default (v1.35), static Pods can't reference Secrets/ConfigMaps (v1.37), HPA scale to zero beta, `metrics.k8s.io` v1 | Planning | Claude |
+| CB33-03 | done | Plan (BLUEPRINT): sections, lessons (reused `k8s-core.*`, new shared `k8s-admin.*`, course-only), labs, quizzes; outline script; shared keys registered in `k8s-shared.md` with CB31/CB34/CB35. BLUEPRINT v70: 14 sections, ~75 lessons (25 `k8s-admin.*` + 4 course-only written here, ~46 reused), 15 local labs, 14 quizzes; registry wm-content #72 | Planning | Claude |
+| CB33-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session; `tools/ingest_answers.py`. 23 Dec: 29 lessons and 15 lab guides written and checked; quizzes wait for the full outline (reused lessons from CB31/CB34/CB35 not on main yet). Found: Kubernetes v1.36+ needs containerd 2 (Ubuntu apt has 1.7), k8s-admin.02 and the labs install the official binaries | Content | Claude |
+| CB33-05 | todo | Validate (0 errors), `check` (0 problems), unit tests; two independent reviews split by sections, every finding fixed | Quality | Claude |
+| CB33-06 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB33-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` renders by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB33-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB33-09 | in_progress | Mock pack CKA refreshed in place (`kubernetes-cka.json`: 120 min, v1.37 topics, certification facts, `link_courses`); independent accuracy review; `import_mock_tests`. Refreshed: 120 min, certification facts, `link_courses`, a PSA question, no Ingress NGINX/Bitnami; independent review (0 wrong answers) and its fixes applied: EndpointSlices, explanations, option lengths balanced. Import after merge | Content | Claude |
+| CB33-10 | in_progress | Retire `kubernetes-essentials-cka-ckad` into `cka-exam-prep` (`retire_course`); the `RETIRED_COURSES` redirect PR goes to the parent. Redirect PR #361 sent to the parent; `retire_course` runs after the import | Catalog | Claude |
+| CB33-11 | in_progress | Course cover in the house style (`docs/design/course-images/render.js`, Kubernetes, Helm, etcd, containerd tiles) and `set_course_images cka-exam-prep`. Cover rendered (`course_images/cka-exam-prep.jpg`: Kubernetes, Helm, containerd, etcd, Linux, Ubuntu); `set_course_images` before publishing | Content | Claude |
+| CB33-12 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb33-cka.md`; CHANGELOG | Quality | Claude |
+| CB33-13 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: KCNA: Kubernetes and Cloud Native Associate Exam Prep (owner, 23 Dec)
 
 `kcna-exam-prep` (existing Coming-soon shell, no lessons), wave 7, its own session (brief `docs/briefs/cb32.md`).
