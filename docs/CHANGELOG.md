@@ -25,6 +25,18 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
     profile README, a GitHub Pages portfolio site and a small app with tests, a Docker image, CI, Terraform and
     Prometheus/Grafana monitoring, all in Codespaces.
 
+## 23 Dec 2026 (Free previews for every course; no "free" on paid courses, #290, #293)
+
+- The first lesson and the first lab of every course are now **free previews**: anyone can open them without an
+  account or a purchase once the course is published. New courses get them when they are imported or published.
+  A Coming-soon course's previews stay locked until it launches (before, they could be opened by their address).
+- Paid courses no longer call themselves free: AI for Beginners, Prompting for Professionals and AI Builder first,
+  then every paid course (descriptions, page lists, search titles and descriptions, the "Free Course Intro" title).
+  "Free" about other things (a free GitHub account, the free tiers of ChatGPT, the free readiness check) stays.
+- The welcome and course-launch emails, the new-course notification, the email footer, the app description, the
+  notification and "Notify me" boxes, the mock-test course cards and the LinkedIn share text no longer say every
+  course is free.
+
 ## 23 Dec 2026 (GitHub Administration (GH-100) Exam Prep, CB8, wm-content #26)
 
 - New course **GitHub Administration (GH-100) Exam Prep**, ₹149: 15 sections and 79 lessons following the five
