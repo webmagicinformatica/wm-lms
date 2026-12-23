@@ -191,7 +191,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-42 | todo | Before any course is published: every lesson's video is checked (stills of the opening and the end of each reused lesson) and listed in the test report; publishing waits for it | Process | Claude |
 | P10-43 | in_progress | Re-render every existing video with no course name: 554 English and 80 Hindi, the GCP Agentic Architect course first (`rerender_video_lessons --all`, then daily runs with limit 100 until none are older than the cutoff) | Renderer | Claude |
 | P10-44 | done | Decision (owner, 22 Dec): no video names a course | Decision | You |
-| P10-45 | in_progress | Owner (22 Dec): lesson videos show **real product logos** (official files only, never drawn): logo library + manifest in the renderer, auto-matching on title cards, bullets and diagram nodes, `icon` field / `[icon:key]`, writers' guide, notes to CB4–CB13 | Renderer + content | Claude |
+| P10-45 | done | Owner (22 Dec): lesson videos show **real product logos** (official files only, never drawn): logo library + manifest in the renderer, auto-matching on title cards, bullets and diagram nodes, `icon` field / `[icon:key]`, writers' guide, notes to CB4–CB13. 430 official logos; renderer #86, wm-content #24, wm-lms #254 and this PR; report `docs/testing/p10-45-product-logos.md` | Renderer + content | Claude |
 | P10-46 | done | Decision (owner, 22 Dec): real product logos only, never drawn or AI-made | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)

@@ -1414,6 +1414,7 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 
 | Date | Decision |
 |---|---|
+| 22 Dec | **Real product logos only, never drawn** (owner: "Don't draw product logo. Try to find a product logo and use it."): lesson videos show official logo files (AWS, Azure and Google Cloud icon kits, CNCF artwork, vendor marks via Simple Icons and devicon), each with its source recorded in the renderer's `assets/logos/`; a product with no official file gets no logo. Lab screen recordings are out of scope (P10-45, P10-46). |
 | 22 Dec | **Mock-test packs are sold one by one again, alongside Premium** (owner: "buy-just-this option"): **₹199 per pack, every published pack**, price and on/off editable per pack in admin; Premium stays the main offer and still includes every pack (MT-00). |
 | 22 Dec | **AWS Certified Security – Specialty (SCS-C03) is written in this session with subagents, not with the API key** (owner: "use claude code usage"); English only; mock-test pack written in session; published at ₹149 (86 lessons, large) once every lesson has its video and the live checks pass (CB5-00). |
 | 22 Dec | **Google Cloud Professional Cloud DevOps Engineer is written in Claude sessions, not with the API** (owner: "no don't use keys for it, use Claude Code usage"): subagents write and review it in the generator's file formats, mock-test pack included; English only; published by size at ₹99–149 once every lesson has its video (CB11-00). |
