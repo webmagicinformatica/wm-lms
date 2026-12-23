@@ -296,15 +296,15 @@
           "domain": "Application Environment, Configuration and Security",
           "prompt": "A namespace enforces the Pod Security Standard `restricted`. As an application developer you must keep the enforcement. Creating your Pod fails with `violates PodSecurity \"restricted:latest\": allowPrivilegeEscalation != false`. What should you do?",
           "options": [
-            "Relabel the namespace with `pod-security.kubernetes.io/enforce: privileged` so the Pod is admitted.",
-            "Add a toleration for `node.kubernetes.io/unschedulable` so the Pod can be placed.",
-            "Make the `securityContext` comply: no privilege escalation, non-root, drop `ALL`, `RuntimeDefault` seccomp.",
-            "Increase the Pod's memory limits so it passes the admission check."
+            "Set `privileged: false` on the container; that alone satisfies `restricted`.",
+            "Add `runAsNonRoot: true` to the Pod; the escalation check is skipped for non-root users.",
+            "Set `allowPrivilegeEscalation: false` and make the rest of the `securityContext` meet `restricted`.",
+            "Relabel the namespace with `pod-security.kubernetes.io/enforce: baseline` for this Pod."
           ],
           "correct": [
             2
           ],
-          "explanation": "Pod Security admission rejects Pods that do not meet the namespace's level; the workload must be made compliant.\n\n- Lowering the namespace policy is an administrator decision and removes the protection.\n- Tolerations and memory limits have no effect on admission.",
+          "explanation": "Pod Security admission rejects Pods that do not meet the namespace's level; the workload must be made compliant, starting with the field the error names. `restricted` also needs non-root, dropped capabilities and a seccomp profile.\n\n- `privileged: false` is only one of the checks and doesn't set `allowPrivilegeEscalation`.\n- Running as non-root does not skip the escalation check.\n- Relabelling the namespace lowers the protection for everything in it, and you must keep the enforcement.",
           "references": [
             {
               "title": "Pod Security Admission",
@@ -431,7 +431,7 @@
           "correct": [
             0
           ],
-          "explanation": "`port-forward` uses `LOCAL:REMOTE`, so `8080:80` forwards local port 8080 to port 80 of the Service's backing Pod.\n\n- The reversed form forwards local port 80 to remote 8080.\n- `kubectl proxy` proxies the API server and takes a single `--port`.\n- `expose` creates a new Service.",
+          "explanation": "`port-forward` uses `LOCAL:REMOTE`, so `8080:80` forwards local port 8080 to Service port 80, which kubectl maps to the `targetPort` on one of the Service's Pods.\n\n- The reversed form forwards local port 80 to remote 8080.\n- `kubectl proxy` proxies the API server and takes a single `--port`.\n- `expose` creates a new Service.",
           "references": [
             {
               "title": "Use Port Forwarding to Access Applications in a Cluster",
@@ -498,7 +498,7 @@
           "correct": [
             1
           ],
-          "explanation": "`serviceAccountName` selects the ServiceAccount and `automountServiceAccountToken: false` disables mounting its token.\n\n- `true` mounts the token.\n- `default` uses a different account.\n- The last two fields are not valid.",
+          "explanation": "`serviceAccountName` selects the ServiceAccount and `automountServiceAccountToken: false` disables mounting its token.\n\n- `true` mounts the token.\n- `default` uses a different account.\n- `runAsServiceAccount` and `tokenMount` are not Pod spec fields.",
           "references": [
             {
               "title": "Configure Service Accounts for Pods",
@@ -624,7 +624,7 @@
           "domain": "Application Deployment",
           "prompt": "A Helm release `web` is running. Which command shows the **user-supplied values** that were used for this release?",
           "options": [
-            "`helm show values bitnami/nginx`",
+            "`helm show values example/web`",
             "`helm list`",
             "`helm get values web`",
             "`helm status web`"
@@ -885,7 +885,7 @@
           "correct": [
             0
           ],
-          "explanation": "`kubectl logs` accepts a label selector with `-l`, `--all-containers=true` includes every container and `--prefix` adds `[pod/container]` before each line.\n\n- `app=web` alone is not a valid Pod name argument, and `--all` is not a logs flag.\n- `get logs` is not a resource.\n- `kubectl logs deployment web` reads one Pod only.\n- `--prefix-all` does not exist.",
+          "explanation": "`kubectl logs` accepts a label selector with `-l`, `--all-containers=true` includes every container and `--prefix` adds `[pod/container]` before each line.\n\n- `app=web` alone is not a valid Pod name argument, and `--all` is not a logs flag.\n- `get logs` is not a resource.\n- `kubectl logs deployment web` treats `deployment` as a Pod name and fails (`deployment/web` would read only one Pod), and `--prefix-all` and `--containers` are not logs flags.\n- `--prefix-all` does not exist.",
           "references": [
             {
               "title": "Logging Architecture",
@@ -926,12 +926,12 @@
             "```yaml\nsecurityContext:\n  runAsUser: 0\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]\n```",
             "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  readOnlyRootFilesystem: false\n  capabilities:\n    drop: [\"ALL\"]\n```",
             "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  readOnlyRootFilesystem: true\n  capabilities:\n    add: [\"ALL\"]\n```",
-            "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  runAsUser: 10001\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]\n```"
+            "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]\n```"
           ],
           "correct": [
             3
           ],
-          "explanation": "`runAsNonRoot` with a non-zero `runAsUser`, `readOnlyRootFilesystem: true` and `capabilities.drop: [\"ALL\"]` meet all three requirements.\n\n- User ID 0 is root.\n- `readOnlyRootFilesystem: false` leaves the filesystem writable.\n- `add: [\"ALL\"]` grants every capability.",
+          "explanation": "`runAsNonRoot: true` (the image must run as a numeric non-root user), `readOnlyRootFilesystem: true` and `capabilities.drop: [\"ALL\"]` meet all three requirements.\n\n- User ID 0 is root.\n- `readOnlyRootFilesystem: false` leaves the filesystem writable.\n- `add: [\"ALL\"]` grants every capability.",
           "references": [
             {
               "title": "Configure a Security Context for a Pod or Container",
@@ -1073,7 +1073,7 @@
           "correct": [
             0
           ],
-          "explanation": "OCI charts are referenced directly with an `oci://` URL; no `helm repo add` is needed. `--set` overrides a value in the chart's `values.yaml`, here `replicaCount`.\n\n- `helm repo add` does not support OCI registries.\n- `helm pull` downloads a chart archive that kubectl cannot apply.",
+          "explanation": "OCI charts are referenced directly with an `oci://` URL; no `helm repo add` is needed. `--set` overrides a value in the chart's `values.yaml`, here `replicaCount`.\n\n- `helm repo add` does not support OCI registries.\n- Without the `oci://` scheme Helm treats the reference as a local path or repo chart; `:oci` is not a valid suffix.\n- `helm pull` downloads a chart archive that kubectl cannot apply.",
           "references": [
             {
               "title": "Use OCI-based registries",
@@ -1308,24 +1308,24 @@
           "explanation": "An **ambassador** container proxies the application's connections to the outside world. An **adapter** transforms the output of the main container (for example logs or metrics) into a standard format, and init containers run before the app.\n\n- Leader election is a coordination pattern, not a proxy.",
           "references": [
             {
-              "title": "Communicate Between Containers in the Same Pod Using a Shared Volume",
-              "url": "https://kubernetes.io/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume/"
-            },
-            {
               "title": "Sidecar Containers",
               "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+            },
+            {
+              "title": "Pods: how Pods manage multiple containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/#how-pods-manage-multiple-containers"
             }
           ]
         },
         {
           "type": "single",
           "domain": "Services and Networking",
-          "prompt": "Which command creates an Ingress `web` (class `nginx`) that sends `shop.example.com/cart` and everything below it to Service `cart-svc` port 80?",
+          "prompt": "Which command creates an Ingress `web` (class `example`) that sends `shop.example.com/cart` and everything below it to Service `cart-svc` port 80?",
           "options": [
-            "`kubectl create ingress web --class=nginx --rule=\"cart-svc:80=shop.example.com/cart*\"`",
-            "`kubectl create ingress web --class=nginx --host=shop.example.com --path=/cart --service=cart-svc`",
-            "`kubectl create ingress web --class=nginx --rule=\"shop.example.com/cart*=cart-svc:80\"`",
-            "`kubectl create ingress web --class=nginx --rule=\"shop.example.com/cart=cart-svc\"`"
+            "`kubectl create ingress web --class=example --rule=\"cart-svc:80=shop.example.com/cart*\"`",
+            "`kubectl create ingress web --class=example --host=shop.example.com --path=/cart --service=cart-svc`",
+            "`kubectl create ingress web --class=example --rule=\"shop.example.com/cart*=cart-svc:80\"`",
+            "`kubectl create ingress web --class=example --rule=\"shop.example.com/cart=cart-svc\"`"
           ],
           "correct": [
             2
@@ -1426,7 +1426,7 @@
           "correct": [
             3
           ],
-          "explanation": "`kubectl create quota NAME --hard=resource=value,...` creates a ResourceQuota.\n\n- `--limits` is not a flag of `create quota`.\n- LimitRange is a different object and has no `--hard`.\n- `kubectl set quota` does not exist.",
+          "explanation": "`kubectl create quota NAME --hard=resource=value,...` creates a ResourceQuota.\n\n- `--limits` is not a flag of `create quota`.\n- `kubectl create limitrange` does not exist (LimitRanges are created from YAML), and a LimitRange sets per-container defaults, not namespace totals.\n- `kubectl set quota` does not exist.",
           "references": [
             {
               "title": "Resource Quotas",
@@ -1486,7 +1486,7 @@
           "domain": "Application Observability and Maintenance",
           "prompt": "Which TWO commands show **live** CPU or memory consumption (assuming Metrics Server is installed)? (Choose two.)",
           "options": [
-            "`kubectl get hpa`",
+            "`kubectl get events -n prod`",
             "`kubectl get pods -o wide`",
             "`kubectl top pods -n prod`",
             "`kubectl top nodes`",
@@ -1496,7 +1496,7 @@
             2,
             3
           ],
-          "explanation": "`kubectl top` queries the Metrics API for current usage of Pods and nodes.\n\n- `describe pod` shows configured requests and limits, not usage.\n- `-o wide` lists IPs and nodes.\n- `get hpa` shows scaling targets, which depend on metrics but is not a usage report for Pods.",
+          "explanation": "`kubectl top` queries the Metrics API for current usage of Pods and nodes.\n\n- `describe pod` shows configured requests and limits, not usage.\n- `-o wide` lists IPs and nodes.\n- Events record state changes, not resource usage.",
           "references": [
             {
               "title": "Resource metrics pipeline",
@@ -1775,7 +1775,7 @@
           "correct": [
             2
           ],
-          "explanation": "Each stage in a multi-stage build starts from a fresh image; only what you `COPY --from` reaches the final image, leaving the toolchain behind.\n\n- `go run` keeps the whole toolchain in the image.\n- Removing packages in a later layer does not shrink earlier layers.\n- Squashing merges layers but the compiler content remains in the base image.",
+          "explanation": "Each stage in a multi-stage build starts from a fresh image; only what you `COPY --from` reaches the final image, leaving the toolchain behind.\n\n- `go run` keeps the whole toolchain in the image.\n- Removing packages in a later layer does not shrink earlier layers.\n- Squashing merges layers but the compiler stays in the image (`--squash` is also experimental and not supported by BuildKit).",
           "references": [
             {
               "title": "Multi-stage builds",
@@ -1841,7 +1841,7 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Services and Networking",
-          "prompt": "Three Pods are meant to sit behind a Service, but its EndpointSlice (`kubectl get endpointslices -l kubernetes.io/service-name=web`) lists only two addresses. Which TWO causes are possible? (Choose two.)",
+          "prompt": "Three Pods are meant to sit behind the Service `web`, but only two receive traffic: `kubectl describe endpointslice -l kubernetes.io/service-name=web` shows only two endpoints with `Ready: true`. Which TWO causes are possible? (Choose two.)",
           "options": [
             "The third Pod is not Ready because its readiness probe is failing.",
             "The Pod is running a different container image tag.",
@@ -1853,7 +1853,7 @@
             0,
             2
           ],
-          "explanation": "An EndpointSlice lists the Pods that match the Service's selector, and marks only Ready ones as ready to receive traffic.\n\n- ClusterIP Services get EndpointSlices as usual.\n- A port mismatch affects connectivity, not membership.\n- The image tag has no influence on membership.\n\nThe older Endpoints API is deprecated since v1.33; use EndpointSlices.",
+          "explanation": "A Pod whose labels don't match the selector is left out of the EndpointSlice. A Pod that isn't Ready is listed but marked `ready: false`, so it gets no traffic.\n\n- ClusterIP Services get EndpointSlices as usual.\n- A port mismatch affects connectivity, not membership or readiness.\n- The image tag has no influence on membership.\n\nThe older Endpoints API is deprecated since v1.33; use EndpointSlices.",
           "references": [
             {
               "title": "Debug Services",
