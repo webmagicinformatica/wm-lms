@@ -215,7 +215,7 @@ Owner decisions from the parent chat (23 Dec). Plan: BLUEPRINT v53 "Free preview
 | FP-05 | done | Decision (owner, later on 23 Dec): remove "free" wording from **every paid course**, not only the three AI courses | Decision | You |
 | FP-01 | done (#290) | Free previews: one rule (`services/free_previews.py`) used by a new `set_free_previews` admin script (dry run, `--apply`), the content importer and `set_course_price_and_publish`; preview items open to logged-out visitors only through a Published course | Backend | Claude |
 | FP-02 | done (#290, #293) | `remove_free_wording` admin script (#290; `--all` for every paid course): removes "free" claims about the course from title, description, page lists, SEO, section, lesson, lab and quiz text (prints old and new); site-wide check of homepage, pricing, emails and footer | Content | Claude |
-| FP-03 | in_progress | Run both scripts on the live site (dry run, then `--apply`). Done 23 Dec: 53 previews, 30 wording changes (runs 51302133468, 51303131645). Left: AWS Foundation's certificate line and the four ₹0 prep courses after #296 | Ops | Claude |
+| FP-03 | done (#296) | Run both scripts on the live site (dry run, then `--apply`). Done 23 Dec: 53 previews, 30 wording changes (runs 51302133468, 51303131645). then AWS Foundation and the four ₹0 prep courses (run 51306693069, 15 changes) | Ops | Claude |
 | FP-04 | done (#293, #296) | Tests, live check (desktop 1440 + iPhone 13, logged out, two courses), report `testing/free-previews.md`, independent review, docs (admin-scripts, guides, HANDOFF, CHANGELOG) | QA + Docs | Claude |
 
 ## Review: Forward Deployed Engineer learning path (owner, 22 Dec)
