@@ -24,6 +24,22 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   backup.
 - **For other courses:** 36 new shared Kubernetes lessons (`k8s-core.*`, `core-containers.*`) are ready for the CKA,
   CKAD, KCNA and CKS courses to reuse.
+## 23 Dec 2026 (CKS: Certified Kubernetes Security Specialist Exam Prep, CB35, wm-content #69, #77, #365)
+
+- New course **CKS: Certified Kubernetes Security Specialist Exam Prep**, ₹149. It has 11 sections and 51 video
+  lessons (about 3 hr 55 min), following the six domains of the CNCF's CKS curriculum for Kubernetes v1.37.
+  - It covers network policies (including Cilium L7 rules), CIS benchmark fixes with kube-bench, ingress TLS, RBAC
+    and service accounts, API access and upgrades, AppArmor and seccomp, Pod Security Admission and admission
+    policies, Secrets encryption, gVisor, pod-to-pod encryption, image scanning, SBOMs, trusted registries, audit
+    logs, Falco and investigating a suspicious pod.
+  - It has 17 guided labs on one free practice cluster on the learner's own computer (kubeadm, containerd and Cilium
+    on two Multipass VMs), with an upgrade lab and a 60-minute timed mini exam, and 11 quizzes (110 questions).
+  - 36 new shared Kubernetes security lessons (`k8s-security`) are course-neutral and are reused by the CKA course.
+    10 lessons are reused from other courses. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **CKS Practice Exam 1** and **Practice Exam 2**: 40 questions in 120 minutes each, weighted by
+  domain like the real exam. They are linked from the course page.
+- Testing report: `docs/testing/cb35-cks.md`.
 
 ## 23 Dec 2026 (Azure Administrator (AZ-104) Exam Prep, CB26, wm-content #65, #347)
 
