@@ -418,11 +418,11 @@ in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
 | CB17-03 | done | Write lessons (notes + English script), quizzes and lab guides in the session (subagents, 2 at a time), saved through `tools/ingest_answers.py` (renderer `validate-jobs --strict`, style, quiz and lab checks). Done in wm-content #36 | Content | Claude |
 | CB17-04 | done | Validate, `check`, two independent reviews (split by sections); fix every finding. Done in wm-content #36 | Quality | Claude |
 | CB17-05 | done | Import (dry run on the PR, then merge): Coming soon; replace the old shell's sections only if it has no learner records. Done in wm-content #36; shell had no sections, nothing replaced | Content | Claude |
-| CB17-06 | in_progress | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video | Content | Claude |
+| CB17-06 | done | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, dispatch daily renders by hand until every lesson has its video. Done in renderer #98/#100/#101; daily run 51333447520 published all 68 new lessons (87/87 with video) | Content | Claude |
 | CB17-07 | done | Every video names no course (P10-41/42): reused lessons' jobs `course_title: ""`; opening and end stills of reused lessons checked. Done in renderer #101 | Quality | Claude |
 | CB17-08 | done | Mock-test pack AIP-C01: two 75-question practice exams by domain weight, written in the session, independent accuracy review, certification created or filled, course linked, `import_mock_tests`. Done in wm-content #38, wm-lms #289 | Content | Claude |
-| CB17-09 | in_progress | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb17-aws-aip-c01.md`; CHANGELOG | Quality | Claude |
-| CB17-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video | Publishing | Claude |
+| CB17-09 | done | Live checks desktop 1440 + iPhone 13 (course page, a lesson, a lab, mock pack; no horizontal scroll, no console errors); report `testing/cb17-aws-aip-c01.md`; CHANGELOG. Done in wm-lms PR (this one) | Quality | Claude |
+| CB17-10 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`), authorised by the owner once every lesson has its video. Published 23 Dec at ₹149 (runs 51343900977 dry, 51345020867 applied) | Publishing | Claude |
 
 ## Course build: LLMOps: Running AI in Production (owner, 23 Dec)
 

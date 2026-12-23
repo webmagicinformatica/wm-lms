@@ -130,7 +130,28 @@ checked every fact against docs.aws.amazon.com. Every finding was fixed and re-s
 ## Videos
 
 - **Claims:** `claim_video_lessons aws-generative-ai-developer-professional-exam-prep` claimed 68 lessons.
-- **Rendering:** in progress; this section is completed when every lesson has its video.
+- **Rendering:** the queue was idle after another session's run (51305812887) finished. I then dispatched one
+  daily run by hand (51333447520, limit 100, 23 Dec 12:34 UTC). It published all 68 new lessons by 13:26 UTC.
+- **Reused lessons:** all 19 were already published after the re-render cutoff, with `course_title: ""`.
+- **Jobs changed in renderer #100** (`.08`, `aws-ai.12`, `.16`): rendered after that PR merged, so no re-render
+  was needed.
+- **Result:** `state/published.json` has all 87 lessons. The live catalogue shows a duration on 87 of 87
+  lessons, about 6.9 hours of video in all.
+
+## Published
+
+- **Dry run** (run 51343900977): `set_course_price_and_publish aws-generative-ai-developer-professional-exam-prep 149 publish`
+  reported price 0.00 -> 149 INR and Coming soon -> Published.
+- **Applied** (run 51345020867, with `--apply`): saved, and one launch announcement was sent.
+- **Live check after publishing** (logged out, about 2 minutes later):
+  - The course page returns 200 on desktop 1440 and iPhone 13.
+  - No horizontal scroll (scroll width 1440/1440 and 390/390) and 0 console errors.
+  - The page shows ₹149, no Coming soon, "87 video lessons (6 hr 53 min)", 15 labs, 16 quizzes (160 questions)
+    and the "Practice for AIP-C01" card.
+- **URL:** https://webmagicinformatica.com/courses/aws-generative-ai-developer-professional-exam-prep
+
+![Published course, desktop](screenshots/cb17-published-desktop.png)
+![Published course, iPhone 13](screenshots/cb17-published-iphone13.png)
 
 ## Open notes
 
