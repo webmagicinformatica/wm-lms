@@ -8,11 +8,13 @@ the repo, with the engine files, the WebMagic brand shim and the lesson, then ap
   python3 ops/yt-migration/prep.py <source-checkout> <lesson> <work-root> [--spec specs/<course>/<lesson>.json]
   python3 ops/yt-migration/prep.py <source-checkout> <lesson> <work-root> --words   # print every line's words with indexes
 
+Every lesson is narrated with Kokoro am_fenrir, the renderer's own voice and settings (owner, 23 Dec: never the
+owner's voice). Lessons recorded in the owner's voice are narrated again in full and their recordings are never
+copied out of the source checkout; Kokoro lessons keep their clips except rewritten or missing lines.
+
 Edit spec (JSON, every key optional):
   "drop":    ["u3", ...]                 narration lines removed (no audio, no caption, no time)
-  "cut":     {"w1": [[2, 9]]}            word ranges [from, to) removed from a line's recorded audio
-  "text":    {"w1": "First, welcome."}  the caption text after a cut
-  "revoice": {"p5": "New words"}        Kokoro lessons only: lines narrated again with the lesson's own Kokoro voice
+  "text":    {"w1": "First, welcome."}  lines rewritten (narrated again)
   "hide":    ["#uc2", "#wl0"]            on-screen elements hidden
   "replace": [["old html", "new html"]]  exact replacements in the lesson's HTML (each must match)
   "css":     "extra CSS"
@@ -31,6 +33,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = ["lib.js", "iso.js", "timeline.js", "render.js", "mix.js", "synth.py"]
 
 
+VOICE = "kokoro:am_fenrir"  # the renderer's voice (wm-course-renderer src/voice.py, speed 1.0), owner, 23 Dec
+RENDERER_VOICE = os.environ.get("RENDERER_VOICE", "/home/user/webmagicinformatica/wm-course-renderer/src/voice.py")
+TTS_PY = os.environ.get("TTS_PY", "/home/user/venv-tts/bin/python")
+KOKORO_SKIP = {"imagine"}  # respellings tuned for the cloned voice that Kokoro already says correctly
+
+
+def spoken(text):
+    """The source's pronunciation list (pronounce.json), as its own Kokoro lessons use it."""
+    import re
+    lex = {k: v for k, v in json.load(open(os.path.join(HERE, "pronounce.json"))).items()
+           if not k.startswith("_") and k not in KOKORO_SKIP}
+    for k, v in lex.items():
+        text = re.sub(rf"\b{re.escape(k)}\b", lambda m: v[0].upper() + v[1:] if m.group(0)[0].isupper() else v, text, flags=re.I)
+    return text
+
+
+def voice_lines(lines, work, audio_dir, clips):
+    """Narrates lines with the renderer's own Kokoro script (word times from Kokoro), into the lesson's audio."""
+    import subprocess
+    os.makedirs(work, exist_ok=True)
+    req = os.path.join(work, "request.json")
+    json.dump({"voice": VOICE.split(":", 1)[1], "dir": work, "lines": lines}, open(req, "w"))
+    subprocess.run([TTS_PY, "-I", RENDERER_VOICE, req], check=True)
+    out = json.load(open(os.path.join(work, "clips.json")))
+    for l in lines:
+        shutil.copy(os.path.join(work, f"{l['id']}.wav"), os.path.join(audio_dir, f"{l['id']}.wav"))
+        clips[l["id"]] = out[l["id"]]
+
+
 def read_wav(path):
     with wave.open(path) as w:
         p = w.getparams()
@@ -44,39 +75,6 @@ def write_wav(path, p, data):
         w.setsampwidth(p.sampwidth)
         w.setframerate(p.framerate)
         w.writeframes(data.astype(np.int16).tobytes())
-
-
-def cut_audio(path, words, ranges, dur):
-    """Removes word ranges [a, b) from a clip, with 25 ms fades at each join. Returns the new words and length."""
-    p, data = read_wav(path)
-    sr = p.framerate
-    starts = [w[1] for w in words]
-    iv = []  # removed time intervals
-    for a, b in sorted(ranges):
-        t0 = max(0.0, starts[a] - 0.04)
-        t1 = max(t0, starts[b] - 0.04) if b < len(words) else dur
-        iv.append((t0, t1))
-    segs, pos = [], 0.0
-    for t0, t1 in iv:
-        segs.append((pos, t0))
-        pos = t1
-    segs.append((pos, dur))
-    fade = int(0.025 * sr)
-    ramp = np.linspace(0, 1, fade)[:, None]
-    out = []
-    for s0, s1 in segs:
-        chunk = data[int(s0 * sr): int(s1 * sr)].astype(np.float32)
-        if len(chunk) > 2 * fade:
-            if s0 > 0:
-                chunk[:fade] *= ramp
-            if s1 < dur:
-                chunk[-fade:] *= ramp[::-1]
-        out.append(chunk)
-    write_wav(path, p, np.concatenate(out))
-    removed = {i for a, b in ranges for i in range(a, b)}
-    new_words = [[wd, round(st - sum(max(0.0, min(t1, st) - t0) for t0, t1 in iv), 3)]
-                 for i, (wd, st) in enumerate(words) if i not in removed]
-    return new_words, round(sum(s1 - s0 for s0, s1 in segs), 3)
 
 
 def silent(path, like):
@@ -141,37 +139,48 @@ def main():
     dst = os.path.join(a.root, a.lesson)
     if os.path.exists(dst):
         shutil.rmtree(dst)
-    shutil.copytree(src_dir, dst, ignore=shutil.ignore_patterns("out", "frames", "qa", "*.jpg", "*.log"))
     spec = json.load(open(a.spec)) if a.spec else {}
+    src_script = json.load(open(os.path.join(src_dir, "script.json")))
+    kokoro_src = str(src_script.get("voice", "")).startswith("kokoro:")
+    # The owner's own recorded voice never leaves the source checkout (owner, 23 Dec: Kokoro fenrir only).
+    skip = ["out", "frames", "qa", "*.jpg", "*.log"] + ([] if kokoro_src else ["audio"])
+    shutil.copytree(src_dir, dst, ignore=shutil.ignore_patterns(*skip))
+    os.makedirs(os.path.join(dst, "audio"), exist_ok=True)
 
     script = json.load(open(os.path.join(dst, "script.json")))
     clips_f = os.path.join(dst, "audio", "clips.json")
-    clips = json.load(open(clips_f))
+    clips = json.load(open(clips_f)) if os.path.exists(clips_f) else {}
     ids = {l["id"] for l in script["lines"]}
-    for lid in list(spec.get("drop", [])) + list(spec.get("cut", {})) + list(spec.get("revoice", {})):
+    for lid in list(spec.get("drop", [])) + list(spec.get("text", {})):
         if lid not in ids:
             sys.exit(f"{a.lesson}: no line {lid!r}")
-    if spec.get("revoice") and not str(script.get("voice", "")).startswith("kokoro:"):
-        sys.exit(f"{a.lesson}: revoice is only for Kokoro lessons (this one is the owner's own voice)")
+    todo = []
     for l in script["lines"]:
         lid = l["id"]
         if lid in spec.get("drop", []):
             l["drop"] = True
             l["cap"] = ""
-            silent(os.path.join(dst, "audio", f"{lid}.wav"), os.path.join(dst, "audio", f"{script['lines'][0]['id']}.wav"))
             clips[lid] = {"dur": 0.0, "words": []}
-        elif lid in spec.get("cut", {}):
-            c = clips[lid]
-            c["words"], c["dur"] = cut_audio(os.path.join(dst, "audio", f"{lid}.wav"), c["words"], spec["cut"][lid], c["dur"])
-            if lid not in spec.get("text", {}):
-                sys.exit(f"{a.lesson}: give the caption text for cut line {lid}")
-        if lid in spec.get("text", {}):
+            continue
+        changed = lid in spec.get("text", {})
+        if changed:
             l["text"] = spec["text"][lid]
             l.pop("cap", None)
+            l.pop("say", None)
+        wav = os.path.join(dst, "audio", f"{lid}.wav")
+        if not kokoro_src:
+            l.pop("say", None)  # respellings tuned for the cloned voice
+        if changed or not kokoro_src or lid not in clips or not os.path.exists(wav):
+            todo.append({"id": lid, "spoken": spoken(l.get("say") or l["text"])})
+    script["voice"] = VOICE
+    script["brand"] = "webmagic"
+    if todo:
+        voice_lines(todo, os.path.join(a.root, ".voice", a.lesson), os.path.join(dst, "audio"), clips)
+    first = os.path.join(dst, "audio", f"{next(l['id'] for l in script['lines'] if not l.get('drop'))}.wav")
+    for lid in spec.get("drop", []):
+        silent(os.path.join(dst, "audio", f"{lid}.wav"), first)
     json.dump(script, open(os.path.join(dst, "script.json"), "w"), indent=1)
     json.dump(clips, open(clips_f, "w"), indent=1)
-    if spec.get("revoice"):
-        json.dump(spec["revoice"], open(os.path.join(dst, "revoice.json"), "w"), indent=1)
 
     head = open(os.path.join(dst, "_head.html")).read()
     body = open(os.path.join(dst, "_body.html")).read()
@@ -180,12 +189,12 @@ def main():
         if n != 1:
             sys.exit(f"{a.lesson}: replace text found {n} times: {old[:60]!r}")
         head, body = head.replace(old, new), body.replace(old, new)
-    css = "".join(f"{sel}{{visibility:hidden !important}}" for sel in spec.get("hide", [])) + spec.get("css", "")
+    css = "".join(f"{sel}{{display:none !important}}" for sel in spec.get("hide", [])) + spec.get("css", "")
     if css:
         head = head.replace("</head>", f"<style>{css}</style>\n</head>", 1) if "</head>" in head else head + f"<style>{css}</style>\n"
     open(os.path.join(dst, "index.html"), "w").write(head + body)
-    print(f"{a.lesson}: ready in {dst} (dropped {len(spec.get('drop', []))}, cut {len(spec.get('cut', {}))}, "
-          f"revoice {len(spec.get('revoice', {}))}, hidden {len(spec.get('hide', []))}, replaced {len(spec.get('replace', []))})")
+    print(f"{a.lesson}: ready in {dst} (Kokoro lines {len(todo)}, dropped {len(spec.get('drop', []))}, "
+          f"rewritten {len(spec.get('text', {}))}, hidden {len(spec.get('hide', []))}, replaced {len(spec.get('replace', []))})")
 
 
 if __name__ == "__main__":
