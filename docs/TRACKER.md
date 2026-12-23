@@ -383,10 +383,10 @@ own session (brief `docs/briefs/cb24.md`; plan BLUEPRINT v62). Written in the se
 | CB24-05 | done | Write lessons (`lesson.md`, `video.json`), quizzes and lab guides in the session (one subagent at a time), saved through `tools/ingest_answers.py`: 28 new lessons, 15 quizzes, 12 labs (wm-content #58) | Content | Claude |
 | CB24-06 | done | Validate, `check`, two independent reviews (split by sections); fix every finding: validate 0 errors, check 0 problems, 108 tests OK; 3 must-fix and 29 should-fix findings fixed (wm-content #58) | Quality | Claude |
 | CB24-07 | done | Import (dry run on the PR, then merge): course stays Coming soon. wm-content #58: 28 new and 68 shared lessons, 15 quizzes (150 q), 12 labs, 15 sections | Content | Claude |
-| CB24-08 | todo | Renderer sync (English only, `course_title: ""`), renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42) | Content | Claude |
-| CB24-09 | in_progress | New mock pack `aws-solutions-architect-professional` (2 × 75 by domain weight), independent accuracy review (14 findings fixed, incl. Snowball Edge → Data Transfer Terminal), `import_mock_tests`, course linked | Content | Claude |
-| CB24-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb24-aws-sap.md`; CHANGELOG | Quality | Claude |
-| CB24-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB24-08 | done | Renderer sync (English only, `course_title: ""`), renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand until every lesson has its video; reused lessons' jobs and stills checked (P10-41/42): renderer #106 (28 jobs) and the 7 `aws-devops` jobs via CB25 (#112); 3 shared Associate lessons made neutral and re-rendered (wm-content #64, renderer #108); all 103 lessons have video; stills of the 75 reused lessons checked | Content | Claude |
+| CB24-09 | done | New mock pack `aws-solutions-architect-professional` (2 × 75 by domain weight), independent accuracy review (14 findings fixed, incl. Snowball Edge → Data Transfer Terminal), `import_mock_tests`, course linked: 14 findings fixed (wm-content #58); wm-lms #339; `import_mock_tests` run 51394443514; course linked | Content | Claude |
+| CB24-10 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb24-aws-sap.md`; CHANGELOG: report `testing/cb24-aws-sap.md`, CHANGELOG (this PR) | Quality | Claude |
+| CB24-11 | done | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`): run 51433905834, ₹149, published 23 Dec | Publishing | Claude |
 
 ## Course build: Azure Administrator (AZ-104) Exam Prep (owner, 23 Dec)
 
