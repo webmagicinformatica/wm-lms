@@ -2,6 +2,26 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
+
+- New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),
+  following the four sections of Google's exam guide. No coding is needed.
+  - It covers gen AI fundamentals, data and the ML lifecycle, and Google's models (Gemini, Gemma, Imagen and Veo).
+  - It covers the 2026 product line-up: the Gemini app and Gems, Gemini Notebook, Gemini in Workspace, Gemini
+    Enterprise, Agent Search, customer engagement, and Gemini Enterprise Agent Platform with Agent Studio.
+  - It covers ways to improve model output (prompting, grounding, RAG, tuning) and business strategy, Secure AI
+    (SAIF) and Responsible AI.
+  - It has 10 guided hands-on labs (browser, document and one console lab with clean-up) and 14 quizzes
+    (140 questions).
+  - 17 lessons are shared with other AI and exam courses. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **Generative AI Leader Practice Exam 1** and **Practice Exam 2**: 50 questions in 90 minutes each,
+  weighted by domain like the real exam. They are linked from the course page ("Practice for Generative AI Leader"),
+  and the certification page lists the exam's duration, question count, fee and delivery (#318).
+- Fix: course durations just under a whole hour read like "4 hr 60 min". They now read "5 hr". Section badges and
+  clock times ("0:60") had the same rounding flaw and are fixed too.
+- Testing report: `docs/testing/cb20-gcp-genai-leader.md`.
+
 ## 23 Dec 2026 (LLMOps: Running AI in Production, CB14, wm-content #35)
 
 - **LLMOps: Running AI in Production** is rebuilt from an empty Coming-soon shell: 10 sections and 46 video lessons

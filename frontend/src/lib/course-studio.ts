@@ -294,8 +294,9 @@ export function formatDate(iso: string, withTime = false): string {
 
 export function formatSeconds(s: number | null | undefined): string | null {
   if (!s) return null;
-  const m = Math.floor(s / 60);
-  const sec = Math.round(s % 60);
+  const total = Math.round(s); // round first so 119.6 s reads "2:00", not "1:60"
+  const m = Math.floor(total / 60);
+  const sec = total % 60;
   return `${m}:${String(sec).padStart(2, "0")}`;
 }
 
