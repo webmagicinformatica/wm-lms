@@ -111,7 +111,8 @@ was checked in the bundle and by the reviewers, not live.
 | Live catalog | `coming_soon` false, price 129.00 |
 | Course page, desktop 1440 | 200, scroll width 1440 = viewport, 0 console errors, shows ₹129 and Buy |
 | Course page, iPhone 13 | 200, scroll width 390 = viewport, 0 console errors |
-| Lesson and lab pages (logged out) | redirect to /login as expected; 0 console errors, no horizontal scroll on either device |
+| Later lesson and lab (logged out) | redirect to /login as expected; 0 console errors, no horizontal scroll on either device |
+| Free previews (FP), logged out | lesson 1 and lab 01-1 have `is_preview` true and open without login on desktop 1440 and iPhone 13: 200, no horizontal scroll, 0 console errors, the lesson video player loads |
 
 Live at https://webmagicinformatica.com/courses/working-with-customers-fde-playbook.
 
