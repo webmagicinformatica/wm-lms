@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 64** · 23 Dec 2026
+**Version 67** · 23 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,92 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Agentic DevOps Engineer Expert (AZ-401) Exam Prep (`designing-and-implementing-microsoft-devops-solutions`, was AZ-400) · improved before building (v66)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): build CB28 end to end, written in this session (no API
+key), render by hand and publish once every lesson has its video. Tracker: "Course build: Agentic DevOps Engineer
+Expert (AZ-401) Exam Prep" (CB28-xx). Brief `docs/briefs/cb28.md`. Models: CB21 (v57), CB18 (AI-901).
+
+- **What is live** (`course_learner_records`, run 51351718934): Coming soon, ₹8,000, 12 sections, 109 old AZ-400
+  lessons (no videos, none shared), 9 quizzes, 0 labs; **106 enrolments** (105 manual, 1 free); orders: one ₹0 FREE
+  and one cancelled Razorpay order (no money taken); no lesson progress, bookmarks, notes, ratings, posts, quiz attempts
+  or lab progress. Under "Same rule for all" the old lessons are replaced on the safe import path (Blob backup, dry
+  run, then apply) and all 106 keep access at no charge; the enrolment count is checked afterwards.
+- **Exam research (23 Dec) changed the target:** Microsoft retires **AZ-400 and DevOps Engineer Expert on 1 Feb
+  2027**. The successor is **AZ-401 "Designing and Implementing Microsoft Agentic DevOps Solutions"** (Microsoft
+  Certified: Agentic DevOps Engineer Expert), still **beta** on 23 Dec (English only, beta results after go-live, no
+  Practice Assessment, general availability planned for December). **Decision (owner, 23 Dec, via the parent):
+  "Switch to AZ-401"** on the same slug (enrolments and search stay), retitled "Agentic DevOps Engineer Expert
+  (AZ-401) Exam Prep", one short lesson on the AZ-400 retirement, an AZ-401 mock pack, and the beta status said
+  plainly on the course page. AZ-401 domains: processes and communications 15–20%, source control 10–15%, build
+  and release pipelines 35–40%, security and compliance 15–20%, instrumentation 15–20%; pass 700. New against
+  AZ-400: GitHub Copilot across the lifecycle, the Azure DevOps and GitHub MCP servers, instructions, custom agents
+  and skills, GitHub Agentic Workflows, Azure SRE Agent, the Azure Copilot Observability Agent, Copilot agent logs,
+  Git worktrees and hooks, Azure DevOps → GitHub migration. Current facts taught (research notes with sources):
+  Copilot coding agent is now **Copilot cloud agent**; premium requests became **AI Credits**; Agentic Workflows GA
+  (Oct 2026); Azure SRE Agent GA (Mar 2026, billed in Azure Agent Units); the remote Azure DevOps MCP server GA (Aug
+  2026, needs a Microsoft Entra-backed organization); the Observability Agent core GA with Azure Monitor issues in
+  preview (billed in Azure Agent Credits); GitHub Enterprise Importer takes classic PATs only.
+- **Improved:**
+  - **16 sections following the five domains:** start here; flow of work and metrics; docs and agentic development
+    (wikis, instructions, MCP); branching and rules for Copilot; repositories (traceability, hooks, recovery,
+    migration); Azure Pipelines YAML; GitHub Actions, runners and AI-written pipelines (Agentic Workflows); packages
+    and testing; deployments; IaC, configuration and pipeline maintenance; identity; secrets; scanning; monitoring;
+    operating with AI agents; final review.
+  - **100 lessons (₹149 band):** 30 **new shared lessons `az-devops.01–.30`** (Azure DevOps services, Boards,
+    Repos, Pipelines, agents, Artifacts, tests, GHAzDO, Defender DevOps security, and general Azure lessons for
+    managed identities, Key Vault, App Configuration flags, Application Insights and configuration management),
+    registered in wm-content `generator/inputs/azure-shared.md` with CB26/CB27/CB30; 31 course-only lessons (the
+    AZ-401-specific and agentic topics); 33 reused library lessons (GitHub Actions, GHAS, Copilot, Git, CI/CD,
+    DevSecOps, exam skills) and **6 sibling Azure lessons** (CB30 `az-core.30/.33`, CB26 `az-admin.18/.27/.29/.43`)
+    instead of duplicates, added when they reach main (until then 94).
+  - **15 labs** on one practice app (`az401-app` on GitHub, project `az401-lab` in a free Azure DevOps organization,
+    resource group `rg-az401-labs`), each with a cost note and clean-up; Azure SRE Agent is taught but not deployed in
+    a lab because it bills per agent-hour until deleted. New organizations must request the free hosted-parallelism
+    grant; labs fall back to one free self-hosted agent.
+  - **Mock pack `azure-devops-engineer-az-401` (new):** two practice exams by AZ-401 domain weight, written in the
+    session, independent accuracy review, `import_mock_tests`, course linked. No AZ-400 or AZ-401 pack existed.
+  - Written in the session in the generator's formats (dry-run prompts answered here and by one subagent at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections. **English only**; renders
+    dispatched by hand under the queue rule; **₹149** once every lesson has its video.
+### Course build: Azure Administrator (AZ-104) Exam Prep (`microsoft-certified-azure-administrator-associate`) · improved before building (v65)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): build CB26 end to end, written in this session (no API
+key), refresh the existing AZ-104 mock pack, render by hand and publish once every lesson has its video. Tracker:
+"Course build: Azure Administrator (AZ-104) Exam Prep" (CB26-xx). Brief `docs/briefs/cb26.md`. Models: CB21 (v57),
+CB18 (AI-901).
+
+- **What is live** (`course_learner_records`, run 51351724674): Coming soon, ₹8,000, 7 sections, 55 old lessons (no
+  videos, none shared), 10 quizzes, 5 labs; **389 enrolments** (388 manual, 1 free); **1 order, ₹0 (FREE)**; no lesson
+  progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. **Decision (owner, 23 Dec, "Same rule for
+  all"):** no money taken and no real progress, so the old lessons are replaced on the safe import path (Blob backup
+  first, dry run, then apply); all 389 keep access at no charge; the enrolment count is checked afterwards.
+- **Exam research (23 Dec):** AZ-104 is current. Study guide "skills measured as of April 17, 2026" (page updated 30 Nov
+  2026): five skill areas, identities and governance 20–25%, storage 15–20%, compute 20–25%, virtual networking 15–20%,
+  monitor and maintain 10–15%; minor wording changes only. 100 minutes, pass 700, renew yearly for free. Platform
+  changes taught as current: subnets in new VNets are private by default (API versions after 31 Mar 2026), Basic
+  public IP and Basic Load Balancer retired (30 Sep 2025), Azure Disk Encryption retires 15 Sep 2028 (use encryption at
+  host), NSG flow logs replaced by VNet flow logs, Azure Monitor Agent only. Transcribed to wm-content
+  `generator/inputs/exam-guides/<slug>.md`.
+- **Improved:**
+  - **18 sections following the five skill areas**: start here; Entra users, groups, licences and SSPR; RBAC;
+    subscriptions, management groups and costs; Policy, locks and tags; storage accounts; storage access; Blob and
+    Files; ARM and Bicep; VMs; containers; App Service; VNets; secure access; DNS and Load Balancer; Azure Monitor and
+    Network Watcher; Backup and Site Recovery; exam review.
+  - **71 lessons (₹149 band):** 49 **new shared administrator-depth lessons `az-admin.01–.49`** (course-neutral,
+    registered in wm-content `generator/inputs/azure-shared.md`, wm-content #52, for AZ-305, AZ-400 and later Azure
+    courses), 3 course-only (exam intro and two scenario reviews), 5 reused `core-exam` lessons and **14 of CB30's
+    `az-core` overviews** (regions, zones, hierarchy, CLI, RBAC, costs, Advisor, Policy, locks, tags, storage accounts
+    and redundancy) instead of duplicates; the import waits for CB30's lessons on main.
+  - **16 labs that cost cents** in the learner's own subscription (East US, portal and Cloud Shell, resource group
+    `rg-az104-labs`), each with a cost note and clean-up. No Ultra Disks, ExpressRoute, VPN gateways, Azure Firewall,
+    Application Gateway or Premium Bastion.
+  - **Mock pack `azure-administrator-az-104` refreshed in place** (2 × 50 questions by skill-area weight): checked against
+    the April 2026 outline and current names, gaps filled (encryption at host, Container Apps scaling, Backup vault,
+    private subnets), independent accuracy review, `import_mock_tests`, course linked.
+  - Written in the session in the generator's formats (dry-run prompts answered here and by one subagent at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections. **English only**; renders
+    dispatched by hand; **₹149** once every lesson has its video.
 ### Course build: Azure Solutions Architect Expert (AZ-305) Exam Prep (`microsoft-azure-architect-design`) · improved before building (v64)
 
 Owner (23 Dec, wave 6: "Add more course like start work"): build CB27 end to end, written in this session (no API
@@ -898,6 +984,49 @@ Expert (AZ-305) Exam Prep" (CB27-xx). Brief `docs/briefs/cb27.md`. Models: CB19 
     (14/11/9/16), 100 minutes, independent accuracy review, `import_mock_tests`, course linked.
   - **English only**; renders dispatched by hand under the queue rule; **₹149** (large band) once every lesson has
     its video.
+
+### Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep (`aws-certified-cloud-practitioner`) · improved before building (v67)
+
+Owner (23 Dec, wave 6: "Add more course like start work"): rebuild the existing Coming-soon CLF-C02 course end to
+end, refresh the existing CLF-C02 mock pack in place, retire the short duplicate `aws-cloud-practitioner-clf-c02-prep`,
+render by hand and publish once every lesson has its video; written in this session, no API key (decision of 22 Dec).
+Tracker: "Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep" (CB29-xx). Brief `docs/briefs/cb29.md`.
+Models: CB21 (v57) and CB23 (v55).
+
+- **What is live:** Coming soon at ₹499.98, 17 sections, 130 old lessons (no videos, none shared), 9 quizzes, 46 labs;
+  69 active enrolments (67 manual, 2 free); orders: 1 created and never paid, 2 paid at ₹0 (free); no lesson progress,
+  bookmarks, notes, ratings, posts, quiz attempts or lab progress (`course_learner_records`, run 51351637622). No money
+  taken and no progress, so the owner's rule ("Same rule for all") applies directly: replace, everyone keeps access.
+  The short prep course: Coming soon, ₹0, 18 lessons, 4 quizzes, no enrolments, orders or records.
+- **Exam research (23 Dec):** the CLF-C02 guide version 1.3 (29 Oct 2026; versions 1.0-1.3 since 24 Jun 2026) and the
+  certification page, transcribed into wm-content `generator/inputs/exam-guides/<slug>.md`: still **CLF-C02**; 65
+  questions (50 scored), 90 minutes, pass 700, US$100; Cloud Concepts 24%, Security and Compliance 30%, Cloud
+  Technology and Services 34%, Billing, Pricing, and Support 12%. Current state taught: AWS Support plans are now
+  Basic, **Business Support+**, Enterprise and **Unified Operations** (Developer, Business and Enterprise On-Ramp end
+  1 Jan 2027); the Free Tier credits model (since 15 Jul 2025); **Amazon Quick**; Amazon Q Business closed to new
+  customers (31 Jul 2026) and Q Developer IDE plugins end 30 Apr 2027 (Kiro).
+- **Improved:**
+  - **One section per task group of the guide** (16 sections), every lesson tagged with its domain, every task
+    statement taught: start here; cloud concepts and Well-Architected; adoption, migration and economics; shared
+    responsibility, compliance and governance; IAM; security services and help; deploying and operating across AZs and
+    Regions; compute; databases; networking; storage; analytics and AI/ML; other services (integration, business apps,
+    end-user computing, developer tools, IoT, governance); pricing and billing; support, resources and Partners; final
+    review.
+  - **79 lessons, mostly reused:** 47 already written (AWS shared modules, `core-exam.*`, and six Solutions Architect -
+    Associate lessons placed so each one's spoken "next" topic follows it), **28 new shared foundational lessons**
+    (`aws-core.03-.14`, `aws-security.07-.11`, `aws-iam.07`, `aws-compute.06`, `aws-db.05`, `aws-storage.07`, new module
+    `aws-apps.01-.02`, `aws-ops.18-.19`, `aws-cost.02-.04`) registered in wm-content `aws-associate-shared.md` (#51), and
+    4 course-only lessons (the exam, the service-matching drill, two final reviews). Large course: **₹149**.
+  - **13 labs that cost nothing or cents**, console-first, each with a cost note and clean-up: a safe account, a
+    Well-Architected Tool review, Artifact/CloudTrail/credential report, least-privilege IAM, GuardDuty sample findings
+    and Trusted Advisor, a CloudFormation stack, an EC2 web server, a Lambda function, a DynamoDB table, S3 versioning
+    and lifecycle, AI services in the console, SNS to SQS, and Pricing Calculator with Cost Explorer.
+  - **Mock pack refreshed in place** (`aws-certified-cloud-practitioner`, no duplicate): two 65-question practice exams
+    by domain weight (16/19/22/8), written in-session against guide 1.3, independently reviewed, re-imported with
+    `import_mock_tests`, linked to this course.
+  - **The short course is retired** (owner: "Rebuild main one, retire short one"): hidden from the catalog (archived),
+    its URL redirected permanently to this course, its certification and mock links moved here; it has no learners, so
+    nobody needs enrolling.
 
 ### Course build: Azure Fundamentals (AZ-900) Exam Prep (`microsoft-azure-fundamentals`) · improved before building (v63)
 
@@ -1192,9 +1321,9 @@ CB3 (AIF-C01, a foundational AI exam, v32) and CB18 (in-session writing, v52).
     Gemini Notebook and Google AI Studio with a personal Google account, one look-around lab in a Google Cloud trial
     project (budget alert, Model Garden, Agent Studio, clean-up), and three document labs that build one gen AI
     business case (data readiness, business case, responsible AI and security risk register).
-  - **14 sections, 57 lessons:** 17 reused (core-exam, core-ai, core-ai-risk.01/.02, gcp-ai.01/.02 from CB2), 5 new
+  - **14 sections, 59 lessons** (built; the plan said 57): 17 reused (core-exam, core-ai, core-ai-risk.01/.02, gcp-ai.01/.02 from CB2), 5 new
     shared Google lessons `gcp-ai.06–.10` (Google's foundation models, Agent Platform, pre-built AI APIs, SAIF,
-    AI-optimised infrastructure) written course-neutral for later Google courses, 35 course-only lessons. 10 labs,
+    AI-optimised infrastructure) written course-neutral for later Google courses, 37 course-only lessons. 10 labs,
     14 quizzes.
   - **Mock tests:** a new pack (2 × 50, 15/17/10/8 by the domain weights) on the existing certification slug
     `google-cloud-certified-generative-ai-leader` (fills its empty exam facts), course linked; written in-session,
@@ -2082,6 +2211,8 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
 | 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
 | 23 Dec | **DVA-C03 course replaced, enrolled learners keep access (owner, CB23, v60):** the old 27-lesson `aws-certified-developer-associate` (Coming soon; 179 active enrolments: 178 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 71-lesson DVA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 179 learners get the new version at no charge; the enrolment count is checked again afterwards. |
 | 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
+| 23 Dec | **AZ-400 course retargeted to AZ-401, enrolled learners keep access (owner, CB28, v66):** Microsoft retires AZ-400 on 1 Feb 2027; the owner chose "Switch to AZ-401" (option A of three: retarget, build AZ-400 anyway, or both). Same slug `designing-and-implementing-microsoft-devops-solutions`, retitled "Agentic DevOps Engineer Expert (AZ-401) Exam Prep", beta status said on the page, one lesson on the AZ-400 retirement, an AZ-401 mock pack. The old 109-lesson course (106 enrolments, no money taken, no progress) is replaced through the safe import; all 106 keep access at no charge. |
+| 23 Dec | **CLF-C02 course replaced, enrolled learners keep access (owner rule "Same rule for all", CB29, v67):** the old 130-lesson `aws-certified-cloud-practitioner` (Coming soon; 69 active enrolments: 67 manual, 2 free; no money taken: 1 unpaid order, 2 ₹0 free orders; no progress) is replaced by the new 79-lesson CLF-C02 course through the safe import (`replace`, backup first); no enrolment is removed, so all 69 keep access at no charge, checked again afterwards. The short `aws-cloud-practitioner-clf-c02-prep` (no learners) is archived and redirected here. |
 | 23 Dec | **SAP-C03 course built new, no learners to move (owner rule "Same rule for all", CB24, v62):** `aws-solutions-architect-professional-exam-prep` had no lessons, enrolments or orders, so the new SAP-C03 course imports without a replace; the exam taught is SAP-C03 (SAP-C02 retired 16 Nov 2026). |
 
 ## 4. How we work
