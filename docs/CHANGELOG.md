@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Google Cloud Agentic Architect labs on a current Gemini model, REV-FDE-04, wm-content #43)
+
+- The **Google Cloud Professional Agentic Architect Exam Prep** labs and code examples now use **`gemini-3.8-flash`**
+  (Google retired `gemini-2.5-flash` on 20 Oct 2026). Current Gemini models are offered at `global`, so the labs send
+  model calls there and keep BigQuery, Cloud Run, Model Armor and evaluations in `us-central1`.
+- "Agent Platform Studio" is now **Agent Studio**; the Agents CLI lesson and quiz use the real `-i` and `-y` flags; the
+  Model Armor lesson and lab gained small corrections. Lesson videos are unchanged for now (REV-FDE-06).
+
 ## 23 Dec 2026 (Generative AI on AWS: Amazon Bedrock in Practice, CB16, wm-content #32, #314)
 
 - New course **Generative AI on AWS: Amazon Bedrock in Practice**, published at ₹129. It replaces the Coming-soon shell

@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 218 | 7 | 9 | 26 |
+| 219 | 6 | 10 | 26 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -251,7 +251,8 @@ Owner: "review the FDE learning path" (`/learning-paths/forward-deployed-enginee
 | REV-FDE-01 | done (#257) | Review of the path: role fit vs 25 real FDE job ads, each course (status, counts, videos, sample quality, video course names, price), the path page (desktop + iPhone 13, links, SEO), 12 ranked recommendations and decisions D1–D6. Report `reviews/2026-12-22-fde-learning-path.md` | Review | Claude |
 | REV-FDE-02 | done (#257) | Path page fixes (every path): "N learners in these courses" instead of "students enrolled" (the count is learners of the path's courses), phone price tile "course N" instead of "price", sign-in `next` straight to `/learning-paths/<slug>` | Frontend | Claude |
 | REV-FDE-03 | done | Owner decisions (23 Dec, in chat): **yes** to filling the path page (outcomes, audience, prerequisites, FAQs), changing the course order, fixing the GCP course's lab guides before they are recorded, and removing "free" from paid courses (already done by FP-02, #290/#293). /pricing was already fixed by SR-01 (#260). **The Playbook course (D1): the owner does not see how it helps the path** ("not sure by doing this playbook thing how will it help"); CB15 had already started writing it from the 23 Dec brief, and CB15 published it at ₹129 the same day (wm-content #34); it stays in the path as the last step. D3 and D6 not answered | Decision | You |
-| REV-FDE-04 | in_progress | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` (retired 20 Oct 2026) → `gemini-3.8-flash`, which is offered only at `global`/`us`/`eu`, so model calls move to `global` while Cloud Run, BigQuery and Model Armor stay in `us-central1`; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
+| REV-FDE-04 | done (wm-content #43) | GCP Agentic Architect content fixes from the review: retired `gemini-2.5-flash` (retired 20 Oct 2026) → `gemini-3.8-flash`, which is offered only at `global`/`us`/`eu`, so model calls move to `global` while Cloud Run, BigQuery and Model Armor stay in `us-central1`; "Agent Studio" name; Agents CLI modes (quiz 04 Q10); preview caveats (Agent Gateway screening, PAB for Agent Identity). wm-content PR, safe auto-update | Content | Claude |
+| REV-FDE-06 | todo | Videos still showing the old text after REV-FDE-04: lessons .12, .13, .14, .37 show `gemini-2.5-flash` in code scenes, .05 says "Agent Platform Studio", .15 and .39 use the old Agents CLI mode wording, .30 shows `us-central1` for model calls. Update their `video.json` to match the reading notes and re-render (with P10-43) | Content + renderer | Claude |
 | REV-FDE-05 | done (#312) | Path page filled and reordered: admin script `update_learning_path` (data file `scripts/data/learning_paths/forward-deployed-engineer.json`: outcomes, audience, prerequisites, 6 FAQs, course order with stage labels: Optional: new to AI → Build AI products → Deploy them anywhere (Docker, AWS, GCP Agentic Architect) → Work with customers (Playbook)); dry run then `--apply` through "Run a course setup script" | Content + backend | Claude |
 
 ## Video player: next lesson in full screen (owner, 22 Dec)
