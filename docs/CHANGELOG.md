@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (Real product logos in lesson videos, P10-45, renderer PR #86)
+
+- Lesson videos now show the **real logo** of the products they teach: on the lesson's title card, beside bullets
+  that name a product, on diagram boxes and on comparison headings. Every logo is an official file (AWS, Azure and
+  Google Cloud icon kits, CNCF project artwork, vendor marks), never drawn (owner, 22 Dec).
+- 430 products are covered, from Amazon S3, Cloud Run and Azure Key Vault to Kubernetes, Prometheus, Argo, Vault,
+  Terraform, GitHub Actions, Copilot, Docker, Linux distributions, n8n and Claude. Products without an official
+  file (OpenAI/ChatGPT, Entra ID, Kustomize and a few more) show no logo.
+- Existing lesson scripts need no edits: videos rendered from now on pick logos up automatically (about half of
+  today's lessons gain at least one).
+
 ## 22 Dec 2026 (Learning path page wording, REV-FDE-02, PR #257)
 
 - Learning path pages with several courses now say **"N learners in these courses"** instead of "N students
