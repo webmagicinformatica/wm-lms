@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 205 | 7 | 14 | 24 |
+| 207 | 8 | 14 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -205,6 +205,16 @@ Plan: BLUEPRINT v47.
 | MT-01 | done (#255) | Backend: `sold_separately` per pack (migration, prices to ₹199), sale rule in `order_pack`, `sales_open` on pack reads, admin read/update, 402 wording, importer default | Backend | Claude |
 | MT-02 | done (#255) | Pack page "Buy just this mock test · ₹199" under Get Premium; course/lesson card secondary link; admin price field + "Sell on its own" | Frontend | Claude |
 | MT-03 | done (#255) | Tests, screenshots, report `testing/mt-pack-purchase.md`, review, docs (mock-tests.md, guides, CHANGELOG) | Docs + QA | Claude |
+
+## Checkout: Razorpay ReadTimeout (server error alert, 23 Dec)
+
+`ReadTimeout` on `POST /api/orders` (buying a course), 7 times 14-23 Dec. Report `testing/razorpay-timeout.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| RZ-01 | done (#301) | Cause and fix: shorter timeouts, idle connections replaced, `create_order` retried on timeouts/connection errors only with a receipt lookup (no second order), off the event loop; 503 "Payment service is slow, please try again." shown by the course, Premium and mock-test checkout buttons | Full stack | Claude |
+| RZ-02 | in_progress | Read-only `payment_reconcile_check` admin script; run it on the live site and report counts (nobody's enrolment changed without the owner) | Ops | Claude |
+| RZ-03 | done (#301) | Unit tests (mocked timeouts), typecheck, lint, report, review, docs (HANDOFF, guides, admin-scripts, CHANGELOG) | QA + Docs | Claude |
 
 ## Free previews and "free" wording (owner, 23 Dec)
 

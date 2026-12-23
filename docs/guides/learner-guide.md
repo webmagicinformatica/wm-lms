@@ -43,6 +43,8 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 - Buy a course on its own, or get every course with Premium. Then work through its lessons, labs and quizzes;
   finishing a course earns a certificate.
+- **"Payment service is slow, please try again."** Our payment provider didn't answer in time. You haven't been
+  charged; wait a moment and press the button again.
 - **Try before you buy.** The first lesson and the first lab of every course are **free previews**, marked
   "Preview" on the course page: open them without an account or a purchase. The other lessons ask you to sign in
   and get the course.
