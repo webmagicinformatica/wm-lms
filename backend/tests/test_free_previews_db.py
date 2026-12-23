@@ -260,9 +260,11 @@ def test_remove_free_wording():
                      ("quizzes and free hands-on labs on Kubernetes.", "quizzes and hands-on labs on Kubernetes."),
                      ("Free, self-paced and no AWS experience needed", "Self-paced and no AWS experience needed")):
         assert rewrite(old, page=True) == new
+    assert rewrite("With a free certificate", page=True) == "With a certificate of completion"
     for kept in ("A free AWS account is optional, for trying the examples",
                  "guided labs in your own free Azure account, in Cloud Shell",
-                 "full practice exams and a free 15-question readiness check"):
+                 "full practice exams and a free 15-question readiness check",
+                 "A free GitHub account (the course shows how to create and secure it)"):
         assert rewrite(kept, page=True) == kept
 
     async def go():
