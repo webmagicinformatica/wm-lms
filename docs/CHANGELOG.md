@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 23 Dec 2026 (WhatsApp Status video for Premium, MV-01..03)
+
+- New **WhatsApp Status video** that sells Premium, for the owner to post: a 30-second video, a 15-second cut and a
+  poster, in the site's colours and font, with real phone screenshots of the live site and a voice-over. Files and
+  suggested captions: `docs/marketing/whatsapp-status/`. Nothing on the site changed.
+
 ## 23 Dec 2026 (AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep, CB24, wm-content #58, #64, #66)
 
 - New course **AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep**, ₹149. It has 15 sections and

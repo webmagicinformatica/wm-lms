@@ -199,6 +199,18 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-45 | done | Owner (22 Dec): lesson videos show **real product logos** (official files only, never drawn): logo library + manifest in the renderer, auto-matching on title cards, bullets and diagram nodes, `icon` field / `[icon:key]`, writers' guide, notes to CB4–CB13. 430 official logos; renderer #86, wm-content #24, wm-lms #254 and this PR; report `docs/testing/p10-45-product-logos.md` | Renderer + content | Claude |
 | P10-46 | done | Decision (owner, 22 Dec): real product logos only, never drawn or AI-made | Decision | You |
 
+## Marketing: WhatsApp Status video for Premium (owner, 23 Dec)
+
+Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| MV-00 | done | Decision (owner, 23 Dec): concept **C "Learn → Prove → Get hired"**; voice-over with **Kokoro, voice Fenrir**, rendered in the Claude cloud environment (free, open-weight); **English captions only** | Decision | You |
+| MV-01 | done (#359) | Every claim checked live (38 courses, 774 labs, 26 mock-test packs, ₹499/month or ₹2,999/year) and phone screenshots of the live site | Marketing | Claude |
+| MV-02 | done (#359) | 30 s video, 15 s cut and poster rendered in the brand with a Kokoro Fenrir voice-over; stills of every scene checked, independent review fixed (`testing/mv-whatsapp-status-video.md`) | Marketing | Claude |
+| MV-03 | done (#359) | Handed over: files and suggested captions in `docs/marketing/whatsapp-status/README.md` | Marketing | Claude |
+| MV-04 | todo | **Post it as your WhatsApp Status** (Claude posts nothing); re-check the numbers before re-posting later | Marketing | You |
+
 ## Website review fixes (owner, 23 Dec)
 
 Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
