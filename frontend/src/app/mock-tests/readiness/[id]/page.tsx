@@ -6,7 +6,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { formatMoney } from "@/lib/format-money";
 import type { MockReadinessAttempt } from "@/lib/mock-tests";
-import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice, shouldUpsell } from "@/lib/premium-status";
 import { ReadinessResult } from "@/components/mock-tests/readiness-result";
 import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 
@@ -36,7 +36,7 @@ export default async function ReadinessResultPage({ params }: { params: Promise<
           "Every answer explained, plus an AI tutor for your mistakes",
           "A study plan built from your weakest domains",
         ]}
-        price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
+        price={premium ? premiumPrice(premium) : undefined}
         from={`mock-${attempt.certification_slug}`}
       />
     );

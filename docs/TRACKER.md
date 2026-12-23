@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 206 | 9 | 13 | 26 |
+| 208 | 7 | 13 | 26 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -201,8 +201,8 @@ Plan: BLUEPRINT v48 · Review: `reviews/2026-12-22-site-review.md`.
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| SR-01 | in_progress | `/pricing` shows what's sold: Premium, one course, one mock test, free; old Trial/Standard cards removed | Frontend | Claude |
-| SR-02 | in_progress | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
+| SR-01 | done (#PR) | `/pricing` shows what's sold: Premium, one course, one mock test, free; old Trial/Standard cards removed | Frontend | Claude |
+| SR-02 | done (#PR) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
 | SR-03 | blocked | AdSense: keep everywhere, limit to the blog, or remove (owner, Y-42; AdSense approval is pending, Y-06) | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)

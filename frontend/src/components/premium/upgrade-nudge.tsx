@@ -24,7 +24,7 @@ export function UpgradeNudge({
   text?: string;
   /** Up to 3 short perk lines shown as a checklist. */
   perks?: string[];
-  /** e.g. "₹499 / 30 days" */
+  /** e.g. "₹499/month" (premiumPrice) */
   price?: string;
   cta?: string;
   from: string;

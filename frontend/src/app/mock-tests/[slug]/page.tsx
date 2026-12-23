@@ -8,7 +8,7 @@ import { formatMoney } from "@/lib/format-money";
 import { loginHref, signupHref } from "@/lib/next-path";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
-import { getPremiumStatus, rupees } from "@/lib/premium-status";
+import { getPremiumStatus, premiumPrice } from "@/lib/premium-status";
 import { indiaDate, scoreTone, TONE_TEXT, type MockPack } from "@/lib/mock-tests";
 import { BuyPackButton } from "@/components/mock-tests/buy-pack-button";
 import { RedeemCreditButton } from "@/components/mock-tests/redeem-credit-button";
@@ -191,7 +191,7 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
               latest ? "bg-accent text-accent-foreground hover:bg-accent-hover" : "border border-accent bg-surface text-accent hover:bg-accent/10"
             }`}
           >
-            Get Premium{premium?.monthly_price ? ` · ${rupees(premium.monthly_price)} / 30 days` : ""}
+            Get Premium{premium?.monthly_price ? ` · ${premiumPrice(premium)}` : ""}
           </Link>
         )}
         {learner && pack.sales_open && (
