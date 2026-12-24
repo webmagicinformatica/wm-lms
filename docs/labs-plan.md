@@ -101,8 +101,8 @@ Boundary, Agent Gateway, Sensitive Data Protection.
 | 02-4 Build a no-code agent in Gemini Enterprise Workflow Builder connected to a data store (trial) | 1.1, 1.2 |
 | 02-5 Bring images, audio and video into an agent's data with Gemini and Agent Search | 1.2 |
 | 03-3 Run a coding agent in a Cloud Workstations sandbox to refactor and speed up a service | 2.1 |
-| 03-4 Add a subagent and use Agents CLI to scaffold, evaluate and deploy an agent | 2.2, 3.1 |
 | 04-3 Choose a model: Gemini versus an open model from Model Garden in the same ADK agent | 3.1 |
+| 04-4 Use Agents CLI to scaffold, evaluate and deploy an agent, with its skills in your coding agent | 2.2, 3.1 |
 | 05-3 Write a custom MCP server over Firestore and register it in Agent Registry | 3.2 |
 | 05-4 Build a RAG Engine corpus and measure the effect of reranking | 3.2 |
 | 06-3 Deploy to Agent Runtime with managed sessions and Memory Bank | 3.1, 3.3, 4.2 |
