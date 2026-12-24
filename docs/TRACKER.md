@@ -245,6 +245,18 @@ Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
 | SR-02 | done (#260) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
 | SR-03 | blocked | AdSense: keep everywhere, limit to the blog, or remove (owner, Y-42; AdSense approval is pending, Y-06) | Decision | You |
 
+## TL · Tool logos: missing and wrong logos fixed (owner, 24 Dec)
+
+Owner: "a lot of tools don't have proper images fixed for different courses." Official files only (P10-46). Follow-up to UI-01..06 (#433). Report `testing/tool-logos-audit.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| TL-01 | done (PR) | Audit: every tool and cert on the 58 live courses: 148 with no logo, 1 generic glyph (systemd), 1 course with no tools (AWS Foundation); existing logos checked for wrong marks and resolution | Quality | Claude |
+| TL-02 | done (PR) | `set_tool_icons` admin script (dry run, `--apply`, `--missing`) + `data/tool_icons/` manifest and official files (renderer logo library, Azure Public Service Icons, project repos, Simple Icons) | Admin script | Claude |
+| TL-03 | blocked | Run `set_tool_icons` on the live site after the PR merges: dry run, then `--apply` (Actions → Run a course setup script) | Publishing | Claude |
+| TL-04 | done (PR) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
+| TL-05 | todo | 12 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, httpx, nftables, promptfoo, tcpdump): keep the letter, or the owner supplies files | Content | You |
+
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
 Plan: BLUEPRINT v47.

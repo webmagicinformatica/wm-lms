@@ -657,6 +657,14 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
 - **First run (20 Dec):** renderer #42 queued Linux: Zero to Pro (37 English, 37 Hindi, and the Hindi job of the
   shared `core-security.01` next to its job in the DevSecOps folder); 37 lessons claimed; re-runs open no PR.
 
+### Tool logos on the site (TL-01..05, 24 Dec)
+
+Tool and certification logos are `tools.icon_url`: Simple Icons auto-match on create, an admin upload, or
+`set_tool_icons` (`backend/app/scripts/data/tool_icons/`: manifest with the source of every file, README with the
+terms). To give a tool a logo: put the official file (or a Simple Icons URL) in the manifest and run the script, dry
+run first. Official files only (P10-46); where a product has no mark of its own, its parent's or vendor's mark,
+noted in the entry. `--missing` lists tools still without one. Report: `docs/testing/tool-logos-audit.md`.
+
 ### Product logos in lesson videos (P10-45, 23 Dec)
 
 Owner, 22 Dec: "use actual icons of the products … Don't draw product logo." The renderer

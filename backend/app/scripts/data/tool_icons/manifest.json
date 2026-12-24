@@ -1,0 +1,901 @@
+{
+ "_about": "Official tool logos for tools that had none (or a generic glyph), and missing course-tool links. Applied by app/scripts/set_tool_icons.py. Official files only (P10-46): never drawn or generated.",
+ "icons": [
+  {
+   "name": "AWS Backup",
+   "kind": "TOOL",
+   "file": "aws-backup.svg",
+   "source": "renderer logo library `aws-backup` (AWS Backup): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Budgets",
+   "kind": "TOOL",
+   "file": "aws-budgets.svg",
+   "source": "renderer logo library `aws-budgets` (AWS Budgets): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Certified AI Practitioner",
+   "kind": "CERT",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (the certification's vendor)"
+  },
+  {
+   "name": "AWS Certified Cloud Practitioner",
+   "kind": "CERT",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (the certification's vendor)"
+  },
+  {
+   "name": "AWS Certified Generative AI Developer - Professional",
+   "kind": "CERT",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (the certification's vendor)"
+  },
+  {
+   "name": "AWS CloudFormation",
+   "kind": "TOOL",
+   "file": "aws-cloudformation.svg",
+   "source": "renderer logo library `aws-cloudformation` (AWS CloudFormation): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS CloudShell",
+   "kind": "TOOL",
+   "file": "aws-cloudshell.svg",
+   "source": "renderer logo library `aws-cloudshell` (AWS CloudShell): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS CloudTrail",
+   "kind": "TOOL",
+   "file": "aws-cloudtrail.svg",
+   "source": "renderer logo library `aws-cloudtrail` (AWS CloudTrail): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS CodeDeploy",
+   "kind": "TOOL",
+   "file": "aws-codedeploy.svg",
+   "source": "renderer logo library `aws-codedeploy` (AWS CodeDeploy): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS CodePipeline",
+   "kind": "TOOL",
+   "file": "aws-codepipeline.svg",
+   "source": "renderer logo library `aws-codepipeline` (AWS CodePipeline): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS IAM",
+   "kind": "TOOL",
+   "file": "aws-iam.svg",
+   "source": "renderer logo library `aws-iam` (AWS IAM): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS KMS",
+   "kind": "TOOL",
+   "file": "aws-kms.svg",
+   "source": "renderer logo library `aws-kms` (AWS KMS): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Lambda",
+   "kind": "TOOL",
+   "file": "aws-lambda.svg",
+   "source": "renderer logo library `aws-lambda` (AWS Lambda): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Organizations",
+   "kind": "TOOL",
+   "file": "aws-organizations.svg",
+   "source": "renderer logo library `aws-organizations` (AWS Organizations): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS SAM",
+   "kind": "TOOL",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (parent product or project)"
+  },
+  {
+   "name": "AWS Security Hub",
+   "kind": "TOOL",
+   "file": "aws-security-hub.svg",
+   "source": "renderer logo library `aws-security-hub` (AWS Security Hub): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Step Functions",
+   "kind": "TOOL",
+   "file": "aws-step-functions.svg",
+   "source": "renderer logo library `aws-step-functions` (AWS Step Functions): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Systems Manager",
+   "kind": "TOOL",
+   "file": "aws-systems-manager.svg",
+   "source": "renderer logo library `aws-systems-manager` (AWS Systems Manager): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS Transit Gateway",
+   "kind": "TOOL",
+   "file": "aws-transit-gateway.svg",
+   "source": "renderer logo library `aws-transit-gateway` (AWS Transit Gateway): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "AWS WAF",
+   "kind": "TOOL",
+   "file": "aws-waf.svg",
+   "source": "renderer logo library `aws-waf` (AWS WAF): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Agent Development Kit",
+   "kind": "TOOL",
+   "file": "gcp.svg",
+   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
+   "note": "uses the Google Cloud mark (parent product or project)"
+  },
+  {
+   "name": "Agent Platform",
+   "kind": "TOOL",
+   "file": "gcp-vertex-ai.svg",
+   "source": "renderer logo library `gcp-vertex-ai` (Vertex AI): https://cloud.google.com/icons",
+   "note": "uses the Vertex AI mark (parent product or project)"
+  },
+  {
+   "name": "Alertmanager",
+   "kind": "TOOL",
+   "file": "prometheus.svg",
+   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork",
+   "note": "uses the Prometheus mark (parent product or project)"
+  },
+  {
+   "name": "Amazon API Gateway",
+   "kind": "TOOL",
+   "file": "aws-api-gateway.svg",
+   "source": "renderer logo library `aws-api-gateway` (Amazon API Gateway): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Bedrock",
+   "kind": "TOOL",
+   "file": "aws-bedrock.svg",
+   "source": "renderer logo library `aws-bedrock` (Amazon Bedrock): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Bedrock AgentCore",
+   "kind": "TOOL",
+   "file": "aws-bedrock-agentcore.svg",
+   "source": "renderer logo library `aws-bedrock-agentcore` (Amazon Bedrock AgentCore): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon CloudWatch",
+   "kind": "TOOL",
+   "file": "aws-cloudwatch.svg",
+   "source": "renderer logo library `aws-cloudwatch` (Amazon CloudWatch): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Comprehend",
+   "kind": "TOOL",
+   "file": "aws-comprehend.svg",
+   "source": "renderer logo library `aws-comprehend` (Amazon Comprehend): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon DynamoDB",
+   "kind": "TOOL",
+   "file": "aws-dynamodb.svg",
+   "source": "renderer logo library `aws-dynamodb` (Amazon DynamoDB): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon EC2",
+   "kind": "TOOL",
+   "file": "aws-ec2.svg",
+   "source": "renderer logo library `aws-ec2` (Amazon EC2): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon EKS",
+   "kind": "TOOL",
+   "file": "aws-eks.svg",
+   "source": "renderer logo library `aws-eks` (Amazon EKS): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon GuardDuty",
+   "kind": "TOOL",
+   "file": "aws-guardduty.svg",
+   "source": "renderer logo library `aws-guardduty` (Amazon GuardDuty): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Nova",
+   "kind": "TOOL",
+   "file": "aws-nova.svg",
+   "source": "renderer logo library `aws-nova` (Amazon Nova): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon OpenSearch Service",
+   "kind": "TOOL",
+   "file": "aws-opensearch.svg",
+   "source": "renderer logo library `aws-opensearch` (Amazon OpenSearch Service): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon RDS",
+   "kind": "TOOL",
+   "file": "aws-rds.svg",
+   "source": "renderer logo library `aws-rds` (Amazon RDS): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Rekognition",
+   "kind": "TOOL",
+   "file": "aws-rekognition.svg",
+   "source": "renderer logo library `aws-rekognition` (Amazon Rekognition): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Route 53",
+   "kind": "TOOL",
+   "file": "aws-route-53.svg",
+   "source": "renderer logo library `aws-route-53` (Amazon Route 53): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon S3",
+   "kind": "TOOL",
+   "file": "aws-s3.svg",
+   "source": "renderer logo library `aws-s3` (Amazon S3): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon SQS",
+   "kind": "TOOL",
+   "file": "aws-sqs.svg",
+   "source": "renderer logo library `aws-sqs` (Amazon SQS): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon SageMaker AI",
+   "kind": "TOOL",
+   "file": "aws-sagemaker.svg",
+   "source": "renderer logo library `aws-sagemaker` (Amazon SageMaker): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the Amazon SageMaker mark (parent product or project)"
+  },
+  {
+   "name": "Amazon Textract",
+   "kind": "TOOL",
+   "file": "aws-textract.svg",
+   "source": "renderer logo library `aws-textract` (Amazon Textract): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon VPC",
+   "kind": "TOOL",
+   "file": "aws-vpc.svg",
+   "source": "renderer logo library `aws-vpc` (Amazon VPC): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "Amazon Web Services",
+   "kind": "TOOL",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (parent product or project)"
+  },
+  {
+   "name": "Argo CD",
+   "kind": "TOOL",
+   "file": "argo.svg",
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
+   "note": "uses the Argo mark (parent product or project)"
+  },
+  {
+   "name": "Argo Events",
+   "kind": "TOOL",
+   "file": "argo.svg",
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
+   "note": "uses the Argo mark (parent product or project)"
+  },
+  {
+   "name": "Argo Rollouts",
+   "kind": "TOOL",
+   "file": "argo.svg",
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
+   "note": "uses the Argo mark (parent product or project)"
+  },
+  {
+   "name": "Argo Workflows",
+   "kind": "TOOL",
+   "file": "argo.svg",
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
+   "note": "uses the Argo mark (parent product or project)"
+  },
+  {
+   "name": "Artifact Registry",
+   "kind": "TOOL",
+   "file": "gcp-artifact-registry.svg",
+   "source": "renderer logo library `gcp-artifact-registry` (Artifact Registry): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Azure AI Search",
+   "kind": "TOOL",
+   "file": "azure-ai-search.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 10044-icon-service-Cognitive-Search.svg"
+  },
+  {
+   "name": "Azure Backup",
+   "kind": "TOOL",
+   "file": "azure-backup.svg",
+   "source": "renderer logo library `azure-backup` (Azure Backup): https://learn.microsoft.com/en-us/azure/architecture/icons/"
+  },
+  {
+   "name": "Azure Blob Storage",
+   "kind": "TOOL",
+   "file": "azure-blob-storage.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 10086-icon-service-Storage-Accounts.svg"
+  },
+  {
+   "name": "Azure Boards",
+   "kind": "TOOL",
+   "file": "azure-devops.svg",
+   "source": "renderer logo library `azure-devops` (Azure DevOps): https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "note": "uses the Azure DevOps mark (parent product or project)"
+  },
+  {
+   "name": "Azure CLI",
+   "kind": "TOOL",
+   "file": "azure.svg",
+   "source": "renderer logo library `azure` (Microsoft Azure): https://devicon.dev/",
+   "note": "uses the Microsoft Azure mark (parent product or project)"
+  },
+  {
+   "name": "Azure Cloud Shell",
+   "kind": "TOOL",
+   "file": "azure-cloud-shell.svg",
+   "source": "renderer logo library `azure-cloud-shell` (Azure Cloud Shell): https://learn.microsoft.com/en-us/azure/architecture/icons/"
+  },
+  {
+   "name": "Azure Container Apps",
+   "kind": "TOOL",
+   "file": "azure-container-apps.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 02989-icon-service-Container-Apps-Environments.svg"
+  },
+  {
+   "name": "Azure Content Understanding",
+   "kind": "TOOL",
+   "file": "azure-ai-foundry.svg",
+   "source": "renderer logo library `azure-ai-foundry` (Azure AI Foundry): https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "note": "uses the Azure AI Foundry mark (parent product or project)"
+  },
+  {
+   "name": "Azure Database for PostgreSQL",
+   "kind": "TOOL",
+   "file": "azure-database-for-postgresql.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 10131-icon-service-Azure-Database-PostgreSQL-Server.svg"
+  },
+  {
+   "name": "Azure Firewall",
+   "kind": "TOOL",
+   "file": "azure-firewall.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 10084-icon-service-Firewalls.svg"
+  },
+  {
+   "name": "Azure Language",
+   "kind": "TOOL",
+   "file": "azure-language.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 02876-icon-service-Language.svg"
+  },
+  {
+   "name": "Azure OpenAI",
+   "kind": "TOOL",
+   "file": "azure-openai.svg",
+   "source": "renderer logo library `azure-openai` (Azure OpenAI): https://learn.microsoft.com/en-us/azure/architecture/icons/"
+  },
+  {
+   "name": "Azure Pipelines",
+   "kind": "TOOL",
+   "file": "azure-devops.svg",
+   "source": "renderer logo library `azure-devops` (Azure DevOps): https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "note": "uses the Azure DevOps mark (parent product or project)"
+  },
+  {
+   "name": "Azure SDK",
+   "kind": "TOOL",
+   "file": "azure.svg",
+   "source": "renderer logo library `azure` (Microsoft Azure): https://devicon.dev/",
+   "note": "uses the Microsoft Azure mark (parent product or project)"
+  },
+  {
+   "name": "Azure Speech",
+   "kind": "TOOL",
+   "file": "azure-speech.svg",
+   "source": "Azure Public Service Icons V25 (https://learn.microsoft.com/en-us/azure/architecture/icons/), 00797-icon-service-Speech-Services.svg"
+  },
+  {
+   "name": "Azure portal",
+   "kind": "TOOL",
+   "file": "azure.svg",
+   "source": "renderer logo library `azure` (Microsoft Azure): https://devicon.dev/",
+   "note": "uses the Microsoft Azure mark (parent product or project)"
+  },
+  {
+   "name": "Bicep",
+   "kind": "TOOL",
+   "file": "bicep.png",
+   "source": "Azure/bicep docs/images/BicepLogoImage.png (https://github.com/Azure/bicep)"
+  },
+  {
+   "name": "Cilium",
+   "kind": "TOOL",
+   "file": "cilium.svg",
+   "source": "renderer logo library `cilium` (Cilium): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "Claude Code",
+   "kind": "TOOL",
+   "file": "claude.svg",
+   "source": "renderer logo library `claude` (Claude): https://simpleicons.org/",
+   "note": "uses the Claude mark (parent product or project)"
+  },
+  {
+   "name": "Cloud Armor",
+   "kind": "TOOL",
+   "file": "gcp-cloud-armor.svg",
+   "source": "renderer logo library `gcp-cloud-armor` (Cloud Armor): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud Build",
+   "kind": "TOOL",
+   "file": "gcp-cloud-build.svg",
+   "source": "renderer logo library `gcp-cloud-build` (Cloud Build): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud Deploy",
+   "kind": "TOOL",
+   "file": "gcp-cloud-deploy.svg",
+   "source": "renderer logo library `gcp-cloud-deploy` (Cloud Deploy): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud KMS",
+   "kind": "TOOL",
+   "file": "gcp-cloud-kms.svg",
+   "source": "renderer logo library `gcp-cloud-kms` (Cloud KMS): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud Load Balancing",
+   "kind": "TOOL",
+   "file": "gcp-cloud-load-balancing.svg",
+   "source": "renderer logo library `gcp-cloud-load-balancing` (Cloud Load Balancing): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud Logging",
+   "kind": "TOOL",
+   "file": "gcp-cloud-logging.svg",
+   "source": "renderer logo library `gcp-cloud-logging` (Cloud Logging): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud Monitoring",
+   "kind": "TOOL",
+   "file": "gcp-cloud-monitoring.svg",
+   "source": "renderer logo library `gcp-cloud-monitoring` (Cloud Monitoring): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Cloud Shell",
+   "kind": "TOOL",
+   "file": "gcp-cloud-shell.svg",
+   "source": "renderer logo library `gcp-cloud-shell` (Cloud Shell (Google Cloud)): https://cloud.google.com/icons",
+   "note": "uses the Cloud Shell (Google Cloud) mark (parent product or project)"
+  },
+  {
+   "name": "CoreDNS",
+   "kind": "TOOL",
+   "file": "coredns.svg",
+   "source": "renderer logo library `coredns` (CoreDNS): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "Envoy Gateway",
+   "kind": "TOOL",
+   "file": "envoy-gateway.svg",
+   "source": "envoyproxy/gateway site/assets/icons/logo.svg (https://github.com/envoyproxy/gateway)"
+  },
+  {
+   "name": "Falco",
+   "kind": "TOOL",
+   "file": "falco.svg",
+   "source": "renderer logo library `falco` (Falco): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "Gateway API",
+   "kind": "TOOL",
+   "file": "kubernetes.svg",
+   "source": "renderer logo library `kubernetes` (Kubernetes): https://github.com/cncf/artwork",
+   "note": "uses the Kubernetes mark (parent product or project)"
+  },
+  {
+   "name": "Gemini Cloud Assist",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/googlegemini",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Gemini Enterprise",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/googlegemini",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Gemini Enterprise Agent Platform",
+   "kind": "TOOL",
+   "file": "gcp-vertex-ai.svg",
+   "source": "renderer logo library `gcp-vertex-ai` (Vertex AI): https://cloud.google.com/icons",
+   "note": "uses the Vertex AI mark (parent product or project)"
+  },
+  {
+   "name": "Gemini Notebook",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/googlegemini",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "GitHub Enterprise Cloud",
+   "kind": "TOOL",
+   "file": "github.svg",
+   "source": "renderer logo library `github` (GitHub): https://simpleicons.org/",
+   "note": "uses the GitHub mark (parent product or project)"
+  },
+  {
+   "name": "GitHub Enterprise Server",
+   "kind": "TOOL",
+   "file": "github.svg",
+   "source": "renderer logo library `github` (GitHub): https://simpleicons.org/",
+   "note": "uses the GitHub mark (parent product or project)"
+  },
+  {
+   "name": "Gmail",
+   "kind": "TOOL",
+   "file": "gmail.svg",
+   "source": "renderer logo library `gmail` (Gmail): https://simpleicons.org/"
+  },
+  {
+   "name": "Google AI Studio",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/googlegemini",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Google Cloud Certified Generative AI Leader",
+   "kind": "CERT",
+   "file": "gcp.svg",
+   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
+   "note": "uses the Google Cloud mark (the certification's vendor)"
+  },
+  {
+   "name": "Google Cloud Digital Leader",
+   "kind": "CERT",
+   "file": "gcp.svg",
+   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
+   "note": "uses the Google Cloud mark (the certification's vendor)"
+  },
+  {
+   "name": "Google Cloud VPC",
+   "kind": "TOOL",
+   "file": "gcp-vpc.svg",
+   "source": "renderer logo library `gcp-vpc` (Virtual Private Cloud (Google Cloud)): https://cloud.google.com/icons",
+   "note": "uses the Virtual Private Cloud (Google Cloud) mark (parent product or project)"
+  },
+  {
+   "name": "Google Gemini",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/googlegemini",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Google Kubernetes Engine",
+   "kind": "TOOL",
+   "file": "gcp-gke.svg",
+   "source": "renderer logo library `gcp-gke` (Google Kubernetes Engine): https://cloud.google.com/icons"
+  },
+  {
+   "name": "Google Sheets",
+   "kind": "TOOL",
+   "file": "google-sheets.svg",
+   "source": "renderer logo library `google-sheets` (Google Sheets): https://simpleicons.org/"
+  },
+  {
+   "name": "HCP Terraform",
+   "kind": "TOOL",
+   "file": "terraform.svg",
+   "source": "renderer logo library `terraform` (Terraform): https://simpleicons.org/",
+   "note": "uses the Terraform mark (parent product or project)"
+  },
+  {
+   "name": "HashiCorp Vault",
+   "kind": "TOOL",
+   "file": "vault.svg",
+   "source": "renderer logo library `vault` (Vault): https://simpleicons.org/",
+   "note": "uses the Vault mark (parent product or project)"
+  },
+  {
+   "name": "Helm",
+   "kind": "TOOL",
+   "file": "helm.svg",
+   "source": "renderer logo library `helm` (Helm): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "Istio",
+   "kind": "TOOL",
+   "file": "istio.svg",
+   "source": "renderer logo library `istio` (Istio): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "Kustomize",
+   "kind": "TOOL",
+   "file": "kubernetes.svg",
+   "source": "renderer logo library `kubernetes` (Kubernetes): https://github.com/cncf/artwork",
+   "note": "uses the Kubernetes mark (parent product or project)"
+  },
+  {
+   "name": "Markdown",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/markdown",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Mermaid",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/mermaid",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Microsoft Certified Azure Developer Associate",
+   "kind": "CERT",
+   "file": "azure.svg",
+   "source": "renderer logo library `azure` (Microsoft Azure): https://devicon.dev/",
+   "note": "uses the Microsoft Azure mark (the certification's vendor)"
+  },
+  {
+   "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+   "kind": "CERT",
+   "file": "azure.svg",
+   "source": "renderer logo library `azure` (Microsoft Azure): https://devicon.dev/",
+   "note": "uses the Microsoft Azure mark (the certification's vendor)"
+  },
+  {
+   "name": "Microsoft Defender for Cloud",
+   "kind": "TOOL",
+   "file": "azure-defender-for-cloud.svg",
+   "source": "renderer logo library `azure-defender-for-cloud` (Microsoft Defender for Cloud): https://learn.microsoft.com/en-us/azure/architecture/icons/"
+  },
+  {
+   "name": "Microsoft Foundry",
+   "kind": "TOOL",
+   "file": "azure-ai-foundry.svg",
+   "source": "renderer logo library `azure-ai-foundry` (Azure AI Foundry): https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "note": "uses the Azure AI Foundry mark (parent product or project)"
+  },
+  {
+   "name": "Model Armor",
+   "kind": "TOOL",
+   "file": "gcp.svg",
+   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
+   "note": "uses the Google Cloud mark (parent product or project)"
+  },
+  {
+   "name": "Node exporter",
+   "kind": "TOOL",
+   "file": "prometheus.svg",
+   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork",
+   "note": "uses the Prometheus mark (parent product or project)"
+  },
+  {
+   "name": "Ollama",
+   "kind": "TOOL",
+   "file": "ollama.svg",
+   "source": "renderer logo library `ollama` (Ollama): https://simpleicons.org/"
+  },
+  {
+   "name": "OpenAI Codex",
+   "kind": "TOOL",
+   "url": "https://github.com/openai.png",
+   "source": "OpenAI organisation avatar on GitHub (same file as the OpenAI and ChatGPT tools)"
+  },
+  {
+   "name": "OpenSSL",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/openssl",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "OpenTelemetry",
+   "kind": "TOOL",
+   "file": "opentelemetry.svg",
+   "source": "renderer logo library `opentelemetry` (OpenTelemetry): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "OpenTofu",
+   "kind": "TOOL",
+   "file": "opentofu.svg",
+   "source": "renderer logo library `opentofu` (OpenTofu): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "Podman",
+   "kind": "TOOL",
+   "file": "podman.svg",
+   "source": "renderer logo library `podman` (Podman): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "PromQL",
+   "kind": "TOOL",
+   "file": "prometheus.svg",
+   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork",
+   "note": "uses the Prometheus mark (parent product or project)"
+  },
+  {
+   "name": "Pydantic",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/pydantic",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Rocky Linux",
+   "kind": "TOOL",
+   "file": "rocky-linux.svg",
+   "source": "renderer logo library `rocky-linux` (Rocky Linux): https://devicon.dev/"
+  },
+  {
+   "name": "Ruff",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/ruff",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "SQLite",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/sqlite",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Slack",
+   "kind": "TOOL",
+   "file": "slack.svg",
+   "source": "renderer logo library `slack` (Slack): https://devicon.dev/"
+  },
+  {
+   "name": "Strands Agents",
+   "kind": "TOOL",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (parent product or project)"
+  },
+  {
+   "name": "Typer",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/typer",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "VPC Service Controls",
+   "kind": "TOOL",
+   "file": "gcp.svg",
+   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
+   "note": "uses the Google Cloud mark (parent product or project)"
+  },
+  {
+   "name": "Vault Agent",
+   "kind": "TOOL",
+   "file": "vault.svg",
+   "source": "renderer logo library `vault` (Vault): https://simpleicons.org/",
+   "note": "uses the Vault mark (parent product or project)"
+  },
+  {
+   "name": "Vault Secrets Operator",
+   "kind": "TOOL",
+   "file": "vault.svg",
+   "source": "renderer logo library `vault` (Vault): https://simpleicons.org/",
+   "note": "uses the Vault mark (parent product or project)"
+  },
+  {
+   "name": "WireGuard",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/wireguard",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Wireshark",
+   "kind": "TOOL",
+   "file": "wireshark.svg",
+   "source": "renderer logo library `wireshark` (Wireshark): https://simpleicons.org/"
+  },
+  {
+   "name": "boto3",
+   "kind": "TOOL",
+   "file": "aws.svg",
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
+   "note": "uses the AWS mark (parent product or project)"
+  },
+  {
+   "name": "containerd",
+   "kind": "TOOL",
+   "file": "containerd.svg",
+   "source": "renderer logo library `containerd` (containerd): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "etcd",
+   "kind": "TOOL",
+   "file": "etcd.svg",
+   "source": "renderer logo library `etcd` (etcd): https://github.com/cncf/artwork"
+  },
+  {
+   "name": "gVisor",
+   "kind": "TOOL",
+   "file": "gvisor.png",
+   "source": "google/gvisor g3doc/logo.png (https://github.com/google/gvisor)"
+  },
+  {
+   "name": "gcloud CLI",
+   "kind": "TOOL",
+   "file": "gcp.svg",
+   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
+   "note": "uses the Google Cloud mark (parent product or project)"
+  },
+  {
+   "name": "kind",
+   "kind": "TOOL",
+   "file": "kind.svg",
+   "source": "kubernetes-sigs/kind logo/logo.svg (https://github.com/kubernetes-sigs/kind)"
+  },
+  {
+   "name": "kubeadm",
+   "kind": "TOOL",
+   "file": "kubernetes.svg",
+   "source": "renderer logo library `kubernetes` (Kubernetes): https://github.com/cncf/artwork",
+   "note": "uses the Kubernetes mark (parent product or project)"
+  },
+  {
+   "name": "kubectl",
+   "kind": "TOOL",
+   "file": "kubernetes.svg",
+   "source": "renderer logo library `kubernetes` (Kubernetes): https://github.com/cncf/artwork",
+   "note": "uses the Kubernetes mark (parent product or project)"
+  },
+  {
+   "name": "n8n",
+   "kind": "TOOL",
+   "file": "n8n.svg",
+   "source": "renderer logo library `n8n` (n8n): https://simpleicons.org/"
+  },
+  {
+   "name": "systemd",
+   "kind": "TOOL",
+   "file": "systemd.svg",
+   "source": "systemd brand site, systemd-logomark.svg (https://brand.systemd.io)",
+   "replace": true,
+   "note": "replaces a generic gear glyph with systemd's own mark"
+  },
+  {
+   "name": "uv",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/uv",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "vLLM",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/vllm",
+   "source": "Simple Icons (CC0 brand marks)"
+  }
+ ],
+ "course_tools": {
+  "aws-foundation": [
+   "Amazon Web Services",
+   "AWS IAM",
+   "Amazon VPC",
+   "Amazon EC2",
+   "Amazon S3",
+   "Amazon RDS",
+   "AWS Lambda",
+   "Amazon CloudWatch",
+   "AWS CloudFormation"
+  ]
+ },
+ "no_official_logo": [
+  "AppArmor",
+  "Calico",
+  "Google Workspace",
+  "Grok Build",
+  "LVM",
+  "LinkedIn",
+  "SELinux",
+  "SeaweedFS",
+  "httpx",
+  "nftables",
+  "promptfoo",
+  "tcpdump"
+ ]
+}
