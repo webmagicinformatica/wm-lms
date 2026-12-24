@@ -131,3 +131,14 @@ export type AssessmentResult = {
   weak_skills: string[];
   results: (AssessmentQuestion & { correct: number; selected: number | null; is_correct: boolean; explanation: string })[];
 };
+
+/** A job a learning path or certification leads to (admin-written, PATH-08). */
+export type JobRole = { title: string; summary: string; experience: string };
+
+/** GET /api/catalog/{learning-paths|certifications}/{slug}/jobs (public, no apply links). */
+export type PathJobs = {
+  roles: JobRole[];
+  job_count: number;
+  jobs: { title: string; company_name: string; location: string | null; work_mode: string }[];
+  companies: string[];
+};
