@@ -33,9 +33,16 @@
 	}
 }
 
-webmagicinformatica.com, www.webmagicinformatica.com {
+webmagicinformatica.com {
 	import security_headers
 	import proxy_to frontend:3000
+}
+
+# One address for search engines (SEO-18): www used to serve a full copy of the
+# site. Path and query are kept; 308 keeps the method of form posts.
+www.webmagicinformatica.com {
+	import security_headers
+	redir https://webmagicinformatica.com{uri} 308
 }
 
 api.webmagicinformatica.com {
