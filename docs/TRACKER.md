@@ -368,10 +368,10 @@ mock-test pack. Content lives in `wm-content`; this repo gets docs and the track
 | CB42-01 | done | Research 24 Dec: Python 3.15 (3.15.3) and 3.14 changes, 3.10 end of life, current uv, pytest, Ruff, httpx, Pydantic, Typer, boto3, moto, Azure SDK, google-cloud-storage, anthropic, openai; registry `python.01`-`.33` (wm-content #94) | Planning | Claude |
 | CB42-02 | done | Plan (BLUEPRINT v81): 10 sections, 39 lessons (33 new shared, 2 course-only, 4 reused), 13 Codespace labs, 10 quizzes; outline script `generator/inputs/outlines/intro-to-python.py` (#397) | Planning | Claude |
 | CB42-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 35 lessons, 10 quizzes, 13 labs; every lab command run on Python 3.15.3 and uv 0.14 (wm-content #98) | Content | Claude |
-| CB42-04 | in_progress | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
-| CB42-05 | todo | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 1 | Content | Claude |
-| CB42-06 | todo | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
-| CB42-07 | todo | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
+| CB42-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5: 19 findings; 6–10: 21 findings), every finding fixed and re-checked (wm-content #98) | Quality | Claude |
+| CB42-05 | blocked | Import: merged as an update (wm-content #98, Coming soon: 10 new sections, 3 old sections left in place). Replace dry run refused: 1 community post on an old lesson (run 51506443256); waits for the owner's community-post decision (keep and detach / delete after backup / leave old sections) | Content | Claude |
+| CB42-06 | in_progress | Renderer sync merged (renderer #128, 35 jobs, `course_title: ""`, slug in `jobs/order.txt`); 35 lessons claimed; `daily` runs until every lesson has its video (the 4 reused lessons already have theirs) | Content | Claude |
+| CB42-07 | done | Cover image (render.js: Python centre; uv, pytest, S3, Docker, GitHub Actions, AI tiles) and `set_course_images --replace` (#405) | Content | Claude |
 | CB42-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb42-python.md`, CHANGELOG | Quality | Claude |
 | CB42-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
