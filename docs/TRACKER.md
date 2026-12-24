@@ -377,7 +377,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
 | LAB-11 | todo | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
 | LAB-12 | todo | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
-| LAB-13 | todo | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-14 | todo | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
 | LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
