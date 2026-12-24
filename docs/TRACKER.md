@@ -294,6 +294,26 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Google Cloud Foundation (owner, 24 Dec)
+
+`google-cloud-foundation`, row 33 of `curriculum-resume.md` (existing Coming-soon shell, no lessons), wave 8, its own
+session (brief `docs/briefs/cb38.md`; plan BLUEPRINT v76). Written in the session, no API key. Not an exam course: no
+mock-test pack. Owns the shared `gcp-core.*` lessons (registry wm-content `generator/inputs/gcp-shared.md`) that
+CB39 and CB40 reuse. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB38-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `gcp-core.*` lessons for wave 8; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51482293946): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace: the import fills the shell | Decision | You |
+| CB38-01 | done | Research 24 Dec: Google Cloud release notes and deprecations (CSEK, P100/P4/T4 GPUs, Container Registry gone, Policy Controller deprecated), Associate Cloud Engineer guide v4.0 (live 30 Jun 2026) as the scope check; registry `gcp-shared.md` with `gcp-core.01`–`.36` (wm-content #80, after CB39's #81) | Planning | Claude |
+| CB38-02 | done | Plan (BLUEPRINT v76): 10 sections, 47 lessons (36 new shared `gcp-core.*`, 2 course-only, 9 reused), 17 labs in the learner's own project with Cloud Shell, 10 quizzes; outline script `generator/inputs/outlines/google-cloud-foundation.py` | Planning | Claude |
+| CB38-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB38-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB38-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB38-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB38-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB38-08 | todo | Cover image (render.js, Google Cloud mark with the product icons) and `set_course_images` | Content | Claude |
+| CB38-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb38-gcp-foundation.md`, CHANGELOG | Quality | Claude |
+| CB38-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 ## Course build: Google Cloud Digital Leader Exam Prep (owner, 24 Dec)
 
 `google-cloud-digital-leader`, row 34 of `curriculum-resume.md` ("existing, content replaced"), wave 8, its own
@@ -306,7 +326,7 @@ session (brief `docs/briefs/cb39.md`; plan BLUEPRINT v75). Written in the sessio
 | CB39-01 | done | Exam research 24 Dec: certification page and the exam guide launched 12 Aug 2026: 6 sections ~18/18/18/18/18/10%, 90 min, 50-60 q, US$99, 5 languages, 3 years, renewal exam 20 q; transcribed to wm-content `generator/inputs/exam-guides/`, notes in `generator/inputs/research/`. 2026 names: Agent Platform, Managed Service for Apache Spark, Data Studio (Looker Studio until Apr 2026), Google Security Operations | Planning | Claude |
 | CB39-02 | done | Learner records (`course_learner_records`, run 51482346695): Coming soon, ₹1,500, 16 sections, 42 old lessons (no videos, none shared), 8 quizzes, 8 labs; **9 enrolments (manual); 0 orders; 1 lesson-progress row; 3 community posts (course-level)**; 0 bookmarks, notes, ratings, quiz attempts, lab progress. Counts sent to the parent | Quality | Claude |
 | CB39-02a | done | **Decision (owner rule "Replace; tiny progress is fine", v75):** no money taken, no real progress: replace the old lessons on the safe import path (`replace` + `clear_progress`, backup first); all 9 keep access at no charge; enrolments checked afterwards | Decision | You |
-| CB39-03 | done | Plan (BLUEPRINT v75): registry wm-content `generator/inputs/gcp-shared.md` (#81); 15 sections, 60 lessons (45 new shared `gcp-cdl.*`, 4 course-only, 11 reused), 10 labs, 15 quizzes; outline `generator/inputs/outlines/google-cloud-digital-leader.py` (wm-content branch `claude/cb39-gcp-cdl`) | Planning | Claude |
+| CB39-03 | done | Plan (BLUEPRINT v76): registry wm-content `generator/inputs/gcp-shared.md` (#81); 15 sections, 60 lessons (45 new shared `gcp-cdl.*`, 4 course-only, 11 reused), 10 labs, 15 quizzes; outline `generator/inputs/outlines/google-cloud-digital-leader.py` (wm-content branch `claude/cb39-gcp-cdl`) | Planning | Claude |
 | CB39-04 | in_progress | Write in the session (one subagent at a time) and save through `tools/ingest_answers.py`: 49 lessons, 15 quizzes, 10 lab guides; validate 0 errors, `check` 0 problems, unit tests pass | Content | Claude |
 | CB39-05 | todo | Two independent reviews split by sections; fix every finding | Quality | Claude |
 | CB39-06 | todo | Import: wm-content PR dry run, merge (Coming soon); manual Import with `replace` + `clear_progress` (dry run, then apply); enrolments still 9 | Content | Claude |

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 75** · 24 Dec 2026
+**Version 76** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,34 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Google Cloud Foundation (`google-cloud-foundation`) · improved before building (v76)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 33 of `docs/curriculum-resume.md` end to end in its
+own session (brief `docs/briefs/cb38.md`), **written in the session, no API key**, rendered by hand-dispatched runs and
+published by size. Tracker: "Course build: Google Cloud Foundation" (CB38-xx).
+
+- **What was there:** a Coming-soon shell with no sections or lessons (`course_learner_records` run 51482293946: ₹0,
+  0 enrolments, 0 orders, no progress), so the import simply fills it; nothing is replaced.
+- **Not an exam course:** a hands-on foundation that the Cloud Digital Leader (CB39) and Associate Cloud Engineer
+  (CB40) courses build on. The **Associate Cloud Engineer guide v4.0** (live 30 Jun 2026) was used as the scope check,
+  so CB40 can list the shared lessons with its own exam tags.
+- **Current state taught (read 24 Dec on cloud.google.com):** Container Registry is gone (Artifact Registry);
+  `gcloud storage` replaces gsutil; Compute Engine customer-supplied encryption keys deprecated (Jun 2026, shutdown Jun
+  2027), NVIDIA P100 shut down (Sep 2026), P4 and T4 deprecated (Aug 2026); CMEK can be added to existing disks without
+  downtime (Dec 2026); C4/N4 use Hyperdisk only; GKE Autopilot recommended, Policy Controller deprecated (Dec 2026);
+  Cloud Run services, jobs and worker pools with request- or instance-based billing; Cloud Run functions (was Cloud
+  Functions); Cloud NGFW policies with secure tags; deny policies, principal access boundaries and Privileged Access
+  Manager; Gemini Cloud Assist (investigations need Premium Support since Apr 2026), Cloud Hub and Personalized Service
+  Health; Gemini Enterprise Agent Platform (was Vertex AI).
+- **Shape:** 10 sections, **47 lessons**: 36 new shared `gcp-core.*` lessons (registry wm-content
+  `generator/inputs/gcp-shared.md`, #80, written course-neutral; CB39's concept lessons are `gcp-cdl.*`), 2 course-only
+  lessons (start here; reference architecture and next steps) and 9 reused (`gcp-start.01`/`.02`, `gcp-iam.01`,
+  `gcp-ops.04`/`.05`, `gcp-security.01`/`.02`, `core-containers.01`, `k8s-core.01`). **17 labs** in the learner's own
+  lab project with Cloud Shell, a budget alert from the first lab, e2-micro VMs, and a clean-up step in each (load
+  balancers and the GKE cluster deleted the same day); **10 quizzes** (100 questions). Price **₹129** (35–50 lessons).
+- **Quality:** commands checked against the current gcloud reference (no Google Cloud account in this sandbox, so labs
+  are desk-checked, not run); two independent reviews split by sections; every reused lesson's job checked for
+  `course_title: ""`.
 ### Course build: Google Cloud Digital Leader Exam Prep (`google-cloud-digital-leader`) · improved before building (v75)
 
 Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 34 of `docs/curriculum-resume.md` end to end and
@@ -2472,6 +2500,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Google Cloud Foundation (CB38): nothing to replace (brief rule, v76):** `course_learner_records` (run 51482293946) showed a Coming-soon shell with no lessons, enrolments, orders or progress, so the import fills it; CB38 owns the shared `gcp-core.*` lessons (registry `gcp-shared.md`) that CB39 and CB40 reuse. |
 | 23 Dec | **Kubernetes: Zero to Pro (CB31): replace the old lessons (brief rule, v73):** `course_learner_records` showed 173 active enrolments (172 manual, 1 free), one ₹0 order and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the old 32 lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 23 Dec | **Retire the short `kubernetes-essentials-cka-ckad` course into CKA Exam Prep (CB33)** (owner brief `docs/briefs/cb33.md`): it had 35 lessons without videos and one free enrolment with no progress, so `retire_course` moves it to `cka-exam-prep`; the old URL redirects through `RETIRED_COURSES` (site PR sent to the parent). CKA is written in the session, no API key, English only, ₹149 by size. |
 | 23 Dec | **AZ-305 (CB27): replace the old lessons** (owner, via the parent: "Replace; tiny progress is fine"): replace on the safe import path, backup first; clear the 1 lesson-progress row and the 1 quiz attempt; everyone keeps access; enrolments checked still 317. Standing rule for course builds: stop and ask only if real money was paid or more than about 10 learners have progress. |
