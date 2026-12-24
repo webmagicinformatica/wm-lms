@@ -1,0 +1,136 @@
+{
+  "slug": "cloud-administrator",
+  "outcomes": [
+    "Run Linux servers and troubleshoot networks with confidence",
+    "Set up and manage core services on AWS, Azure and Google Cloud: identity, networks, compute, storage and monitoring",
+    "Automate routine work with Terraform and Ansible, and run apps in containers",
+    "Monitor systems, handle tickets and fix common cloud problems",
+    "Prepare for AWS CloudOps, AZ-104, Google Associate Cloud Engineer or LFCS",
+    "Present your projects and answer cloud interview questions"
+  ],
+  "audience": "Freshers and IT support or system administrators who want cloud support, cloud operations or cloud administrator jobs.\nDevelopers who need to run their own cloud infrastructure.",
+  "prerequisites": "Comfortable using a computer and the command line basics (Linux is taught in the track).\nFree accounts on AWS, Azure and Google Cloud for the labs; labs include clean-up steps.",
+  "faqs": [
+    {
+      "question": "Do I need all three clouds?",
+      "answer": "No. Cloud Computing Fundamentals explains the shared ideas, then you can focus on one cloud. Many Indian employers use Azure or AWS, so starting with one of them and its certification is a good plan. The other clouds are worth learning later."
+    },
+    {
+      "question": "Is this track for beginners?",
+      "answer": "Yes. Cloud Support Associate and Cloud Engineer roles often hire freshers, and Linux, networking and one cloud certification are what they ask for most. Take the foundations first, then one cloud, then its certification."
+    },
+    {
+      "question": "Which certification should I take?",
+      "answer": "Pick the one for the cloud you want to work on: AWS CloudOps Engineer – Associate or Solutions Architect – Associate, Azure Administrator (AZ-104) or Google Associate Cloud Engineer. LFCS is a good extra if you want Linux administration roles. Each has a mock test under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "git-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Learn the clouds"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Learn the clouds"
+    },
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Learn the clouds"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Automate and operate"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Automate and operate"
+    },
+    {
+      "slug": "ansible-for-beginners",
+      "stage": "Automate and operate"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Automate and operate"
+    },
+    {
+      "slug": "aws-certified-sysops-administrator",
+      "stage": "Certify (pick your cloud)"
+    },
+    {
+      "slug": "aws-certified-solutions-architect-associate",
+      "stage": "Certify (pick your cloud)"
+    },
+    {
+      "slug": "microsoft-certified-azure-administrator-associate",
+      "stage": "Certify (pick your cloud)"
+    },
+    {
+      "slug": "google-cloud-associate-cloud-engineer",
+      "stage": "Certify (pick your cloud)"
+    },
+    {
+      "slug": "lfcs-exam-prep",
+      "stage": "Certify (pick your cloud)"
+    },
+    {
+      "slug": "cloud-devops-interview-prep",
+      "stage": "Get hired"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Cloud Support Associate / Engineer",
+      "summary": "Troubleshoots customer cloud issues across Linux, networking and core services, often in shifts.",
+      "experience": "0–2 years (freshers hired)"
+    },
+    {
+      "title": "Cloud Operations Engineer (L1/L2)",
+      "summary": "Runs day-to-day Azure and AWS operations: VMs, backups, monitoring, patching, tickets under ITIL.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Azure / AWS Administrator",
+      "summary": "Manages identities, networks, storage and compute in Azure or AWS, scripts routine tasks.",
+      "experience": "2–5 years"
+    },
+    {
+      "title": "Cloud Engineer",
+      "summary": "Builds and runs cloud infrastructure with Terraform, CI/CD and containers; broader than pure admin.",
+      "experience": "0–3 years at entry, 5+ for senior"
+    }
+  ],
+  "job_keywords": [
+    "cloud administrator",
+    "cloud admin",
+    "cloud support",
+    "cloud operations",
+    "azure administrator",
+    "aws administrator",
+    "cloud engineer"
+  ]
+}

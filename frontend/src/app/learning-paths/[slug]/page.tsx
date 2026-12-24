@@ -7,6 +7,8 @@ import { publicFetch, visitorFetchOrNotFound } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import type { TrackApiKind } from "@/lib/student-tracks";
 import { StartTrackButton } from "@/components/student/start-track-button";
+import { PathJobsSection, getPathJobs, hasPathJobs } from "@/components/career/path-jobs";
+import { getPremiumStatus, shouldUpsell } from "@/lib/premium-status";
 import {
   Leaderboard,
   LearningPathCatalogDetail,
@@ -102,10 +104,17 @@ export default async function LearningPathDetailPage({
   await requireCoursesVisible(); // P6-22
   const features = await getSiteFeatures();
   const { slug } = await params;
-  const [path, session] = await Promise.all([
+  const [path, session, pathJobs] = await Promise.all([
     visitorFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`),
     getOptionalSession(),
+    getPathJobs("learning-paths", slug),
   ]);
+  // PATH-08: one Premium line under the matching jobs, for visitors and learners
+  // without Premium (this page shows no other upgrade prompt).
+  const jobsUpsell =
+    (pathJobs?.job_count ?? 0) > 0 &&
+    (!session || session.role === "STUDENT") &&
+    shouldUpsell(await getPremiumStatus());
 
   const canSeeGamification = session !== null && (session.role === "STUDENT" || session.role === "ADMIN");
   const [milestones, leaderboard] = canSeeGamification
@@ -281,6 +290,7 @@ export default async function LearningPathDetailPage({
     { id: "overview", label: "Overview", show: hasOverview },
     { id: "roadmap", label: "Roadmap", show: hasRoadmap },
     { id: "certs", label: "Certifications", show: hasCerts },
+    { id: "jobs", label: "Jobs", show: hasPathJobs(pathJobs) },
     { id: "progress", label: "Milestones & leaderboard", show: true },
     { id: "faq", label: "FAQ", show: hasFaq },
   ];
@@ -852,6 +862,14 @@ export default async function LearningPathDetailPage({
               </ul>
             </section>
           )}
+
+          <PathJobsSection
+            data={pathJobs}
+            heading={`Jobs this ${noun} prepares you for`}
+            noun={noun}
+            premiumNote={jobsUpsell}
+            className="order-4"
+          />
 
           <section
             id="progress"

@@ -29,7 +29,66 @@ def _clean_faqs(value: list[LearningPathFaq] | None) -> list[LearningPathFaq] | 
     ]
 
 
-class LearningPathCreate(BaseModel):
+class JobRole(BaseModel):
+    """A job a path or certification prepares you for (PATH-08), shown on the public page."""
+
+    title: str = Field(max_length=80)
+    summary: str = Field(default="", max_length=200)
+    experience: str = Field(default="", max_length=40)
+
+
+MAX_JOB_ROLES = 6
+MAX_JOB_KEYWORDS = 12
+
+
+def _clean_job_roles(value: list[JobRole] | None) -> list[JobRole] | None:
+    if value is None:
+        return None
+    roles = [
+        JobRole(title=r.title.strip(), summary=r.summary.strip(), experience=r.experience.strip())
+        for r in value
+        if r.title.strip()
+    ]
+    if len(roles) > MAX_JOB_ROLES:
+        raise ValueError(f"At most {MAX_JOB_ROLES} job roles")
+    return roles
+
+
+def _clean_job_keywords(value: list[str] | None) -> list[str] | None:
+    if value is None:
+        return None
+    out: list[str] = []
+    for raw in value:
+        key = " ".join((raw or "").split()).lower()
+        if not key:
+            continue
+        if len(key) > 40:
+            raise ValueError("Each job keyword must be at most 40 characters")
+        if key not in out:
+            out.append(key)
+    if len(out) > MAX_JOB_KEYWORDS:
+        raise ValueError(f"At most {MAX_JOB_KEYWORDS} job keywords")
+    return out
+
+
+class JobFields(BaseModel):
+    """job_roles / job_keywords on create and update (None = leave as is)."""
+
+    job_roles: list[JobRole] | None = None
+    job_keywords: list[str] | None = None
+
+    @field_validator("job_roles")
+    @classmethod
+    def _check_roles(cls, value: list[JobRole] | None) -> list[JobRole] | None:
+        return _clean_job_roles(value)
+
+    @field_validator("job_keywords")
+    @classmethod
+    def _check_keywords(cls, value: list[str] | None) -> list[str] | None:
+        return _clean_job_keywords(value)
+
+
+class LearningPathCreate(JobFields):
     title: str
     slug: str | None = None
     description: str | None = None
@@ -46,7 +105,7 @@ class LearningPathCreate(BaseModel):
         return clean_rich_html(value)
 
 
-class LearningPathUpdate(BaseModel):
+class LearningPathUpdate(JobFields):
     title: str | None = None
     slug: str | None = None
     description: str | None = None
@@ -99,6 +158,8 @@ class LearningPathRead(BaseModel):
     audience: str | None = None
     prerequisites: str | None = None
     faqs: list[LearningPathFaq] = []
+    job_roles: list[JobRole] = []
+    job_keywords: list[str] = []
 
     model_config = {"from_attributes": True, "populate_by_name": True}
 

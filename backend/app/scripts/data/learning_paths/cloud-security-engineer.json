@@ -1,0 +1,114 @@
+{
+  "slug": "cloud-security-engineer",
+  "outcomes": [
+    "Understand Linux, networks and cloud building blocks from a security view",
+    "Secure AWS and Azure: identity, network controls, encryption, secrets and logging",
+    "Find and fix misconfigurations and respond to cloud incidents",
+    "Secure CI/CD pipelines, containers and Kubernetes clusters",
+    "Prepare for AWS Security Specialty, SC-500, CKS or HashiCorp Vault Associate"
+  ],
+  "audience": "Cloud, DevOps and system engineers moving into security.\nFreshers aiming for cloud security analyst roles.\nSecurity analysts who need cloud skills.",
+  "prerequisites": "Comfortable with the command line (Linux is taught in the track).\nFree AWS and Azure accounts for the labs; labs include clean-up steps.",
+  "faqs": [
+    {
+      "question": "Is this track for beginners?",
+      "answer": "The first stage is. Cloud Security Analyst roles accept freshers or people with up to three years; Cloud Security Engineer ads usually ask for three or more. Many people start in cloud or DevOps work and move into security."
+    },
+    {
+      "question": "Which certification should I take?",
+      "answer": "Pick the one for your cloud: AWS Certified Security – Specialty or Microsoft SC-500. CKS suits people who secure Kubernetes and needs the CKA first; Vault Associate suits people who manage secrets. Each has a mock test under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "cloud-security-fundamentals",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Secure the cloud"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Secure the cloud"
+    },
+    {
+      "slug": "hashicorp-vault-associate-exam-prep",
+      "stage": "Secure the cloud"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Secure apps and pipelines"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Secure apps and pipelines"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Secure apps and pipelines"
+    },
+    {
+      "slug": "aws-certified-security-specialty-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "microsoft-azure-security-technologies",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cks-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cloud-devops-interview-prep",
+      "stage": "Get hired"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Cloud Security Engineer",
+      "summary": "Secures AWS, Azure or GCP: IAM, network controls, encryption, logging, posture management and fixes.",
+      "experience": "3–8 years"
+    },
+    {
+      "title": "Cloud Security Analyst",
+      "summary": "Monitors cloud security tools, triages alerts, writes CSPM policies and tracks fixes.",
+      "experience": "0–3 years (the realistic entry point)"
+    },
+    {
+      "title": "DevSecOps Engineer",
+      "summary": "Adds security scanning and policy to CI/CD pipelines, containers and infrastructure code.",
+      "experience": "4–8 years"
+    },
+    {
+      "title": "Cloud Security Architect",
+      "summary": "Designs security controls and governance across clouds for an organisation.",
+      "experience": "6–12 years; not entry level"
+    }
+  ],
+  "job_keywords": [
+    "cloud security",
+    "devsecops",
+    "security engineer",
+    "security analyst",
+    "cspm",
+    "application security"
+  ]
+}

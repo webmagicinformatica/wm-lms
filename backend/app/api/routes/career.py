@@ -4,8 +4,11 @@ GET /api/career/skills                  the caller's verified + self-declared sk
 GET /api/career/matches                 jobs ranked by match score; a count-only teaser without Premium
 GET /api/courses/{course_id}/career     jobs that use this course's skills (count free, list Premium)
 GET /api/catalog/courses/{slug}/career  public: skills a course teaches + a teaser of jobs using them
+GET /api/catalog/learning-paths/{slug}/jobs   public: roles a path leads to + matching jobs (PATH-08)
+GET /api/catalog/certifications/{slug}/jobs   public: the same for a certification page
 
-Everything returns 404 while Premium is switched off.
+Everything else returns 404 while Premium is switched off; the two /jobs
+endpoints still return the roles, with no jobs.
 """
 
 from uuid import UUID
@@ -19,9 +22,13 @@ from sqlalchemy.orm import selectinload
 from app.core.deps import require_role
 from app.database import get_db
 from app.services.site_features import require_feature
+from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.course import Course, CourseStatus
+from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathStatus
 from app.models.user import Role, User
 from app.services.career_profile import get_career_profile, job_fit_notes, preference_fit
+from app.schemas.learning_path import JobRole
+from app.services.path_jobs import MAX_EXAMPLE_JOBS, hiring_companies, match_path_jobs
 from app.services.premium import has_premium
 from app.services.site_features import get_site_features
 from app.services.skills import (
@@ -218,4 +225,81 @@ async def public_course_career(slug: str, db: AsyncSession = Depends(get_db)) ->
             )
             for _, job in related[:3]
         ],
+    )
+
+
+class PathJobsRead(BaseModel):
+    roles: list[JobRole]
+    job_count: int
+    jobs: list[PublicJobRead]  # up to 3: title matches first, then most shared skills, then newest
+    companies: list[str]  # up to 8 distinct, most matching jobs first
+
+
+async def _path_jobs(db: AsyncSession, roles: list[dict], keywords: list[str], course_ids_query) -> PathJobsRead:
+    """No slugs, apply links or emails, as on the course teaser."""
+    valid_roles = []
+    for r in roles or []:
+        try:
+            valid_roles.append(JobRole.model_validate(r))
+        except ValueError:
+            continue  # a hand-edited row that no longer validates is skipped, not a 500
+    if not (await get_site_features(db)).premium_enabled:
+        return PathJobsRead(roles=valid_roles, job_count=0, jobs=[], companies=[])
+    courses = await db.scalars(
+        select(Course)
+        .where(Course.id.in_(course_ids_query), Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)))
+        .options(selectinload(Course.tools), selectinload(Course.tags))
+    )
+    keys: set[str] = set()
+    for course in courses:
+        keys |= course_skill_keys(course)
+    keys.discard("")
+    matches = match_path_jobs(await published_jobs(db), keywords or [], keys)
+    return PathJobsRead(
+        roles=valid_roles,
+        job_count=len(matches),
+        jobs=[
+            PublicJobRead(
+                title=m.job.title,
+                company_name=m.job.company_name,
+                location=m.job.location,
+                work_mode=m.job.work_mode.value,
+            )
+            for m in matches[:MAX_EXAMPLE_JOBS]
+        ],
+        companies=hiring_companies(matches),
+    )
+
+
+@router.get(
+    "/catalog/learning-paths/{slug}/jobs", response_model=PathJobsRead, dependencies=[Depends(require_feature("courses"))]
+)
+async def public_learning_path_jobs(slug: str, db: AsyncSession = Depends(get_db)) -> PathJobsRead:
+    path = await db.scalar(
+        select(LearningPath).where(LearningPath.slug == slug, LearningPath.status == LearningPathStatus.PUBLISHED)
+    )
+    if path is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Learning path not found")
+    return await _path_jobs(
+        db,
+        path.job_roles,
+        path.job_keywords,
+        select(LearningPathCourse.course_id).where(LearningPathCourse.learning_path_id == path.id),
+    )
+
+
+@router.get(
+    "/catalog/certifications/{slug}/jobs", response_model=PathJobsRead, dependencies=[Depends(require_feature("courses"))]
+)
+async def public_certification_jobs(slug: str, db: AsyncSession = Depends(get_db)) -> PathJobsRead:
+    cert = await db.scalar(
+        select(Certification).where(Certification.slug == slug, Certification.status == CertificationStatus.PUBLISHED)
+    )
+    if cert is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Certification not found")
+    return await _path_jobs(
+        db,
+        cert.job_roles,
+        cert.job_keywords,
+        select(CertificationCourse.course_id).where(CertificationCourse.certification_id == cert.id),
     )

@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 231 | 11 | 59 | 24 |
+| 235 | 7 | 59 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -300,15 +300,15 @@ as Coming soon; add a "jobs this path prepares you for" section. Plan: BLUEPRINT
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | PATH-01 | done | Plan (BLUEPRINT v87) and audit of 15 paths, 39 certification pages and 64 courses | Plan | Claude |
-| PATH-02 | in_progress | Research: roles, skills and experience from real job ads for each career path; gap check; exam facts for GH-900/200/300/500 | Research | Claude |
-| PATH-03 | in_progress | Admin scripts: `update_learning_path` adds/removes courses and creates a path; `update_certification_path`; `create_coming_soon_courses` | Backend | Claude |
-| PATH-04 | todo | Coming-soon course pages for the planned courses PATH-02 backs | Content | Claude |
-| PATH-05 | todo | Every learning path: courses, order, stages, outcomes, audience, prerequisites, FAQs; new GitHub path | Content | Claude |
-| PATH-06 | todo | Every certification page: prerequisite courses before the exam course | Content | Claude |
-| PATH-07 | todo | Certification pages for GH-900, GH-200, GH-300, GH-500 (facts checked; mock packs later) | Content | Claude |
-| PATH-08 | in_progress | Jobs section backend: roles on paths and certification pages, public endpoint with live matches | Backend | Claude |
-| PATH-09 | in_progress | Jobs section on path and certification pages (desktop and phone), admin editing and help text | Frontend | Claude |
-| PATH-10 | todo | Role data for every path and certification page | Content | Claude |
+| PATH-02 | done (#454) | Research: roles, skills and experience from real job ads for each career path; gap check; exam facts for GH-900/200/300/500 | Research | Claude |
+| PATH-03 | done (#442) | Admin scripts: `update_learning_path` adds/removes courses and creates a path; `update_certification_path`; `create_coming_soon_courses` | Backend | Claude |
+| PATH-04 | in_progress | Coming-soon course pages for the planned courses PATH-02 backs | Content | Claude |
+| PATH-05 | in_progress | Every learning path: courses, order, stages, outcomes, audience, prerequisites, FAQs; new GitHub path | Content | Claude |
+| PATH-06 | in_progress | Every certification page: prerequisite courses before the exam course (data for all 39 in #442; applied on live after merge) | Content | Claude |
+| PATH-07 | in_progress | Certification pages for GH-900, GH-200, GH-300, GH-500 (facts checked; mock packs later) | Content | Claude |
+| PATH-08 | done (#449) | Jobs section backend: roles on paths and certification pages, public endpoint with live matches | Backend | Claude |
+| PATH-09 | done (#449) | Jobs section on path and certification pages (desktop and phone), admin editing and help text | Frontend | Claude |
+| PATH-10 | in_progress | Role data for every path and certification page | Content | Claude |
 | PATH-11 | todo | Tests, screenshots, independent review, docs (guides, HANDOFF, CHANGELOG) | QA | Claude |
 | PATH-12 | todo | Apply on live (dry run first) and check every page | Ops | Claude |
 
@@ -359,7 +359,7 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-17 | done | Old live-class URLs (`/classrooms`, `/events`, `/talk-to-advisor`) answered 404: a permanent redirect to `/courses` while live training is off (#435) | Frontend | Claude |
 | SEO-18 | done | `www.webmagicinformatica.com` redirects to the main address (it served a duplicate copy) (#435) | Ops | Claude |
 | SEO-19 | done | Decisions (owner, 24 Dec): weak courses stay on Google but aren't promoted; old Thane searches ignored; the OAuth client secret is left as it is | Decision | You |
-| SEO-20 | in_progress | Thin certification pages: AZ-104, AWS Cloud Practitioner, Terraform Associate and CKAD had no description or exam facts (their pack files had them, but the import only fills empty fields when asked): `certification_fill_empty` on, then `import_mock_tests` | Content | Claude |
+| SEO-20 | done | Thin certification pages: AZ-104, AWS Cloud Practitioner, Terraform Associate and CKAD had no description or exam facts (their pack files had them, but the import only fills empty fields when asked): `certification_fill_empty` on, then `import_mock_tests` (#439; imported 24 Dec, live; sitemap resubmitted) | Content | Claude |
 | SEO-21 | todo | Duplicate certification pages (two AZ-305, AZ-400 and AZ-401, two AI-103, two SC-500, AWS Developer): keep one per exam, redirect the other | Full stack | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
@@ -374,11 +374,11 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-01 | done | Gap analysis of 53 courses (931 labs) and plan: 264 new labs in 36 courses (BLUEPRINT v86, `labs-plan.md`) | Planning | Claude |
 | LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
 | LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
-| LAB-10 | in_progress | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway | Content | Claude |
+| LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
 | LAB-11 | todo | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
-| LAB-12 | todo | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
-| LAB-13 | todo | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
-| LAB-14 | todo | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
+| LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
+| LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-14 | in_progress | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
 | LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
 | LAB-17 | todo | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
@@ -430,6 +430,27 @@ docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wo
 | OC3-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
 | OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
 | OC3-08 | todo | Keep the current price and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: AWS Foundation (old course rebuild) (owner, 24 Dec)
+
+`aws-foundation`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
+possible" (rebuild the old courses the new way; replaces the P8-27/P8-30 re-render plan for this course). Its own
+session (process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹75: stays PAID at its
+CURRENT price. Built from the shared AWS library (every lesson reused, each already has its video, `course_title`
+""), with new labs (full written guides; lab videos later) and quizzes in `wm-content`. No "dabeer.ai",
+"subscribe", "YouTube" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC4-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹75); replace in place; `--clear-progress`. Learners (run 51559435273): PUBLISHED, 39 YouTube lessons, 2 quizzes, 18 labs; 2 enrolments from 2 paid Razorpay orders (₹150 in all); no progress, bookmarks, notes, ratings, posts, quiz or lab records → replace, both keep access; counts sent to the parent | Decision | You |
+| OC4-01 | in_progress | Plan: outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
+| OC4-02 | todo | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC4-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04; backend path with the parent) | Content | Claude |
+| OC4-05 | todo | Videos: every lesson is reused with its published video, so no renderer jobs; confirm each lesson plays our video after import | Content | Claude |
+| OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
+| OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
+| OC4-08 | todo | Keep the current price (₹75) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 

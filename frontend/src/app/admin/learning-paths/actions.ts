@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { CuratedListStatus, LearningPath, LearningPathItem } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
+import { pathJobsPayload } from "@/lib/path-jobs-payload";
 
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
   const results = await Promise.allSettled(ids.map(fn));
@@ -204,4 +205,18 @@ export async function moveLearningPathItemAction(
     handleActionError(id, err);
   }
   redirect(editPath(id));
+}
+
+/** "Jobs" tab (PATH-08/09): roles shown on the public page and job title keywords. */
+export async function updateLearningPathJobsAction(id: string, formData: FormData) {
+  try {
+    await apiFetch<LearningPath>(`/api/admin/learning-paths/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(pathJobsPayload(formData)),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  revalidatePath("/learning-paths", "layout");
+  redirect(`${editPath(id)}?tab=jobs`);
 }
