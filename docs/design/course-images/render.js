@@ -114,6 +114,22 @@ const COURSES = [
       colored(icon("podman"), "#892CA0"), g("server", "#EAB308"), g("shield", "#22C55E")],
     accent: "#facc15",
   },
+  {
+    slug: "kubernetes-for-beginners",
+    glow: "#326ce5", glow2: "#ac6199",
+    centre: { bg: "linear-gradient(145deg,#6a9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("docker"), "#2496ED"), colored(icon("helm"), "#0F1689"), colored(icon("envoyproxy"), "#AC6199"),
+      colored(icon("postgresql"), "#4169E1"), colored(icon("redis"), "#FF4438"), colored(icon("prometheus"), "#E6522C")],
+    accent: "#38bdf8",
+  },
+  {
+    slug: "cks-exam-prep",
+    glow: "#326ce5", glow2: "#00aec7",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1e40af)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("falco"), "#00AEC7"), colored(icon("cilium"), "#D9A70F"), colored(icon("trivy"), "#1904DA"),
+      colored(icon("istio"), "#466BB0"), colored(icon("etcd"), "#419EDA"), colored(icon("containerd"), "#575757")],
+    accent: "#22d3ee",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover

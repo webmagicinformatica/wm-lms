@@ -34,6 +34,9 @@
       "weight": 20
     }
   ],
+  "link_courses": [
+    "ckad-exam-prep"
+  ],
   "exams": [
     {
       "title": "Practice Exam 1",
