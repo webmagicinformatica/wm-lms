@@ -134,7 +134,8 @@ export async function generateMetadata({
     title: certification.title,
     description: certification.description,
     path: `/certifications/${slug}`,
-    image: certification.thumbnail_url,
+    // Generated preview with the title on it (opengraph-image.tsx).
+    image: `/certifications/${slug}/opengraph-image`,
   });
 }
 
