@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 87** · 24 Dec 2026
+**Version 88** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,31 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Old-course rebuild: AI Builder (`ai-builder`) · improved before building (v88)
+
+Owner (24 Dec): "Should I rebuild the 5 old courses the new way, so their videos go onto our website automatically?"
+→ "Yeah, do it as quickly as possible" (replaces the P8-27/P8-30 re-render plan for this course). Own session, process
+of brief `docs/briefs/cb45.md`; tracker "Course build: AI Builder (old course rebuild)" (OC3-xx).
+
+- **What was there** (`course_learner_records`, run 51556275730): PUBLISHED, ₹99, 12 sections, 60 lessons all on
+  YouTube, 46 labs, 11 quizzes; 23 active enrolments, all from ₹0 orders; lesson progress 9 rows from 4 learners; no
+  bookmarks, notes, ratings, community posts, quiz attempts or lab progress. Under "Replace; tiny progress is fine" the
+  old lessons are replaced in place (backup first, `--clear-progress`); everyone enrolled keeps access; the price stays
+  ₹99 and the course stays paid (FP-00).
+- **Shape (same topic, audience and order as the old course):** 12 sections, **60 lessons** (57 new course-only
+  `ai-builder.NN`, 3 reused: `core-ai.12`, `core-ai-risk.04`, `core-ai.11`), **22 labs** that build one project, the
+  TrailMart Support Copilot, in the learner's own repository in a GitHub Codespace with small open models in Ollama
+  (no paid key; an optional cloud deploy lab and a free-Colab LoRA lab), **12 quizzes**. Outline script wm-content
+  `generator/inputs/outlines/ai-builder.py`.
+- **Current state taught (read 24 Dec):** Claude 5 family, GPT-6.x/5.6 and Gemini named as families only, no prices
+  or ids in narration; MCP specification 2026-07-28 (stateless protocol layer, extensions, HTTP+SSE, Roots, Sampling and
+  Logging deprecated) under the Agentic AI Foundation; Agent Skills (SKILL.md, progressive disclosure); Amazon ECS
+  Express Mode (21 Nov 2025); India's DPDP Rules 2025 (13 Nov 2025; consent managers Nov 2026; main duties 13 May
+  2027); EU AI Act (prohibitions Feb 2025, GPAI Aug 2025, high-risk moved by the Digital Omnibus to Dec 2027 / Aug 2028).
+- **Words:** no "dabeer.ai", "subscribe", "YouTube" or "free course" anywhere; Kokoro `am_fenrir`.
+- **Open point:** the importer refuses `--replace` on a Published course and never deletes a lesson with a video (a
+  YouTube link counts), so replacing a Published old course needs a backend path; raised with the parent (OC3-04).
 
 ### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
 
