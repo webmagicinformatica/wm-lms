@@ -9,7 +9,7 @@
 - 26 covers rendered with `docs/design/course-images/render.js` (same composition as the LFCS, PCA and Docker
   covers), uploaded and set: run 51483529383 printed "cover set" for all 26 and skipped none.
 - `--missing` after the deploy (run 51483447340): 27 courses without a cover, the 26 above plus
-  `aiops-for-devops-and-cloud-engineers` (Coming soon). No draft course was missing one. The AIOps cover is in this PR.
+  `aiops-for-devops-and-cloud-engineers` (Coming soon). No draft course was missing one. The AIOps cover followed in #380 (run 51485266096); `--missing` afterwards (run 51485311343): 0 courses without a cover.
 - KCNA, CKA, CKAD, CKS and Kubernetes: Zero to Pro got their covers from their own course sessions (#360, #362,
   #363, #365, #371). The covers made for them here were dropped and theirs were kept.
 - AZ-104, AZ-305, AZ-401, AZ-900, the Google Cloud ACE/Digital Leader/Architect courses and other courses that
