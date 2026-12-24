@@ -1,0 +1,96 @@
+{
+  "slug": "aws",
+  "outcomes": [
+    "Understand cloud basics and the core AWS services",
+    "Build and run workloads on AWS: IAM, VPC, EC2, S3, RDS, Lambda and monitoring",
+    "Build generative AI apps with Amazon Bedrock",
+    "Prepare for AWS certifications from Cloud Practitioner to Professional and Specialty"
+  ],
+  "audience": "Anyone starting with AWS, and AWS users preparing for certification.",
+  "prerequisites": "No AWS experience needed for the first courses.\nAn AWS free account for the labs; labs include clean-up steps.",
+  "faqs": [
+    {
+      "question": "Where should I start?",
+      "answer": "Start with AWS Foundation, the hands-on introduction. Then take the certification that matches your goal: Cloud Practitioner or AI Practitioner for a first certificate, Solutions Architect, Developer or CloudOps at associate level, then the Professional and Specialty exams."
+    },
+    {
+      "question": "Which certification should I take first?",
+      "answer": "If you are new to AWS, Cloud Practitioner. If you have some hands-on experience, go straight to Solutions Architect – Associate, the one employers ask for most. Each certification has a mock test under Mock tests."
+    },
+    {
+      "question": "Can I get the whole path with Premium?",
+      "answer": "Yes. Premium includes every available course in this path and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "aws-foundation",
+      "stage": "Start here"
+    },
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "generative-ai-on-aws-bedrock",
+      "stage": "Build on AWS"
+    },
+    {
+      "slug": "aws-certified-cloud-practitioner",
+      "stage": "Foundational certifications"
+    },
+    {
+      "slug": "aws-certified-ai-practitioner-exam-prep",
+      "stage": "Foundational certifications"
+    },
+    {
+      "slug": "aws-certified-solutions-architect-associate",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "aws-certified-developer-associate",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "aws-certified-sysops-administrator",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "aws-solutions-architect-professional-exam-prep",
+      "stage": "Professional and Specialty"
+    },
+    {
+      "slug": "aws-devops-engineer-professional-exam-prep",
+      "stage": "Professional and Specialty"
+    },
+    {
+      "slug": "aws-generative-ai-developer-professional-exam-prep",
+      "stage": "Professional and Specialty"
+    },
+    {
+      "slug": "aws-certified-security-specialty-exam-prep",
+      "stage": "Professional and Specialty"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "AWS Cloud Engineer / Cloud Support Associate",
+      "summary": "Builds and supports workloads on EC2, VPC, IAM, S3 and RDS.",
+      "experience": "0–3 years"
+    },
+    {
+      "title": "AWS DevOps Engineer",
+      "summary": "Runs EKS, Terraform and CI/CD on AWS.",
+      "experience": "3–7 years"
+    },
+    {
+      "title": "AWS Solutions Architect",
+      "summary": "Designs AWS systems and multi-account landing zones; often asks for the SA certificate.",
+      "experience": "2–5 years at the low end, mostly 8+"
+    }
+  ],
+  "job_keywords": [
+    "aws",
+    "amazon web services"
+  ]
+}

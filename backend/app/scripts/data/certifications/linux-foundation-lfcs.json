@@ -13,5 +13,36 @@
       "slug": "lfcs-exam-prep",
       "stage": "Exam prep"
     }
+  ],
+  "job_roles": [
+    {
+      "title": "Cloud Support Associate / Engineer",
+      "summary": "Troubleshoots customer cloud issues across Linux, networking and core services, often in shifts.",
+      "experience": "0–2 years (freshers hired)"
+    },
+    {
+      "title": "Cloud Operations Engineer (L1/L2)",
+      "summary": "Runs day-to-day Azure and AWS operations: VMs, backups, monitoring, patching, tickets under ITIL.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Azure / AWS Administrator",
+      "summary": "Manages identities, networks, storage and compute in Azure or AWS, scripts routine tasks.",
+      "experience": "2–5 years"
+    },
+    {
+      "title": "Cloud Engineer",
+      "summary": "Builds and runs cloud infrastructure with Terraform, CI/CD and containers; broader than pure admin.",
+      "experience": "0–3 years at entry, 5+ for senior"
+    }
+  ],
+  "job_keywords": [
+    "cloud administrator",
+    "cloud admin",
+    "cloud support",
+    "cloud operations",
+    "azure administrator",
+    "aws administrator",
+    "cloud engineer"
   ]
 }

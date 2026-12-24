@@ -1,0 +1,87 @@
+{
+  "slug": "docker-container-orchestration-path",
+  "outcomes": [
+    "Build, run and ship containers with Docker and Docker Compose",
+    "Deploy and manage applications on Kubernetes",
+    "Deliver to Kubernetes with GitOps and Argo",
+    "Prepare for KCNA, CKA, CKAD, CKS and CAPA"
+  ],
+  "audience": "Developers, DevOps engineers and administrators working with containers.",
+  "prerequisites": "Basic command line.\nA laptop that can run Docker, or a free GitHub Codespaces account.",
+  "faqs": [
+    {
+      "question": "Where should I start?",
+      "answer": "Start with Docker: Zero to Pro, then Kubernetes: Zero to Pro. After that, KCNA is a gentle first certificate; CKA suits administrators and CKAD suits developers. CKS needs the CKA first."
+    },
+    {
+      "question": "Are the Kubernetes exams hands-on?",
+      "answer": "CKA, CKAD and CKS are performance-based: you solve tasks in a live cluster. Our courses use labs that work the same way. KCNA and CAPA are multiple choice. Each has a mock test under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole path with Premium?",
+      "answer": "Yes. Premium includes every available course in this path and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Start here"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Kubernetes"
+    },
+    {
+      "slug": "gitops-with-argo-cd",
+      "stage": "Kubernetes"
+    },
+    {
+      "slug": "kcna-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cka-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "ckad-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cks-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "capa-argo-exam-prep",
+      "stage": "Certify"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Kubernetes / Platform Engineer",
+      "summary": "Operates production clusters: upgrades, ingress, autoscaling, Helm.",
+      "experience": "3–6 years"
+    },
+    {
+      "title": "DevOps Engineer (containers)",
+      "summary": "Builds images and deploys to EKS, AKS or GKE through pipelines.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Site Reliability Engineer",
+      "summary": "Keeps containerised services reliable and observable.",
+      "experience": "3–6 years"
+    }
+  ],
+  "job_keywords": [
+    "kubernetes",
+    "k8s",
+    "container",
+    "openshift",
+    "platform engineer"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "slug": "generative-ai-engineer",
+  "outcomes": [
+    "Write clean Python and use Git and AI coding assistants every day",
+    "Build LLM apps with RAG, tool calling and structured output, and measure them with evaluations",
+    "Build AI agents with memory and MCP connections, and put them behind your own APIs",
+    "Deploy and monitor AI apps in containers and in production",
+    "Build generative AI on AWS with Amazon Bedrock",
+    "Prepare for an AI developer certification on AWS, Azure or Google Cloud"
+  ],
+  "audience": "Developers who want to move into generative AI or AI engineer roles.\nStudents and freshers who write some code and want to build LLM apps employers ask for.\nData and cloud engineers adding AI to their work.",
+  "prerequisites": "Basic programming (Python is taught in the track).\nBasic command line.\nA free model API account or a local model for the labs; cloud accounts for the cloud courses.",
+  "faqs": [
+    {
+      "question": "What does a Generative AI Engineer do?",
+      "answer": "They build features on top of large language models: chat and search over company documents (RAG), tools the model can call, agents that complete multi-step tasks, and the APIs and monitoring around them. Job titles include Generative AI Engineer, AI Engineer, Agentic AI Engineer and LLM Application Developer."
+    },
+    {
+      "question": "Do I need to take the courses in order?",
+      "answer": "Take the foundations first, then AI Builder, which the agent, API and LLMOps courses build on. In the last stage, pick the certification for the cloud you want to work on: AWS, Azure or Google Cloud. You don't need all three."
+    },
+    {
+      "question": "Is this track for beginners?",
+      "answer": "It starts gently, and many Generative AI Engineer ads accept 0–4 years of experience, so it is one of the better AI routes for freshers. You still need to practise and build projects of your own; the track gives you several to start from."
+    },
+    {
+      "question": "Does this track include a certification?",
+      "answer": "Every available course gives you a certificate of completion. The last stage prepares you for the AWS Certified Generative AI Developer – Professional, Microsoft Azure AI-103 or Google Cloud Professional Agentic Architect exam, each with a mock test under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Optional: new to AI"
+    },
+    {
+      "slug": "intro-to-python",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "git-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "ai-coding-assistants-for-engineers",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Build LLM apps and agents"
+    },
+    {
+      "slug": "ai-agents-in-practice",
+      "stage": "Build LLM apps and agents"
+    },
+    {
+      "slug": "apis-and-integrations-for-ai-engineers",
+      "stage": "Build LLM apps and agents"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Ship to production"
+    },
+    {
+      "slug": "llmops-running-ai-in-production",
+      "stage": "Ship to production"
+    },
+    {
+      "slug": "generative-ai-on-aws-bedrock",
+      "stage": "Ship to production"
+    },
+    {
+      "slug": "aws-generative-ai-developer-professional-exam-prep",
+      "stage": "Certify on your cloud (pick one)"
+    },
+    {
+      "slug": "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
+      "stage": "Certify on your cloud (pick one)"
+    },
+    {
+      "slug": "google-cloud-professional-agentic-architect-exam-prep",
+      "stage": "Certify on your cloud (pick one)"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Generative AI Engineer",
+      "summary": "Builds LLM features: RAG pipelines, prompt and tool calling, vector search, served behind APIs.",
+      "experience": "0–4 years; many posts 2–4"
+    },
+    {
+      "title": "AI Engineer",
+      "summary": "Ships production AI systems end to end: Python services, LLM APIs, evaluation and monitoring.",
+      "experience": "2–7 years"
+    },
+    {
+      "title": "Agentic AI Engineer",
+      "summary": "Designs multi-agent workflows with LangGraph or similar, tool use, memory, MCP and A2A integrations.",
+      "experience": "2–6 years; rarely entry level"
+    },
+    {
+      "title": "LLM Application Developer (Bedrock / Azure OpenAI)",
+      "summary": "Builds GenAI apps on managed cloud model services and integrates them with enterprise systems.",
+      "experience": "3–6 years"
+    }
+  ],
+  "job_keywords": [
+    "generative ai",
+    "genai",
+    "gen ai",
+    "llm engineer",
+    "ai engineer",
+    "agentic ai",
+    "rag engineer"
+  ]
+}

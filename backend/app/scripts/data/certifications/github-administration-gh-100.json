@@ -17,5 +17,28 @@
       "slug": "github-administration-gh-100-exam-prep",
       "stage": "Exam prep"
     }
+  ],
+  "job_roles": [
+    {
+      "title": "DevOps Engineer (GitHub Actions)",
+      "summary": "Builds and secures CI/CD with GitHub Actions, including self-hosted runners and OIDC to clouds.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Build and Release Engineer",
+      "summary": "Owns release pipelines; many posts mention moving Jenkins pipelines to GitHub Actions.",
+      "experience": "2–8 years"
+    },
+    {
+      "title": "DevSecOps / GitHub Security Engineer",
+      "summary": "Configures GitHub Advanced Security: code scanning with CodeQL, secret scanning, Dependabot.",
+      "experience": "4–8 years; not entry level"
+    }
+  ],
+  "job_keywords": [
+    "github",
+    "release engineer",
+    "build engineer",
+    "devsecops"
   ]
 }

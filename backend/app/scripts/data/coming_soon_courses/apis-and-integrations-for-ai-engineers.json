@@ -1,0 +1,43 @@
+{
+  "slug": "apis-and-integrations-for-ai-engineers",
+  "title": "APIs and Integrations for AI Engineers: FastAPI, REST, SQL and Webhooks",
+  "price": 129,
+  "category": "agentic-ai",
+  "description": "The backend skills AI engineering and Forward Deployed Engineer jobs ask for: build REST APIs with FastAPI, call other companies' APIs, handle OAuth and API keys, webhooks and retries, and read and write SQL databases so your AI app fits into a customer's systems.",
+  "tools": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLite",
+    "Postman",
+    "Docker"
+  ],
+  "highlights": [
+    "Short video lessons on one idea each, with written notes",
+    "A quiz with explained answers after every section",
+    "Hands-on labs on free tiers or your own laptop",
+    "Put an AI feature behind your own FastAPI service",
+    "Connect to real APIs with OAuth, pagination and rate limits",
+    "SQL from first query to joins, indexes and safe migrations"
+  ],
+  "who_this_is_for": [
+    "Developers and freshers aiming for AI engineer or Forward Deployed Engineer roles",
+    "AI Builder learners who need to connect their apps to real systems",
+    "Cloud and DevOps engineers who want to write small backend services"
+  ],
+  "prerequisites": [
+    "Comfortable writing basic Python",
+    "Basic command line",
+    "Docker basics help for the later labs"
+  ],
+  "learning_outcomes": [
+    "Design and build a REST API with FastAPI, validation and tests",
+    "Call third-party APIs with authentication, pagination, retries and rate limits",
+    "Receive and verify webhooks",
+    "Write SQL queries, joins and aggregations, and design simple tables",
+    "Connect an AI feature to a database and an API safely",
+    "Package and document an integration so a customer can run it"
+  ],
+  "seo_title": "FastAPI, REST APIs and SQL for AI",
+  "seo_description": "Learn FastAPI, REST, OAuth, webhooks and SQL to connect AI apps to real systems. Self-paced course for AI engineers."
+}

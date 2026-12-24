@@ -1,0 +1,44 @@
+{
+  "slug": "ai-agents-in-practice",
+  "title": "AI Agents in Practice: Tools, Memory, MCP and Evaluation",
+  "price": 129,
+  "category": "agentic-ai",
+  "description": "Build AI agents that do real work: call tools and APIs safely, keep memory, plan multi-step tasks, connect to systems through MCP servers, and prove they work with evaluations and tracing before they reach users.",
+  "tools": [
+    "Python",
+    "Claude",
+    "OpenAI",
+    "LangGraph",
+    "Model Context Protocol",
+    "Docker"
+  ],
+  "highlights": [
+    "Short video lessons on one idea each, with written notes",
+    "A quiz with explained answers after every section",
+    "Hands-on labs on free tiers or your own laptop",
+    "Build an agent with tools, memory and guardrails, then evaluate it",
+    "Write and connect your own MCP server",
+    "A capstone agent you can show in interviews"
+  ],
+  "who_this_is_for": [
+    "Developers moving into AI engineering or Forward Deployed Engineer roles",
+    "AI Builder learners ready for multi-step agents",
+    "Engineers who must connect agents to company systems safely"
+  ],
+  "prerequisites": [
+    "Comfortable writing basic Python",
+    "Have built a simple LLM app (AI Builder covers this)",
+    "A free model API account or a local model"
+  ],
+  "learning_outcomes": [
+    "Explain when an agent helps and when a simple workflow is better",
+    "Give an agent tools with clear schemas, limits and error handling",
+    "Add short-term and long-term memory",
+    "Build and connect an MCP server to an agent",
+    "Coordinate several agents on one task",
+    "Evaluate, trace and debug agent runs",
+    "Add guardrails: approvals, permissions and cost limits"
+  ],
+  "seo_title": "AI Agents Course: Tools, MCP, Evals",
+  "seo_description": "Build AI agents with tools, memory and MCP servers, and test them with evaluations and tracing. Hands-on, self-paced course."
+}
