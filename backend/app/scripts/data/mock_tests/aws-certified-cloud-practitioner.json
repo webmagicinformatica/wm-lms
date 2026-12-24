@@ -1,5 +1,6 @@
 {
   "certification_slug": "aws-certified-cloud-practitioner",
+  "certification_fill_empty": true,
   "exam_code": "CLF-C02",
   "duration_minutes": 90,
   "pass_percent": 70,
