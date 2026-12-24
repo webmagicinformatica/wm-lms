@@ -295,6 +295,27 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Networking for Cloud and DevOps (owner, 24 Dec)
+
+`networking-for-cloud-and-devops`, row 43 of `curriculum-resume.md` (existing empty Coming-soon shell), wave 9, its
+own session (brief `docs/briefs/cb43.md`; plan BLUEPRINT v80). Written in the session, no API key. Not an exam
+course: no mock-test pack. Owns the shared `net.*` lessons (registry wm-content `generator/inputs/net-shared.md`).
+Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB43-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `net.*` lessons; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51498325269): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace | Decision | You |
+| CB43-01 | done | Research 24 Dec (TLS lifetimes, Azure private subnets by default, AWS IPv4 charge and regional NAT gateway, flow logs); registry `net-shared.md` with `net.01`–`.25` (wm-content #92) | Planning | Claude |
+| CB43-02 | done | Plan (BLUEPRINT v80): 13 sections, 50 lessons (25 new `net.*`, 2 course-only, 23 reused), 14 labs, 13 quizzes; outline script `generator/inputs/outlines/networking-for-cloud-and-devops.py` | Planning | Claude |
+| CB43-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`; namespace labs run for real | Content | Claude |
+| CB43-04 | todo | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB43-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB43-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB43-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB43-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB43-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb43-networking.md`, CHANGELOG | Quality | Claude |
+| CB43-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Cloud Computing Fundamentals (owner, 24 Dec)
 
 `cloud-computing-fundamentals`, row 44 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave
