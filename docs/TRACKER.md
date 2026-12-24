@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 232 | 10 | 59 | 24 |
+| 234 | 8 | 59 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -306,8 +306,8 @@ as Coming soon; add a "jobs this path prepares you for" section. Plan: BLUEPRINT
 | PATH-05 | todo | Every learning path: courses, order, stages, outcomes, audience, prerequisites, FAQs; new GitHub path | Content | Claude |
 | PATH-06 | in_progress | Every certification page: prerequisite courses before the exam course (data for all 39 in #442; applied on live after merge) | Content | Claude |
 | PATH-07 | todo | Certification pages for GH-900, GH-200, GH-300, GH-500 (facts checked; mock packs later) | Content | Claude |
-| PATH-08 | in_progress | Jobs section backend: roles on paths and certification pages, public endpoint with live matches | Backend | Claude |
-| PATH-09 | in_progress | Jobs section on path and certification pages (desktop and phone), admin editing and help text | Frontend | Claude |
+| PATH-08 | done (#449) | Jobs section backend: roles on paths and certification pages, public endpoint with live matches | Backend | Claude |
+| PATH-09 | done (#449) | Jobs section on path and certification pages (desktop and phone), admin editing and help text | Frontend | Claude |
 | PATH-10 | todo | Role data for every path and certification page | Content | Claude |
 | PATH-11 | todo | Tests, screenshots, independent review, docs (guides, HANDOFF, CHANGELOG) | QA | Claude |
 | PATH-12 | todo | Apply on live (dry run first) and check every page | Ops | Claude |

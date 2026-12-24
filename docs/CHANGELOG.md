@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Jobs on path and certification pages, PATH-08, PATH-09)
+
+- **"Jobs this path prepares you for"** on every learning path and career track page, and **"Jobs this
+  certification helps you get"** on every certification page, with a **Jobs** tab in the page menu:
+  - the roles the path leads to (title, what the job involves, typical experience), written by admins;
+  - how many open jobs on our job board match it (by job title keyword, or by at least two of the skills its
+    courses teach), up to three examples (title, company, city) and the companies hiring now;
+  - a **See matching jobs** button, and one line saying Premium shows match scores and how to apply.
+  No apply links on these pages. The section is hidden when there's nothing to show.
+- **Admin:** a **Jobs** tab in the path and certification editors for the roles (up to 6) and job title keywords
+  (up to 12).
+- New public endpoints `GET /api/catalog/learning-paths/{slug}/jobs` and `/api/catalog/certifications/{slug}/jobs`;
+  migration `e9b4c2d7a1f6` adds `job_roles` and `job_keywords`. No roles are filled in yet: they're added per
+  path in the editor (or by PATH-02's research). Test report: `docs/testing/path-08-09-jobs-section.md`.
 ## 24 Dec 2026 (Path and certification scripts, PATH-03, PATH-06)
 
 - Admin scripts (run through "Run a course setup script", dry run first):
