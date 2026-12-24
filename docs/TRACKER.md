@@ -443,10 +443,10 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | OC4-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹75); replace in place; `--clear-progress`. Learners (run 51559435273): PUBLISHED, 39 YouTube lessons, 2 quizzes, 18 labs; 2 enrolments from 2 paid Razorpay orders (₹150 in all); no progress, bookmarks, notes, ratings, posts, quiz or lab records → replace, both keep access; counts sent to the parent | Decision | You |
-| OC4-01 | in_progress | Plan: outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
-| OC4-02 | todo | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| OC4-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
-| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04; backend path with the parent) | Content | Claude |
+| OC4-01 | done | Plan (wm-content #104): outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
+| OC4-02 | done | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` (wm-content #104) | Content | Claude |
+| OC4-03 | done | Validate (0/0), `check` (0 problems), unit tests (108 OK), three independent reviews (quizzes; labs 1–5; labs 6–13), every finding fixed (wm-content #104) | Quality | Claude |
+| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04). Proposed to the parent: Coming soon for a few minutes → replace from the branch → republish at ₹75. wm-content #104 is held unmerged until then (a merge would import in place next to the old lessons) | Content | Claude |
 | OC4-05 | todo | Videos: every lesson is reused with its published video, so no renderer jobs; confirm each lesson plays our video after import | Content | Claude |
 | OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
 | OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
