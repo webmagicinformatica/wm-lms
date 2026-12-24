@@ -330,7 +330,7 @@ that the Terraform Associate course (row 46) reuses. Content lives in `wm-conten
 | CB45-06 | done | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video: renderer #129 (48 jobs, `course_title: ""`), 48 lessons claimed (run 51514778454), daily run 51515303360 rendered all 48; 50/50 lessons have a video (run 51531272399) | Content | Claude |
 | CB45-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos: the two reused jobs (`core-security.06`, `core-iac.06`) render no course name, opening and end stills checked | Quality | Claude |
 | CB45-08 | done | Cover image (render.js, Terraform mark with the tool icons) and `set_course_images --replace` (#404) | Content | Claude |
-| CB45-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb45-terraform.md`, CHANGELOG: all pass, no horizontal scroll, 0 console errors (this PR) | Quality | Claude |
+| CB45-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb45-terraform.md`, CHANGELOG: all pass, no horizontal scroll, 0 console errors (#421) | Quality | Claude |
 | CB45-10 | done | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`): published at ₹129, runs 51531881870 (dry run) and 51532126197 | Publishing | Claude |
 ## Course build: Networking for Cloud and DevOps (owner, 24 Dec)
 

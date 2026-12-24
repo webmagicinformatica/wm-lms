@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 (Terraform: Zero to Pro, CB45, wm-content #90, #99, wm-lms #395, #404, #411)
+## 24 Dec 2026 (Terraform: Zero to Pro, CB45, wm-content #90, #99, wm-lms #395, #404, #411, #421)
 
 - **Course rebuilt and published:** **Terraform: Zero to Pro**, ₹129.
   - 10 sections, 50 video lessons (about 4 hr), 16 guided labs and 10 quizzes (100 questions).

@@ -6,7 +6,7 @@ https://webmagicinformatica.com/courses/terraform-for-beginners
 **Where the work is:**
 - Content: wm-content #90 (shared `tf-core` registry) and #99 (course).
 - Plan and tracker: wm-lms #395 (BLUEPRINT v83).
-- Cover: #404. Tracker: #411 and this PR.
+- Cover: #404. Tracker: #411 and #421 (this report).
 - Videos: renderer #129.
 - Tracker items: CB45-00 to CB45-10.
 
