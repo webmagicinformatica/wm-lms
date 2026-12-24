@@ -277,6 +277,13 @@ const COURSES = [
     accent: "#fb923c",
   },
   {
+    slug: "google-cloud-associate-cloud-engineer",
+    glow: "#4285f4", glow2: "#34a853",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
+    tiles: [c("kubernetes", "#326CE5"), c("terraform", "#844FBA"), c("googlecloudstorage", "#4285F4"), c("googlebigquery", "#4285F4"), g("terminal", "#111827"), g("shield", "#34A853")],
+    accent: "#60a5fa",
+  },
+  {
     slug: "google-cloud-digital-leader",
     glow: "#4285f4", glow2: "#34a853",
     centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },

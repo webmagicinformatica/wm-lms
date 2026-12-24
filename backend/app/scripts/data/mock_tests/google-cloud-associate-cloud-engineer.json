@@ -1,0 +1,2228 @@
+{
+  "certification_slug": "google-cloud-associate-cloud-engineer",
+  "exam_code": "Associate Cloud Engineer",
+  "duration_minutes": 120,
+  "certification": {
+    "title": "Google Cloud Associate Cloud Engineer",
+    "description": "Shows that you can deploy and secure applications, services and infrastructure on Google Cloud, monitor operations across multiple projects and maintain enterprise solutions, supported by AI tooling such as Gemini Cloud Assist and the Gemini CLI: set up a cloud solution environment, plan and implement a solution, keep it running, and configure access and security.",
+    "official_url": "https://cloud.google.com/learn/certification/cloud-engineer",
+    "exam_duration": "2 hours",
+    "exam_questions": "50 to 60 multiple-choice and multiple-select questions",
+    "exam_fee": "USD 125 plus tax where applicable",
+    "exam_delivery": "Online-proctored from a remote location, or onsite at a testing center; English, Japanese, Spanish and Portuguese"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "google-cloud-associate-cloud-engineer"
+  ],
+  "domains": [
+    {
+      "name": "Setting up a cloud solution environment",
+      "weight": 20
+    },
+    {
+      "name": "Planning and implementing a cloud solution",
+      "weight": 30
+    },
+    {
+      "name": "Ensuring the successful operation of a cloud solution",
+      "weight": 30
+    },
+    {
+      "name": "Configuring access and security",
+      "weight": 20
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "You need to copy 300 TB of objects from an Amazon S3 bucket to Cloud Storage, and repeat the copy every night for new objects. What should you use?",
+          "options": [
+            "Transfer Appliance shipped to the other cloud provider's data centre",
+            "Storage Transfer Service with a scheduled transfer job from the S3 bucket",
+            "`gcloud storage cp` from Cloud Shell in a loop",
+            "A BigQuery load job that reads directly from the S3 bucket"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Storage Transfer Service moves large amounts of data from other clouds, HTTP sources or file systems into Cloud Storage, and can run on a schedule, copying only new or changed objects. Cloud Shell has limited resources and time, so it's unsuited to hundreds of terabytes. Transfer Appliance is for offline transfers from your own sites. BigQuery load jobs load data into tables, not into Cloud Storage.",
+          "references": [
+            {
+              "title": "Storage Transfer Service overview",
+              "url": "https://cloud.google.com/storage-transfer/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Nobody except a break-glass group may delete projects anywhere in the organization, even if they hold the Owner role on a project. What should you use?",
+          "options": [
+            "An organization deny policy on `resourcemanager.projects.delete`, excepting break-glass",
+            "An organization policy constraint that hides the delete button in the console",
+            "A custom role without the delete permission granted at the organization level",
+            "An allow policy on each project that grants Owner only to the break-glass group"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Deny policies are checked before allow policies, so they block a permission even for principals who hold a role that includes it, and they can list exceptions. Allow policies only add access, so they can't remove Owner granted elsewhere. Organization policies constrain resource configuration rather than IAM permissions. Granting a custom role doesn't remove permissions from other roles.",
+          "references": [
+            {
+              "title": "Deny policies",
+              "url": "https://cloud.google.com/iam/docs/deny-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A company has three business units. Each unit runs separate development and production projects, and the security team must apply different IAM policies to each unit while keeping some policies common to the whole company. How should you structure the resource hierarchy?",
+          "options": [
+            "One project per business unit, with development and production separated by labels",
+            "One folder per business unit under the organization, with each unit's projects inside its folder",
+            "One organization per business unit, linked to a shared billing account",
+            "All projects directly under the organization, with IAM conditions on project names"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Folders group projects so that IAM and organization policies set on a folder are inherited by every project inside it, while policies set on the organization still apply to everything. Separating environments with labels inside one project does not isolate IAM, quotas or billing. Several organizations would make company-wide policies impossible to set in one place. IAM conditions on names work but are fragile and hard to audit compared with folders.",
+          "references": [
+            {
+              "title": "Resource hierarchy",
+              "url": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A global retail application needs a relational database with strong consistency for inventory updates from users on three continents, and must scale writes horizontally. Which product fits?",
+          "options": [
+            "Bigtable",
+            "Cloud SQL for PostgreSQL with cross-region read replicas",
+            "Spanner",
+            "Firestore in Datastore mode"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Spanner is a relational database that scales horizontally and offers strong consistency across regions, which suits global transactions such as inventory. Cloud SQL scales writes vertically on one primary, and its cross-region replicas are read-only and asynchronous. Bigtable is a wide-column NoSQL database without SQL joins or multi-row transactions of this kind. Firestore is a document database.",
+          "references": [
+            {
+              "title": "Spanner overview",
+              "url": "https://cloud.google.com/spanner/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A database runs on a single Compute Engine VM. If its zone fails, you must be able to start a VM in another zone of the same region with the data up to the moment of failure. Which disk should you use?",
+          "options": [
+            "A zonal Hyperdisk Extreme volume with the maximum provisioned IOPS",
+            "A zonal Persistent Disk with hourly snapshots stored in a multi-region location",
+            "A Local SSD, because its data is copied to another zone when the VM stops",
+            "A regional Persistent Disk, or Hyperdisk Balanced High Availability, replicated across two zones"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Regional Persistent Disk and Hyperdisk Balanced High Availability replicate writes synchronously between two zones in a region, so you can force-attach the disk to a VM in the other zone with no data loss. Hourly snapshots could lose up to an hour of data. Local SSD data is lost when the VM stops or the host fails. Hyperdisk Extreme offers high performance but is zonal.",
+          "references": [
+            {
+              "title": "About synchronous disk replication",
+              "url": "https://cloud.google.com/compute/docs/disks/about-regional-persistent-disk"
+            },
+            {
+              "title": "Choose a disk type",
+              "url": "https://cloud.google.com/compute/docs/disks"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A nightly batch job can restart from checkpoints and needs to run as cheaply as possible on Compute Engine. Which configuration fits?",
+          "options": [
+            "Spot VMs in a managed instance group, with the job saving checkpoints to Cloud Storage",
+            "Spot VMs with a guaranteed run time of 24 hours before they can be reclaimed",
+            "Standard VMs with automatic restart turned off to reduce the hourly price",
+            "Standard VMs with a three-year committed use discount for the batch hours only"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Spot VMs cost much less than standard VMs, and Compute Engine can reclaim them at any time with a short notice, so they suit fault-tolerant batch work that checkpoints its progress. A managed instance group recreates reclaimed VMs when capacity returns. Spot VMs have no guaranteed minimum run time and no maximum unless you set one, unlike the older preemptible VMs, which always stopped after 24 hours. Committed use discounts need steady use for the whole term, and the restart setting doesn't change price.",
+          "references": [
+            {
+              "title": "Spot VMs",
+              "url": "https://cloud.google.com/compute/docs/instances/spot"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A web application serves users worldwide over HTTPS from managed instance groups in three regions. Users should be sent to the nearest healthy backend through one IP address. Which load balancer should you choose?",
+          "options": [
+            "Regional internal Application Load Balancer",
+            "Regional external passthrough Network Load Balancer",
+            "Regional external proxy Network Load Balancer",
+            "Global external Application Load Balancer"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The global external Application Load Balancer handles HTTP and HTTPS at layer 7, uses one global anycast IP address and sends each user to the nearest backend with capacity. Regional load balancers serve backends in one region, so they can't route users worldwide through one IP. Internal load balancers aren't reachable from the internet.",
+          "references": [
+            {
+              "title": "Choose a load balancer",
+              "url": "https://cloud.google.com/load-balancing/docs/choosing-load-balancer"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "Several teams each have their own project, but a central network team must manage one VPC network, its subnets and firewall rules for all of them. What should you set up?",
+          "options": [
+            "VPC Network Peering between every team's project and the network team's project",
+            "Shared VPC, with a host project owned by the network team and the teams' projects attached as service projects",
+            "A single project for all teams, with each team's resources separated by labels",
+            "A separate VPC network in each project, with identical firewall rules applied by a script"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Shared VPC lets a host project own the network while service projects create resources in its subnets, so the network team controls subnets, routes and firewall rules centrally and teams keep their own projects. Peering connects separate networks, each still managed by its own project. Scripted copies drift over time. One shared project loses project-level isolation for IAM, quotas and billing.",
+          "references": [
+            {
+              "title": "Shared VPC overview",
+              "url": "https://cloud.google.com/vpc/docs/shared-vpc"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "You want SSH access to Linux VMs to be controlled by IAM, so that removing a person's role removes their access, with no SSH keys kept in project metadata. What should you do?",
+          "options": [
+            "Create a firewall rule that allows port 22 only from the users' office IP ranges",
+            "Grant the Compute Instance Admin role, which copies each user's key into the VM",
+            "Block project-wide SSH keys on each VM and add each user's key to the instance metadata",
+            "Set the `enable-oslogin` metadata to `TRUE` and grant the Compute OS Login role to the users who need access"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "OS Login links Linux accounts on the VM to Google identities and checks IAM at sign-in, so access follows roles such as Compute OS Login or Compute OS Admin Login. Keys in instance metadata still have to be removed by hand when someone leaves. Instance Admin is a broad role and doesn't replace key management. A firewall rule limits where connections come from, not who can sign in.",
+          "references": [
+            {
+              "title": "Set up OS Login",
+              "url": "https://cloud.google.com/compute/docs/oslogin/set-up-oslogin"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "An auditor asks for a list of every Cloud Storage bucket in the organization that has a public IAM binding. What is the fastest way to get it? (Choose two.)",
+          "options": [
+            "Ask Gemini Cloud Assist in the console to find buckets with public access and check the results it links to",
+            "Run `gcloud storage buckets describe` in each project, one bucket at a time",
+            "Open the IAM page of each project and look for the Storage Object Viewer role",
+            "Run `gcloud asset search-all-iam-policies` at the organization scope with a query for `allUsers` or `allAuthenticatedUsers`",
+            "Export the organization's billing data to BigQuery and filter on Cloud Storage SKUs"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Cloud Asset Inventory can search IAM policies across an organization, folder or project, so one search finds bindings for `allUsers` and `allAuthenticatedUsers`. Gemini Cloud Assist can analyse resources in natural language and points you to the matching resources, which you should still check. Describing each bucket or reading each project's IAM page is slow and misses bucket-level bindings. Billing data contains costs, not IAM policies.",
+          "references": [
+            {
+              "title": "Cloud Asset Inventory overview",
+              "url": "https://cloud.google.com/asset-inventory/docs/overview"
+            },
+            {
+              "title": "Gemini Cloud Assist overview",
+              "url": "https://cloud.google.com/cloud-assist/overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A web tier on Compute Engine must keep running if a zone fails and must add VMs when average CPU use passes 60%. What should you create? (Choose two.)",
+          "options": [
+            "A regional managed instance group with an autoscaling policy targeting 60% CPU utilisation",
+            "A zonal unmanaged instance group with an uptime check",
+            "A snapshot schedule that copies the boot disk to a second zone",
+            "An instance template that describes the VM",
+            "A machine image of one running VM, attached to an internal load balancer"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "A managed instance group creates identical VMs from an instance template, and a regional MIG spreads them across zones so the group survives the loss of one zone. An autoscaling policy with a CPU utilisation target adds and removes VMs automatically. Unmanaged instance groups can't autoscale or autoheal. Snapshot schedules protect data rather than keep a service running, and a machine image isn't a scaling configuration.",
+          "references": [
+            {
+              "title": "Autoscaling groups of instances",
+              "url": "https://cloud.google.com/compute/docs/autoscaler"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "Finance wants an email when a project's monthly spend reaches 50%, 90% and 100% of US$500, and a Cloud Run function must stop non-essential services when spend passes the budget. Which configuration meets both needs?",
+          "options": [
+            "A Cloud Monitoring alerting policy on the billing metric with a webhook to the function",
+            "A Cloud Billing budget with three threshold rules and a Pub/Sub topic connected for programmatic notifications",
+            "A BigQuery billing export with a scheduled query that emails finance each morning",
+            "A Cloud Billing budget with three threshold rules and a cap that stops billing at 100%"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A budget can send email alerts at percentage thresholds and publish notifications to a Pub/Sub topic, which a function can subscribe to and act on. Budgets don't cap spending on their own, so automated action is how you respond. There is no standard monitoring metric for project spend to alert on in this way. A daily export query is slow and isn't connected to any automatic action.",
+          "references": [
+            {
+              "title": "Create, edit or delete budgets and budget alerts",
+              "url": "https://cloud.google.com/billing/docs/how-to/budgets"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "A user has Storage Admin granted on the `Data` folder. On one project inside that folder, you grant them only Storage Object Viewer. What access do they have to buckets in that project?",
+          "options": [
+            "No access, because conflicting grants at two levels cancel each other out",
+            "Storage Object Viewer, because the grant closest to the resource replaces the inherited one",
+            "Storage Admin, because allow policies are inherited and the effective access is the union of all grants",
+            "Storage Admin on existing buckets and Storage Object Viewer on new buckets"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Allow policies are inherited down the hierarchy and combine, so the user's effective access is the union of the folder and project grants. A lower-level allow policy can't take away access granted higher up. To block access granted at a higher level, you need a deny policy or a change to the higher grant.",
+          "references": [
+            {
+              "title": "Policy inheritance",
+              "url": "https://cloud.google.com/iam/docs/resource-hierarchy-access-control"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A new team member runs `gcloud compute instances list` in a freshly created project and gets an error saying the API has not been used in the project or is disabled. What should they do?",
+          "options": [
+            "Run `gcloud services enable compute.googleapis.com` in the project",
+            "Run `gcloud components install compute` to add the missing command group",
+            "Ask a billing administrator to raise the project's Compute Engine quota",
+            "Run `gcloud auth application-default login` to refresh their credentials"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Most Google Cloud services must be enabled in a project before their APIs can be called, and `gcloud services enable` turns them on. Enabling Compute Engine also needs a billing account linked to the project. Application Default Credentials are for client libraries in your code and do not affect an API that is disabled. Quotas apply only after an API is enabled, and the compute command group is part of the core gcloud CLI.",
+          "references": [
+            {
+              "title": "Enabling and disabling services",
+              "url": "https://cloud.google.com/service-usage/docs/enable-disable"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A research team will train a very large transformer model written in JAX for several weeks and wants the best price-performance for large matrix operations. What should you recommend?",
+          "options": [
+            "Cloud Run with GPUs, because it scales to zero between training steps",
+            "GPUs, because TPUs support only TensorFlow models",
+            "Cloud TPU, because it's designed for large-scale matrix operations in frameworks such as JAX",
+            "High-CPU machine types, because training speed depends mostly on vCPU count"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "TPUs are Google's accelerators built for the matrix operations that dominate large model training and work with JAX, PyTorch and TensorFlow. GPUs are a good, flexible choice too, especially for CUDA-based tools, but TPUs aren't limited to TensorFlow. CPUs are far slower for this work. Cloud Run is for request-driven services and jobs, not multi-week distributed training.",
+          "references": [
+            {
+              "title": "Introduction to Cloud TPU",
+              "url": "https://cloud.google.com/tpu/docs/intro-to-tpu"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Someone deleted rows from a Cloud SQL for MySQL table at 14:05. Automated backups and point-in-time recovery are enabled. How do you get the data back with the least loss?",
+          "options": [
+            "Promote a read replica, because replicas keep deleted rows for seven days",
+            "Restore last night's automated backup over the production instance",
+            "Export the instance to Cloud Storage and filter out the delete statements",
+            "Clone the instance to a point in time before 14:05 and copy the rows back"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Point-in-time recovery uses backups and transaction logs to create a new instance as of a chosen moment, so you can recover data from just before the mistake without overwriting production. Restoring last night's backup loses every change since then. Read replicas apply the delete too. An export of the current state no longer has the rows.",
+          "references": [
+            {
+              "title": "Use point-in-time recovery",
+              "url": "https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr"
+            },
+            {
+              "title": "About Cloud SQL backups",
+              "url": "https://cloud.google.com/sql/docs/mysql/backup-recovery/backups"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "You enable the Cloud Run API in a project and notice a new service account named like `service-PROJECT_NUMBER@serverless-robot-prod.iam.gserviceaccount.com`. What is it?",
+          "options": [
+            "A user-managed service account that you should delete to follow least privilege",
+            "A service agent that Google manages so that Cloud Run can act on resources in your project",
+            "The Compute Engine default service account, renamed for Cloud Run",
+            "A key-based account created for the person who enabled the API"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Service agents are Google-managed service accounts that let a Google Cloud service access your resources on your behalf. They're created when you enable or use a service and are granted roles such as a service agent role automatically. You shouldn't delete them or remove their roles, or the service may stop working. They aren't default service accounts or user accounts.",
+          "references": [
+            {
+              "title": "Service agents",
+              "url": "https://cloud.google.com/iam/docs/service-account-types#service-agents"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Security needs a record of who read objects in Cloud Storage buckets in a project. Admin Activity audit logs don't show these reads. What should you do?",
+          "options": [
+            "Enable VPC Flow Logs on the subnets that host the clients",
+            "Turn on Object Versioning on each bucket",
+            "Create a log sink that routes Admin Activity logs to BigQuery",
+            "Enable Data Access audit logs for Cloud Storage in the project"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Admin Activity audit logs record configuration changes and are always on. Reads of data are recorded in Data Access audit logs, which are off by default for most services and are enabled per service in the audit configuration. They can be large, so consider cost. Flow Logs record network flows, not object reads. Versioning keeps old object versions. Routing Admin Activity logs doesn't add the missing entries.",
+          "references": [
+            {
+              "title": "Enable Data Access audit logs",
+              "url": "https://cloud.google.com/logging/docs/audit/configure-data-access"
+            },
+            {
+              "title": "Cloud Audit Logs overview",
+              "url": "https://cloud.google.com/logging/docs/audit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Pods in namespace `shop` on GKE must read from Cloud Storage, and you don't want keys in Kubernetes Secrets. What should you do?",
+          "options": [
+            "Grant the storage role to the node pool's service account so that every Pod inherits it",
+            "Grant the storage role to `allAuthenticatedUsers` on the bucket",
+            "Workload Identity Federation for GKE, granting a role to the Pods' service account",
+            "Store a service account key in a Kubernetes Secret and mount it in the Pods"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Workload Identity Federation for GKE lets Kubernetes service accounts get Google Cloud credentials, so you can grant IAM roles to the Kubernetes service account principal directly, or link it to an IAM service account. No keys are needed. A key in a Secret is what you're trying to avoid. Granting to the node service account gives every Pod on the node the access. `allAuthenticatedUsers` is any Google account.",
+          "references": [
+            {
+              "title": "Workload Identity Federation for GKE",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/workload-identity"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "Your security team requires that no Compute Engine VM in the company can have an external IP address, except in one folder used for a public lab. What is the most manageable way to enforce this?",
+          "options": [
+            "Remove the Compute Admin role from every user outside the lab folder",
+            "Add a deny policy at the organization for the `compute.instances.create` permission",
+            "Create a firewall rule in every VPC network that denies ingress from 0.0.0.0/0",
+            "Enforce the `compute.vmExternalIpAccess` constraint at the organization and override it on the lab folder"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Organization policy constraints restrict how resources can be configured, are inherited down the hierarchy and can be overridden on a lower node such as a folder. `compute.vmExternalIpAccess` controls which VMs may have external IP addresses. A firewall rule blocks traffic but still lets VMs get external addresses. Removing Compute Admin or denying instance creation would stop people creating VMs at all, not only VMs with external IPs.",
+          "references": [
+            {
+              "title": "Introduction to the Organization Policy Service",
+              "url": "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+            },
+            {
+              "title": "Understanding hierarchy evaluation",
+              "url": "https://cloud.google.com/resource-manager/docs/organization-policy/understanding-hierarchy"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A VM has no external IP address and you need to SSH to it from your laptop without a VPN or bastion host. What should you do? (Choose two.)",
+          "options": [
+            "Run `gcloud compute ssh VM --tunnel-through-iap` as a user with the IAP-secured Tunnel User role",
+            "Add your laptop's public key to the project-wide metadata and connect to the internal IP",
+            "Assign an ephemeral external IP address only while you are connected",
+            "Create a Cloud NAT gateway so that inbound SSH reaches the VM",
+            "Create a firewall rule that allows TCP 22 from the IAP range 35.235.240.0/20 to the VM"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "IAP TCP forwarding tunnels SSH through Identity-Aware Proxy, so the VM needs no external IP. The firewall must allow ingress from IAP's range, and the user needs the IAP-secured Tunnel User role plus the right to sign in to the VM. An external IP defeats the requirement. Cloud NAT handles outbound connections only. An internal IP isn't reachable from a laptop outside the network.",
+          "references": [
+            {
+              "title": "Connect to Linux VMs using Identity-Aware Proxy",
+              "url": "https://cloud.google.com/compute/docs/connect/ssh-using-iap"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "VMs without external IPs in a private subnet need to download packages from the internet, and nothing on the internet should be able to start connections to them. What should you configure?",
+          "options": [
+            "A Cloud NAT gateway on a Cloud Router in the subnet's region",
+            "A static route to the internet with the VMs as next hop",
+            "Private Google Access on the subnet",
+            "An external IP address on each VM with a deny-all ingress firewall rule"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Cloud NAT lets VMs without external IPs make outbound connections to the internet and allows only responses back in, not new inbound connections. It's configured per region on a Cloud Router. External IPs on every VM add exposure. Routes don't translate addresses. Private Google Access reaches Google APIs, not general internet sites.",
+          "references": [
+            {
+              "title": "Cloud NAT overview",
+              "url": "https://cloud.google.com/nat/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "You must keep audit files for seven years. They are read perhaps once a year, if ever, and must cost as little as possible to store. Which Cloud Storage class should you use?",
+          "options": [
+            "Nearline",
+            "Standard with Autoclass turned off",
+            "Coldline",
+            "Archive"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Archive storage has the lowest storage price and suits data accessed less than once a year, with a 365-day minimum storage duration that fits a seven-year retention. Coldline suits data read about once a quarter, and Nearline about once a month; both cost more to store. Standard is the most expensive to store and suits frequently read data.",
+          "references": [
+            {
+              "title": "Storage classes",
+              "url": "https://cloud.google.com/storage/docs/storage-classes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "You must take a snapshot of a VM's data disk every day at 02:00 and keep each snapshot for 14 days. What is the right approach?",
+          "options": [
+            "Create a Cloud Scheduler job that runs `gcloud compute images create` every day",
+            "Set a lifecycle rule on the disk that deletes snapshots older than 14 days",
+            "Create a snapshot schedule resource policy and attach it to the disk",
+            "Create a machine image of the VM every day with a cron job inside the guest"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A snapshot schedule is a resource policy that sets the time, frequency and retention of snapshots, and you attach it to one or more disks. Compute Engine then creates and deletes the snapshots for you. An image is a different resource meant for creating boot disks. Disks have no lifecycle rules; those are a Cloud Storage feature. A cron job inside the guest needs credentials and custom clean-up.",
+          "references": [
+            {
+              "title": "Create schedules for disk snapshots",
+              "url": "https://cloud.google.com/compute/docs/disks/scheduled-snapshots"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Configuring access and security",
+          "prompt": "A developer must create VMs that run as the service account `app-sa`, but must not be able to use any other service account. What should you grant them? (Choose two.)",
+          "options": [
+            "Service Account User on `app-sa` only",
+            "Service Account Token Creator on the project",
+            "Service Account Admin on `app-sa`",
+            "Compute Instance Admin (v1) on the project",
+            "Service Account User on the project"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "To create a VM that runs as a service account, a user needs permission to create the VM and the `iam.serviceAccounts.actAs` permission on that service account, which Service Account User gives. Granting it on the one service account limits them to it. Granting it on the project covers every service account there. Service Account Admin manages service accounts rather than allowing their use, and Token Creator allows impersonation everywhere in the project.",
+          "references": [
+            {
+              "title": "Attach service accounts to resources",
+              "url": "https://cloud.google.com/iam/docs/attach-service-accounts"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Pods on a GKE Standard cluster fail with `ImagePullBackOff` for an image in an Artifact Registry repository in another project of the same organization. What should you fix?",
+          "options": [
+            "Grant Artifact Registry Writer on the repository to every developer who deploys to the cluster",
+            "Make the repository public by granting Artifact Registry Reader to `allUsers`",
+            "Grant the Artifact Registry Reader role on the repository to the service account used by the cluster's nodes",
+            "Copy the image into Container Registry in the cluster's project"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Nodes pull images with the node service account's identity, so it needs read access, such as Artifact Registry Reader, on a repository in another project. Making the repository public exposes your images. Container Registry has been replaced by Artifact Registry. Developers' roles don't affect what the nodes can pull.",
+          "references": [
+            {
+              "title": "Pull images from Artifact Registry in GKE",
+              "url": "https://cloud.google.com/artifact-registry/docs/integrate-gke"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Developers need ready-made, secure cloud development environments with the same tools for everyone, that stop when idle to save cost, and source code must stay off their laptops. What should you use?",
+          "options": [
+            "One Compute Engine VM per developer created from a public image",
+            "Cloud Workstations with a shared workstation configuration and an idle timeout",
+            "Cloud Shell, with each developer installing the tools in their home directory",
+            "Colab Enterprise notebooks shared with the development team"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Cloud Workstations provides managed development environments built from a configuration that admins control, including the container image, machine type and idle timeout, and code stays in the cloud. Cloud Shell is a personal, temporary tool environment with limited resources and isn't centrally configured. Individual VMs need patching and setup by hand. Notebooks are for data work, not general development environments.",
+          "references": [
+            {
+              "title": "Cloud Workstations overview",
+              "url": "https://cloud.google.com/workstations/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A Cloud Run service has slow cold starts that hurt the first requests each morning, and a downstream database can accept at most 50 connections. What should you configure? (Choose two.)",
+          "options": [
+            "A minimum number of instances greater than zero",
+            "Instance-based billing with zero minimum instances",
+            "A maximum number of instances that keeps total connections within the database's limit",
+            "A request timeout of 60 minutes",
+            "A concurrency of 1000 requests per instance"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Minimum instances keep some instances warm, which avoids cold starts at the cost of paying for idle instances. Maximum instances cap scaling, which protects a downstream service with limited connections. A longer timeout doesn't reduce cold starts. Instance-based billing without minimum instances still scales to zero. Very high concurrency doesn't limit total connections.",
+          "references": [
+            {
+              "title": "Set minimum instances",
+              "url": "https://cloud.google.com/run/docs/configuring/min-instances"
+            },
+            {
+              "title": "About instance autoscaling in Cloud Run services",
+              "url": "https://cloud.google.com/run/docs/about-instance-autoscaling"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A company uses Microsoft Entra ID for all employee sign-ins and does not want to synchronise users into Cloud Identity. Engineers must use the Google Cloud console and gcloud with their Entra ID accounts. What should you configure?",
+          "options": [
+            "Google Cloud Directory Sync to copy the Entra ID users into Cloud Identity every hour",
+            "A workload identity pool with an Entra ID provider, then grant IAM roles to its service accounts",
+            "A service account per engineer, with keys distributed through the company's Entra ID portal",
+            "A workforce identity pool with an OIDC or SAML provider for Entra ID, then grant IAM roles to the pool's principals"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Workforce Identity Federation lets people from an external identity provider sign in to Google Cloud without user accounts in Cloud Identity, and IAM roles are granted to principal identifiers from the workforce pool. Workload Identity Federation is for workloads such as CI jobs, not for people signing in to the console. Directory Sync copies users into Cloud Identity, which the company wants to avoid. Per-person service account keys are a security risk and are not how people should sign in.",
+          "references": [
+            {
+              "title": "Workforce Identity Federation",
+              "url": "https://cloud.google.com/iam/docs/workforce-identity-federation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "Your finance team wants to analyse Google Cloud costs by project and label with SQL, including costs from before today. What should you set up, and what should you tell them?",
+          "options": [
+            "Billing export to BigQuery, explaining that it includes little history: at most the current and previous month",
+            "A Cloud Asset Inventory export to BigQuery, explaining that it includes the cost of each resource",
+            "Billing export to BigQuery, explaining that it backfills all costs since the billing account was created",
+            "Billing export to Cloud Storage as CSV files, explaining that it includes the full history of the account"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Cloud Billing export to BigQuery writes detailed cost data, including project and label information, into a dataset you can query with SQL. Data is exported from when export is enabled, with backfill only of the current and previous month for US or EU multi-region datasets and none for regional datasets, so turning it on early is important. File export to Cloud Storage is no longer a supported option for new setups. Cloud Asset Inventory records resource metadata, not costs.",
+          "references": [
+            {
+              "title": "Export Cloud Billing data to BigQuery",
+              "url": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A team has a stateless HTTP API in a container. Traffic is near zero at night and spikes during the day, and the team doesn't want to manage servers or clusters. Which service fits best?",
+          "options": [
+            "Compute Engine with sole-tenant nodes",
+            "Compute Engine with a managed instance group",
+            "Cloud Run",
+            "GKE Standard with the cluster autoscaler"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Cloud Run runs stateless containers, scales automatically with requests and can scale to zero, so there are no servers or clusters to manage and nothing to pay for when idle. A managed instance group scales VMs but you still manage the VMs and images, and it doesn't scale to zero by default. GKE Standard needs node and cluster management. Sole-tenant nodes are for isolation or licensing needs and add cost.",
+          "references": [
+            {
+              "title": "Choose a compute option",
+              "url": "https://cloud.google.com/docs/choosing-a-compute-option"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Auditors need to read the configuration of Compute Engine and Cloud SQL resources but must not read data or change anything. No predefined role matches exactly. What should you do?",
+          "options": [
+            "A custom role at the organization with only `get` and `list` permissions",
+            "Grant the Viewer basic role at the organization, because it can't read any data",
+            "Create a custom role at a folder, because custom roles are defined at the folder that uses them",
+            "Grant the Security Reviewer role and the Editor role together at the organization"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Custom roles let you combine exactly the permissions needed, and they can be defined at the organization or project level, not at a folder. Granting it to a group follows least privilege. The Viewer role can read some data in many services, so it's broader than needed. Editor allows changes.",
+          "references": [
+            {
+              "title": "Create and manage custom roles",
+              "url": "https://cloud.google.com/iam/docs/creating-custom-roles"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A subnet with the range 10.10.0.0/24 is running out of addresses. Which command expands it without recreating VMs?",
+          "options": [
+            "`gcloud compute networks subnets update SUBNET --range 10.10.0.0/26`",
+            "`gcloud compute networks subnets expand-ip-range SUBNET --prefix-length 22`",
+            "`gcloud compute networks update NETWORK --subnet-mode auto --range 10.10.0.0/22`",
+            "`gcloud compute networks subnets create SUBNET-2 --range 10.10.0.0/22`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`expand-ip-range` widens a subnet's primary range by lowering the prefix length, without affecting existing VMs, as long as the new range doesn't overlap another subnet. A /26 is smaller, and ranges can't be shrunk. A new overlapping subnet isn't allowed. Changing a custom network to auto mode isn't possible.",
+          "references": [
+            {
+              "title": "Expand a subnet's primary IPv4 range",
+              "url": "https://cloud.google.com/vpc/docs/create-modify-vpc-networks#expand-subnet"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "On a GKE Autopilot cluster, a team deploys Pods without CPU or memory requests and is surprised by the bill and the Pod sizes. What should you tell them?",
+          "options": [
+            "Autopilot applies default requests when none are set and bills for requests, so they should set requests that match their workloads",
+            "Autopilot bills for the nodes in the cluster, so they should reduce the node count in the default node pool",
+            "Autopilot ignores requests and sizes Pods from live usage, so they should lower the replica count",
+            "Autopilot charges only for limits, so they should remove the limits and keep the requests"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In Autopilot you pay for the resources your Pods request, and if you don't set requests, Autopilot applies defaults that may be larger or smaller than you need. Setting requests that fit the workload controls both cost and placement. You don't manage node pools or pay for nodes in Autopilot, and billing is based on requests, not limits.",
+          "references": [
+            {
+              "title": "Resource requests in Autopilot",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A Deployment named `web` should run between 2 and 10 replicas, adding replicas when average CPU use passes 60% of requests. Which command does this?",
+          "options": [
+            "`kubectl set resources deployment web --limits=cpu=60%`",
+            "`kubectl scale deployment web --replicas=10 --cpu=60%`",
+            "`gcloud container clusters update CLUSTER --enable-autoscaling --min-nodes=2 --max-nodes=10`",
+            "`kubectl autoscale deployment web --cpu=60% --min=2 --max=10`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`kubectl autoscale` creates a HorizontalPodAutoscaler for the Deployment with a CPU target and replica limits (older kubectl versions used `--cpu-percent=60`). `kubectl scale` sets a fixed replica count and has no CPU flag. The cluster autoscaler changes the number of nodes, not Pods. `kubectl set resources` changes requests and limits, not scaling.",
+          "references": [
+            {
+              "title": "Horizontal Pod autoscaling",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A GKE Standard cluster needs a few nodes with more memory for one workload, without changing the existing nodes. What should you do?",
+          "options": [
+            "Create a second cluster with high-memory nodes and join it to the first cluster",
+            "Resize the existing node pool to more nodes, which gives each node more memory",
+            "Change the machine type of the existing node pool, which updates the nodes in place without recreating them",
+            "Add a new node pool with a high-memory machine type and schedule the workload onto it with a node selector or affinity"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Node pools are groups of nodes with the same configuration, so you add a pool with the machine type you need and use a node selector, affinity or taints to place the workload. Changing a pool's machine type recreates its nodes, which affects every workload on them. Adding nodes doesn't add memory per node. Clusters can't be joined into one.",
+          "references": [
+            {
+              "title": "Add and manage node pools",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/how-to/node-pools"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A team wants to run containers on GKE without managing nodes, node pools or their sizing, and pay for the resources its Pods request. Which mode should you choose?",
+          "options": [
+            "GKE Autopilot",
+            "GKE Standard with Spot node pools",
+            "GKE Standard with node auto-provisioning",
+            "GKE Standard with a single zonal node pool"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In Autopilot, Google manages the nodes and their configuration, applies hardening and scaling, and you pay for the CPU, memory and storage that your Pods request. In Standard mode you manage node pools and pay for the nodes, even with node auto-provisioning, which only helps create node pools. Spot node pools reduce cost but you still manage them.",
+          "references": [
+            {
+              "title": "Autopilot overview",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "An administrator wants to run gcloud commands as the service account `deploy-sa` for a short time to test its permissions, without downloading a key. What should they do?",
+          "options": [
+            "Add `deploy-sa` as a member of their user account's Google group",
+            "Grant their user account the same roles as `deploy-sa` for the test",
+            "Get Service Account Token Creator on `deploy-sa` and run commands with `--impersonate-service-account`",
+            "Create a key for `deploy-sa` and run `gcloud auth activate-service-account` with it"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Impersonation lets a principal with Service Account Token Creator on a service account get short-lived credentials for it, and gcloud does this with `--impersonate-service-account` or the `auth/impersonate_service_account` property. Keys are long-lived and risky. Copying roles to the user doesn't test the service account itself. Adding a service account to a group doesn't let a user act as it.",
+          "references": [
+            {
+              "title": "Service account impersonation",
+              "url": "https://cloud.google.com/iam/docs/service-account-impersonation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "You must give `dev-team@example.com` the Compute Viewer role on project `my-project` without changing any other bindings. Which command should you run?",
+          "options": [
+            "`gcloud projects add-iam-policy-binding my-project --member=group:dev-team@example.com --role=roles/compute.viewer`",
+            "`gcloud projects get-iam-policy my-project --add-member=group:dev-team@example.com --role=compute.viewer`",
+            "`gcloud iam roles create compute.viewer --project=my-project --member=group:dev-team@example.com`",
+            "`gcloud projects set-iam-policy my-project --member=group:dev-team@example.com --role=roles/compute.viewer`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`add-iam-policy-binding` adds one member to a role in the existing policy and leaves the other bindings alone. `set-iam-policy` replaces the whole policy from a file and could remove other bindings. `gcloud iam roles create` defines custom roles. `get-iam-policy` only reads the policy.",
+          "references": [
+            {
+              "title": "Manage access to projects, folders and organizations",
+              "url": "https://cloud.google.com/iam/docs/granting-changing-revoking-access"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "Data in a Cloud Storage bucket must survive the loss of a whole region, and newly written objects must be replicated to the second region within 15 minutes. What should you configure?",
+          "options": [
+            "A dual-region bucket with turbo replication enabled",
+            "A regional bucket with Object Versioning enabled",
+            "A multi-region bucket with a lifecycle rule",
+            "A regional bucket with a daily Storage Transfer Service copy"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Dual-region and multi-region buckets store data redundantly in more than one region. Turbo replication, available for dual-region buckets, is designed to replicate new objects to the second region within 15 minutes. Default replication in multi-region buckets has no 15-minute target. Versioning protects against deletion, not regional loss, and a daily copy could lose a day of data.",
+          "references": [
+            {
+              "title": "Turbo replication",
+              "url": "https://cloud.google.com/storage/docs/availability-durability"
+            },
+            {
+              "title": "Bucket locations",
+              "url": "https://cloud.google.com/storage/docs/locations"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "You deployed revision `api-00042` of a Cloud Run service with no traffic. You now want 10% of requests to go to it and the rest to stay on the current revision. Which command should you run?",
+          "options": [
+            "`gcloud run services update api --max-instances=10 --revision=api-00042`",
+            "`gcloud run revisions update api-00042 --percent=10`",
+            "`gcloud run services update-traffic api --to-revisions=api-00042=10`",
+            "`gcloud run deploy api --image IMAGE --revision-suffix=00042 --traffic=10`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`gcloud run services update-traffic` with `--to-revisions` assigns a percentage of traffic to named revisions, and the rest stays with the other revisions. Deploying again creates another revision. `--max-instances` limits scaling, not traffic. There's no revisions update command for traffic.",
+          "references": [
+            {
+              "title": "Rollbacks, gradual rollouts and traffic migration",
+              "url": "https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "Every time a file is uploaded to a Cloud Storage bucket, a small piece of code must create a thumbnail. What is the simplest way to build this?",
+          "options": [
+            "A Cloud Scheduler job that calls a Cloud Run service every five minutes",
+            "A GKE CronJob that copies new files to a second bucket for processing",
+            "A Cloud Run function with an Eventarc trigger on the bucket's object finalized event",
+            "A Compute Engine VM that lists the bucket every minute and processes new files"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Cloud Run functions can be triggered by Cloud Storage events through Eventarc, so the code runs once for each finalized object with no servers to manage. Polling from a VM, a CronJob or a scheduled call adds delay, cost and code that tracks which files are new.",
+          "references": [
+            {
+              "title": "Trigger functions from Cloud Storage",
+              "url": "https://cloud.google.com/functions/docs/calling/storage"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "You plan to deploy a service that uses a specific GPU type in a European region. Before you design the solution, what should you check?",
+          "options": [
+            "The billing account's currency, because some regions accept only some currencies",
+            "The list of zones where that GPU type is available, because accelerators are offered only in some zones",
+            "The region's network latency to the US, because accelerators are served from US data centres",
+            "That the region has at least three zones, because every product is available in every zone of a region"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Products and machine resources, especially GPUs, TPUs and some machine series, are available only in some regions and zones, so you check the documented availability before choosing a location. A region's zone count doesn't tell you which products each zone offers. Accelerators run in the zone where your VM runs, not in a US data centre. A billing account's currency doesn't limit which regions you can use.",
+          "references": [
+            {
+              "title": "Regions and zones",
+              "url": "https://cloud.google.com/compute/docs/regions-zones"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Configuring access and security",
+          "prompt": "A GitHub Actions workflow must deploy to Google Cloud without a stored service account key, and only workflows from the repository `example-org/app` may do so. What should you configure? (Choose two.)",
+          "options": [
+            "An organization policy that allows only GitHub's IP ranges",
+            "An IAM binding that lets principals from that repository impersonate the deploy service account or use the needed roles",
+            "A workforce identity pool with GitHub as the identity provider",
+            "A workload identity pool with an OIDC provider for GitHub and an attribute condition on the repository",
+            "A service account key stored as an encrypted GitHub secret"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "Workload Identity Federation lets external workloads exchange their own tokens, here GitHub's OIDC tokens, for Google Cloud credentials. An attribute condition limits which repositories can use the provider, and IAM bindings on principals from the pool grant access, directly or through service account impersonation. Workforce pools are for people. Stored keys are what the design avoids. IP restrictions don't authenticate workflows.",
+          "references": [
+            {
+              "title": "Configure Workload Identity Federation with deployment pipelines",
+              "url": "https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines"
+            },
+            {
+              "title": "Workload Identity Federation",
+              "url": "https://cloud.google.com/iam/docs/workload-identity-federation"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Log files in a bucket should move to Coldline after 90 days and be deleted after 365 days. What should you configure?",
+          "options": [
+            "Lifecycle rules: `SetStorageClass` to Coldline at age 90, `Delete` at age 365",
+            "Object Versioning with a limit of 365 noncurrent versions",
+            "A Cloud Scheduler job that runs `gcloud storage mv` on old files every night",
+            "A retention policy of 365 days and a default storage class of Coldline"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Object Lifecycle Management applies rules to objects that match conditions such as age, with actions such as changing the storage class or deleting. Versioning keeps old versions but doesn't move or delete by age. A retention policy prevents deletion before a period ends, and making Coldline the default class affects new uploads from day one. A scheduled script needs code and permissions to maintain.",
+          "references": [
+            {
+              "title": "Object Lifecycle Management",
+              "url": "https://cloud.google.com/storage/docs/lifecycle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A team of 12 analysts needs read access to BigQuery datasets in one project, and people join and leave the team every month. How should you grant access with the least ongoing effort?",
+          "options": [
+            "Create a service account with BigQuery Data Viewer and share its key with the team",
+            "Grant BigQuery Data Viewer on the project to a Google group that contains the analysts",
+            "Grant the Viewer basic role on the project to each analyst's user account",
+            "Grant BigQuery Data Viewer on the project to each analyst's user account"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Granting a role to a group means membership changes happen in the group, with no change to the IAM policy. BigQuery Data Viewer is a predefined role scoped to the job, which follows least privilege. Granting to each user works but needs a policy change every time someone joins or leaves. The Viewer basic role is much broader than needed, and sharing a service account key removes accountability and creates a long-lived credential.",
+          "references": [
+            {
+              "title": "Manage access to projects, folders and organizations",
+              "url": "https://cloud.google.com/iam/docs/granting-changing-revoking-access"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A project needs to run 200 vCPUs of N2 machines in `europe-west1` for a batch job next week, but the current regional quota is 24 vCPUs. What should you do?",
+          "options": [
+            "Spread the VMs across several regions so that each region stays under its 24 vCPU quota",
+            "Create the VMs anyway, because Compute Engine raises regional quotas automatically when a job starts",
+            "Check the quota on the Quotas and system limits page and submit a quota increase request for that region",
+            "Open a billing support case to raise the project's monthly spending limit"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Quotas limit how much of a resource a project can use per region or globally, and you can view them and request an adjustment from the Quotas and system limits page or with the Cloud Quotas API. Requests can take time to approve, so you make them before the job. Compute Engine does not raise quotas on demand when you create VMs. Splitting a batch job across regions adds latency and complexity and may still fail, and there is no monthly spending limit that controls vCPU quota.",
+          "references": [
+            {
+              "title": "View and manage quotas",
+              "url": "https://cloud.google.com/docs/quotas/view-manage"
+            },
+            {
+              "title": "Request a quota adjustment",
+              "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "The on-call team must be paged when any VM's CPU use stays above 90% for 10 minutes. What should you create?",
+          "options": [
+            "A dashboard with a CPU chart that the on-call team keeps open",
+            "An alerting policy: CPU above 90% for 10 minutes, notifying the on-call channel",
+            "An uptime check on each VM's external IP address",
+            "A log-based metric that counts log entries containing `CPU` and an email to the team"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "An alerting policy evaluates a metric condition, here CPU utilisation above a threshold for a set duration, and notifies channels such as PagerDuty, email or SMS. Logs don't reliably contain CPU use. Uptime checks test reachability, not CPU. A dashboard needs someone watching it.",
+          "references": [
+            {
+              "title": "Alerting overview",
+              "url": "https://cloud.google.com/monitoring/alerts"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "Several engineers run Terraform against the same Google Cloud project. Runs sometimes overwrite each other's changes. What should you do?",
+          "options": [
+            "Run `terraform import` before every apply to rebuild the state",
+            "Store the Terraform state in a Cloud Storage backend, which supports state locking",
+            "Commit the `terraform.tfstate` file to the Git repository after every run",
+            "Give each engineer a separate copy of the state file on their laptop"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A remote backend keeps one shared state, and the Cloud Storage backend locks the state during operations so that two runs can't change it at once. Enabling Object Versioning on the bucket also keeps earlier state versions. State in Git has no locking and may contain secrets. Separate copies guarantee drift. Importing every resource before each run is slow and doesn't prevent concurrent changes.",
+          "references": [
+            {
+              "title": "Store Terraform state in a Cloud Storage bucket",
+              "url": "https://cloud.google.com/docs/terraform/resource-management/store-state"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "A script needs an OAuth 2.0 access token for a service account that lasts at most one hour, created on demand. Which approach fits?",
+          "options": [
+            "Create a service account key and set its expiry time to one hour",
+            "Use the Compute Engine metadata server from the developer's laptop",
+            "Ask the service account's owner to share their own access token",
+            "Call the Service Account Credentials API's `generateAccessToken` method"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The Service Account Credentials API creates short-lived credentials, including access tokens that last one hour by default, for callers with the Service Account Token Creator role. Service account keys can be given an expiry time with an organization policy, but they are still long-lived files to manage. The metadata server is only reachable from inside Google Cloud resources. Sharing personal tokens breaks accountability.",
+          "references": [
+            {
+              "title": "Create short-lived credentials for a service account",
+              "url": "https://cloud.google.com/iam/docs/create-short-lived-credentials-direct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A database runs on GKE with three replicas. Each replica needs a stable network name and its own persistent volume that stays with it when the Pod is rescheduled. Which resource should you use?",
+          "options": [
+            "A StatefulSet with a volume claim template",
+            "A DaemonSet with hostPath volumes",
+            "A ReplicaSet with emptyDir volumes",
+            "A Deployment with a single shared PersistentVolumeClaim"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A StatefulSet gives each Pod a stable identity and name, and its volume claim template creates a separate PersistentVolumeClaim for each Pod that follows it when rescheduled. A Deployment's Pods are interchangeable and would share one claim. hostPath ties data to one node. emptyDir is deleted with the Pod.",
+          "references": [
+            {
+              "title": "StatefulSets",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A BigQuery dataset must be encrypted with a key the company controls in Cloud KMS. Creating the dataset with the key fails with a permission error. What's missing?",
+          "options": [
+            "Your user account needs Cloud KMS Admin on the key ring",
+            "The key must first be imported from an on-premises hardware security module",
+            "The BigQuery service agent needs CryptoKey Encrypter/Decrypter on the key",
+            "The key must be in the `global` location to work with any dataset"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "With CMEK, the service, through its service agent, uses the key to encrypt and decrypt, so the service agent needs the Encrypter/Decrypter role on the key. Your own admin role doesn't give the service access. The key's location must match the dataset's location rather than be global. Keys created in Cloud KMS work without importing.",
+          "references": [
+            {
+              "title": "Customer-managed encryption keys",
+              "url": "https://cloud.google.com/kms/docs/cmek"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "In Cloud Shell, `kubectl get nodes` returns a connection error for a GKE cluster you just created. What should you run first?",
+          "options": [
+            "`gcloud auth application-default login` to give kubectl credentials",
+            "`gcloud container clusters get-credentials CLUSTER --location LOCATION`",
+            "`gcloud components install kubectl` followed by `kubectl config view`",
+            "`gcloud container clusters resize CLUSTER --num-nodes 3`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`gcloud container clusters get-credentials` writes the cluster's endpoint and authentication settings into your kubeconfig, which kubectl needs before it can reach the cluster. Cloud Shell already has kubectl and the GKE authentication plugin installed. Application Default Credentials are for client libraries. Resizing the cluster doesn't configure kubectl.",
+          "references": [
+            {
+              "title": "Install kubectl and configure cluster access",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A Firestore database had documents overwritten by a faulty deployment two hours ago. Point-in-time recovery is enabled. What can you do?",
+          "options": [
+            "Export the data as of a time before the deployment and restore the documents",
+            "Roll the database back by restoring the last weekly export over it",
+            "Nothing, because point-in-time recovery only protects against deleted databases",
+            "Restore from Firestore's automatic daily backups, which are always on"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With point-in-time recovery enabled, Firestore keeps earlier versions of data for up to seven days, so you can read or export data as of a past time and restore what was overwritten. It doesn't only cover deleted databases. A weekly export is older than needed. Scheduled backups must be configured; they aren't automatic.",
+          "references": [
+            {
+              "title": "Firestore point-in-time recovery",
+              "url": "https://cloud.google.com/firestore/docs/pitr"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "You don't know the right CPU and memory requests for a new Deployment on GKE Standard. What can recommend or set them based on observed usage?",
+          "options": [
+            "A HorizontalPodAutoscaler on CPU for the Deployment",
+            "The cluster autoscaler on the node pool",
+            "Node auto-provisioning on the cluster",
+            "A VerticalPodAutoscaler for the Deployment"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Vertical Pod autoscaling analyses usage and recommends, or applies, CPU and memory requests for the containers. A HorizontalPodAutoscaler changes the number of replicas. The cluster autoscaler and node auto-provisioning change nodes and node pools, not Pod requests. Avoid using VPA and HPA on the same CPU or memory metric.",
+          "references": [
+            {
+              "title": "Vertical Pod autoscaling",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/verticalpodautoscaler"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Which statement about the Owner, Editor and Viewer roles is correct?",
+          "options": [
+            "They are predefined roles that Google keeps limited to a single service each",
+            "They are broad basic roles; prefer predefined or custom roles in production",
+            "They are deny roles that override any allow policy in the project",
+            "They are custom roles that every organization must create before granting access"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Owner, Editor and Viewer are basic roles that existed before IAM and include permissions across many services, so they usually grant far more than needed. Predefined roles give finer-grained access for a service, and custom roles let you pick exact permissions. Basic roles aren't limited to one service, aren't custom roles and aren't deny policies.",
+          "references": [
+            {
+              "title": "Roles and permissions",
+              "url": "https://cloud.google.com/iam/docs/roles-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A high performance computing cluster needs a parallel file system with very high throughput for thousands of clients reading training data at once. Which product fits?",
+          "options": [
+            "A Standard class Cloud Storage bucket",
+            "Filestore Basic",
+            "Managed Lustre",
+            "A regional Persistent Disk in multi-writer mode"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Managed Lustre is a fully managed parallel file system for AI, machine learning and HPC workloads that need very high throughput across many clients. Filestore Basic is an NFS file share for general workloads with lower limits. Cloud Storage is object storage, not a POSIX parallel file system. Disks attach to a small number of VMs, not thousands of clients.",
+          "references": [
+            {
+              "title": "Managed Lustre overview",
+              "url": "https://cloud.google.com/managed-lustre/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Your applications show errors and you want to know if a Google Cloud incident is affecting the products and regions you use. Where should you look first?",
+          "options": [
+            "The billing reports page",
+            "Cloud Asset Inventory",
+            "Active Assist recommendations",
+            "Personalized Service Health"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Personalized Service Health shows Google Cloud incidents relevant to your projects, products and locations, and can send alerts about them. Asset Inventory lists resources. Active Assist recommends optimisations. Billing reports show costs.",
+          "references": [
+            {
+              "title": "Personalized Service Health overview",
+              "url": "https://cloud.google.com/service-health/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "A team has had the Editor role on a project for a year, and you want to reduce it to what they actually use, with evidence. What should you use?",
+          "options": [
+            "Cloud Asset Inventory, which lists the permissions each principal used",
+            "Role recommendations from the IAM recommender, which suggest smaller roles based on permission usage",
+            "Billing export to BigQuery, filtered by the team's user accounts",
+            "The Policy Troubleshooter, which removes unused permissions automatically"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Role recommendations analyse permission usage over the past 90 days and suggest removing or replacing roles with smaller ones, which you review and apply. Asset Inventory shows policies, not usage. Billing data doesn't record permissions. The Policy Troubleshooter explains why a principal has or lacks access; it doesn't change policies.",
+          "references": [
+            {
+              "title": "Role recommendations",
+              "url": "https://cloud.google.com/policy-intelligence/docs/role-recommendations-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "A contractor needs the Compute Instance Admin role only until 31 March. How can you make the access end automatically?",
+          "options": [
+            "Add an IAM condition to the binding that allows access only before the end date",
+            "Create a custom role with an expiry date and grant it to the contractor",
+            "Grant the role and set a Cloud Billing budget that alerts on 31 March",
+            "Grant the role at the folder, because folder bindings expire after 90 days"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "IAM conditions on a binding can grant access only when an expression is true, such as a request time before a date, so access stops automatically. Roles don't have expiry dates. A budget alert doesn't change access. Bindings don't expire at any level of the hierarchy.",
+          "references": [
+            {
+              "title": "Configure temporary access",
+              "url": "https://cloud.google.com/iam/docs/configuring-temporary-access"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "An application writes a log line for each failed payment. You want a chart and an alert on the failure rate without changing the code. What should you create?",
+          "options": [
+            "An uptime check on the payment endpoint",
+            "A custom metric written by a new Cloud Run function",
+            "A log sink to BigQuery with a scheduled query",
+            "A counter log-based metric that matches the failure log lines"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Log-based metrics turn matching log entries into Cloud Monitoring metrics without code changes, and a counter metric counts them so you can chart it and alert on it. Uptime checks test availability. A new function adds code. Scheduled queries are slow and don't feed alerting directly.",
+          "references": [
+            {
+              "title": "Log-based metrics overview",
+              "url": "https://cloud.google.com/logging/docs/logs-based-metrics"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "You've configured a VM with your company's hardened OS settings and want to create new VMs from it, always using the latest version of the hardened image. What should you do?",
+          "options": [
+            "Create a custom image from the VM's boot disk in an image family, and create VMs from the image family",
+            "Create a machine image and reference it in each VM's metadata",
+            "Take a snapshot of the boot disk and create each VM from the newest snapshot by name",
+            "Copy the VM's boot disk to every zone and attach copies to new VMs"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A custom image captures the boot disk, and an image family points to the most recent non-deprecated image in it, so creating VMs from the family always uses the latest version. Snapshots are mainly for backup and need a name each time. Copying disks doesn't scale. A machine image is used to create VMs directly, not referenced in metadata.",
+          "references": [
+            {
+              "title": "Create custom images",
+              "url": "https://cloud.google.com/compute/docs/images/create-custom"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Two people may manage the keys and settings of service account `batch-sa`, but nobody else in the project should. Where should you grant them the role?",
+          "options": [
+            "Grant Service Account Key Admin at the organization",
+            "Grant Service Account Admin on the `batch-sa` resource itself",
+            "Grant Service Account Admin on the project",
+            "Grant Owner on the project and remove other owners"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A service account is also a resource with its own IAM policy, so granting a role on that service account limits the access to it alone. Granting at the project or organization covers every service account below. Owner is far broader than needed.",
+          "references": [
+            {
+              "title": "Manage access to service accounts",
+              "url": "https://cloud.google.com/iam/docs/manage-access-service-accounts"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A cost-sensitive internal tool serves users in one region, and slightly higher latency over the public internet is acceptable. Which Network Service Tier should it use?",
+          "options": [
+            "Premium Tier with Cloud CDN",
+            "Premium Tier",
+            "Standard Tier",
+            "Standard Tier with a global external Application Load Balancer"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Standard Tier sends traffic over the public internet for most of the way and costs less, which suits regional, cost-sensitive services. Premium Tier, the default, uses Google's global network for lower latency and is required for global load balancing. Adding Cloud CDN raises cost and doesn't change tiers. Global external Application Load Balancers aren't available in Standard Tier.",
+          "references": [
+            {
+              "title": "Network Service Tiers overview",
+              "url": "https://cloud.google.com/network-tiers/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A team built an AI agent with the Agent Development Kit and wants a managed service to deploy, scale and manage the agent's sessions without running its own containers or servers. What should they use?",
+          "options": [
+            "Agent Runtime on Gemini Enterprise Agent Platform",
+            "Cloud Run functions with a Pub/Sub trigger",
+            "GKE Standard with a custom node pool",
+            "Compute Engine with a managed instance group"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Agent Runtime, formerly Vertex AI Agent Engine, is a managed runtime for deploying and scaling agents, with managed sessions and memory, so the team doesn't manage infrastructure. Compute Engine and GKE give more control but need the team to run the platform. Cloud Run functions run event-driven code and don't provide agent-specific features such as session management.",
+          "references": [
+            {
+              "title": "Agent Engine overview",
+              "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A partner without a Google account must download one private object from a bucket within the next hour. What should you give them?",
+          "options": [
+            "Storage Object Viewer on the bucket for `allUsers` for one hour",
+            "The key of a service account that can read the bucket",
+            "A link to the object in the Cloud Storage console",
+            "A signed URL for the object that expires in one hour"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A signed URL gives time-limited access to a specific object to anyone who has the URL, without a Google account. Granting `allUsers` makes the bucket public, and remembering to remove it is error-prone. Sharing a key gives broad, long-lived access. The console link requires sign-in and permissions.",
+          "references": [
+            {
+              "title": "Signed URLs",
+              "url": "https://cloud.google.com/storage/docs/access-control/signed-urls"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "An IoT platform writes millions of sensor readings per second and must read recent values for a device with single-digit millisecond latency. Which product fits?",
+          "options": [
+            "BigQuery",
+            "Cloud SQL for MySQL",
+            "Bigtable",
+            "Firestore in Native mode"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Bigtable is a wide-column NoSQL database built for very high write and read throughput with low latency, and it suits time-series data keyed by device and time. BigQuery is an analytics warehouse, not a low-latency serving store. Cloud SQL can't absorb millions of writes per second on one primary. Firestore suits app data with documents and real-time sync rather than this scale of time series.",
+          "references": [
+            {
+              "title": "Bigtable overview",
+              "url": "https://cloud.google.com/bigtable/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "You must apply OS security patches to 300 Linux and Windows VMs every Sunday night and report which VMs failed to patch. What should you use?",
+          "options": [
+            "VM Manager patch deployments, with the OS Config agent running on the VMs",
+            "Cloud Asset Inventory feeds that notify you about outdated packages",
+            "A Cloud Scheduler job that recreates every VM from the latest public image",
+            "A startup script that runs the package manager each time a VM boots"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "VM Manager OS patch management runs scheduled patch deployments across Linux and Windows VMs and reports results per VM, using the OS Config agent on each VM; the VM Manager (OS Config) API must be enabled in the project. Startup scripts only run at boot and give no central report. Recreating every VM is disruptive and may lose state. Asset Inventory doesn't apply patches.",
+          "references": [
+            {
+              "title": "VM Manager overview",
+              "url": "https://cloud.google.com/compute/docs/vm-manager"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "You want to deploy a new Cloud Run revision and test it at its own URL before any users reach it. What should you do?",
+          "options": [
+            "Deploy with `--no-traffic --tag=candidate`, test the tagged URL, then migrate traffic",
+            "Deploy to a second service with the same name in another region",
+            "Deploy with `--min-instances=0` so that no users are sent to the revision",
+            "Deploy normally and roll back with `update-traffic` if the tests fail"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`--no-traffic` creates the revision without sending it any traffic, and a tag gives it its own URL for testing. When it passes, you move traffic to it. Deploying normally sends users to an untested revision. A service in another region changes the setup and the URL users reach. Minimum instances don't control traffic.",
+          "references": [
+            {
+              "title": "Rollbacks, gradual rollouts and traffic migration",
+              "url": "https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Security wants to stop anyone in the organization from creating new service account keys. What should you do?",
+          "options": [
+            "Delete the IAM Service Account Credentials API from the organization",
+            "Create a deny policy on the `iam.serviceAccounts.actAs` permission",
+            "Remove Service Account Key Admin from all users in each project",
+            "Enforce `iam.disableServiceAccountKeyCreation` at the organization"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The `iam.disableServiceAccountKeyCreation` constraint blocks creating user-managed keys across the hierarchy where it's enforced, and newer organizations enforce it by default. Removing roles in every project is error-prone and roles can be granted again. Disabling the credentials API stops short-lived credentials, the recommended alternative. Denying `actAs` stops attaching service accounts, not key creation.",
+          "references": [
+            {
+              "title": "Best practices for managing service account keys",
+              "url": "https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "An operations team manages 15 projects and wants to see Compute Engine metrics from all of them in one Cloud Monitoring dashboard. What should you configure?",
+          "options": [
+            "Add the 15 projects to the metrics scope of a central monitoring project",
+            "Create a log sink in each project that routes metrics to the central project",
+            "Create the same dashboard in each of the 15 projects and link them from a wiki page",
+            "Grant the team Monitoring Viewer on each project, which merges the metrics automatically"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A metrics scope lets one scoping project view and chart metrics from the projects it monitors, so dashboards and alerts in that project can cover all 15. Log sinks route log entries, not metrics. Fifteen copies of a dashboard don't give one view. IAM roles let people read metrics but don't combine projects in one view.",
+          "references": [
+            {
+              "title": "Metrics scopes overview",
+              "url": "https://cloud.google.com/monitoring/settings"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "An application running on AWS must read a BigQuery dataset in Google Cloud without a service account key. What should you set up?",
+          "options": [
+            "A workforce identity pool with AWS IAM Identity Center as the provider",
+            "A service account key stored in AWS Secrets Manager",
+            "VPC Network Peering between the AWS VPC and the Google Cloud VPC",
+            "A workload identity pool with an AWS provider, granting roles to its principals"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Workload Identity Federation supports AWS as a provider, so workloads with AWS credentials exchange them for short-lived Google Cloud credentials, and you grant IAM roles to the federated principals or let them impersonate a service account. Workforce pools are for people signing in. A stored key is what you want to avoid. Network peering doesn't authenticate anything, and VPC Network Peering doesn't connect to AWS.",
+          "references": [
+            {
+              "title": "Workload Identity Federation",
+              "url": "https://cloud.google.com/iam/docs/workload-identity-federation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "Teams already run Apache Kafka producers and consumers and want to move to Google Cloud without changing client code or operating brokers. Which service should you choose?",
+          "options": [
+            "Dataflow with a Kafka template",
+            "Memorystore for Redis with streams",
+            "Pub/Sub with the Kafka client library",
+            "Managed Service for Apache Kafka"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Managed Service for Apache Kafka runs Apache Kafka clusters for you, so existing Kafka clients keep working and Google manages the brokers. Pub/Sub is a different messaging service with its own API. Redis streams aren't Kafka-compatible. Dataflow processes streams and can read from Kafka, but it doesn't host Kafka.",
+          "references": [
+            {
+              "title": "Managed Service for Apache Kafka overview",
+              "url": "https://cloud.google.com/managed-service-for-apache-kafka/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "You need to move a project from the `Marketing` folder to the `Sales` folder in the same organization. Which statement about the effect is correct?",
+          "options": [
+            "The project keeps the IAM policies inherited from `Marketing` until you remove them",
+            "The project's own IAM policy is reset to its defaults during the move",
+            "The project stops inheriting policies from `Marketing` and starts inheriting from `Sales`",
+            "The project must be unlinked from its billing account before it can move"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Inherited IAM and organization policies come from a project's current ancestors, so after a move the project inherits from its new folder and not the old one. Policies set directly on the project move with it unchanged. Nothing from the old folder is kept, and the project's own policy isn't reset. Billing stays linked during a move, although you need the right permissions on both folders.",
+          "references": [
+            {
+              "title": "Resource hierarchy",
+              "url": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A service on Cloud Run is slow, and you need to see which downstream calls make up the latency of individual requests. Which tool should you use?",
+          "options": [
+            "Query Insights",
+            "Cloud Trace",
+            "Cloud Profiler",
+            "Personalized Service Health"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Cloud Trace collects distributed traces and shows how long each part of a request took, including calls to other services, which finds where latency comes from. Cloud Profiler shows CPU and memory use by function over time rather than per-request latency. Query Insights tunes database queries. Personalized Service Health reports Google Cloud incidents.",
+          "references": [
+            {
+              "title": "Cloud Trace overview",
+              "url": "https://cloud.google.com/trace/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A high-performance database on Compute Engine needs block storage whose IOPS and throughput you can tune independently of capacity, and change later without recreating the disk. Which option fits?",
+          "options": [
+            "Local SSD",
+            "Hyperdisk",
+            "A Cloud Storage bucket mounted with Cloud Storage FUSE",
+            "Standard Persistent Disk"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Hyperdisk lets you provision IOPS and throughput separately from capacity for supported types, and adjust them later. Persistent Disk performance scales with disk size and type. Local SSD is very fast but temporary and fixed in size. Cloud Storage FUSE mounts object storage and doesn't suit database block I/O.",
+          "references": [
+            {
+              "title": "Choose a disk type",
+              "url": "https://cloud.google.com/compute/docs/disks"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Your request to create a VM with four GPUs fails with a quota error, although the project has quota for other resources. What should you check first?",
+          "options": [
+            "Whether the VM has a Local SSD, because GPUs need one",
+            "The project's vCPU quota in every region, because GPUs use global vCPU quota",
+            "The GPU quota for that GPU type in the region, and request an increase if needed",
+            "Whether the VM uses a Spot provisioning model, because standard VMs can't have GPUs"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "GPUs have their own quotas per GPU model and region, often low or zero in new projects, so you check that quota and request an increase. vCPU quota matters too but is regional and wouldn't produce a GPU quota error. GPUs work with standard and Spot VMs, and don't need Local SSD.",
+          "references": [
+            {
+              "title": "GPU quotas",
+              "url": "https://cloud.google.com/compute/resource-usage#gpu_quota"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "Messages published to a Pub/Sub topic must be processed by a Cloud Run service, which should only be called by Pub/Sub. What should you configure?",
+          "options": [
+            "A push subscription with authentication that uses a service account with the Cloud Run Invoker role on the service",
+            "A push subscription to the service's URL, with the service set to allow unauthenticated invocations",
+            "A Cloud Scheduler job that reads the topic every minute and then calls the service with each message",
+            "A pull subscription that the Cloud Run service polls from a background thread on every instance"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A push subscription sends each message as an HTTPS request, and with authentication enabled Pub/Sub adds an identity token for a service account, which needs the Cloud Run Invoker role, so the service can stay private. Cloud Run scales on requests, and polling from a background thread fits it poorly. Allowing unauthenticated calls lets anyone call the service. Scheduler can't read topics.",
+          "references": [
+            {
+              "title": "Use Pub/Sub with Cloud Run",
+              "url": "https://cloud.google.com/run/docs/tutorials/pubsub"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "A scheduled BigQuery load job failed overnight. How can you find its error with the CLI?",
+          "options": [
+            "Run `gcloud dataflow jobs list` and filter for BigQuery jobs",
+            "Run `bq ls -j`, then `bq show -j JOB_ID` to see the job's errors",
+            "Run `bq head` on the destination table to see the error rows",
+            "Run `gcloud logging read` on the `_Required` bucket with the job ID"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`bq ls -j` lists recent jobs in the project, and `bq show -j` shows a job's status, statistics and errors. Dataflow jobs are a different service. `bq head` shows table rows, not job errors. BigQuery job information is in Data Access logs and job metadata, not the `_Required` bucket.",
+          "references": [
+            {
+              "title": "Manage jobs",
+              "url": "https://cloud.google.com/bigquery/docs/managing-jobs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "A new application on Compute Engine needs to write to one Pub/Sub topic. Which approach follows least privilege?",
+          "options": [
+            "Use the Compute Engine default service account with its Editor role",
+            "Create a service account with Pub/Sub Admin on the project and attach it to the VM",
+            "Attach no service account and use the developer's credentials on the VM",
+            "A new service account with Pub/Sub Publisher on the topic, attached to the VM"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A dedicated service account per application with only the role it needs, granted on the specific resource, follows least privilege. The default service account may have the Editor role in older projects, which is far too broad, and newer organizations don't grant it automatically. Personal credentials on a VM break accountability. Pub/Sub Admin is much more than publishing.",
+          "references": [
+            {
+              "title": "Create service accounts",
+              "url": "https://cloud.google.com/iam/docs/service-accounts-create"
+            },
+            {
+              "title": "Default service accounts",
+              "url": "https://cloud.google.com/iam/docs/service-account-types#default"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "You need to run three replicas of a web container on GKE and expose them to the internet on port 80. Which Kubernetes objects should you create? (Choose two.)",
+          "options": [
+            "A Deployment with `replicas: 3`",
+            "A Service of type `ClusterIP` with an external IP",
+            "A DaemonSet so that one Pod runs on each node",
+            "A Job with `parallelism: 3`",
+            "A Service of type `LoadBalancer` that selects the Deployment's Pods"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "A Deployment keeps the requested number of Pod replicas running and handles rolling updates. A Service of type `LoadBalancer` gets an external load balancer from GKE and sends traffic to the selected Pods. A DaemonSet runs one Pod per node, which doesn't fix the count at three. A `ClusterIP` Service is internal. A Job runs Pods to completion, not a long-running web server.",
+          "references": [
+            {
+              "title": "Deploying a containerized web application",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/tutorials/hello-app"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "An architect wants to design a three-tier application visually from Google-provided templates, then deploy it and get the matching Terraform. Which tool fits?",
+          "options": [
+            "Application Design Center",
+            "Cloud Asset Inventory",
+            "Config Connector",
+            "Gemini CLI"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Application Design Center lets you design applications on a canvas from templates, with Gemini Cloud Assist help, deploy them and export the Terraform behind them. Gemini CLI is a terminal-based AI agent that can help with code and commands but isn't a visual design canvas. Cloud Asset Inventory lists existing resources. Config Connector manages resources as Kubernetes objects.",
+          "references": [
+            {
+              "title": "Application Design Center overview",
+              "url": "https://cloud.google.com/application-design-center/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "You create a new project for a team and plan to build custom subnets with your own IP ranges. The project currently has the auto mode `default` network. What should you do?",
+          "options": [
+            "Create a new project for each subnet, because a VPC network can hold only one subnet per region",
+            "Create a custom mode VPC network with the subnets you need, and delete the `default` network if it isn't needed",
+            "Add your subnets to the `default` network, because auto mode networks accept any IP range",
+            "Convert the `default` network to custom mode, then convert it back to auto mode after adding subnets"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Custom mode VPC networks let you choose which regions have subnets and what IP ranges they use, which suits planned addressing. Auto mode networks create a subnet in every region from a fixed range, which can overlap with other networks. You can convert auto mode to custom, but not back. A VPC network can contain several subnets in the same region.",
+          "references": [
+            {
+              "title": "VPC networks",
+              "url": "https://cloud.google.com/vpc/docs/vpc"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "You try to add a permission to a custom role and gcloud rejects it. What is the most likely reason?",
+          "options": [
+            "Custom roles can include only permissions from one service",
+            "The permission must first be added to a deny policy",
+            "The permission isn't supported in custom roles at that level",
+            "Custom roles are limited to 10 permissions"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Not every permission can be used in a custom role: some are not supported, and some only apply at the organization level and can't be used in a project-level custom role. The documentation lists each permission's support level. Custom roles can mix services and include many permissions. Deny policies are unrelated to which permissions a role can contain.",
+          "references": [
+            {
+              "title": "Permissions supported in custom roles",
+              "url": "https://cloud.google.com/iam/docs/custom-roles-permissions-support"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A company needs a private connection from its data centre to Google Cloud of about 5 Gbps, and is not in a colocation facility where Google has a point of presence. Which option fits?",
+          "options": [
+            "Dedicated Interconnect with a single 10 Gbps circuit",
+            "Direct Peering for private access to VPC networks",
+            "Partner Interconnect through a supported service provider",
+            "VPC Network Peering with the data centre network"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Partner Interconnect provides private connectivity through a service provider, with capacities from 50 Mbps up to tens of Gbps, for sites that can't reach a Google colocation facility. Dedicated Interconnect needs your equipment in a supported colocation facility. VPC Network Peering connects VPC networks, not on-premises networks. Direct Peering reaches Google's public services, not private VPC addresses.",
+          "references": [
+            {
+              "title": "Choosing a Network Connectivity product",
+              "url": "https://cloud.google.com/network-connectivity/docs/how-to/choose-product"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A company keeps its users and groups in an on-premises Active Directory. It wants the same users and groups in Cloud Identity, kept up to date automatically, with passwords still checked by Active Directory. What should you set up? (Choose two.)",
+          "options": [
+            "A service account for each Active Directory group",
+            "A CSV upload of users to the Google Admin console once a week",
+            "Google Cloud Directory Sync to provision users and groups from Active Directory",
+            "Workload Identity Federation with Active Directory as the provider",
+            "Single sign-on with SAML to an identity provider that authenticates against Active Directory"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "Google Cloud Directory Sync reads users and groups from Active Directory or LDAP and keeps Cloud Identity in step with it on a schedule. SAML single sign-on through a provider such as AD FS lets Active Directory check passwords, so no password is stored in Google. Weekly CSV uploads are manual and leave gaps. Workload Identity Federation is for workloads, not people, and groups shouldn't be modelled as service accounts.",
+          "references": [
+            {
+              "title": "Google Cloud Directory Sync",
+              "url": "https://cloud.google.com/architecture/identity/federating-gcp-with-active-directory-synchronizing-user-accounts"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "VMs in a VPC network must not reach the internet, except for a few VMs that need to download updates. Rules must be controlled through IAM so that only the network team can change which VMs are allowed. What should you do?",
+          "options": [
+            "Create an egress allow rule that targets network tags on the update VMs, since only the network team edits VM tags",
+            "Create an ingress deny rule for 0.0.0.0/0 at priority 100 and give only the update VMs an external IP address",
+            "Create a network firewall policy: deny egress to 0.0.0.0/0, and at a higher priority allow egress for a secure Tag",
+            "Remove the default route to the internet and add a static route with an instance tag for each update VM"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Egress is allowed by default, so you deny it broadly and allow it for the exceptions with a rule of higher priority, which in Cloud NGFW means a lower number. Secure Tags are IAM-controlled resources, so only people with the right roles can bind them to VMs. Network tags can be added by anyone who can edit the VM. Ingress rules don't control outbound traffic, and per-VM routes are hard to manage.",
+          "references": [
+            {
+              "title": "Tags for firewalls",
+              "url": "https://cloud.google.com/firewall/docs/tags-firewalls-overview"
+            },
+            {
+              "title": "Network firewall policies",
+              "url": "https://cloud.google.com/firewall/docs/network-firewall-policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A GKE cluster must keep its control plane and workloads available if one zone in the region fails. Which configuration should you choose?",
+          "options": [
+            "A private cluster with authorized networks configured for the control plane",
+            "A regional cluster, which replicates the control plane and nodes across zones in the region",
+            "A zonal cluster with the cluster autoscaler set to a high maximum node count",
+            "A zonal cluster with a second node pool placed in another zone of the same region"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Regional clusters run replicas of the control plane in several zones and spread nodes across them, so the cluster stays available if one zone fails. A zonal cluster with nodes in more zones, called multi-zonal, still has a single control plane in one zone. Autoscaling doesn't add zones. A private cluster controls network access, not availability.",
+          "references": [
+            {
+              "title": "Regional clusters",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/regional-clusters"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Planning and implementing a cloud solution",
+          "prompt": "A licensed application needs exactly 6 vCPUs and 40 GB of memory, and no predefined N2 machine type matches. How can you avoid paying for extra vCPUs?",
+          "options": [
+            "Choose `n2-standard-8` and turn off two vCPUs in the guest operating system",
+            "Create the VM as a Spot VM, which allows any vCPU and memory combination",
+            "Choose `n2-highmem-4` and add extra memory with a Local SSD",
+            "Create the VM with a custom N2 machine type of 6 vCPUs and 40 GB of memory"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Custom machine types let you choose the number of vCPUs and the amount of memory within the series' limits, so you pay for what you need. Turning off vCPUs inside the guest doesn't change the price. Local SSD is storage, not memory. The provisioning model, Spot or standard, doesn't change which shapes are available.",
+          "references": [
+            {
+              "title": "Create a VM with a custom machine type",
+              "url": "https://cloud.google.com/compute/docs/instances/creating-instance-with-custom-machine-type"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "You need to see which roles a group holds on a project, including the conditions on each binding, from the command line. Which command shows the policy?",
+          "options": [
+            "`gcloud iam service-accounts get-iam-policy my-project`",
+            "`gcloud iam roles describe roles/viewer --project=my-project`",
+            "`gcloud projects describe my-project --format=json`",
+            "`gcloud projects get-iam-policy my-project --format=json`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`gcloud projects get-iam-policy` returns the project's allow policy with its bindings, members and any conditions. `gcloud iam roles describe` shows a role's permissions. `projects describe` shows project metadata. `service-accounts get-iam-policy` shows who can use a service account, not project access.",
+          "references": [
+            {
+              "title": "Understanding allow policies",
+              "url": "https://cloud.google.com/iam/docs/allow-policies"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Logs from every project in a folder must be streamed to a third-party SIEM in near real time. What should you configure?",
+          "options": [
+            "An aggregated sink on the folder that routes to a BigQuery dataset the SIEM queries hourly",
+            "A log bucket in each project with Observability Analytics enabled",
+            "An aggregated sink on the folder with `--include-children` that routes to a Pub/Sub topic the SIEM reads",
+            "A sink in each project that routes to a Cloud Storage bucket the SIEM downloads every day"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An aggregated sink on a folder or organization collects logs from all child projects, and Pub/Sub is the usual destination for streaming to external systems. The sink's writer identity needs publish permission on the topic. Cloud Storage and BigQuery are batch or query destinations rather than real-time feeds, and per-project sinks are harder to manage. Observability Analytics is for querying in Google Cloud.",
+          "references": [
+            {
+              "title": "Route logs to supported destinations",
+              "url": "https://cloud.google.com/logging/docs/export/configure_export_v2"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "Your company may store data only in the European Union. How can you prevent people from creating resources such as buckets and VMs in other regions?",
+          "options": [
+            "Set the `gcp.resourceLocations` constraint to the EU value group at the organization",
+            "Set a billing budget that alerts when non-EU resources incur costs",
+            "Grant the Storage Admin role only on buckets that are in EU locations",
+            "Create a VPC firewall rule that blocks traffic to non-EU regions"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The resource locations constraint restricts where location-based resources can be created, and value groups such as `in:eu-locations` cover the right regions. It is inherited down the hierarchy. IAM roles control who can act, not where resources are placed, and firewall rules control network traffic. A budget alert only warns after costs appear and doesn't prevent anything.",
+          "references": [
+            {
+              "title": "Introduction to the Organization Policy Service",
+              "url": "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "You need memory utilisation and application logs from a fleet of Compute Engine VMs running Linux. What should you do?",
+          "options": [
+            "Enable the Cloud Monitoring API, because memory metrics are collected by the hypervisor without an agent",
+            "Create a log sink that routes `syslog` from the VMs to a Cloud Storage bucket",
+            "Install the Ops Agent and grant every user Monitoring Admin so that they can see the metrics",
+            "Install the Ops Agent on the VMs and make sure their service account can write logs and metrics"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Compute Engine collects some metrics such as CPU without an agent, but memory, disk usage inside the guest and application logs need the Ops Agent. The VM's service account needs permission to write logs and metrics, for example through the Logs Writer and Monitoring Metric Writer roles. The hypervisor can't see guest memory use. Monitoring Admin is far broader than needed to view metrics, and a sink only routes logs that are already being collected.",
+          "references": [
+            {
+              "title": "Ops Agent overview",
+              "url": "https://cloud.google.com/stackdriver/docs/solutions/agents/ops-agent"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Configuring access and security",
+          "prompt": "Audit logs show `deploy-sa` deleted a VM. You want to know which person was acting as it at the time. Where should you look?",
+          "options": [
+            "The VM's serial console output, which records the user who sent the delete",
+            "The delegation details in the audit log entry's authentication info",
+            "The billing export, which records the user who caused each charge",
+            "The service account's key list, which shows who downloaded each key"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "When a principal impersonates a service account, Cloud Audit Logs record the service account as the caller and include the impersonating principal in the authentication information's delegation details. The serial console doesn't record API calls. Billing data isn't tied to callers. Key lists don't show who used a key.",
+          "references": [
+            {
+              "title": "Service account impersonation",
+              "url": "https://cloud.google.com/iam/docs/service-account-impersonation"
+            },
+            {
+              "title": "Cloud Audit Logs overview",
+              "url": "https://cloud.google.com/logging/docs/audit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A holding company has two subsidiaries that must receive separate invoices, but central finance must see costs for both. What should you set up?",
+          "options": [
+            "One Cloud Billing account with two budgets, one for each subsidiary's projects",
+            "Two Cloud Billing accounts in the organization, with central finance granted Billing Account Viewer on both",
+            "One Cloud Billing account, with each subsidiary's projects separated by labels",
+            "Two organizations, each with its own billing account and no shared access"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Each Cloud Billing account produces its own invoice, so two accounts give separate invoices, and IAM roles on both accounts give central finance visibility. Labels and budgets help analysis and alerts but still produce a single invoice. Separate organizations would split the resource hierarchy and make central visibility harder.",
+          "references": [
+            {
+              "title": "Create a new Cloud Billing account",
+              "url": "https://cloud.google.com/billing/docs/how-to/create-billing-account"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Traffic from VMs with the network tag `inspect` to 172.16.0.0/16 must go through a firewall appliance VM. What should you create?",
+          "options": [
+            "A firewall rule that redirects 172.16.0.0/16 to the appliance VM",
+            "A static route for 172.16.0.0/16, next hop the appliance, tagged `inspect`",
+            "A Cloud DNS forwarding zone that resolves 172.16.0.0/16 to the appliance",
+            "A Cloud NAT gateway with the appliance VM as its backend"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Custom static routes can send traffic for a destination range to a next hop such as an instance, and tags limit which VMs use the route. The appliance VM also needs IP forwarding enabled. Firewall rules allow or deny but don't redirect. Cloud NAT translates addresses for outbound internet traffic. DNS resolves names, not routes.",
+          "references": [
+            {
+              "title": "Routes",
+              "url": "https://cloud.google.com/vpc/docs/routes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A developer has the Project Owner role on a project and needs to link it to the company's billing account. What else do they need?",
+          "options": [
+            "Nothing else, because Project Owner includes permission to use any billing account",
+            "Billing Account Viewer on the billing account, which allows linking projects",
+            "Billing Account User on the billing account, or a billing administrator to link the project for them",
+            "Organization Administrator, because only organization admins can link billing accounts"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Linking a project to a billing account needs permission on both sides: on the project, such as Project Owner or Project Billing Manager, and Billing Account User or Billing Account Administrator on the billing account. Project Owner doesn't give rights on a billing account. Billing Account Viewer can only read billing data. Organization Administrator isn't required and doesn't itself grant billing rights.",
+          "references": [
+            {
+              "title": "Enable, disable or change billing for a project",
+              "url": "https://cloud.google.com/billing/docs/how-to/modify-project"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring the successful operation of a cloud solution",
+          "prompt": "Compliance requires keeping application logs for two years, and analysts want to query them with SQL. The `_Default` bucket keeps logs for 30 days. What should you do?",
+          "options": [
+            "Change the retention period of the `_Required` log bucket to 730 days",
+            "Create a log-based metric for each application log entry",
+            "A log bucket with 730-day retention and Observability Analytics, fed by a sink",
+            "A monthly export of the logs to CSV files in a Cloud Storage bucket"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "You can create user-defined log buckets with custom retention, enable Observability Analytics on them for SQL queries, and route chosen logs to them with sinks. The `_Required` bucket's retention can't be changed and it holds audit and system logs. Monthly CSV exports lose real-time querying. Log-based metrics count or measure entries rather than keep them.",
+          "references": [
+            {
+              "title": "Configure log buckets",
+              "url": "https://cloud.google.com/logging/docs/buckets"
+            },
+            {
+              "title": "Observability Analytics overview",
+              "url": "https://cloud.google.com/logging/docs/log-analytics"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "A startup with no domain and no Cloud Identity is signing up for a new Google Cloud Free Trial with a Google Account. It wants an organization resource so that it can use folders and organization policies. What applies to it?",
+          "options": [
+            "A standalone organization can provide the organization resource, managed by Organization Owners without a Cloud Identity domain",
+            "A standalone organization is created by running `gcloud organizations create` from Cloud Shell",
+            "A standalone organization can be owned by a service account so that no person holds the role",
+            "An organization resource always requires a verified domain in Cloud Identity or Google Workspace"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Standalone organizations give customers without Cloud Identity or Google Workspace an organization resource, so they can use folders, organization policies and organization-wide IAM. They are managed by Organization Owners, who must include at least one active Google Account, and service accounts can't be owners. A domain isn't needed in this case. Google Cloud creates the standalone organization automatically when a new Free Trial customer signs up, and it isn't available for existing Google Cloud accounts. There is no `gcloud organizations create` command.",
+          "references": [
+            {
+              "title": "Standalone organizations overview",
+              "url": "https://docs.cloud.google.com/resource-manager/docs/standalone-organization-overview"
+            },
+            {
+              "title": "Resource hierarchy",
+              "url": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Setting up a cloud solution environment",
+          "prompt": "Your security team wants to run SQL over a daily snapshot of all resources and IAM policies in the organization. What should you configure?",
+          "options": [
+            "Billing export to BigQuery with resource-level cost data enabled",
+            "A Cloud Asset Inventory feed that publishes each change to a Pub/Sub topic",
+            "A Cloud Logging sink that routes Admin Activity audit logs to BigQuery",
+            "A scheduled Cloud Asset Inventory export of resources and IAM policies to a BigQuery dataset"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Cloud Asset Inventory can export a point-in-time snapshot of resources and IAM policies to BigQuery, and you can run the export on a schedule to keep daily snapshots. Audit logs record changes, not the full current state. Billing data has costs, not configuration. A feed streams individual changes to Pub/Sub, which is useful for real-time reactions but doesn't give a queryable snapshot on its own.",
+          "references": [
+            {
+              "title": "Export asset metadata to BigQuery",
+              "url": "https://cloud.google.com/asset-inventory/docs/export-bigquery"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
