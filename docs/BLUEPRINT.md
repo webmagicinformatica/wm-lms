@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 73** · 23 Dec 2026
+**Version 74** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,49 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Azure AI Cloud Developer (AI-200) Exam Prep (`microsoft-certified-azure-developer-associate`, was AZ-204) · improved before building (v74)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build CB37 end to end, written in this session (no API key),
+replace the old AZ-204 lessons, write an AI-200 mock pack, render by hand and publish once every lesson has its video.
+Tracker: "Course build: Azure AI Cloud Developer (AI-200) Exam Prep" (CB37-xx). Brief `docs/briefs/cb37.md`. Models:
+CB26 (AZ-104), CB19 (AI-103).
+
+- **What is live** (`course_learner_records`, run 51482348141): Coming soon, ₹2,000, 7 sections, 45 old AZ-204 lessons
+  (no videos, none shared), 10 quizzes, 5 labs; **308 enrolments** (307 manual, 1 free); **1 order, ₹0 (FREE)**; lesson
+  progress 1 row from 1 learner; no bookmarks, notes, ratings, quiz attempts or lab progress. **Decision (owner's
+  standing rule, 23 Dec: "Replace; tiny progress is fine"):** no money taken and 1 learner with progress, so the old
+  lessons are replaced on the safe import path (Blob backup first, `clear_progress`, dry run, then apply); all 308 keep
+  access at no charge; the enrolment count is checked afterwards.
+- **Exam research (24 Dec):** **AI-200 "Developing AI Cloud Solutions on Azure"** (Microsoft Certified: Azure AI Cloud
+  Developer Associate) is current; **AZ-204 and its renewal are retired** (the AZ-204 certification page says so).
+  Study guide updated 30 Nov 2026: containers 20–25%, AI solutions with Azure data services 25–30%, connect to and
+  consume Azure services 20–25%, secure, monitor and troubleshoot 20–25%. 120 minutes, pass 700, Python named in the
+  audience profile, renew yearly for free. New against AZ-204: vector search in Cosmos DB for NoSQL, pgvector and RAG
+  in PostgreSQL flexible server, Azure Managed Redis vector indexing, KEDA in Container Apps, AKS manifests,
+  OpenTelemetry. Taught as current: Azure Managed Redis (Azure Cache for Redis retires 30 Sep 2028; Enterprise tiers
+  31 Mar 2027), Functions Flex Consumption (Linux Consumption retires 30 Sep 2028), the Python v2 programming model,
+  the Azure Monitor OpenTelemetry Distro. Transcribed to wm-content `generator/inputs/exam-guides/<slug>.md`.
+- **Improved:**
+  - **Renamed** to "Azure AI Cloud Developer (AI-200) Exam Prep"; the slug stays (links and enrolments keep working).
+  - **14 sections following the four skill areas**: start here (SDKs and credentials); images and ACR; App Service
+    containers; Container Apps and KEDA; AKS; Cosmos DB for NoSQL; vector search and change feed; PostgreSQL and
+    pgvector; Azure Managed Redis; Service Bus; Event Grid; Azure Functions; Key Vault and App Configuration;
+    OpenTelemetry and KQL; exam review.
+  - **About 57 lessons (₹149 band):** about 31 **new shared developer-depth lessons `az-dev.*`** (course-neutral,
+    registered in wm-content `generator/inputs/azure-shared.md`), 3 course-only (exam intro and two scenario
+    reviews), and about 23 reused library lessons instead of duplicates: `core-exam` (5), `az-core.01/.28`, CB26's
+    `az-admin.25/.27/.28/.43` (ACR, Container Apps, App Service plans, KQL), CB28's `az-devops.25/.26/.28/.29`
+    (managed identities, Key Vault, Application Insights, App Configuration), CB27's `az-arch.05` (messaging
+    compared), `k8s-dev.02`, `k8s-core.04/.32`, `core-ai.07/.08` (embeddings, RAG) and `core-obs.04`.
+  - **About 11 labs that cost cents** in the learner's own subscription (East US, Cloud Shell with Python, resource
+    group `rg-ai200-labs`), each with a cost note and clean-up; serverless or burstable tiers only (Cosmos DB
+    serverless, PostgreSQL Burstable B1ms, AKS Free tier with one small node, Service Bus Standard deleted at the end).
+  - **New mock pack `azure-ai-cloud-developer-ai-200`** (no AZ-204 pack existed): 2 × 50 questions by skill-area weight,
+    written in the session, independent accuracy review, `import_mock_tests`, course linked.
+  - Written in the session in the generator's formats (dry-run prompts answered here and by one subagent at a time,
+    saved through `tools/ingest_answers.py`); two other agents review, split by sections. **English only**; renders
+    dispatched by hand; **₹149** once every lesson has its video.
 
 ### Course build: Kubernetes: Zero to Pro (`kubernetes-for-beginners`) · improved before building (v73)
 
@@ -2459,6 +2502,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 | 23 Dec | **No "free" on any paid course (owner, later on 23 Dec, v53):** the "free" wording clean-up covers every paid course, not only the three AI courses (Docker: Zero to Pro, AWS Foundation, the Kubernetes, CLF-C02, AZ-900 and Terraform prep courses and any other): `remove_free_wording --all --site`. "Free" about other things (a free Azure or GitHub account, the free readiness check) stays. |
 | 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
 | 23 Dec | **DVA-C03 course replaced, enrolled learners keep access (owner, CB23, v60):** the old 27-lesson `aws-certified-developer-associate` (Coming soon; 179 active enrolments: 178 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 71-lesson DVA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 179 learners get the new version at no charge; the enrolment count is checked again afterwards. |
+| 24 Dec | **AZ-204 course becomes AI-200, enrolled learners keep access (CB37, v74, owner's standing rule "Replace; tiny progress is fine"):** AZ-204 is retired; `microsoft-certified-azure-developer-associate` is renamed "Azure AI Cloud Developer (AI-200) Exam Prep" and its 45 old lessons replaced on the safe path (backup first, the 1 progress row cleared, all 308 enrolments kept, no money was taken). |
 | 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
 | 23 Dec | **AZ-400 course retargeted to AZ-401, enrolled learners keep access (owner, CB28, v66):** Microsoft retires AZ-400 on 1 Feb 2027; the owner chose "Switch to AZ-401" (option A of three: retarget, build AZ-400 anyway, or both). Same slug `designing-and-implementing-microsoft-devops-solutions`, retitled "Agentic DevOps Engineer Expert (AZ-401) Exam Prep", beta status said on the page, one lesson on the AZ-400 retirement, an AZ-401 mock pack. The old 109-lesson course (106 enrolments, no money taken, no progress) is replaced through the safe import; all 106 keep access at no charge. |
 | 23 Dec | **CLF-C02 course replaced, enrolled learners keep access (owner rule "Same rule for all", CB29, v67):** the old 130-lesson `aws-certified-cloud-practitioner` (Coming soon; 69 active enrolments: 67 manual, 2 free; no money taken: 1 unpaid order, 2 ₹0 free orders; no progress) is replaced by the new 79-lesson CLF-C02 course through the safe import (`replace`, backup first); no enrolment is removed, so all 69 keep access at no charge, checked again afterwards. The short `aws-cloud-practitioner-clf-c02-prep` (no learners) is archived and redirected here. |

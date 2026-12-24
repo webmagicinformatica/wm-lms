@@ -315,6 +315,28 @@ gets docs, the tracker and the mock-test pack.
 | CB36-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, lesson, lab, pack); report `docs/testing/cb36-sc-500.md`; CHANGELOG | Quality | Claude |
 | CB36-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: Azure AI Cloud Developer (AI-200) Exam Prep (owner, 24 Dec; was AZ-204)
+
+`microsoft-certified-azure-developer-associate`, wave 8, its own session (brief `docs/briefs/cb37.md`; plan BLUEPRINT
+v74). Written in the session, no API key. Content lives in `wm-content`; this repo gets docs, the tracker and the
+mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB37-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons and register `az-dev.*` in the Azure registry; new AI-200 mock pack (no AZ-204 pack existed); render by hand; publish by size once every lesson has its video | Decision | You |
+| CB37-01 | done | Research 24 Dec: AI-200 study guide (updated 30 Nov 2026) and certification page: 120 min, pass 700, skill areas 20-25/25-30/20-25/20-25%; AZ-204 certification and renewal retired; current-state notes (Azure Managed Redis, Flex Consumption, OpenTelemetry Distro); transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB37-02 | in_progress | Plan (BLUEPRINT v74): 14 sections, about 57 lessons (about 31 new shared `az-dev.*`, 3 course-only, about 23 reused), about 11 labs, 14 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB37-03 | done | Live course check before any replace (`course_learner_records`, run 51482348141): Coming soon, ₹2,000, 7 sections, 45 old lessons (no videos, none shared), 10 quizzes, 5 labs; **308 enrolments (307 MANUAL, 1 FREE); 1 order PAID/FREE ₹0; lesson progress 1 row from 1 learner**; no bookmarks, notes, ratings, quiz attempts or lab progress. Counts sent to the parent | Quality | Claude |
+| CB37-03a | done | **Decision (owner's standing rule, 23 Dec: "Replace; tiny progress is fine"):** no money taken and 1 learner with progress, so the old lessons are replaced: wm-content Import with `replace` + `clear_progress` (Blob backup first), dry run then apply; all 308 enrolled keep access at no charge; enrolment count checked before and after | Decision | You |
+| CB37-04 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in the session (one subagent at a time), saved through `tools/ingest_answers.py`; validate 0 errors, `check` 0 problems, unit tests pass | Content | Claude |
+| CB37-05 | todo | Two independent reviews (split by sections); fix every finding; re-check | Quality | Claude |
+| CB37-06 | todo | Import (dry run on the PR, then merge): Coming soon, renamed; then the manual Import with `replace` + `clear_progress` (dry run, then apply) per CB37-03a; enrolments still 308 afterwards | Content | Claude |
+| CB37-07 | todo | Renderer sync (English only, `course_title: ""`), merge the renderer PR, `jobs/order.txt`, `claim_video_lessons`, `daily` runs dispatched by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB37-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked, opening and end stills of reused videos | Quality | Claude |
+| CB37-09 | todo | Mock pack AI-200 (new): two 50-question practice exams by skill-area weight, written in the session, independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB37-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack; no horizontal scroll, no console errors); report `testing/cb37-ai-200.md`; CHANGELOG | Quality | Claude |
+| CB37-11 | todo | Price ₹149 and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Kubernetes: Zero to Pro (owner, 23 Dec)
 
 `kubernetes-for-beginners`, row 37 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 7,
