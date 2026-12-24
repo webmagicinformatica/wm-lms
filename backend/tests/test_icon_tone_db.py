@@ -15,7 +15,7 @@ def test_sweep_measures_new_and_changed_logos(monkeypatch):
 
     seen: list[str] = []
 
-    async def fake(url: str):
+    async def fake(url: str, *args):
         seen.append(url)
         return "dark" if "black" in url else "ok"
 

@@ -667,9 +667,13 @@ Owner, 24 Dec: black logos vanished in the dark theme. Report: `docs/testing/ui-
   melts into each (under 1.8:1 contrast and connected to the open page, so fills inside an outline don't count) and stores
   `tools.icon_tone` = `dark` / `light` / `ok` with `tools.icon_tone_url` (the URL it measured). The API serves
   `icon_tone` only while `icon_tone_url == icon_url`, so a changed logo is never shown with an old tone.
-- **When it runs:** on admin create/update and on `get_or_create_tools` (inline), and in `_icon_tone_loop`
-  (`app/main.py`, every 10 minutes, 50 logos per pass) for anything else, scripts and SQL included. A logo that
+- **When it runs:** on admin create/update and on `get_or_create_tools` (inline, at most 3 s), and in
+  `_icon_tone_loop` (`app/main.py`, every 10 minutes, 50 logos per pass) for anything else, scripts and SQL
+  included. The sweep fetches with no transaction open and writes a tone only if the logo is unchanged. A logo that
   can't be fetched is retried on the next pass; one that can't be decoded is `ok` (left alone).
+- **Safety:** fetches are https only, redirects followed by hand (max 3) to public addresses only, 2 MB and 8 s in
+  total; SVGs with `image`/`feImage` elements or entity declarations aren't rendered; bitmaps over 4096×4096 aren't
+  decoded.
 - **Frontend:** `toolIconToneClass` in `components/ui/tool-icon.tsx`: `dark` → `dark:invert dark:hue-rotate-180`,
   `light` → flipped in the light theme; the home rail's always-white tiles flip only `light` logos. All tool
   logos go through `ToolAvatar` or that tile, so a new surface should use `ToolAvatar`. Tuning: `MIN_CONTRAST`

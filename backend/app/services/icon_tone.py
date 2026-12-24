@@ -20,13 +20,17 @@ from __future__ import annotations
 
 import asyncio
 import io
+import ipaddress
 import logging
 import re
+import socket
+import time
 from typing import Literal
+from urllib.parse import urljoin, urlsplit
 
 import requests
 from PIL import Image
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.taxonomy import Tool
@@ -87,18 +91,32 @@ def _looks_like_svg(data: bytes, content_type: str) -> bool:
     return head.startswith(b"<?xml") or head.startswith(b"<svg") or b"<svg" in head
 
 
-# resvg never fetches over the network, but strip <image> anyway: a logo
-# should be vector paths, and an embedded href could point at a local file.
-_IMAGE_TAG = re.compile(r"<image\b[^>]*?(/>|>.*?</image>)", re.IGNORECASE | re.DOTALL)
+# resvg never fetches over the network, but it does read local files named by
+# <image>/<feImage> hrefs, and entity declarations can blow up memory. Official
+# logos are plain vector paths, so an SVG with any of these is not rendered at
+# all (left "ok"). Matches prefixed names too (<s:image>, <svg:feImage>).
+_UNSAFE_SVG = re.compile(rb"<\s*(?:[\w.-]+:)?(?:image|feimage)\b|<!entity", re.IGNORECASE)
+# Bitmaps are decoded in the API process: refuse anything larger than this
+# before decoding (a tiny PNG can declare 13000x13000 pixels, about 2 GB).
+MAX_BITMAP_PIXELS = 4096 * 4096
+
+
+class UnsafeLogo(ValueError):
+    pass
 
 
 def _render(data: bytes, content_type: str) -> Image.Image:
     if _looks_like_svg(data, content_type):
+        if _UNSAFE_SVG.search(data):
+            raise UnsafeLogo("svg references images or declares entities")
         import resvg_py  # imported lazily: only needed when a logo is measured
 
-        svg = _IMAGE_TAG.sub("", data.decode("utf-8", "replace"))
-        data = bytes(resvg_py.svg_to_bytes(svg_string=svg, width=RENDER_SIZE, height=RENDER_SIZE))
+        data = bytes(resvg_py.svg_to_bytes(svg_string=data.decode("utf-8", "replace"), width=RENDER_SIZE, height=RENDER_SIZE))
     image = Image.open(io.BytesIO(data))
+    width, height = image.size
+    if width * height > MAX_BITMAP_PIXELS:
+        raise UnsafeLogo(f"bitmap too large: {width}x{height}")
+    image.draft("RGBA", (RENDER_SIZE, RENDER_SIZE))  # JPEG: decode at a reduced size
     image.load()
     image = image.convert("RGBA")
     image.thumbnail((RENDER_SIZE, RENDER_SIZE))
@@ -172,36 +190,70 @@ def classify_icon_bytes(data: bytes, content_type: str = "") -> IconTone:
         return "ok"
 
 
-def _fetch_sync(url: str) -> tuple[bytes, str] | None:
-    if not url.startswith("https://"):
-        return None
+MAX_REDIRECTS = 3
+
+
+def _public_https(url: str) -> bool:
+    """https only, and the host must resolve to public addresses only (no
+    metadata endpoint, loopback or private network)."""
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname:
+        return False
     try:
-        with requests.get(url, timeout=FETCH_TIMEOUT_SECONDS, stream=True, allow_redirects=True) as response:
-            if response.status_code != 200:
+        infos = socket.getaddrinfo(parts.hostname, parts.port or 443, proto=socket.IPPROTO_TCP)
+    except OSError:
+        return False
+    for info in infos:
+        address = ipaddress.ip_address(info[4][0].split("%")[0])
+        if not address.is_global:
+            return False
+    return bool(infos)
+
+
+def _fetch_sync(url: str, timeout: float = FETCH_TIMEOUT_SECONDS) -> tuple[bytes, str] | None:
+    deadline = time.monotonic() + timeout
+    try:
+        for _ in range(MAX_REDIRECTS + 1):
+            if not _public_https(url):
                 return None
-            chunks: list[bytes] = []
-            size = 0
-            for chunk in response.iter_content(64 * 1024):
-                size += len(chunk)
-                if size > MAX_BYTES:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None
+            with requests.get(url, timeout=remaining, stream=True, allow_redirects=False) as response:
+                if response.is_redirect and response.headers.get("location"):
+                    url = urljoin(url, response.headers["location"])
+                    continue
+                if response.status_code != 200:
                     return None
-                chunks.append(chunk)
-            return b"".join(chunks), response.headers.get("content-type", "")
+                chunks: list[bytes] = []
+                size = 0
+                for chunk in response.iter_content(64 * 1024):
+                    size += len(chunk)
+                    if size > MAX_BYTES or time.monotonic() > deadline:
+                        return None
+                    chunks.append(chunk)
+                return b"".join(chunks), response.headers.get("content-type", "")
+        return None
     except requests.RequestException:
         return None
 
 
-async def classify_icon_url(url: str) -> IconTone | None:
+async def classify_icon_url(url: str, timeout: float = FETCH_TIMEOUT_SECONDS) -> IconTone | None:
     """Tone of the logo at ``url``, or None when it can't be fetched right now
     (the sweep tries again later)."""
-    fetched = await asyncio.to_thread(_fetch_sync, url)
+    fetched = await asyncio.to_thread(_fetch_sync, url, timeout)
     if fetched is None:
         return None
     data, content_type = fetched
     return await asyncio.to_thread(classify_icon_bytes, data, content_type)
 
 
-async def classify_tool(tool: Tool) -> bool:
+# Inside a request (admin save, course save) keep the wait short; a logo that
+# isn't measured in time is picked up by the background sweep.
+INLINE_TIMEOUT_SECONDS = 3
+
+
+async def classify_tool(tool: Tool, timeout: float = INLINE_TIMEOUT_SECONDS) -> bool:
     """Measure one tool's logo if its stored tone is missing or stale. Returns
     True when the row changed (the caller commits)."""
     if not tool.icon_url:
@@ -212,7 +264,7 @@ async def classify_tool(tool: Tool) -> bool:
         return False
     if tool.icon_tone_url == tool.icon_url and tool.icon_tone:
         return False
-    tone = await classify_icon_url(tool.icon_url)
+    tone = await classify_icon_url(tool.icon_url, timeout)
     if tone is None:
         return False
     tool.icon_tone = tone
@@ -222,10 +274,14 @@ async def classify_tool(tool: Tool) -> bool:
 
 async def classify_pending_tools(db: AsyncSession, limit: int = 50) -> int:
     """Measure every tool whose logo has no tone yet, or changed since it was
-    measured. Returns how many rows were updated (and commits them)."""
-    tools = (
-        await db.scalars(
-            select(Tool)
+    measured. Returns how many rows were updated.
+
+    The rows are read, the transaction is closed, the logos are fetched with
+    no transaction open, and each tone is written only if the tool still has
+    the logo that was measured (an admin may have changed it meanwhile)."""
+    rows = (
+        await db.execute(
+            select(Tool.id, Tool.icon_url)
             .where(
                 Tool.icon_url.is_not(None),
                 or_(Tool.icon_tone_url.is_(None), Tool.icon_tone_url != Tool.icon_url),
@@ -235,10 +291,17 @@ async def classify_pending_tools(db: AsyncSession, limit: int = 50) -> int:
             .limit(limit)
         )
     ).all()
+    await db.rollback()  # nothing written: just end the read transaction
     changed = 0
-    for tool in tools:
-        if await classify_tool(tool):
-            changed += 1
-    if changed:
+    for tool_id, url in rows:
+        tone = await classify_icon_url(url)
+        if tone is None:
+            continue
+        result = await db.execute(
+            update(Tool)
+            .where(Tool.id == tool_id, Tool.icon_url == url)
+            .values(icon_tone=tone, icon_tone_url=url)
+        )
         await db.commit()
+        changed += result.rowcount or 0
     return changed

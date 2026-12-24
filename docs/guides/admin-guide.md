@@ -477,6 +477,14 @@ Links to the old WordPress site (for example `/location/aws-training-in-pune/`, 
 `/category/...`, `/about-us/`) now forward permanently to the closest page on this site (Courses, the course
 itself, Blog, About...). Nothing to set up; ask for a new rule if the visitor report shows other old addresses.
 
+## Tool logos (light and dark theme)
+
+Tool and certification logos (Admin → Tools, Certs & Companies) show in both the light and the dark theme. Upload
+the **official logo file as it is**: you don't need a separate dark version. When you add or change a logo, the site
+checks how it looks on white and on the dark background. A black logo (GitHub, for example) turns light in the dark
+theme, and a white or pale one turns dark in the light theme. Logos that read on both are left alone. Logos changed
+another way, such as a course import, are checked within 10 minutes.
+
 ## Email
 
 All site email is sent through **Azure Communication Services** (ACS). **Settings → Email & notifications → Email sending** shows it as Active; the SMTP and Gmail settings there are only a backup and aren't used while Azure is set up.

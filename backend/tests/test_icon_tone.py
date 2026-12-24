@@ -76,15 +76,34 @@ def test_png_bytes_and_broken_files():
     assert tone_from_image(Image.new("RGBA", (8, 8), (0, 0, 0, 0))) == "ok"
 
 
-def test_svg_image_tags_are_stripped():
-    body = '<image href="file:///etc/passwd" width="24" height="24"/><circle cx="12" cy="12" r="8" fill="#000"/>'
-    assert classify_icon_bytes(_svg("", body)) == "dark"
+def test_svgs_that_reference_files_or_declare_entities_are_not_rendered():
+    # Would be "dark" if rendered; refused instead, so left untouched ("ok").
+    circle = '<circle cx="12" cy="12" r="8" fill="#000"/>'
+    for extra in (
+        '<image href="/etc/hostname" width="24" height="24"/>',
+        '<s:image xmlns:s="http://www.w3.org/2000/svg" href="/x.png"/>',
+        '<image class="a>b" href="/x.png"/>',
+        '<filter id="f"><feImage href="/x.png"/></filter>',
+    ):
+        assert classify_icon_bytes(_svg("", extra + circle)) == "ok", extra
+    entity = b'<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY a "aaaa">]>' + _svg("", circle)
+    assert classify_icon_bytes(entity) == "ok"
+    assert classify_icon_bytes(_svg("", circle)) == "dark"
+
+
+def test_huge_bitmap_is_refused_before_decoding():
+    import io
+
+    buf = io.BytesIO()
+    Image.new("1", (5000, 5000)).save(buf, format="PNG")  # tiny file, 25M pixels
+    assert len(buf.getvalue()) < 100_000
+    assert classify_icon_bytes(buf.getvalue(), "image/png") == "ok"
 
 
 def test_classify_tool_records_tone_for_the_url_and_reclassifies_on_change(monkeypatch):
     calls: list[str] = []
 
-    async def fake(url: str):
+    async def fake(url: str, *args):
         calls.append(url)
         return "dark" if "github" in url else "ok"
 
@@ -113,7 +132,7 @@ def test_classify_tool_records_tone_for_the_url_and_reclassifies_on_change(monke
 
 
 def test_classify_tool_leaves_row_alone_when_fetch_fails(monkeypatch):
-    async def unreachable(url: str):
+    async def unreachable(url: str, *args):
         return None
 
     monkeypatch.setattr(icon_tone, "classify_icon_url", unreachable)
@@ -122,9 +141,12 @@ def test_classify_tool_leaves_row_alone_when_fetch_fails(monkeypatch):
     assert tool.icon_tone is None
 
 
-def test_fetch_refuses_non_https():
+def test_fetch_refuses_non_https_and_private_hosts():
     assert icon_tone._fetch_sync("http://example.com/x.svg") is None
     assert icon_tone._fetch_sync("file:///etc/passwd") is None
+    for url in ("https://127.0.0.1/x.svg", "https://169.254.169.254/latest", "https://10.0.0.5/x.png", "https://localhost/x"):
+        assert icon_tone._public_https(url) is False, url
+        assert icon_tone._fetch_sync(url) is None
 
 
 def test_white_fill_inside_a_coloured_ring_is_ok():
