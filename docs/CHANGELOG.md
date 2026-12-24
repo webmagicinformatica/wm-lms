@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 (Rebuild an old published course in place, OC3, PR #PRNUM)
+## 24 Dec 2026 (Rebuild an old published course in place, OC3, PR #453)
 
 - **The old YouTube courses can be rebuilt without taking them off sale.** A course import with `replace` can now
   also take `rebuild_published` (the command-line `--rebuild-published`): it runs the replace on a Published course,
