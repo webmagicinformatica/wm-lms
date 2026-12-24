@@ -387,13 +387,13 @@ lives in `wm-content`; this repo gets docs, the tracker and the mock-test pack.
 | CB41-01 | done | Learner records (`course_learner_records`, run 51498221629): Coming soon, ₹8,000, 14 sections, 50 old lessons (no videos, none shared), 7 quizzes, 0 labs; 93 active enrolments (92 manual, 1 FREE from a ₹0 order); 0 paid money; 0 progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Counts sent to the parent; replace goes ahead (everyone enrolled keeps access) | Planning | Claude |
 | CB41-02 | done | Exam research 24 Dec: PCA guide v6.1 (6 sections 25/17.5/17.5/15/12.5/12.5), four case studies (Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive), renewal guide and FAQ; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
 | CB41-03 | done | Plan (BLUEPRINT v82): 15 sections, 100 lessons (56 reused, 36 new shared `gcp-pca.*`, 8 course-only), 10 labs, 15 quizzes; outline script; `gcp-pca.*` registered in `gcp-shared.md` (wm-content #93) | Planning | Claude |
-| CB41-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session, saved through `tools/ingest_answers.py` (wm-content branch `claude/cb41-gcp-pca`) | Content | Claude |
-| CB41-05 | todo | Validate (0 errors), `check`, unit tests; two independent reviews split by sections, every finding fixed | Quality | Claude |
+| CB41-04 | done (wm-content #97) | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session, saved through `tools/ingest_answers.py` (wm-content branch `claude/cb41-gcp-pca`) | Content | Claude |
+| CB41-05 | in_progress | Validate (0 errors), `check`, unit tests; two independent reviews split by sections, every finding fixed | Quality | Claude |
 | CB41-06 | todo | Import: replace the old lessons on the safe path (backup, dry run, `replace` for this course), merge (Coming soon); enrolment count unchanged | Content | Claude |
 | CB41-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` by hand under the queue rule until every lesson has its video | Content | Claude |
 | CB41-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB41-09 | todo | Mock pack: two practice exams by section weight with case-study questions, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
-| CB41-10 | todo | Course cover in the house style (`render.js`) and `set_course_images` | Content | Claude |
+| CB41-09 | in_progress | Mock pack: two practice exams by section weight with case-study questions, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB41-10 | in_progress | Course cover in the house style (`render.js`) and `set_course_images` | Content | Claude |
 | CB41-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb41-gcp-pca.md`; CHANGELOG | Quality | Claude |
 | CB41-12 | todo | Price by size (₹149) and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 
