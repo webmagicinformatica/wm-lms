@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Learning path pages in search, SEO-22, SEO-09, PR #PRNUM)
+
+- **Learning path pages tell Google what they are.** Search titles now read like "Microsoft Azure Courses and
+  Learning Path" or "Cloud Security Engineer Career Path and Courses" instead of just "Microsoft Azure". A short
+  description adds how many courses the path has and which one to start with. The page heading and the names on
+  cards don't change.
+- **Azure Foundation no longer competes with the AZ-104 course in search.** Its description now ends "The base for
+  every Azure certification." (wm-content #WMCPR). Keyword map: `docs/seo/keyword-map.md`.
+
 ## 24 Dec 2026 (Jobs section: only jobs with a matching title, PATH-11)
 
 - "Jobs this path prepares you for" now counts only open jobs whose **title** matches the page's roles (whole

@@ -17,7 +17,7 @@ import {
   SubscriptionPlanDefinition,
   Tool,
 } from "@/lib/types";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, learningPathSeo } from "@/lib/seo";
 import { formatDuration } from "@/lib/format";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
@@ -88,9 +88,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const path = await visitorFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`);
+  const seo = learningPathSeo(path);
   return pageMetadata({
-    title: path.title,
-    description: path.description,
+    title: seo.title,
+    description: seo.description,
     path: `/learning-paths/${slug}`,
     image: path.thumbnail_url,
   });

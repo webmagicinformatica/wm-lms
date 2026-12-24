@@ -237,3 +237,27 @@ export function robotsWithSitemap(robotsTxt: string, siteUrl: string): string {
   const line = `Sitemap: ${siteUrl}/sitemap.xml\n`;
   return text ? `${text}\n\n${line}` : line;
 }
+
+/** Search title and description for a learning path page (SEO-22). The path's
+ * own title stays the heading and the name on cards ("Microsoft Azure"); search
+ * engines get the words people search: "<topic> courses" for a technology path,
+ * "<role> career path" for a job path. A short description gets the course
+ * count and the first course (the topic's leader, SEO-08), so no two path
+ * snippets read alike. */
+export function learningPathSeo(path: {
+  title: string;
+  kind: string;
+  description: string | null;
+  courses: { title: string; coming_soon?: boolean | null }[];
+}): { title: string; description: string } {
+  const title =
+    path.kind === "CAREER_TRACK" ? `${path.title} Career Path and Courses` : `${path.title} Courses and Learning Path`;
+  const base = stripHtml(path.description);
+  const live = path.courses.filter((c) => !c.coming_soon);
+  let description = base;
+  if (base.length < 120 && live.length >= 2) {
+    const sentence = `${live.length} courses in order, starting with ${live[0].title}, with hands-on labs.`;
+    description = base ? `${base.replace(/[.!?]?$/, ".")} ${sentence}` : sentence;
+  }
+  return { title, description: shortenDescription(description || DEFAULT_DESCRIPTION) };
+}
