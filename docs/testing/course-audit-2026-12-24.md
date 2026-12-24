@@ -330,9 +330,10 @@ course. **Claude.**
 *Fix:* fill both in wm-content. **Claude.**
 
 **M12. Unknown course URLs return HTTP 200, not 404.** For example `/courses/docker-for-beginners` shows "Page not
-found" with status 200. Search engines count these as soft 404s. *Fix:* return a real 404 status from the course
-page's not-found path. **Claude** (code; check it isn't the root `not-found` being rendered with 200 by the
-streaming layout).
+found" with status 200. *Update (follow-up, 24 Dec):* this is by design. `courses/loading.tsx` streams the page, so
+the status is sent before the course lookup, and Next adds `<meta name="robots" content="noindex">` to these pages.
+Top-level unknown URLs return a real 404. **Not changed:** keeping the loading skeleton is worth more than the status
+code.
 
 **M13. Old-course lessons have no written notes.** On the five YouTube courses the lesson Overview reads only
 "Watch the video above." (seen on the previews). Newer courses have full notes. *Fix:* P8-27 re-imports from the
@@ -341,8 +342,10 @@ source, which includes notes. **Claude.**
 ### Minor
 
 - **m1.** Azure Foundation lab 1 (free preview): the English `chapters.vtt` is missing from Blob (404), so the
-  chapters menu is empty and the console logs an error. The video and captions play. Re-run the chapters upload
-  for the Azure Foundation labs. *Claude.*
+  chapters menu is empty and the console logs an error. The video and captions play. *Update (follow-up, 24 Dec):*
+  by design. Chapters are optional (`playable_chapters_url`), and the player hides them on a 404. The Azure lab
+  videos come from the VM recording pipeline (P9-31), which makes no chapters file. No change; that pipeline is
+  off limits.
 - **m2.** "Free labs" or "free Linux servers" wording on paid courses: Vault, KCNA, PCA, LFCS, CAPA, Linux. It means
   "no cloud costs" but can read as a free offer. Reword to "labs at no extra cost". *Claude.*
 - **m3.** Text says every section has a lab, but some don't: CKA, KCNA, PCA, SC-500, CDL, Gen AI Leader, Bedrock.
@@ -429,3 +432,21 @@ exceptions:
   - most minor items
 
 Screenshots of problems only: `docs/testing/screenshots/course-audit-2026-12-24/`.
+
+## Follow-up (24 Dec, same day)
+
+The parent asked for every fix that needs no owner decision:
+
+- **C2, C3** (the shared YouTube lesson and the YouTube lab count) were handed to the P8-27 session.
+- **AUD-04 (C6), AUD-06 (M3), AUD-08 (M9):** wm-lms PR #440. It covers the mock-pack picker, the
+  `merge_certification` script with redirects for the six duplicate certification pages, and the Docker redirect.
+  The PR was sent to the parent for merge; it lists the six script runs to do after the deploy.
+- **AUD-07** (M6 for the GitHub preps, M11, m2, m3, m4 except FDE, m7): wm-content PR #102.
+  - The SAP-C03 page's empty audience was a key typo (`who_for`).
+  - The FDE lesson swap was dropped: lesson 17's video leads straight into the lesson that follows it.
+  - Merging it needs approval, because a wm-content merge imports to the live site; it was handed to the parent.
+- **Not done, needing a lesson rewrite and a re-render:** the lesson-title items in M7 (AZ-400, CodeGuru Security,
+  Projects classic) and m5, m6 and m11.
+- **Not done, waiting on P8-27:** M6 for AI Builder and Docker, M10 and M13. Those old courses aren't in wm-content
+  yet.
+- **M12 and m1:** by design (see above).
