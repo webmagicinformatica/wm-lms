@@ -4,7 +4,7 @@ Owner (24 Dec): "The number of labs across the courses is less. If you're prepar
 (Professional) certification, the labs you need to acquire the knowledge are fewer on our website. Revisit and see
 where we can add labs. We'll record the labs later, but the guide and the lab should be sorted."
 
-Plan: BLUEPRINT v85 "Lab coverage". Work items: TRACKER "Lab coverage". Recording list: [`labs-to-record.md`](labs-to-record.md).
+Plan: BLUEPRINT v86 "Lab coverage". Work items: TRACKER "Lab coverage". Recording list: [`labs-to-record.md`](labs-to-record.md).
 
 ## How the gap was measured (24 Dec)
 

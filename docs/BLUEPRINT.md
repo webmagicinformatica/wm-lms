@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 85** · 24 Dec 2026
+**Version 86** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -2617,7 +2617,7 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
-### Lab coverage: enough hands-on practice in every course (`LAB-xx`) · improved before building (v85)
+### Lab coverage: enough hands-on practice in every course (`LAB-xx`) · improved before building (v86)
 
 Owner (24 Dec): too few labs; someone preparing for e.g. the Professional Agentic Architect exam doesn't get the
 hands-on practice they need. Write the guides and labs now; the owner records the videos later.
@@ -2656,7 +2656,12 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
   Fundamentals first. SEO-05 put "AZ-104" in Azure Foundation's description although the AZ-104 course (389
   learners) should own that search: fixed by the keyword map.
 - **Plan:**
-  1. **Leader per topic** (SEO-08): Azure Foundation for Azure (decided). The others are proposed to the owner (Y-40).
+  1. **Leader per topic** (SEO-08, v85): the owner left the choice to Claude. **Azure: Azure Foundation**, on
+     merit: the broadest beginner course, 42 labs (one per lesson; the exam courses have 10–16), and "Azure course"
+     searches come mostly from beginners; the AZ-900, AZ-104, AZ-204, AZ-305, AZ-500 and AZ-400 courses keep their
+     exam-code searches and link to it. Others: AWS Solutions Architect Associate (AWS Foundation is thin: 2
+     quizzes, ~4 h), Google Cloud Foundation, DevOps CI/CD, Docker: Zero to Pro, Kubernetes for Beginners, Linux
+     for Beginners, Terraform for Beginners, AI for Beginners, DevSecOps. Revisited when SEO-11 has data.
   2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo-keyword-map.md`; leaders get the
      broad phrase ("Azure course"), exam courses their code ("AZ-104 course"). SEO titles ≤ 40 characters,
      descriptions ≤ 160. Azure Foundation's description points to all the Azure exams, not AZ-104 alone.
@@ -2671,8 +2676,11 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      placed in its path, linked from two related courses, in the sitemap.
   6. **Reviews** (SEO-13): ask learners who finished a course for a rating; stars on the page help people click.
   7. **Measure monthly** (SEO-14): Search Console impressions, clicks and position per leader page; adjust.
-  8. **Search Console data** (SEO-15): Google refuses new service accounts ("email not found", a known Google bug
-     since May 2026), so the owner exports the reports to Google Sheets and Claude reads them (Y-39).
+  8. **Search Console through the API, full access** (SEO-15, SEO-16, v85): Google refuses new service accounts
+     ("email not found", a known Google bug since May 2026), so access is the owner's own sign-in (OAuth, scope
+     `webmasters`), set up once with `ops/search-console/connect.py`; the refresh token stays in
+     `~/.config/wmi/` on the dev VM. The API reads search data, inspects URLs and adds or removes sitemaps;
+     requesting indexing, removals and "Validate fix" exist only in the Search Console website.
 
 ### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v34)
 
@@ -2801,7 +2809,8 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
-| 24 Dec | **Lab coverage (LAB-00, v85):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
+| 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
+| 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
 | 24 Dec | **Azure Foundation is the face of all the Azure courses** (owner): the leader page for Azure searches; its name stays. Leaders for the other topics and what happens to weak courses wait on Y-40. |
 | 24 Dec | **Terraform: Zero to Pro (CB45): replace the old lessons (brief rule, v83):** `course_learner_records` (run 51498085420) showed 147 active enrolments (146 manual, 1 free from a ₹0 order), no money taken and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 21 old lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 24 Dec | **Professional Cloud Architect (CB41): replace the old lessons (brief rule, v82):** `course_learner_records` (run 51498221629) showed 93 active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 50 old lessons are replaced on the safe import path (backup first) and everyone enrolled keeps access. |

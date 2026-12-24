@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 224 | 6 | 51 | 26 |
+| 224 | 7 | 51 | 26 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -67,13 +67,14 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
+| Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
 | Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
-| Y-40 | **SEO choices** (SEO-08, SEO-11): (1) confirm or change the proposed leader course for each topic (list in Claude's reply of 24 Dec); (2) weak courses: (a) stay on Google, just not featured (recommended), or (b) hidden from Google until fixed | Tell Claude |
-| Y-39 | **Search Console data, by export** (SEO-15): adding the robot account fails with "email not found", a known Google bug for new service accounts. Instead, in Search Console as info@webmagicinformatica.com: (1) **Performance → Search results**, date **Last 3 months**, **Export → Google Sheets**; (2) **Indexing → Pages**, **Export → Google Sheets**; then open each of the 8 "Why pages aren't indexed" reasons and export it too. Share the sheets with the Google account you use with Claude and tell Claude | Search Console + Google Drive |
+| Y-40 | **Weak courses and Google** (SEO-11): (a) they stay on Google, just not featured (Claude's recommendation), or (b) they are hidden from Google until fixed. Leaders: Claude picks (owner, 24 Dec) | Tell Claude |
+| Y-39 | **Connect Search Console to Claude** (SEO-16; owner chose full API access, 24 Dec): about 10 minutes in Google Cloud (project webmagic-prod) and one script on the VM. Steps: [`ops/search-console/README.md`](../ops/search-console/README.md). No code or token goes in chat. Then tell Claude "Search Console is connected" | Google Cloud + VM |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
@@ -96,6 +97,22 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
 | Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
+
+## Course audit (24 Dec 2026, read-only)
+
+Report: `testing/course-audit-2026-12-24.md` (7 critical, 13 major, 15 minor). Owner decisions are Y-50.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| AUD-01 | done | Read-only quality audit of all 58 published and 6 Coming-soon courses, catalog, paths, certification pages and mock packs (API, admin read-only scripts, Playwright desktop + iPhone 13) | QA | Claude (this PR) |
+| AUD-02 | todo | C2: the shared lesson "Docker in CI with GitHub Actions…" plays YouTube in GH-200, DevSecOps and CI/CD: re-render and attach (or fold into P8-27) | Content | Claude |
+| AUD-03 | todo | C3: count YouTube lab videos per course (add labs to `course_learner_records`); feeds P8-31/P8-40 | Backend | Claude |
+| AUD-04 | todo | C6: "Practice for" card picks the wrong pack (SAA-C03 course shows SAP-C03): prefer the course's own exam | Backend | Claude |
+| AUD-05 | todo | C4: SC-500 course badge still "Azure Security Engineer Associate" (with Y-46): rename the cert Tool | Admin | You / Claude |
+| AUD-06 | todo | M3: merge 6 duplicate certification pages and retire/redirect the AZ-400 page | Data | Claude |
+| AUD-07 | todo | M6, M7, M11, minor wording/order items: wm-content fixes (lab counts, AZ-400 lesson, CodeGuru, Projects classic, SAP-C03 highlights, borrowed titles, ordering) and re-renders | Content | Claude |
+| AUD-08 | todo | M9 + M12: `/practice/docker-first-container` redirects to a missing slug; unknown course pages return 200 instead of 404 | Frontend | Claude |
+| AUD-09 | todo | m1: Azure Foundation lab chapters files missing in Blob (lab 1 confirmed) | Ops | Claude |
 
 ## Phase 2 · Premium awareness and conversion
 
@@ -312,19 +329,20 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-05 | done | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) (wm-content #15) | Content | Claude |
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
-| SEO-08 | done | Decision (owner, 24 Dec): Azure Foundation is the face of all Azure courses; name kept. Leaders for other topics wait on Y-40 | Decision | You |
+| SEO-08 | done | Decision (owner, 24 Dec): Claude picks the leader course per topic. **Azure: Azure Foundation**, chosen by Claude on merit (broadest beginner course, 42 labs, one per lesson, against 10–16 in the exam courses; the searches "Azure course" and "Azure training" come mostly from beginners; the exam courses keep their exam-code searches). Other leaders as in BLUEPRINT v85; revisited when the quality score (SEO-11) has data | Decision | Claude |
 | SEO-09 | todo | Keyword map: one search phrase per course (`docs/seo-keyword-map.md`); Azure Foundation stops competing with the AZ-104 course | Content | Claude |
 | SEO-10 | todo | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog | Frontend | Claude |
 | SEO-11 | todo | Quality score per course (admin only) from completion, lesson ratings, refunds, videos, labs, enrolments; plus a "Leader of its topic" switch | Full stack | Claude |
 | SEO-12 | todo | SEO launch checklist for new courses (in the course workflow and admin help) | Docs + content | Claude |
 | SEO-13 | todo | Ask learners who finished a course for a rating; show stars on course pages | Full stack | Claude |
 | SEO-14 | todo | Monthly SEO report per leader page from Search Console | Research | Claude |
-| SEO-15 | blocked | Read the Search Console exports (8 not-indexed reasons, queries, pages); waits on Y-39 | Research | Claude |
+| SEO-15 | blocked | Read Search Console through the API (8 not-indexed reasons, queries, pages) and fix what's needed; waits on Y-39 | Research | Claude |
+| SEO-16 | in_progress | Full Search Console API access through the owner's sign-in (OAuth): `ops/search-console/` (`connect.py` once, `gsc.py` for sessions). Waits on the owner's one-time setup (Y-39) | Ops | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 
 Owner: "The number of labs across the courses is less … Revisit and see where we can add labs. We'll record the
-labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v85, per-course detail
+labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, per-course detail
 [`labs-plan.md`](labs-plan.md), recording list [`labs-to-record.md`](labs-to-record.md). Labs live in wm-content.
 
 | ID | Status | What | Area | Owner |
