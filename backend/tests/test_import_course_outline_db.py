@@ -427,6 +427,94 @@ def test_clear_progress_backs_up_then_deletes_quiz_attempts(blob):
     run(go)
 
 
+def test_clear_progress_backs_up_then_deletes_community_posts(blob):
+    """CB39 (owner, 24 Dec): community posts on removed lessons block --replace unless --clear-progress; with it,
+    each post goes with its replies, upvotes, reports and tag links, all saved in the backup first."""
+    async def go():
+        import json
+
+        from sqlalchemy import delete, func, insert, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.community import CommunityPost, CommunityReport, CommunityScope, CommunityUpvote
+        from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
+        from app.models.taxonomy import Tag, community_post_tags
+        from app.models.user import Role, User
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            learner = User(name="Learner", email=f"l-{uuid.uuid4().hex[:8]}@example.com", role=Role.STUDENT)
+            db.add(learner)
+            tag = Tag(name=f"t-{uuid.uuid4().hex[:8]}", slug=f"t-{uuid.uuid4().hex[:8]}")
+            db.add(tag)
+            await db.commit()
+            learner_id, tag_id = learner.id, tag.id
+            try:
+                old = await _legacy(db, admin, slug)
+                post = CommunityPost(scope=CommunityScope.LESSON, lesson_id=old["lessons"][0], author_id=learner_id,
+                                     title="Question", body="On the old lesson")
+                db.add(post)
+                await db.flush()
+                reply = CommunityPost(scope=CommunityScope.LESSON, parent_id=post.id, author_id=admin.id, body="Reply")
+                db.add(reply)
+                await db.flush()
+                db.add(CommunityUpvote(post_id=reply.id, user_id=learner_id))
+                db.add(CommunityReport(post_id=post.id, reporter_id=admin.id, reason="test"))
+                await db.execute(insert(community_post_tags).values(community_post_id=post.id, tag_id=tag_id))
+                # the second old lesson is also linked from another course: it stays, and so does its post
+                other = Course(title="Other", slug=f"{slug}-other", status=CourseStatus.COMING_SOON, instructor_id=admin.id,
+                               highlights=[], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+                db.add(other)
+                await db.flush()
+                osec = Section(course_id=other.id, title="Shared", order=0)
+                db.add(osec)
+                await db.flush()
+                db.add(SectionLesson(section_id=osec.id, lesson_id=old["lessons"][1], order=0))
+                kept = CommunityPost(scope=CommunityScope.LESSON, lesson_id=old["lessons"][1], author_id=learner_id,
+                                     body="On the shared lesson")
+                db.add(kept)
+                await db.commit()
+                post_ids = {post.id, reply.id}
+                # without --clear-progress the post still refuses the run
+                with pytest.raises(ImportRefused, match="2 community posts"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                # a dry run changes nothing
+                await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True, dry_run=True,
+                                     log=lambda *_: None)
+                assert blob == {}
+                assert await db.scalar(select(func.count()).select_from(CommunityPost)
+                                       .where(CommunityPost.id.in_(post_ids))) == 2
+                stats = await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
+                                             log=lambda *_: None)
+                assert stats["stats"].get("cleared community posts") == 2
+                (_name, data), = blob.items()
+                saved = json.loads(data)
+                assert {r["id"] for r in saved["community_posts"]} == {str(i) for i in post_ids}
+                assert [r["post_id"] for r in saved["community_upvotes"]] == [str(reply.id)]
+                assert [r["post_id"] for r in saved["community_reports"]] == [str(post.id)]
+                assert saved["community_post_tags"] == [{"community_post_id": str(post.id), "tag_id": str(tag_id)}]
+                assert await db.scalar(select(func.count()).select_from(CommunityPost)
+                                       .where(CommunityPost.id.in_(post_ids))) == 0
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["lessons"][0])) is None
+                assert await db.scalar(select(CommunityPost).where(CommunityPost.id == kept.id)) is not None
+            finally:
+                await db.rollback()
+                await db.execute(delete(CommunityUpvote).where(CommunityUpvote.user_id == learner_id))
+                await db.execute(delete(CommunityReport).where(CommunityReport.reporter_id == admin.id))
+                await db.execute(delete(community_post_tags).where(community_post_tags.c.tag_id == tag_id))
+                await db.execute(delete(CommunityPost).where(CommunityPost.parent_id.is_not(None),
+                                                             CommunityPost.author_id.in_([learner_id, admin.id])))
+                await db.execute(delete(CommunityPost).where(CommunityPost.author_id.in_([learner_id, admin.id])))
+                await db.execute(delete(Tag).where(Tag.id == tag_id))
+                await db.execute(delete(User).where(User.id == learner_id))
+                await db.commit()
+                await _cleanup(db, admin)
+
+    run(go)
+
+
 def test_replace_ignores_a_bare_render_claim_but_refuses_an_upload(blob):
     """CB30: claim_video_lessons claims every lesson without a video, the old ones too. A bare claim doesn't block
     --replace and goes with the lesson; a pipeline row with an upload still refuses the run."""

@@ -44,11 +44,12 @@ that are also used by another course are only unlinked from this one. A lesson o
 
 Usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH [--replace [--clear-progress]] [--dry-run]
 
---clear-progress (with --replace; owner decisions 14 Dec 2026, and 23 Dec for bookmarks (CB30) and quiz attempts
-(CB27)): learner *lesson progress* and *lesson bookmarks* on removed lessons, and *quiz attempts* on removed quizzes,
-no longer block the replace; those rows are saved in the backup and deleted (progress or bookmarks on a lesson, or
-attempts on a quiz, that is also linked from another course stay, like the lesson or quiz). Every other learner
-record (notes, ratings, achievements, video tracks...) still refuses the run.
+--clear-progress (with --replace; owner decisions 14 Dec 2026, 23 Dec for bookmarks (CB30) and quiz attempts
+(CB27), and 24 Dec for community posts (CB39)): learner *lesson progress*, *lesson bookmarks* and *community posts*
+on removed lessons, and *quiz attempts* on removed quizzes, no longer block the replace; those rows are saved in the
+backup and deleted (rows on a lesson, or attempts on a quiz, that is also linked from another course stay, like the
+lesson or quiz). A community post goes with its replies, upvotes, reports and tag links, all in the backup. Every
+other learner record (notes, ratings, achievements, video tracks...) still refuses the run.
 """
 
 from __future__ import annotations
@@ -65,9 +66,8 @@ from sqlalchemy import delete, func, inspect, select, text, update
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
-from app.services.free_previews import ensure_free_previews_for, shared_with
 from app.models.achievement import Achievement
-from app.models.community import CommunityPost
+from app.models.community import CommunityPost, CommunityReport, CommunityUpvote
 from app.models.course import (
     Course,
     CourseStatus,
@@ -85,13 +85,14 @@ from app.models.course import (
 )
 from app.models.course_studio import CourseGenItem, VideoPipelineLesson
 from app.models.lab import CourseLabAttachment, Lab, LabResource
+from app.models.lab_progress import LabProgress
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
-from app.models.lab_progress import LabProgress
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
 from app.models.reference_document import CourseReferenceDocAttachment
+from app.models.taxonomy import community_post_tags
 from app.models.user import Role, User
 from app.services.content_keys import (
     clean_key,
@@ -100,6 +101,7 @@ from app.services.content_keys import (
     labs_with_video,
     lessons_with_video,
 )
+from app.services.free_previews import ensure_free_previews_for, shared_with
 from app.services.storage import upload_bytes
 from app.services.taxonomy import update_mixed_tools
 
@@ -424,9 +426,32 @@ async def snapshot(db, course: Course) -> dict:
     }
 
 
+async def _post_tree(db, lesson_ids: list) -> list:
+    """Ids of the community posts on these lessons and every reply below them (replies may carry no lesson id)."""
+    ids = set(await db.scalars(select(CommunityPost.id).where(CommunityPost.lesson_id.in_(lesson_ids)))) if lesson_ids else set()
+    frontier = set(ids)
+    while frontier:
+        found = set(await db.scalars(select(CommunityPost.id).where(CommunityPost.parent_id.in_(frontier)))) - ids
+        ids |= found
+        frontier = found
+    return sorted(ids, key=str)
+
+
 async def backup(db, course: Course, progress_lesson_ids: list | None = None,
-                 attempt_quiz_ids: list | None = None) -> str:
+                 attempt_quiz_ids: list | None = None, post_ids: list | None = None) -> str:
     snap = await snapshot(db, course)
+    if post_ids:
+        # --clear-progress: community posts on removed lessons (with their replies) and what hangs off them
+        snap["community_posts"] = [_row(r) for r in (await db.scalars(
+            select(CommunityPost).where(CommunityPost.id.in_(post_ids)))).all()]
+        snap["community_upvotes"] = [_row(r) for r in (await db.scalars(
+            select(CommunityUpvote).where(CommunityUpvote.post_id.in_(post_ids)))).all()]
+        snap["community_reports"] = [_row(r) for r in (await db.scalars(
+            select(CommunityReport).where(CommunityReport.post_id.in_(post_ids)))).all()]
+        snap["community_post_tags"] = [
+            {"community_post_id": str(p), "tag_id": str(t)} for p, t in (await db.execute(
+                select(community_post_tags.c.community_post_id, community_post_tags.c.tag_id)
+                .where(community_post_tags.c.community_post_id.in_(post_ids)))).all()]
     if progress_lesson_ids:
         # --clear-progress: the learner progress and bookmark rows that are about to be deleted, so they can be restored
         rows = (await db.scalars(select(LessonProgress).where(LessonProgress.lesson_id.in_(progress_lesson_ids)))).all()
@@ -779,7 +804,9 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids, lab_ids)
             progress_ids: list = []
             progress_n = bookmark_n = 0
-            if clear_progress and (refs.pop("lesson progress", 0) + refs.pop("lesson bookmarks", 0)):
+            post_ids: list = []
+            if clear_progress and (refs.pop("lesson progress", 0) + refs.pop("lesson bookmarks", 0)
+                                   + refs.pop("community posts", 0)):
                 # only lessons that are really deleted: a lesson also linked from another course stays, and so
                 # does its progress (it still counts there)
                 shared = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids,
@@ -791,6 +818,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                                                  .where(LessonProgress.lesson_id.in_(progress_ids)))
                     bookmark_n = await db.scalar(select(func.count()).select_from(LessonBookmark)
                                                  .where(LessonBookmark.lesson_id.in_(progress_ids)))
+                    post_ids = await _post_tree(db, progress_ids)
             attempt_ids: list = []
             attempts_n = 0
             if clear_progress and refs.pop("quiz attempts", 0):
@@ -820,11 +848,13 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                         "lesson bookmarks on removed lessons")
                 if attempts_n:
                     log(f"dry run: would back up and delete {attempts_n} quiz attempts on removed quizzes")
+                if post_ids:
+                    log(f"dry run: would back up and delete {len(post_ids)} community posts (with replies) on removed lessons")
             else:
                 # written before anything is removed; if the upload fails the exception aborts the run and
                 # the transaction is rolled back with nothing changed
                 name = await backup(db, course, progress_ids if (progress_n or bookmark_n) else None,
-                                    attempt_ids if attempts_n else None)
+                                    attempt_ids if attempts_n else None, post_ids or None)
                 log(f"backup: {name}")
             if progress_n:
                 res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(progress_ids)))
@@ -834,6 +864,14 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 res = await db.execute(delete(LessonBookmark).where(LessonBookmark.lesson_id.in_(progress_ids)))
                 log(f"cleared {res.rowcount} lesson bookmarks on removed lessons (they are in the backup)")
                 stats["cleared lesson bookmarks"] = res.rowcount
+            if post_ids:
+                await db.execute(delete(CommunityUpvote).where(CommunityUpvote.post_id.in_(post_ids)))
+                await db.execute(delete(CommunityReport).where(CommunityReport.post_id.in_(post_ids)))
+                await db.execute(delete(community_post_tags).where(community_post_tags.c.community_post_id.in_(post_ids)))
+                # one statement: Postgres checks the reply -> parent key at its end, so order inside doesn't matter
+                res = await db.execute(delete(CommunityPost).where(CommunityPost.id.in_(post_ids)))
+                log(f"cleared {res.rowcount} community posts (with replies) on removed lessons (they are in the backup)")
+                stats["cleared community posts"] = res.rowcount
             if attempts_n:
                 res = await db.execute(delete(QuizAttempt).where(QuizAttempt.quiz_id.in_(attempt_ids)))
                 log(f"cleared {res.rowcount} quiz attempts on removed quizzes (they are in the backup)")
