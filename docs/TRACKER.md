@@ -389,6 +389,26 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
 | LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
 
+## Course build: AI Builder (old course rebuild) (owner, 24 Dec)
+
+`ai-builder`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
+possible" (rebuild the old courses the new way; replaces the P8-27/P8-30 re-render plan for this course). Its own
+session (process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹99: stays PAID at its
+CURRENT price (FP-00). Written in the session with up to 3 subagents; content lives in `wm-content`, this repo gets
+docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC3-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹99, FP-00); replace in place; `--clear-progress` (community posts deleted after backup). Learners (run 51556275730): PUBLISHED, 60 YouTube lessons, 46 labs, 11 quizzes; 23 enrolments, all from ₹0 orders; progress 9 rows / 4 learners; no posts, bookmarks, notes or quiz attempts → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC3-01 | in_progress | Research (Dec 2026: current model families, MCP 2026-07-28, Agent Skills, ECS Express Mode, DPDP Rules phases, EU AI Act Omnibus dates) and plan: outline script `generator/inputs/outlines/ai-builder.py` | Planning | Claude |
+| OC3-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC3-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC3-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses and never deletes lessons with a (YouTube) video; needs a backend path (sent to the parent) | Content | Claude |
+| OC3-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC3-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
+| OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
+| OC3-08 | todo | Keep the current price and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
 `terraform-for-beginners`, row 45 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 9,
