@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Google Cloud Professional Cloud Architect Exam Prep, CB41, wm-content #97, wm-lms #406)
+
+- **Course rebuilt and published:** **Google Cloud Professional Cloud Architect Exam Prep**, ₹149.
+  - 15 sections, 100 video lessons (about 17 hr 30 min), 10 labs and 15 quizzes (150 questions).
+  - It follows the current exam guide (v6.1): six sections, with lessons on the four case studies (Altostrat Media, Cymbal Retail, EHR Healthcare and KnightMotives Automotive).
+  - 44 new lessons: 36 shared Professional Cloud Architect lessons (`gcp-pca`) and 8 course lessons on the exam, reading case studies, each case study and two final reviews.
+  - It reuses Google Cloud Foundation, Associate Cloud Engineer, Digital Leader, Cloud DevOps and exam-skills lessons. No video names a course.
+  - Labs run in Cloud Shell in the learner's own project. Each one lists its cost and ends with a clean-up.
+- **New mock pack:** two Professional Cloud Architect practice exams of 50 questions each, by section weight, with case-study questions in both. It is linked from the course.
+- **Existing learners:** all 93 enrolments were kept. The old lessons were backed up before they were replaced.
+- Test report: `docs/testing/cb41-gcp-pca.md`.
+
 ## 24 Dec 2026 (Networking for Cloud and DevOps, CB43, wm-content #92, #100, wm-lms #412)
 
 - **Course built and published: Networking for Cloud and DevOps**, ₹129.
