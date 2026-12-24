@@ -1,9 +1,9 @@
 {
  "text": {
-  "de6": "A queue lets one part of your system hand work to another, and move on, without waiting. SQS is AWS's queue. SNS is AWS's topic, which sends one message to many listeners.",
-  "sn15": "Now SNS, the Simple Notification Service. A publisher sends one message to a topic, and SNS pushes a copy to every endpoint that listens. SQS queues, Lambda functions, HTTP endpoints, email, or SMS.",
-  "sn16": "The classic pattern is fan-out. Checkout publishes order placed to one SNS topic. Three SQS queues listen to it. One for email, one for stock, one for the warehouse. Each team processes at its own pace, and adding a fourth is just one more queue on the topic.",
-  "x3": "Three. Standard queues for scale, FIFO for strict order. SNS fans one message out to many listeners."
+  "de6": "A queue lets one part of your system hand work to another, and move on, without waiting. SQS is AWS's queue. SNS is AWS's topic, which sends one message to many endpoints.",
+  "sn15": "Now SNS, the Simple Notification Service. A publisher sends one message to a topic, and SNS pushes a copy to every endpoint on that topic. SQS queues, Lambda functions, HTTP endpoints, email, or SMS.",
+  "sn16": "The classic pattern is fan-out. Checkout publishes order placed to one SNS topic. Three SQS queues are endpoints on it. One for email, one for stock, one for the warehouse. Each team processes at its own pace, and adding a fourth is just one more endpoint.",
+  "x3": "Three. Standard queues for scale, FIFO for strict order. SNS fans one message out to many endpoints."
  },
- "note": "Owner rule: no 'subscribe' in any form, so SNS subscribers are called listeners."
+ "note": "Owner rule: no 'subscribe' in any form, so SNS subscribers are called endpoints (AWS: subscription endpoints)."
 }
