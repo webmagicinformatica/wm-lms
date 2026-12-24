@@ -64,6 +64,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
+| Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
+| Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
@@ -246,6 +249,19 @@ Plan: BLUEPRINT v47.
 | RZ-02 | done (#301, run 51330055647) | Read-only `payment_reconcile_check` admin script, run on the live site (30 days): 21 captured payments, 18 matched, 0 paid orders without enrolment, 0 left by the timeouts; **3 payments on 19 Dec captured at Razorpay with the site order not PAID** (not from the timeouts) | Ops | Claude |
 | RZ-04 | done | Decision (owner, 23 Dec): **"Don't do anything"** about the 3 payments of 19 Dec that Razorpay captured but the site never marked paid: no investigation, no enrolment, no refund | Decision | You |
 | RZ-03 | done (#301) | Unit tests (mocked timeouts), typecheck, lint, report, review, docs (HANDOFF, guides, admin-scripts, CHANGELOG) | QA + Docs | Claude |
+
+## PAY · Payments not going through, no UPI on Premium auto-pay (owner, 24 Dec)
+
+Owner report (24 Dec): the ₹499 Premium monthly checkout shows only Cards and EMandate, no UPI; many learners say
+course payments don't go through. Investigation first; payment code is owner-only (PRs not merged by Claude).
+Report `testing/pay-investigation.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| PAY-01 | done (#413, run 51520221345) | Investigation: report `testing/pay-investigation.md`. Causes: UPI AutoPay not enabled for Subscriptions on the Razorpay account (code sets no limits); every deploy changes Server Action ids, breaking Buy/verify on open pages (131 deploys in 14 days; old id → 409 live); the payment webhook never completes orders (0 ever); a lost verify left the button spinning; verify + webhook could fulfil twice | Payments | Claude |
+| PAY-02 | done (#413) | Read-only `payment_health_check` admin script (counts only) | Ops | Claude |
+| PAY-03 | blocked (PR #416, owner decides) | Payment code: one atomic "mark paid", 10-minute reconcile loop for orders Razorpay captured in the last 48 h, buy buttons that survive a deploy | Payments | You |
+| PAY-04 | blocked (PR #415, owner decides) | Stable Server Action ids across deploys (needs GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) | Deploy | You |
 
 ## Free previews and "free" wording (owner, 23 Dec)
 
