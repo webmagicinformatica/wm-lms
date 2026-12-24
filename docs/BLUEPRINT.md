@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 79** · 24 Dec 2026
+**Version 80** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,34 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Python for Cloud, DevOps and AI (`intro-to-python`) · improved before building (v80)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 42 of `docs/curriculum-resume.md` end to end and publish it, written in
+the session (no API key). Tracker: "Course build: Python for Cloud, DevOps and AI" (CB42-xx). Brief: `docs/briefs/cb42.md`.
+
+- **What was there:** a Coming-soon course at ₹999 with broken placeholder content (5 sections, 5 lessons including
+  repeated "Playwright Section"s, 3 labs). `course_learner_records` (run 51498379891): 1 manual enrolment, no orders,
+  no progress, quiz attempts, lab progress, notes, bookmarks or ratings; 1 community post. No duplicate or short
+  Python course on the site, so nothing to retire.
+- **Research (24 Dec 2026):** Python 3.15 (9 Oct 2026, 3.15.3 current): UTF-8 default encoding, `lazy import`,
+  `frozendict`, `sentinel`, the profiling package; 3.14: t-strings, deferred annotations, supported free-threaded
+  build; 3.10 end of life (Oct 2026). Current PyPI releases of uv (0.14), pytest, Ruff, mypy, httpx, Pydantic, Typer,
+  boto3, moto, the Azure SDK, google-cloud-storage, anthropic and openai; the lab stack was installed and run on 3.15.3.
+- **Improved:**
+  - **Practical, not academic:** every language topic is taught on operations data (inventories, logs, configs, API
+    responses), and one toolkit, `opsctl`, grows lab by lab into a tested, packaged CLI with a container and CI.
+  - **Modern tooling first:** uv for Python versions, projects and lockfiles (pip and venv still explained); Ruff,
+    mypy, pytest with mocks; httpx with timeouts, pagination and retries; Pydantic at the edges.
+  - **Three clouds without an account:** boto3 against moto, Azure and Google Cloud clients behind one interface and
+    tested with injected fakes; keyless credentials (roles, managed identities, ADC, OIDC from CI) taught throughout.
+  - **AI the safe way:** the Anthropic and OpenAI SDKs, structured output validated with Pydantic, tool calling, cost
+    and human review; the AI lab has an offline `--fake` mode, a real key is optional.
+  - **Shared family `python.01`-`.33`** (registry wm-content #94), course-neutral, replacing the never-written
+    `core-python.01`-`.07` plan; reused as written: `core-python.08`, `az-dev.01`, `core-ai.03`, `core-ai-risk.02`.
+  - **10 sections, 39 lessons, 13 labs, 10 quizzes**, labs in the learner's own GitHub Codespace. Not an exam course:
+    no mock-test pack. English only, `course_title: ""` on every job. ₹129 (medium, 35-50 lessons) once every
+    lesson has its video.
 
 ### Course build: Cloud Computing Fundamentals (`cloud-computing-fundamentals`) · improved before building (v79)
 
@@ -2610,6 +2638,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Python for Cloud, DevOps and AI (CB42): replace the old lessons (brief rule, v80):** `course_learner_records` showed 1 manual enrolment, no orders and no progress, quiz attempts, lab progress, notes, bookmarks or ratings (1 community post), so the broken placeholder lessons are replaced on the safe import path with a backup first; the enrolled learner keeps access and the count is checked after the import. If the community post blocks the replace, the parent session is told and the build waits. Written in the session, no API key, English only, ₹129 by size. |
 | 24 Dec | **Associate Cloud Engineer (CB40): replace the old lessons (brief rule, v78):** `course_learner_records` showed 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records, so the 125 old lessons are replaced on the safe import path with a backup first; everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, a new ACE mock pack, ₹149 by size. |
 | 24 Dec | **AZ-500 course retargeted to SC-500, enrolled learners keep access (CB36, v77):** Microsoft retired AZ-500 on 31 Aug 2026; SC-500 (Cloud and AI Security Engineer Associate) replaced it. Same slug `microsoft-azure-security-technologies`, retitled "Cloud and AI Security Engineer (SC-500) Exam Prep". The old 42-lesson course (288 enrolments, no money taken, no progress) is replaced through the safe import under "Same rule for all"; all 288 keep access at no charge. |
 | 24 Dec | **Google Cloud Foundation (CB38): nothing to replace (brief rule, v76):** `course_learner_records` (run 51482293946) showed a Coming-soon shell with no lessons, enrolments, orders or progress, so the import fills it; CB38 owns the shared `gcp-core.*` lessons (registry `gcp-shared.md`) that CB39 and CB40 reuse. |

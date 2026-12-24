@@ -314,6 +314,25 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB44-08 | todo | Live checks desktop 1440 and iPhone 13, report `testing/cb44-cloud-fundamentals.md`, CHANGELOG | Quality | Claude |
 | CB44-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: Python for Cloud, DevOps and AI (owner, 24 Dec)
+
+`intro-to-python`, row 42 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 9, its own
+session (brief `docs/briefs/cb42.md`; plan BLUEPRINT v80). Written in the session, no API key. Not an exam course: no
+mock-test pack. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB42-00 | done | Decisions (owner, 24 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; shared `python.*` lessons; render by hand; publish by size once every lesson has its video. Learners: 1 manual enrolment, no orders, no progress, 1 community post (run 51498379891) → replace, everyone keeps access | Decision | You |
+| CB42-01 | done | Research 24 Dec: Python 3.15 (3.15.3) and 3.14 changes, 3.10 end of life, current uv, pytest, Ruff, httpx, Pydantic, Typer, boto3, moto, Azure SDK, google-cloud-storage, anthropic, openai; registry `python.01`-`.33` (wm-content #94) | Planning | Claude |
+| CB42-02 | in_progress | Plan (BLUEPRINT v80): 10 sections, 39 lessons (33 new shared, 2 course-only, 4 reused), 13 Codespace labs, 10 quizzes; outline script `generator/inputs/outlines/intro-to-python.py` | Planning | Claude |
+| CB42-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB42-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB42-05 | todo | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 1 | Content | Claude |
+| CB42-06 | todo | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
+| CB42-07 | todo | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
+| CB42-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb42-python.md`, CHANGELOG | Quality | Claude |
+| CB42-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Google Cloud Associate Cloud Engineer Exam Prep (owner, 24 Dec)
 
 `google-cloud-associate-cloud-engineer`, row 35 of `curriculum-resume.md` (existing Coming-soon course, content
