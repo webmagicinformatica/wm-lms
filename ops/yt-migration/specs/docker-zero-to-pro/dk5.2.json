@@ -1,0 +1,8 @@
+{
+ "replace": [
+  [
+   "</span>: names for free</div>",
+   "</span>: names built in</div>"
+  ]
+ ]
+}
