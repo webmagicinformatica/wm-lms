@@ -346,12 +346,12 @@ Content lives in `wm-content`; this repo gets docs and the tracker.
 | CB43-02 | done | Plan (BLUEPRINT v81): 13 sections, 50 lessons (25 new `net.*`, 2 course-only, 23 reused), 14 labs, 13 quizzes; outline script `generator/inputs/outlines/networking-for-cloud-and-devops.py` | Planning | Claude |
 | CB43-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`; namespace labs run for real (wm-content #100) | Content | Claude |
 | CB43-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding (wm-content #100). For the owner (reused, other courses): az-admin.32's sentence on the 31 Mar 2026 private-subnet date is garbled; aws-net.10 doesn't mention the regional NAT gateway | Quality | Claude |
-| CB43-05 | in_progress | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
-| CB43-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB43-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB43-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
-| CB43-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb43-networking.md`, CHANGELOG | Quality | Claude |
-| CB43-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB43-05 | done | Import: wm-content PR dry run, merge (Coming soon) (wm-content #100; import run 51515083338) | Content | Claude |
+| CB43-06 | done | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video (renderer #130; claim run 51516538784; 27/27 published by the queued daily runs, none dispatched by hand) | Content | Claude |
+| CB43-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (stills in `testing/cb43-networking.md`; no course name) | Quality | Claude |
+| CB43-08 | done | Cover image (render.js) and `set_course_images` (wm-lms #412; `set_course_images --replace` run 51517454823) | Content | Claude |
+| CB43-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb43-networking.md`, CHANGELOG (`testing/cb43-networking.md`, CHANGELOG; no findings) | Quality | Claude |
+| CB43-10 | done | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) (dry run 51536272089, `--apply` 51536432149; live 24 Dec) | Publishing | Claude |
 
 ## Course build: Cloud Computing Fundamentals (owner, 24 Dec)
 
