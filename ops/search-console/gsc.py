@@ -24,6 +24,7 @@ import urllib.request
 HOME = os.path.expanduser("~/.config/wmi")
 CLIENT_FILE = os.path.join(HOME, "gsc-oauth-client.json")
 TOKEN_FILE = os.path.join(HOME, "gsc-oauth-token.json")
+AUTH_TOKEN_URI = "https://oauth2.googleapis.com/token"
 SITE = os.environ.get("GSC_SITE", "sc-domain:webmagicinformatica.com")
 API = "https://searchconsole.googleapis.com"
 
@@ -31,6 +32,10 @@ API = "https://searchconsole.googleapis.com"
 def access_token():
     if not os.path.exists(TOKEN_FILE):
         sys.exit(f"Not connected: {TOKEN_FILE} is missing. The owner runs ops/search-console/connect.py once.")
+    if not os.path.exists(CLIENT_FILE):
+        sys.exit(f"Not connected: {CLIENT_FILE} is missing (see ops/search-console/README.md).")
+    if os.stat(TOKEN_FILE).st_mode & 0o077:
+        print(f"Warning: {TOKEN_FILE} is readable by others; run chmod 600 on it.", file=sys.stderr)
     data = json.load(open(CLIENT_FILE))
     client = data.get("installed") or data.get("web")
     refresh = json.load(open(TOKEN_FILE))["refresh_token"]
@@ -39,11 +44,16 @@ def access_token():
                                    "client_secret": client.get("client_secret", "")}).encode()
     try:
         with urllib.request.urlopen(urllib.request.Request(
-                client.get("token_uri", "https://oauth2.googleapis.com/token"), data=form)) as r:
+                AUTH_TOKEN_URI, data=form)) as r:
             return json.load(r)["access_token"]
     except urllib.error.HTTPError as e:
-        body = json.loads(e.read() or b"{}")
-        sys.exit(f"Token refused ({body.get('error')}): the owner runs connect.py again.")
+        try:
+            err = json.loads(e.read() or b"{}").get("error")
+        except ValueError:
+            err = f"HTTP {e.code}"
+        sys.exit(f"Token refused ({err!r}): the owner runs connect.py again.")
+    except urllib.error.URLError as e:
+        sys.exit(f"Couldn't reach Google ({e.reason}).")
 
 
 def call(method, path, body=None):
@@ -58,7 +68,12 @@ def call(method, path, body=None):
             return r.status, (json.loads(raw) if raw else {})
     except urllib.error.HTTPError as e:
         raw = e.read()
-        return e.code, (json.loads(raw) if raw else {})
+        try:
+            return e.code, (json.loads(raw) if raw else {})
+        except ValueError:
+            return e.code, {"error": f"HTTP {e.code}, not JSON"}
+    except urllib.error.URLError as e:
+        sys.exit(f"Couldn't reach Search Console ({e.reason}).")
 
 
 def main(argv):
@@ -66,6 +81,13 @@ def main(argv):
         sys.exit(__doc__)
     site = urllib.parse.quote(SITE, safe="")
     cmd, args = argv[0], argv[1:]
+    if cmd in ("submit-sitemap", "delete-sitemap", "query", "inspect") and len(args) != 1:
+        sys.exit(f"{cmd} takes one argument.\n{__doc__}")
+    if cmd == "query":
+        try:
+            json.loads(args[0])
+        except ValueError as e:
+            sys.exit(f"The query isn't valid JSON: {e}")
     q = lambda u: urllib.parse.quote(u, safe="")
     if cmd == "sites":
         r = call("GET", "/webmasters/v3/sites")
