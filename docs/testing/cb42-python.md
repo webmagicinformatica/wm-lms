@@ -121,6 +121,13 @@ The summary is also on wm-content #98.
   `validate-jobs`.
 - `claim_video_lessons intro-to-python` (run 51512267715) claimed 35 lessons for 7 days.
 
+## Videos in
+
+- The renderer `daily` runs already queued by other sessions (51512013961, 51515303360) rendered all 35 new jobs:
+  every `intro-to-python` lesson id is in the renderer's `state/published.json` (06:40 UTC). The 4 reused lessons
+  already had their videos. One more `daily` run (51528635744, limit 100) was dispatched once no run was waiting.
+- The live course page shows video lengths: "44 lessons (about 2 hr 54 min)", still counting the old sections.
+
 ## Import
 
 - wm-content #98 was merged as a normal update. The course stays Coming soon, with 10 new sections, and the 3 old
