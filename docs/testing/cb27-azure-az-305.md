@@ -39,7 +39,7 @@ course of the same slug. There was no AZ-305 mock-test pack, so a new one was ma
 **PRs:**
 - wm-lms:
   - #330 (plan, BLUEPRINT v64) and #340 (replace decision, v68);
-  - #345 (`clear_progress` also clears quiz attempts) and #358 (bare video claims no longer block a replace);
+  - #345 (`clear_progress` also clears quiz attempts); #358 (bare video claims) was closed as a duplicate of CB30's #357;
   - #346 (mock pack);
   - this report.
 - wm-content: #55 (shared keys), #63 (course and mock pack).
@@ -106,8 +106,20 @@ course builds is to stop only if real money was paid or more than about 10 learn
   clearing).
 - The second dry run (run 51436282527) was refused on 51 video-pipeline rows. These were bare claims that
   `claim_video_lessons` had put on the old lessons. A claim with no upload and no YouTube id no longer blocks a
-  replace and goes with its lesson (#358).
-- REPLACE_RESULT
+  replace and goes with its lesson (#357).
+- **Dry run** (run 51483510201), after #357 (CB30's same fix) merged in place of my #358, which was closed as a
+  duplicate:
+  - back up first;
+  - remove 51 old lessons, 8 quizzes and 15 sections;
+  - clear 1 lesson-progress row and 1 quiz attempt;
+  - keep all 70 lessons with video.
+- **For real** (run 51483694061): the same changes. The backup went to
+  `course-backups/microsoft-azure-architect-design-20261224T013542Z-eaccd2a9e391.json`.
+- **After** (`course_learner_records`, run 51483838209):
+  - 15 sections, 70 lessons (all with video), 15 quizzes and 9 labs;
+  - 6 lessons also linked from another course;
+  - **enrolments still 317** (316 manual, 1 free), and the same ₹0 order;
+  - 1 lesson-progress row (a new lesson) and no quiz attempts.
 
 ## Every video names no course (P10-41/42)
 
@@ -141,11 +153,23 @@ course builds is to stop only if real money was paid or more than about 10 learn
 | Page | Desktop 1440×900 | iPhone 13 |
 |---|---|---|
 | course page (Coming soon, before the replace) | 200; scroll width 1440 = 1440; 0 console errors; links the AZ-305 pack | 390 = 390; 0 errors |
-LIVE_ROWS
+| course page (published) | 200; 1440 = 1440; 0 errors; shows ₹149, 70 video lessons (5 hr 43 min), 9 labs, 15 quizzes (150 questions), the AZ-305 pack card | 390 = 390; 0 errors |
+| free-preview lesson 1 (logged out) | 200; the video player loads (4:49); 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| free-preview lab (section 2, governance baseline) | 200; guide renders with CLI blocks; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+![Course published, desktop](screenshots/cb27-post-course-desktop.png)
+![Course published, iPhone 13](screenshots/cb27-post-course-iphone13.png)
+![Free preview lesson, iPhone 13](screenshots/cb27-post-lessons-iphone13.png)
+![Free preview lab, iPhone 13](screenshots/cb27-post-labs-iphone13.png)
 
 ![Course page before publishing, desktop](screenshots/cb27-pre-course-desktop.png)
 ![Course page before publishing, iPhone 13](screenshots/cb27-pre-course-iphone13.png)
 
 ## Publishing
 
-PUBLISH_RESULT
+- **Price by size:** 70 lessons is a large course, so ₹149.
+- `set_course_price_and_publish microsoft-azure-architect-design 149 publish`: a dry run (run 51483967425), then
+  `--apply` (run 51484092182). The price went from ₹8,000 to ₹149 and the status from COMING_SOON to PUBLISHED.
+  0 launch announcements were sent.
+- **Live URL:** https://webmagicinformatica.com/courses/microsoft-azure-architect-design
+- **Mock pack:** https://webmagicinformatica.com/mock-tests/azure-solutions-architect-expert-az-305
