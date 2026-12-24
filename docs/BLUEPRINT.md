@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 78** · 24 Dec 2026
+**Version 79** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,33 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Cloud Computing Fundamentals (`cloud-computing-fundamentals`) · improved before building (v79)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 44 of `docs/curriculum-resume.md` end to end and publish it, written in
+the session (no API key). Tracker: "Course build: Cloud Computing Fundamentals" (CB44-xx). Brief: `docs/briefs/cb44.md`.
+
+- **What was there:** a Coming-soon course with no sections, lessons, enrolments, orders or learner records
+  (`course_learner_records`, run 51498095535). Nothing to replace or retire; the content is simply added.
+- **Research (24 Dec 2026):** NIST SP 800-145 for the definition; the three providers' current free offers (AWS Free
+  plan with up to US$200 credits for 6 months for accounts since 15 July 2025; Azure free account US$200 for 30 days
+  plus 12-month and always-free services; Google Cloud US$300 for 90 days plus Free Tier) and current names (Microsoft
+  Entra ID, Microsoft Foundry, Microsoft Fabric, Gemini Enterprise Agent Platform, Cloud Run functions, Google Cloud
+  Observability, Infrastructure Manager; AWS App Runner closed to new customers). Notes in wm-content
+  `generator/inputs/research/cloud-computing-fundamentals.md`.
+- **Improved:**
+  - **Vendor-neutral, three clouds side by side.** Each idea is taught once, then named on AWS, Azure and Google Cloud
+    in the same order; no single-vendor framing.
+  - **Reuse first:** 18 lessons reused as written, chosen because their scripts are already vendor-neutral
+    (`gcp-cdl.01/.02/.05/.06/.08/.09/.23/.24/.38/.42`, `aws-core.05`, `core-security.01/.02/.03/.05/.08`,
+    `core-containers.01`, `core-obs.01`). New shared family `cloud-fund.01`-`.29` (registry wm-content #91) only
+    for the gaps: the definition, how providers work, serverless, shared responsibility on three clouds, regions,
+    DR, free tiers, hierarchies, tools, and one comparison lesson per building block, pricing, cost control,
+    monitoring, IaC, well-architected frameworks, choosing a cloud and careers.
+  - **12 sections, 47 lessons, 12 quizzes, 8 optional labs** in free accounts (two any-cloud, AWS VM, Cloud Run,
+    Azure static website, Azure VNet, AWS IAM, three-calculator estimate), each with cost note and clean-up.
+  - Not an exam course: no mock-test pack. English only, `course_title: ""` on every job. ₹129 (medium, 35-50
+    lessons) once every lesson has its video.
 
 ### Course build: Google Cloud Associate Cloud Engineer Exam Prep (`google-cloud-associate-cloud-engineer`) · improved before building (v78)
 
