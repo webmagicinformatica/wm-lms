@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 236 | 7 | 59 | 24 |
+| 236 | 8 | 58 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -349,7 +349,7 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 | SEO-08 | done | Decision (owner, 24 Dec): Claude picks the leader course per topic. **Azure: Azure Foundation**, chosen by Claude on merit (broadest beginner course, 42 labs, one per lesson, against 10–16 in the exam courses; the searches "Azure course" and "Azure training" come mostly from beginners; the exam courses keep their exam-code searches). Other leaders as in BLUEPRINT v85; revisited when the quality score (SEO-11) has data | Decision | Claude |
 | SEO-09 | in_progress | Keyword map: one search phrase per course (`docs/seo/keyword-map.md`); Azure Foundation stops competing with the AZ-104 course; course, certification and mock-test pages of the same exam get different jobs (AZ-104 and AWS Cloud Practitioner course pages are crawled but not indexed); Azure done first: `docs/seo/keyword-map.md`; Azure live (#458, wm-content #106), other topics next | Content | Claude |
-| SEO-10 | todo | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog | Frontend | Claude |
+| SEO-10 | in_progress | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog | Frontend | Claude |
 | SEO-11 | todo | Quality score per course (weak courses stay on Google, not promoted: owner, 24 Dec) (admin only) from completion, lesson ratings, refunds, videos, labs, enrolments; plus a "Leader of its topic" switch | Full stack | Claude |
 | SEO-12 | todo | SEO launch checklist for new courses (in the course workflow and admin help) | Docs + content | Claude |
 | SEO-13 | todo | Ask learners who finished a course for a rating; show stars on course pages | Full stack | Claude |

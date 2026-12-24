@@ -44,6 +44,7 @@ import { NotifyMeForm } from "@/components/course/notify-me-form";
 import { CourseReviews } from "@/components/course/course-reviews";
 import { CourseReviewPrompt } from "@/components/course/course-review-prompt";
 import { CourseShareCard } from "@/components/course/course-share-card";
+import { TopicPathCard, type CourseTopicPath } from "@/components/course/topic-path-card";
 import type { MyCourseReviewState } from "@/lib/course-reviews";
 import { ExpandableHtml } from "@/components/expandable-html";
 import { EnrolledCourseView } from "@/components/course/enrolled-course-view";
@@ -160,7 +161,11 @@ export default async function CourseDetailPage({
     ) : null;
   // Phase 2e: "Practice for <exam>" when the course is tied to a certification
   // with published mock tests; on completion it offers the readiness check.
-  const practice = await apiFetch<MockPracticeCard | null>(`/api/mock-tests/for-course/${course.id}`).catch(() => null);
+  // SEO-10: "New to <topic>? Start with <first course>" (public data, cached).
+  const [practice, topicPath] = await Promise.all([
+    apiFetch<MockPracticeCard | null>(`/api/mock-tests/for-course/${course.id}`).catch(() => null),
+    publicFetch<CourseTopicPath | null>(`/api/catalog/courses/${slug}/topic-path`).catch(() => null),
+  ]);
   const practiceCard =
     practice && (!session || session.role === "STUDENT" || session.role === "ADMIN") ? (
       <PracticeCard
@@ -646,6 +651,8 @@ export default async function CourseDetailPage({
                 ))}
               </section>
             )}
+
+            {topicPath && <TopicPathCard topic={topicPath} />}
 
             {(course.tools.length > 0 || course.certs.length > 0) && (
               <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:flex-row sm:gap-8">
