@@ -215,6 +215,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - 20 new shared AWS operations lessons (CloudWatch, EventBridge, Systems Manager, AWS Backup, CloudFormation, VPC,
   Route 53, CloudFront, flow logs) are ready for the other AWS courses to reuse.
 
+## 24 Dec 2026 (CB25-12: Security Specialty video endings)
+
+- The 13 Security Specialty lessons that the DevOps Engineer – Professional course also uses have new videos. They
+  now end with the shared "Thanks for learning with us" card instead of a "Next: …" line from the Security
+  Specialty order.
+
 ## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
 
 - New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
