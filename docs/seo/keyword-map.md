@@ -18,17 +18,17 @@ gets a narrower one and links to the leader.
 
 | Page | Search phrase | Status 24 Dec |
 |---|---|---|
-| `/courses/azure-foundation` | Azure course, Azure training with hands-on labs | title done (SEO-05); description no longer claims AZ-104 (wm-content) |
-| `/learning-paths/azure-cloud-path` | Azure courses, Azure learning path | title "Microsoft Azure Courses and Learning Path" (SEO-22); Azure Foundation first (PATH-05) |
+| `/courses/azure-foundation` | Azure course, Azure training with hands-on labs | title done (SEO-05); description stops claiming AZ-104 with wm-content #106 |
+| `/learning-paths/azure-cloud-path` | Azure learning path, Azure certification path | title "Microsoft Azure Learning Path" (SEO-22, not "courses": that is Azure Foundation's); Azure Foundation first (PATH-05) |
 | `/courses/microsoft-azure-fundamentals` | AZ-900 course | title starts "Azure Fundamentals (AZ-900) Exam Prep Course": good |
-| `/certifications/azure-fundamentals-az-900` | AZ-900 exam | facts filled |
+| `/certifications/azure-fundamentals-az-900` | AZ-900 exam | facts filled; title lacks "exam" (SEO-23) |
 | `/mock-tests/azure-fundamentals-az-900` | AZ-900 practice test | good |
 | `/courses/microsoft-certified-azure-administrator-associate` | AZ-104 course | good title; Google crawled it and left it out (24 Dec): recheck after the cert page fix |
-| `/certifications/azure-administrator-az-104` | AZ-104 exam | was empty; facts filled 24 Dec (SEO-20) |
+| `/certifications/azure-administrator-az-104` | AZ-104 exam | was empty; facts filled 24 Dec (SEO-20); title lacks "exam" (SEO-23) |
 | `/mock-tests/azure-administrator-az-104` | AZ-104 practice test | good |
 | `/courses/microsoft-certified-azure-developer-associate` | AI-200 course | good |
 | `/courses/microsoft-azure-architect-design` | AZ-305 course | good |
-| `/certifications/azure-solutions-architect-expert-az-305` | AZ-305 exam | the duplicate page redirects here (#440) |
+| `/certifications/azure-solutions-architect-expert-az-305` | AZ-305 exam | the duplicate page redirects here (#440); title has no "AZ-305" (SEO-23) |
 | `/courses/microsoft-azure-security-technologies` | SC-500 course (AZ-500 successor) | good |
 | `/courses/designing-and-implementing-microsoft-devops-solutions` | AZ-401 course (AZ-400 successor) | good |
 | `/courses/azure-ai-fundamentals-ai-901-exam-prep` | AI-901 course | good |

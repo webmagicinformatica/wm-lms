@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 235 | 8 | 58 | 24 |
+| 235 | 8 | 59 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -348,7 +348,7 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | done | Search Console read (24 Dec): brand searches bring almost all clicks; 380 pages checked one by one; AZ-104 and AWS Cloud Practitioner course pages crawled but not indexed. Report: `docs/seo/2026-12-24-search-console.md` (#434) | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 | SEO-08 | done | Decision (owner, 24 Dec): Claude picks the leader course per topic. **Azure: Azure Foundation**, chosen by Claude on merit (broadest beginner course, 42 labs, one per lesson, against 10–16 in the exam courses; the searches "Azure course" and "Azure training" come mostly from beginners; the exam courses keep their exam-code searches). Other leaders as in BLUEPRINT v85; revisited when the quality score (SEO-11) has data | Decision | Claude |
-| SEO-09 | in_progress | Keyword map: one search phrase per course (`docs/seo-keyword-map.md`); Azure Foundation stops competing with the AZ-104 course; course, certification and mock-test pages of the same exam get different jobs (AZ-104 and AWS Cloud Practitioner course pages are crawled but not indexed); Azure done first: `docs/seo/keyword-map.md` | Content | Claude |
+| SEO-09 | in_progress | Keyword map: one search phrase per course (`docs/seo/keyword-map.md`); Azure Foundation stops competing with the AZ-104 course; course, certification and mock-test pages of the same exam get different jobs (AZ-104 and AWS Cloud Practitioner course pages are crawled but not indexed); Azure done first: `docs/seo/keyword-map.md` | Content | Claude |
 | SEO-10 | todo | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog | Frontend | Claude |
 | SEO-11 | todo | Quality score per course (weak courses stay on Google, not promoted: owner, 24 Dec) (admin only) from completion, lesson ratings, refunds, videos, labs, enrolments; plus a "Leader of its topic" switch | Full stack | Claude |
 | SEO-12 | todo | SEO launch checklist for new courses (in the course workflow and admin help) | Docs + content | Claude |
@@ -361,7 +361,8 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-19 | done | Decisions (owner, 24 Dec): weak courses stay on Google but aren't promoted; old Thane searches ignored; the OAuth client secret is left as it is | Decision | You |
 | SEO-20 | done | Thin certification pages: AZ-104, AWS Cloud Practitioner, Terraform Associate and CKAD had no description or exam facts (their pack files had them, but the import only fills empty fields when asked): `certification_fill_empty` on, then `import_mock_tests` (#439; imported 24 Dec, live; sitemap resubmitted) | Content | Claude |
 | SEO-21 | blocked | Duplicate certification pages (six pairs): covered by AUD-06 in PR #440 from the course-audit session (`merge_certification` + `RETIRED_CERTIFICATIONS`); not duplicated here. Waits on #440 being merged and its six commands run | Full stack | Claude |
-| SEO-22 | in_progress | Learning path pages: search title "<topic> Courses and Learning Path" / "<role> Career Path and Courses"; a short description gets the course count and the first (leader) course. Heading and card names unchanged | Frontend | Claude |
+| SEO-22 | in_progress | Learning path pages: search title "<topic> Learning Path" / "<role> Career Path"; a short description gets the course count and the first (leader) course. Heading and card names unchanged | Frontend | Claude |
+| SEO-23 | todo | Certification page search titles: "<code> exam" first (today "Microsoft Certified: Azure Solutions Architect Expert" has no AZ-305; AZ-900 and AZ-104 lack "exam"). Page copy is PATH-06's data files: agree with that stream, then a search-title rule like the paths' | Frontend + content | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 

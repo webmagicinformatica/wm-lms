@@ -240,8 +240,9 @@ export function robotsWithSitemap(robotsTxt: string, siteUrl: string): string {
 
 /** Search title and description for a learning path page (SEO-22). The path's
  * own title stays the heading and the name on cards ("Microsoft Azure"); search
- * engines get the words people search: "<topic> courses" for a technology path,
- * "<role> career path" for a job path. A short description gets the course
+ * engines get the words people search: "<topic> learning path" for a technology
+ * path (the topic's leader course owns "<topic> course"), "<role> career path"
+ * for a job path. A short description gets the course
  * count and the first course (the topic's leader, SEO-08), so no two path
  * snippets read alike. */
 export function learningPathSeo(path: {
@@ -251,13 +252,15 @@ export function learningPathSeo(path: {
   courses: { title: string; coming_soon?: boolean | null }[];
 }): { title: string; description: string } {
   const title =
-    path.kind === "CAREER_TRACK" ? `${path.title} Career Path and Courses` : `${path.title} Courses and Learning Path`;
+    path.kind === "CAREER_TRACK" ? `${path.title} Career Path` : `${path.title} Learning Path`;
   const base = stripHtml(path.description);
   const live = path.courses.filter((c) => !c.coming_soon);
   let description = base;
   if (base.length < 120 && live.length >= 2) {
     const sentence = `${live.length} courses in order, starting with ${live[0].title}, with hands-on labs.`;
-    description = base ? `${base.replace(/[.!?]?$/, ".")} ${sentence}` : sentence;
+    const joined = base ? `${/[.!?]$/.test(base) ? base : `${base}.`} ${sentence}` : sentence;
+    // Only when it still fits: cutting it would drop the very sentence added.
+    if (joined.length <= MAX_DESCRIPTION_LENGTH) description = joined;
   }
   return { title, description: shortenDescription(description || DEFAULT_DESCRIPTION) };
 }
