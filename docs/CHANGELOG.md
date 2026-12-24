@@ -30,15 +30,17 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - Link previews on WhatsApp, LinkedIn and X show the new cover too.
 - AI for DevOps and Cloud Engineers (AIOps) has its cover too (#380). Every course on the site now has one.
 
-## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362)
+## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362, #375, #361)
 
 - **CKA: Certified Kubernetes Administrator Exam Prep** is rebuilt on the CNCF CKA curriculum v1.37 and its five
   domains: 14 sections, 75 video lessons, 15 hands-on labs on three local VMs (kubeadm install and upgrade, etcd
   restore, RBAC, Gateway API, NetworkPolicies, storage, troubleshooting, a timed mock exam) and 14 quizzes with
-  explained answers. It is Coming soon and publishes at ₹149 once the checks pass.
+  explained answers. Published at ₹149 on 24 Dec 2026; lesson 1 and lab 1 are free previews.
 - **Mock tests:** the CKA pack (2 practice exams, 40 questions each, 120 minutes) is refreshed for current Kubernetes.
 - **Mock tests on phones:** an answer option that is a code block now scrolls inside the option instead of making the
   page wider than the screen (the CKA pack page was 496px wide on a 390px phone).
+- **Retired:** the short "Kubernetes Essentials (CKA/CKAD)" course is archived; its page redirects to the CKA course and
+  its learner was enrolled there at no charge.
 
 ## 24 Dec 2026 (CKAD exam prep, CB34, wm-content #75, #363, #364)
 
