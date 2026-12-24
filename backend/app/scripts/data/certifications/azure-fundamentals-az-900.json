@@ -13,5 +13,25 @@
       "slug": "microsoft-azure-fundamentals",
       "stage": "Exam prep"
     }
+  ],
+  "job_roles": [
+    {
+      "title": "Azure Administrator / Cloud Operations Engineer",
+      "summary": "Runs Azure VMs, networks, storage, identity and monitoring; AZ-104 often preferred.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Azure DevOps Engineer",
+      "summary": "Builds pipelines in Azure DevOps or GitHub Actions and runs AKS.",
+      "experience": "3–6 years"
+    },
+    {
+      "title": "Azure Cloud Architect",
+      "summary": "Designs Azure landing zones, migrations and governance.",
+      "experience": "8+ years"
+    }
+  ],
+  "job_keywords": [
+    "azure"
   ]
 }

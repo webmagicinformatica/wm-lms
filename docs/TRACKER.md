@@ -300,15 +300,15 @@ as Coming soon; add a "jobs this path prepares you for" section. Plan: BLUEPRINT
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | PATH-01 | done | Plan (BLUEPRINT v87) and audit of 15 paths, 39 certification pages and 64 courses | Plan | Claude |
-| PATH-02 | in_progress | Research: roles, skills and experience from real job ads for each career path; gap check; exam facts for GH-900/200/300/500 | Research | Claude |
+| PATH-02 | done (#PR) | Research: roles, skills and experience from real job ads for each career path; gap check; exam facts for GH-900/200/300/500 | Research | Claude |
 | PATH-03 | done (#442) | Admin scripts: `update_learning_path` adds/removes courses and creates a path; `update_certification_path`; `create_coming_soon_courses` | Backend | Claude |
-| PATH-04 | todo | Coming-soon course pages for the planned courses PATH-02 backs | Content | Claude |
-| PATH-05 | todo | Every learning path: courses, order, stages, outcomes, audience, prerequisites, FAQs; new GitHub path | Content | Claude |
+| PATH-04 | in_progress | Coming-soon course pages for the planned courses PATH-02 backs | Content | Claude |
+| PATH-05 | in_progress | Every learning path: courses, order, stages, outcomes, audience, prerequisites, FAQs; new GitHub path | Content | Claude |
 | PATH-06 | in_progress | Every certification page: prerequisite courses before the exam course (data for all 39 in #442; applied on live after merge) | Content | Claude |
-| PATH-07 | todo | Certification pages for GH-900, GH-200, GH-300, GH-500 (facts checked; mock packs later) | Content | Claude |
+| PATH-07 | in_progress | Certification pages for GH-900, GH-200, GH-300, GH-500 (facts checked; mock packs later) | Content | Claude |
 | PATH-08 | done (#449) | Jobs section backend: roles on paths and certification pages, public endpoint with live matches | Backend | Claude |
 | PATH-09 | done (#449) | Jobs section on path and certification pages (desktop and phone), admin editing and help text | Frontend | Claude |
-| PATH-10 | todo | Role data for every path and certification page | Content | Claude |
+| PATH-10 | in_progress | Role data for every path and certification page | Content | Claude |
 | PATH-11 | todo | Tests, screenshots, independent review, docs (guides, HANDOFF, CHANGELOG) | QA | Claude |
 | PATH-12 | todo | Apply on live (dry run first) and check every page | Ops | Claude |
 

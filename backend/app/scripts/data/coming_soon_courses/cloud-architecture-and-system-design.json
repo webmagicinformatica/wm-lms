@@ -1,0 +1,43 @@
+{
+  "slug": "cloud-architecture-and-system-design",
+  "title": "Cloud Architecture and System Design",
+  "price": 149,
+  "category": "cloud",
+  "description": "How architects design systems that scale, stay up and stay within budget: requirements and trade-offs, high availability and disaster recovery, data and caching choices, event-driven design, migrations, cost and the Well-Architected reviews used on AWS, Azure and Google Cloud. Also prepares you for system design interviews.",
+  "tools": [
+    "Amazon Web Services",
+    "Microsoft Azure",
+    "Google Cloud",
+    "Terraform",
+    "Kubernetes",
+    "Redis"
+  ],
+  "highlights": [
+    "Short video lessons on one idea each, with written notes",
+    "A quiz with explained answers after every section",
+    "Hands-on labs on free tiers or your own laptop",
+    "Design reviews of real systems with diagrams you can reuse",
+    "High availability, disaster recovery and migration plans step by step",
+    "System design interview practice with worked answers"
+  ],
+  "who_this_is_for": [
+    "Cloud engineers moving towards architect roles",
+    "Developers preparing for system design interviews",
+    "Associate architects at consultancies"
+  ],
+  "prerequisites": [
+    "Basic networking and one cloud's core services",
+    "AWS, Azure or Google Cloud Foundation helps"
+  ],
+  "learning_outcomes": [
+    "Turn requirements into an architecture and explain the trade-offs",
+    "Design for high availability and disaster recovery with clear targets",
+    "Choose databases, caches and queues for a workload",
+    "Design event-driven and microservice systems",
+    "Plan a migration to the cloud in waves",
+    "Estimate and reduce cloud cost",
+    "Run a Well-Architected review and write a design document"
+  ],
+  "seo_title": "Cloud Architecture & System Design",
+  "seo_description": "Learn cloud architecture and system design: HA, disaster recovery, data, events, migration and cost. Interview practice included."
+}

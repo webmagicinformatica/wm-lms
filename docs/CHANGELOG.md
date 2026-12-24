@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Every learning path and certification page complete, PATH-04/05/07/10)
+
+- **All 15 learning paths** now hold every course their role or topic needs, in order and grouped into stages
+  (Foundations → build → run → certify → get hired), with outcomes, who it's for, what you need before you start,
+  FAQs, and the jobs they lead to. Every one of our courses is now in at least one path. Technology paths start
+  with the topic's main course ("Start here").
+- **New GitHub path** with Git, CI/CD, Copilot, DevSecOps and all five GitHub exam preps.
+- **Five planned courses as Coming soon**, each backed by real job ads (`docs/research/path-jobs-2026-12.md`):
+  AI Agents in Practice; APIs and Integrations for AI Engineers; Cloud Security Fundamentals; Jenkins: Zero to Pro;
+  Cloud Architecture and System Design. Visitors can tap "Notify me"; lessons come in later course builds.
+- **New certification pages** for GitHub Foundations (GH-900), GitHub Actions (GH-200), GitHub Copilot (GH-300) and
+  GitHub Advanced Security (GH-500), with facts from the official exam pages.
+- Every path and certification page shows **"Jobs this path prepares you for"** with researched roles.
+
 ## 24 Dec 2026 (Jobs on path and certification pages, PATH-08, PATH-09)
 
 - **"Jobs this path prepares you for"** on every learning path and career track page, and **"Jobs this

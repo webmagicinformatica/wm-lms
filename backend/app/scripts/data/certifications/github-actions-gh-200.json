@@ -1,0 +1,85 @@
+{
+  "slug": "github-actions-gh-200",
+  "create": {
+    "title": "GitHub Actions",
+    "status": "PUBLISHED"
+  },
+  "title": "GitHub Actions",
+  "description": "Shows you can automate builds, tests and deployments with GitHub Actions: author and troubleshoot workflows, write and maintain actions, manage Actions for an enterprise, and secure and optimise automation.",
+  "exam_duration": "100 minutes",
+  "exam_questions": "Not published by GitHub",
+  "exam_fee": "Varies by country (see the exam page)",
+  "exam_delivery": "Pearson VUE, booked through Microsoft Learn",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/",
+  "facts_checked_on": "2026-12-24",
+  "exam_domains": [
+    {
+      "name": "Author and manage workflows (20–25%)",
+      "weight_percent": null,
+      "course_slug": "github-actions-gh-200-exam-prep"
+    },
+    {
+      "name": "Consume and troubleshoot workflows (15–20%)",
+      "weight_percent": null,
+      "course_slug": "github-actions-gh-200-exam-prep"
+    },
+    {
+      "name": "Author and maintain actions (15–20%)",
+      "weight_percent": null,
+      "course_slug": "github-actions-gh-200-exam-prep"
+    },
+    {
+      "name": "Manage GitHub Actions for the enterprise (20–25%)",
+      "weight_percent": null,
+      "course_slug": "github-actions-gh-200-exam-prep"
+    },
+    {
+      "name": "Secure and optimize automation (10–15%)",
+      "weight_percent": null,
+      "course_slug": "github-actions-gh-200-exam-prep"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I book the exam?",
+      "answer": "GitHub certifications are booked through Microsoft Learn and taken with Pearson VUE. The exam lasts 100 minutes, the passing score is 700, and it is offered in English, Spanish, Portuguese (Brazil), Korean, Japanese. The price depends on your country; the exam page shows it."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "git-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "github-actions-gh-200-exam-prep",
+      "stage": "Exam prep"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "DevOps Engineer (GitHub Actions)",
+      "summary": "Builds and secures CI/CD with GitHub Actions, including self-hosted runners and OIDC to clouds.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Build and Release Engineer",
+      "summary": "Owns release pipelines; many posts mention moving Jenkins pipelines to GitHub Actions.",
+      "experience": "2–8 years"
+    },
+    {
+      "title": "DevSecOps / GitHub Security Engineer",
+      "summary": "Configures GitHub Advanced Security: code scanning with CodeQL, secret scanning, Dependabot.",
+      "experience": "4–8 years; not entry level"
+    }
+  ],
+  "job_keywords": [
+    "github",
+    "release engineer",
+    "build engineer",
+    "devsecops"
+  ]
+}

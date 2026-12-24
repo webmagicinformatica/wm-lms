@@ -1,0 +1,82 @@
+{
+  "slug": "ai-powered-professional",
+  "outcomes": [
+    "Use ChatGPT, Claude and Gemini well for writing, research, analysis and planning",
+    "Write prompts that give reliable, checkable results",
+    "Automate repetitive work with no-code AI workflows in n8n",
+    "Understand AI well enough to lead its use in your team",
+    "Prepare for the Google Cloud Generative AI Leader or AWS Certified AI Practitioner exam"
+  ],
+  "audience": "Professionals in any role who want to work faster with AI: managers, analysts, marketers, HR, operations, support and sales.\nStudents who want practical AI skills employers ask for.",
+  "prerequisites": "No coding needed for the core courses.\nA free ChatGPT, Claude or Gemini account.\nAI Coding Assistants is optional and for people who write code.",
+  "faqs": [
+    {
+      "question": "Do I need to know how to code?",
+      "answer": "No. AI for Beginners, Prompting for Professionals, AI Automation With n8n and the two certification courses need no coding. AI Coding Assistants is optional and meant for people who already write code."
+    },
+    {
+      "question": "What jobs does this track help with?",
+      "answer": "It helps in your current job first. It also prepares you for AI-focused roles such as AI Automation Specialist, AI Adoption or Enablement Specialist and AI Operations Associate, some of which hire freshers."
+    },
+    {
+      "question": "Does this track include a certification?",
+      "answer": "Every available course gives you a certificate of completion. The last stage prepares you for the Google Cloud Generative AI Leader and AWS Certified AI Practitioner exams, both aimed at non-engineers. Each has a mock test under Mock tests."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Start here"
+    },
+    {
+      "slug": "ai-at-work-prompting-for-professionals",
+      "stage": "Use AI at work"
+    },
+    {
+      "slug": "ai-automation-with-n8n",
+      "stage": "Use AI at work"
+    },
+    {
+      "slug": "ai-coding-assistants-for-engineers",
+      "stage": "Optional: if you write code"
+    },
+    {
+      "slug": "google-cloud-generative-ai-leader-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "aws-certified-ai-practitioner-exam-prep",
+      "stage": "Certify"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "AI Automation Specialist",
+      "summary": "Builds no-code automations with n8n, Make or Zapier connected to ChatGPT, Claude or Gemini APIs.",
+      "experience": "0–3 years"
+    },
+    {
+      "title": "AI Adoption / Enablement Specialist",
+      "summary": "Trains staff to use ChatGPT, Copilot and Gemini well, writes prompts and guides, tracks adoption.",
+      "experience": "1–3 years"
+    },
+    {
+      "title": "AI Operations Associate",
+      "summary": "Runs and monitors AI tools and workflows for a team, fixes failures, reports quality to clients.",
+      "experience": "0–2 years (freshers welcome)"
+    }
+  ],
+  "job_keywords": [
+    "ai automation",
+    "automation specialist",
+    "ai adoption",
+    "ai enablement",
+    "prompt engineer",
+    "ai operations",
+    "n8n"
+  ]
+}
