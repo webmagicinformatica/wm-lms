@@ -348,7 +348,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | LAB-00 | done | Decision (owner brief, 24 Dec): target 1 lab per 3.5 lessons and 2 per exam domain (Agentic: every objective); guides now, videos later; no site code, no prices, no re-renders | Decision | You |
-| LAB-01 | done | Gap analysis of 53 courses (931 labs) and plan: 264 new labs in 36 courses (BLUEPRINT v85, `labs-plan.md`) | Planning | Claude |
+| LAB-01 | done | Gap analysis of 53 courses (931 labs) and plan: 264 new labs in 36 courses (BLUEPRINT v86, `labs-plan.md`) | Planning | Claude |
 | LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
 | LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
 | LAB-10 | todo | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway | Content | Claude |
