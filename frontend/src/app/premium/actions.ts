@@ -6,7 +6,7 @@ import { apiFetch, ApiError } from "@/lib/api-client";
 import { paymentSlowMessage } from "@/lib/payment-errors";
 import type { CourseOrder } from "@/app/courses/[slug]/order-actions";
 
-/** `final`: the server refused the request (a 4xx other than 401); asking again won't change the answer (PAY-01). */
+/** `final`: the server refused the request (400, 404 or 409); asking again won't change the answer (PAY-01). */
 type Result<T> = { ok: true; data: T } | { ok: false; error: string; final?: boolean };
 
 function fail(err: unknown, fallback: string): { ok: false; error: string; final?: boolean } {
@@ -15,7 +15,10 @@ function fail(err: unknown, fallback: string): { ok: false; error: string; final
     if (err.status === 401) return { ok: false, error: "Please log in again." };
     const slow = paymentSlowMessage(err.status, err.body);
     if (slow) return { ok: false, error: slow };
-    if (err.status < 500) return { ok: false, error: typeof detail === "string" ? detail : fallback, final: true };
+    // Only definite refusals are final; other 4xx (429, a proxy's 403 …) may pass on a retry.
+    const final = err.status === 400 || err.status === 404 || err.status === 409;
+    if (err.status < 500 && typeof detail === "string") return { ok: false, error: detail, final };
+    if (final) return { ok: false, error: fallback, final };
   }
   return { ok: false, error: fallback };
 }

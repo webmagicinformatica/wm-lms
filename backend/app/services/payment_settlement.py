@@ -46,6 +46,8 @@ RECONCILE_MIN_AGE = timedelta(minutes=5)
 RECONCILE_RECENT = timedelta(hours=2)
 RECONCILE_SLOW_EVERY = 6
 RECONCILE_MAX = 500
+# This many failed Razorpay lookups in one pass stops the pass.
+RECONCILE_MAX_LOOKUP_FAILURES = 3
 
 
 async def settle_order(
@@ -70,13 +72,14 @@ async def settle_order(
 
     won = await db.scalar(
         update(Order)
-        .where(Order.id == order.id, Order.status != OrderStatus.PAID)
+        # Only an unpaid order can become PAID (a CANCELLED one never flips).
+        .where(Order.id == order.id, Order.status.in_((OrderStatus.CREATED, OrderStatus.FAILED)))
         .values(status=OrderStatus.PAID, paid_at=datetime.now(timezone.utc))
         .returning(Order.id)
     )
     if won is None:
-        # Already PAID (verify, webhook or loop got there first); the UPDATE
-        # changed nothing, so there's nothing to undo.
+        # Already PAID (verify, webhook or loop got there first) or not
+        # payable (CANCELLED); the UPDATE changed nothing, nothing to undo.
         return False
     razorpay_payment.status = RazorpayPaymentStatus.CAPTURED
     if payment_id:
@@ -130,22 +133,34 @@ async def reconcile_recent_orders(db: AsyncSession, now: datetime | None = None,
             .limit(RECONCILE_MAX)
         )
     ).all()
+    # End the read transaction now: the Razorpay calls below can take seconds
+    # each, and the connection mustn't sit "idle in transaction" meanwhile.
+    await db.commit()
     settled = 0
+    lookup_failures = 0
     for order_id, rp_id, razorpay_order_id, amount in rows:
         amount_paise = int((Decimal(amount) * 100).to_integral_value())
         try:
             payment = await asyncio.to_thread(_captured_payment, razorpay_order_id, amount_paise)
-        except Exception:
-            logger.warning("payment reconcile: Razorpay lookup failed", exc_info=True)
+        except Exception as exc:
+            lookup_failures += 1
+            if lookup_failures >= RECONCILE_MAX_LOOKUP_FAILURES:
+                # Wrong keys or Razorpay down: one line per pass, not one per order.
+                logger.warning("payment reconcile: Razorpay lookups failing (%s); pass stopped", type(exc).__name__)
+                break
             continue
         if payment is None:
             continue
         try:
             order = await db.get(Order, order_id)
             rp = await db.get(RazorpayPayment, rp_id)
-            if await settle_order(db, order, rp, payment_id=payment.get("id"), payload={"reconciled": True}):
+            # Keep what's there (the Razorpay order) and add the payment found.
+            payload = {**(rp.raw_payload if isinstance(rp.raw_payload, dict) else {}), "reconciled_payment": payment}
+            if await settle_order(db, order, rp, payment_id=payment.get("id"), payload=payload):
                 settled += 1
                 logger.info("payment reconcile: settled an order Razorpay reports as captured")
+            else:
+                await db.rollback()  # nothing changed; don't hold the transaction open
         except Exception as exc:
             await db.rollback()
             await record_error(exc, source="payment_reconcile", method="settle")

@@ -976,7 +976,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   for paid-but-not-fulfilled: admin script `payment_reconcile_check`.
 - **Payments settle once, from three places (PAY-01, 24 Dec; owner-approved before merge).** A one-time order
   (course, Premium pass, mock-test pack) becomes PAID through `services/payment_settlement.settle_order`: one
-  conditional UPDATE (`status != PAID`), so the browser's verify call, the `payment.captured` webhook and the
+  conditional UPDATE (status CREATED or FAILED only, so CANCELLED never flips), so the browser's verify call, the `payment.captured` webhook and the
   reconcile loop can't fulfil it twice (before, verify + webhook arriving together could grant Premium days twice).
   `reconcile_loop` (started in `main.py`) runs every 10 minutes: orders CREATED/FAILED, 5 minutes to 48 hours old,
   whose Razorpay order has a captured payment of the exact amount are settled (nothing older is ever touched, e.g.

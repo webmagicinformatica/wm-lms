@@ -12,14 +12,14 @@
  * Now: starting checkout on a stale page reloads it; the verify after a
  * payment is retried for about 40 s, and if it still can't get through the
  * learner is told the payment will be confirmed automatically (the backend's
- * reconcile loop settles captured payments within about 10 minutes, and the
+ * reconcile loop settles captured payments 5 to 15 minutes after checkout, and the
  * payment webhook usually sooner), so nobody pays twice.
  */
 
 export const SITE_UPDATED_MESSAGE = "The site was just updated. Please reload the page and try again.";
 
 export const CONFIRMING_LATER_MESSAGE =
-  "Your payment went through, but we couldn't confirm it just now. It will be confirmed automatically within about 10 minutes; please don't pay again. If you still don't have access after that, contact support.";
+  "Your payment went through, but we couldn't confirm it just now. It will be confirmed automatically within about 15 minutes; please don't pay again. If you still don't have access after that, contact support.";
 
 /** Auto-pay is confirmed by Razorpay's subscription webhook, not the order reconcile loop. */
 export const AUTOPAY_CONFIRMING_LATER_MESSAGE =

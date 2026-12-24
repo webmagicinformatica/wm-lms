@@ -161,6 +161,7 @@ def test_reconcile_settles_only_recent_captured_right_amount(env):
                     assert o.status == want
                 await db.refresh(rp_paid)
                 assert rp_paid.razorpay_payment_id == "pay_ok"
+                assert rp_paid.raw_payload["reconciled_payment"]["id"] == "pay_ok"
                 # A second pass changes nothing.
                 assert await reconcile_recent_orders(db) == 0
                 assert fulfilled == [paid.id]
@@ -277,3 +278,56 @@ def test_captured_payment_skips_refunds_and_other_amounts(monkeypatch):
     assert payment_settlement._captured_payment("order_x", 14900) is None
     items.append({"id": "p4", "status": "captured", "amount": 14900, "refund_status": None})
     assert payment_settlement._captured_payment("order_x", 14900)["id"] == "p4"
+
+
+def test_cancelled_order_never_flips(env):
+    fulfilled, captured = env
+
+    async def scenario():
+        from app.database import AsyncSessionLocal
+        from app.models.order import OrderStatus
+        from app.services.payment_settlement import settle_order
+
+        async with AsyncSessionLocal() as db:
+            user = await _user(db)
+            uid = user.id
+            try:
+                order, rp = await _order(db, user)
+                order.status = OrderStatus.CANCELLED
+                await db.commit()
+                assert await settle_order(db, order, rp, payment_id="pay_c") is False
+                await db.refresh(order)
+                assert order.status == OrderStatus.CANCELLED
+                assert fulfilled == []
+            finally:
+                await _cleanup(db, uid)
+
+    run(scenario)
+
+
+def test_lookup_failures_stop_the_pass(env, monkeypatch):
+    fulfilled, captured = env
+
+    async def scenario():
+        from app.database import AsyncSessionLocal
+        from app.services import payment_settlement
+
+        calls = []
+
+        def down(rz_id, amount):
+            calls.append(rz_id)
+            raise RuntimeError("razorpay down")
+
+        monkeypatch.setattr(payment_settlement, "_captured_payment", down)
+        async with AsyncSessionLocal() as db:
+            user = await _user(db)
+            uid = user.id
+            try:
+                for _ in range(5):
+                    await _order(db, user)
+                assert await payment_settlement.reconcile_recent_orders(db) == 0
+                assert len(calls) == payment_settlement.RECONCILE_MAX_LOOKUP_FAILURES
+            finally:
+                await _cleanup(db, uid)
+
+    run(scenario)
