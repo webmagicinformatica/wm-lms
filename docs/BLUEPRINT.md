@@ -859,6 +859,51 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Google Cloud Associate Cloud Engineer Exam Prep (`google-cloud-associate-cloud-engineer`) · improved before building (v74)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 35 of `docs/curriculum-resume.md` end to end and
+publish it, written in the session (no API key). Tracker: "Course build: Google Cloud Associate Cloud Engineer Exam
+Prep" (CB40-xx). Brief: `docs/briefs/cb40.md`.
+
+- **What was there:** a Coming-soon course with 125 legacy lessons (App Engine-heavy, no videos, none shared), 9
+  quizzes and no labs; 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records
+  (`course_learner_records`, run 51482335113). So the old lessons are replaced on the safe import path (backup, dry
+  run, then `replace` for this course only); everyone enrolled keeps access and the count is checked after. No ACE
+  mock pack existed: a new one is written.
+- **Exam research (24 Dec 2026):** the standard and renewal exam guides and the certification page
+  (cloud.google.com/learn/certification/cloud-engineer), transcribed to wm-content
+  `generator/inputs/exam-guides/google-cloud-associate-cloud-engineer.md`. Four sections: setting up a cloud solution
+  environment ~20%, planning and implementing ~30%, ensuring successful operation ~30%, configuring access and
+  security ~20%. 2 hours, 50-60 multiple-choice and multiple-select questions, US$125, English, Japanese, Spanish and
+  Portuguese, valid 3 years; renewal exam 1 hour, 20 questions, US$75. **Current state taught:** the role is now
+  "supported by AI tooling" (Gemini Cloud Assist, Gemini CLI, Antigravity, Application Design Center); Agent Runtime
+  on Gemini Enterprise Agent Platform (formerly Vertex AI Agent Engine) and Agent Platform Workbench (formerly Vertex
+  AI Workbench); Cloud Run functions (formerly Cloud Functions); Cloud NGFW policies with secure Tags; Hyperdisk;
+  AlloyDB, Managed Service for Apache Kafka, NetApp Volumes, Managed Lustre; Database Center; Cloud Hub and
+  Personalized Service Health; Workforce Identity Federation; Fabric FAST and Config Connector. Deployment Manager is
+  out (end of support 31 March 2026).
+- **Improved:**
+  - **Built on the shared Google Cloud foundation.** CB38 owns `gcp-core.*` (36 lessons, registry wm-content #80),
+    which already teach most associate tasks hands-on; ACE lists 35 of them with its own exam tags. CB40 owns
+    `gcp-ace.*`: 23 course-neutral lessons with ACE depth the foundation leaves out (gcloud in depth, Cloud Identity
+    administration, Workforce Identity Federation, quotas, Cloud Asset Inventory, images, VM Manager, GPUs and TPUs,
+    kubectl and node pools, Pod autoscaling, notebooks, file storage, loading data, database and BigQuery/Dataflow
+    operations, Kafka and Memorystore, Database Center, network operations, diagnostics, IAM troubleshooting,
+    service agents, Fabric FAST). Also reused: `gcp-start.*`, `gcp-iam.01`, `gcp-security.01`, `gcp-ops.04`-`.07`,
+    `gcp-ai.07`/`.10`, six `k8s-core.*`, `core-exam.*`, and five CB11 and two CB2 lessons (metrics scopes, IaC,
+    Cloud Workstations, AI tools for DevOps, traffic splitting, Gemini Cloud Assist investigations, Agent Runtime).
+    Three course-only lessons: the exam overview and two section reviews.
+  - **Follows the guide's four sections** in 17 sections, about 80 lessons, ₹149 by the size rule.
+  - **Built in two steps**, as CKA: a reused lesson is listed once its `meta.json` is on `main`; the `gcp-ace.*`
+    lessons are written first, quizzes and labs once every section is complete.
+  - **Labs in the learner's own project** (free trial credit or a small budget), each with clean-up: about 14, from
+    gcloud configurations to VMs, MIGs, GKE, Cloud Run, storage, Cloud SQL, networking, Terraform, logging,
+    monitoring and IAM. Organization-level steps (org policies, Cloud Identity) are shown, not required: a new
+    free-trial account may get a standalone organization, but not every learner has one or the rights to change it.
+  - **Mock tests:** a new `google-cloud-associate-cloud-engineer` pack, two practice exams of 50 questions by section
+    weight (10/15/15/10), written in the session, independent accuracy review, linked to the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
+
 ### Course build: Kubernetes: Zero to Pro (`kubernetes-for-beginners`) · improved before building (v73)
 
 Owner (23 Dec, wave 7: "take more 5 course"): build row 37 of `docs/curriculum-resume.md` end to end in its own
@@ -2392,6 +2437,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Associate Cloud Engineer (CB40): replace the old lessons (brief rule, v74):** `course_learner_records` showed 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records, so the 125 old lessons are replaced on the safe import path with a backup first; everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, a new ACE mock pack, ₹149 by size. |
 | 23 Dec | **Kubernetes: Zero to Pro (CB31): replace the old lessons (brief rule, v73):** `course_learner_records` showed 173 active enrolments (172 manual, 1 free), one ₹0 order and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the old 32 lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 23 Dec | **Retire the short `kubernetes-essentials-cka-ckad` course into CKA Exam Prep (CB33)** (owner brief `docs/briefs/cb33.md`): it had 35 lessons without videos and one free enrolment with no progress, so `retire_course` moves it to `cka-exam-prep`; the old URL redirects through `RETIRED_COURSES` (site PR sent to the parent). CKA is written in the session, no API key, English only, ₹149 by size. |
 | 23 Dec | **AZ-305 (CB27): replace the old lessons** (owner, via the parent: "Replace; tiny progress is fine"): replace on the safe import path, backup first; clear the 1 lesson-progress row and the 1 quiz attempt; everyone keeps access; enrolments checked still 317. Standing rule for course builds: stop and ask only if real money was paid or more than about 10 learners have progress. |
