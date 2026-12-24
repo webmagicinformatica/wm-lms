@@ -437,7 +437,7 @@ def test_clear_progress_backs_up_then_deletes_community_posts(blob):
 
         from app.database import AsyncSessionLocal
         from app.models.community import CommunityPost, CommunityReport, CommunityScope, CommunityUpvote
-        from app.models.course import Lesson
+        from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
         from app.models.taxonomy import Tag, community_post_tags
         from app.models.user import Role, User
         from app.scripts.import_course_outline import import_outline
@@ -463,10 +463,22 @@ def test_clear_progress_backs_up_then_deletes_community_posts(blob):
                 db.add(CommunityUpvote(post_id=reply.id, user_id=learner_id))
                 db.add(CommunityReport(post_id=post.id, reporter_id=admin.id, reason="test"))
                 await db.execute(insert(community_post_tags).values(community_post_id=post.id, tag_id=tag_id))
+                # the second old lesson is also linked from another course: it stays, and so does its post
+                other = Course(title="Other", slug=f"{slug}-other", status=CourseStatus.COMING_SOON, instructor_id=admin.id,
+                               highlights=[], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+                db.add(other)
+                await db.flush()
+                osec = Section(course_id=other.id, title="Shared", order=0)
+                db.add(osec)
+                await db.flush()
+                db.add(SectionLesson(section_id=osec.id, lesson_id=old["lessons"][1], order=0))
+                kept = CommunityPost(scope=CommunityScope.LESSON, lesson_id=old["lessons"][1], author_id=learner_id,
+                                     body="On the shared lesson")
+                db.add(kept)
                 await db.commit()
                 post_ids = {post.id, reply.id}
                 # without --clear-progress the post still refuses the run
-                with pytest.raises(ImportRefused, match="1 community posts"):
+                with pytest.raises(ImportRefused, match="2 community posts"):
                     await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
                 # a dry run changes nothing
                 await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True, dry_run=True,
@@ -486,6 +498,7 @@ def test_clear_progress_backs_up_then_deletes_community_posts(blob):
                 assert await db.scalar(select(func.count()).select_from(CommunityPost)
                                        .where(CommunityPost.id.in_(post_ids))) == 0
                 assert await db.scalar(select(Lesson).where(Lesson.id == old["lessons"][0])) is None
+                assert await db.scalar(select(CommunityPost).where(CommunityPost.id == kept.id)) is not None
             finally:
                 await db.rollback()
                 await db.execute(delete(CommunityUpvote).where(CommunityUpvote.user_id == learner_id))

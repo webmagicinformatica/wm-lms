@@ -2,6 +2,10 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Replace import clears community posts on removed lessons, CB39, #419)
+
+- **Admin:** when an old course is replaced with `clear_progress` (owner's choice per course), community posts on lessons being removed are now saved in the backup and deleted, with their replies, upvotes, reports and tags, instead of stopping the replace. Posts on lessons another course still uses stay. Without `clear_progress` nothing changes.
+
 ## 24 Dec 2026 (Google Cloud Associate Cloud Engineer Exam Prep, CB40, wm-content #87, wm-lms #391, #408)
 
 - **Course rebuilt and published:** **Google Cloud Associate Cloud Engineer Exam Prep**, ₹149.
