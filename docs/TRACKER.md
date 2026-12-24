@@ -64,6 +64,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
+| Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
+| Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
@@ -247,6 +250,19 @@ Plan: BLUEPRINT v47.
 | RZ-04 | done | Decision (owner, 23 Dec): **"Don't do anything"** about the 3 payments of 19 Dec that Razorpay captured but the site never marked paid: no investigation, no enrolment, no refund | Decision | You |
 | RZ-03 | done (#301) | Unit tests (mocked timeouts), typecheck, lint, report, review, docs (HANDOFF, guides, admin-scripts, CHANGELOG) | QA + Docs | Claude |
 
+## PAY · Payments not going through, no UPI on Premium auto-pay (owner, 24 Dec)
+
+Owner report (24 Dec): the ₹499 Premium monthly checkout shows only Cards and EMandate, no UPI; many learners say
+course payments don't go through. Investigation first; payment code is owner-only (PRs not merged by Claude).
+Report `testing/pay-investigation.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| PAY-01 | done (#413, run 51520221345) | Investigation: report `testing/pay-investigation.md`. Causes: UPI AutoPay not enabled for Subscriptions on the Razorpay account (code sets no limits); every deploy changes Server Action ids, breaking Buy/verify on open pages (131 deploys in 14 days; old id → 409 live); the payment webhook never completes orders (0 ever); a lost verify left the button spinning; verify + webhook could fulfil twice | Payments | Claude |
+| PAY-02 | done (#413) | Read-only `payment_health_check` admin script (counts only) | Ops | Claude |
+| PAY-03 | blocked (PR #416, owner decides) | Payment code: one atomic "mark paid", 10-minute reconcile loop for orders Razorpay captured in the last 48 h, buy buttons that survive a deploy | Payments | You |
+| PAY-04 | blocked (PR #415, owner decides) | Stable Server Action ids across deploys (needs GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) | Deploy | You |
+
 ## Free previews and "free" wording (owner, 23 Dec)
 
 Owner decisions from the parent chat (23 Dec). Plan: BLUEPRINT v53 "Free previews and paid AI courses".
@@ -369,11 +385,11 @@ mock-test pack. Content lives in `wm-content`; this repo gets docs and the track
 | CB42-02 | done | Plan (BLUEPRINT v81): 10 sections, 39 lessons (33 new shared, 2 course-only, 4 reused), 13 Codespace labs, 10 quizzes; outline script `generator/inputs/outlines/intro-to-python.py` (#397) | Planning | Claude |
 | CB42-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 35 lessons, 10 quizzes, 13 labs; every lab command run on Python 3.15.3 and uv 0.14 (wm-content #98) | Content | Claude |
 | CB42-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5: 19 findings; 6–10: 21 findings), every finding fixed and re-checked (wm-content #98) | Quality | Claude |
-| CB42-05 | blocked | Import: merged as an update (wm-content #98, Coming soon: 10 new sections, 3 old sections left in place). Replace dry run refused: 1 community post on an old lesson (run 51506443256); waits for the owner's community-post decision (keep and detach / delete after backup / leave old sections) | Content | Claude |
-| CB42-06 | in_progress | Renderer sync merged (renderer #128, 35 jobs, `course_title: ""`, slug in `jobs/order.txt`); 35 lessons claimed; `daily` runs until every lesson has its video (the 4 reused lessons already have theirs) | Content | Claude |
+| CB42-05 | done | Import: merged as an update (wm-content #98), then replace with `clear_progress` after the owner chose B (delete the 1 community post after a backup; #419): backup to Blob, 5 old sections removed, 1 post backed up and deleted (runs 51533069376, 51533268418); enrolments still 1 (51533401770) | Content | Claude |
+| CB42-06 | done | Renderer sync merged (renderer #128, 35 jobs, `course_title: ""`, slug in `jobs/order.txt`); 35 lessons claimed; all 35 rendered by the queued `daily` runs (in `state/published.json` by 06:40 UTC); the 4 reused lessons already had theirs | Content | Claude |
 | CB42-07 | done | Cover image (render.js: Python centre; uv, pytest, S3, Docker, GitHub Actions, AI tiles) and `set_course_images --replace` (#405) | Content | Claude |
-| CB42-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb42-python.md`, CHANGELOG | Quality | Claude |
-| CB42-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB42-08 | done | Live checks desktop 1440 and iPhone 13 (course, lesson 01, lab 01-1, a paid lesson: no horizontal scroll, 0 console errors), stills of the 4 reused videos, report `testing/cb42-python.md`, CHANGELOG | Quality | Claude |
+| CB42-09 | done | Published at ₹129 (39 lessons, medium): `set_course_price_and_publish` dry run 51533551239, `--apply` 51533695332; launch announcement sent | Publishing | Claude |
 
 ## Course build: Google Cloud Professional Cloud Architect Exam Prep (owner, 24 Dec)
 
@@ -453,12 +469,12 @@ session (brief `docs/briefs/cb39.md`; plan BLUEPRINT v75). Written in the sessio
 | CB39-03 | done | Plan (BLUEPRINT v76): registry wm-content `generator/inputs/gcp-shared.md` (#81); 15 sections, 60 lessons (45 new shared `gcp-cdl.*`, 4 course-only, 11 reused), 10 labs, 15 quizzes; outline `generator/inputs/outlines/google-cloud-digital-leader.py` (wm-content branch `claude/cb39-gcp-cdl`) | Planning | Claude |
 | CB39-04 | done | Written in the session (one subagent at a time) and saved through `tools/ingest_answers.py`: 49 lessons, 15 quizzes, 10 lab guides; validate 0 errors, `check` 0 problems, unit tests 108 OK (wm-content #85) | Content | Claude |
 | CB39-05 | done | Two independent reviews split by sections (1-7, 8-15); every finding fixed: five quiz keys, six-Rs lab, SCC trial warning, Model Armor wording, code removed from the BigQuery ML lesson, giveaway distractors (wm-content #85) | Quality | Claude |
-| CB39-06 | in_progress | Import: wm-content PR dry run, merge (Coming soon); manual Import with `replace` + `clear_progress` (dry run, then apply); enrolments still 9 | Content | Claude |
-| CB39-06a | blocked | **Decision needed:** the replace dry run (wm-content run 51491579395) refuses: 3 community posts by 1 learner sit on 1 old lesson, and `clear_progress` doesn't cover posts. Options: (A, recommended) keep the posts and detach them from the removed lesson (they stay on the course); (B) delete them (backed up); (C) keep the old sections (not publishable). Asked through the parent | Decision | You |
-| CB39-07 | in_progress | Renderer sync (English, `course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs by hand under the queue rule until every lesson has its video; stills of reused lessons (P10-42) | Content | Claude |
-| CB39-08 | in_progress | Mock pack `google-cloud-digital-leader`: 2 × 55 questions by the guide's weights, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
-| CB39-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, lesson, lab, pack); report `docs/testing/cb39-gcp-cdl.md`; CHANGELOG; cover with render.js and `set_course_images` | Quality | Claude |
-| CB39-10 | todo | Publish at ₹149 with `set_course_price_and_publish` (dry run, then `--apply`) | Publishing | Claude |
+| CB39-06 | done | Import: wm-content #85 dry run and merge (Coming soon); manual Import `replace` + `clear_progress` dry run 51533052890, import 51533383377 (backup first; 3 posts and 1 progress row cleared; 16 sections, 42 lessons, 8 quizzes, 8 labs removed); enrolments still 9 (run 51533546475) | Content | Claude |
+| CB39-06a | done | **Decision (owner, 24 Dec): B, delete the posts.** The replace dry run refused on 3 community posts by 1 learner on 1 old lesson. wm-lms #419: with `--clear-progress` the replace import backs up and deletes community posts on removed lessons (with replies, upvotes, reports and tag links); without it the guard is unchanged. Independent review: no bugs (#419, merged by the parent) | Decision | You |
+| CB39-07 | done | Renderer sync (renderer #121: 49 English jobs, `course_title: ""`, slug in `jobs/order.txt`); `claim_video_lessons` (run 51492031038); `daily` 51492267904 dispatched by hand (nothing queued): all 49 published; stills of the 11 reused lessons' openings and ends name no course (P10-42, `docs/testing/screenshots/cb39-reused-stills-*.jpg`) | Content | Claude |
+| CB39-08 | done | Mock pack `google-cloud-digital-leader`: 2 × 55 questions by the guide's weights (10/10/10/10/10/5), written in-session; independent accuracy review (no wrong keys; domains, coverage, duplicates, references fixed); imported with `import_mock_tests` (run 51495032889, certification's empty fields filled); course linked to the certification. Cover made with render.js and set with `set_course_images --replace` (old cover replaced) (#390) | Content | Claude |
+| CB39-09 | done | Live checks desktop 1440 and iPhone 13 before and after publishing (course, lesson 1, lab 1, paid lesson, pack, certification: no horizontal scroll, 0 console errors); report `docs/testing/cb39-gcp-cdl.md`; CHANGELOG; cover with render.js and `set_course_images --replace` | Quality | Claude |
+| CB39-10 | done | Published at ₹149 (60 lessons): `set_course_price_and_publish` dry run 51533911333, `--apply` 51533997160; https://webmagicinformatica.com/courses/google-cloud-digital-leader | Publishing | Claude |
 
 ## Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (owner, 24 Dec; was AZ-500)
 

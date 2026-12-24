@@ -2,6 +2,37 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Google Cloud Digital Leader Exam Prep, CB39, wm-content #85, wm-lms #390, #419)
+
+- **Course rebuilt and published:** **Google Cloud Digital Leader Exam Prep**, ₹149.
+  - 15 sections, 60 video lessons (about 12 hr 27 min), 10 labs and 15 quizzes (150 questions).
+  - It follows the exam guide launched in August 2026: digital transformation, data, AI, modernising infrastructure and applications, trust and security, and scaling with operations.
+  - 49 new lessons: 45 shared Cloud Digital Leader concept lessons (`gcp-cdl`) and four course lessons on the exam, 2026 product names and two final reviews. It reuses 11 exam-skills, AI, security and Google Cloud lessons. No video names a course.
+  - Written for business and technical professionals, with no code. Labs are short and browser-based, and each one has a clean-up.
+  - Current names throughout, including Gemini Enterprise Agent Platform, Managed Service for Apache Spark, Data Studio and Google Security Operations.
+  - Lesson 1 and lab 1 are free previews.
+- **Existing learners:** all 9 keep their access. The old lessons were replaced on the safe path, with a backup first.
+- **New mock tests:** **Cloud Digital Leader Practice Exam 1** and **Practice Exam 2** have 55 questions each, weighted by the guide's sections, with links to the official docs. The certification details are filled in.
+- **New cover** in the site's house style.
+## 24 Dec 2026 (Python for Cloud, DevOps and AI, CB42, wm-content #98, wm-lms #405, #419)
+
+- **Course rebuilt and published: Python for Cloud, DevOps and AI**, ₹129. It replaces the old content of
+  `/courses/intro-to-python`.
+  - 10 sections and 39 video lessons (2 hr 52 min) of practical Python 3.15 for cloud, DevOps and AI work: uv,
+    the language core, files and config formats, errors and logging, secrets, subprocess, argparse and Typer,
+    httpx and Pydantic, concurrency, boto3, the Azure and Google Cloud SDKs, pytest, Ruff and mypy, packaging,
+    Docker and GitHub Actions, and calling AI models safely.
+  - 13 guided labs build one `opsctl` tool in the learner's own repository in a GitHub Codespace. No cloud
+    account or card is needed: fake AWS, test doubles and an offline AI mode. 10 quizzes (100 questions).
+  - 33 new shared lessons (`python.*`) are course-neutral, and no video names a course. New cover.
+  - Lesson 1 and lab 1 are free previews. The 1 existing enrolment was kept; 1 old community post was backed up
+    and deleted, as the owner chose.
+- Testing report: `docs/testing/cb42-python.md`.
+
+## 24 Dec 2026 (Replace import clears community posts on removed lessons, CB39, #419)
+
+- **Admin:** when an old course is replaced with `clear_progress` (owner's choice per course), community posts on lessons being removed are now saved in the backup and deleted, with their replies, upvotes, reports and tags, instead of stopping the replace. Posts on lessons another course still uses stay. Without `clear_progress` nothing changes.
+
 ## 24 Dec 2026 (Google Cloud Associate Cloud Engineer Exam Prep, CB40, wm-content #87, wm-lms #391, #408)
 
 - **Course rebuilt and published:** **Google Cloud Associate Cloud Engineer Exam Prep**, ₹149.

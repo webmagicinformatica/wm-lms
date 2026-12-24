@@ -782,8 +782,9 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   added to and edited (owner, 19 Dec). **Replace** (wm-content #6, CB1-07) is a manual run only: the workflow's
   `replace` input (and `clear_progress`, which needs it), one Coming-soon course per run, never `all`; dry run it
   first, since the summary lists what would be removed and any learner records that block it, and a refused
-  replace fails the run. `clear_progress` deletes learner lesson progress and bookmarks on removed lessons and quiz attempts on
-  removed quizzes (after a backup, saved in it; quiz attempts since 23 Dec, CB27): ask the owner. First
+  replace fails the run. `clear_progress` deletes learner lesson progress, bookmarks and community posts on removed lessons and quiz
+  attempts on removed quizzes (after a backup, saved in it; quiz attempts since 23 Dec, CB27; community posts since
+  24 Dec, CB39: each post with its replies, upvotes, reports and tag links): ask the owner. First
   used for Linux: Zero to Pro on 19 Dec (6 old sections, 25 placeholder lessons and 1 quiz removed; backup
   `course-backups/linux-for-beginners-20261219T220233Z-….json`).
 - **The importer** (`app/scripts/import_course_outline.py`, `import_outline`) is what the API runs:
@@ -974,6 +975,16 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   again.", code: "payment_provider_slow"}`, logs it (source `razorpay`), and the checkout buttons show that text
   (`frontend/src/lib/payment-errors.ts`). The SDK's own retry stays off (it retries POSTs blindly). Read-only check
   for paid-but-not-fulfilled: admin script `payment_reconcile_check`.
+- **Payments settle once, from three places (PAY-01, 24 Dec; owner-approved before merge).** A one-time order
+  (course, Premium pass, mock-test pack) becomes PAID through `services/payment_settlement.settle_order`: one
+  conditional UPDATE (status CREATED or FAILED only, so CANCELLED never flips), so the browser's verify call, the `payment.captured` webhook and the
+  reconcile loop can't fulfil it twice (before, verify + webhook arriving together could grant Premium days twice).
+  `reconcile_loop` (started in `main.py`) runs every 10 minutes: orders CREATED/FAILED, 5 minutes to 48 hours old,
+  whose Razorpay order has a captured payment of the exact amount are settled (nothing older is ever touched, e.g.
+  the 19 Dec payments the owner left alone, RZ-04). Why: every deploy restarts the site and every frontend build
+  changes Server Action ids, so a verify call can be lost after the learner has paid. The buy buttons
+  (`lib/checkout-resilience.ts`) reload a stale page before checkout and retry verify for about 40 s, then say
+  the payment will be confirmed automatically. Read-only check: admin script `payment_health_check`.
 - **Error log and alerts (P6-08).** Every unhandled error goes through `services/error_log.py` `record_error`
   (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
   `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests
