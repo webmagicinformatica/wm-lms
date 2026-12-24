@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 228 | 8 | 51 | 24 |
+| 230 | 6 | 51 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -336,8 +336,8 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-14 | todo | Monthly SEO report per leader page from Search Console | Research | Claude |
 | SEO-15 | done | Not-indexed reasons and search queries read through the API; six dead 2018 sitemaps removed from Search Console (#434) | Research | Claude |
 | SEO-16 | done | Full Search Console API access through the owner's sign-in (OAuth, siteOwner): `ops/search-console/` (#426); connected 24 Dec | Ops | Claude |
-| SEO-17 | in_progress | Old live-class URLs (`/classrooms`, `/events`, `/talk-to-advisor`) answered 404: a permanent redirect to `/courses` while live training is off | Frontend | Claude |
-| SEO-18 | in_progress | `www.webmagicinformatica.com` redirects to the main address (it served a duplicate copy) | Ops | Claude |
+| SEO-17 | done | Old live-class URLs (`/classrooms`, `/events`, `/talk-to-advisor`) answered 404: a permanent redirect to `/courses` while live training is off (#435) | Frontend | Claude |
+| SEO-18 | done | `www.webmagicinformatica.com` redirects to the main address (it served a duplicate copy) (#435) | Ops | Claude |
 | SEO-19 | done | Decisions (owner, 24 Dec): weak courses stay on Google but aren't promoted; old Thane searches ignored; the OAuth client secret is left as it is | Decision | You |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)

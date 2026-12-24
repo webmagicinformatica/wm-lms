@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 (One address, no dead old pages, SEO-17, SEO-18, PR #PRNUM)
+## 24 Dec 2026 (One address, no dead old pages, SEO-17, SEO-18, PR #435)
 
 - **Old live-class pages lead somewhere.** `/classrooms`, `/events` and `/talk-to-advisor` (and the pages under
   them) send visitors and Google to the course catalog instead of a "not found" page, while live training is off.
