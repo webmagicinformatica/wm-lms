@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 77** · 24 Dec 2026
+**Version 83** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,211 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 45 of `docs/curriculum-resume.md` end to end in its own session (brief
+`docs/briefs/cb45.md`), **written in the session, no API key**, rendered by hand-dispatched runs under the queue rule
+and published by size. Tracker: "Course build: Terraform: Zero to Pro" (CB45-xx). Not an exam course (no mock pack),
+but planned so the Terraform Associate course (row 46) reuses it.
+
+- **What was there** (`course_learner_records`, run 51498085420): Coming soon, ₹250, 6 sections, 21 placeholder
+  lessons (no video), 3 quizzes, 0 labs; 147 active enrolments (146 manual, 1 free from a ₹0 order); no money taken;
+  no progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Under the owner's rule ("Replace; tiny
+  progress is fine") the old lessons are **replaced** on the safe import path (backup first); everyone enrolled keeps
+  access at no charge, and the enrolment count is checked afterwards.
+- **Current state taught (read 24 Dec):** Terraform **1.17.3** (1.17.0 on 21 Oct 2026: variables in provider
+  requirements, `-minimal-refresh`, Terraform Policy GA); 1.16 import blocks in modules; 1.15 `deprecated` variables
+  and outputs, `convert()`; 1.14 `terraform query` and `action` blocks; ephemeral values (1.10) and write-only
+  arguments (1.11); S3 native locking (`use_lockfile`, DynamoDB locking deprecated). **Licence, stated factually:**
+  BUSL 1.1 since 1.6 (Aug 2023); OpenTofu is the MPL 2.0 fork under the Linux Foundation (1.13.x); IBM completed its
+  HashiCorp acquisition in Feb 2025. HCP Terraform Free: 500 managed resources, one concurrent run. **Terraform
+  Associate (004)** (developer.hashicorp.com): one hour, multiple choice, tests Terraform 1.12, eight objectives; each
+  objective maps to `tf-core.*` lessons (registry column "004").
+- **Shape:** 10 sections, **50 lessons**: 43 new shared `tf-core.*` lessons and 3 new library lessons
+  (`core-iac.01`–`.03`), registered in wm-content `generator/inputs/tf-shared.md` (wm-content #90), written
+  course-neutral; 2 course-only lessons (start here; production checklist and next steps); 2 reused (`core-security.06`,
+  `core-iac.06`). **16 labs** in a GitHub Codespace (Terraform 1.17 and Docker-in-Docker): the Docker provider builds
+  real containers, networks and volumes; SeaweedFS (an S3-compatible store in a container) is the backend with locking; Vault runs as a dev server;
+  the last two labs use a free HCP Terraform organization (CLI-driven, then VCS-driven with pull-request plans). No
+  cloud account or card. **10 quizzes** (100 questions). Price ₹129 (35–50 lessons).
+- **Quality:** every lab command is run with Terraform 1.17.3 and Docker in this sandbox before it is written down
+  (HCP Terraform steps are checked against the docs), two independent reviews split by sections, every reused
+  lesson's job checked for `course_title: ""`.
+### Course build: Networking for Cloud and DevOps (`networking-for-cloud-and-devops`) · improved before building (v81)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 43 of `docs/curriculum-resume.md` end to end in its own session (brief
+`docs/briefs/cb43.md`), **written in the session, no API key**, rendered by hand-dispatched runs under the queue rule
+and published by size. Not an exam course: no mock-test pack. Tracker: "Course build: Networking for Cloud and DevOps"
+(CB43-xx).
+
+- **What was there:** an empty Coming-soon shell (run 51498325269: ₹0, no sections, lessons, enrolments, orders or
+  learner records). Nothing to replace: the import fills it. No older or shorter networking course to retire.
+- **Current state taught (checked 24 Dec):** public TLS certificate lifetimes capped at 200 days since 15 Mar 2026,
+  100 days from 15 Mar 2027 and 47 days from 2029 (CA/Browser Forum SC-081), so renewal is automated; Azure virtual
+  networks created after 31 Mar 2026 have private subnets by default (explicit outbound: NAT Gateway); AWS public IPv4
+  charged per hour since Feb 2024 and regional NAT gateways since Nov 2025; Ingress NGINX retired (Gateway API); Azure
+  NSG flow logs giving way to virtual network flow logs.
+- **Shape:** 13 sections, **50 lessons**: 25 new shared `net.*` lessons (registry wm-content
+  `generator/inputs/net-shared.md`, wm-content #92; they replace the unwritten `core-net.01`-`.10` plan and are written
+  course-neutral), 2 course-only lessons (start here; capstone and next steps) and 23 reused as written
+  (`core-net.11`, `linux-for-beginners.12`/`.14`, `aws-net.10`/`.01`/`.11`/`.07`/`.08`, `az-admin.32`/`.36`/`.33`/`.46`,
+  `az-arch.06`, `gcp-core.16`-`.20`, `k8s-core.17`/`.18`/`.19`/`.21`, `k8s-security.06`). Path: layers and the local
+  network, IP addressing and subnetting, routing and NAT, TCP and UDP, DNS, HTTP/TLS/load balancers/CDNs, firewalls,
+  VPNs and private access, the cloud network model, AWS, Azure, Google Cloud, Kubernetes, troubleshooting.
+- **Labs (14):** 11 in the learner's own GitHub Codespace, where Linux network namespaces become hosts and routers
+  (router and NAT with nftables, TCP/UDP captures, a private CoreDNS zone, a private CA and TLS, an nginx load
+  balancer, stateful firewall and a WireGuard tunnel, kind networking, a five-fault troubleshooting drill and a
+  capstone); 3 optional Cloud Shell labs on AWS, Azure and Google Cloud that create only free resources. The
+  namespace labs are run for real in this session's container before they ship. **13 quizzes** (130 questions).
+- **Price:** ₹129 (35–50 lessons), once every lesson has its video.
+- **Overlap:** CB44's `cloud-fund.15`-`.18` compare the clouds' networks at beginner level; `net.22`/`.23` go deeper
+  (differences that bite; connecting many networks) and the two families don't duplicate lessons.
+
+### Course build: Python for Cloud, DevOps and AI (`intro-to-python`) · improved before building (v80)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 42 of `docs/curriculum-resume.md` end to end and publish it, written in
+the session (no API key). Tracker: "Course build: Python for Cloud, DevOps and AI" (CB42-xx). Brief: `docs/briefs/cb42.md`.
+
+- **What was there:** a Coming-soon course at ₹999 with broken placeholder content (5 sections, 5 lessons including
+  repeated "Playwright Section"s, 3 labs). `course_learner_records` (run 51498379891): 1 manual enrolment, no orders,
+  no progress, quiz attempts, lab progress, notes, bookmarks or ratings; 1 community post. No duplicate or short
+  Python course on the site, so nothing to retire.
+- **Research (24 Dec 2026):** Python 3.15 (9 Oct 2026, 3.15.3 current): UTF-8 default encoding, `lazy import`,
+  `frozendict`, `sentinel`, the profiling package; 3.14: t-strings, deferred annotations, supported free-threaded
+  build; 3.10 end of life (Oct 2026). Current PyPI releases of uv (0.14), pytest, Ruff, mypy, httpx, Pydantic, Typer,
+  boto3, moto, the Azure SDK, google-cloud-storage, anthropic and openai; the lab stack was installed and run on 3.15.3.
+- **Improved:**
+  - **Practical, not academic:** every language topic is taught on operations data (inventories, logs, configs, API
+    responses), and one toolkit, `opsctl`, grows lab by lab into a tested, packaged CLI with a container and CI.
+  - **Modern tooling first:** uv for Python versions, projects and lockfiles (pip and venv still explained); Ruff,
+    mypy, pytest with mocks; httpx with timeouts, pagination and retries; Pydantic at the edges.
+  - **Three clouds without an account:** boto3 against moto, Azure and Google Cloud clients behind one interface and
+    tested with injected fakes; keyless credentials (roles, managed identities, ADC, OIDC from CI) taught throughout.
+  - **AI the safe way:** the Anthropic and OpenAI SDKs, structured output validated with Pydantic, tool calling, cost
+    and human review; the AI lab has an offline `--fake` mode, a real key is optional.
+  - **Shared family `python.01`-`.33`** (registry wm-content #94), course-neutral, replacing the never-written
+    `core-python.01`-`.07` plan; reused as written: `core-python.08`, `az-dev.01`, `core-ai.03`, `core-ai-risk.02`.
+  - **10 sections, 39 lessons, 13 labs, 10 quizzes**, labs in the learner's own GitHub Codespace. Not an exam course:
+    no mock-test pack. English only, `course_title: ""` on every job. ₹129 (medium, 35-50 lessons) once every
+    lesson has its video.
+
+### Course build: Cloud Computing Fundamentals (`cloud-computing-fundamentals`) · improved before building (v79)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 44 of `docs/curriculum-resume.md` end to end and publish it, written in
+the session (no API key). Tracker: "Course build: Cloud Computing Fundamentals" (CB44-xx). Brief: `docs/briefs/cb44.md`.
+
+- **What was there:** a Coming-soon course with no sections, lessons, enrolments, orders or learner records
+  (`course_learner_records`, run 51498095535). Nothing to replace or retire; the content is simply added.
+- **Research (24 Dec 2026):** NIST SP 800-145 for the definition; the three providers' current free offers (AWS Free
+  plan with up to US$200 credits for 6 months for accounts since 15 July 2025; Azure free account US$200 for 30 days
+  plus 12-month and always-free services; Google Cloud US$300 for 90 days plus Free Tier) and current names (Microsoft
+  Entra ID, Microsoft Foundry, Microsoft Fabric, Gemini Enterprise Agent Platform, Cloud Run functions, Google Cloud
+  Observability, Infrastructure Manager; AWS App Runner closed to new customers). Notes in wm-content
+  `generator/inputs/research/cloud-computing-fundamentals.md`.
+- **Improved:**
+  - **Vendor-neutral, three clouds side by side.** Each idea is taught once, then named on AWS, Azure and Google Cloud
+    in the same order; no single-vendor framing.
+  - **Reuse first:** 18 lessons reused as written, chosen because their scripts are already vendor-neutral
+    (`gcp-cdl.01/.02/.05/.06/.08/.09/.23/.24/.38/.42`, `aws-core.05`, `core-security.01/.02/.03/.05/.08`,
+    `core-containers.01`, `core-obs.01`). New shared family `cloud-fund.01`-`.29` (registry wm-content #91) only
+    for the gaps: the definition, how providers work, serverless, shared responsibility on three clouds, regions,
+    DR, free tiers, hierarchies, tools, and one comparison lesson per building block, pricing, cost control,
+    monitoring, IaC, well-architected frameworks, choosing a cloud and careers.
+  - **12 sections, 47 lessons, 12 quizzes, 8 optional labs** in free accounts (two any-cloud, AWS VM, Cloud Run,
+    Azure static website, Azure VNet, AWS IAM, three-calculator estimate), each with cost note and clean-up.
+  - Not an exam course: no mock-test pack. English only, `course_title: ""` on every job. ₹129 (medium, 35-50
+    lessons) once every lesson has its video.
+
+### Course build: Google Cloud Professional Cloud Architect Exam Prep (`google-cloud-professional-cloud-architect`) · improved before building (v82)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 36 of `docs/curriculum-resume.md` end to end and publish it, written in
+the session (no API key). Tracker: "Course build: Google Cloud Professional Cloud Architect Exam Prep" (CB41-xx).
+Brief: `docs/briefs/cb41.md`.
+
+- **What was there:** a Coming-soon course with 50 legacy lessons (no videos, none shared), 7 quizzes and no labs; 93
+  active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records
+  (`course_learner_records`, run 51498221629). So the old lessons are replaced on the safe import path (backup, dry
+  run, then `replace` for this course only); everyone enrolled keeps access and the count is checked after. No PCA
+  mock pack existed: a new one is written.
+- **Exam research (24 Dec 2026):** the standard and renewal exam guides, the renewal FAQ, the four v6.1 case studies
+  and the certification page (cloud.google.com/learn/certification/cloud-architect), transcribed to wm-content
+  `generator/inputs/exam-guides/google-cloud-professional-cloud-architect.md`. Six sections: designing and planning
+  ~25%, managing and provisioning ~17.5%, security and compliance ~17.5%, technical and business processes ~15%,
+  managing implementation ~12.5%, solution and operations excellence ~12.5%. 2 hours, 50-60 questions, US$200,
+  English and Japanese, valid 2 years; 2 of the 4 case studies per exam (Altostrat Media, Cymbal Retail, EHR
+  Healthcare, KnightMotives Automotive), 20-30% of questions. Renewal: 1 hour, 25 questions, US$100, one generative AI
+  case study. **Current state taught:** the Well-Architected Framework (six pillars) as a key requirement; Gemini
+  Cloud Assist; Gemini Enterprise Agent Platform (the guide's "Agent Builder"), Agent Platform Pipelines and Model
+  Garden; Gemini Notebook (the guide's "NotebookLM"); Migration Center; Model Armor; Chrome Enterprise Premium;
+  Private Service Connect; chaos engineering; CSEK retiring in favour of CMEK.
+- **Improved:**
+  - **Built on the shared Google Cloud library.** 56 of 100 lessons are reused as written (`gcp-core.*`,
+    `gcp-ace.*`, `gcp-cdl.*`, `gcp-start.*`, `gcp-iam.01`, `gcp-security.*`, `gcp-ops.*`, `gcp-ai.*`, `core-exam.*`,
+    `core-cicd.03` and nine CB11 lessons). CB41 owns `gcp-pca.*`: 36 course-neutral architect lessons the library
+    lacked (Well-Architected Framework, requirements and KPIs, trade-offs and workload disposition, HA, DR, scale,
+    compute choices, GKE architecture, data processing, moving data, hybrid connectivity, global front ends, network
+    security at scale, Migration Center, migration tools, licensing, AI in workflows, ML pipelines, training and
+    serving, separation of duties, encryption choices, remote access, VPC Service Controls, compliance, residency,
+    audit logs, testing, RCA, service catalogues, stakeholders and change, Apigee, developer tools and emulators,
+    calling Google APIs, operational excellence, support, reliability testing), registered in wm-content
+    `gcp-shared.md` (#93). Eight course-only lessons: the exam, reading a case study, one lesson per case study, and
+    two final reviews.
+  - **A case-study section**: each official case study gets an 8-minute lesson mapping its requirements to designs,
+    with worked exam-style questions; the case-study quiz and both practice exams include case-study questions.
+  - **Follows the guide's six sections** in 15 sections, 100 lessons, ₹149 by the size rule.
+  - **Labs in the learner's own project** (10), each with clean-up: lab project, regional MIG, Cloud Run traffic
+    split, bucket retention and lifecycle, load balancer with Cloud Armor, Gemini and Vision calls, CMEK with
+    impersonation, Sensitive Data Protection, Pub/Sub emulator with Terraform, uptime check, alerting and an SLO.
+    Organization-level controls are taught, not required.
+  - **Mock tests:** a new `google-cloud-professional-cloud-architect` pack, two practice exams of 50 questions by
+    section weight (13/9/9/7/6/6) with case-study questions, written in the session, independent accuracy review,
+    linked to the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
+
+### Course build: Google Cloud Associate Cloud Engineer Exam Prep (`google-cloud-associate-cloud-engineer`) · improved before building (v78)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 35 of `docs/curriculum-resume.md` end to end and
+publish it, written in the session (no API key). Tracker: "Course build: Google Cloud Associate Cloud Engineer Exam
+Prep" (CB40-xx). Brief: `docs/briefs/cb40.md`.
+
+- **What was there:** a Coming-soon course with 125 legacy lessons (App Engine-heavy, no videos, none shared), 9
+  quizzes and no labs; 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records
+  (`course_learner_records`, run 51482335113). So the old lessons are replaced on the safe import path (backup, dry
+  run, then `replace` for this course only); everyone enrolled keeps access and the count is checked after. No ACE
+  mock pack existed: a new one is written.
+- **Exam research (24 Dec 2026):** the standard and renewal exam guides and the certification page
+  (cloud.google.com/learn/certification/cloud-engineer), transcribed to wm-content
+  `generator/inputs/exam-guides/google-cloud-associate-cloud-engineer.md`. Four sections: setting up a cloud solution
+  environment ~20%, planning and implementing ~30%, ensuring successful operation ~30%, configuring access and
+  security ~20%. 2 hours, 50-60 multiple-choice and multiple-select questions, US$125, English, Japanese, Spanish and
+  Portuguese, valid 3 years; renewal exam 1 hour, 20 questions, US$75. **Current state taught:** the role is now
+  "supported by AI tooling" (Gemini Cloud Assist, Gemini CLI, Antigravity, Application Design Center); Agent Runtime
+  on Gemini Enterprise Agent Platform (formerly Vertex AI Agent Engine) and Agent Platform Workbench (formerly Vertex
+  AI Workbench); Cloud Run functions (formerly Cloud Functions); Cloud NGFW policies with secure Tags; Hyperdisk;
+  AlloyDB, Managed Service for Apache Kafka, NetApp Volumes, Managed Lustre; Database Center; Cloud Hub and
+  Personalized Service Health; Workforce Identity Federation; Fabric FAST and Config Connector. Deployment Manager is
+  out (end of support 31 March 2026).
+- **Improved:**
+  - **Built on the shared Google Cloud foundation.** CB38 owns `gcp-core.*` (36 lessons, registry wm-content #80),
+    which already teach most associate tasks hands-on; ACE lists 35 of them with its own exam tags. CB40 owns
+    `gcp-ace.*`: 23 course-neutral lessons with ACE depth the foundation leaves out (gcloud in depth, Cloud Identity
+    administration, Workforce Identity Federation, quotas, Cloud Asset Inventory, images, VM Manager, GPUs and TPUs,
+    kubectl and node pools, Pod autoscaling, notebooks, file storage, loading data, database and BigQuery/Dataflow
+    operations, Kafka and Memorystore, Database Center, network operations, diagnostics, IAM troubleshooting,
+    service agents, Fabric FAST). Also reused: `gcp-start.*`, `gcp-iam.01`, `gcp-security.01`, `gcp-ops.04`-`.07`,
+    `gcp-ai.07`/`.10`, six `k8s-core.*`, `core-exam.*`, and five CB11 and two CB2 lessons (metrics scopes, IaC,
+    Cloud Workstations, AI tools for DevOps, traffic splitting, Gemini Cloud Assist investigations, Agent Runtime).
+    Three course-only lessons: the exam overview and two section reviews.
+  - **Follows the guide's four sections** in 17 sections, about 80 lessons, ₹149 by the size rule.
+  - **Built in two steps**, as CKA: a reused lesson is listed once its `meta.json` is on `main`; the `gcp-ace.*`
+    lessons are written first, quizzes and labs once every section is complete.
+  - **Labs in the learner's own project** (free trial credit or a small budget), each with clean-up: about 14, from
+    gcloud configurations to VMs, MIGs, GKE, Cloud Run, storage, Cloud SQL, networking, Terraform, logging,
+    monitoring and IAM. Organization-level steps (org policies, Cloud Identity) are shown, not required: a new
+    free-trial account may get a standalone organization, but not every learner has one or the rights to change it.
+  - **Mock tests:** a new `google-cloud-associate-cloud-engineer` pack, two practice exams of 50 questions by section
+    weight (10/15/15/10), written in the session, independent accuracy review, linked to the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
 ### Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (`microsoft-azure-security-technologies`, was AZ-500) · improved before building (v77)
 
 Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build CB36 end to end, written in this session (no API key),
@@ -2539,6 +2744,11 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Terraform: Zero to Pro (CB45): replace the old lessons (brief rule, v83):** `course_learner_records` (run 51498085420) showed 147 active enrolments (146 manual, 1 free from a ₹0 order), no money taken and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 21 old lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
+| 24 Dec | **Professional Cloud Architect (CB41): replace the old lessons (brief rule, v82):** `course_learner_records` (run 51498221629) showed 93 active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 50 old lessons are replaced on the safe import path (backup first) and everyone enrolled keeps access. |
+| 24 Dec | **Networking for Cloud and DevOps (CB43): nothing to replace (brief rule, v81):** `course_learner_records` (run 51498325269) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. |
+| 24 Dec | **Python for Cloud, DevOps and AI (CB42): replace the old lessons (brief rule, v80):** `course_learner_records` showed 1 manual enrolment, no orders and no progress, quiz attempts, lab progress, notes, bookmarks or ratings (1 community post), so the broken placeholder lessons are replaced on the safe import path with a backup first; the enrolled learner keeps access and the count is checked after the import. If the community post blocks the replace, the parent session is told and the build waits. Written in the session, no API key, English only, ₹129 by size. |
+| 24 Dec | **Associate Cloud Engineer (CB40): replace the old lessons (brief rule, v78):** `course_learner_records` showed 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records, so the 125 old lessons are replaced on the safe import path with a backup first; everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, a new ACE mock pack, ₹149 by size. |
 | 24 Dec | **AZ-500 course retargeted to SC-500, enrolled learners keep access (CB36, v77):** Microsoft retired AZ-500 on 31 Aug 2026; SC-500 (Cloud and AI Security Engineer Associate) replaced it. Same slug `microsoft-azure-security-technologies`, retitled "Cloud and AI Security Engineer (SC-500) Exam Prep". The old 42-lesson course (288 enrolments, no money taken, no progress) is replaced through the safe import under "Same rule for all"; all 288 keep access at no charge. |
 | 24 Dec | **Google Cloud Foundation (CB38): nothing to replace (brief rule, v76):** `course_learner_records` (run 51482293946) showed a Coming-soon shell with no lessons, enrolments, orders or progress, so the import fills it; CB38 owns the shared `gcp-core.*` lessons (registry `gcp-shared.md`) that CB39 and CB40 reuse. |
 | 23 Dec | **Kubernetes: Zero to Pro (CB31): replace the old lessons (brief rule, v73):** `course_learner_records` showed 173 active enrolments (172 manual, 1 free), one ₹0 order and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the old 32 lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
