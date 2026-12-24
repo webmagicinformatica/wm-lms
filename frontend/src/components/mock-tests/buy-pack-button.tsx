@@ -64,8 +64,12 @@ export function BuyPackButton({
         order_id: order.razorpay_order_id,
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           setBusy("Confirming payment…");
-          if (await confirmPayment(() => verifyPackOrderAction(order.order_id, response))) done();
-          else fail(CONFIRMING_LATER_MESSAGE);
+          const confirmed = await confirmPayment(() => verifyPackOrderAction(order.order_id, response));
+          if (confirmed.status === "paid") return done();
+          if (confirmed.status === "refused") return fail(confirmed.error);
+          // Paid but not confirmed yet: keep the button disabled so nobody pays twice.
+          setError(CONFIRMING_LATER_MESSAGE);
+          setBusy("Payment received, confirming…");
         },
         modal: { ondismiss: () => setBusy(null) },
       }).open();

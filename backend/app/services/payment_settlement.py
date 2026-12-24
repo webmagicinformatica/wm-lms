@@ -40,7 +40,12 @@ RECONCILE_INTERVAL_SECONDS = 600
 RECONCILE_LOOKBACK = timedelta(hours=48)
 # A checkout younger than this is left to the browser and the webhook.
 RECONCILE_MIN_AGE = timedelta(minutes=5)
-RECONCILE_BATCH = 50
+# Orders older than this are looked up only every RECONCILE_SLOW_EVERY-th pass
+# (hourly), so a pile of abandoned checkouts doesn't mean hundreds of
+# Razorpay calls every 10 minutes.
+RECONCILE_RECENT = timedelta(hours=2)
+RECONCILE_SLOW_EVERY = 6
+RECONCILE_MAX = 500
 
 
 async def settle_order(
@@ -53,7 +58,14 @@ async def settle_order(
     payload: dict | None = None,
 ) -> bool:
     """Marks `order` PAID and fulfils it, unless someone else already did.
-    Returns True if this call did it. Commits."""
+    Returns True if this call did it.
+
+    The PAID mark is committed together with the grant, not before it: the
+    UPDATE's row lock makes any other settler wait, the enrolment / Premium
+    grant commits both, and the final commit covers fulfilments that don't
+    commit themselves (a mock-test pack). If fulfilment fails, everything
+    rolls back and the order stays unpaid, so the reconcile loop tries again
+    instead of leaving it PAID with nothing granted."""
     from app.services.enrollment import fulfill_order
 
     won = await db.scalar(
@@ -73,9 +85,9 @@ async def settle_order(
         razorpay_payment.razorpay_signature = signature
     if payload is not None:
         razorpay_payment.raw_payload = payload
-    await db.commit()
     await db.refresh(order)
     await fulfill_order(db, order)
+    await db.commit()
     return True
 
 
@@ -85,44 +97,58 @@ def _captured_payment(razorpay_order_id: str, amount_paise: int) -> dict | None:
 
     found = get_client().order.payments(razorpay_order_id)
     for p in (found or {}).get("items") or []:
-        if p.get("status") == "captured" and int(p.get("amount") or 0) == amount_paise:
+        if (
+            p.get("status") == "captured"
+            and int(p.get("amount") or 0) == amount_paise
+            and not p.get("refund_status")  # a (partly) refunded payment stays "captured"
+        ):
             return p
     return None
 
 
-async def reconcile_recent_orders(db: AsyncSession, now: datetime | None = None) -> int:
+async def reconcile_recent_orders(db: AsyncSession, now: datetime | None = None, *, full: bool = True) -> int:
     """Settles recent unpaid orders that Razorpay says were paid. Returns how
     many it settled. Only single-item orders (course, Premium pass, mock-test
-    pack, classroom); cart checkouts are switched off."""
+    pack, classroom); cart checkouts are switched off. `full=False` skips
+    orders older than RECONCILE_RECENT. One order failing doesn't stop the rest."""
+    from app.services.error_log import record_error
+
     now = now or datetime.now(timezone.utc)
+    oldest = now - (RECONCILE_LOOKBACK if full else RECONCILE_RECENT)
     rows = (
         await db.execute(
-            select(Order, RazorpayPayment)
+            select(Order.id, RazorpayPayment.id, RazorpayPayment.razorpay_order_id, Order.amount)
             .join(RazorpayPayment, RazorpayPayment.order_id == Order.id)
             .where(
                 Order.payment_method == PaymentMethod.RAZORPAY,
                 Order.status.in_((OrderStatus.CREATED, OrderStatus.FAILED)),
-                Order.created_at >= now - RECONCILE_LOOKBACK,
+                Order.created_at >= oldest,
                 Order.created_at <= now - RECONCILE_MIN_AGE,
                 RazorpayPayment.cart_checkout_id.is_(None),
             )
-            .order_by(Order.created_at.desc())
-            .limit(RECONCILE_BATCH)
+            .order_by(Order.created_at)
+            .limit(RECONCILE_MAX)
         )
     ).all()
     settled = 0
-    for order, rp in rows:
-        amount_paise = int((Decimal(order.amount) * 100).to_integral_value())
+    for order_id, rp_id, razorpay_order_id, amount in rows:
+        amount_paise = int((Decimal(amount) * 100).to_integral_value())
         try:
-            payment = await asyncio.to_thread(_captured_payment, rp.razorpay_order_id, amount_paise)
+            payment = await asyncio.to_thread(_captured_payment, razorpay_order_id, amount_paise)
         except Exception:
             logger.warning("payment reconcile: Razorpay lookup failed", exc_info=True)
             continue
         if payment is None:
             continue
-        if await settle_order(db, order, rp, payment_id=payment.get("id"), payload={"reconciled": True}):
-            settled += 1
-            logger.info("payment reconcile: settled an order Razorpay reports as captured")
+        try:
+            order = await db.get(Order, order_id)
+            rp = await db.get(RazorpayPayment, rp_id)
+            if await settle_order(db, order, rp, payment_id=payment.get("id"), payload={"reconciled": True}):
+                settled += 1
+                logger.info("payment reconcile: settled an order Razorpay reports as captured")
+        except Exception as exc:
+            await db.rollback()
+            await record_error(exc, source="payment_reconcile", method="settle")
     return settled
 
 
@@ -133,12 +159,14 @@ async def reconcile_loop() -> None:
     from app.services.error_log import record_error
 
     await asyncio.sleep(60)  # let the app finish starting
+    passes = 0
     while True:
         settings = get_settings()
         if settings.razorpay_key_id and settings.razorpay_key_secret:
             try:
                 async with AsyncSessionLocal() as db:
-                    await reconcile_recent_orders(db)
+                    await reconcile_recent_orders(db, full=passes % RECONCILE_SLOW_EVERY == 0)
             except Exception as exc:  # never let the loop die
                 await record_error(exc, source="payment_reconcile", method="loop")
+        passes += 1
         await asyncio.sleep(RECONCILE_INTERVAL_SECONDS)

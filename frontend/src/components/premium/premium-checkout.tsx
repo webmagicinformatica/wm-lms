@@ -12,6 +12,7 @@ import {
   verifyPremiumOrderAction,
 } from "@/app/premium/actions";
 import {
+  AUTOPAY_CONFIRMING_LATER_MESSAGE,
   CONFIRMING_LATER_MESSAGE,
   SITE_UPDATED_MESSAGE,
   confirmPayment,
@@ -98,12 +99,17 @@ export function PremiumCheckout({
           razorpay_signature: string;
         }) => {
           setBusy("Confirming payment…");
-          if (await confirmPayment(() => verifyPremiumAutopayAction(response))) {
+          const confirmed = await confirmPayment(() => verifyPremiumAutopayAction(response));
+          if (confirmed.status === "paid") {
             setBusy("You're Premium! Setting up…");
             router.push(active ? "/student/profile?tab=security#premium" : "/student/onboarding");
-          } else {
-            setError(CONFIRMING_LATER_MESSAGE);
+          } else if (confirmed.status === "refused") {
+            setError(confirmed.error);
             setBusy(null);
+          } else {
+            // Paid but not confirmed yet: keep the button disabled so nobody pays twice.
+            setError(AUTOPAY_CONFIRMING_LATER_MESSAGE);
+            setBusy("Payment received, confirming…");
           }
         },
         modal: { ondismiss: () => setBusy(null) },
@@ -134,12 +140,16 @@ export function PremiumCheckout({
         order_id: order.razorpay_order_id,
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           setBusy("Confirming payment…");
-          if (await confirmPayment(() => verifyPremiumOrderAction(order.order_id, response))) {
+          const confirmed = await confirmPayment(() => verifyPremiumOrderAction(order.order_id, response));
+          if (confirmed.status === "paid") {
             setBusy("You're Premium! Setting up…");
             router.push("/student/onboarding");
+          } else if (confirmed.status === "refused") {
+            setError(confirmed.error);
+            setBusy(null);
           } else {
             setError(CONFIRMING_LATER_MESSAGE);
-            setBusy(null);
+            setBusy("Payment received, confirming…");
           }
         },
         modal: { ondismiss: () => setBusy(null) },

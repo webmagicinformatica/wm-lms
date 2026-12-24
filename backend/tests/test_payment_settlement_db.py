@@ -210,3 +210,70 @@ def test_webhook_then_verify_fulfils_once(env, monkeypatch):
                 await _cleanup(db, uid)
 
     run(scenario)
+
+
+def test_failed_fulfilment_rolls_back_and_batch_goes_on(env, monkeypatch):
+    fulfilled, captured = env
+
+    async def scenario():
+        from app.database import AsyncSessionLocal
+        from app.models.order import OrderStatus
+        from app.services import enrollment, error_log
+        from app.services.payment_settlement import reconcile_recent_orders
+
+        async with AsyncSessionLocal() as db:
+            user = await _user(db)
+            uid = user.id
+            try:
+                bad, rp_bad = await _order(db, user, age=timedelta(minutes=30))
+                good, rp_good = await _order(db, user, age=timedelta(minutes=20))
+                captured[rp_bad.razorpay_order_id] = {"id": "pay_bad", "amount": 14900}
+                captured[rp_good.razorpay_order_id] = {"id": "pay_good", "amount": 14900}
+                bad_id, good_id = bad.id, good.id
+
+                async def flaky_fulfill(s, order):
+                    if order.id == bad_id:
+                        raise RuntimeError("enrolment broke")
+                    fulfilled.append(order.id)
+
+                errors = []
+
+                async def fake_record_error(exc, **kw):
+                    errors.append(str(exc))
+
+                monkeypatch.setattr(enrollment, "fulfill_order", flaky_fulfill)
+                monkeypatch.setattr(error_log, "record_error", fake_record_error)
+
+                assert await reconcile_recent_orders(db) == 1
+                assert fulfilled == [good_id]
+                assert errors == ["enrolment broke"]
+                await db.refresh(bad)
+                await db.refresh(good)
+                # Not left PAID with nothing granted: the next pass tries again.
+                assert bad.status == OrderStatus.CREATED
+                assert good.status == OrderStatus.PAID
+            finally:
+                await _cleanup(db, uid)
+
+    run(scenario)
+
+
+def test_captured_payment_skips_refunds_and_other_amounts(monkeypatch):
+    from app.services import payment_settlement, razorpay_client
+
+    items = [
+        {"id": "p1", "status": "failed", "amount": 14900},
+        {"id": "p2", "status": "captured", "amount": 14900, "refund_status": "partial"},
+        {"id": "p3", "status": "captured", "amount": 100},
+    ]
+
+    class Client:
+        class order:
+            @staticmethod
+            def payments(_id):
+                return {"items": items}
+
+    monkeypatch.setattr(razorpay_client, "get_client", lambda: Client)
+    assert payment_settlement._captured_payment("order_x", 14900) is None
+    items.append({"id": "p4", "status": "captured", "amount": 14900, "refund_status": None})
+    assert payment_settlement._captured_payment("order_x", 14900)["id"] == "p4"

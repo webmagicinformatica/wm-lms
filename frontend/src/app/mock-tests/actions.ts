@@ -7,15 +7,16 @@ import { paymentSlowMessage } from "@/lib/payment-errors";
 import type { CourseOrder } from "@/app/courses/[slug]/order-actions";
 import type { MockAttempt, MockReadinessAttempt, MockStudyPlan } from "@/lib/mock-tests";
 
-type Result<T> = { ok: true; data: T } | { ok: false; error: string };
+/** `final`: the server refused the request (a 4xx other than 401); asking again won't change the answer (PAY-01). */
+type Result<T> = { ok: true; data: T } | { ok: false; error: string; final?: boolean };
 
-function fail(err: unknown, fallback: string): { ok: false; error: string } {
+function fail(err: unknown, fallback: string): { ok: false; error: string; final?: boolean } {
   if (err instanceof ApiError) {
     const detail = (err.body as { detail?: unknown } | null)?.detail;
     if (err.status === 401) return { ok: false, error: "Please log in again." };
     const slow = paymentSlowMessage(err.status, err.body);
     if (slow) return { ok: false, error: slow };
-    if (err.status < 500 && typeof detail === "string") return { ok: false, error: detail };
+    if (err.status < 500) return { ok: false, error: typeof detail === "string" ? detail : fallback, final: true };
   }
   return { ok: false, error: fallback };
 }

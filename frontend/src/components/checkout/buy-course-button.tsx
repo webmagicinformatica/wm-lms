@@ -52,12 +52,13 @@ export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-type Phase = "idle" | "working" | "payment" | "done";
+type Phase = "idle" | "working" | "payment" | "confirming" | "done";
 
 const LABEL: Record<Phase, string> = {
   idle: "",
   working: "Enrolling…",
   payment: "Complete payment in the window…",
+  confirming: "Payment received, confirming…",
   done: "Enrolled! Opening your courses…",
 };
 
@@ -128,8 +129,12 @@ export function BuyCourseButton({
           setPhase("working");
           // Retried through a restart; if it never gets through, the backend
           // settles the captured payment on its own (PAY-01).
-          if (await confirmPayment(() => verifyCourseOrderAction(order.order_id, response))) finishEnrolled();
-          else fail(CONFIRMING_LATER_MESSAGE);
+          const confirmed = await confirmPayment(() => verifyCourseOrderAction(order.order_id, response));
+          if (confirmed.status === "paid") return finishEnrolled();
+          if (confirmed.status === "refused") return fail(confirmed.error);
+          // Paid but not confirmed yet: keep the button disabled so nobody pays twice.
+          setError(CONFIRMING_LATER_MESSAGE);
+          setPhase("confirming");
         },
         modal: { ondismiss: () => setPhase("idle") },
       });
