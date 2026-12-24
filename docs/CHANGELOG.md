@@ -23,6 +23,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   first; there was no progress to clear.
 - **New cover** in the site's house style.
 - Testing report: `docs/testing/cb45-terraform.md`.
+
 ## 24 Dec 2026 (Networking for Cloud and DevOps, CB43, wm-content #92, #100, wm-lms #412)
 
 - **Course built and published: Networking for Cloud and DevOps**, ₹129.
