@@ -325,8 +325,8 @@ page.
   - **Job roles** (up to 6): a title (80 characters), one line on the work (200) and the typical experience (40,
     e.g. "0–2 years"). They show as cards on the public page.
   - **Job title keywords** (up to 12, comma-separated, saved in lower case): an open job on our job board matches
-    when its title contains one of them. Jobs also match when their tags share **at least two** skills with the
-    courses on the page (course tools and tags, coming-soon courses included). Keep keywords specific:
+    when its title contains one of them as whole words. Only a page with **no** keywords matches by skills instead
+    (tags sharing at least two skills with the page's courses). Keep keywords specific:
     "engineer" alone matches almost every job.
   - The page shows how many open jobs match, up to three of them (title, company, city; no apply links) and the
     companies hiring, with a **See matching jobs** button. Jobs show only while Premium is on; the roles always

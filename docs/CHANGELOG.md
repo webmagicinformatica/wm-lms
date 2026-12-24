@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Jobs section: only jobs with a matching title, PATH-11)
+
+- "Jobs this path prepares you for" now counts only open jobs whose **title** matches the page's roles (whole
+  words). Matching by two shared skills was too loose on large paths: the Forward Deployed Engineer page listed
+  security-architect and SRE jobs. A page with no role keywords still matches by skills.
+
 ## 24 Dec 2026 (Every learning path and certification page complete, PATH-04/05/07/10)
 
 - **All 15 learning paths** now hold every course their role or topic needs, in order and grouped into stages

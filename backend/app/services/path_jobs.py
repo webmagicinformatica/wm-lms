@@ -1,8 +1,10 @@
 """Jobs a learning path or certification prepares you for (PATH-08, PATH-09).
 
 A published job on our board matches a page when its title contains one of
-the page's job_keywords as whole words, or when its tags share at least MIN_SKILL_OVERLAP
-skills with the courses on the page. Title matches rank first, then by skill
+the page's job_keywords as whole words. Only a page with no keywords falls back to
+skills: the job's tags share at least MIN_SKILL_OVERLAP skills with the page's courses.
+(Skills alone are too loose on big paths: a 12-course track shares two skills with
+almost any infrastructure job, so a Forward Deployed Engineer page listed SRE jobs.) Title matches rank first, then by skill
 overlap, then newest (the jobs arrive newest first; the sort is stable).
 """
 
@@ -35,7 +37,7 @@ def match_path_jobs(
         title = (job.title or "").lower()
         title_match = any(p.search(title) for p in patterns)
         overlap = len(skill_keys & {norm(t.name) for t in job.tags})
-        if title_match or overlap >= MIN_SKILL_OVERLAP:
+        if title_match if patterns else overlap >= MIN_SKILL_OVERLAP:
             matches.append(PathJobMatch(job=job, title_match=title_match, overlap=overlap))
     matches.sort(key=lambda m: (not m.title_match, -m.overlap))
     return matches
