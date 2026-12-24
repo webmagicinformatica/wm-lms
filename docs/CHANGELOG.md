@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 (Google Cloud Associate Cloud Engineer Exam Prep, CB40, wm-content #87, wm-lms #391, PRNUM)
+## 24 Dec 2026 (Google Cloud Associate Cloud Engineer Exam Prep, CB40, wm-content #87, wm-lms #391, #408)
 
 - **Course rebuilt and published:** **Google Cloud Associate Cloud Engineer Exam Prep**, ₹149.
   - 17 sections, 88 video lessons (about 19 hr), 14 labs and 17 quizzes (170 questions).

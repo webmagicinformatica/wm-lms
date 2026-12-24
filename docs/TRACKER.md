@@ -416,7 +416,7 @@ this repo gets docs, the tracker and the mock-test pack.
 | CB40-08 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (27 reused videos published after the 22 Dec cutoff; stills sheets and narration search in `testing/cb40-gcp-ace.md`) | Quality | Claude |
 | CB40-09 | done | Mock pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` (#391; `import_mock_tests` run 51497867613: 2 × 50 questions, certification details filled) | Content | Claude |
 | CB40-10 | done | Course cover in the house style (`render.js`) and `set_course_images` (#391; `set_course_images --replace` run 51498122316) | Content | Claude |
-| CB40-11 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb40-gcp-ace.md`; CHANGELOG (`docs/testing/cb40-gcp-ace.md`; this PR) | Quality | Claude |
+| CB40-11 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb40-gcp-ace.md`; CHANGELOG (`docs/testing/cb40-gcp-ace.md`; #408) | Quality | Claude |
 | CB40-12 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video (₹149, published 24 Dec, run 51508933375) | Publishing | Claude |
 ## Course build: Google Cloud Foundation (owner, 24 Dec)
 
