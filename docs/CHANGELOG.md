@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (More labs: Google Cloud Professional Agentic Architect, LAB-10, wm-content #101)
+
+- **13 new guided labs** in Google Cloud Professional Agentic Architect Exam Prep (17 → 30). Each exam objective now has hands-on practice: CX Agent Studio flows, Workflow Builder, multimodal data, a sandboxed coding agent, model choice, Agents CLI, a custom MCP server with Agent Registry, RAG Engine reranking, Agent Runtime with Memory Bank, continuous evaluation, troubleshooting, OAuth tool calls with a Principal Access Boundary, and Sensitive Data Protection.
+- Each lab lists its cost and ends with a clean-up. No lab videos yet: they are on the owner's recording list (`docs/labs-to-record.md`).
+- Plan for the rest: 251 more labs in 35 courses (`docs/labs-plan.md`).
+
 ## 24 Dec 2026 (course quality audit, docs only)
 
 - **Read-only audit of every course** (`testing/course-audit-2026-12-24.md`): 7 critical, 13 major and 15 minor issues. Nothing on the site was changed. Follow-ups are tracker rows AUD-02..09; owner decisions are Y-50.
