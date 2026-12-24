@@ -1,0 +1,2454 @@
+{
+  "certification_slug": "google-cloud-digital-leader",
+  "exam_code": "Cloud Digital Leader",
+  "duration_minutes": 90,
+  "certification": {
+    "title": "Google Cloud Digital Leader",
+    "description": "Shows business-level knowledge of cloud computing and of how Google Cloud products and services help organisations reach their goals: digital transformation, data, AI, modern infrastructure and applications, trust and security, and scaling with operations. For anyone in any job role, technical or not.",
+    "official_url": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+    "exam_duration": "90 minutes",
+    "exam_questions": "50 to 60 multiple-choice questions",
+    "exam_fee": "USD 99 (plus tax where applicable)",
+    "exam_delivery": "Online-proctored or onsite-proctored (test centre)"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "google-cloud-digital-leader"
+  ],
+  "domains": [
+    {
+      "name": "Digital transformation with Google Cloud",
+      "weight": 18
+    },
+    {
+      "name": "Exploring data transformation with Google Cloud",
+      "weight": 18
+    },
+    {
+      "name": "Innovating with Google Cloud artificial intelligence",
+      "weight": 18
+    },
+    {
+      "name": "Modernize infrastructure and applications with Google Cloud",
+      "weight": 18
+    },
+    {
+      "name": "Trust and security with Google Cloud",
+      "weight": 18
+    },
+    {
+      "name": "Scaling with Google Cloud operations",
+      "weight": 10
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A regional bank wants to stop buying servers every three years and pay only for the computing it actually uses, while getting new capacity in minutes. Which description of cloud computing matches what the bank is looking for?",
+          "options": [
+            "A private data centre that the bank builds and staffs itself in a second city",
+            "Computing resources delivered on demand over the internet, paid for as they are used",
+            "Desktop software licences that staff install on their own laptops",
+            "Servers bought outright and placed in a partner's colocation facility"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Cloud computing** delivers servers, storage, databases, networking, software and AI **on demand over the internet**, paid for as you use them.\n\n- Colocation still means buying and owning the servers.\n- A second private data centre keeps the capital spending and long lead times.\n- Desktop licences are not on-demand infrastructure.",
+          "references": [
+            {
+              "title": "What is cloud computing?",
+              "url": "https://cloud.google.com/learn/what-is-cloud-computing"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A logistics company moves its paper delivery notes into scanned PDFs but keeps the same manual, three-day approval process. A consultant says this is not digital transformation. Why?",
+          "options": [
+            "The company did not replace its entire IT department first",
+            "Digital transformation only applies to companies that build AI models",
+            "Scanned PDFs cannot be stored in the cloud",
+            "The way the business works and serves customers has not changed"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Digital transformation** uses technology to change how an organisation works and creates value. Copying the same slow process into a new format is digitisation, not transformation.\n\n- PDFs can be stored anywhere, including the cloud.\n- Transformation is broader than AI.\n- Replacing staff is neither required nor the point.",
+          "references": [
+            {
+              "title": "What is digital transformation?",
+              "url": "https://cloud.google.com/learn/what-is-digital-transformation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A software team builds on Kubernetes, which anyone can download, change and share. Its data team exchanges data in formats that many different products can read because the specification is public. Which pair of terms describes these two ideas?",
+          "options": [
+            "Proprietary software, then open source",
+            "Open standard, then open source",
+            "Open source, then open standard",
+            "Open standard, then proprietary format"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Open source** software publishes its code for anyone to use, change and share (Kubernetes). An **open standard** is a publicly available specification that many products implement (an open data format).\n\nBoth reduce lock-in, but they are different ideas.",
+          "references": [
+            {
+              "title": "Open source at Google",
+              "url": "https://opensource.google/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "An online ticket seller sees traffic jump twentyfold for an hour when a popular concert goes on sale, then fall back. Which cloud benefit matters most for this pattern?",
+          "options": [
+            "Elastic scalability: capacity grows and shrinks with demand",
+            "Data residency: data stays inside one chosen country",
+            "Open standards: the code can move to other platforms",
+            "Committed spending: capacity is reserved for three years"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Cloud capacity can **scale out for the peak and back in afterwards**, so the seller handles the spike without paying for idle servers the rest of the time.\n\nThe other benefits are real but don't address a short traffic spike.",
+          "references": [
+            {
+              "title": "What is cloud computing?",
+              "url": "https://cloud.google.com/learn/what-is-cloud-computing"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A retailer stores order rows in tables, product feeds as JSON files whose records have different fields, and customer call recordings. How are these three classified, in order?",
+          "options": [
+            "Structured, unstructured and semi-structured",
+            "Semi-structured, unstructured and structured",
+            "Structured, semi-structured and unstructured",
+            "Unstructured, structured and semi-structured"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Tables with fixed columns are **structured**; JSON with keys but no fixed schema is **semi-structured**; audio, images and free text are **unstructured**.",
+          "references": [
+            {
+              "title": "Structured vs unstructured data",
+              "url": "https://cloud.google.com/discover/what-is-unstructured-data"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A manufacturer has budget approval and a strong technology plan for moving to the cloud, but progress stalls because teams resist new ways of working and few staff have cloud skills. What kind of hurdle is this?",
+          "options": [
+            "A regulatory hurdle that blocks cloud adoption",
+            "A technology hurdle that a faster network would solve",
+            "A financial hurdle caused by capital spending rules",
+            "A people and culture hurdle around skills and change"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Skills gaps and resistance to change are **people and culture** hurdles. They often slow transformation more than technology does, and they are addressed with training, leadership support and clear goals.\n\nThe scenario says budget and technology are already in place.",
+          "references": [
+            {
+              "title": "What is digital transformation?",
+              "url": "https://cloud.google.com/learn/what-is-digital-transformation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company's marketing, sales and finance data sit in separate systems that can't share data, and each team works from its own copy. Why do openness and interoperability matter here?",
+          "options": [
+            "Open formats and interoperable platforms let data flow between tools, breaking down silos",
+            "Open formats are needed only when data is printed in reports",
+            "Open platforms delete duplicate copies of data automatically every night",
+            "Interoperability means every team must use the same single application"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Openness and interoperability** let different tools and platforms read and share the same data, which **eliminates silos** and avoids being locked in to one vendor's format.",
+          "references": [
+            {
+              "title": "What is data governance?",
+              "url": "https://cloud.google.com/learn/what-is-data-governance"
+            },
+            {
+              "title": "Introduction to BigQuery Omni",
+              "url": "https://cloud.google.com/bigquery/docs/omni-introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A media company plans to train and serve large AI models and wants infrastructure designed for that work, from accelerators to software and flexible ways to pay. Which Google Cloud differentiator is most relevant?",
+          "options": [
+            "Data Studio, the free self-service reporting and dashboard tool",
+            "AI Hypercomputer, Google Cloud's integrated AI infrastructure",
+            "Firestore, the document database with offline mobile sync",
+            "Google Workspace, Google's suite of shared documents and email"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**AI Hypercomputer** combines performance-optimised hardware (TPUs and GPUs), open software and flexible consumption options for training and serving AI. Google's AI leadership and AI Hypercomputer are among Google Cloud's top differentiators.\n\nThe other products are useful but unrelated to large-scale AI infrastructure.",
+          "references": [
+            {
+              "title": "AI Hypercomputer",
+              "url": "https://cloud.google.com/ai-hypercomputer/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A media company needs to store millions of video files and images durably at low cost, and serve them to apps over the internet. Which Google Cloud product fits?",
+          "options": [
+            "Cloud SQL for MySQL",
+            "Spanner databases",
+            "Cloud Storage",
+            "Bigtable instances"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Cloud Storage** is object storage for unstructured files of any size, with storage classes to balance cost and access. Databases are for structured records, not media files.",
+          "references": [
+            {
+              "title": "Cloud Storage storage classes",
+              "url": "https://cloud.google.com/storage/docs/storage-classes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company runs a busy PostgreSQL application and also wants fast analytics on the live transactional data, with AI features, while staying PostgreSQL-compatible. Which database fits best?",
+          "options": [
+            "Cloud Storage",
+            "AlloyDB",
+            "Bigtable",
+            "Firestore"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**AlloyDB** is a fully managed, PostgreSQL-compatible database built for demanding workloads, with fast analytics on live data and AI features. Bigtable and Firestore are NoSQL; Cloud Storage holds objects.",
+          "references": [
+            {
+              "title": "AlloyDB overview",
+              "url": "https://cloud.google.com/alloydb/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A hospital chain wants to keep patient records in its own data centre for regulatory reasons, while running analytics on anonymised data in Google Cloud. Which architecture fits?",
+          "options": [
+            "Hybrid cloud",
+            "Public cloud only",
+            "A single on-premises data centre",
+            "Software as a service only"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Hybrid cloud** combines on-premises systems with public cloud, so sensitive data can stay where regulation requires while other workloads use the cloud.\n\nPublic cloud only would move the records, which the hospital can't do.",
+          "references": [
+            {
+              "title": "What is hybrid cloud?",
+              "url": "https://cloud.google.com/learn/what-is-hybrid-cloud"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "Users far from a company's chosen region complain that each click takes a long time to respond, even though large files download quickly once they start. Which network measure is the main problem?",
+          "options": [
+            "Bandwidth",
+            "DNS record type",
+            "IP address range",
+            "Latency"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Latency** is the delay for data to travel, driven mainly by distance. **Bandwidth** is how much data can travel at once. Fast downloads but slow responses point to high latency.\n\nServing users from a nearer region or edge locations reduces it.",
+          "references": [
+            {
+              "title": "Geography and regions",
+              "url": "https://cloud.google.com/docs/geography-and-regions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "An online store wants its application to keep running if one data centre area fails, without the cost of a second region. What should it do?",
+          "options": [
+            "Run the application in several zones of one region",
+            "Move the whole application to edge locations",
+            "Run on one larger virtual machine in a single zone",
+            "Rely on daily backups stored in the same zone"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Zones are separate failure domains inside a region. Running across **several zones** keeps the app available if one zone fails.\n\nA single zone, however large the machine, is one point of failure; backups help recovery but don't keep the app running.",
+          "references": [
+            {
+              "title": "Geography and regions",
+              "url": "https://cloud.google.com/docs/geography-and-regions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A small charity wants email, calendars and documents for its staff without running any servers or installing updates. Which cloud service model fits?",
+          "options": [
+            "Infrastructure as a service",
+            "Platform as a service",
+            "Software as a service",
+            "On-premises hosting"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**SaaS** delivers complete applications that the provider runs and updates. With IaaS or PaaS, the charity would still run its own software.\n\nIn every model, the charity stays responsible for its data and who can access it.",
+          "references": [
+            {
+              "title": "PaaS vs IaaS vs SaaS vs CaaS",
+              "url": "https://cloud.google.com/learn/paas-vs-iaas-vs-saas"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company needs to record each customer order the moment it is placed, analyse five years of order history, and keep raw clickstream files cheaply for future use. Which combination fits these three needs, in order?",
+          "options": [
+            "A data lake, a database and a data warehouse",
+            "A data warehouse for all three needs",
+            "A database for all three needs",
+            "A database, a data warehouse and a data lake"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "An operational **database** handles day-to-day transactions, a **data warehouse** is built for analysis, and a **data lake** stores raw data of any type cheaply.\n\nUsing one store for all three would make at least one need slow or expensive.",
+          "references": [
+            {
+              "title": "What is a data warehouse?",
+              "url": "https://cloud.google.com/learn/what-is-a-data-warehouse"
+            },
+            {
+              "title": "What is a data lake?",
+              "url": "https://cloud.google.com/learn/what-is-a-data-lake"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A retailer's loyalty programme collects purchase data directly from its own customers. A partner airline shares its own customer data with the retailer under an agreement. What type of data is the airline's data to the retailer?",
+          "options": [
+            "First-party data",
+            "Second-party data",
+            "Unstructured data",
+            "Third-party data"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Second-party data** is another organisation's first-party data, shared directly with you. The retailer's own loyalty data is first-party; data bought from aggregators is third-party.",
+          "references": [
+            {
+              "title": "What is data governance?",
+              "url": "https://cloud.google.com/learn/what-is-data-governance"
+            },
+            {
+              "title": "Structured vs unstructured data",
+              "url": "https://cloud.google.com/discover/what-is-unstructured-data"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company finds the same customer listed four times with slightly different spellings, so its AI model counts them as four people. Which data quality dimension is the main problem?",
+          "options": [
+            "Completeness",
+            "Timeliness",
+            "Validity",
+            "Uniqueness"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Uniqueness** means each real-world entity appears once. Duplicates break it and distort models and reports.\n\nCompleteness is about missing values; timeliness about data being current; validity about values following rules and formats.",
+          "references": [
+            {
+              "title": "Dataplex data quality overview",
+              "url": "https://cloud.google.com/dataplex/docs/data-quality-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A global payments company needs a relational database with strong consistency for transactions across several continents and very high availability. Which Google Cloud database fits?",
+          "options": [
+            "Cloud SQL",
+            "Bigtable",
+            "Spanner",
+            "Firestore"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Spanner** combines relational structure and SQL with **global scale** and **strong consistency**.\n\n- Cloud SQL suits regional, standard workloads.\n- Bigtable and Firestore are NoSQL databases.",
+          "references": [
+            {
+              "title": "Spanner overview",
+              "url": "https://cloud.google.com/spanner/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company must keep compliance records for ten years and expects to read them less than once a year. It wants the lowest storage cost. Which Cloud Storage class fits?",
+          "options": [
+            "Nearline",
+            "Archive",
+            "Coldline",
+            "Standard"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Archive** is the lowest-cost class for data read less than once a year. Colder classes cost less to store but more to read, and all classes keep the same durability and fast access.\n\nColdline suits data read about once a quarter.",
+          "references": [
+            {
+              "title": "Cloud Storage storage classes",
+              "url": "https://cloud.google.com/storage/docs/storage-classes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "Several departments report different values for \"active customers\" because each calculates it in its own spreadsheet. Which Google Cloud capability addresses the root cause?",
+          "options": [
+            "Looker's semantic model, which defines each metric once for everyone",
+            "Cloud Storage Autoclass, which moves files between classes",
+            "Database Migration Service, which keeps databases in sync",
+            "Pub/Sub, which delivers events to many subscribers"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Looker** uses a semantic model (LookML) to define metrics such as \"active customer\" once, so every dashboard and report uses the same rules.\n\nThe other services solve storage, messaging and migration problems, not inconsistent definitions.",
+          "references": [
+            {
+              "title": "Looker documentation",
+              "url": "https://cloud.google.com/looker/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A retailer asks two questions: \"Why did sales fall in the north last quarter?\" and \"Which customers are likely to cancel next month?\" Which approaches fit, in order?",
+          "options": [
+            "Machine learning first, then business intelligence and analytics",
+            "Business intelligence and analytics, then machine learning",
+            "Machine learning for both, since both questions use sales data",
+            "Generative AI for both, since it can describe and predict"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Analytics and **business intelligence** describe what happened and why. **Machine learning** predicts what will happen, such as which customers may cancel.",
+          "references": [
+            {
+              "title": "AI vs machine learning",
+              "url": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "An email provider maintains thousands of hand-written spam rules that attackers keep getting around. What is the main business benefit of using machine learning instead?",
+          "options": [
+            "Machine learning guarantees that no spam ever gets through",
+            "A model never needs any data after it is first built",
+            "A model learns patterns from labelled examples and adapts when retrained",
+            "Machine learning is always cheaper than any single rule"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "ML **replaces or simplifies complex, changing rule-based systems**: a model learns from labelled examples and adapts as it is retrained on new ones.\n\nModels are not perfect and need ongoing data; for simple, stable logic a rule can be cheaper.",
+          "references": [
+            {
+              "title": "AI vs machine learning",
+              "url": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A company wants employees to search across email, documents and business apps and use ready-made AI agents, connected to company data with the right permissions, without building anything. Which offering fits?",
+          "options": [
+            "Gemini Enterprise",
+            "Cloud Vision API",
+            "Custom training on Agent Platform",
+            "BigQuery ML"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Gemini Enterprise** provides pre-built AI agents and applications for employees, connected to company data with permissions respected. It delivers value without development.",
+          "references": [
+            {
+              "title": "Gemini Enterprise",
+              "url": "https://cloud.google.com/gemini-enterprise"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A lender's AI model decides loan applications. Regulators and customers want to know why each application was refused. What does the lender need most?",
+          "options": [
+            "A different storage class for model files",
+            "Faster predictions from more powerful hardware",
+            "A larger training dataset",
+            "Explainable AI that shows which inputs mattered"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Explainable AI** shows why a model produced an output, which supports trust, regulation and the right to challenge high-impact decisions such as lending.\n\nMore data or faster hardware does not explain decisions.",
+          "references": [
+            {
+              "title": "Explainable AI overview",
+              "url": "https://cloud.google.com/vertex-ai/docs/explainable-ai/overview"
+            },
+            {
+              "title": "Google AI Principles",
+              "url": "https://ai.google/principles/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A company needs to transcribe thousands of contact-centre calls a day. It has no machine learning engineers. What is the best starting point?",
+          "options": [
+            "Use the pre-trained Speech-to-Text API",
+            "Build a time-series model in BigQuery ML",
+            "Train a custom speech model with custom training",
+            "Tune an image model on call recordings"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Transcription is a **common task** that a pre-trained API handles well: it's fast to adopt and needs little expertise. Buy what is common; build where it differentiates you.",
+          "references": [
+            {
+              "title": "Speech-to-Text",
+              "url": "https://cloud.google.com/speech-to-text/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "Which set lists strategic considerations an organisation should weigh when choosing a Google Cloud AI solution?",
+          "options": [
+            "Only the list price per request of the chosen model",
+            "Model size, number of regions, storage class and network tier",
+            "Speed, effort, differentiation, expertise, and choice and flexibility",
+            "Vendor popularity, conference talks and analyst rankings"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Google Cloud's guidance names **implementation speed, development effort, potential for business differentiation, technical expertise needed, and choice and flexibility**.\n\nPrice matters, but it is only one part of effort and flexibility.",
+          "references": [
+            {
+              "title": "Cloud Digital Leader certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-digital-leader"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A finance team has two years of invoices labelled \"paid on time\" or \"paid late\" but no machine learning engineers. It wants a custom model to predict late payment. What fits best?",
+          "options": [
+            "Cloud CDN",
+            "AutoML on Agent Platform",
+            "The Cloud Translation API",
+            "Custom training with hand-written model code"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**AutoML on Agent Platform** trains and tunes custom models on your labelled data with little or no code. Custom training gives full control but needs data scientists.",
+          "references": [
+            {
+              "title": "AutoML beginner's guide",
+              "url": "https://cloud.google.com/vertex-ai/docs/beginner/beginners-guide"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "An online marketplace wants to check seller-uploaded product photos for unsafe content and read any text in them. Which pre-trained API fits?",
+          "options": [
+            "Speech-to-Text API",
+            "Natural Language API",
+            "Cloud Translation API",
+            "Cloud Vision API"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Cloud Vision API** detects labels, objects and text in images and flags unsafe content for moderation. The Natural Language API works on text, not images.",
+          "references": [
+            {
+              "title": "Cloud Vision API",
+              "url": "https://cloud.google.com/vision/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A team of analysts who know SQL want to forecast weekly demand using sales data already in BigQuery, without exporting data or learning a new language. What fits best?",
+          "options": [
+            "Cloud Vision API",
+            "BigQuery ML",
+            "Managed Service for Apache Spark",
+            "Custom training on Agent Platform"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**BigQuery ML** creates, trains and runs models, including time-series forecasting, with **standard SQL inside BigQuery**, so there's no data movement and no new language.",
+          "references": [
+            {
+              "title": "Introduction to BigQuery ML",
+              "url": "https://cloud.google.com/bigquery/docs/bqml-introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "Which statement best describes TPUs compared with GPUs on Google Cloud?",
+          "options": [
+            "TPUs are storage devices for datasets; GPUs are network cards",
+            "GPUs only draw graphics; TPUs are the only chips that run AI",
+            "TPUs are Google's AI accelerators; NVIDIA GPUs are general-purpose ones",
+            "TPUs and GPUs are two brand names for exactly the same chip"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**TPUs** (Tensor Processing Units) are Google's own AI accelerators, used to train and serve Gemini. **GPUs** from NVIDIA suit workloads built for GPUs. Both are part of AI Hypercomputer.",
+          "references": [
+            {
+              "title": "Introduction to Cloud TPU",
+              "url": "https://cloud.google.com/tpu/docs/intro-to-tpu"
+            },
+            {
+              "title": "AI Hypercomputer",
+              "url": "https://cloud.google.com/ai-hypercomputer/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company plans to move an internal wiki to Google Cloud exactly as it is, on virtual machines, with no code changes. Which migration approach is this?",
+          "options": [
+            "Rehost (lift and shift)",
+            "Refactor (rewrite for cloud)",
+            "Retire (switch it off)",
+            "Reimagine (rethink it)"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Rehost**, or lift and shift, moves a workload as it is, usually to virtual machines such as Compute Engine. Refactor changes the code; reimagine rethinks the process; retire switches the workload off.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: get started",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "An old HR system will be replaced by a SaaS product in two months, and nobody else uses it. What is the most sensible migration decision for it?",
+          "options": [
+            "Rehost it on Compute Engine",
+            "Refactor it into microservices",
+            "Replatform it onto GKE",
+            "Retire it"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A workload that is about to be replaced and has no other users should be **retired**. Moving it would cost time and money for no benefit.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: get started",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company moves its MySQL database to Cloud SQL with small changes so that Google handles backups and patching, but leaves the application code as it is. Which migration approach is this?",
+          "options": [
+            "Refactor (rewrite the app)",
+            "Replatform (move and improve)",
+            "Retain (keep on premises)",
+            "Rehost (lift and shift)"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Replatforming** makes small changes to use a managed service, without rewriting the application. Rehosting would keep the database on a VM the company manages itself.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: get started",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            },
+            {
+              "title": "Cloud SQL overview",
+              "url": "https://cloud.google.com/sql/docs/introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company needs to run a legacy application that requires a specific operating system and full control over its configuration. Which Google Cloud service fits?",
+          "options": [
+            "Cloud Run functions",
+            "Looker",
+            "Compute Engine",
+            "Firestore"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Compute Engine** provides virtual machines with full control over the operating system and configuration, suiting lift-and-shift and legacy workloads.\n\nCloud Run functions is serverless code, with no OS control.",
+          "references": [
+            {
+              "title": "Compute Engine overview",
+              "url": "https://cloud.google.com/compute/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A research team runs large batch simulations that can be stopped and restarted at any time. It wants to cut compute costs as much as possible. What should it use?",
+          "options": [
+            "Spot VMs",
+            "Cloud CDN",
+            "Committed use discounts for three years",
+            "A single larger standard VM"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Spot VMs** use spare capacity at a lower price, but Google can take them back. That suits fault-tolerant batch work that can restart.\n\nCommitted use discounts suit steady, predictable workloads instead.",
+          "references": [
+            {
+              "title": "Spot VMs",
+              "url": "https://cloud.google.com/compute/docs/instances/spot"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A start-up wants to deploy a containerised web API that scales automatically with requests, scales to zero when idle, and needs no cluster or server management. Which service fits best?",
+          "options": [
+            "Compute Engine",
+            "Bigtable",
+            "Google Kubernetes Engine (GKE) Standard",
+            "Cloud Run"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Cloud Run** is a serverless platform for containers: it scales automatically, including to zero, and you pay for resources used while handling requests.\n\nGKE runs containers too, but you manage clusters and their configuration.",
+          "references": [
+            {
+              "title": "What is Cloud Run",
+              "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A large company runs hundreds of containerised microservices and needs fine control over how they're orchestrated, with a managed Kubernetes control plane. Which service fits?",
+          "options": [
+            "Cloud Storage (object storage)",
+            "Google Kubernetes Engine (GKE)",
+            "Compute Engine (single VMs)",
+            "Cloud Run functions (event code)"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**GKE** is Google's managed Kubernetes service. It orchestrates many containers with control over networking, scaling and deployment, while Google manages the control plane.",
+          "references": [
+            {
+              "title": "GKE overview",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "Which statement describes a business benefit of a microservices architecture?",
+          "options": [
+            "It removes the need for any testing before release",
+            "It requires the whole application to run on one server",
+            "Each service can be changed, deployed and scaled independently",
+            "Every feature must be released together in one large deployment"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "With **microservices**, an application is split into small services that teams can update, deploy and scale independently, which speeds delivery and improves resilience.",
+          "references": [
+            {
+              "title": "What is microservices architecture?",
+              "url": "https://cloud.google.com/learn/what-is-microservices-architecture"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company already runs analytics data in another cloud provider and wants to query it with BigQuery without moving it to Google Cloud. Which product supports this?",
+          "options": [
+            "BigQuery Omni",
+            "Archive storage",
+            "Cloud Run functions",
+            "Cloud CDN"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**BigQuery Omni** lets you analyse data in other clouds with BigQuery, supporting multicloud strategies without moving the data.",
+          "references": [
+            {
+              "title": "Introduction to BigQuery Omni",
+              "url": "https://cloud.google.com/bigquery/docs/omni-introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A bank wants to let fintech partners use its account services through secure, documented APIs, control usage with rate limits and charge for premium access. Which product fits?",
+          "options": [
+            "Cloud VPN",
+            "Pub/Sub",
+            "Managed Service for Apache Spark",
+            "Apigee API Management"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Apigee** is Google Cloud's API management platform: it secures APIs, applies policies such as rate limits, publishes them in a developer portal, provides analytics and supports monetisation.",
+          "references": [
+            {
+              "title": "What is Apigee?",
+              "url": "https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee"
+            },
+            {
+              "title": "What is Apigee?",
+              "url": "https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "An attacker floods a company's website with traffic from thousands of machines so real customers can't reach it. Which threat is this, and which Google Cloud product helps defend against it?",
+          "options": [
+            "Cryptomining, defended by Cloud DNS",
+            "Ransomware, defended by Cloud Storage",
+            "A DDoS attack, defended by Cloud Armor",
+            "Phishing, defended by IAM"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **distributed denial-of-service (DDoS)** attack overwhelms a service with traffic. **Cloud Armor** protects applications behind Google Cloud load balancers against DDoS and web attacks.",
+          "references": [
+            {
+              "title": "Cloud Armor overview",
+              "url": "https://cloud.google.com/armor/docs/cloud-armor-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company moves from its own data centre to Google Cloud. Under the shared responsibility model, which responsibility always stays with the company?",
+          "options": [
+            "Google's global network cabling",
+            "Its data and decisions about who can access it",
+            "The hardware inside Google's servers",
+            "Physical security of Google's data centres"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The provider secures the infrastructure; the **customer always owns its data and access decisions**, in every service model. Google also describes this as shared fate, offering secure defaults and guidance.",
+          "references": [
+            {
+              "title": "Shared responsibility and shared fate",
+              "url": "https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A new employee in finance is given the Editor basic role on the whole project \"to be safe\". Which security principle does this break?",
+          "options": [
+            "Least privilege",
+            "Encryption at rest",
+            "Defence in depth",
+            "Zero downtime"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Least privilege** means giving each person only the access their job needs. Basic roles such as Editor grant broad access across the project; a predefined role for the specific service is better.",
+          "references": [
+            {
+              "title": "IAM roles",
+              "url": "https://cloud.google.com/iam/docs/roles-overview"
+            },
+            {
+              "title": "IAM overview",
+              "url": "https://cloud.google.com/iam/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "Which pair correctly matches the terms authentication and authorisation?",
+          "options": [
+            "Authentication encrypts data; authorisation decrypts it",
+            "Both mean recording what a user did and when",
+            "Authentication decides what you can do; authorisation proves who you are",
+            "Authentication proves who you are; authorisation decides what you can do"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Authentication** verifies identity (for example with multi-factor authentication). **Authorisation** decides what that identity may do (for example IAM roles). **Auditing** records what was done.",
+          "references": [
+            {
+              "title": "IAM overview",
+              "url": "https://cloud.google.com/iam/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company's security policy asks for data to be protected while it is being processed in memory, not only when stored or sent. Which Google Cloud offering addresses this?",
+          "options": [
+            "Confidential Computing",
+            "Default encryption at rest",
+            "Cloud CDN",
+            "Cloud DNS"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Confidential Computing** protects data **in use** by encrypting it in memory while it is processed. Google Cloud encrypts data at rest by default and encrypts data in transit, but in-use protection is the gap Confidential Computing fills.",
+          "references": [
+            {
+              "title": "Confidential Computing",
+              "url": "https://cloud.google.com/confidential-computing/docs"
+            },
+            {
+              "title": "Default encryption at rest",
+              "url": "https://cloud.google.com/docs/security/encryption/default-encryption"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A security lead wants one place to discover misconfigurations, vulnerabilities and threats across the company's Google Cloud resources and prioritise what to fix first. Which product fits?",
+          "options": [
+            "Data Studio",
+            "Security Command Center",
+            "Cloud Run",
+            "Cloud Billing reports"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Security Command Center** discovers, prioritises and helps remediate security risks and misconfigurations across your Google Cloud environment.",
+          "references": [
+            {
+              "title": "Security Command Center overview",
+              "url": "https://cloud.google.com/security-command-center/docs/security-command-center-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A security operations team wants to bring logs and telemetry from many sources into one platform to detect threats faster, investigate with AI assistance and automate responses. Which product fits?",
+          "options": [
+            "Apigee",
+            "Cloud Storage Autoclass",
+            "Database Migration Service",
+            "Google Security Operations"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Google Security Operations** (formerly Chronicle) is a unified security operations platform: it ingests telemetry at scale, detects threats, and supports investigation and response, with Gemini assistance.",
+          "references": [
+            {
+              "title": "Google Security Operations",
+              "url": "https://cloud.google.com/chronicle/docs/secops/secops-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company's AI assistant must be protected against prompt injection and must not return sensitive data in its answers. Which Google Cloud product screens prompts and responses for these risks?",
+          "options": [
+            "Cloud Interconnect",
+            "Cloud Trace",
+            "Model Armor",
+            "Certificate Manager"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Model Armor** screens prompts and responses of AI applications for risks such as prompt injection, jailbreaks and sensitive data leakage.",
+          "references": [
+            {
+              "title": "Model Armor overview",
+              "url": "https://docs.cloud.google.com/model-armor/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company wants staff to reach internal web applications securely from anywhere, with access checked per user and per request instead of trusting the company network. Which approach and product fit?",
+          "options": [
+            "Public access, with Cloud CDN",
+            "Zero trust, with Identity-Aware Proxy",
+            "Perimeter security, with a single firewall",
+            "Shared passwords, with Cloud VPN"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Zero trust** means never trusting a request just because it comes from inside a network. **Identity-Aware Proxy** checks the user's identity and context before granting access to each application.",
+          "references": [
+            {
+              "title": "Identity-Aware Proxy overview",
+              "url": "https://cloud.google.com/iap/docs/concepts-overview"
+            },
+            {
+              "title": "What is zero trust?",
+              "url": "https://cloud.google.com/learn/what-is-zero-trust"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A European customer asks how Google Cloud demonstrates that its controls meet recognised standards. Which answer best reflects how Google Cloud earns trust?",
+          "options": [
+            "Compliance is only possible when systems stay on premises",
+            "A contract clause saying that cloud services never need audits",
+            "Customers must send their own staff to inspect every data centre",
+            "Independent third-party audits and certifications, plus transparency reports"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Google Cloud earns trust through **independent third-party audits and certifications**, **transparency reports**, data residency and digital sovereignty options, and compliance resources customers can download.",
+          "references": [
+            {
+              "title": "Compliance resource center",
+              "url": "https://cloud.google.com/security/compliance"
+            },
+            {
+              "title": "Google Cloud transparency and data protection",
+              "url": "https://cloud.google.com/security/transparency"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "A finance director compares staying on premises with moving to Google Cloud by looking only at server prices. Why is that comparison incomplete?",
+          "options": [
+            "TCO also includes staff, facilities, power and maintenance",
+            "Cloud prices never change, so only on-premises prices need checking",
+            "Total cost of ownership counts only software licences",
+            "Server prices are the only cost that differs between the two"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Total cost of ownership (TCO)** includes everything it takes to run a system: hardware, facilities, power, staff, maintenance and upgrades. Cloud also shifts spending from capital to operational costs.",
+          "references": [
+            {
+              "title": "Total cost of ownership with Google Cloud",
+              "url": "https://cloud.google.com/learn/what-is-finops"
+            },
+            {
+              "title": "What is FinOps?",
+              "url": "https://cloud.google.com/learn/what-is-finops"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "A company wants every project in its legal department to inherit the same access policy automatically. Where in the Google Cloud resource hierarchy should it apply the policy?",
+          "options": [
+            "On each virtual machine in every one of those projects",
+            "On the billing account that pays for the department",
+            "On a folder that contains the legal department's projects",
+            "On one Cloud Storage bucket used by the legal team"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Policies set on a **folder** are inherited by the projects and resources under it. The hierarchy is organisation node, folders, projects, then resources.",
+          "references": [
+            {
+              "title": "Resource hierarchy",
+              "url": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "A finance lead wants an email when a project's spending reaches 50%, 90% and 100% of an agreed monthly amount. What should be set up?",
+          "options": [
+            "A Spot VM",
+            "A committed use discount",
+            "A budget with threshold rules",
+            "A resource quota policy"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Budgets** with **threshold rules** send alerts as actual or forecast spending reaches set percentages. A budget alerts; it does not stop spending by itself.",
+          "references": [
+            {
+              "title": "Create, edit or delete budgets and budget alerts",
+              "url": "https://cloud.google.com/billing/docs/how-to/budgets"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "An online shop sets an internal target that 99.9% of requests succeed over 30 days, and promises customers 99.5% with service credits if missed. What are these two, in order?",
+          "options": [
+            "An SLO, then an SLA",
+            "An error budget, then an SLI",
+            "An SLA, then an SLO",
+            "Two SLIs"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **service level objective (SLO)** is an internal reliability target. A **service level agreement (SLA)** is a promise to customers with consequences. The SLA is usually looser, so the team is warned before customers are affected.",
+          "references": [
+            {
+              "title": "Service level objectives (SRE book)",
+              "url": "https://sre.google/sre-book/service-level-objectives/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "An operations team wants to see slow requests as they pass through several microservices, to find which service adds the most delay. Which Google Cloud Observability tool fits?",
+          "options": [
+            "Cloud Billing reports",
+            "Cloud Trace",
+            "Cloud Storage",
+            "Error Reporting"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Cloud Trace** shows the path and latency of requests through distributed services. Error Reporting groups application errors; it doesn't show where time is spent.",
+          "references": [
+            {
+              "title": "Cloud Trace overview",
+              "url": "https://cloud.google.com/trace/docs/overview"
+            },
+            {
+              "title": "Google Cloud Observability",
+              "url": "https://cloud.google.com/stackdriver/docs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A board member asks what \"infrastructure\" means in a cloud strategy document. Which answer is most accurate?",
+          "options": [
+            "The legal contracts the company signs with each cloud provider",
+            "The mobile apps and websites that customers use to buy products",
+            "The organisation chart and reporting lines of the IT department",
+            "The computing, storage and networking that applications run on"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Infrastructure** is the foundation of computing, storage and networking that applications and data run on. In the cloud, the provider supplies it on demand.",
+          "references": [
+            {
+              "title": "What is cloud computing?",
+              "url": "https://cloud.google.com/learn/what-is-cloud-computing"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A retailer's leadership lists reasons to transform: customers expect personalised online service, new digital competitors are winning share, and data is trapped in silos. What do these represent?",
+          "options": [
+            "Hurdles that stop the organisation from transforming",
+            "Technical requirements for a single data centre",
+            "Drivers that motivate the organisation to transform",
+            "Reasons to avoid adopting cloud"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Changing customer expectations, new competitors and the need to use data are **drivers** of digital transformation. Hurdles are things that slow it, such as skills gaps or legacy systems.",
+          "references": [
+            {
+              "title": "What is digital transformation?",
+              "url": "https://cloud.google.com/learn/what-is-digital-transformation"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A company with offices in 40 countries wants its customer apps to respond quickly everywhere and stay available if one location has a problem. Which cloud benefit is most relevant?",
+          "options": [
+            "Global reach and high availability",
+            "Fixed annual capacity planning",
+            "Open-source licensing",
+            "Fewer data centre visits by auditors"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The cloud offers **global reach** through regions and edge locations near users, and **high availability** by running across zones and regions.",
+          "references": [
+            {
+              "title": "Google Cloud locations",
+              "url": "https://cloud.google.com/about/locations"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A CFO notices that the IT team spends most of its time patching servers and replacing hardware rather than building new customer features. Which cloud benefit addresses this?",
+          "options": [
+            "Longer procurement: new servers are ordered months ahead",
+            "Data residency: data can be kept inside one chosen country",
+            "Higher capital spending: more owned hardware in the data centre",
+            "Strategic value and focus: managed services free teams for higher-value work"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Moving undifferentiated work, such as patching and hardware replacement, to a provider lets teams **focus on what differentiates the business**.",
+          "references": [
+            {
+              "title": "What is cloud computing?",
+              "url": "https://cloud.google.com/learn/what-is-cloud-computing"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A team's storage bucket holds files with unpredictable access: some are read daily, others are untouched for months. It wants costs optimised without predicting usage. What should it turn on?",
+          "options": [
+            "A larger regional bucket",
+            "Autoclass",
+            "The Archive class for every object",
+            "A daily export to BigQuery"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Autoclass** moves each object between storage classes based on how it is actually accessed, so costs fall without predicting usage. Archive for everything would make frequent reads expensive.",
+          "references": [
+            {
+              "title": "Cloud Storage Autoclass",
+              "url": "https://cloud.google.com/storage/docs/autoclass"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company wants managers in every department to explore sales data and build their own dashboards, always seeing current numbers from BigQuery with one agreed definition of each metric. Which product fits?",
+          "options": [
+            "Pub/Sub",
+            "Managed Service for Apache Spark",
+            "Cloud Storage Nearline",
+            "Looker"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Looker** democratises access to data: business users explore and build dashboards themselves, metrics are defined once in its semantic model, and queries run directly on BigQuery, so data is current.",
+          "references": [
+            {
+              "title": "Looker documentation",
+              "url": "https://cloud.google.com/looker/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "Which Google Cloud capability is described as an AI-ready data platform, helping organisations use their data for analytics and AI in one place?",
+          "options": [
+            "Cloud DNS and its name lookups",
+            "Cloud VPN and its encrypted tunnels",
+            "BigQuery and related data services",
+            "Certificate Manager and its TLS certificates"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Google Cloud presents its **AI-ready data platform**, centred on BigQuery and related services, as a top differentiator: data for analytics and AI can be used where it lives.",
+          "references": [
+            {
+              "title": "What is BigQuery?",
+              "url": "https://cloud.google.com/bigquery/docs/introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A company says one of its reasons for choosing Google Cloud is the network: traffic travels on Google's own private fibre between regions rather than over the public internet. Which differentiator is this?",
+          "options": [
+            "Google's global network",
+            "Proprietary security chips",
+            "Open standards for data formats",
+            "BigQuery ML"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Google's **global network** of private fibre and edge locations is a differentiator for performance, reliability and security.",
+          "references": [
+            {
+              "title": "Google Cloud locations",
+              "url": "https://cloud.google.com/about/locations"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company has hundreds of existing Apache Spark jobs on its own Hadoop cluster and wants to run them on Google Cloud with few changes and no manual cluster management. Which service fits?",
+          "options": [
+            "Looker",
+            "Managed Service for Apache Spark",
+            "Dataflow with new Apache Beam pipelines",
+            "Pub/Sub"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Managed Service for Apache Spark** (formerly Dataproc) runs existing Spark and Hadoop jobs without managing clusters by hand. Dataflow suits new pipelines, but moving Spark jobs there would mean rewriting them.",
+          "references": [
+            {
+              "title": "Managed Service for Apache Spark (formerly Dataproc)",
+              "url": "https://cloud.google.com/dataproc/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "Which pair correctly describes relational and NoSQL databases?",
+          "options": [
+            "Relational uses tables and SQL; NoSQL uses flexible models like documents",
+            "Both are names for object storage such as Cloud Storage",
+            "Relational can't scale at all; NoSQL never loses any data",
+            "Relational stores only images; NoSQL stores only numbers"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Relational** databases (Cloud SQL, AlloyDB, Spanner) use tables with fixed schemas and SQL. **NoSQL** databases (Bigtable, Firestore) use flexible data models for scale or changing structure.",
+          "references": [
+            {
+              "title": "Cloud SQL overview",
+              "url": "https://cloud.google.com/sql/docs/introduction"
+            },
+            {
+              "title": "Firestore overview",
+              "url": "https://cloud.google.com/firestore/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "Why might a company use two public cloud providers at the same time?",
+          "options": [
+            "Because using two providers always costs less",
+            "Because a single provider can host only one application",
+            "To avoid using any cloud services at all",
+            "To use each provider's strengths and reduce dependence on one"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **multicloud** strategy uses more than one public cloud, often to use each one's strengths, meet customer or regulatory needs, and reduce lock-in. It is not automatically cheaper.",
+          "references": [
+            {
+              "title": "What is multicloud?",
+              "url": "https://cloud.google.com/learn/what-is-multicloud"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "When a user types www.example.com into a browser, which service translates that name into an IP address?",
+          "options": [
+            "A content delivery network",
+            "DNS",
+            "A firewall",
+            "A load balancer"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **domain name system (DNS)** translates human-friendly names into IP addresses. Google Cloud offers Cloud DNS as a managed service.",
+          "references": [
+            {
+              "title": "Cloud DNS overview",
+              "url": "https://cloud.google.com/dns/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A European company must keep customer data inside the EU. Which choice in Google Cloud most directly supports this requirement?",
+          "options": [
+            "Choosing a larger machine type for every virtual machine",
+            "Choosing the Archive storage class for all customer files",
+            "Choosing EU regions for where data is stored and processed",
+            "Choosing more zones inside the company's existing US region"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Choosing the **region** controls where data is stored, which supports **data residency** rules. Machine type and storage class don't control location.",
+          "references": [
+            {
+              "title": "Geography and regions",
+              "url": "https://cloud.google.com/docs/geography-and-regions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Digital transformation with Google Cloud",
+          "prompt": "A news site serves the same images and videos to readers worldwide and wants pages to load faster. What helps most?",
+          "options": [
+            "Cloud CDN, which caches content at edge locations near users",
+            "Creating extra IAM roles for each team that edits the site",
+            "Upgrading the article database from Cloud SQL to Spanner",
+            "Adding a second zone in the same region for more capacity"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cloud CDN** caches content at Google's **edge locations** close to users, reducing latency. Extra zones improve availability, not global speed.",
+          "references": [
+            {
+              "title": "Cloud CDN overview",
+              "url": "https://cloud.google.com/cdn/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "An organisation describes these stages: sensors create readings, readings are gathered, cleaned, stored, analysed, and finally used to trigger maintenance orders automatically. What is the last stage called?",
+          "options": [
+            "Data collection",
+            "Data storage",
+            "Data genesis",
+            "Data activation"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The data supply chain runs from **genesis** to collection, processing, storage, analysis and **activation**, where insights are put to work in decisions and actions.",
+          "references": [
+            {
+              "title": "What is data governance?",
+              "url": "https://cloud.google.com/learn/what-is-data-governance"
+            },
+            {
+              "title": "What is a data warehouse?",
+              "url": "https://cloud.google.com/learn/what-is-a-data-warehouse"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "Data teams in a company can't find which datasets exist, who owns them, or whether they are trustworthy. Which practice and Google Cloud service help most?",
+          "options": [
+            "Content caching, supported by Cloud CDN at the edge",
+            "Streaming analytics, supported by Pub/Sub topics",
+            "Data governance, supported by Dataplex Universal Catalog",
+            "Container orchestration, supported by GKE clusters"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Data governance** sets owners, classification, quality and access rules. **Dataplex Universal Catalog** helps discover, catalogue and govern data across Google Cloud.",
+          "references": [
+            {
+              "title": "Dataplex Universal Catalog overview",
+              "url": "https://cloud.google.com/dataplex/docs/introduction"
+            },
+            {
+              "title": "What is data governance?",
+              "url": "https://cloud.google.com/learn/what-is-data-governance"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "An energy company collects billions of smart-meter readings a day and needs very fast reads and writes by meter and time. Which database fits?",
+          "options": [
+            "Cloud SQL",
+            "Bigtable",
+            "AlloyDB",
+            "Firestore"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Bigtable** is a NoSQL wide-column database built for very high volumes and low-latency access, such as time-series and IoT data.",
+          "references": [
+            {
+              "title": "Bigtable overview",
+              "url": "https://cloud.google.com/bigtable/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A team building a mobile app needs a database that syncs data in real time across devices and works offline. Which database fits?",
+          "options": [
+            "Firestore",
+            "BigQuery",
+            "Spanner",
+            "Bigtable"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Firestore** is a serverless document database with real-time sync and offline support for mobile and web apps.",
+          "references": [
+            {
+              "title": "Firestore overview",
+              "url": "https://cloud.google.com/firestore/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A company wants to move an existing PostgreSQL database to a managed service in Google Cloud with minimal downtime, keeping the old database running until the switch. Which service helps with the move?",
+          "options": [
+            "Cloud CDN edge caching",
+            "Cloud Armor web protection",
+            "Database Migration Service",
+            "Pub/Sub event messaging"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Database Migration Service** copies data to the new database, keeps it in sync with ongoing changes and lets you cut over when ready, keeping downtime low.",
+          "references": [
+            {
+              "title": "Database Migration Service",
+              "url": "https://cloud.google.com/database-migration/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Exploring data transformation with Google Cloud",
+          "prompt": "A bank must block suspicious card payments within seconds. Events arrive continuously from payment systems. Which pair of services forms the core of a streaming pipeline for this?",
+          "options": [
+            "Firestore to sync events and Cloud DNS to route them",
+            "Cloud SQL to store events and Cloud CDN to deliver them",
+            "Archive storage to keep events and Data Studio to chart them",
+            "Pub/Sub to take in events and Dataflow to process them"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Pub/Sub** ingests and delivers events at scale; **Dataflow** processes streaming data, for example scoring each payment, before results are stored in BigQuery or trigger alerts.",
+          "references": [
+            {
+              "title": "What is Pub/Sub?",
+              "url": "https://cloud.google.com/pubsub/docs/overview"
+            },
+            {
+              "title": "Dataflow overview",
+              "url": "https://cloud.google.com/dataflow/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "Which statement correctly relates AI, machine learning and generative AI?",
+          "options": [
+            "Generative AI is a type of database, not a type of AI",
+            "Machine learning is part of AI, and generative AI is part of machine learning",
+            "They are three unrelated fields with different goals",
+            "AI is a part of generative AI, which is a part of machine learning"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**AI** is the broad field. **Machine learning** learns patterns from data. **Generative AI** is a kind of ML that creates new content such as text, images and code.",
+          "references": [
+            {
+              "title": "AI vs machine learning",
+              "url": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A company has thousands of product reviews in free text and wants to understand how customers feel about each product line. How does machine learning help?",
+          "options": [
+            "It converts each review into a relational schema for reporting",
+            "It finds sentiment and topics in unstructured text at scale",
+            "It deletes negative reviews automatically before anyone reads them",
+            "It can only analyse numbers that are stored in database tables"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "ML **derives insight from unstructured data** such as text, for example sentiment and topics across thousands of reviews.",
+          "references": [
+            {
+              "title": "AI vs machine learning",
+              "url": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A company must apply a fixed 5% discount to every order over a set amount. A team proposes a machine learning model. What is the best advice?",
+          "options": [
+            "Use machine learning, because it always outperforms rules",
+            "Use streaming analytics for every order",
+            "Use generative AI to write each discount",
+            "Use a simple rule, because the logic is fixed and must be exact"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "When logic is **simple, stable and must be exact**, a rule is better. ML adds cost and uncertainty when it isn't needed.",
+          "references": [
+            {
+              "title": "AI vs machine learning",
+              "url": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "An AI model trained on historical hiring decisions rejects candidates from some groups more often. What is the most likely cause, and a good response?",
+          "options": [
+            "Slow hardware; retrain the same model on faster TPUs",
+            "Too much stored data; move training files to Archive storage",
+            "Bias in historical data; test outcomes across groups and correct the data",
+            "Network latency; serve the model through Cloud CDN"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Historical data can carry past unfair decisions, which a model learns. Responsible AI practice is to **test outcomes across groups**, correct data, add human review and monitor after launch.",
+          "references": [
+            {
+              "title": "Google AI Principles",
+              "url": "https://ai.google/principles/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "Which statement describes Gemini Enterprise Agent Platform?",
+          "options": [
+            "Google Cloud's platform to build, deploy and govern models and agents",
+            "A free personal app for taking notes and making summaries",
+            "A global messaging service for streaming events to subscribers",
+            "A fully managed relational database for business applications"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Agent Platform** (formerly Vertex AI) brings together Model Garden, Agent Studio, AutoML, custom training and MLOps tools in one governed platform.",
+          "references": [
+            {
+              "title": "Gemini Enterprise Agent Platform",
+              "url": "https://cloud.google.com/vertex-ai/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A team wants to design and test prompts and agents with Gemini models in a visual workspace before deploying them. Which part of Agent Platform fits?",
+          "options": [
+            "Model Registry",
+            "Cloud Profiler",
+            "Agent Studio",
+            "Archive storage"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Agent Studio** (formerly Vertex AI Studio) is where teams design and test prompts and agents, then deploy them.",
+          "references": [
+            {
+              "title": "Gemini Enterprise Agent Platform",
+              "url": "https://cloud.google.com/vertex-ai/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A team needs one model that can read a product manual, look at photos of a faulty part and answer a technician's question about both. Which model family fits?",
+          "options": [
+            "Gemini, which is multimodal",
+            "Imagen, which creates images from text",
+            "A translation model only",
+            "Veo, which creates video"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Gemini** is multimodal: it works across text, images, audio and video in one request. Imagen and Veo generate images and video.",
+          "references": [
+            {
+              "title": "Gemini models",
+              "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "A company needs to translate thousands of product descriptions into ten languages every week. Which pre-trained API fits?",
+          "options": [
+            "Cloud DNS",
+            "Cloud Vision API",
+            "Speech-to-Text API",
+            "Cloud Translation API"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **Cloud Translation API** translates text between many languages at scale, without training a model.",
+          "references": [
+            {
+              "title": "Cloud Translation",
+              "url": "https://cloud.google.com/translate/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "An insurer's competitive edge is its 30 years of claims data, and it wants a pricing model competitors can't copy. Where on the AI solution spectrum should this project sit?",
+          "options": [
+            "Use a pre-trained API, because it is the fastest to adopt",
+            "Build or tune a custom model, because it differentiates the business",
+            "Avoid AI entirely, because pricing is already a solved problem",
+            "Use a free consumer chatbot, because it needs no setup"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Buy what is common; build where it differentiates you.** Unique data that gives an edge justifies custom models, for example on Agent Platform.",
+          "references": [
+            {
+              "title": "Gemini Enterprise Agent Platform",
+              "url": "https://cloud.google.com/vertex-ai/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Innovating with Google Cloud artificial intelligence",
+          "prompt": "Which set describes AI Hypercomputer?",
+          "options": [
+            "An app store where teams download ready-made AI apps",
+            "Optimised hardware, open software and flexible consumption",
+            "A managed database for storing AI model metadata",
+            "A single chip type that is used for every AI workload"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**AI Hypercomputer** is Google Cloud's integrated AI infrastructure: TPUs, GPUs, storage and networking, open software and frameworks, and flexible ways to pay such as on-demand, committed use and Spot.",
+          "references": [
+            {
+              "title": "AI Hypercomputer",
+              "url": "https://cloud.google.com/ai-hypercomputer/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "Before choosing how to move workloads, a migration team lists every application, its users, dependencies and how often it changes. What is this step called?",
+          "options": [
+            "Refactoring the code",
+            "Cut-over to production",
+            "Retiring every workload",
+            "Discovery and assessment"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Discovery and assessment** comes first: you can't choose retire, retain, rehost, replatform, refactor or reimagine well without knowing what you have.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: get started",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A tightly coupled mainframe payroll job is regulated and too risky to move this year. What is the right decision for now?",
+          "options": [
+            "Rehost it on Spot VMs",
+            "Refactor it into microservices",
+            "Retain it",
+            "Retire it immediately"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Retain** means keeping a workload where it is for now, often because it is risky, regulated or tightly coupled. It can be revisited later.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: get started",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company rebuilds its customer website as containerised microservices using managed services, to release features weekly and scale each part on its own. Which migration approach is this?",
+          "options": [
+            "Refactor",
+            "Rehost (lift and shift)",
+            "Retain (keep as it is)",
+            "Retire (switch it off)"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Refactoring** changes the application's code and architecture to use cloud-native services. It takes more effort but brings agility and scalability.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: get started",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            },
+            {
+              "title": "What is microservices architecture?",
+              "url": "https://cloud.google.com/learn/what-is-microservices-architecture"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "What is a container?",
+          "options": [
+            "A physical rack of servers inside one of Google's data centres",
+            "A billing account that pays for several projects at once",
+            "An app packaged with everything it needs, so it runs the same anywhere",
+            "A storage class for data that is read less than once a year"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **container** packages code with its dependencies so it runs consistently across environments. Kubernetes and Cloud Run run containers.",
+          "references": [
+            {
+              "title": "What are containers?",
+              "url": "https://cloud.google.com/learn/what-are-containers"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A web application's traffic rises and falls through the day. Which pair of capabilities keeps it responsive while controlling cost?",
+          "options": [
+            "Committed use discounts and Spot VMs only",
+            "Archive storage and Cloud DNS",
+            "Resource quotas and audit logs",
+            "Autoscaling and load balancing"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Load balancing** spreads requests across instances; **autoscaling** adds instances when demand rises and removes them when it falls.",
+          "references": [
+            {
+              "title": "Cloud Load Balancing overview",
+              "url": "https://cloud.google.com/load-balancing/docs/load-balancing-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A team wants a small piece of code to run automatically every time a file is uploaded to Cloud Storage, with no servers to manage. Which service fits best?",
+          "options": [
+            "Cloud Run functions",
+            "GKE Standard clusters",
+            "Bigtable instances",
+            "Compute Engine VMs"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cloud Run functions** runs event-driven code, such as reacting to a file upload, without servers. You pay only when it runs.",
+          "references": [
+            {
+              "title": "Cloud Run functions",
+              "url": "https://cloud.google.com/functions/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "Which statement best describes a business benefit of serverless computing?",
+          "options": [
+            "Teams size, patch and upgrade every server themselves",
+            "No servers to manage, automatic scaling, pay for what you use",
+            "Applications can run only once a day on a fixed schedule",
+            "Costs stay the same each month whatever the usage is"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Serverless** removes server management, scales automatically (often to zero) and charges for actual use, so teams focus on code.",
+          "references": [
+            {
+              "title": "What is serverless computing?",
+              "url": "https://cloud.google.com/discover/what-is-serverless-computing"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company wants to run and manage Kubernetes clusters consistently across Google Cloud, its own data centre and another cloud, with central policy. Which offering fits?",
+          "options": [
+            "Cloud CDN",
+            "GKE Enterprise",
+            "Firestore",
+            "Cloud Run functions"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**GKE Enterprise** manages Kubernetes clusters across environments, including on-premises and other clouds, with consistent configuration and policy.",
+          "references": [
+            {
+              "title": "GKE Enterprise overview",
+              "url": "https://cloud.google.com/kubernetes-engine/enterprise/docs/concepts/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "A company wants to run a PostgreSQL-compatible database with AlloyDB's features in its own data centre for latency and data-location reasons. Which product supports this?",
+          "options": [
+            "Cloud Storage Nearline",
+            "Cloud Trace",
+            "BigQuery ML",
+            "AlloyDB Omni"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**AlloyDB Omni** is a downloadable edition of AlloyDB that runs anywhere, including on premises and in other clouds.",
+          "references": [
+            {
+              "title": "AlloyDB Omni",
+              "url": "https://cloud.google.com/alloydb/omni/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Modernize infrastructure and applications with Google Cloud",
+          "prompt": "What is an application programming interface (API)?",
+          "options": [
+            "A defined way for software systems to request data and actions from each other",
+            "A type of storage designed for very large video and image files",
+            "A physical cable that links two data centres together directly",
+            "A dashboard that shows business users their weekly sales figures"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "An **API** lets software systems talk to each other in a defined way. Exposing APIs can create new channels and revenue; Apigee manages, secures and monetises them.",
+          "references": [
+            {
+              "title": "What is Apigee?",
+              "url": "https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "Employees receive emails that look like they come from IT, asking them to enter their password on a fake page. Which threat is this, and which control helps most?",
+          "options": [
+            "Cryptomining; Archive storage",
+            "Misconfiguration; Data Studio",
+            "Phishing; multi-factor authentication",
+            "DDoS; a content delivery network"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Phishing** tricks people into giving credentials. **Multi-factor authentication** means a stolen password alone isn't enough to sign in.",
+          "references": [
+            {
+              "title": "2-Step Verification for Cloud Identity",
+              "url": "https://support.google.com/a/answer/175197"
+            },
+            {
+              "title": "IAM overview",
+              "url": "https://cloud.google.com/iam/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A storage bucket holding customer files was accidentally made public. Which threat category does this fall into?",
+          "options": [
+            "Misconfiguration",
+            "Physical damage",
+            "Ransomware",
+            "DDoS"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Misconfiguration** is one of the most common causes of cloud data exposure. Tools such as Security Command Center help find such issues.",
+          "references": [
+            {
+              "title": "Security Command Center overview",
+              "url": "https://cloud.google.com/security-command-center/docs/security-command-center-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "Which three properties form the core of a cloud security model, often called the CIA triad?",
+          "options": [
+            "Cost, innovation and agility",
+            "Confidentiality, integrity and availability",
+            "Containers, infrastructure and APIs",
+            "Compliance, investment and automation"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **CIA triad** is **confidentiality** (only authorised access), **integrity** (data isn't altered without authorisation) and **availability** (systems and data are there when needed).",
+          "references": [
+            {
+              "title": "Shared responsibility and shared fate",
+              "url": "https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "How does Google Cloud protect customer data stored on its disks by default?",
+          "options": [
+            "It encrypts data only when an administrator exports it to a file",
+            "It stores data unencrypted unless the customer writes extra code",
+            "It deletes customer data after 24 hours so it can't be stolen",
+            "It encrypts data at rest by default, with no action needed from the customer"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Google Cloud **encrypts data at rest by default**. Data in transit is also encrypted, and Confidential Computing can protect data in use.",
+          "references": [
+            {
+              "title": "Default encryption at rest",
+              "url": "https://cloud.google.com/docs/security/encryption/default-encryption"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company needs to find and mask credit card numbers and national ID numbers in data before analysts can use it. Which product fits?",
+          "options": [
+            "Cloud CDN edge caching",
+            "Cloud Trace latency views",
+            "Sensitive Data Protection",
+            "Cloud Run containers"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Sensitive Data Protection** discovers, classifies and de-identifies sensitive data such as card and ID numbers, supporting data loss prevention.",
+          "references": [
+            {
+              "title": "Sensitive Data Protection",
+              "url": "https://cloud.google.com/sensitive-data-protection/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company needs a private, high-bandwidth connection between its data centre and Google Cloud that doesn't travel over the public internet. Which product fits?",
+          "options": [
+            "Cloud Interconnect",
+            "Cloud VPN",
+            "Identity-Aware Proxy",
+            "Cloud CDN"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cloud Interconnect** provides private, high-bandwidth connections. **Cloud VPN** connects over the internet through an encrypted tunnel, suited to smaller or quicker setups.",
+          "references": [
+            {
+              "title": "Cloud Interconnect overview",
+              "url": "https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview"
+            },
+            {
+              "title": "Cloud VPN overview",
+              "url": "https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "Which sources power Google Threat Intelligence?",
+          "options": [
+            "Annual surveys of security leaders and analyst predictions of future attacks",
+            "Public news reports and social media posts about recent data breaches",
+            "Google's global visibility, Mandiant's incident response and VirusTotal",
+            "Firewall logs that one company shares with its suppliers and partners"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Google Threat Intelligence** combines Google's global visibility, **Mandiant**'s frontline incident response expertise and **VirusTotal**'s crowd-sourced threat detection.",
+          "references": [
+            {
+              "title": "Google Threat Intelligence",
+              "url": "https://cloud.google.com/security/products/threat-intelligence"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A security team wants AI help to search logs in plain language, summarise cases and suggest next steps during investigations. Which offering fits?",
+          "options": [
+            "Cloud Storage Autoclass for logs",
+            "BigQuery Omni across other clouds",
+            "Cloud DNS query logging alone",
+            "Gemini in Google Security Operations"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Gemini in Google Security Operations** assists analysts with natural-language search, case summaries and recommended actions, speeding up detection and response.",
+          "references": [
+            {
+              "title": "Google Security Operations",
+              "url": "https://cloud.google.com/chronicle/docs/secops/secops-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "A company wants to discover, assess and protect its AI workloads, including models and agents, from a security point of view. Which Google Cloud offering is built for this?",
+          "options": [
+            "Cloud Profiler",
+            "AI Protection",
+            "Cloud Billing reports",
+            "Data Studio"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**AI Protection** helps organisations discover AI assets, assess their risks and detect threats against AI workloads. Model Armor screens prompts and responses.",
+          "references": [
+            {
+              "title": "AI Protection overview",
+              "url": "https://cloud.google.com/security-command-center/docs/ai-protection-overview"
+            },
+            {
+              "title": "Model Armor overview",
+              "url": "https://docs.cloud.google.com/model-armor/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Trust and security with Google Cloud",
+          "prompt": "Auditors ask a company to prove who changed access permissions on a project last month. Where will the company find this?",
+          "options": [
+            "The pricing calculator",
+            "Cloud Audit Logs",
+            "The storage class settings",
+            "Cloud CDN cache reports"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Cloud Audit Logs** record administrative actions such as IAM policy changes: who did what, where and when. Auditing completes authentication and authorisation.",
+          "references": [
+            {
+              "title": "Cloud Audit Logs overview",
+              "url": "https://cloud.google.com/logging/docs/audit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "Which statement best reflects Google-recommended practice for cloud financial governance?",
+          "options": [
+            "Review costs once a year at the end of the financial year",
+            "Avoid labelling resources to keep bills simple",
+            "Leave all cost decisions to one engineer at the end of each year",
+            "Make clear who owns cloud costs, and combine people, process and technology"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Good cost governance names **owners**, sets **processes** such as regular reviews, and uses **technology** such as budgets, labels and reports. FinOps brings finance and technology teams together.",
+          "references": [
+            {
+              "title": "What is FinOps?",
+              "url": "https://cloud.google.com/learn/what-is-finops"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "A company wants to stop a test project from accidentally creating hundreds of virtual machines. Which control limits how much of a resource can be used?",
+          "options": [
+            "Resource quota policies",
+            "Committed use discounts",
+            "Budget threshold alerts alone",
+            "Cloud CDN"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Quotas** cap how much of a resource a project can use. Budget alerts notify you about spending but don't stop resources by themselves.",
+          "references": [
+            {
+              "title": "Cloud Quotas overview",
+              "url": "https://cloud.google.com/docs/quotas/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "A team needs accelerators for a large AI training run next month and wants to request capacity for that period at a better price instead of holding it all year. Which Google Cloud capability fits?",
+          "options": [
+            "Cloud CDN edge caching",
+            "Cloud DNS routing policies",
+            "Dynamic Workload Scheduler",
+            "Firestore offline sync"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Dynamic Workload Scheduler** helps obtain accelerator capacity for a planned period or flexible start, improving availability and cost for batch and AI jobs.",
+          "references": [
+            {
+              "title": "Dynamic Workload Scheduler",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/dws"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "An online service is slowing down during a traffic surge. Which four golden signals should its team watch?",
+          "options": [
+            "Regions, zones, folders and projects",
+            "Cost, labels, quotas and budgets",
+            "Latency, traffic, errors and saturation",
+            "Encryption, decryption, keys and certificates"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Google's SRE practice uses four **golden signals**: **latency**, **traffic**, **errors** and **saturation**.",
+          "references": [
+            {
+              "title": "Monitoring distributed systems (SRE book)",
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Scaling with Google Cloud operations",
+          "prompt": "A company keeps a copy of its database in a second region and backs up daily to another location, so it can recover from a regional outage. Which practices are these?",
+          "options": [
+            "Least privilege and auditing, to control who has access",
+            "Labels and budgets, to allocate costs to the right teams",
+            "Autoscaling and load balancing, to control compute costs",
+            "Redundancy and replication, plus backups for resilience"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Redundancy**, **replication** and **backups** make infrastructure **resilient**, helping meet recovery time and recovery point objectives.",
+          "references": [
+            {
+              "title": "Disaster recovery planning guide",
+              "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+            },
+            {
+              "title": "Well-Architected Framework: reliability",
+              "url": "https://cloud.google.com/architecture/framework/reliability"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
