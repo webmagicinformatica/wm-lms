@@ -1,11 +1,12 @@
 """Jobs a learning path or certification prepares you for (PATH-08, PATH-09).
 
 A published job on our board matches a page when its title contains one of
-the page's job_keywords, or when its tags share at least MIN_SKILL_OVERLAP
+the page's job_keywords as whole words, or when its tags share at least MIN_SKILL_OVERLAP
 skills with the courses on the page. Title matches rank first, then by skill
 overlap, then newest (the jobs arrive newest first; the sort is stable).
 """
 
+import re
 from dataclasses import dataclass
 
 from app.models.job import JobOpportunity
@@ -27,11 +28,12 @@ def match_path_jobs(
     jobs: list[JobOpportunity], keywords: list[str], skill_keys: set[str]
 ) -> list[PathJobMatch]:
     """`jobs` newest first (as published_jobs returns them)."""
-    words = [k.strip().lower() for k in keywords if k and k.strip()]
+    # Whole words only: "ai" must not match "Retail", "sre" not "measured". Plain \b fails on "c++".
+    patterns = [re.compile(rf"(?<!\w){re.escape(k.strip().lower())}(?!\w)") for k in keywords if k and k.strip()]
     matches: list[PathJobMatch] = []
     for job in jobs:
         title = (job.title or "").lower()
-        title_match = any(w in title for w in words)
+        title_match = any(p.search(title) for p in patterns)
         overlap = len(skill_keys & {norm(t.name) for t in job.tags})
         if title_match or overlap >= MIN_SKILL_OVERLAP:
             matches.append(PathJobMatch(job=job, title_match=title_match, overlap=overlap))

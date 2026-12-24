@@ -108,7 +108,7 @@ export function PathJobsSection({
                     key={`${job.title}-${job.company_name}-${i}`}
                     className="flex min-w-0 flex-col gap-0.5 bg-background px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
                   >
-                    <span className="min-w-0 truncate text-sm font-semibold text-foreground sm:flex-1">{job.title}</span>
+                    <span className="min-w-0 line-clamp-2 text-sm font-semibold text-foreground sm:flex-1 sm:truncate">{job.title}</span>
                     <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-muted sm:shrink-0 sm:justify-end">
                       <span className="flex min-w-0 items-center gap-1">
                         <BuildingIcon className="h-3.5 w-3.5 shrink-0" />

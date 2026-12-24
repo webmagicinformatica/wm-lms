@@ -92,3 +92,10 @@ def test_schema_cleans_and_limits():
         JobFields(job_keywords=["x" * 41])
     with pytest.raises(ValueError):
         JobFields(job_roles=[{"title": "x" * 81}])
+
+
+def test_keywords_match_whole_words_only():
+    jobs = [job("Retail Store Manager", "Shop"), job("AI Engineer", "Labs"), job("C++ Developer", "Games"), job("Measured Ops", "X")]
+    assert [m.job.title for m in match_path_jobs(jobs, ["ai"], set())] == ["AI Engineer"]
+    assert [m.job.title for m in match_path_jobs(jobs, ["c++"], set())] == ["C++ Developer"]
+    assert match_path_jobs(jobs, ["sre"], set()) == []

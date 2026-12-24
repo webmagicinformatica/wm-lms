@@ -156,7 +156,9 @@ export default async function CertificationDetailPage({
   const jobsUpsell =
     (certJobs?.job_count ?? 0) > 0 &&
     (!session || session.role === "STUDENT") &&
-    shouldUpsell(await getPremiumStatus());
+    shouldUpsell(await getPremiumStatus()) &&
+    // The mock-test card already says "Included in Premium": one upsell per page.
+    !mockPack?.premium_enabled;
   // Mock exams for this certification, when a pack is published (Premium, or
   // sold per pack while Premium is off).
   const mockCard = mockPack && (
