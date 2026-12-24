@@ -294,6 +294,27 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (owner, 24 Dec; was AZ-500)
+
+`microsoft-azure-security-technologies`, row 30 of `curriculum-resume.md` ("existing, content replaced"), wave 8, its
+own session (brief `docs/briefs/cb36.md`). Written in the session, no API key. New shared Azure security lessons
+`azure-sec.*` registered in wm-content `generator/inputs/azure-shared.md`. Content lives in `wm-content`; this repo
+gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB36-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; reuse shared lessons; refresh an AZ-500 pack in place if one exists (none does: new SC-500 pack); render by hand under the queue rule; publish at ₹99/129/149 by size once every lesson has its video | Decision | You |
+| CB36-01 | done | Learner records (`course_learner_records`, run 51482293721): Coming soon, ₹3,000, 5 sections, 42 old lessons (no videos, none shared), 9 quizzes, 19 labs; 288 enrolments (287 MANUAL, 1 FREE); orders 1 PAID/FREE ₹0 and 2 CREATED/RAZORPAY (never paid, no money taken); progress, bookmarks, notes, ratings, posts, quiz attempts, lab progress all 0. Counts sent to the parent. Under "Same rule for all": replace, all 288 keep access | Quality | Claude |
+| CB36-02 | in_progress | Exam research 24 Dec: SC-500 "Implementing End-to-End Security Controls for Cloud and AI Workloads" (Microsoft Certified: Cloud and AI Security Engineer Associate; study guide updated 30 Nov 2026): 20–25/25–30/20–25/20–25%, 120 minutes, pass 700, ten languages; **AZ-500 retired 31 Aug 2026**. Transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB36-03 | todo | Plan (BLUEPRINT): sections, new shared `azure-sec.*` lessons registered in `azure-shared.md`, reused lessons, labs, quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB36-04 | todo | Write lessons, quizzes and labs in the session, saved through `tools/ingest_answers.py`; validate 0 errors, `check` 0 problems, unit tests | Content | Claude |
+| CB36-05 | todo | Two independent reviews (split by sections); fix every finding and re-check | Quality | Claude |
+| CB36-06 | todo | Import (PR dry run, merge): Coming soon; manual Import with `replace` (backup, dry run, apply); enrolments still 288 | Content | Claude |
+| CB36-07 | todo | Renderer sync (English, `course_title: ""`), `jobs/order.txt`, `claim_video_lessons`, `daily` by hand under the queue rule until every lesson has its video; P10-42 stills of reused lessons | Content | Claude |
+| CB36-08 | todo | Mock pack SC-500 (new): two practice exams by domain weight, written in the session, independent accuracy review, `import_mock_tests`, course linked | Content | Claude |
+| CB36-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, lesson, lab, pack); report `docs/testing/cb36-sc-500.md`; CHANGELOG | Quality | Claude |
+| CB36-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Kubernetes: Zero to Pro (owner, 23 Dec)
 
 `kubernetes-for-beginners`, row 37 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 7,
