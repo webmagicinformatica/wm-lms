@@ -1,0 +1,2432 @@
+{
+  "certification_slug": "azure-ai-cloud-developer-ai-200",
+  "exam_code": "AI-200",
+  "duration_minutes": 120,
+  "pass_percent": 70,
+  "certification": {
+    "title": "Microsoft Certified: Azure AI Cloud Developer Associate",
+    "description": "Shows you can build the back end of AI solutions on Azure with Python: containerized apps on Azure Container Registry, App Service, Azure Container Apps and AKS; AI data solutions with Azure Cosmos DB for NoSQL, Azure Database for PostgreSQL with pgvector and Azure Managed Redis, including vector search and RAG; messaging and events with Service Bus, Event Grid and Azure Functions; and secure, monitored solutions with Key Vault, App Configuration, OpenTelemetry and KQL. Replaced AZ-204 (Azure Developer Associate), which is retired.",
+    "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/",
+    "exam_questions": "Multiple choice and other item types, may include interactive components; 120 minutes; passing score 700 of 1,000",
+    "exam_fee": "Price varies by country; see the exam page",
+    "exam_delivery": "Pearson VUE test centre or online proctored"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "microsoft-certified-azure-developer-associate"
+  ],
+  "domains": [
+    {
+      "name": "Develop containerized solutions on Azure",
+      "weight": 22
+    },
+    {
+      "name": "Develop AI solutions by using Azure data management services",
+      "weight": 28
+    },
+    {
+      "name": "Connect to and consume Azure services",
+      "weight": 25
+    },
+    {
+      "name": "Secure, monitor, and troubleshoot Azure solutions",
+      "weight": 25
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Some requests to an API fail. You want to know which outgoing dependency calls (target, name and success) occurred in the same operations as those failed requests over the last hour. Which approach should you use in Application Insights Logs?",
+          "options": [
+            "Filter both `requests` and `dependencies` to the last hour, then `join kind=inner` on `operation_Id`",
+            "Filter `dependencies` to failed calls only, then `summarize count()` by `target` and `resultCode`",
+            "Filter `requests` to the failed ones, then `union` the result with the whole `dependencies` table",
+            "Filter both `requests` and `dependencies` to the last hour, then `join kind=inner` on `cloud_RoleName`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "All telemetry of one distributed operation shares an **`operation_Id`** (the trace ID). Joining failed requests to dependencies on `operation_Id`, after filtering both sides by time, shows which dependencies were involved.\n\n- `union` stacks rows from both tables without relating them.\n- `cloud_RoleName` identifies a service, so the join would match unrelated operations.\n- Counting failed dependencies doesn't tie them to the failed requests, and a failed request may follow a successful but slow dependency.",
+          "references": [
+            {
+              "title": "join operator",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/join-operator"
+            },
+            {
+              "title": "Azure Monitor OpenTelemetry overview",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A RAG service runs this query against a Cosmos DB for NoSQL container that has a vector policy and a quantizedFlat index on `/embedding`. Each call consumes far more RUs and returns far more data than expected.\n\n```sql\nSELECT c.id, c.text, VectorDistance(c.embedding, @q) AS score\nFROM c WHERE c.tenantId = @tenant\nORDER BY VectorDistance(c.embedding, @q)\n```\n\nWhat should you change?",
+          "options": [
+            "Remove `ORDER BY` so that the index returns matches without sorting the scores",
+            "Add `TOP 5` after `SELECT` so that the search stops after the nearest results",
+            "Replace `@q` with the vector literal so that the query plan can cache its value",
+            "Add `c.embedding` to the projection so that scores are computed from the index"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Always combine `ORDER BY VectorDistance(...)` with **`TOP N`**. Without it, the search returns many more results, at a higher RU cost and latency.\n\n- Without `ORDER BY`, results aren't ranked by similarity, so the nearest items aren't returned first.\n- Projecting the embedding adds a large array to every result and makes the problem worse.\n- Passing the vector as a parameter is the recommended practice; a literal doesn't reduce the work.",
+          "references": [
+            {
+              "title": "Vector search in Azure Cosmos DB for NoSQL",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/vector-search"
+            },
+            {
+              "title": "VectorDistance (NoSQL query)",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/query/vectordistance"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A Flask service sends telemetry to Application Insights with the Azure Monitor OpenTelemetry Distro. Logs and outgoing dependency calls appear, but no incoming requests are recorded. The code starts like this:\n\n```python\nfrom flask import Flask\napp = Flask(__name__)\nfrom azure.monitor.opentelemetry import configure_azure_monitor\nconfigure_azure_monitor()\n```\n\nWhat should you change?",
+          "options": [
+            "Pass `sampling_ratio=1.0` to `configure_azure_monitor()` to keep every request",
+            "Call `configure_azure_monitor()` before Flask is imported and the app is created",
+            "Install the classic Application Insights SDK to record the incoming requests",
+            "Set `OTEL_SERVICE_NAME` so that the requests are reported under a role name"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Call `configure_azure_monitor()` **as early as possible**, before the web framework is imported, so that its instrumentation can hook into Flask and record incoming requests.\n\n- Sampling drops some traces; it doesn't explain a total absence of requests while other telemetry arrives.\n- The role name labels telemetry; it doesn't turn on instrumentation.\n- The classic Application Insights SDKs are legacy; new Python code uses OpenTelemetry with the Distro.\n\nNew apps can also use the newer Microsoft OpenTelemetry Distro (`use_microsoft_opentelemetry`); the rule to initialise it early is the same.",
+          "references": [
+            {
+              "title": "Enable Azure Monitor OpenTelemetry",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable"
+            },
+            {
+              "title": "Azure Monitor OpenTelemetry Distro client library for Python",
+              "url": "https://learn.microsoft.com/python/api/overview/azure/monitor-opentelemetry-readme"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A function app's Service Bus trigger uses `connection=\"ServiceBus\"`. The app setting `ServiceBus__fullyQualifiedNamespace` is set to `sb-demo.servicebus.windows.net`. The app has two user-assigned managed identities, and the one that should be used has the Azure Service Bus Data Receiver role. The trigger fails to authenticate. Which two app settings should you add? (Choose two.)",
+          "options": [
+            "`ServiceBus__accountEndpoint` set to the namespace's HTTPS endpoint",
+            "`ServiceBus__connectionString` set to a SAS connection string",
+            "`ServiceBus__clientId` set to the identity's client ID",
+            "`AZURE_CLIENT_SECRET` set to a secret for the user-assigned identity",
+            "`ServiceBus__credential` set to `managedidentity`"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "For an identity-based connection with a **user-assigned** identity, add `<CONNECTION>__credential=managedidentity` and `<CONNECTION>__clientId` with that identity's client ID, alongside `__fullyQualifiedNamespace`.\n\n- A SAS connection string brings back the secret that identity-based connections avoid.\n- Managed identities have no client secret.\n- `__accountEndpoint` is the suffix used by Cosmos DB, not Service Bus.",
+          "references": [
+            {
+              "title": "Azure Functions developer guide (connections)",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-reference"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A General Purpose flexible server hosts an HNSW index that has grown past the memory available for caching. Query latency has jumped, and read IOPS climbs while traffic stays flat. CPU use is moderate. What should you do?",
+          "options": [
+            "Move the server to a Burstable compute size so that CPU credits absorb query peaks",
+            "Increase `max_connections` so that more queries can run against the index at once",
+            "Move the server to a Memory Optimized compute size so that the index fits in memory",
+            "Enable storage autogrow so that the server never runs out of space for the index"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A vector index is fast when its pages are in memory. Rising reads with flat traffic mean the index no longer fits, so choose a **Memory Optimized** size with more memory per vCore (and plan for the restart that a compute change needs).\n\n- Burstable suits development and light use, with less memory.\n- More connections reserve more memory and add load, which makes caching worse.\n- Autogrow protects against a full disk, but the problem is memory, not storage space.",
+          "references": [
+            {
+              "title": "Compute options in Azure Database for PostgreSQL flexible server",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-compute"
+            },
+            {
+              "title": "How to optimize performance when using pgvector",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A storage account's Event Grid system topic sends events to an Azure Function. The function must run only when a PDF file is created in the `uploads` container, not for other containers, other file types or deletions. How should you configure the event subscription?",
+          "options": [
+            "Include all event types, with an advanced filter `data.contentType StringIn application/pdf`, and check the container in the function",
+            "Include only `Microsoft.Storage.BlobCreated`, with subject begins with `/blobServices/default/containers/uploads/` and ends with `.pdf`",
+            "Include only `Microsoft.Storage.BlobCreated`, with subject begins with `uploads` and an advanced filter `data.url StringContains pdf`",
+            "Include only `Microsoft.Storage.BlobCreated`, and publish the PDF events to a custom topic that has no filters on its subscription"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Filters live on the **event subscription**: an **included event type** limits it to `BlobCreated`, and **subject begins with** the container path and **ends with** `.pdf` limits it to PDFs in `uploads`.\n\n- Including all event types also delivers deletions, and moving the container check into code wastes invocations.\n- A custom topic adds a publisher you must write, and applies no filter at all.\n- The blob subject starts with `/blobServices/default/containers/`, so a prefix of `uploads` never matches.",
+          "references": [
+            {
+              "title": "Understand event filtering for Event Grid subscriptions",
+              "url": "https://learn.microsoft.com/azure/event-grid/event-filtering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A company runs container workloads in two Azure regions. Images must be pulled from a registry copy in each region, and the registry must be reachable only through private endpoints in the company's virtual networks. Which Azure Container Registry service tier should you choose?",
+          "options": [
+            "Premium, because it supports geo-replication and private endpoints",
+            "Standard, combined with repository-scoped tokens for each region",
+            "Standard, because it adds more storage and private endpoints",
+            "Basic, combined with a separate registry created in each region"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Premium** is the tier that offers **geo-replication** (one registry with replicas in several regions) and **private endpoints**.\n\n- Standard adds storage and throughput but not private endpoints or geo-replication.\n- Two Basic registries are two separate registries to keep in sync, and Basic has no private endpoints.\n- Repository-scoped tokens limit which repositories a client can use; they don't provide network isolation or regional copies.",
+          "references": [
+            {
+              "title": "Azure Container Registry service tiers",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-skus"
+            },
+            {
+              "title": "Introduction to Azure Container Registry",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-intro"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A team created an Azure Managed Redis cache on the Balanced tier with the OSS clustering policy and no modules. They now want a semantic cache, but `FT.CREATE` fails with an unknown command error. The cache runs Redis 7.4. What should you do?",
+          "options": [
+            "Create a new cache with the RediSearch module and the Enterprise clustering policy, and move the workload",
+            "Change the existing cache to the Flash Optimized tier, which includes RediSearch for all clustering policies",
+            "Add the RediSearch module to the existing cache in the portal, then restart the cache to load the module",
+            "Connect with `redis.RedisCluster` instead of `redis.Redis` so that the client routes `FT.CREATE` to all shards"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With Redis 7.4, modules are chosen **when the cache is created** and can't be added later, and RediSearch needs the **Enterprise** (or Non-clustered) clustering policy, not OSS. So you create a new cache with RediSearch and move the workload.\n\n- Modules can't be added to an existing cache on this version.\n- RediSearch isn't available on the Flash Optimized tier.\n- A cluster-aware client doesn't add a module the cache doesn't have.",
+          "references": [
+            {
+              "title": "Use Redis modules with Azure Managed Redis",
+              "url": "https://learn.microsoft.com/azure/azure-cache-for-redis/managed-redis/managed-redis-redis-modules"
+            },
+            {
+              "title": "What is Azure Managed Redis?",
+              "url": "https://learn.microsoft.com/azure/azure-cache-for-redis/managed-redis/managed-redis-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A Python function, written with the v2 programming model, is triggered by a Service Bus queue and must save each order as a document in Azure Cosmos DB with an output binding:\n\n```python\n@app.service_bus_queue_trigger(arg_name=\"msg\", queue_name=\"orders\", connection=\"ServiceBus\")\n@app.cosmos_db_output(arg_name=\"doc\", database_name=\"shop\",\n                      container_name=\"orders\", connection=\"CosmosDB\")\ndef save_order(msg: func.ServiceBusMessage, doc: func.Out[func.Document]):\n    order = json.loads(msg.get_body().decode(\"utf-8\"))\n    # write the order here\n```\n\nWhich line should replace the comment?",
+          "options": [
+            "`return func.Document.from_dict(order)`",
+            "`doc.set(func.Document.from_dict(order))`",
+            "`doc.append(func.Document.from_dict(order))`",
+            "`doc = func.Document.from_dict(order)`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "An output binding declared as `func.Out[T]` is written by calling **`.set(value)`** once; the host writes the document after the function returns.\n\n- The function's return value isn't bound to the `doc` parameter, so returning the document writes nothing.\n- `func.Out` has no `append` method.\n- Assigning to `doc` only rebinds the local name; the host never sees the value.",
+          "references": [
+            {
+              "title": "Azure Functions Python developer guide",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-reference-python"
+            },
+            {
+              "title": "Azure Functions triggers and bindings concepts",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-triggers-bindings"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A clean-up function must run every 15 minutes. Which decorator should you use in the Python v2 programming model?",
+          "options": [
+            "`@app.timer_trigger(arg_name=\"timer\", schedule=\"*/15 * * * *\")`",
+            "`@app.timer_trigger(arg_name=\"timer\", schedule=\"15 * * * * *\")`",
+            "`@app.timer_trigger(arg_name=\"timer\", schedule=\"0 0 */15 * * *\")`",
+            "`@app.timer_trigger(arg_name=\"timer\", schedule=\"0 */15 * * * *\")`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The timer trigger uses an **NCRONTAB** expression with **six fields**, starting with seconds: `{second} {minute} {hour} {day} {month} {day-of-week}`. `0 */15 * * * *` runs at second 0 of every fifteenth minute.\n\n- The five-field form is standard cron, without the seconds field that NCRONTAB expects.\n- `15 * * * * *` runs at second 15 of every minute.\n- `0 0 */15 * * *` runs every 15 hours.",
+          "references": [
+            {
+              "title": "Timer trigger for Azure Functions",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-timer"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "An order service publishes each order once. Billing, shipping and fraud services each need their own copy, and shipping should receive only some orders. The team created a Service Bus namespace on the Basic tier with one queue. What should you do?",
+          "options": [
+            "Keep the Basic namespace and use sessions on the queue so that each service receives its own session of orders",
+            "Use a namespace on the Basic tier with auto-forwarding from the queue to the three services' separate queues",
+            "Keep the Basic namespace and create three queues, and have the order service send every order three times",
+            "Use a namespace on the Standard tier with a topic and one subscription per service, with filters where needed"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Publish-subscribe with a copy per consumer is a **topic with subscriptions**, each with its own filter rules. Topics need the **Standard** or Premium tier; Basic has queues only.\n\n- Sending three times couples the publisher to every consumer and multiplies failures.\n- Basic doesn't support sessions, and sessions group related messages for one receiver rather than copying them.\n- Basic doesn't support auto-forwarding, and forwarding moves a message rather than copying it.",
+          "references": [
+            {
+              "title": "Service Bus queues, topics and subscriptions",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-queues-topics-subscriptions"
+            },
+            {
+              "title": "What is Azure Service Bus?",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "You are creating a Cosmos DB for NoSQL container for several million help articles. Each item stores a 1,536-dimension `float32` embedding in `/embedding`. Similarity queries must have low latency and low RU cost at this scale, and writes must not pay to maintain a range index over the vector's numbers. Which two settings should the container's policies include? (Choose two.)",
+          "options": [
+            "A `flat` entry for `/embedding` in the indexing policy's `vectorIndexes`",
+            "The `EnableNoSQLVectorSearch` capability added to the account first",
+            "An entry for `/embedding/*` in the indexing policy's `excludedPaths`",
+            "A composite index on `/embedding` paired with `/_ts` in descending order",
+            "A `diskANN` entry for `/embedding` in the indexing policy's `vectorIndexes`"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "**diskANN** is a graph-based approximate nearest neighbour index built for large collections with low latency and RU cost. Excluding **`/embedding/*`** from the regular index avoids a range index over 1,536 numbers per item, which would make every write expensive.\n\n- A `flat` index supports at most 505 dimensions, so it can't index 1,536-dimension vectors.\n- Vector search is on by default; no account capability is needed any more.\n- Composite indexes serve `ORDER BY` on scalar properties, not vector similarity.",
+          "references": [
+            {
+              "title": "Vector search in Azure Cosmos DB for NoSQL",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/vector-search"
+            },
+            {
+              "title": "Indexing policies in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/index-policy"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A `chunks` table has this index:\n\n```sql\nCREATE INDEX chunks_hnsw ON chunks\nUSING hnsw (embedding vector_cosine_ops);\n```\n\nThe retrieval query is `SELECT id FROM chunks ORDER BY embedding <-> %s LIMIT 5`. `EXPLAIN ANALYZE` shows a sequential scan, and the query is slow. What should you do?",
+          "options": [
+            "Change the query to `ORDER BY embedding <=> %s` so that the operator matches `vector_cosine_ops`",
+            "Run `REINDEX INDEX chunks_hnsw` so that the index is rebuilt with the vectors in their new form",
+            "Raise `hnsw.ef_search` for the session so that the planner chooses the HNSW index for the query",
+            "Change the query to `ORDER BY embedding <#> %s` so that the inner product uses the HNSW graph"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "An index serves one distance. A `vector_cosine_ops` index serves the cosine operator **`<=>`**; the query uses `<->` (L2), so PostgreSQL falls back to a full scan without an error.\n\n- `<#>` is the negative inner product, which needs `vector_ip_ops`.\n- `hnsw.ef_search` tunes an index scan that is already used; it doesn't make the planner use a mismatched index.\n- Rebuilding the index doesn't change its operator class.",
+          "references": [
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            },
+            {
+              "title": "How to optimize performance when using pgvector",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "An HTTP-triggered function uses `func.AuthLevel.FUNCTION`, and a mobile app calls it with a function key. A review finds that the API can't tell which user made each request, and the key is embedded in the app. Users must sign in with Microsoft Entra ID. What should you do?",
+          "options": [
+            "Turn on App Service authentication with Microsoft Entra ID and read the user from the `X-MS-CLIENT-PRINCIPAL` header",
+            "Create a separate function key for each user and look up the user from the key in the `x-functions-key` header",
+            "Change the function to `func.AuthLevel.ADMIN` and give each mobile user a copy of the master key for their device",
+            "Add the mobile app's domain to the function app's CORS allowed origins and reject requests from other origins"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Function, admin and anonymous levels control **keys**, which are shared secrets, not user identity. **App Service authentication** (Easy Auth) with Microsoft Entra ID validates the user's token before your code runs, and the function reads the user from `X-MS-CLIENT-PRINCIPAL`.\n\n- The master key must never be given to clients.\n- Per-user keys are still shared secrets embedded in the app, with no sign-in.\n- CORS affects browsers only and is not authentication.",
+          "references": [
+            {
+              "title": "Authentication and authorization in Azure App Service and Azure Functions",
+              "url": "https://learn.microsoft.com/azure/app-service/overview-authentication-authorization"
+            },
+            {
+              "title": "Azure Functions HTTP trigger",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "An Azure Functions Cosmos DB trigger refreshes embeddings and cache entries whenever a help article changes. When editors delete an article, its cache entry and search entry are never removed. The container uses the change feed in latest version mode. What should you do?",
+          "options": [
+            "Replace deletes with a soft delete that sets `deleted: true` and a `ttl`, and handle that flag in the function",
+            "Increase the trigger's maximum batch size so that delete operations are delivered with the next set of updates",
+            "Create a second lease container so that delete operations are tracked separately from inserts and updates",
+            "Set `start_from_beginning` on the trigger so that it replays the container's history and finds the deleted items"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In **latest version** mode, the change feed delivers inserts and updates but **not deletes**. A soft delete is an update that the feed delivers; the handler removes the cache and search entries, and the `ttl` lets Cosmos DB remove the item later.\n\n- Replaying from the beginning still contains no delete records.\n- Batch size changes how many changes arrive at once, not which kinds.\n- Lease containers store checkpoints; a second one doesn't make deletes appear.",
+          "references": [
+            {
+              "title": "Change feed in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/change-feed"
+            },
+            {
+              "title": "Azure Cosmos DB trigger for Azure Functions",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-cosmosdb-v2-trigger"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "An API reads a partner API key from Key Vault on every request. On busy days, Key Vault throttles the calls and the API fails. The key is rotated about every 60 days. What should you do?",
+          "options": [
+            "Read the secret once and cache it in memory, refreshing it on an interval or after a rejected call",
+            "Create a second key vault and alternate requests between both vaults to double the throttling limit",
+            "Read the secret on every request with a higher `retry_total` so that throttled calls eventually work",
+            "Copy the secret into a plain app setting during deployment so that the API never calls Key Vault"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Key Vault has service limits per vault, and each call adds latency. Read the secret at start-up or on first use, keep it in memory, refresh it on an interval, and refresh once immediately if the partner rejects the cached key, because it may have just been rotated.\n\n- Retrying throttled calls adds more load and latency to every request.\n- A plain app setting exposes the secret and misses rotations.\n- Spreading the same secret over two vaults doubles the management work and doesn't fix the per-request design.",
+          "references": [
+            {
+              "title": "Azure Key Vault throttling guidance",
+              "url": "https://learn.microsoft.com/azure/key-vault/general/overview-throttling"
+            },
+            {
+              "title": "Quickstart: Azure Key Vault secret client library for Python",
+              "url": "https://learn.microsoft.com/azure/key-vault/secrets/quick-create-python"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A worker receives Service Bus messages in peek-lock mode and summarises long documents, which can take several minutes. Some documents are summarised twice by different workers, and their delivery counts keep rising. What should you do?",
+          "options": [
+            "Enable duplicate detection on the queue so that the second delivery of the message is dropped",
+            "Call `abandon_message` as soon as processing starts so that the message is not redelivered",
+            "Pass an `AutoLockRenewer` to the receiver so that the lock is renewed while processing runs",
+            "Switch the receiver to `RECEIVE_AND_DELETE` mode so that no other worker gets the message"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "In peek-lock mode, the message is hidden only for the **lock duration**. When processing takes longer, the lock expires, the delivery count rises and another worker gets the message. **`AutoLockRenewer`** renews the lock while the work runs.\n\n- Receive-and-delete removes the message on delivery, so a crash would lose it.\n- `abandon_message` releases the lock immediately, making redelivery more likely.\n- Duplicate detection drops repeated **sends** with the same `message_id`; it doesn't stop redelivery of one message.",
+          "references": [
+            {
+              "title": "Message transfers, locks and settlement",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/message-transfers-locks-settlement"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "You apply these manifests to an AKS cluster. The Pods are `Running` and `Ready`, but `kubectl get endpoints web -n shop` returns no addresses, and the public IP times out.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata: {name: web, namespace: shop}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: web}}\n  template:\n    metadata: {labels: {app: web}}\n    spec:\n      containers:\n      - name: web\n        image: myregistry.azurecr.io/web:1.0.0\n        ports: [{containerPort: 8000}]\n---\napiVersion: v1\nkind: Service\nmetadata: {name: web, namespace: shop}\nspec:\n  type: LoadBalancer\n  selector: {app: web-api}\n  ports: [{port: 80, targetPort: 8000}]\n```\n\nWhat should you change?",
+          "options": [
+            "Change the Service type to `ClusterIP` so that the cluster assigns the endpoint addresses",
+            "Change the Service selector to `app: web` so that it matches the Pod template labels",
+            "Change the Deployment `replicas` to 1 so that the Service can register a single endpoint",
+            "Change the Service `targetPort` to 80 so that it matches the Service's published port"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A Service sends traffic to Pods whose labels match its **selector**. The selector `app: web-api` matches nothing, so the endpoints list is empty. Changing it to `app: web` fixes it.\n\n- `targetPort` must match the container port, which is already 8000; setting it to 80 would break the routing.\n- `ClusterIP` removes the public address and doesn't fix the selector.\n- The number of replicas doesn't affect whether the selector matches.",
+          "references": [
+            {
+              "title": "Network concepts for applications in AKS (services)",
+              "url": "https://learn.microsoft.com/azure/aks/concepts-network-services"
+            },
+            {
+              "title": "Core Kubernetes concepts for Azure Kubernetes Service",
+              "url": "https://learn.microsoft.com/azure/aks/concepts-clusters-workloads"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A worker in Azure Container Apps processes messages from an Azure Service Bus queue named `orders`. The queue is empty at night and receives bursts during the day. The worker must run no replicas when the queue is empty and add replicas as messages pile up. What should you configure?",
+          "options": [
+            "Minimum replicas 0 and a custom scale rule of type `azure-servicebus` with `queueName` and `messageCount` metadata",
+            "Minimum replicas 0 and a CPU scale rule that adds a replica when average CPU utilization exceeds 70 percent",
+            "Minimum replicas 0 and a Container Apps job with a schedule trigger that runs every minute to drain the queue",
+            "Minimum replicas 1 and an HTTP scale rule that adds a replica for every 10 concurrent requests to the worker"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **custom KEDA rule** of type `azure-servicebus` reads the queue's message count and targets about one replica per `messageCount` messages. With **min replicas 0**, the app scales to zero when the queue is empty.\n\n- CPU and memory rules can't scale to zero, because a replica must run to report usage.\n- An HTTP rule scales on requests, but a queue worker receives no HTTP traffic, and min replicas 1 never reaches zero.\n- A scheduled job runs every minute whether or not messages are waiting and doesn't scale with the backlog.",
+          "references": [
+            {
+              "title": "Set scaling rules in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/scale-app"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A partner API key is stored in Key Vault with an expiry date. You need an automated rotation: shortly before expiry, code must create a new key at the partner and store it as a new version of the secret. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Enable purge protection on the vault so that expired secret versions are renewed automatically",
+            "Give the rotation function's managed identity the Key Vault Secrets Officer role on the vault",
+            "Give the rotation function's managed identity the Key Vault Secrets User role on the vault",
+            "Configure a key rotation policy on the secret so that Key Vault generates the new partner key",
+            "Subscribe an Azure Function to the vault's `Microsoft.KeyVault.SecretNearExpiry` Event Grid event"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Key Vault publishes **`SecretNearExpiry`** through Event Grid before the expiry date, and a function subscribed to it can create the new credential and call `set_secret`. Writing a new version needs **Key Vault Secrets Officer**.\n\n- Key Vault Secrets User can read secrets but not create versions.\n- Rotation policies exist for keys, not secrets, and Key Vault can't create a credential at a partner.\n- Purge protection blocks permanent deletion; it doesn't renew anything.",
+          "references": [
+            {
+              "title": "Monitoring Key Vault with Azure Event Grid",
+              "url": "https://learn.microsoft.com/azure/key-vault/general/event-grid-overview"
+            },
+            {
+              "title": "Automate rotation of a secret for resources with two sets of credentials",
+              "url": "https://learn.microsoft.com/azure/key-vault/secrets/tutorial-rotation-dual"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A retrieval API on Azure Container Apps scales from 2 to 30 replicas during peaks. At peak, requests fail with `remaining connection slots are reserved`. Each request opens a new psycopg connection to a General Purpose flexible server and closes it afterwards. Which two changes reduce the number of server connections? (Choose two.)",
+          "options": [
+            "Create one `psycopg_pool.ConnectionPool` per process at start-up and reuse it",
+            "Enable the built-in PgBouncer and connect to port 6432 instead of 5432",
+            "Create a `psycopg_pool.ConnectionPool` inside each request handler call",
+            "Set `sslmode=disable` so that each new connection opens more quickly",
+            "Raise the replicas' CPU allocation so that each request finishes sooner"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "The built-in **PgBouncer** listens on **port 6432** and shares a small set of real connections among many clients, and an **application pool** created once per process keeps a few connections open and lends them out. Together they cap what reaches the server as replicas scale out.\n\n- A pool created per request is no pool: every request still opens new connections.\n- Disabling TLS weakens security, is rejected by default, and doesn't reduce the connection count.\n- More CPU on the clients doesn't change how many connections each opens.",
+          "references": [
+            {
+              "title": "PgBouncer in Azure Database for PostgreSQL flexible server",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-pgbouncer"
+            },
+            {
+              "title": "Connection pooling best practices for Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-connection-pooling-best-practices"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "An app loads settings with `load(endpoint=..., credential=credential, selects=[...])`. One key-value is a Key Vault reference to `db-password`. Loading fails when the provider reaches that reference. The app's identity has App Configuration Data Reader on the store and Key Vault Secrets User on the vault. What should you do?",
+          "options": [
+            "Assign the identity App Configuration Data Owner so that it can read the referenced secret values",
+            "Add `refresh_on=[WatchKey(\"app:db:password\")]` so that the provider loads the secret after start-up",
+            "Pass `keyvault_credential=credential` to `load` so that the provider can resolve Key Vault references",
+            "Replace the reference with the secret's value in App Configuration so that no vault call is needed"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The provider resolves **Key Vault references** only when it has a credential for Key Vault, passed as **`keyvault_credential`**. It then reads the secret and returns its value.\n\n- Data Owner writes key-values in the store; the secret is still in Key Vault.\n- Secrets belong in Key Vault, not as App Configuration values.\n- `refresh_on` controls dynamic refresh, not how references are resolved.",
+          "references": [
+            {
+              "title": "Keys and values in Azure App Configuration",
+              "url": "https://learn.microsoft.com/azure/azure-app-configuration/concept-key-value"
+            },
+            {
+              "title": "Quickstart: Python configuration provider for Azure App Configuration",
+              "url": "https://learn.microsoft.com/azure/azure-app-configuration/quickstart-python-provider"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "Your team builds a dozen Python service images in Azure Container Registry. Each Dockerfile starts `FROM myregistry.azurecr.io/base/python:3.12-slim`, a copy of a public image that the platform team refreshes when security patches are released. The services must be rebuilt automatically whenever that copy is updated, without anyone running builds by hand. What should you do?",
+          "options": [
+            "Run `az acr import` for each service image on a schedule so that the registry copies pick up the patched base layers",
+            "Create an ACR task per service with a source code commit trigger, and ask developers to commit after each base update",
+            "Create an ACR task per service with a timer trigger that rebuilds every image every night at 02:00 UTC",
+            "Create an ACR task per service with a base image update trigger, and run each task once manually after creating it"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **base image update trigger** fires when the image in the `FROM` line changes, which is exactly the requirement. ACR Tasks learns an image's base image dependencies when the task runs, so you run the task once after creating it.\n\n- A commit trigger fires on source changes, not on base image updates, and depends on people remembering.\n- A nightly timer rebuilds even when nothing changed and can leave images unpatched for up to a day.\n- `az acr import` copies images between registries; it does not rebuild your service images on a new base.",
+          "references": [
+            {
+              "title": "About base image updates for ACR Tasks",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-tasks-base-images"
+            },
+            {
+              "title": "Automate container image builds with ACR Tasks",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-tasks-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Three Python services, `web`, `search-api` and `embedder`, send telemetry to one Application Insights resource with the Azure Monitor OpenTelemetry Distro. On the application map they can't be told apart. What should you do?",
+          "options": [
+            "Add a custom span attribute `service=<name>` at the start of every request span",
+            "Set `OTEL_SERVICE_NAME` in each service so that it reports its own cloud role name",
+            "Set `sampling_ratio` to a different value in each service so that traffic differs",
+            "Give each service its own Application Insights connection string and resource"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **cloud role name** comes from the `service.name` resource attribute, which you set with **`OTEL_SERVICE_NAME`**. Each service then appears as its own node on the application map.\n\n- Separate resources split the data and break the end-to-end view of one transaction.\n- A span attribute doesn't set the role name that the map groups by.\n- Sampling controls volume, not identity.",
+          "references": [
+            {
+              "title": "Configure Azure Monitor OpenTelemetry",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-configuration"
+            },
+            {
+              "title": "Application Map in Application Insights",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/app-map"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "You deploy a Deployment to an Azure Kubernetes Service (AKS) cluster. Its Pods stay in `ImagePullBackOff`, and `kubectl describe pod` shows `401 Unauthorized` from `myregistry.azurecr.io`. The image name and tag are correct. You must fix the problem without storing registry credentials in the cluster. What should you do?",
+          "options": [
+            "Run `az aks update --attach-acr myregistry` so that the cluster's kubelet identity gets the AcrPull role",
+            "Change the Deployment's `imagePullPolicy` to `Always` so that the nodes retry the pull with fresh credentials",
+            "Create a Kubernetes Secret of type `docker-registry` with the registry admin user and set `imagePullSecrets`",
+            "Enable workload identity on the cluster and annotate the Deployment's service account with a client ID"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`--attach-acr` assigns **AcrPull** on the registry to the cluster's **kubelet identity**, the managed identity the nodes use to pull images. No pull secret is needed.\n\n- An image pull secret with the admin user stores a shared credential in the cluster, which the requirement rules out.\n- Workload identity lets application code in Pods call Azure services; image pulls are done by the kubelet, not by the Pod's service account.\n- `imagePullPolicy` controls when the image is pulled, not which credentials are used.",
+          "references": [
+            {
+              "title": "Authenticate with Azure Container Registry from Azure Kubernetes Service",
+              "url": "https://learn.microsoft.com/azure/aks/cluster-container-registry-integration"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container app uses a custom `azure-servicebus` scale rule that authenticates with a managed identity. Messages pile up in the queue, but the app stays at zero replicas. The console log is empty. Where should you look first for the cause?",
+          "options": [
+            "The console logs, with `az containerapp logs show --type console` or the ContainerAppConsoleLogs table",
+            "The system logs, with `az containerapp logs show --type system` or the ContainerAppSystemLogs table",
+            "The Container insights ContainerLogV2 table, filtered to the app's namespace and container name",
+            "The Service Bus namespace's activity log, filtered to write operations on the `orders` queue"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Scaler errors such as failed authentication are platform events, so they appear in the **system logs** of the container app, not in the console output.\n\n- Console logs contain what the container writes, and there are no replicas running to write anything.\n- The activity log records management operations on the namespace, not data-plane reads by KEDA.\n- ContainerLogV2 belongs to Container insights on AKS, not to Azure Container Apps.",
+          "references": [
+            {
+              "title": "Application logging in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/logging"
+            },
+            {
+              "title": "Set scaling rules in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/scale-app"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A Python service on Azure Container Apps connects to Azure Database for PostgreSQL flexible server with psycopg. Its managed identity has been mapped to the database role `my-app-identity` with `pgaadauth_create_principal`. No database password may exist for the app. How should the code connect?",
+          "options": [
+            "Store a password for `my-app-identity` in Key Vault and read it at start-up with `SecretClient`",
+            "Request a token for `https://ossrdbms-aad.database.windows.net/.default` and pass it as the password",
+            "Pass the managed identity's client ID as the password, and the identity's object ID as the user name",
+            "Request a token for `https://management.azure.com/.default` and pass it in the connection's `options`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "With Microsoft Entra authentication, the app gets an access token for the **`ossrdbms-aad`** scope (for example with `DefaultAzureCredential`) and passes the token string as the **password**, with the role name as the user.\n\n- A token for Azure Resource Manager isn't accepted by the database.\n- A client ID is not a credential.\n- A password in Key Vault is still a database password, which the requirement rules out.",
+          "references": [
+            {
+              "title": "Microsoft Entra authentication with Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-azure-ad-authentication"
+            },
+            {
+              "title": "Connect with Microsoft Entra ID to Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-configure-sign-in-azure-ad-authentication"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A shopping assistant reads product details through cache-aside with Azure Managed Redis. Entries are written with `SET product:<id> <json> EX 300`. After a price change, customers sometimes see the old price for up to five minutes. Prices must appear immediately after an update. What should you do?",
+          "options": [
+            "After writing the new price to the database, delete the `product:<id>` key so that the next read reloads it",
+            "Switch the cache to the Flash Optimized tier so that updates reach the cached entries more quickly",
+            "Before writing the new price to the database, run `EXPIRE product:<id> 300` to restart the key's expiry",
+            "Change the eviction policy to `noeviction` so that stale entries can't be removed before they are read"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In **cache-aside**, the application invalidates the entry when the source changes: write the database, then **delete** the key. The next read misses and reloads the current value.\n\n- `EXPIRE` with the same TTL extends the life of the stale value.\n- The eviction policy decides what to remove when memory is full; it doesn't remove stale data on update.\n- The tier doesn't change how the application invalidates entries.",
+          "references": [
+            {
+              "title": "Cache-Aside pattern",
+              "url": "https://learn.microsoft.com/azure/architecture/patterns/cache-aside"
+            },
+            {
+              "title": "What is Azure Managed Redis?",
+              "url": "https://learn.microsoft.com/azure/azure-cache-for-redis/managed-redis/managed-redis-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Users report that an API feels slow since a release, but its average duration looks normal. In Application Insights, you need a chart of the median and the slow tail of request durations for `search-api` over the last hour, in five-minute buckets. Which query should you run?",
+          "options": [
+            "`requests | where timestamp > ago(1h) and cloud_RoleName == \"search-api\" | top 5 by duration desc | project timestamp, name, duration | render timechart`",
+            "`requests | where timestamp > ago(1h) and cloud_RoleName == \"search-api\" | summarize percentiles(duration, 50, 95, 99) by bin(timestamp, 5m) | render timechart`",
+            "`requests | where timestamp > ago(1h) and cloud_RoleName == \"search-api\" | summarize avg(duration), max(duration) by bin(timestamp, 1h) | render timechart`",
+            "`dependencies | where timestamp > ago(1h) and cloud_RoleName == \"search-api\" | summarize percentiles(duration, 50, 95) by name | render timechart`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`percentiles(duration, 50, 95, 99)` shows the median and the slow tail, and `by bin(timestamp, 5m)` groups rows into five-minute buckets for `render timechart`.\n\n- Averages hide the tail, and one-hour bins give a single point for the last hour.\n- `top 5` lists individual slow requests, not a trend.\n- The `dependencies` table holds outgoing calls, not the API's own request durations, and grouping by name gives no time axis.",
+          "references": [
+            {
+              "title": "percentile(), percentiles() aggregation functions",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/percentiles-aggregation-function"
+            },
+            {
+              "title": "summarize operator",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/summarize-operator"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "You add a correlation filter rule `region = 'eu'` to the `shipping-eu` subscription on the `orders` topic. Messages with other regions still arrive in `shipping-eu`. What is the most likely cause?",
+          "options": [
+            "The rule needs a SQL action `SET region = 'eu'` before the correlation filter can match anything",
+            "Correlation filters are evaluated only on Premium namespaces, so the rule is ignored on Standard",
+            "Correlation filters compare only system properties, so `region` must be put in the message body",
+            "The subscription still has its `$Default` rule with a true filter, which matches every message"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A new subscription gets a rule named **`$Default`** with a **TrueFilter**. A message enters the subscription if any rule matches, so you delete `$Default` when you add your own rules.\n\n- Correlation filters can match application properties such as `region`.\n- Filters work on Standard and Premium.\n- Actions change properties of the copy that enters the subscription; they aren't needed for a filter to match.",
+          "references": [
+            {
+              "title": "Service Bus topic filters and actions",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/topic-filters"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container app reads `DB_PASSWORD` from an environment variable set with `secretref:db-pass`. You update the app secret `db-pass` with `az containerapp secret set` after a password rotation. Several minutes later, the running replicas still connect with the old password. What is the most likely cause?",
+          "options": [
+            "The app runs on the Consumption profile, which reads secrets only when the environment itself is recreated",
+            "Secrets are revision-scope settings, so the update created a new inactive revision that must be activated by hand",
+            "The `secretref:` prefix caches the value for 24 hours, so the replicas will pick up the new password the next day",
+            "Secrets are application-scope settings, so running revisions keep the old value until they are restarted or replaced"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Changing a secret is an **application-scope** change: it doesn't create a revision, and running revisions keep the old value until you **restart** them (`az containerapp revision restart`) or deploy a new revision.\n\n- A secret change doesn't create a revision at all, inactive or otherwise.\n- The 24-hour refresh applies to unversioned Key Vault references in App Service, not to `secretref:`.\n- The workload profile doesn't change how secrets are delivered; no environment rebuild is needed.",
+          "references": [
+            {
+              "title": "Manage secrets in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/manage-secrets"
+            },
+            {
+              "title": "Update and deploy changes in Azure Container Apps (revisions)",
+              "url": "https://learn.microsoft.com/azure/container-apps/revisions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A worker reads Service Bus messages in peek-lock mode. When a downstream API returns a transient error, the worker should release the message so that it can be retried soon, by this worker or another one. Which call should the worker make?",
+          "options": [
+            "`receiver.abandon_message(msg)`",
+            "`receiver.defer_message(msg)`",
+            "`receiver.renew_message_lock(msg)`",
+            "`receiver.complete_message(msg)`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**`abandon_message`** releases the lock, so the message becomes available again and its delivery count goes up. If it keeps failing, it is dead-lettered after the max delivery count.\n\n- `complete_message` removes the message as if the work were done.\n- `defer_message` sets the message aside; it can be read only by its sequence number with `receive_deferred_messages`.\n- Renewing the lock keeps the message with this worker instead of releasing it.",
+          "references": [
+            {
+              "title": "Message transfers, locks and settlement",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/message-transfers-locks-settlement"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A team deploys a FastAPI container to an Azure App Service Linux web app. The container starts Uvicorn on port 8000. The container log shows the app started, but the site never responds and App Service reports that the container did not respond to HTTP pings. What should you do?",
+          "options": [
+            "Turn on the web app's system-assigned managed identity so that App Service can reach the container on startup",
+            "Add the app setting `WEBSITES_PORT=8000` so that App Service routes requests to the port the container listens on",
+            "Scale the App Service plan up to a Premium v3 tier so that the container gets enough memory to answer the pings",
+            "Add the app setting `WEBSITES_CONTAINER_START_TIME_LIMIT=8000` so that App Service waits longer for the container"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "App Service detects the common ports 80 and 8080. For any other port, set **`WEBSITES_PORT`** so that traffic and health pings go to the port the container listens on.\n\n- Raising the start time limit only waits longer; the pings still go to the wrong port.\n- The app has started, so memory is not the problem, and scaling up doesn't change the routed port.\n- A managed identity is for calling other Azure services, not for routing traffic into the container.",
+          "references": [
+            {
+              "title": "Configure a custom container for Azure App Service",
+              "url": "https://learn.microsoft.com/azure/app-service/configure-custom-container"
+            },
+            {
+              "title": "Azure App Service on Linux FAQ",
+              "url": "https://learn.microsoft.com/troubleshoot/azure/app-service/faqs-app-service-linux"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A catalogue API stores products in a Cosmos DB for NoSQL container partitioned on `/category`. The most frequent request fetches one product when the API already knows its `id` and `category`. The code currently runs `SELECT * FROM c WHERE c.id = @id` without a partition key. You need the lowest RU charge and latency for this request. What should you do?",
+          "options": [
+            "Call `container.upsert_item` with the product's `id` so that the SDK returns the stored item",
+            "Call `container.query_items` with the same query and `enable_cross_partition_query=True`",
+            "Call `container.query_items` with the same query and `max_item_count=1` for a single page",
+            "Call `container.read_item(item=product_id, partition_key=category)` to do a point read"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **point read** with `read_item` addresses one item by its id and partition key value. It goes straight to one partition and is the cheapest way to fetch one item (about 1 RU for a 1 KB item).\n\n- `enable_cross_partition_query=True` lets the query fan out to every partition, which costs more, not less.\n- `max_item_count` sets the page size; the query still runs and still fans out without a partition key.\n- `upsert_item` writes the item, which costs more than a read and could overwrite data.",
+          "references": [
+            {
+              "title": "Quickstart: Azure Cosmos DB for NoSQL client library for Python",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/quickstart-python"
+            },
+            {
+              "title": "Request Units in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/request-units"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A webhook handles events from an Event Grid custom topic. During long outages, events that run out of delivery attempts are lost. Undeliverable events must be kept for later replay, and no storage key may be stored anywhere. The topic has a system-assigned managed identity. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Give the topic's managed identity Storage Blob Data Contributor on the dead-letter storage account",
+            "Change the event subscription's delivery schema to the Event Grid schema to turn on dead-lettering",
+            "Set a dead-letter destination on the event subscription that points to a Blob Storage container",
+            "Raise the event subscription's maximum delivery attempts to 100 so that the retries never run out",
+            "Enable duplicate detection on the custom topic so that retried events are stored only one time"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Without a **dead-letter destination**, an event that runs out of attempts or time is dropped. Pointing the subscription at a **Blob Storage container** keeps it, and Event Grid can write there with the topic's **managed identity** when that identity has **Storage Blob Data Contributor**.\n\n- Maximum delivery attempts range from 1 to 30, and retries also stop when the event's time-to-live ends.\n- Dead-lettering works with both schemas.\n- Event Grid topics have no duplicate detection setting; that is a Service Bus feature.",
+          "references": [
+            {
+              "title": "Set dead-letter location and retry policy",
+              "url": "https://learn.microsoft.com/azure/event-grid/manage-event-delivery"
+            },
+            {
+              "title": "Event Grid message delivery and retry",
+              "url": "https://learn.microsoft.com/azure/event-grid/delivery-and-retry"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "On a new Azure Database for PostgreSQL flexible server, a developer runs `CREATE EXTENSION vector;` in the `appdb` database and receives an error saying the extension is not allow-listed. What should you do first?",
+          "options": [
+            "Connect as the Microsoft Entra admin to the `postgres` database, then grant `CREATE` on `appdb`",
+            "Install the `pgvector` Python package on the client, then run `register_vector` on the connection",
+            "Add `vector` to the `shared_preload_libraries` server parameter, then restart the server instance",
+            "Add `vector` to the `azure.extensions` server parameter, then run `CREATE EXTENSION vector` again"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Flexible server only lets you create extensions that are on its allow-list. Add the extension to **`azure.extensions`** (for example with `az postgres flexible-server parameter set`), then run `CREATE EXTENSION`.\n\n- `vector` doesn't need to be preloaded; the error is about the allow-list.\n- The Python package registers the type on the client but can't create the server extension.\n- The error isn't about privileges; even an admin can't create an extension that isn't allow-listed.",
+          "references": [
+            {
+              "title": "Extensions in Azure Database for PostgreSQL flexible server",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-extensions"
+            },
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A malformed message in the `jobs` queue fails every time a worker processes it. After several attempts it disappears from the queue. You need to read such messages and see why they were removed. Which code should you use?",
+          "options": [
+            "```python\nreceiver = client.get_queue_receiver(\n    queue_name=\"jobs\", receive_mode=ServiceBusReceiveMode.PEEK_LOCK)\nfor msg in receiver.receive_messages(max_wait_time=5):\n    print(msg.dead_letter_reason)\n```",
+            "```python\nreceiver = client.get_queue_receiver(\n    queue_name=\"jobs\", session_id=NEXT_AVAILABLE_SESSION)\nfor msg in receiver.receive_messages(max_wait_time=5):\n    print(msg.delivery_count)\n```",
+            "```python\nreceiver = client.get_queue_receiver(\n    queue_name=\"jobs\", sub_queue=ServiceBusSubQueue.DEAD_LETTER)\nfor msg in receiver.receive_messages(max_wait_time=5):\n    print(msg.dead_letter_reason)\n```",
+            "```python\nreceiver = client.get_queue_receiver(\n    queue_name=\"jobs/$deadletter\", max_wait_time=5)\nfor msg in receiver.receive_deferred_messages([1]):\n    print(msg.delivery_count)\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "When the delivery count passes the queue's max delivery count, the message is moved to the **dead-letter queue** with the reason `MaxDeliveryCountExceeded`. Read it with `sub_queue=ServiceBusSubQueue.DEAD_LETTER` and check `dead_letter_reason`.\n\n- A peek-lock receiver on the main queue no longer sees the message.\n- Sessions group related messages; the queue doesn't use sessions, and dead-lettered messages aren't in a session.\n- The dead-letter path is `<entity>/$deadletterqueue`, and deferred messages are a different feature that needs their sequence numbers.",
+          "references": [
+            {
+              "title": "Overview of Service Bus dead-letter queues",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-dead-letter-queues"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "An API runs in Azure Container Apps in single revision mode as revision `api--v142`. You deploy version 1.5.0 and want only 20% of production traffic to reach it, while 80% stays on the current revision, so that you can roll back without redeploying. What should you do?",
+          "options": [
+            "Keep single revision mode and set `--min-replicas` so that the new revision gets 20% of the replicas",
+            "Deploy the new version as a second container app in the same environment with internal ingress enabled",
+            "Switch the app to multiple revision mode, deploy the new revision, then set revision weights of 80 and 20",
+            "Add an HTTP scale rule with a concurrency of 20 to the new revision so that it receives a smaller share"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Traffic splitting between revisions needs **multiple revision mode**, then `az containerapp ingress traffic set --revision-weight api--v142=80 api--v150=20`. Rolling back means setting the new weight to 0.\n\n- In single revision mode, the new revision replaces the old one when it is ready.\n- Replica counts don't control the share of traffic between revisions.\n- A second app with internal ingress isn't reachable by internet clients and gets no share of the main app's traffic.\n- Scale rules decide replica counts, not traffic weights.",
+          "references": [
+            {
+              "title": "Traffic splitting in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/traffic-splitting"
+            },
+            {
+              "title": "Update and deploy changes in Azure Container Apps (revisions)",
+              "url": "https://learn.microsoft.com/azure/container-apps/revisions"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "You deploy a Linux container web app on Azure App Service from `myregistry.azurecr.io/api:1.4.2`. The registry's admin user is disabled, and the security team forbids storing registry passwords anywhere. The web app has a system-assigned managed identity. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Store a repository-scoped token in the `DOCKER_REGISTRY_SERVER_PASSWORD` app setting",
+            "Set the site property `acrUseManagedIdentityCreds` to `true` on the web app",
+            "Assign the web app's managed identity the AcrPull role on the registry",
+            "Assign the web app's managed identity the AcrPush role on the resource group",
+            "Set the app setting `WEBSITES_PORT` to the registry's login server port"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "App Service pulls with the managed identity when the identity has **AcrPull** on the registry and the site property **`acrUseManagedIdentityCreds`** is `true`.\n\n- A token in an app setting is a stored credential, which the requirement forbids.\n- AcrPush grants more than needed; pulling needs only AcrPull, and the role must cover the registry.\n- `WEBSITES_PORT` tells App Service which port the container listens on; it has nothing to do with the registry.",
+          "references": [
+            {
+              "title": "Configure a custom container for Azure App Service",
+              "url": "https://learn.microsoft.com/azure/app-service/configure-custom-container"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A container app has two user-assigned managed identities. Its Python code calls `SecretClient(vault_url, credential=DefaultAzureCredential())`, and requests to Key Vault fail because the platform can't tell which identity to use. The identity `id-secrets` has the right role. What should you do?",
+          "options": [
+            "Enable the system-assigned identity as well, so that `DefaultAzureCredential` uses it automatically",
+            "Set the environment variable `AZURE_CLIENT_SECRET` to a new client secret created for `id-secrets`",
+            "Create the credential with `DefaultAzureCredential(managed_identity_client_id=\"<client ID of id-secrets>\")`",
+            "Create the credential with `DefaultAzureCredential(exclude_managed_identity_credential=True)` instead"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "When a resource has one or more **user-assigned** identities, tell the credential which one to use by its **client ID**: `DefaultAzureCredential(managed_identity_client_id=...)`, or `ManagedIdentityCredential(client_id=...)`.\n\n- Excluding the managed identity credential leaves no working credential in Azure.\n- Managed identities have no client secret.\n- A system-assigned identity would be a different identity without the role on the vault.",
+          "references": [
+            {
+              "title": "Azure Identity client library for Python",
+              "url": "https://learn.microsoft.com/python/api/overview/azure/identity-readme"
+            },
+            {
+              "title": "What are managed identities for Azure resources?",
+              "url": "https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A query on a Cosmos DB for NoSQL container uses the default indexing policy:\n\n```sql\nSELECT c.id, c.name FROM c\nWHERE c.category = @cat\nORDER BY c.rating DESC, c.price ASC\n```\n\nThe query fails with an error saying the order by query does not have a corresponding composite index. What should you add to the indexing policy?",
+          "options": [
+            "A spatial index on `/rating` and `/price` with the `Point` data type",
+            "A range index on `/rating/?` and a second range index on `/price/?`",
+            "A composite index on `/rating` descending and `/price` ascending",
+            "An excluded path for `/*` and an included path for `/category/?`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`ORDER BY` on two or more properties needs a **composite index** whose paths and sort orders match the query (or are all reversed).\n\n- Separate range indexes, which the default policy already provides, serve single-property sorts only.\n- Spatial indexes serve GeoJSON queries.\n- Excluding paths reduces write cost and index size; it doesn't add the index the query needs.",
+          "references": [
+            {
+              "title": "Indexing policies in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/index-policy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A RAG query filters by tenant and product and orders by `embedding <=> %s LIMIT 10`, using an HNSW index. For small tenants, the query often returns fewer than 10 rows, or none, although matching chunks exist. The server runs pgvector 0.8. What should you do?",
+          "options": [
+            "Rebuild the HNSW index with `m = 4` so that each graph node links to fewer neighbours and scans run faster",
+            "Move the tenant and product filters from `WHERE` into a `HAVING` clause that runs after the `ORDER BY`",
+            "Lower `hnsw.ef_search` to 10 so that the index scan returns exactly the number of rows set by `LIMIT`",
+            "Turn on iterative index scans, for example `SET hnsw.iterative_scan = relaxed_order`, for the query's session"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With an approximate index, PostgreSQL walks the index for a limited number of candidates (up to `hnsw.ef_search`) and then applies the filter, so a strict filter can leave fewer than k rows. **Iterative index scans** (pgvector 0.8+) keep scanning until enough rows pass the filter.\n\n- A smaller `m` lowers recall and doesn't address filtering.\n- Lowering `ef_search` produces even fewer candidates.\n- `HAVING` applies to grouped results and doesn't change how the index scan produces candidates.",
+          "references": [
+            {
+              "title": "How to optimize performance when using pgvector",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector"
+            },
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A team created an IVFFlat index with `lists = 1000` on an empty `chunks` table, then loaded two million embeddings. Recall is now very poor: queries often miss obvious matches. What is the most likely cause?",
+          "options": [
+            "IVFFlat indexes are limited to one million rows, so rows loaded after that limit are not added to the index",
+            "IVFFlat learns its cluster centres from the rows present at build time, so it must be built after the data is loaded",
+            "IVFFlat supports only the Euclidean operator class, so cosine queries return approximate rows in random order",
+            "IVFFlat needs `hnsw.ef_search` raised above `lists` before each query, or it searches only one cluster per query"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "IVFFlat divides vectors into `lists` clusters around centres that are learned from the rows present **when the index is built**. An index built on an empty table gives poor recall; rebuild it after loading, then tune `ivfflat.probes`.\n\n- `hnsw.ef_search` applies to HNSW, not IVFFlat.\n- IVFFlat supports L2, inner product and cosine operator classes.\n- New rows are added to an IVFFlat index; the problem is the poor centres, not a row limit.",
+          "references": [
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            },
+            {
+              "title": "How to optimize performance when using pgvector",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Settings in App Configuration use keys such as `app:settings:timeout`, with unlabelled defaults and production values under the label `prod`. In production, the app must use `prod` values where they exist and defaults otherwise. Which `selects` argument should the Python provider use?",
+          "options": [
+            "`[SettingSelector(key_filter=\"app:*\", label_filter=\"*\")]`, so that every label is loaded in one selector",
+            "`[SettingSelector(key_filter=\"app:*:prod\")]`, so that the label is read from the end of each key",
+            "`[SettingSelector(key_filter=\"app:*\", label_filter=\"\\0\"), SettingSelector(key_filter=\"app:*\", label_filter=\"prod\")]`",
+            "`[SettingSelector(key_filter=\"app:*\", label_filter=\"prod\"), SettingSelector(key_filter=\"app:*\", label_filter=\"\\0\")]`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Selectors load in order, and **later selectors override earlier ones**. Loading the unlabelled defaults first (`\"\\0\"` means no label) and then `prod` gives production values where they exist and defaults elsewhere.\n\n- Loading `prod` first lets the defaults override the production values.\n- A wildcard label loads every label, including other environments, with no guaranteed winner.\n- Labels are separate from keys; they aren't part of the key name.",
+          "references": [
+            {
+              "title": "Keys and values in Azure App Configuration",
+              "url": "https://learn.microsoft.com/azure/azure-app-configuration/concept-key-value"
+            },
+            {
+              "title": "Quickstart: Python configuration provider for Azure App Configuration",
+              "url": "https://learn.microsoft.com/azure/azure-app-configuration/quickstart-python-provider"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A Python service that used to read secrets as a service principal now uses `DefaultAzureCredential` with a managed identity. The vault uses the Azure RBAC permission model, and the identity has the Contributor role on the vault. `get_secret` now returns 403 Forbidden. What should you do?",
+          "options": [
+            "Assign the identity the Owner role on the vault so that it inherits data access",
+            "Pass `retry_total=10` to `SecretClient` so that the call waits for propagation",
+            "Assign the identity the Key Vault Secrets User role on the vault or on the secret",
+            "Add an access policy for the identity while the vault keeps the RBAC model"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Contributor and Owner manage the vault but don't grant access to secret values. Reading secrets needs a **data-plane** role: **Key Vault Secrets User**, at the vault or secret scope.\n\n- Owner is also a control-plane role and doesn't grant secret reads by itself.\n- A vault uses one permission model at a time; access policies are ignored under Azure RBAC.\n- Retries help with throttling or propagation delays, but the role assignment is missing altogether.",
+          "references": [
+            {
+              "title": "Provide access to Key Vault with Azure role-based access control",
+              "url": "https://learn.microsoft.com/azure/key-vault/general/rbac-guide"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A search function makes an embedding call and a database query. You want both calls to appear as children of one span named `embed-and-search`, with an attribute that records how many results were returned. Which code should you use?",
+          "options": [
+            "```python\nlogger.info(\"embed-and-search\", extra={\"search.results\": 0})\nresults = run_query(embed(q))\nlogger.info(\"done\", extra={\"count\": len(results)})\n```",
+            "```python\nspan = tracer.start_span(\"embed-and-search\")\nspan.end()\nresults = run_query(embed(q))\nspan.set_attribute(\"search.results\", len(results))\n```",
+            "```python\nwith tracer.start_as_current_span(\"embed-and-search\") as span:\n    results = run_query(embed(q))\n    span.set_attribute(\"search.results\", len(results))\n```",
+            "```python\nwith tracer.start_as_current_span(\"embed-and-search\") as span:\n    span.set_attribute(\"search.results\", 0)\nresults = run_query(embed(q))\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`start_as_current_span` makes the span **current**, so calls made inside the `with` block become its children, and `set_attribute` records the result count on it.\n\n- Ending the span before the calls means they aren't its children, and attributes set after `end()` are ignored.\n- Running the calls after the `with` block also leaves them outside the span.\n- Log records are exported as traces (log entries), not as a parent span for the calls.",
+          "references": [
+            {
+              "title": "Add and modify Azure Monitor OpenTelemetry",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-add-modify"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A release process pushes `myregistry.azurecr.io/web:2.3.0` after testing. An auditor requires that nobody can push a different image to that tag or delete it, including scheduled clean-up jobs. What should you do?",
+          "options": [
+            "Disable the registry's admin user so that only Microsoft Entra identities can push or delete images",
+            "Run `az acr repository untag` on `web:2.3.0` so that only the digest remains and the tag cannot be reused",
+            "Assign the release pipeline the AcrPull role so that it can no longer push to the `web` repository",
+            "Run `az acr repository update` on `web:2.3.0` with `--write-enabled false` and `--delete-enabled false`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`az acr repository update` sets image attributes. `--write-enabled false` makes the tag immutable, and `--delete-enabled false` stops deletion, including by `acr purge`, which skips locked images.\n\n- `untag` removes the tag, which is the opposite of protecting it.\n- Changing one pipeline's role doesn't stop other identities with AcrPush from overwriting the tag.\n- The admin user is disabled by default and doesn't control which identity can overwrite a tag.",
+          "references": [
+            {
+              "title": "Lock a container image in an Azure container registry",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-image-lock"
+            },
+            {
+              "title": "Recommendations for tagging and versioning container images",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-image-tag-version"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "After a release, Pods of the `orders` Deployment on AKS show `CrashLoopBackOff` with a growing restart count. You need to find out why the container exits. Which two commands give you the most direct evidence? (Choose two.)",
+          "options": [
+            "`kubectl describe pod <pod> -n shop`",
+            "`kubectl logs <pod> -n shop --previous`",
+            "`az aks check-acr --acr myregistry.azurecr.io`",
+            "`kubectl rollout status deployment/orders -n shop`",
+            "`kubectl get endpoints orders -n shop`"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "`kubectl logs --previous` shows the output of the container's last run before it crashed, and `kubectl describe pod` shows the last state with its **exit code** (for example 137 with OOMKilled) and the Events.\n\n- `get endpoints` is for Services that don't route; the container must start first.\n- `az aks check-acr` tests image pulls, but a crash loop means the image was pulled and started.\n- `rollout status` reports that the rollout is stuck, not why the container exits.",
+          "references": [
+            {
+              "title": "Core Kubernetes concepts for Azure Kubernetes Service",
+              "url": "https://learn.microsoft.com/azure/aks/concepts-clusters-workloads"
+            },
+            {
+              "title": "Container insights overview",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/containers/container-insights-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Your Application Insights resource is workspace-based. You write a query directly in the Log Analytics workspace to list failed requests and the exceptions they raised. Which two tables should the query use? (Choose two.)",
+          "options": [
+            "`requests`",
+            "`AzureDiagnostics`",
+            "`AppRequests`",
+            "`ContainerLogV2`",
+            "`AppExceptions`"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "In the Log Analytics workspace, Application Insights data is in tables such as **`AppRequests`** and **`AppExceptions`** (with columns such as `TimeGenerated`, `Success` and `OperationId`).\n\n- `requests` is the table name when you query from the Application Insights resource, not from the workspace.\n- `ContainerLogV2` holds container output collected by Container insights.\n- `AzureDiagnostics` holds resource logs sent by diagnostic settings, not application telemetry.",
+          "references": [
+            {
+              "title": "Create a workspace-based Application Insights resource",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource"
+            },
+            {
+              "title": "Log queries in Azure Monitor",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/logs/log-query-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A new Python function app processes Service Bus messages. It must scale to zero overnight to save cost, scale out quickly in bursts, and reach a Service Bus namespace that allows only private network access through virtual network integration. Which hosting plan should you choose?",
+          "options": [
+            "Linux Consumption, which scales to zero and gets the newest language versions first",
+            "Premium, which scales to zero overnight and keeps pre-warmed instances for bursts",
+            "Dedicated, which scales to zero when the App Service plan's instances are idle",
+            "Flex Consumption, which scales to zero and supports virtual network integration"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Flex Consumption** is the recommended serverless plan: it scales to zero, scales out fast with per-function scaling, and supports **virtual network integration**.\n\n- Linux Consumption retires on 30 September 2028 and gets no new features or language versions.\n- Premium never scales to zero; it keeps at least one instance running.\n- A Dedicated plan runs on instances you pay for whether or not functions run.",
+          "references": [
+            {
+              "title": "Azure Functions Flex Consumption plan hosting",
+              "url": "https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan"
+            },
+            {
+              "title": "Azure Functions hosting options",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-scale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "You want ACR Tasks to build an image, run the unit tests that ship inside it, and push the image only if the tests pass. Which task file meets the requirement?",
+          "options": [
+            "```yaml\nversion: v1.1.0\nsteps:\n  - build: -t $Registry/web:$ID .\n  - cmd: $Registry/web:$ID python -m pytest\n  - push: [\"$Registry/web:$ID\"]\n```",
+            "```yaml\nversion: v1.1.0\nsteps:\n  - build: -t $Registry/web:$ID .\n  - cmd: $Registry/web:$ID python -m pytest\n```",
+            "```yaml\nversion: v1.1.0\nsteps:\n  - cmd: $Registry/web:$ID python -m pytest\n  - build: -t $Registry/web:$ID .\n  - push: [\"$Registry/web:$ID\"]\n```",
+            "```yaml\nversion: v1.1.0\nsteps:\n  - build: -t $Registry/web:$ID .\n  - push: [\"$Registry/web:$ID\"]\n  - cmd: $Registry/web:$ID python -m pytest\n```"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Steps in a multi-step task run in order, and a failing step stops the task. Building first, then running the tests with a `cmd` step, then pushing means the push happens only after the tests pass.\n\n- Pushing before the tests puts an untested image in the registry.\n- Running the tests before the build uses an image that doesn't exist yet.\n- Without a `push` step, the tested image never reaches the registry.",
+          "references": [
+            {
+              "title": "Run multi-step build, test and patch tasks in ACR Tasks",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-tasks-multi-step"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "On the `orders` topic, the `fraud` subscription must receive only orders whose `total` application property is greater than 1,000, and the `eu` subscription must receive orders whose `region` property equals `eu`. Which filter types should you use?",
+          "options": [
+            "A correlation filter for `fraud` and `eu`, because both compare application properties",
+            "A SQL filter for `eu`, because it compares strings, and a correlation filter for `fraud`",
+            "A true filter for `fraud` and `eu`, with SQL actions that remove the unwanted messages",
+            "A SQL filter for `fraud`, because it needs a comparison, and a correlation filter for `eu`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Correlation filters** match exact values and are cheaper to evaluate, so they fit `region = 'eu'`. A range such as `total > 1000` needs a **SQL filter**.\n\n- Correlation filters can't express greater-than comparisons.\n- Using SQL for the equality and correlation for the range reverses the capabilities.\n- A true filter matches everything, and actions modify properties; they can't remove messages.",
+          "references": [
+            {
+              "title": "Service Bus topic filters and actions",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/topic-filters"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A sender sometimes times out while sending to a Service Bus queue and retries, although the first send succeeded. The duplicate jobs cause double charges. Each job has a unique job ID. What should you do?",
+          "options": [
+            "Set a short `time_to_live` on each message so that the duplicate copy expires before delivery",
+            "Receive in receive-and-delete mode so that each job message can be delivered only one time",
+            "Create the queue with duplicate detection enabled, and set each message's `message_id` to the job ID",
+            "Create the queue with sessions enabled, and set each message's `session_id` to the job ID"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Duplicate detection**, enabled when the queue is created, drops a message whose `message_id` was already seen inside the detection window, so a retried send does no harm.\n\n- Sessions order and group messages; they don't remove duplicates.\n- A short time-to-live can expire both copies, and doesn't tell them apart.\n- Receive-and-delete affects how each message is received, not whether two copies were sent.",
+          "references": [
+            {
+              "title": "Duplicate detection in Azure Service Bus",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/duplicate-detection"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A RAG service uses an HNSW index built with default settings. A recall check against exact results shows that the index misses some true neighbours. You want better recall for queries, accepting slightly higher latency, without rebuilding the index. What should you do?",
+          "options": [
+            "Raise `hnsw.ef_search` for the session or with `SET LOCAL` in the query's transaction",
+            "Raise `maintenance_work_mem` for the session so that the query can sort more rows",
+            "Raise `ef_construction` with `ALTER INDEX` so that the existing graph gets more links",
+            "Raise `ivfflat.probes` for the session so that the query searches more of the graph"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**`hnsw.ef_search`** sets how many candidates a query keeps. A higher value means better recall and more latency, and it applies at query time with no rebuild.\n\n- `ef_construction` is a build-time setting; using it means rebuilding the index.\n- `ivfflat.probes` applies to IVFFlat indexes.\n- `maintenance_work_mem` speeds index builds, not queries.",
+          "references": [
+            {
+              "title": "How to optimize performance when using pgvector",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector"
+            },
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "An Azure Managed Redis cache holds two kinds of data: product cache entries, all written with an expiry, and user session records without an expiry that must not be removed when memory runs low. Which eviction policy should you use?",
+          "options": [
+            "`volatile-lru`, which removes only least recently used keys that have an expiry",
+            "`allkeys-random`, which removes random keys so that sessions are rarely the ones chosen",
+            "`allkeys-lru`, which removes the least recently used keys of any kind when full",
+            "`noeviction`, which removes nothing so that every write succeeds when memory is full"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**`volatile-lru`** evicts only keys with an expiry, so the cache entries can be removed and the session records, which have none, are kept.\n\n- `allkeys-lru` can evict session records.\n- `noeviction` removes nothing, but writes fail when memory is full; it doesn't make writes succeed.\n- `allkeys-random` can still evict sessions.",
+          "references": [
+            {
+              "title": "What is Azure Managed Redis?",
+              "url": "https://learn.microsoft.com/azure/azure-cache-for-redis/managed-redis/managed-redis-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A developer's Python function project contains `local.settings.json` with `FUNCTIONS_WORKER_RUNTIME`, `AzureWebJobsStorage` and `ServiceBus__fullyQualifiedNamespace`. The developer wants the deployed app in Azure to use the same values and asks whether to commit the file. What should you advise?",
+          "options": [
+            "Commit the file with `IsEncrypted` set to `true`, because Azure decrypts it with the app's managed identity",
+            "Commit the file to source control, because the deployment package uses it as the app settings in Azure",
+            "Rename the file to `host.json` and commit it, because the host reads app settings from that file in Azure",
+            "Keep the file out of source control, and configure the same values as app settings of the function app in Azure"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`local.settings.json` holds app settings for your machine only. It is listed in `.gitignore` and must never be committed. In Azure, the same values are configured as the function app's **app settings**.\n\n- The file isn't used by the app in Azure.\n- `host.json` configures the host (extension bundle, logging, extension settings), not app settings.\n- `IsEncrypted` refers to local encryption with a machine key; Azure doesn't read the file.",
+          "references": [
+            {
+              "title": "Develop Azure Functions locally using Core Tools",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-run-local"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A function app's setting is `@Microsoft.KeyVault(SecretUri=https://kv-demo.vault.azure.net/secrets/api-key/3f1c9e7a0b2d4e6f8a1b2c3d4e5f6a7b)`. After a new version of `api-key` was created, the app still uses the old value days later, even after a restart. What should you do?",
+          "options": [
+            "Add the `@Microsoft.KeyVault` reference to `host.json` so that the host reloads it with the code",
+            "Mark the setting as a deployment slot setting so that App Service re-resolves it on each restart",
+            "Remove the version from the URI so that the reference follows the latest version of the secret",
+            "Grant the app's identity Key Vault Secrets Officer so that the reference can see the new version"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **versioned** Key Vault reference stays pinned to that version. Without a version, the platform picks up a new version within 24 hours, or sooner on a restart or configuration change.\n\n- Reading needs only Key Vault Secrets User; Officer doesn't change which version a pinned reference resolves.\n- Slot settings control swaps, not resolution.\n- `host.json` configures the host and doesn't hold app settings.",
+          "references": [
+            {
+              "title": "Use Key Vault references in App Service and Azure Functions",
+              "url": "https://learn.microsoft.com/azure/app-service/app-service-key-vault-references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container web app on App Service has the app setting `DB_PASSWORD=@Microsoft.KeyVault(VaultName=my-vault;SecretName=db-password)`. The vault uses the Azure RBAC permission model. The app reads `DB_PASSWORD` and receives the literal text `@Microsoft.KeyVault(...)` instead of the password. The web app's system-assigned identity has no role on the vault. What should you do?",
+          "options": [
+            "Rewrite the reference with `SecretUri=` because the `VaultName=` form isn't supported",
+            "Assign the web app's managed identity the Key Vault Reader role on the resource group",
+            "Mark `DB_PASSWORD` as a deployment slot setting so that App Service resolves it on swap",
+            "Assign the web app's managed identity the Key Vault Secrets User role on the vault"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "App Service resolves Key Vault references with the app's **managed identity**, which needs **Key Vault Secrets User** on the vault under the RBAC model. When a reference can't be resolved, the app receives the reference text itself.\n\n- Key Vault Reader allows reading vault metadata, not secret values.\n- Both the `SecretUri=` and the `VaultName=...;SecretName=...` forms are supported.\n- A slot setting controls whether the setting moves during a swap; it doesn't affect resolution.",
+          "references": [
+            {
+              "title": "Use Key Vault references in App Service and Azure Functions",
+              "url": "https://learn.microsoft.com/azure/app-service/app-service-key-vault-references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Several app instances cache a storage account key read from Key Vault and refresh the cache every 15 minutes. When rotation regenerated the key that was in use, the instances failed until their caches refreshed. You need rotation without failures. What should you do?",
+          "options": [
+            "Regenerate the key in use more often, so that each cached key value is valid for a shorter time before it is replaced",
+            "Alternate between the account's two keys: each rotation regenerates the key that isn't in the vault, then stores it",
+            "Disable caching so that every request reads the key from Key Vault and always gets the newest secret version",
+            "Set an activation date on each new secret version so that it becomes readable only after the caches have expired"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **two-credential pattern** keeps the previous credential valid: each rotation regenerates the credential that is **not** currently in the vault and stores it as the new version. Apps move to it as their caches refresh, while the old one keeps working until the next rotation.\n\n- Rotating more often causes failures more often.\n- Reading on every request risks throttling and still fails for in-flight requests using the old key.\n- An activation date delays the new version, but the regenerated key has already invalidated the cached one.",
+          "references": [
+            {
+              "title": "Automate rotation of a secret for resources with two sets of credentials",
+              "url": "https://learn.microsoft.com/azure/key-vault/secrets/tutorial-rotation-dual"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A worker uses this code. When the worker crashes in the middle of `summarise`, the message is lost.\n\n```python\nwith client.get_queue_receiver(\n        queue_name=\"jobs\",\n        receive_mode=ServiceBusReceiveMode.RECEIVE_AND_DELETE) as receiver:\n    for msg in receiver:\n        summarise(str(msg))\n```\n\nWhat should you change?",
+          "options": [
+            "Keep the receive mode and pass an `AutoLockRenewer` so that the message stays locked during work",
+            "Use the default peek-lock mode and call `receiver.complete_message(msg)` after `summarise` succeeds",
+            "Keep the receive mode and call `receiver.abandon_message(msg)` before `summarise` starts the work",
+            "Use peek-lock mode and call `receiver.complete_message(msg)` as soon as the message is received"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "In **receive-and-delete** mode, the message is removed as soon as it is delivered, so a crash loses it. In the default **peek-lock** mode, completing the message only after the work succeeds means a crash lets the lock expire and the message is delivered again.\n\n- A received-and-deleted message has no lock, so it can't be abandoned or renewed.\n- Completing before the work has the same problem as receive-and-delete.",
+          "references": [
+            {
+              "title": "Message transfers, locks and settlement",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/message-transfers-locks-settlement"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "Container insights sends an AKS cluster's data to a Log Analytics workspace. You need to investigate yesterday's incident: what the `orders` containers wrote to stdout, and which Kubernetes events (such as failed pulls and scheduling failures) occurred. Which two tables should you query? (Choose two.)",
+          "options": [
+            "KubeEvents",
+            "ContainerAppSystemLogs_CL",
+            "ContainerLogV2",
+            "AppRequests",
+            "AzureActivity"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "With Container insights, container stdout and stderr lines are in **ContainerLogV2**, and Kubernetes events such as `Failed`, `BackOff` and `FailedScheduling` are in **KubeEvents**.\n\n- AppRequests holds Application Insights request telemetry, not container output.\n- ContainerAppSystemLogs_CL belongs to Azure Container Apps.\n- AzureActivity records control-plane operations on Azure resources, not Kubernetes events.",
+          "references": [
+            {
+              "title": "Query logs from Container insights",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/containers/container-insights-log-query"
+            },
+            {
+              "title": "Container insights overview",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/containers/container-insights-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A registry's storage keeps growing because a nightly build moves the `web:dev` tag, leaving many untagged manifests behind. You need a scheduled clean-up that deletes untagged manifests and tags older than 30 days in the `web` repository, while keeping images that are locked. What should you do?",
+          "options": [
+            "Run `az acr repository untag` for every tag older than 30 days from a scheduled pipeline job",
+            "Run `az acr import --force` nightly so that each tag is replaced and older manifests are dropped",
+            "Create an ACR task with a timer trigger that runs `acr purge --filter 'web:.*' --ago 30d --untagged`",
+            "Create an ACR task with a timer trigger that runs `az acr repository delete --repository web --yes`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`acr purge`, run inside ACR Tasks, deletes tags older than `--ago` and, with `--untagged`, removes manifests left without tags. It skips locked images. A timer trigger runs it on a schedule.\n\n- `az acr repository delete --repository` removes the entire repository, including current images.\n- `untag` removes tags but leaves the manifests, so storage isn't freed.\n- Importing with `--force` overwrites tags and leaves the old manifests untagged, which is the original problem.",
+          "references": [
+            {
+              "title": "Automatically purge images from an Azure container registry",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-auto-purge"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "An app connects through the built-in PgBouncer on port 6432 of a flexible server. After moving to PgBouncer, frequently repeated queries intermittently fail with errors saying a prepared statement does not exist. The app uses psycopg 3 with default settings. What should you do?",
+          "options": [
+            "Turn off automatic preparing with `prepare_threshold=None` in the connection arguments",
+            "Raise `pgbouncer.default_pool_size` so that each client keeps its own server connection",
+            "Connect directly to port 5432 for every query that runs more than a few times per hour",
+            "Turn off TLS with `sslmode=disable` so that PgBouncer can read the statement names"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "PgBouncer uses **transaction pooling** by default, so the next transaction may run on another server connection. Prepared statements are tied to a server connection, and psycopg 3 prepares a statement automatically after it has run a few times. Setting `prepare_threshold=None` turns that off (or confirm that your PgBouncer version and settings support prepared statements).\n\n- Disabling TLS weakens security and doesn't change pooling.\n- Bypassing PgBouncer for hot queries loses the pooling exactly where it matters most.\n- A larger pool still assigns server connections per transaction, not per client.",
+          "references": [
+            {
+              "title": "PgBouncer in Azure Database for PostgreSQL flexible server",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-pgbouncer"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "You deploy a Python function with `@app.cosmos_db_trigger(..., connection=\"CosmosDb\", lease_container_name=\"leases\", create_lease_container_if_not_exists=True)`. The app uses an identity-based connection: `CosmosDb__accountEndpoint` is set, and the managed identity has only a data-plane role. The trigger fails because it can't create or use its leases. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Give the managed identity Cosmos DB Built-in Data Reader on the account",
+            "Set the account's default consistency level to Strong for the lease reads",
+            "Replace `CosmosDb__accountEndpoint` with an account key in `CosmosDb`",
+            "Create the `leases` container ahead of time, with the partition key `/id`",
+            "Give the managed identity Cosmos DB Built-in Data Contributor on the account"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "The trigger stores its checkpoints in a **lease container** and must write to it, so the identity needs **Cosmos DB Built-in Data Contributor**. With a data-plane role alone, the trigger can't create the lease container, so create `leases` (partition key `/id`) ahead of time.\n\n- A reader role can't update leases.\n- An account key works but reintroduces a secret, which identity-based connections avoid.\n- Consistency level doesn't affect lease creation or permissions.",
+          "references": [
+            {
+              "title": "Azure Cosmos DB trigger for Azure Functions",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-cosmosdb-v2-trigger"
+            },
+            {
+              "title": "Change feed processor in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/change-feed-processor"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container app has min replicas 0, max replicas 4, and this scale rule: `--scale-rule-type azure-servicebus --scale-rule-metadata \"queueName=jobs\" \"namespace=sb-demo\" \"messageCount=10\"`. During a burst, 60 messages are waiting in the queue. How many replicas does the app run?",
+          "options": [
+            "1, because `messageCount` is the total number of messages one replica must finish before scaling",
+            "10, because `messageCount` sets the number of replicas that start whenever the queue is not empty",
+            "4, because KEDA targets about 6 replicas for 60 messages and the maximum caps the result",
+            "6, because KEDA targets one replica per 10 messages and the maximum applies only to HTTP rules"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`messageCount` is the **target per replica**, so 60 messages ask for about 6 replicas. The revision's **maximum replicas** (4) still caps the result, so the app runs 4.\n\n- The min and max replica settings apply to every rule type, not only HTTP rules.\n- `messageCount` is not a total that one replica must finish first.\n- `messageCount` is not a replica count.",
+          "references": [
+            {
+              "title": "Set scaling rules in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/scale-app"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container web app on a Standard App Service plan has a `staging` deployment slot. Each slot must use its own database: the `DB_HOST` setting in staging must never move into production when you swap the new image into production. What should you do?",
+          "options": [
+            "Mark `DB_HOST` as a deployment slot setting in both slots",
+            "Move the staging slot to a separate App Service plan first",
+            "Store `DB_HOST` as an environment variable in the Dockerfile",
+            "Use swap with preview, then edit `DB_HOST` before completing"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A setting marked as a **deployment slot setting** (sticky) stays with its slot during a swap, so each slot keeps its own `DB_HOST`.\n\n- A value baked into the image moves with the image, so production would get the staging host.\n- Swap with preview applies the target slot's settings for testing, but editing settings manually on every swap is error-prone and is not how sticky settings work.\n- The plan a slot runs on has nothing to do with which settings move during a swap.",
+          "references": [
+            {
+              "title": "Set up staging environments in Azure App Service",
+              "url": "https://learn.microsoft.com/azure/app-service/deploy-staging-slots"
+            },
+            {
+              "title": "Configure a custom container for Azure App Service",
+              "url": "https://learn.microsoft.com/azure/app-service/configure-custom-container"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Five container apps and two function apps must all read from the same Key Vault and App Configuration store. The security team wants one identity with one set of role assignments, which must keep existing when any single app is deleted and recreated. What should you use?",
+          "options": [
+            "One service principal whose client secret is stored in each app",
+            "A system-assigned managed identity enabled on each of the apps",
+            "The Key Vault's own system-assigned managed identity for all apps",
+            "One user-assigned managed identity attached to all seven apps"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **user-assigned managed identity** is its own Azure resource: it can be attached to many apps, its role assignments are made once, and it survives the deletion of any app.\n\n- A system-assigned identity is tied to one resource and is deleted with it, so roles must be granted per app and again after recreation.\n- A service principal with a stored secret brings back a secret to store and rotate.\n- A vault's identity is for the vault's own calls; apps can't sign in as it.",
+          "references": [
+            {
+              "title": "What are managed identities for Azure resources?",
+              "url": "https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "An Event Grid subscription with a dead-letter container delivers events to a webhook. For some events, the webhook returns **400 Bad Request** because the payload fails validation. What happens to those events?",
+          "options": [
+            "They're retried with exponential back-off for up to 24 hours before they are written to dead-letter",
+            "They're retried immediately up to 30 times, then dropped even though a dead-letter container exists",
+            "They're held in the topic until the webhook returns 200, with no time or attempt limit applied",
+            "They aren't retried, because retrying can't help, and they go straight to the dead-letter container"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Some errors, such as **400 Bad Request** and 413, are **not retried**, because trying again can't help. Those events go straight to dead-letter, or are dropped if no dead-letter destination is set. Event Grid schedules them for dead-lettering at once; the write to the storage container comes a few minutes later.\n\n- Exponential back-off for up to 24 hours or 30 attempts applies to retryable failures such as timeouts and 5xx errors.\n- With a dead-letter destination configured, undeliverable events are written there, not dropped.\n- Event Grid never retries without a limit; time-to-live and attempts always apply.",
+          "references": [
+            {
+              "title": "Event Grid message delivery and retry",
+              "url": "https://learn.microsoft.com/azure/event-grid/delivery-and-retry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "You create an Event Grid subscription that delivers events in the CloudEvents 1.0 schema to a webhook written as a plain HTTP API. Creating the subscription fails because the endpoint validation does not succeed. What should the webhook do?",
+          "options": [
+            "Answer the HTTP OPTIONS request with 200 and a `WebHook-Allowed-Origin` header naming the origin",
+            "Answer the HTTP GET request on its root path with 200 and the Event Grid topic's access key",
+            "Answer the HTTP OPTIONS request with 401 and a `WWW-Authenticate` header for Microsoft Entra ID",
+            "Answer the HTTP POST of a `SubscriptionValidationEvent` with 202 and an empty body to accept"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With the **CloudEvents** schema, Event Grid validates a webhook with the abuse-protection handshake: an HTTP **OPTIONS** request with a `WebHook-Request-Origin` header. The endpoint replies 200 with **`WebHook-Allowed-Origin`** naming that origin.\n\n- `SubscriptionValidationEvent` is used with the Event Grid schema, and it expects the `validationCode` echoed back in a 200 response.\n- Returning a topic key leaks a secret and isn't part of validation.\n- A 401 response fails the handshake.",
+          "references": [
+            {
+              "title": "Webhook event delivery",
+              "url": "https://learn.microsoft.com/azure/event-grid/webhook-event-delivery"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "An HTTP function in the Python v2 model serves `GET /api/items/{id}` and must return 404 when the item doesn't exist. The Cosmos DB container is partitioned on `/id`. Which decorators should the function use?",
+          "options": [
+            "`@app.route(route=\"items/{id}\")` with `@app.cosmos_db_output(..., id=\"{id}\", partition_key=\"{id}\")`",
+            "`@app.route(route=\"items/{id}\")` with `@app.cosmos_db_input(..., id=\"{id}\", partition_key=\"{id}\")`",
+            "`@app.route(route=\"api/items\")` with `@app.cosmos_db_input(..., id=\"{query.id}\", partition_key=\"/id\")`",
+            "`@app.route(route=\"items\")` with `@app.cosmos_db_trigger(..., lease_container_name=\"{id}\")`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`route=\"items/{id}\"` defines a route parameter, and binding expressions such as `{id}` reuse it, so the **Cosmos DB input binding** reads the item by id and partition key before the function runs. If the returned list is empty, the function returns 404.\n\n- The `/api` prefix is added by default, so `api/items` would give `/api/api/items`, and `/id` is a path, not a value.\n- An output binding writes documents; it doesn't read them.\n- A Cosmos DB trigger starts a function on changes and can't be combined with an HTTP trigger.",
+          "references": [
+            {
+              "title": "Azure Functions HTTP trigger",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger"
+            },
+            {
+              "title": "Azure Functions Python developer guide",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-reference-python"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A Python service uses `CosmosClient(url, credential=DefaultAzureCredential())` with a managed identity that holds the Contributor role on the Cosmos DB account. Every `read_item` call fails with 403 Forbidden. The code works when it uses the account key. What should you do?",
+          "options": [
+            "Assign the identity the Owner role on the Cosmos DB account with `az role assignment create`",
+            "Pass `consistency_level=\"Eventual\"` to the client so that reads don't need a data-plane role",
+            "Assign the identity Cosmos DB Account Reader Role on the resource group so it can read data",
+            "Assign the identity Cosmos DB Built-in Data Contributor with `az cosmosdb sql role assignment create`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Reading and writing items is a **data-plane** operation, so the identity needs a Cosmos DB data-plane role such as **Cosmos DB Built-in Data Contributor**, assigned with `az cosmosdb sql role assignment create`.\n\n- Owner and Contributor are control-plane roles: they manage the account but can't read or write items with Entra ID.\n- Cosmos DB Account Reader Role reads account metadata, not items.\n- Consistency level has nothing to do with authorization.",
+          "references": [
+            {
+              "title": "Use data plane role-based access control with Azure Cosmos DB for NoSQL",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/security/how-to-grant-data-plane-role-based-access"
+            },
+            {
+              "title": "Quickstart: Azure Cosmos DB for NoSQL client library for Python",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/quickstart-python"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "An account uses Session consistency. A user saves a chat message through one instance of an API, and the next request, served by a different instance with its own `CosmosClient`, sometimes doesn't see the message. You need read-your-writes for this flow without raising the cost of every read. What should you do?",
+          "options": [
+            "Change the account's default consistency level to Strong for the whole Cosmos DB account",
+            "Return the `x-ms-session-token` from the write and pass it as `session_token` on the later read",
+            "Add a composite index on `/userId` and `/_ts` so that the newest messages are read first",
+            "Set `consistency_level=\"Strong\"` on the second instance's `CosmosClient` constructor"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "One client is one session, so it sees its own writes. When the write and the read happen in different instances, pass the **session token** from the write response to the read with `session_token`.\n\n- Strong consistency for the account raises latency and roughly doubles read RUs for every request.\n- A client can choose a weaker level than the account default, never a stronger one.\n- An index changes query cost, not how fresh replicated data is.",
+          "references": [
+            {
+              "title": "Consistency levels in Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/consistency-levels"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A developer builds a Python function app's zip package on a Windows laptop and deploys it. In Azure, a function that imports a package with native code fails to load. What should you do?",
+          "options": [
+            "Publish the same zip again with `--slot staging`, and then swap the staging slot into production",
+            "Add the package name to `host.json` under `extensionBundle` so that the host installs it at start-up",
+            "Publish with `func azure functionapp publish`, which builds the Python package remotely on Linux",
+            "Set `FUNCTIONS_EXTENSION_VERSION` to `~3` so that the host can load native Windows packages again"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Python function apps run on Linux. With **Core Tools** (`func azure functionapp publish`), the package is built **remotely** so dependencies match Linux.\n\n- Deploying the same Windows-built package to a slot reproduces the same failure.\n- The extension bundle supplies binding extensions, not Python packages.\n- Runtime version 4 is current, and older versions don't load Windows binaries on Linux.",
+          "references": [
+            {
+              "title": "Deployment technologies in Azure Functions",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-deployment-technologies"
+            },
+            {
+              "title": "Azure Functions Python developer guide",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-reference-python"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "Two workers sometimes update the same Cosmos DB item at the same time, and one update silently overwrites the other. You need the second writer to detect the conflict, re-read the item and retry. Which code should you use?",
+          "options": [
+            "`container.upsert_item(body=doc, partition_key=doc[\"category\"], match_condition=MatchConditions.Unconditionally)`",
+            "`container.replace_item(item=doc[\"id\"], body=doc, etag=doc[\"_etag\"], match_condition=MatchConditions.IfNotModified)`",
+            "`container.replace_item(item=doc[\"id\"], body=doc, session_token=doc[\"_ts\"], match_condition=MatchConditions.IfModified)`",
+            "`container.upsert_item(body=doc, etag=doc[\"_etag\"], match_condition=MatchConditions.IfPresent)`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "For **optimistic concurrency**, send the item's `_etag` with an if-match condition (`MatchConditions.IfNotModified`). If someone changed the item first, the call fails with HTTP 412 and the worker re-reads and retries.\n\n- `_ts` is a timestamp, not a session token, and `IfModified` would allow the write only when the item has changed, which is the opposite of what is needed.\n- `IfPresent` checks that the item exists, not that it is unchanged.\n- An unconditional upsert overwrites whatever is there, which is the current problem.",
+          "references": [
+            {
+              "title": "Transactions and optimistic concurrency control",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/database-transactions-optimistic-concurrency"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A Python app publishes `com.example.order.created` CloudEvents to an Event Grid custom topic with `DefaultAzureCredential`, and the event data includes `total`. Only orders with a total above 1,000 must go to a Service Bus review queue. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Add a subject begins with filter of `1000` to the event subscription for the queue",
+            "Assign the app's identity the EventGrid Data Sender role on the custom topic",
+            "Assign the app's identity the Azure Service Bus Data Sender role on the custom topic",
+            "Add an advanced filter `data.total NumberGreaterThan 1000` to the event subscription",
+            "Add a SQL filter `total > 1000` to the Service Bus queue that receives the events"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "Publishing with Microsoft Entra ID needs the **EventGrid Data Sender** role on the topic. An **advanced filter** on the event subscription, such as `NumberGreaterThan` on `data.total`, sends only large orders to the queue.\n\n- Azure Service Bus Data Sender is a Service Bus role; it grants nothing on an Event Grid topic.\n- A subject filter compares text prefixes and can't compare numbers in the data.\n- SQL filters belong to Service Bus topic subscriptions, not queues.",
+          "references": [
+            {
+              "title": "Publish events to Azure Event Grid custom topics",
+              "url": "https://learn.microsoft.com/azure/event-grid/post-to-custom-topic"
+            },
+            {
+              "title": "Understand event filtering for Event Grid subscriptions",
+              "url": "https://learn.microsoft.com/azure/event-grid/event-filtering"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A team is moving functions from the Python v1 programming model to the v2 model. Which two statements describe the v2 model? (Choose two.)",
+          "options": [
+            "Each function needs a `function.json` file next to its code to declare its trigger and bindings",
+            "A function can have two triggers, such as an HTTP route and a timer, to share the same code",
+            "A binding's `connection` argument holds the full connection string of the target service",
+            "Triggers and bindings are declared with decorators in code, starting from `function_app.py`",
+            "Each function has exactly one trigger, and it can have any number of input and output bindings"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "In the v2 model, triggers and bindings are **decorators** in your code, with `function_app.py` as the entry point and no `function.json`. Every function has **exactly one trigger** and zero or more bindings.\n\n- `function.json` belongs to the v1 model.\n- A function can't have two triggers.\n- `connection` names an **app setting** (or prefix), not a literal connection string.",
+          "references": [
+            {
+              "title": "Azure Functions Python developer guide",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-reference-python"
+            },
+            {
+              "title": "Azure Functions triggers and bindings concepts",
+              "url": "https://learn.microsoft.com/azure/azure-functions/functions-triggers-bindings"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A flexible server handles both document ingestion and heavy vector search traffic. Search latency rises when ingestion runs, because both compete for CPU. A few seconds of delay before new chunks become searchable is acceptable. What should you do?",
+          "options": [
+            "Move the server to the Burstable tier so that CPU credits absorb ingestion peaks",
+            "Add a read replica and send the search queries to it, keeping writes on the primary",
+            "Enable storage autogrow so that ingestion and search no longer compete for IOPS",
+            "Enable zone-redundant high availability and send search queries to the standby"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Read replicas** are read-only copies kept up to date asynchronously. Sending search queries to a replica keeps the primary free for writes; the slight replication lag is acceptable here.\n\n- The high availability standby is not used for reads.\n- Autogrow adds storage space when the disk fills; the contention here is CPU.\n- Burstable is for light workloads, and its credits run out under sustained load.",
+          "references": [
+            {
+              "title": "Read replicas in Azure Database for PostgreSQL flexible server",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-read-replicas"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A failed request has the `operation_Id` `4bf92f3577b34da6a3ce929d0e0e4736`. You need to read the warning and error log lines that the service wrote during that request, in time order, in Application Insights Logs. Which query should you run?",
+          "options": [
+            "`exceptions | where operation_Id == \"4bf92f3577b34da6a3ce929d0e0e4736\" | summarize count() by type, outerMessage`",
+            "`traces | where operation_Id == \"4bf92f3577b34da6a3ce929d0e0e4736\" and severityLevel >= 2 | order by timestamp asc`",
+            "`traces | where operation_Id == \"4bf92f3577b34da6a3ce929d0e0e4736\" and severityLevel <= 2 | order by timestamp desc`",
+            "`requests | where operation_Id == \"4bf92f3577b34da6a3ce929d0e0e4736\" and success == false | order by timestamp asc`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Log messages are in the **`traces`** table, linked to their request by `operation_Id`. `severityLevel` runs from 0 (verbose) to 4 (critical), so `>= 2` keeps warnings and above, and ascending `timestamp` gives time order.\n\n- `<= 2` keeps verbose, information and warning lines but drops errors, and descending order reverses the timeline.\n- `requests` holds the request itself, not its log lines.\n- `exceptions` holds exceptions, grouped here into counts rather than read in order.",
+          "references": [
+            {
+              "title": "Kusto Query Language overview",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/"
+            },
+            {
+              "title": "Log queries in Azure Monitor",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/logs/log-query-overview"
+            },
+            {
+              "title": "AppTraces table reference",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/apptraces"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A new Deployment on AKS requests `cpu: 2` and `memory: 8Gi` per Pod. Its Pods stay `Pending`, and `kubectl describe pod` shows `FailedScheduling: 0/3 nodes are available: 3 Insufficient memory.` The cluster has one node pool with the cluster autoscaler disabled. Which action resolves the problem?",
+          "options": [
+            "Lower the Pods' memory requests, or add nodes with enough memory, for example by enabling the cluster autoscaler",
+            "Grant the cluster's kubelet identity the AcrPull role on the registry so that the nodes can pull the image",
+            "Add a liveness probe to the container so that the kubelet restarts Pods that fail to start in time",
+            "Raise the Pods' memory limits above the requests so that the scheduler can place them on any node"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`Insufficient memory` in a **FailedScheduling** event means no node has enough unreserved memory for the Pod's **requests**. Lower the requests, or add capacity, for example by enabling the cluster autoscaler or adding a larger node pool.\n\n- AcrPull fixes image pull errors, but a Pending Pod hasn't been scheduled yet.\n- A liveness probe applies to running containers.\n- Scheduling uses requests, not limits, so raising limits doesn't help.",
+          "references": [
+            {
+              "title": "Cluster autoscaling in AKS",
+              "url": "https://learn.microsoft.com/azure/aks/cluster-autoscaler"
+            },
+            {
+              "title": "Core Kubernetes concepts for Azure Kubernetes Service",
+              "url": "https://learn.microsoft.com/azure/aks/concepts-clusters-workloads"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A chatbot uses a semantic cache in Azure Managed Redis: it runs a KNN 1 query on the cache index with the COSINE distance metric and returns the cached answer when the distance is below a threshold. Users report receiving answers to questions that are related to theirs but different. What should you do?",
+          "options": [
+            "Switch the index's vector algorithm from HNSW to FLAT so that the cache uses exact search",
+            "Raise the distance threshold so that more cached answers are reused for similar questions",
+            "Remove the expiry from cache entries so that the index keeps more prompts to compare against",
+            "Lower the distance threshold, testing it with prompt pairs that should and shouldn't match"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With COSINE, the KNN score is a **distance**: smaller means more similar. Wrong-but-related answers mean the threshold is too loose, so **lower** it, choosing the value from your own matching and non-matching prompt pairs.\n\n- Raising the threshold accepts even more distant prompts.\n- Exact search finds the same nearest neighbour more precisely, but the problem is accepting a neighbour that is too far away.\n- Removing expiries lets cached answers outlive their facts and doesn't fix false matches.",
+          "references": [
+            {
+              "title": "What is Azure Managed Redis?",
+              "url": "https://learn.microsoft.com/azure/azure-cache-for-redis/managed-redis/managed-redis-overview"
+            },
+            {
+              "title": "Use Redis modules with Azure Managed Redis",
+              "url": "https://learn.microsoft.com/azure/azure-cache-for-redis/managed-redis/managed-redis-redis-modules"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A pipeline runs on a small hosted agent that has the Azure CLI but no Docker engine. It must build an image from the repository's Dockerfile and push it to Azure Container Registry as `api:` followed by the build number. What should you do?",
+          "options": [
+            "Run `az acr login --name myregistry` and then `docker push myregistry.azurecr.io/api:$BUILD_ID`",
+            "Run `az acr build --registry myregistry --image api:$BUILD_ID .` to build in Azure and push the result",
+            "Run `az acr run --registry myregistry --cmd 'docker build .' /dev/null` to build inside a container",
+            "Run `az acr import --name myregistry --source ./Dockerfile --image api:$BUILD_ID` to create the image"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`az acr build` is an ACR Tasks **quick task**: it uploads the build context, builds the Dockerfile on Azure compute and pushes the image, so no local Docker is needed.\n\n- `az acr import` copies existing images from another registry; it doesn't build from a Dockerfile.\n- `docker push` needs a local Docker engine and an image that was already built.\n- `az acr run --cmd` runs a command in a container from an image, and `/dev/null` means no build context is uploaded, so there is nothing to build.",
+          "references": [
+            {
+              "title": "Automate container image builds with ACR Tasks",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-tasks-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A compliance rule says that a deleted secret in a production key vault must remain recoverable for the whole retention period, and that no one, including vault administrators, may permanently delete it before that period ends. What should you do?",
+          "options": [
+            "Enable purge protection on the vault",
+            "Set an expiry date on each secret",
+            "Assign Secrets Officer to the admins",
+            "Enable soft delete on each secret"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Soft delete** is always on, so deleted secrets can be recovered during the retention period. **Purge protection**, once enabled, blocks purging until the period ends, even for administrators.\n\n- Soft delete can't be turned on per secret; it is already on, and without purge protection an administrator can still purge.\n- An expiry date marks a secret version as expired; it doesn't protect against deletion.\n- Secrets Officer can delete secrets, which is the opposite of the requirement.",
+          "references": [
+            {
+              "title": "Azure Key Vault soft-delete overview",
+              "url": "https://learn.microsoft.com/azure/key-vault/general/soft-delete-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A container's vector embedding policy defines `/embedding` with 1,536 dimensions and cosine distance, and it has a diskANN index. The team is moving to an embedding model that returns 3,072 dimensions. What should you do?",
+          "options": [
+            "Change the vector index on `/embedding` from diskANN to flat, which accepts any number of dimensions",
+            "Add a new vector path for the new model, re-embed the items into it, then drop the old path when done",
+            "Edit the policy so that `/embedding` has 3,072 dimensions, and let Cosmos DB convert the stored vectors",
+            "Truncate the new model's vectors to 1,536 numbers in the app, so that the existing policy still applies"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "You can add or remove vector paths, but you can't change an existing path's **dimensions** or distance function in place. Plan a re-embedding job into a new path (or a new container) and remove the old path afterwards.\n\n- Editing the dimensions of an existing path isn't allowed, and stored vectors aren't converted.\n- A flat index supports at most 505 dimensions.\n- Cutting vectors in the app changes their meaning, so similarity results would be unreliable.",
+          "references": [
+            {
+              "title": "Vector search in Azure Cosmos DB for NoSQL",
+              "url": "https://learn.microsoft.com/azure/cosmos-db/nosql/vector-search"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A Kubernetes Deployment references `myregistry.azurecr.io/web:latest`. When a node restarted, a replica pulled a newer build than the one that was tested, although nobody deployed anything. The team needs every replica to run exactly the tested image. What should you do?",
+          "options": [
+            "Reference a stable major-version tag such as `web:1` that moves only when version 1 is patched",
+            "Reference the image by its digest, `web@sha256:<digest>`, or by a unique tag that is never reused",
+            "Keep the `latest` tag and set `imagePullPolicy: IfNotPresent` on every container in the Deployment",
+            "Keep the `latest` tag and enable the base image update trigger on the ACR task that builds it"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Tags are pointers that can move; a **digest** identifies one manifest and can never point at another. Deploying a digest, or a unique tag that is never reused, means a restart or scale-out pulls exactly what was tested.\n\n- `IfNotPresent` only avoids a pull on nodes that already have some image under that tag; a new node still pulls whatever `latest` points to now.\n- A base image trigger rebuilds images more often, so `latest` moves even more.\n- A stable tag such as `web:1` still moves with each patch build.",
+          "references": [
+            {
+              "title": "Recommendations for tagging and versioning container images",
+              "url": "https://learn.microsoft.com/azure/container-registry/container-registry-image-tag-version"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A `chunks` table stores per-chunk metadata in a `jsonb` column. Retrieval queries filter with `metadata @> '{\"product\": \"router-x\"}'` before ranking by vector distance, and `EXPLAIN ANALYZE` shows a sequential scan for the filter on a large table. What should you add?",
+          "options": [
+            "A hash index on `metadata` so that equality checks avoid the table scan",
+            "An HNSW index on `metadata` with the `vector_l2_ops` operator class",
+            "A GIN index on `metadata` with the `jsonb_path_ops` operator class",
+            "A B-tree index on `metadata` with the default operator class for jsonb"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **GIN** index on a `jsonb` column serves containment queries such as `@>`; the `jsonb_path_ops` operator class is smaller and faster for `@>`.\n\n- A B-tree compares whole values and can't serve containment.\n- A hash index serves whole-value equality only, not containment.\n- HNSW indexes vector columns, not JSON.",
+          "references": [
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A multi-tenant support assistant retrieves chunks from Azure Database for PostgreSQL with a vector similarity query. A security review requires that a customer's question can never retrieve another customer's chunks, even if a developer forgets a filter in one code path. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Pass the tenant as a parameter in a `WHERE tenant_id = %s` filter in every retrieval query",
+            "Tell the chat model in the system prompt to ignore chunks that belong to other customers",
+            "Enable row-level security on `chunks` with a policy that compares `tenant_id` to a session setting",
+            "Raise `hnsw.ef_search` so that each search returns enough candidates from the right tenant",
+            "Prepend the tenant's name to each chunk's text before embedding so that vectors cluster by tenant"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "A **parameterised tenant filter** on every query restricts retrieval to the customer's chunks, and **row-level security** adds a second guard in the database that applies even when a code path forgets the filter (with the app connecting as a role that doesn't own the table).\n\n- A prompt instruction is not a security control; the other tenant's text has already been retrieved.\n- `ef_search` tunes recall, not access.\n- Embedding the tenant name biases similarity but doesn't exclude other tenants' chunks.",
+          "references": [
+            {
+              "title": "How to enable and use pgvector on Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-use-pgvector"
+            },
+            {
+              "title": "Generative AI with Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/generative-ai-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container app runs in multiple revision mode. Revision `web--v150` has 0% of the traffic. Testers need a stable address that always reaches `web--v150` before any production traffic is sent to it. What should you do?",
+          "options": [
+            "Restart `web--v150` with `az containerapp revision restart` so that it becomes the active revision",
+            "Set `web--v150` to 1% of the traffic so that testers eventually reach it from the main address",
+            "Add a revision label such as `staging` to `web--v150` and give testers the label's address",
+            "Change the app's ingress from external to internal so that only testers can reach the new revision"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **revision label** gives one revision its own stable address, `<app>---<label>.<environment domain>`, even when it has 0% of the main traffic.\n\n- A 1% weight sends random production users to the new revision and gives testers no reliable way to reach it.\n- Internal ingress changes reachability for the whole app, not for one revision.\n- Restarting a revision doesn't change traffic routing or give it an address.",
+          "references": [
+            {
+              "title": "Traffic splitting in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/traffic-splitting"
+            },
+            {
+              "title": "Update and deploy changes in Azure Container Apps (revisions)",
+              "url": "https://learn.microsoft.com/azure/container-apps/revisions"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "You have a KQL query that returns the failure rate of an API over the last 15 minutes. The on-call team must be notified by email and SMS when the rate exceeds 5 percent. Which two items should you create? (Choose two.)",
+          "options": [
+            "An action group with the on-call team's email and SMS notification details",
+            "A diagnostic setting that sends the Application Insights logs to a storage account",
+            "A metric alert rule on the App Service plan's CPU percentage with a threshold of 5",
+            "A log search alert rule that runs the query on a schedule with a threshold of 5",
+            "A workbook that shows the query result and is pinned to the team's dashboard"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Any query that returns a number can become a **log search alert rule**, evaluated on a schedule against a threshold. The rule notifies people through an **action group**, which holds the email and SMS receivers.\n\n- A workbook shows data but sends no notifications.\n- A diagnostic setting routes logs; it doesn't evaluate them.\n- CPU isn't the failure rate, so a CPU metric alert doesn't meet the requirement.",
+          "references": [
+            {
+              "title": "Create a log search alert rule",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-create-log-alert-rule"
+            },
+            {
+              "title": "Action groups",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/alerts/action-groups"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "A payment service receives commands for many orders from a Service Bus queue and runs several workers. Commands for one order must be processed in the order they were sent and never by two workers at once, while different orders can be processed in parallel. What should you do?",
+          "options": [
+            "Set `scheduled_enqueue_time_utc` on each command so that later commands become visible after earlier ones",
+            "Create the queue with duplicate detection enabled and set `message_id` to the order ID on every send",
+            "Create the queue with sessions enabled, set `session_id` to the order ID, and receive by session",
+            "Run one worker only, in receive-and-delete mode, so that the queue's commands arrive in strict order"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Sessions** give first-in, first-out order **per session**. All messages with the same `session_id` go to one receiver at a time, while other sessions are processed in parallel. Sessions are enabled when the queue is created and need Standard or Premium.\n\n- Duplicate detection drops repeated sends; using the order ID as `message_id` would drop every command after the first.\n- One worker loses parallelism, and receive-and-delete can lose commands on a crash.\n- Scheduling delays visibility but doesn't stop two workers from processing one order's commands together.",
+          "references": [
+            {
+              "title": "Service Bus message sessions",
+              "url": "https://learn.microsoft.com/azure/service-bus-messaging/message-sessions"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Three Python services load settings from App Configuration with the Python provider. When operators change several related keys, the services must pick up all the new values together, without a restart or redeployment. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Restart each service after a change so that `load` runs again and reads the new values",
+            "Store each related key as a feature flag so that the provider loads them as one group",
+            "Pass `refresh_on=[WatchKey(\"app:sentinel\")]` to `load` and update that sentinel key last",
+            "Pass `refresh_on` for every key the operators change so that each key reloads separately",
+            "Call `config.refresh()` regularly, for example at the start of each request in the app"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "Watching one **sentinel key** with `refresh_on=[WatchKey(...)]` and changing it last makes the provider reload **all** selected settings at once. Apps must call **`config.refresh()`** regularly; it checks the sentinel only after `refresh_interval` has passed, so it is cheap.\n\n- Watching each key separately can reload a half-changed set.\n- Restarting is what the requirement rules out.\n- Feature flags are for turning features on and off, not for grouping settings.",
+          "references": [
+            {
+              "title": "Use dynamic configuration in Python",
+              "url": "https://learn.microsoft.com/azure/azure-app-configuration/enable-dynamic-configuration-python"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "You changed the image tag in `deployment.yaml` from `web:1.1.0` to `web:1.2.0` and ran `kubectl apply`. The rollout finished, but the new version returns errors. You need to return to version 1.1.0 as quickly as possible, using the Deployment's revision history. What should you run?",
+          "options": [
+            "`kubectl delete deployment web -n shop --now`",
+            "`kubectl rollout restart deployment/web -n shop`",
+            "`kubectl rollout undo deployment/web -n shop`",
+            "`kubectl scale deployment/web --replicas=0 -n shop`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`kubectl rollout undo` rolls the Deployment back to its previous revision with a rolling update, so the app stays available. Afterwards, change the tag back in the manifest so that the file stays the source of truth.\n\n- Deleting the Deployment stops the app entirely.\n- Scaling to zero causes an outage and doesn't change the image.\n- `rollout restart` restarts Pods with the current, faulty template.",
+          "references": [
+            {
+              "title": "Kubernetes core concepts for AKS: deployments",
+              "url": "https://learn.microsoft.com/azure/aks/concepts-clusters-workloads"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "The OpenTelemetry Distro samples traces for an API. A dashboard query `requests | summarize count() by bin(timestamp, 1h)` shows far fewer requests than the API's gateway reports. You need the true request counts. What should you change in the query?",
+          "options": [
+            "Use `summarize count()` on the `traces` table, because log records are never sampled by the Distro",
+            "Use `summarize sum(itemCount)` instead of `count()`, because each row represents `itemCount` items",
+            "Use `summarize count()` with `bin(timestamp, 1m)`, because smaller bins include the sampled-out rows",
+            "Use `summarize dcount(operation_Id)` instead of `count()`, because each request has its own operation"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "When telemetry is sampled, each stored row stands for **`itemCount`** items, so `sum(itemCount)` gives true counts. Rates and percentiles stay close either way.\n\n- `dcount(operation_Id)` counts stored operations, which are just as sampled.\n- The `traces` table holds log records, not requests. Also, by default the Python Distro doesn't drop logs from sampled-out traces (trace-based sampling for logs is opt-in), so counting them doesn't give request counts.\n- Bin size doesn't bring back rows that were never stored.",
+          "references": [
+            {
+              "title": "Configure Azure Monitor OpenTelemetry",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-configuration"
+            },
+            {
+              "title": "summarize operator",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/summarize-operator"
+            },
+            {
+              "title": "Azure Monitor OpenTelemetry Distro client library for Python",
+              "url": "https://learn.microsoft.com/python/api/overview/azure/monitor-opentelemetry-readme"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A worker connects to a flexible server with Microsoft Entra authentication. At start-up, it calls `credential.get_token(...)` once, stores the token string, and uses it as the password for every new connection. After the worker has run for a while, new connections fail with authentication errors, while connections already open keep working. What should you do?",
+          "options": [
+            "Increase the token's lifetime in the server's Microsoft Entra authentication settings page",
+            "Turn on PostgreSQL password authentication and switch the worker to a stored password",
+            "Set `sslmode=verify-full` so that the server accepts the stored token after it expires",
+            "Call `get_token` for each new connection and let the credential cache and renew the tokens"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Entra tokens are short-lived. The server checks the token only when a connection opens, so open connections keep working, but every **new** connection needs a current token. Call `get_token` for each new connection; the credential caches and renews tokens for you.\n\n- Token lifetime isn't something you raise on the server.\n- Switching to a stored password abandons the passwordless design instead of fixing the bug.\n- `sslmode` controls certificate checks, not token validity.",
+          "references": [
+            {
+              "title": "Connect with Microsoft Entra ID to Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-configure-sign-in-azure-ad-authentication"
+            },
+            {
+              "title": "Microsoft Entra authentication with Azure Database for PostgreSQL",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-azure-ad-authentication"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "You need the five operations with the highest failure percentage over the last 24 hours, from the `requests` table in Application Insights. Which query should you run?",
+          "options": [
+            "`requests | where timestamp > ago(24h) | summarize total = count() by name, success | extend pct = 100.0 * total / total | top 5 by total desc`",
+            "`requests | where timestamp > ago(24h) | summarize failed = countif(success == false) by name | extend pct = 100.0 * failed / 24 | top 5 by failed desc`",
+            "`requests | where timestamp > ago(24h) and success == false | summarize failed = count() by name | extend pct = 100.0 * failed / failed | top 5 by pct desc`",
+            "`requests | where timestamp > ago(24h) | summarize failed = countif(success == false), total = count() by name | extend pct = 100.0 * failed / total | top 5 by pct desc`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`countif(success == false)` and `count()` in one `summarize` give failed and total requests per operation in one pass, so `100.0 * failed / total` is the failure percentage.\n\n- Filtering to failures first leaves no total, so the percentage is always 100.\n- Dividing by 24 gives failures per hour, not a percentage.\n- Grouping by `success` and dividing a count by itself gives 100 for every row.",
+          "references": [
+            {
+              "title": "countif() aggregation function",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/countif-aggregation-function"
+            },
+            {
+              "title": "summarize operator",
+              "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/summarize-operator"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "The security team wants to turn off local (key-based) authentication on an Application Insights resource, so that only Microsoft Entra identities can send telemetry. A Python app uses the Azure Monitor OpenTelemetry Distro with a managed identity. What should you do?",
+          "options": [
+            "Pass `credential=DefaultAzureCredential()` to `configure_azure_monitor()` and grant the identity Monitoring Metrics Publisher",
+            "Store the connection string in Key Vault and grant the app's identity Key Vault Secrets User on that vault",
+            "Remove the connection string from the app and grant the identity Monitoring Contributor on the Log Analytics workspace",
+            "Pass `credential=DefaultAzureCredential()` to `configure_azure_monitor()` and grant the identity Log Analytics Reader"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "For Entra ingestion, pass a credential to `configure_azure_monitor(credential=...)` and give the identity **Monitoring Metrics Publisher** on the Application Insights resource. Then local authentication can be turned off.\n\n- Log Analytics Reader reads data; it can't publish telemetry.\n- The connection string is still needed to find the resource, and Monitoring Contributor isn't the ingestion role.\n- Hiding the connection string in Key Vault doesn't change how ingestion is authenticated.",
+          "references": [
+            {
+              "title": "Microsoft Entra authentication for Application Insights",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/azure-ad-authentication"
+            },
+            {
+              "title": "Azure Monitor OpenTelemetry Distro client library for Python",
+              "url": "https://learn.microsoft.com/python/api/overview/azure/monitor-opentelemetry-readme"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Develop AI solutions by using Azure data management services",
+          "prompt": "A table holds 20 million 1,536-dimension `vector` embeddings, and its HNSW index no longer fits in the server's memory. You want to roughly halve the index size with little loss of recall, without changing the embedding model. What should you do?",
+          "options": [
+            "Index a `halfvec(1536)` expression with `halfvec_cosine_ops` and use the same expression in queries",
+            "Store the embeddings as `jsonb` arrays and index them with GIN so that the values are compressed",
+            "Replace the HNSW index with an IVFFlat index that uses `lists = 1` to keep a single cluster centre",
+            "Rebuild the HNSW index with a larger `m` value so that each node stores its links more compactly"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A `halfvec` stores two bytes per dimension instead of four. Indexing `embedding::halfvec(1536)` with `halfvec_cosine_ops`, and using the same expression in the query, makes the index about half the size, usually with little loss of recall.\n\n- A larger `m` adds links, making the index bigger.\n- One list means every query scans all vectors, which is effectively an exact scan.\n- `jsonb` arrays can't be used for vector distance search.",
+          "references": [
+            {
+              "title": "How to optimize performance when using pgvector",
+              "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Connect to and consume Azure services",
+          "prompt": "An HTTP-triggered API runs on the Flex Consumption plan. After quiet periods, the first requests are slow while new instances start. The team wants to remove these cold starts for the HTTP functions only, while the plan's other functions keep scaling from zero. What should you configure?",
+          "options": [
+            "A timer function that calls the API once every five minutes",
+            "A larger instance memory size for every function app instance",
+            "A higher maximum instance count for the function app",
+            "Always-ready instances for the HTTP functions group"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "On Flex Consumption, **always-ready instances** keep a number of instances warm for selected functions or groups, removing cold starts there while other functions still scale from zero.\n\n- The maximum instance count caps scale-out; it doesn't keep instances warm.\n- Larger instances get more CPU and memory but still start cold.\n- A keep-alive timer is unreliable with per-function scaling and doesn't guarantee a warm instance when a burst arrives.",
+          "references": [
+            {
+              "title": "Azure Functions Flex Consumption plan hosting",
+              "url": "https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Develop containerized solutions on Azure",
+          "prompt": "A container app must read a database password that is stored in Azure Key Vault as `db-password`. The password must not appear in the image or in the app's template, and the app already has a user-assigned managed identity with the Key Vault Secrets User role on the vault. Which two actions should you perform? (Choose two.)",
+          "options": [
+            "Add an app secret whose value is a `keyvaultref:` to the vault secret, with `identityref:` set to the identity",
+            "Set an environment variable whose value is `@Microsoft.KeyVault(VaultName=my-vault;SecretName=db-password)`",
+            "Set an environment variable whose value is `secretref:` followed by the name of the app secret",
+            "Add the password to the Dockerfile as a build argument and pass it with `az acr build --build-arg`",
+            "Grant the identity the AcrPull role on the vault so that the platform can read the secret at start-up"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "In Azure Container Apps, an **app secret** can hold a Key Vault reference (`keyvaultref:` plus `identityref:`), read with the managed identity. An environment variable then points at that secret with **`secretref:`**, so the value never appears in the template.\n\n- The `@Microsoft.KeyVault(...)` syntax belongs to App Service and Azure Functions app settings, not to Container Apps environment variables.\n- A build argument bakes the password into the image history.\n- AcrPull is a registry role and grants nothing on a key vault.",
+          "references": [
+            {
+              "title": "Manage secrets in Azure Container Apps",
+              "url": "https://learn.microsoft.com/azure/container-apps/manage-secrets"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "Service A calls service B over HTTP. Both use the Azure Monitor OpenTelemetry Distro, and B's incoming requests are recorded. However, A's and B's spans appear as separate traces in the end-to-end transaction view. A sends its requests through a small in-house HTTP library built on raw sockets. What is the most likely cause?",
+          "options": [
+            "Service B writes to another Application Insights resource, so the two spans can't share an operation",
+            "Service B has a different cloud role name, so Application Insights splits its spans into another trace",
+            "The in-house library isn't instrumented, so A sends no W3C `traceparent` header for B to continue",
+            "Service B samples at a different rate from service A, so its spans are recorded under a new trace ID"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Traces connect across services through the W3C **`traceparent`** header, which instrumented HTTP clients add. A library built on raw sockets isn't instrumented, so B starts a new trace. Use an instrumented client such as `requests` or `httpx`, or inject the context yourself.\n\n- Different role names are expected; they create separate map nodes, not separate traces.\n- Sampling keeps or drops whole traces; it doesn't assign new trace IDs.\n- The scenario doesn't say B uses another resource, and cross-resource correlation still keeps one trace ID.",
+          "references": [
+            {
+              "title": "Azure Monitor OpenTelemetry overview",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview"
+            },
+            {
+              "title": "Enable Azure Monitor OpenTelemetry",
+              "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Secure, monitor, and troubleshoot Azure solutions",
+          "prompt": "A vault holds secrets for several teams. The `billing-api` identity must read only the `billing-db-password` secret and no other secret in the vault. What should you do?",
+          "options": [
+            "Use the Azure RBAC permission model and assign Key Vault Secrets User on that secret",
+            "Use the access policy model and give the identity Get permission on that secret only",
+            "Use the Azure RBAC permission model and assign Key Vault Reader on that secret",
+            "Use the access policy model and give the identity List permission on that vault"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Under the **Azure RBAC** model, roles can be assigned at the scope of an individual secret, so **Key Vault Secrets User** on that secret allows reading just that value.\n\n- Access policies are set per vault and can't be scoped to one secret.\n- Key Vault Reader reads metadata, not secret values.\n- List permission shows secret names and properties, not values, and covers the whole vault.",
+          "references": [
+            {
+              "title": "Provide access to Key Vault with Azure role-based access control",
+              "url": "https://learn.microsoft.com/azure/key-vault/general/rbac-guide"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
