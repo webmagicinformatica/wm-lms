@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 75** · 24 Dec 2026
+**Version 76** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -859,7 +859,7 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: Google Cloud Foundation (`google-cloud-foundation`) · improved before building (v75)
+### Course build: Google Cloud Foundation (`google-cloud-foundation`) · improved before building (v76)
 
 Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 33 of `docs/curriculum-resume.md` end to end in its
 own session (brief `docs/briefs/cb38.md`), **written in the session, no API key**, rendered by hand-dispatched runs and
@@ -887,6 +887,42 @@ published by size. Tracker: "Course build: Google Cloud Foundation" (CB38-xx).
 - **Quality:** commands checked against the current gcloud reference (no Google Cloud account in this sandbox, so labs
   are desk-checked, not run); two independent reviews split by sections; every reused lesson's job checked for
   `course_title: ""`.
+### Course build: Google Cloud Digital Leader Exam Prep (`google-cloud-digital-leader`) · improved before building (v75)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 34 of `docs/curriculum-resume.md` end to end and
+publish it, written in the session (no API key). Tracker: "Course build: Google Cloud Digital Leader Exam Prep"
+(CB39-xx). Brief `docs/briefs/cb39.md`. Models: CB20 (Generative AI Leader), CB29 (CLF-C02).
+
+- **What is live** (`course_learner_records`, run 51482346695): Coming soon, ₹1,500, 16 sections, 42 old lessons (no
+  videos, none shared), 8 quizzes, 8 labs; **9 enrolments** (all manual); **0 orders**; 1 lesson-progress row
+  (1 learner); 3 community posts (1 learner, course-level); no bookmarks, notes, ratings, quiz attempts or lab progress.
+  No CDL mock pack exists. No second CDL course to retire.
+- **Decision (owner's standing rule "Replace; tiny progress is fine"):** no money taken and no real progress, so the
+  old lessons are replaced on the safe import path (`replace` + `clear_progress`, Blob backup first); all 9 keep
+  access at no charge; enrolments checked afterwards.
+- **Exam research (24 Dec 2026):** the exam guide **launched 12 Aug 2026** (transcribed to wm-content
+  `generator/inputs/exam-guides/google-cloud-digital-leader.md`): six sections, Digital transformation ~18%, Data
+  transformation ~18%, AI ~18%, Modernize infrastructure and applications ~18%, Trust and security ~18%, Scaling with
+  operations ~10%. 90 minutes, 50-60 questions, US$99, five languages, valid 3 years; a 20-question renewal exam.
+  **New in this guide:** agentic AI, AI Hypercomputer, data-quality dimensions, LLM attacks, Google Threat Intelligence,
+  Google Security Operations, AI Protection, Model Armor, digital sovereignty, Dynamic Workload Scheduler.
+  **2026 names:** Agent Platform (Vertex AI), Managed Service for Apache Spark (Dataproc), **Data Studio** (Looker
+  Studio was renamed back in April 2026), Google Security Operations (Chronicle), Cloud Run functions.
+- **Improved:**
+  - **One shared Google Cloud library for wave 8.** wm-content `generator/inputs/gcp-shared.md` (#81, created by this
+    session) gives families `gcp-core.*` (CB38, hands-on), `gcp-cdl.*` (CB39, concept and business view) and
+    `gcp-ace.*` (CB40). CB39 writes 45 course-neutral `gcp-cdl.*` lessons that the foundation and ACE courses can list
+    before their hands-on lessons.
+  - **Follows the guide.** 15 sections, 60 lessons (45 new shared, 4 course-only: exam overview, 2026 names and study
+    kit, two final reviews; 11 reused: `core-exam.02/.06/.07`, `core-ai.01`, `core-security.02/.05`,
+    `gcp-ai.06/.07/.08/.10`, `gcp-start.02`), 10 labs, 15 quizzes.
+  - **Labs that cost nothing or cents:** Gemini Notebook, gcping and the locations page, the BigQuery sandbox (no
+    card), Data Studio, Google AI Studio, three document labs, and three short console labs in a trial project with a
+    budget alert and clean-up (Cloud Run hello sample, IAM and audit logs, budgets and the pricing calculator).
+  - **Mock tests:** a new `google-cloud-digital-leader` pack, two 55-question practice exams in 90 minutes by the
+    guide's weights (10/10/10/10/10/5), written in-session, independent accuracy review, linked to the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 (over 50 lessons) once every lesson has its
+    video.
 
 ### Course build: Azure AI Cloud Developer (AI-200) Exam Prep (`microsoft-certified-azure-developer-associate`, was AZ-204) · improved before building (v74)
 
@@ -2464,7 +2500,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
-| 24 Dec | **Google Cloud Foundation (CB38): nothing to replace (brief rule, v75):** `course_learner_records` (run 51482293946) showed a Coming-soon shell with no lessons, enrolments, orders or progress, so the import fills it; CB38 owns the shared `gcp-core.*` lessons (registry `gcp-shared.md`) that CB39 and CB40 reuse. |
+| 24 Dec | **Google Cloud Foundation (CB38): nothing to replace (brief rule, v76):** `course_learner_records` (run 51482293946) showed a Coming-soon shell with no lessons, enrolments, orders or progress, so the import fills it; CB38 owns the shared `gcp-core.*` lessons (registry `gcp-shared.md`) that CB39 and CB40 reuse. |
 | 23 Dec | **Kubernetes: Zero to Pro (CB31): replace the old lessons (brief rule, v73):** `course_learner_records` showed 173 active enrolments (172 manual, 1 free), one ₹0 order and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the old 32 lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 23 Dec | **Retire the short `kubernetes-essentials-cka-ckad` course into CKA Exam Prep (CB33)** (owner brief `docs/briefs/cb33.md`): it had 35 lessons without videos and one free enrolment with no progress, so `retire_course` moves it to `cka-exam-prep`; the old URL redirects through `RETIRED_COURSES` (site PR sent to the parent). CKA is written in the session, no API key, English only, ₹149 by size. |
 | 23 Dec | **AZ-305 (CB27): replace the old lessons** (owner, via the parent: "Replace; tiny progress is fine"): replace on the safe import path, backup first; clear the 1 lesson-progress row and the 1 quiz attempt; everyone keeps access; enrolments checked still 317. Standing rule for course builds: stop and ask only if real money was paid or more than about 10 learners have progress. |
@@ -2532,6 +2568,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 | 23 Dec | **No "free" on any paid course (owner, later on 23 Dec, v53):** the "free" wording clean-up covers every paid course, not only the three AI courses (Docker: Zero to Pro, AWS Foundation, the Kubernetes, CLF-C02, AZ-900 and Terraform prep courses and any other): `remove_free_wording --all --site`. "Free" about other things (a free Azure or GitHub account, the free readiness check) stays. |
 | 23 Dec | **SAA-C03 course replaced, enrolled learners keep access (owner, CB21, v57):** the old 191-lesson `aws-certified-solutions-architect-associate` (507 manual enrolments, no purchases, one learner with progress on 6 lessons) is replaced by the new course through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed or downgraded, so the 507 learners get the new version at no charge; old lesson progress may be lost. |
 | 23 Dec | **DVA-C03 course replaced, enrolled learners keep access (owner, CB23, v60):** the old 27-lesson `aws-certified-developer-associate` (Coming soon; 179 active enrolments: 178 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 71-lesson DVA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 179 learners get the new version at no charge; the enrolment count is checked again afterwards. |
+| 24 Dec | **Cloud Digital Leader course replaced, enrolled learners keep access (CB39, v75, owner's standing rule "Replace; tiny progress is fine"):** the old 42-lesson `google-cloud-digital-leader` (Coming soon; 9 manual enrolments; 0 orders; 1 progress row) is replaced by the new 60-lesson course on the August 2026 guide through the safe import (`replace` + `clear_progress`, backup first); no enrolment is removed, so all 9 keep access at no charge, checked again afterwards. |
 | 24 Dec | **AZ-204 course becomes AI-200, enrolled learners keep access (CB37, v74, owner's standing rule "Replace; tiny progress is fine"):** AZ-204 is retired; `microsoft-certified-azure-developer-associate` is renamed "Azure AI Cloud Developer (AI-200) Exam Prep" and its 45 old lessons replaced on the safe path (backup first, the 1 progress row cleared, all 308 enrolments kept, no money was taken). |
 | 23 Dec | **SOA-C03 course replaced, enrolled learners keep access (owner, CB22, v61):** the old 29-lesson `aws-certified-sysops-administrator` (Coming soon; 181 active enrolments: 180 manual, 1 free; no purchases beyond a ₹0 free order; no progress) is replaced by the new 74-lesson SOA-C03 course through the safe import (`replace`, backup first); no enrolment is removed or downgraded, so all 181 learners get the new version at no charge; the enrolment count was checked again afterwards (181). |
 | 23 Dec | **AZ-400 course retargeted to AZ-401, enrolled learners keep access (owner, CB28, v66):** Microsoft retires AZ-400 on 1 Feb 2027; the owner chose "Switch to AZ-401" (option A of three: retarget, build AZ-400 anyway, or both). Same slug `designing-and-implementing-microsoft-devops-solutions`, retitled "Agentic DevOps Engineer Expert (AZ-401) Exam Prep", beta status said on the page, one lesson on the AZ-400 retirement, an AZ-401 mock pack. The old 109-lesson course (106 enrolments, no money taken, no progress) is replaced through the safe import; all 106 keep access at no charge. |
