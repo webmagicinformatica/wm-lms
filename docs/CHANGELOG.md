@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Share images for learning paths and certification pages)
+
+- Sharing a learning path or certification page on WhatsApp, LinkedIn, X or Slack now shows a **generated preview
+  card**, like courses already do: the brand, "Career path", "Learning path" or "Certification", the title, a few
+  facts (courses, labs, exam length) and the page's picture. A certification page uses its exam-prep course's
+  cover, and a path without its own picture uses its first course's cover.
+- New path pictures for AWS, Cloud Security Engineer and Platform Engineer / SRE (`ops/learning-path-images/`).
+
 ## 24 Dec 2026 (Jobs section: only jobs with a matching title, PATH-11)
 
 - "Jobs this path prepares you for" now counts only open jobs whose **title** matches the page's roles (whole
