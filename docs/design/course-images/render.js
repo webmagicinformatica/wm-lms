@@ -284,6 +284,13 @@ const COURSES = [
     accent: "#60a5fa",
   },
   {
+    slug: "google-cloud-professional-cloud-architect",
+    glow: "#4285f4", glow2: "#fbbc04",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
+    tiles: [c("kubernetes", "#326CE5"), c("googlegemini", "#8E75B2"), c("googlebigquery", "#669DF6"), g("globe", "#4285F4"), g("shield", "#34A853"), g("database", "#EA4335")],
+    accent: "#fbbf24",
+  },
+  {
     slug: "google-cloud-digital-leader",
     glow: "#4285f4", glow2: "#34a853",
     centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
