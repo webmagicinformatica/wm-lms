@@ -326,7 +326,7 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-03 | done | Meta and OG descriptions end at a sentence or word, sitewide; Azure Foundation description rewritten (~155 characters) in wm-content (#228, wm-content #15) | Frontend + content | Claude |
 | SEO-04 | done | BreadcrumbList JSON-LD on course pages (Home > Courses > course) (#228) | Frontend | Claude |
 | SEO-05 | done | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) (wm-content #15) | Content | Claude |
-| SEO-06 | done | Search Console read (24 Dec): brand searches bring almost all clicks; 380 pages checked one by one; AZ-104 and AWS Cloud Practitioner course pages crawled but not indexed. Report: `docs/seo/2026-12-24-search-console.md` (#PR) | Research | Claude |
+| SEO-06 | done | Search Console read (24 Dec): brand searches bring almost all clicks; 380 pages checked one by one; AZ-104 and AWS Cloud Practitioner course pages crawled but not indexed. Report: `docs/seo/2026-12-24-search-console.md` (#434) | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 | SEO-08 | done | Decision (owner, 24 Dec): Claude picks the leader course per topic. **Azure: Azure Foundation**, chosen by Claude on merit (broadest beginner course, 42 labs, one per lesson, against 10–16 in the exam courses; the searches "Azure course" and "Azure training" come mostly from beginners; the exam courses keep their exam-code searches). Other leaders as in BLUEPRINT v85; revisited when the quality score (SEO-11) has data | Decision | Claude |
 | SEO-09 | todo | Keyword map: one search phrase per course (`docs/seo-keyword-map.md`); Azure Foundation stops competing with the AZ-104 course; course, certification and mock-test pages of the same exam get different jobs (AZ-104 and AWS Cloud Practitioner course pages are crawled but not indexed) | Content | Claude |
@@ -335,7 +335,7 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-12 | todo | SEO launch checklist for new courses (in the course workflow and admin help) | Docs + content | Claude |
 | SEO-13 | todo | Ask learners who finished a course for a rating; show stars on course pages | Full stack | Claude |
 | SEO-14 | todo | Monthly SEO report per leader page from Search Console | Research | Claude |
-| SEO-15 | done | Not-indexed reasons and search queries read through the API; six dead 2018 sitemaps removed from Search Console (#PR) | Research | Claude |
+| SEO-15 | done | Not-indexed reasons and search queries read through the API; six dead 2018 sitemaps removed from Search Console (#434) | Research | Claude |
 | SEO-16 | done | Full Search Console API access through the owner's sign-in (OAuth, siteOwner): `ops/search-console/` (#426); connected 24 Dec | Ops | Claude |
 | SEO-17 | todo | Old live-class URLs (`/classrooms`, `/events`, `/talk-to-advisor`) answer 404: redirect them permanently to `/courses` | Frontend | Claude |
 | SEO-18 | todo | Redirect `www.webmagicinformatica.com` to the main address (today it serves duplicate pages) | Ops | Claude |
