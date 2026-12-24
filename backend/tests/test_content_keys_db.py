@@ -203,15 +203,8 @@ def test_replace_never_deletes_lessons_or_labs_with_video(blob):  # noqa: F811
                 await db.commit()
                 lab_id = lab.id
 
-                # the importer refuses a lesson with pipeline rows (learner_refs); drop the claim for the real run
+                # a bare pipeline claim (no upload) no longer blocks --replace (CB30, #357): it goes with its lesson
                 logs: list[str] = []
-                with pytest.raises(ImportRefused):
-                    await import_outline(slug, bundle=_keyed_bundle(slug, tag), replace=True, log=logs.append)
-                await db.rollback()
-                await db.execute(VideoPipelineLesson.__table__.delete().where(VideoPipelineLesson.lesson_id == extra["Claimed only"]))
-                await db.commit()
-
-                logs = []
                 res = await import_outline(slug, bundle=_keyed_bundle(slug, tag), replace=True, log=logs.append)
                 assert res["stats"]["removed lessons"] == 2  # "Claimed only" and "Plain"
                 assert res["stats"]["removed lessons with a video unlinked (kept)"] == 1
@@ -222,6 +215,8 @@ def test_replace_never_deletes_lessons_or_labs_with_video(blob):  # noqa: F811
                 assert kept is not None and kept.video_url == "https://x/v.mp4"
                 assert await db.scalar(select(SectionLesson.id).where(SectionLesson.lesson_id == kept.id)) is None  # unlinked
                 assert await db.get(Lesson, extra["Plain"]) is None
+                assert await db.get(Lesson, extra["Claimed only"]) is None
+                assert await db.get(VideoPipelineLesson, extra["Claimed only"]) is None  # removed by ON DELETE CASCADE
                 assert await db.get(Lab, lab_id) is not None
                 c = await _structure(db, slug)
                 assert [a.lab.title for a in c.lab_attachments] == ["Lab: First workflow"]

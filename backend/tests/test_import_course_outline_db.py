@@ -427,6 +427,42 @@ def test_clear_progress_backs_up_then_deletes_quiz_attempts(blob):
     run(go)
 
 
+def test_replace_ignores_a_bare_render_claim_but_refuses_an_upload(blob):
+    """CB30: claim_video_lessons claims every lesson without a video, the old ones too. A bare claim doesn't block
+    --replace and goes with the lesson; a pipeline row with an upload still refuses the run."""
+    async def go():
+        import datetime as dt
+
+        from sqlalchemy import select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import Lesson
+        from app.models.course_studio import VideoPipelineLesson
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            try:
+                old = await _legacy(db, admin, slug)
+                db.add(VideoPipelineLesson(lesson_id=old["lessons"][0], upload_id=uuid.uuid4(), status="uploaded"))
+                await db.commit()
+                with pytest.raises(ImportRefused, match="1 video pipeline rows"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                row = await db.get(VideoPipelineLesson, old["lessons"][0])
+                row.upload_id, row.status, row.claimed_at = None, "claimed", dt.datetime.now(dt.UTC)
+                await db.commit()
+                await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                db.expire_all()
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["lessons"][0])) is None
+                assert await db.scalar(select(VideoPipelineLesson).where(
+                    VideoPipelineLesson.lesson_id == old["lessons"][0])) is None
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)
+
+
 def test_replace_refuses_when_a_lesson_has_a_video_track(blob):
     async def go():
         from app.database import AsyncSessionLocal

@@ -838,6 +838,14 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   the mock parts and, once all exist, assembles the pack and its report). First used for Prometheus PCA (wm-content #31).
 - **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
+- **Cover (CI, 23 Dec): make the cover with render.js and run set_course_images before publishing.** Add one
+  `COURSES` entry to `docs/design/course-images/render.js` (centre: the main product's mark; 6 tiles: the tools the
+  course teaches, Simple Icons marks in `icons/` or the generic glyphs in the file, never a hand-drawn logo), run
+  `node render.js <slug>` from that folder (writes `backend/app/scripts/data/course_images/<slug>.jpg`, 1280x720),
+  look at it, merge, then run `set_course_images <slug>` (skips a course that already has a cover unless
+  `--replace`). The share image `/courses/<slug>/opengraph-image` uses the cover. `set_course_images --missing` lists
+  courses still without one. AWS service marks come from Simple Icons 13 (later releases dropped them); Microsoft
+  marks aren't in Simple Icons, so Azure covers use the generic glyphs.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.
 - **Tests:** `backend/tests/test_import_course_outline_db.py`, `test_import_course_outline_bundle.py`,
   `test_content_library_db.py`, `test_content_keys_db.py`, `test_shared_lessons_db.py`; the generator's tests run
@@ -952,6 +960,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 | `docs/CHANGELOG.md` | What shipped, by date, with PRs |
 | `docs/guides/learner-guide.md`, `docs/guides/admin-guide.md` | User guides |
 | `docs/testing/` | Test reports per phase; screenshots in `docs/screenshots/` |
+| `docs/marketing/whatsapp-status/` | Premium WhatsApp Status video (30 s, 15 s, poster), suggested captions and the source to re-render it (Playwright frames + ffmpeg, Kokoro `am_fenrir` voice); see its README |
 
 ## 9. Known gotchas
 

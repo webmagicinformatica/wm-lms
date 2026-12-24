@@ -1,4 +1,4 @@
-import { miniMarkdown } from "@/lib/mini-markdown";
+import { miniMarkdown, OPTION_HTML_CLASS } from "@/lib/mini-markdown";
 import type { MockSampleQuestion } from "@/lib/mock-tests";
 
 const LETTERS = "ABCDEFGHIJ";
@@ -36,7 +36,7 @@ export function SampleQuestion({
         {q.options.map((option, i) => (
           <li key={i} className="flex items-start gap-2 rounded-lg border border-border px-3 py-2 text-sm">
             <span className="font-semibold text-muted">{LETTERS[i]}.</span>
-            <span className="min-w-0 flex-1 break-words [&_p]:m-0" dangerouslySetInnerHTML={{ __html: miniMarkdown(option) }} />
+            <span className={OPTION_HTML_CLASS} dangerouslySetInnerHTML={{ __html: miniMarkdown(option) }} />
           </li>
         ))}
       </ol>

@@ -14,7 +14,8 @@ const icon = (name) => fs.readFileSync(path.join(__dirname, "icons", `${name}.sv
   .replace(/<title>.*?<\/title>/, "");
 const colored = (svg, color) => svg.replace("<svg ", `<svg fill="${color}" `);
 
-// Generic line glyphs (stroke) for clouds without a usable brand mark.
+// Generic line glyphs (stroke) for products without a usable brand mark (Microsoft marks are not in Simple
+// Icons; AWS service marks come from Simple Icons 13, the last release that had them).
 const glyph = {
   cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.26A7 7 0 1 0 4 15.25"/><path d="M8 19h9.5"/></svg>',
   server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
@@ -24,10 +25,37 @@ const glyph = {
   coins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.6-2.4-2.9-5.5-3"/></svg>',
   globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg>',
+  bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 13.5h.01M15 13.5h.01M2 13v3M22 13v3"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3A6.5 6.5 0 0 1 21.5 20"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
 };
 const g = (name, color) => glyph[name].replace("<svg ", `<svg style="color:${color}" `);
+const c = (name, color) => colored(icon(name), color); // brand mark in its brand colour (Simple Icons hex)
+const W = (name) => colored(icon(name), "#fff"); // brand mark in white, for the centre tile
 
 const COURSES = [
+  {
+    slug: "cka-exam-prep",
+    glow: "#326ce5", glow2: "#f59e0b",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("containerd"), "#575757"), g("database", "#419EDA"),
+      colored(icon("linux"), "#111827"), colored(icon("ubuntu"), "#E95420"), g("shield", "#16A34A")],
+    accent: "#fbbf24",
+  },
+  {
+    slug: "kcna-exam-prep",
+    glow: "#326ce5", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#6aa0ff,#1f4fbf)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("argo"), "#EF7B4D"), colored(icon("prometheus"), "#E6522C"),
+      colored(icon("opentelemetry"), "#425CC7"), colored(icon("containerd"), "#575757"), colored(icon("podman"), "#892CA0")],
+    accent: "#22d3ee",
+  },
   {
     slug: "aws-cloud-practitioner-clf-c02-prep",
     glow: "#ff9900", glow2: "#3b82f6",
@@ -75,6 +103,14 @@ const COURSES = [
     accent: "#60a5fa",
   },
   {
+    slug: "ckad-exam-prep",
+    glow: "#326ce5", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#6d9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("helm"), "#0F1689"), colored(icon("docker"), "#2496ED"), colored(icon("podman"), "#892CA0"),
+      colored(icon("gnubash"), "#4EAA25"), g("shield", "#16A34A"), g("key", "#D97706")],
+    accent: "#818cf8",
+  },
+  {
     slug: "prometheus-certified-associate-pca-exam-prep",
     glow: "#e6522c", glow2: "#f59e0b",
     centre: { bg: "linear-gradient(145deg,#ff8a5c,#d9431f)", mark: colored(icon("prometheus"), "#fff") },
@@ -89,6 +125,215 @@ const COURSES = [
     tiles: [colored(icon("ubuntu"), "#E95420"), colored(icon("rockylinux"), "#10B981"), colored(icon("gnubash"), "#4EAA25"),
       colored(icon("podman"), "#892CA0"), g("server", "#EAB308"), g("shield", "#22C55E")],
     accent: "#facc15",
+  },
+  // CI-02 (23 Dec): covers for the courses that had none. Tiles follow each course's tools list and outline.
+  // AWS centre: the AWS mark on orange. Google Cloud centre: the Google Cloud mark on blue. Microsoft marks are not
+  // in Simple Icons, so Azure courses use generic glyphs, like the AZ-900 and Azure Foundation covers.
+  {
+    slug: "hashicorp-vault-associate-exam-prep",
+    glow: "#facc15", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#fff27a,#f5d300)", mark: c("vault", "#000") },
+    tiles: [c("hashicorp", "#000"), c("docker", "#2496ED"), c("postgresql", "#4169E1"), c("kubernetes", "#326CE5"), g("key", "#D97706"), g("shield", "#16A34A")],
+    accent: "#facc15",
+  },
+  {
+    slug: "capa-argo-exam-prep",
+    glow: "#ef7b4d", glow2: "#326ce5",
+    centre: { bg: "linear-gradient(145deg,#ffa47e,#e0602e)", mark: W("argo") },
+    tiles: [c("kubernetes", "#326CE5"), c("helm", "#0F1689"), c("git", "#F03C2E"), c("github", "#181717"), c("docker", "#2496ED"), g("cube", "#EF7B4D")],
+    accent: "#fb923c",
+  },
+  {
+    slug: "cloud-devops-interview-prep",
+    glow: "#22c55e", glow2: "#3b82f6",
+    centre: { bg: "linear-gradient(145deg,#4ade80,#15803d)", mark: g("briefcase", "#fff") },
+    tiles: [c("github", "#181717"), c("githubactions", "#2088FF"), c("docker", "#2496ED"), c("prometheus", "#E6522C"), c("grafana", "#F46800"), g("doc", "#16A34A")],
+    accent: "#4ade80",
+  },
+  {
+    slug: "google-cloud-professional-cloud-devops-engineer-exam-prep",
+    glow: "#4285f4", glow2: "#34a853",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
+    tiles: [c("terraform", "#844FBA"), c("docker", "#2496ED"), c("kubernetes", "#326CE5"), g("server", "#4285F4"), g("chart", "#34A853"), g("cube", "#EA4335")],
+    accent: "#60a5fa",
+  },
+  {
+    slug: "github-administration-gh-100-exam-prep",
+    glow: "#8b5cf6", glow2: "#22c55e",
+    centre: { bg: "linear-gradient(145deg,#4b5563,#111827)", mark: W("github") },
+    tiles: [c("githubactions", "#2088FF"), c("dependabot", "#025E8C"), c("git", "#F03C2E"), g("users", "#7C3AED"), g("shield", "#16A34A"), g("server", "#374151")],
+    accent: "#a78bfa",
+  },
+  {
+    slug: "aws-certified-security-specialty-exam-prep",
+    glow: "#ff9900", glow2: "#dd344c",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
+    tiles: [c("amazoniam", "#DD344C"), c("awssecretsmanager", "#DD344C"), c("amazoncloudwatch", "#FF4F8B"), c("awsorganizations", "#E7157B"), g("shield", "#16A34A"), g("key", "#D97706")],
+    accent: "#ff9900",
+  },
+  {
+    slug: "google-cloud-professional-agentic-architect-exam-prep",
+    glow: "#4285f4", glow2: "#8e75b2",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
+    tiles: [c("googlegemini", "#8E75B2"), c("googlebigquery", "#4285F4"), c("python", "#3776AB"), c("docker", "#2496ED"), g("bot", "#4285F4"), g("shield", "#16A34A")],
+    accent: "#60a5fa",
+  },
+  {
+    slug: "azure-ai-fundamentals-ai-901-exam-prep",
+    glow: "#0078d4", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#4cc2ff,#0067c0)", mark: g("bot", "#fff") },
+    tiles: [c("python", "#3776AB"), g("chat", "#0078D4"), g("mic", "#7C3AED"), g("doc", "#0EA5E9"), g("search", "#6366F1"), g("shield", "#16A34A")],
+    accent: "#38bdf8",
+  },
+  {
+    slug: "llmops-running-ai-in-production",
+    glow: "#8b5cf6", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#a78bfa,#6d28d9)", mark: g("bot", "#fff") },
+    tiles: [c("ollama", "#000"), c("vllm", "#30A2FF"), c("opentelemetry", "#425CC7"), c("prometheus", "#E6522C"), c("kubernetes", "#326CE5"), c("githubactions", "#2088FF")],
+    accent: "#a78bfa",
+  },
+  {
+    slug: "ai-coding-assistants-for-engineers",
+    glow: "#6366f1", glow2: "#d97757",
+    centre: { bg: "linear-gradient(145deg,#4b5563,#111827)", mark: W("githubcopilot") },
+    tiles: [c("claude", "#D97757"), c("github", "#181717"), c("git", "#F03C2E"), c("python", "#3776AB"), g("terminal", "#111827"), g("chat", "#6366F1")],
+    accent: "#818cf8",
+  },
+  {
+    slug: "google-cloud-generative-ai-leader-exam-prep",
+    glow: "#8e75b2", glow2: "#4285f4",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#7c5cc4)", mark: W("googlegemini") },
+    tiles: [c("googlecloud", "#4285F4"), c("notebooklm", "#000"), c("gmail", "#EA4335"), c("googledocs", "#4285F4"), c("googlesheets", "#34A853"), c("googledrive", "#4285F4")],
+    accent: "#a78bfa",
+  },
+  {
+    slug: "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
+    glow: "#2563eb", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#60a5fa,#1d4ed8)", mark: g("terminal", "#fff") },
+    tiles: [c("python", "#3776AB"), g("bot", "#0078D4"), g("search", "#7C3AED"), g("doc", "#0EA5E9"), g("database", "#0D9488"), g("key", "#D97706")],
+    accent: "#38bdf8",
+  },
+  {
+    slug: "aws-generative-ai-developer-professional-exam-prep",
+    glow: "#ff9900", glow2: "#8b5cf6",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
+    tiles: [c("awslambda", "#FF9900"), c("amazons3", "#569A31"), c("python", "#3776AB"), g("bot", "#7C3AED"), g("search", "#0EA5E9"), g("shield", "#16A34A")],
+    accent: "#ff9900",
+  },
+  {
+    slug: "aws-certified-ai-practitioner-exam-prep",
+    glow: "#ff9900", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
+    tiles: [c("amazoniam", "#DD344C"), g("bot", "#7C3AED"), g("chat", "#0EA5E9"), g("doc", "#2563EB"), g("chart", "#16A34A"), g("shield", "#E11D48")],
+    accent: "#ff9900",
+  },
+  {
+    slug: "generative-ai-on-aws-bedrock",
+    glow: "#ff9900", glow2: "#a855f7",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
+    tiles: [c("amazons3", "#569A31"), c("python", "#3776AB"), g("bot", "#7C3AED"), g("terminal", "#111827"), g("chat", "#0EA5E9"), g("database", "#0D9488")],
+    accent: "#ff9900",
+  },
+  {
+    slug: "ai-automation-with-n8n",
+    glow: "#ea4b71", glow2: "#8b5cf6",
+    centre: { bg: "linear-gradient(145deg,#ff7a9c,#d6355d)", mark: W("n8n") },
+    tiles: [c("docker", "#2496ED"), c("googlegemini", "#8E75B2"), c("googlesheets", "#34A853"), c("gmail", "#EA4335"), g("chat", "#0EA5E9"), g("bot", "#EA4B71")],
+    accent: "#f472b6",
+  },
+  {
+    slug: "working-with-customers-fde-playbook",
+    glow: "#14b8a6", glow2: "#6366f1",
+    centre: { bg: "linear-gradient(145deg,#2dd4bf,#0f766e)", mark: g("users", "#fff") },
+    tiles: [c("markdown", "#000"), c("sqlite", "#003B57"), c("python", "#3776AB"), c("mermaid", "#FF3670"), g("chat", "#0D9488"), g("doc", "#6366F1")],
+    accent: "#2dd4bf",
+  },
+  {
+    slug: "aws-devops-engineer-professional-exam-prep",
+    glow: "#ff9900", glow2: "#3b82f6",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
+    tiles: [c("amazoncloudwatch", "#FF4F8B"), c("amazonec2", "#FF9900"), c("amazonecs", "#FF9900"), g("terminal", "#111827"), g("cube", "#E7157B"), g("shield", "#16A34A")],
+    accent: "#ff9900",
+  },
+  {
+    slug: "aws-solutions-architect-professional-exam-prep",
+    glow: "#ff9900", glow2: "#8c4fff",
+    centre: { bg: "linear-gradient(145deg,#ffb84d,#ff8a00)", mark: W("amazonwebservices") },
+    tiles: [c("awslambda", "#FF9900"), c("amazoneks", "#FF9900"), c("awsorganizations", "#E7157B"), c("amazonroute53", "#8C4FFF"), c("amazons3", "#569A31"), g("globe", "#2563EB")],
+    accent: "#ff9900",
+  },
+  {
+    slug: "cloud-computing-fundamentals",
+    glow: "#0ea5e9", glow2: "#ff9900",
+    centre: { bg: "linear-gradient(145deg,#67d3ff,#0284c7)", mark: g("cloud", "#fff") },
+    tiles: [c("amazonwebservices", "#232F3E"), c("googlecloud", "#4285F4"), g("server", "#0078D4"), g("database", "#0D9488"), g("globe", "#6366F1"), g("shield", "#16A34A")],
+    accent: "#38bdf8",
+  },
+  {
+    slug: "gitops-with-argo-cd",
+    glow: "#ef7b4d", glow2: "#f03c2e",
+    centre: { bg: "linear-gradient(145deg,#ffa47e,#e0602e)", mark: W("argo") },
+    tiles: [c("kubernetes", "#326CE5"), c("git", "#F03C2E"), c("github", "#181717"), c("helm", "#0F1689"), c("githubactions", "#2088FF"), c("docker", "#2496ED")],
+    accent: "#fb923c",
+  },
+  {
+    slug: "google-cloud-foundation",
+    glow: "#4285f4", glow2: "#fbbc04",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
+    tiles: [c("googlecloudstorage", "#4285F4"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), g("server", "#4285F4"), g("database", "#34A853"), g("shield", "#EA4335")],
+    accent: "#60a5fa",
+  },
+  {
+    slug: "intro-to-python",
+    glow: "#3776ab", glow2: "#ffd43b",
+    centre: { bg: "linear-gradient(145deg,#5a9fd6,#2b5b84)", mark: W("python") },
+    tiles: [c("uv", "#DE5FE9"), c("yaml", "#CB171E"), c("pytest", "#0A9EDC"), g("terminal", "#111827"), g("globe", "#2563EB"), g("cloud", "#0EA5E9")],
+    accent: "#facc15",
+  },
+  {
+    slug: "networking-for-cloud-and-devops",
+    glow: "#06b6d4", glow2: "#6366f1",
+    centre: { bg: "linear-gradient(145deg,#4fd8ee,#0e7490)", mark: g("globe", "#fff") },
+    tiles: [c("wireshark", "#1679A7"), c("amazonwebservices", "#232F3E"), c("nginx", "#009639"), c("linux", "#111827"), c("wireguard", "#88171A"), g("shield", "#16A34A")],
+    accent: "#22d3ee",
+  },
+  {
+    slug: "observability-prometheus-grafana-opentelemetry",
+    glow: "#f46800", glow2: "#425cc7",
+    centre: { bg: "linear-gradient(145deg,#ffa04d,#e05600)", mark: W("grafana") },
+    tiles: [c("prometheus", "#E6522C"), c("opentelemetry", "#425CC7"), c("jaeger", "#66CFE3"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), c("linux", "#111827")],
+    accent: "#fb923c",
+  },
+  {
+    slug: "platform-engineering-and-sre",
+    glow: "#14b8a6", glow2: "#8b5cf6",
+    centre: { bg: "linear-gradient(145deg,#34d3bf,#0f766e)", mark: W("backstage") },
+    tiles: [c("kubernetes", "#326CE5"), c("terraform", "#844FBA"), c("argo", "#EF7B4D"), c("prometheus", "#E6522C"), g("coins", "#D97706"), c("githubactions", "#2088FF")],
+    accent: "#2dd4bf",
+  },
+  {
+    slug: "kubernetes-for-beginners",
+    glow: "#326ce5", glow2: "#ac6199",
+    centre: { bg: "linear-gradient(145deg,#6a9cf5,#2a5fd0)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("docker"), "#2496ED"), colored(icon("helm"), "#0F1689"), colored(icon("envoyproxy"), "#AC6199"),
+      colored(icon("postgresql"), "#4169E1"), colored(icon("redis"), "#FF4438"), colored(icon("prometheus"), "#E6522C")],
+    accent: "#38bdf8",
+  },
+  {
+    slug: "cks-exam-prep",
+    glow: "#326ce5", glow2: "#00aec7",
+    centre: { bg: "linear-gradient(145deg,#5b8ff0,#1e40af)", mark: colored(icon("kubernetes"), "#fff") },
+    tiles: [colored(icon("falco"), "#00AEC7"), colored(icon("cilium"), "#D9A70F"), colored(icon("trivy"), "#1904DA"),
+      colored(icon("istio"), "#466BB0"), colored(icon("etcd"), "#419EDA"), colored(icon("containerd"), "#575757")],
+    accent: "#22d3ee",
+  },
+  {
+    slug: "aiops-for-devops-and-cloud-engineers",
+    glow: "#f43f5e", glow2: "#8b5cf6",
+    centre: { bg: "linear-gradient(145deg,#fb7185,#be123c)", mark: g("bot", "#fff") },
+    tiles: [c("kubernetes", "#326CE5"), c("modelcontextprotocol", "#000"), c("prometheus", "#E6522C"), c("terraform", "#844FBA"),
+      g("doc", "#E11D48"), g("shield", "#16A34A")],
+    accent: "#fb7185",
   },
 ];
 
