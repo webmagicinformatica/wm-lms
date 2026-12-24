@@ -103,14 +103,14 @@ Report: `testing/course-audit-2026-12-24.md` (7 critical, 13 major, 15 minor). O
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | AUD-01 | done | Read-only quality audit of all 58 published and 6 Coming-soon courses, catalog, paths, certification pages and mock packs (API, admin read-only scripts, Playwright desktop + iPhone 13) | QA | Claude (this PR) |
-| AUD-02 | todo | C2: the shared lesson "Docker in CI with GitHub Actions…" plays YouTube in GH-200, DevSecOps and CI/CD: re-render and attach (or fold into P8-27) | Content | Claude |
-| AUD-03 | todo | C3: count YouTube lab videos per course (add labs to `course_learner_records`); feeds P8-31/P8-40 | Backend | Claude |
-| AUD-04 | todo | C6: "Practice for" card picks the wrong pack (SAA-C03 course shows SAP-C03): prefer the course's own exam | Backend | Claude |
+| AUD-02 | in_progress | C2: the shared lesson "Docker in CI with GitHub Actions…" plays YouTube in GH-200, DevSecOps and CI/CD: re-render and attach (or fold into P8-27); handed to the P8-27 session (24 Dec) | Content | Claude |
+| AUD-03 | in_progress | C3: count YouTube lab videos per course (add labs to `course_learner_records`); feeds P8-31/P8-40; handed to the P8-27 session (24 Dec) | Backend | Claude |
+| AUD-04 | in_progress | C6: "Practice for" card picks the wrong pack (SAA-C03 course shows SAP-C03): prefer the course's own exam; PR #440 (waiting for merge) | Backend | Claude |
 | AUD-05 | todo | C4: SC-500 course badge still "Azure Security Engineer Associate" (with Y-46): rename the cert Tool | Admin | You / Claude |
-| AUD-06 | todo | M3: merge 6 duplicate certification pages and retire/redirect the AZ-400 page | Data | Claude |
-| AUD-07 | todo | M6, M7, M11, minor wording/order items: wm-content fixes (lab counts, AZ-400 lesson, CodeGuru, Projects classic, SAP-C03 highlights, borrowed titles, ordering) and re-renders | Content | Claude |
-| AUD-08 | todo | M9 + M12: `/practice/docker-first-container` redirects to a missing slug; unknown course pages return 200 instead of 404 | Frontend | Claude |
-| AUD-09 | todo | m1: Azure Foundation lab chapters files missing in Blob (lab 1 confirmed) | Ops | Claude |
+| AUD-06 | in_progress | M3: merge 6 duplicate certification pages and retire/redirect the AZ-400 page; PR #440 adds the script and redirects; run the six merges after deploy | Data | Claude |
+| AUD-07 | in_progress | M6, M7, M11, minor wording/order items: wm-content fixes (lab counts, AZ-400 lesson, CodeGuru, Projects classic, SAP-C03 highlights, borrowed titles, ordering) and re-renders; page copy and placement in wm-content #102 (waiting for merge); lesson-title fixes need a rewrite and re-render | Content | Claude |
+| AUD-08 | in_progress | M9 + M12: `/practice/docker-first-container` redirects to a missing slug; unknown course pages return 200 instead of 404. Docker redirect in PR #440; the 200 status is by design (streamed page with noindex) | Frontend | Claude |
+| AUD-09 | done | m1: Azure Foundation lab chapters files missing in Blob (lab 1 confirmed). By design: chapters are optional and VM lab recordings make none; no change | Ops | Claude |
 
 ## Phase 2 · Premium awareness and conversion
 
