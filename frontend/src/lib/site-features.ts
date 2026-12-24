@@ -76,7 +76,8 @@ export function effectivePrice(price: string | number, features: SiteFeatures): 
 
 /**
  * Site paths that belong to a switched-off area. Admin-managed menus and
- * footer links pointing at them are dropped rather than leading to a 404.
+ * footer links pointing at them are dropped rather than leading to a 404 (or,
+ * for live training, a redirect to /courses).
  */
 export function hiddenPathPrefixes(features: SiteFeatures): string[] {
   const prefixes: string[] = [];
