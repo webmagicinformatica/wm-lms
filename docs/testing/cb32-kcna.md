@@ -155,3 +155,31 @@ Result: `kcna-exam-prep` updated, with:
 ![Course page, iPhone 13](screenshots/cb32-course-iphone13.jpg)
 ![Practice tests, iPhone 13](screenshots/cb32-mock-iphone13.jpg)
 ![Certification, desktop](screenshots/cb32-cert-desktop.jpg)
+
+**After publishing (24 Dec, about 00:45 UTC):**
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| course page | 200. "Buy just this course ₹149". "Free preview" on lesson 1. 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| lesson 1, a free preview (`/lessons/9ce31def-…`) | 200. The 4:51 video player and "Free preview". 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| lab 1, a free preview (`/labs/18171799-…`, "Create a kind cluster and tour the control plane") | 200. Shows "Free preview" and the full guide. 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+
+![Published course, desktop](screenshots/cb32-pub-course-desktop.jpg)
+![Lesson 1, iPhone 13](screenshots/cb32-pub-lesson-iphone13.jpg)
+![Lab 1, iPhone 13](screenshots/cb32-pub-lab-iphone13.jpg)
+
+## Videos: result
+
+- **Rendered:** `daily` run 51468950022, dispatched by hand under the queue rule, rendered all 20 KCNA jobs
+  (20/20 video jobs succeeded).
+- **Confirmed:** an import dry run (wm-content run 51474531036) then reported **"lessons with a video kept: 75"**
+  of 75.
+
+## Publishing (CB32-12)
+
+Priced by size: 75 lessons is the large band (over ~50), so ₹149.
+
+- **Dry run:** `set_course_price_and_publish kcna-exam-prep 149 publish` (run 51474675457) showed price
+  0.00 → 149 INR, status COMING_SOON → PUBLISHED, and a launch announcement.
+- **Applied:** `--apply` (run 51474812980) printed "saved; 1 launch announcement(s) sent".
+- **Live:** https://webmagicinformatica.com/courses/kcna-exam-prep

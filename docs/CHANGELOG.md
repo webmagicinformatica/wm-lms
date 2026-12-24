@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (KCNA: Kubernetes and Cloud Native Associate Exam Prep, CB32, wm-content #70, #79, wm-lms #360, #368)
+
+- New **KCNA: Kubernetes and Cloud Native Associate Exam Prep**, published at ₹149.
+  - 14 sections, 75 video lessons, 8 free hands-on labs on a kind cluster in a GitHub Codespace, and 14 quizzes.
+  - It follows the four-domain KCNA curriculum in force since November 2025: Kubernetes Fundamentals 44%,
+    Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
+- Current to December 2026: Kubernetes v1.38, the Gateway API and the retirement of Ingress NGINX, native sidecars,
+  Pod Security Admission, OpenTelemetry as a graduated CNCF project, and Argo CD and Flux.
+- New **KCNA practice tests**: two timed 60-question exams weighted like the real one, every answer explained with
+  official documentation links. The KCNA certification page now has the exam facts and links the course.
+- 15 new shared cloud native lessons (`cloudnative.*`) that other courses can reuse: what cloud native means,
+  container runtimes, service mesh, API request checks, CI/CD, GitOps tools, progressive delivery, serverless,
+  open standards, telemetry, cost, the CNCF, how Kubernetes is built, the landscape, and cloud native roles.
+
 ## 23 Dec 2026 (Kubernetes: Zero to Pro, CB31, wm-content #76, #371)
 
 - **Kubernetes: Zero to Pro** is rebuilt and published at ₹129: a hands-on path from containers to production on
