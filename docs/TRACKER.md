@@ -511,7 +511,7 @@ Content lives in `wm-content`; this repo gets docs, the tracker and the mock-tes
 | CB25-09 | done | Mock pack DOP-C02: 2 × 75 by domain weight, independent accuracy review (no wrong keys, 10 fixes), wm-lms #342, `import_mock_tests` run 51403129651 (new pack, certification fields filled) | Content | Claude |
 | CB25-10 | done | Live checks desktop 1440 and iPhone 13 (course, lesson 1, a lab, pack, certification): 200, 0 console errors, no horizontal scroll; report `testing/cb25-aws-dop.md`; CHANGELOG | Quality | Claude |
 | CB25-11 | done | Published at ₹149 (`set_course_price_and_publish`, dry run then `--apply`, run 51452504603); launch announcement sent | Publishing | Claude |
-| CB25-12 | todo | Re-render the 13 reused Security Specialty videos with daily `only` runs, one at a time, once the wave-6 renders are done (claims last 7 days; renew with `rerender_video_lessons --apply` if they lapse) | Content | Claude |
+| CB25-12 | done | Re-render the 13 reused Security Specialty videos with daily `only` runs, one at a time, once the wave-6 renders are done: 13/13 re-rendered 23–24 Dec, end stills checked (#PR) | Content | Claude |
 
 ## Course build: AWS Certified Cloud Practitioner (CLF-C02) Exam Prep (owner, 23 Dec)
 
