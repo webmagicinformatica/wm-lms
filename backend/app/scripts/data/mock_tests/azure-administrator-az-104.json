@@ -1,5 +1,6 @@
 {
   "certification_slug": "azure-administrator-az-104",
+  "certification_fill_empty": true,
   "exam_code": "AZ-104",
   "duration_minutes": 100,
   "pass_percent": 70,
