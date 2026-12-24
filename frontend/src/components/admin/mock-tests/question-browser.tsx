@@ -3,7 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 
 import { deleteQuestionAction, saveQuestionAction } from "@/app/admin/mock-tests/actions";
-import { miniMarkdown } from "@/lib/mini-markdown";
+import { miniMarkdown, OPTION_HTML_CLASS } from "@/lib/mini-markdown";
 import type { MockQuestionAdmin, MockQuestionInput } from "@/lib/mock-admin";
 import { PencilIcon, PlusIcon, TrashIcon } from "@/components/ui/icons";
 
@@ -207,7 +207,7 @@ export function QuestionBrowser({ examId, domains, questions }: { examId: string
                     {q.options.map((o, i) => (
                       <li key={i} className={`flex gap-2 rounded-md px-2 py-1 ${q.correct.includes(i) ? "bg-emerald-500/10 font-medium text-emerald-800 dark:text-emerald-300" : ""}`}>
                         <span className="w-4 shrink-0 font-semibold">{LETTERS[i]}</span>
-                        <span className="min-w-0 flex-1 [&_p]:m-0" dangerouslySetInnerHTML={{ __html: miniMarkdown(o) }} />
+                        <span className={OPTION_HTML_CLASS} dangerouslySetInnerHTML={{ __html: miniMarkdown(o) }} />
                         {q.correct.includes(i) && <span className="shrink-0 text-xs">Correct</span>}
                       </li>
                     ))}

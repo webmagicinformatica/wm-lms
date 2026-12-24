@@ -65,3 +65,9 @@ export function markdownToText(src: string): string {
     .filter(Boolean)
     .join("\n");
 }
+
+/** Classes for an answer option rendered with miniMarkdown outside `prose`: a code block scrolls inside the
+ * option instead of widening the page (a YAML option made the CKA pack page 496px wide on a 390px phone). */
+export const OPTION_HTML_CLASS =
+  "min-w-0 flex-1 break-words [&_p]:m-0 [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-background [&_:not(pre)>code]:px-1 " +
+  "[&_pre]:my-1 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-background [&_pre]:p-2 [&_pre]:text-xs [&_pre]:leading-relaxed";
