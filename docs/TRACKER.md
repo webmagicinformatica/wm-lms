@@ -366,9 +366,9 @@ mock-test pack. Content lives in `wm-content`; this repo gets docs and the track
 |---|---|---|---|---|
 | CB42-00 | done | Decisions (owner, 24 Dec, brief): one session end to end; written in the session (no API key, no paid Curriculum run); English only; shared `python.*` lessons; render by hand; publish by size once every lesson has its video. Learners: 1 manual enrolment, no orders, no progress, 1 community post (run 51498379891) → replace, everyone keeps access | Decision | You |
 | CB42-01 | done | Research 24 Dec: Python 3.15 (3.15.3) and 3.14 changes, 3.10 end of life, current uv, pytest, Ruff, httpx, Pydantic, Typer, boto3, moto, Azure SDK, google-cloud-storage, anthropic, openai; registry `python.01`-`.33` (wm-content #94) | Planning | Claude |
-| CB42-02 | in_progress | Plan (BLUEPRINT v81): 10 sections, 39 lessons (33 new shared, 2 course-only, 4 reused), 13 Codespace labs, 10 quizzes; outline script `generator/inputs/outlines/intro-to-python.py` | Planning | Claude |
-| CB42-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| CB42-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB42-02 | done | Plan (BLUEPRINT v81): 10 sections, 39 lessons (33 new shared, 2 course-only, 4 reused), 13 Codespace labs, 10 quizzes; outline script `generator/inputs/outlines/intro-to-python.py` (#397) | Planning | Claude |
+| CB42-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 35 lessons, 10 quizzes, 13 labs; every lab command run on Python 3.15.3 and uv 0.14 (wm-content #98) | Content | Claude |
+| CB42-04 | in_progress | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
 | CB42-05 | todo | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 1 | Content | Claude |
 | CB42-06 | todo | Renderer sync, merge renderer PR, `claim_video_lessons`, `daily` runs until every lesson has its video; reused jobs `course_title: ""` | Content | Claude |
 | CB42-07 | todo | Cover image (render.js, tool icons) and `set_course_images` | Content | Claude |
