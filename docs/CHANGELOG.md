@@ -2,6 +2,25 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Azure Solutions Architect Expert (AZ-305) Exam Prep, CB27, wm-content #63, #345, #346)
+
+- **New course: Azure Solutions Architect Expert (AZ-305) Exam Prep**, ₹149. It replaces the old 51-lesson course.
+  - **Size:** 15 sections and 70 video lessons (about 5 hr 43 min), following the four domains of Microsoft's
+    AZ-305 study guide (skills measured as of 17 April 2026).
+  - **Identity, governance and monitoring:** management groups and Azure Policy, Microsoft Entra authentication,
+    Conditional Access and hybrid identity, RBAC, PIM and Key Vault, and Azure Monitor design.
+  - **Data storage:** Azure SQL tiers and scaling, Cosmos DB APIs and consistency, Blob, Files and Data Lake, data
+    protection, and data integration and analysis with Data Factory, Databricks and Microsoft Fabric.
+  - **Business continuity:** RTO and RPO, Azure Backup and Site Recovery, database recovery, and high availability
+    with zones and regions.
+  - **Infrastructure:** compute choices, messaging and API design, caching with Azure Managed Redis, migrations with
+    Azure Migrate, and network connectivity, security and load balancing.
+  - **Practice:** a full case study, a final review, 15 section quizzes (150 questions) and 9 guided labs in the
+    learner's own Azure subscription.
+  - **Enrolments:** everyone enrolled in the old course keeps access (317 enrolments).
+- **New mock-test pack: AZ-305**, two practice exams of 50 questions weighted by domain, linked from the course page.
+- **Course replace (admin):** `clear_progress` now also backs up and clears quiz attempts on removed quizzes (#345).
+
 ## 24 Dec 2026 (Course covers for every course, CI, #354, #355)
 
 - 26 courses that showed a plain colour block now have a proper cover in the site's style: a glowing tile with the
