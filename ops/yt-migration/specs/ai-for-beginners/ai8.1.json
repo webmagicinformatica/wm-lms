@@ -1,0 +1,12 @@
+{
+ "text": {
+  "h1": "It's Friday evening in a Mumbai office. A deadline is close, so someone uploads a client contract into a free chatbot, for a quick summary."
+ },
+ "replace": [
+  [
+   "Free AI chatbot",
+   "Free chatbot"
+  ]
+ ],
+ "note": "Owner, 23-24 Dec: no 'subscribe', YouTube or 'free course' wording in any video; the meaning of the lesson is kept."
+}

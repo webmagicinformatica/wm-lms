@@ -1,0 +1,16 @@
+{
+ "text": {
+  "a3": "And one surprise. A paid chat plan usually doesn't include API use. The API is charged separately, by how much you use it."
+ },
+ "replace": [
+  [
+   "<h4>Chat subscription</h4>",
+   "<h4>Chat plan</h4>"
+  ],
+  [
+   "K(\"a3\", \"subscription\")",
+   "K(\"a3\", \"plan\")"
+  ]
+ ],
+ "note": "Owner, 23-24 Dec: no 'subscribe', YouTube or 'free course' wording in any video; the meaning of the lesson is kept."
+}
