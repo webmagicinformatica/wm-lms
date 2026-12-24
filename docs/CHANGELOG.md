@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (CKAD exam prep, CB34, wm-content #75, #363, #364)
+
+- **CKAD: Certified Kubernetes Application Developer Exam Prep** is rebuilt and published at ₹149. It follows the
+  CNCF CKAD curriculum v1.37 and its five domains: 15 sections, 66 video lessons, 15 hands-on labs on a local kind
+  cluster in a GitHub Codespace, and 15 quizzes with explained answers.
+- **Exam practice:** two timed drills, kubectl speed (imperative commands, dry-run YAML), Helm and Kustomize,
+  debugging, deprecated APIs, Gateway API and NetworkPolicies, plus an exam-day checklist.
+- **Mock tests:** the CKAD pack (2 practice exams, 40 questions each) is refreshed for current Kubernetes and
+  linked to the course and the CKAD prep plan (Docker → Kubernetes: Zero to Pro → CKAD).
+- **For other courses:** 18 new shared application-developer lessons (`k8s-dev.*`); the CKA course reuses several.
+- Test report: `docs/testing/cb34-ckad.md`.
+
 ## 23 Dec 2026 (Kubernetes: Zero to Pro, CB31, wm-content #76, #371)
 
 - **Kubernetes: Zero to Pro** is rebuilt and published at ₹129: a hands-on path from containers to production on
