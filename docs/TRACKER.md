@@ -328,9 +328,9 @@ Content lives in `wm-content`; this repo gets docs and the tracker.
 | CB43-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `net.*` lessons; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51498325269): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace | Decision | You |
 | CB43-01 | done | Research 24 Dec (TLS lifetimes, Azure private subnets by default, AWS IPv4 charge and regional NAT gateway, flow logs); registry `net-shared.md` with `net.01`–`.25` (wm-content #92) | Planning | Claude |
 | CB43-02 | done | Plan (BLUEPRINT v81): 13 sections, 50 lessons (25 new `net.*`, 2 course-only, 23 reused), 14 labs, 13 quizzes; outline script `generator/inputs/outlines/networking-for-cloud-and-devops.py` | Planning | Claude |
-| CB43-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`; namespace labs run for real | Content | Claude |
-| CB43-04 | todo | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
-| CB43-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB43-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`; namespace labs run for real (wm-content #100) | Content | Claude |
+| CB43-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding (wm-content #100). For the owner (reused, other courses): az-admin.32's sentence on the 31 Mar 2026 private-subnet date is garbled; aws-net.10 doesn't mention the regional NAT gateway | Quality | Claude |
+| CB43-05 | in_progress | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
 | CB43-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
 | CB43-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
 | CB43-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
