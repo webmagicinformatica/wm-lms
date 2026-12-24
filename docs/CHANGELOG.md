@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Networking for Cloud and DevOps, CB43, wm-content #92, #100, wm-lms #412)
+
+- **Course built and published: Networking for Cloud and DevOps**, ₹129.
+  - 13 sections and 50 video lessons, 14 guided labs and 13 quizzes (130 questions).
+  - Topics: IP addressing and subnetting, routing and NAT, TCP and UDP, DNS, HTTP and TLS, proxies, load balancers
+    and CDNs, firewalls, VPNs and private access, cloud networking on AWS, Azure and Google Cloud, Kubernetes
+    networking, and troubleshooting with captures and flow logs.
+  - 27 new lessons: 25 shared networking lessons (`net`) and two course lessons, the start-here lesson and a capstone.
+    It reuses 23 AWS, Azure, Google Cloud, Kubernetes and Linux lessons.
+  - Labs build real networks from Linux network namespaces in the learner's own GitHub Codespace, so no cloud account
+    or card is needed. They end with a troubleshooting drill and a capstone design. Three optional cloud labs use
+    only free resources.
+  - Lesson 1 and lab 1 are free previews.
+- **New cover** in the site's house style.
 ## 24 Dec 2026 (Google Cloud Digital Leader Exam Prep, CB39, wm-content #85, wm-lms #390, #419)
 
 - **Course rebuilt and published:** **Google Cloud Digital Leader Exam Prep**, ₹149.
