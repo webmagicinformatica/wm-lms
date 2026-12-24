@@ -731,11 +731,11 @@ glass cards, white tiles with the tools the course teaches). The share image is 
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| CI-01 | in_progress | `set_course_images --missing` (read-only list of courses without a cover, with tools and sections); `set_course_images` skips courses that already have a cover unless `--replace` | Admin script | Claude |
-| CI-02 | todo | Render covers with `render.js` (one COURSES entry per course, Simple Icons marks only) and look at each | Design | Claude |
-| CI-03 | todo | Upload and set them with `set_course_images <slugs>` | Publishing | Claude |
-| CI-04 | todo | Live checks (catalog, course pages, share image) desktop 1440 and iPhone 13; independent review of the covers; report in `docs/testing/`, CHANGELOG | Quality | Claude |
-| CI-05 | todo | Course-build playbook and future briefs: "make the cover with render.js and run set_course_images before publishing" | Docs | Claude |
+| CI-01 | done | `set_course_images --missing` (read-only list of courses without a cover, with tools and sections); `set_course_images` skips courses that already have a cover unless `--replace`. #354 (shipped in #355). `--missing` live (run 51483447340): 27 without a cover, no drafts | Admin script | Claude |
+| CI-02 | done | 26 covers with `render.js` (Simple Icons marks; AWS service marks from Simple Icons 13; generic glyphs for Azure), each looked at; independent review, 8 fixes applied. KCNA/CKA/CKAD/CKS/Zero to Pro kept the covers from their own sessions. #355; AIOps cover (the 27th) in this PR | Design | Claude |
+| CI-03 | in_progress | `set_course_images` for the 26 (run 51483529383: 26 set, 0 skipped). AIOps: run after this PR merges | Publishing | Claude |
+| CI-04 | done | Live checks desktop 1440 and iPhone 13 (catalog, 4 course pages, 3 share images; no horizontal scroll, 0 console errors, 0 broken images); report `testing/ci-course-covers.md`; CHANGELOG | Quality | Claude |
+| CI-05 | done | HANDOFF "Cover" bullet, `docs/briefs/README.md` standing brief line, tracker rule: "make the cover with render.js and run set_course_images before publishing" (#355) | Docs | Claude |
 
 ## Course build: Working With Customers: The Forward Deployed Engineer's Playbook (owner, 23 Dec)
 

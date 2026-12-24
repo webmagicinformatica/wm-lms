@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Course covers for every course, CI, #354, #355)
+
+- 26 courses that showed a plain colour block now have a proper cover in the site's style: a glowing tile with the
+  course's main product and the logos of the tools it teaches. Among them: HashiCorp Vault, CAPA (Argo), Cloud and
+  DevOps Interview Prep, the Google Cloud, AWS and Azure AI exam courses, LLMOps, n8n and the Coming-soon courses
+  (Python, Networking, Observability, Platform Engineering and SRE and more).
+- Link previews on WhatsApp, LinkedIn and X show the new cover too.
+- AI for DevOps and Cloud Engineers (AIOps) gets its cover in the next update.
+
 ## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362)
 
 - **CKA: Certified Kubernetes Administrator Exam Prep** is rebuilt on the CNCF CKA curriculum v1.37 and its five
