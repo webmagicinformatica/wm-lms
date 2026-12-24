@@ -2,6 +2,11 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (YouTube lab videos off the site, P8-40, #430)
+
+- **New admin scripts `clear_youtube_lab_videos` and `restore_youtube_lab_videos`** (run-course-script): take the old lab walkthrough videos on YouTube (old dabeer.ai branding) off the site until they are re-made, by lab id, `--course <slug>` or `--all`. Each lab keeps its written guide; its YouTube id is saved so it can be put back. Nothing is deleted from YouTube, and the logs never show a video link.
+- Database: `video_pipeline_labs.youtube_id` (migration `e2a9c5f1b7d3`).
+
 ## 24 Dec 2026 (course quality audit, docs only)
 
 - **Read-only audit of every course** (`testing/course-audit-2026-12-24.md`): 7 critical, 13 major and 15 minor issues. Nothing on the site was changed. Follow-ups are tracker rows AUD-02..09; owner decisions are Y-50.
