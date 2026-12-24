@@ -2,6 +2,10 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (course quality audit, docs only)
+
+- **Read-only audit of every course** (`testing/course-audit-2026-12-24.md`): 7 critical, 13 major and 15 minor issues. Nothing on the site was changed. Follow-ups are tracker rows AUD-02..09; owner decisions are Y-50.
+
 ## 24 Dec 2026 (Google Cloud Professional Cloud Architect Exam Prep, CB41, wm-content #97, wm-lms #406)
 
 - **Course rebuilt and published:** **Google Cloud Professional Cloud Architect Exam Prep**, ₹149.
