@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 81** · 24 Dec 2026
+**Version 82** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -943,6 +943,52 @@ the session (no API key). Tracker: "Course build: Cloud Computing Fundamentals" 
     Azure static website, Azure VNet, AWS IAM, three-calculator estimate), each with cost note and clean-up.
   - Not an exam course: no mock-test pack. English only, `course_title: ""` on every job. ₹129 (medium, 35-50
     lessons) once every lesson has its video.
+
+### Course build: Google Cloud Professional Cloud Architect Exam Prep (`google-cloud-professional-cloud-architect`) · improved before building (v82)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 36 of `docs/curriculum-resume.md` end to end and publish it, written in
+the session (no API key). Tracker: "Course build: Google Cloud Professional Cloud Architect Exam Prep" (CB41-xx).
+Brief: `docs/briefs/cb41.md`.
+
+- **What was there:** a Coming-soon course with 50 legacy lessons (no videos, none shared), 7 quizzes and no labs; 93
+  active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records
+  (`course_learner_records`, run 51498221629). So the old lessons are replaced on the safe import path (backup, dry
+  run, then `replace` for this course only); everyone enrolled keeps access and the count is checked after. No PCA
+  mock pack existed: a new one is written.
+- **Exam research (24 Dec 2026):** the standard and renewal exam guides, the renewal FAQ, the four v6.1 case studies
+  and the certification page (cloud.google.com/learn/certification/cloud-architect), transcribed to wm-content
+  `generator/inputs/exam-guides/google-cloud-professional-cloud-architect.md`. Six sections: designing and planning
+  ~25%, managing and provisioning ~17.5%, security and compliance ~17.5%, technical and business processes ~15%,
+  managing implementation ~12.5%, solution and operations excellence ~12.5%. 2 hours, 50-60 questions, US$200,
+  English and Japanese, valid 2 years; 2 of the 4 case studies per exam (Altostrat Media, Cymbal Retail, EHR
+  Healthcare, KnightMotives Automotive), 20-30% of questions. Renewal: 1 hour, 25 questions, US$100, one generative AI
+  case study. **Current state taught:** the Well-Architected Framework (six pillars) as a key requirement; Gemini
+  Cloud Assist; Gemini Enterprise Agent Platform (the guide's "Agent Builder"), Agent Platform Pipelines and Model
+  Garden; Gemini Notebook (the guide's "NotebookLM"); Migration Center; Model Armor; Chrome Enterprise Premium;
+  Private Service Connect; chaos engineering; CSEK retiring in favour of CMEK.
+- **Improved:**
+  - **Built on the shared Google Cloud library.** 56 of 100 lessons are reused as written (`gcp-core.*`,
+    `gcp-ace.*`, `gcp-cdl.*`, `gcp-start.*`, `gcp-iam.01`, `gcp-security.*`, `gcp-ops.*`, `gcp-ai.*`, `core-exam.*`,
+    `core-cicd.03` and nine CB11 lessons). CB41 owns `gcp-pca.*`: 36 course-neutral architect lessons the library
+    lacked (Well-Architected Framework, requirements and KPIs, trade-offs and workload disposition, HA, DR, scale,
+    compute choices, GKE architecture, data processing, moving data, hybrid connectivity, global front ends, network
+    security at scale, Migration Center, migration tools, licensing, AI in workflows, ML pipelines, training and
+    serving, separation of duties, encryption choices, remote access, VPC Service Controls, compliance, residency,
+    audit logs, testing, RCA, service catalogues, stakeholders and change, Apigee, developer tools and emulators,
+    calling Google APIs, operational excellence, support, reliability testing), registered in wm-content
+    `gcp-shared.md` (#93). Eight course-only lessons: the exam, reading a case study, one lesson per case study, and
+    two final reviews.
+  - **A case-study section**: each official case study gets an 8-minute lesson mapping its requirements to designs,
+    with worked exam-style questions; the case-study quiz and both practice exams include case-study questions.
+  - **Follows the guide's six sections** in 15 sections, 100 lessons, ₹149 by the size rule.
+  - **Labs in the learner's own project** (10), each with clean-up: lab project, regional MIG, Cloud Run traffic
+    split, bucket retention and lifecycle, load balancer with Cloud Armor, Gemini and Vision calls, CMEK with
+    impersonation, Sensitive Data Protection, Pub/Sub emulator with Terraform, uptime check, alerting and an SLO.
+    Organization-level controls are taught, not required.
+  - **Mock tests:** a new `google-cloud-professional-cloud-architect` pack, two practice exams of 50 questions by
+    section weight (13/9/9/7/6/6) with case-study questions, written in the session, independent accuracy review,
+    linked to the course.
+  - **English only**, `course_title: ""` on every job. Published at ₹149 once every lesson has its video.
 
 ### Course build: Google Cloud Associate Cloud Engineer Exam Prep (`google-cloud-associate-cloud-engineer`) · improved before building (v78)
 
@@ -2668,6 +2714,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Professional Cloud Architect (CB41): replace the old lessons (brief rule, v82):** `course_learner_records` (run 51498221629) showed 93 active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 50 old lessons are replaced on the safe import path (backup first) and everyone enrolled keeps access. |
 | 24 Dec | **Networking for Cloud and DevOps (CB43): nothing to replace (brief rule, v81):** `course_learner_records` (run 51498325269) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. |
 | 24 Dec | **Python for Cloud, DevOps and AI (CB42): replace the old lessons (brief rule, v80):** `course_learner_records` showed 1 manual enrolment, no orders and no progress, quiz attempts, lab progress, notes, bookmarks or ratings (1 community post), so the broken placeholder lessons are replaced on the safe import path with a backup first; the enrolled learner keeps access and the count is checked after the import. If the community post blocks the replace, the parent session is told and the build waits. Written in the session, no API key, English only, ₹129 by size. |
 | 24 Dec | **Associate Cloud Engineer (CB40): replace the old lessons (brief rule, v78):** `course_learner_records` showed 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records, so the 125 old lessons are replaced on the safe import path with a backup first; everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, a new ACE mock pack, ₹149 by size. |
