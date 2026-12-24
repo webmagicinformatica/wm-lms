@@ -1,0 +1,8 @@
+{"text":{"o1":"And that brings us to the end of this course. Thank you for learning with me.",
+         "o2":"Everything we used, the prompt packs, practice files and lab guides, is on the course page, right next to each lesson.",
+         "o3":"And if a friend or colleague is brand new to AI, point them to our AI for Beginners course, on WebMagic Informatica.",
+         "o4":"Next, it's your turn. Build your kit in the lab, and notice which template saves you the most time. See you there."},
+ "replace":[["<div class=\"h\" style=\"margin-top:36px;font-size:40px;font-weight:500;color:var(--tx2)\">and for every question in the comments</div>",""],
+            ["Everything we used is <span class=\"glowtx\">free</span>","Everything we used is <span class=\"glowtx\">on the course page</span>"],
+            ["<span class=\"chip ok\" style=\"font-size:30px\">free course</span><span class=\"chip d\" style=\"font-size:30px\">on dabeer.ai</span>","<span class=\"chip d\" style=\"font-size:30px\">on WebMagic Informatica</span>"]],
+ "note":"Course finale: no comments, free or dabeer.ai wording (owner, 23-24 Dec: paid course, no YouTube lines)."}
