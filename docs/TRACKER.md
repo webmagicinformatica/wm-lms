@@ -346,12 +346,12 @@ Content lives in `wm-content`; this repo gets docs and the tracker.
 | CB43-02 | done | Plan (BLUEPRINT v81): 13 sections, 50 lessons (25 new `net.*`, 2 course-only, 23 reused), 14 labs, 13 quizzes; outline script `generator/inputs/outlines/networking-for-cloud-and-devops.py` | Planning | Claude |
 | CB43-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`; namespace labs run for real (wm-content #100) | Content | Claude |
 | CB43-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding (wm-content #100). For the owner (reused, other courses): az-admin.32's sentence on the 31 Mar 2026 private-subnet date is garbled; aws-net.10 doesn't mention the regional NAT gateway | Quality | Claude |
-| CB43-05 | in_progress | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
-| CB43-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB43-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB43-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
-| CB43-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb43-networking.md`, CHANGELOG | Quality | Claude |
-| CB43-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB43-05 | done | Import: wm-content PR dry run, merge (Coming soon) (wm-content #100; import run 51515083338) | Content | Claude |
+| CB43-06 | done | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video (renderer #130; claim run 51516538784; 27/27 published by the queued daily runs, none dispatched by hand) | Content | Claude |
+| CB43-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (stills in `testing/cb43-networking.md`; no course name) | Quality | Claude |
+| CB43-08 | done | Cover image (render.js) and `set_course_images` (wm-lms #412; `set_course_images --replace` run 51517454823) | Content | Claude |
+| CB43-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb43-networking.md`, CHANGELOG (`testing/cb43-networking.md`, CHANGELOG; no findings) | Quality | Claude |
+| CB43-10 | done | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) (dry run 51536272089, `--apply` 51536432149; live 24 Dec) | Publishing | Claude |
 
 ## Course build: Cloud Computing Fundamentals (owner, 24 Dec)
 
@@ -385,11 +385,11 @@ mock-test pack. Content lives in `wm-content`; this repo gets docs and the track
 | CB42-02 | done | Plan (BLUEPRINT v81): 10 sections, 39 lessons (33 new shared, 2 course-only, 4 reused), 13 Codespace labs, 10 quizzes; outline script `generator/inputs/outlines/intro-to-python.py` (#397) | Planning | Claude |
 | CB42-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 35 lessons, 10 quizzes, 13 labs; every lab command run on Python 3.15.3 and uv 0.14 (wm-content #98) | Content | Claude |
 | CB42-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5: 19 findings; 6–10: 21 findings), every finding fixed and re-checked (wm-content #98) | Quality | Claude |
-| CB42-05 | blocked | Import: merged as an update (wm-content #98, Coming soon: 10 new sections, 3 old sections left in place). Replace dry run refused: 1 community post on an old lesson (run 51506443256); waits for the owner's community-post decision (keep and detach / delete after backup / leave old sections) | Content | Claude |
-| CB42-06 | in_progress | Renderer sync merged (renderer #128, 35 jobs, `course_title: ""`, slug in `jobs/order.txt`); 35 lessons claimed; `daily` runs until every lesson has its video (the 4 reused lessons already have theirs) | Content | Claude |
+| CB42-05 | done | Import: merged as an update (wm-content #98), then replace with `clear_progress` after the owner chose B (delete the 1 community post after a backup; #419): backup to Blob, 5 old sections removed, 1 post backed up and deleted (runs 51533069376, 51533268418); enrolments still 1 (51533401770) | Content | Claude |
+| CB42-06 | done | Renderer sync merged (renderer #128, 35 jobs, `course_title: ""`, slug in `jobs/order.txt`); 35 lessons claimed; all 35 rendered by the queued `daily` runs (in `state/published.json` by 06:40 UTC); the 4 reused lessons already had theirs | Content | Claude |
 | CB42-07 | done | Cover image (render.js: Python centre; uv, pytest, S3, Docker, GitHub Actions, AI tiles) and `set_course_images --replace` (#405) | Content | Claude |
-| CB42-08 | todo | Live checks desktop 1440 and iPhone 13, stills of reused videos, report `testing/cb42-python.md`, CHANGELOG | Quality | Claude |
-| CB42-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB42-08 | done | Live checks desktop 1440 and iPhone 13 (course, lesson 01, lab 01-1, a paid lesson: no horizontal scroll, 0 console errors), stills of the 4 reused videos, report `testing/cb42-python.md`, CHANGELOG | Quality | Claude |
+| CB42-09 | done | Published at ₹129 (39 lessons, medium): `set_course_price_and_publish` dry run 51533551239, `--apply` 51533695332; launch announcement sent | Publishing | Claude |
 
 ## Course build: Google Cloud Professional Cloud Architect Exam Prep (owner, 24 Dec)
 
@@ -469,12 +469,12 @@ session (brief `docs/briefs/cb39.md`; plan BLUEPRINT v75). Written in the sessio
 | CB39-03 | done | Plan (BLUEPRINT v76): registry wm-content `generator/inputs/gcp-shared.md` (#81); 15 sections, 60 lessons (45 new shared `gcp-cdl.*`, 4 course-only, 11 reused), 10 labs, 15 quizzes; outline `generator/inputs/outlines/google-cloud-digital-leader.py` (wm-content branch `claude/cb39-gcp-cdl`) | Planning | Claude |
 | CB39-04 | done | Written in the session (one subagent at a time) and saved through `tools/ingest_answers.py`: 49 lessons, 15 quizzes, 10 lab guides; validate 0 errors, `check` 0 problems, unit tests 108 OK (wm-content #85) | Content | Claude |
 | CB39-05 | done | Two independent reviews split by sections (1-7, 8-15); every finding fixed: five quiz keys, six-Rs lab, SCC trial warning, Model Armor wording, code removed from the BigQuery ML lesson, giveaway distractors (wm-content #85) | Quality | Claude |
-| CB39-06 | in_progress | Import: wm-content PR dry run, merge (Coming soon); manual Import with `replace` + `clear_progress` (dry run, then apply); enrolments still 9 | Content | Claude |
-| CB39-06a | in_progress | **Decision (owner, 24 Dec): B, delete the posts.** The replace dry run refused on 3 community posts by 1 learner on 1 old lesson. wm-lms #419: with `--clear-progress` the replace import backs up and deletes community posts on removed lessons (with replies, upvotes, reports and tag links); without it the guard is unchanged. Independent review: no bugs; shared-lesson case added to the test. Merged by the parent (backend deploy batching) | Decision | You |
+| CB39-06 | done | Import: wm-content #85 dry run and merge (Coming soon); manual Import `replace` + `clear_progress` dry run 51533052890, import 51533383377 (backup first; 3 posts and 1 progress row cleared; 16 sections, 42 lessons, 8 quizzes, 8 labs removed); enrolments still 9 (run 51533546475) | Content | Claude |
+| CB39-06a | done | **Decision (owner, 24 Dec): B, delete the posts.** The replace dry run refused on 3 community posts by 1 learner on 1 old lesson. wm-lms #419: with `--clear-progress` the replace import backs up and deletes community posts on removed lessons (with replies, upvotes, reports and tag links); without it the guard is unchanged. Independent review: no bugs (#419, merged by the parent) | Decision | You |
 | CB39-07 | done | Renderer sync (renderer #121: 49 English jobs, `course_title: ""`, slug in `jobs/order.txt`); `claim_video_lessons` (run 51492031038); `daily` 51492267904 dispatched by hand (nothing queued): all 49 published; stills of the 11 reused lessons' openings and ends name no course (P10-42, `docs/testing/screenshots/cb39-reused-stills-*.jpg`) | Content | Claude |
 | CB39-08 | done | Mock pack `google-cloud-digital-leader`: 2 × 55 questions by the guide's weights (10/10/10/10/10/5), written in-session; independent accuracy review (no wrong keys; domains, coverage, duplicates, references fixed); imported with `import_mock_tests` (run 51495032889, certification's empty fields filled); course linked to the certification. Cover made with render.js and set with `set_course_images --replace` (old cover replaced) (#390) | Content | Claude |
-| CB39-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, lesson, lab, pack); report `docs/testing/cb39-gcp-cdl.md`; CHANGELOG; cover with render.js and `set_course_images` | Quality | Claude |
-| CB39-10 | todo | Publish at ₹149 with `set_course_price_and_publish` (dry run, then `--apply`) | Publishing | Claude |
+| CB39-09 | done | Live checks desktop 1440 and iPhone 13 before and after publishing (course, lesson 1, lab 1, paid lesson, pack, certification: no horizontal scroll, 0 console errors); report `docs/testing/cb39-gcp-cdl.md`; CHANGELOG; cover with render.js and `set_course_images --replace` | Quality | Claude |
+| CB39-10 | done | Published at ₹149 (60 lessons): `set_course_price_and_publish` dry run 51533911333, `--apply` 51533997160; https://webmagicinformatica.com/courses/google-cloud-digital-leader | Publishing | Claude |
 
 ## Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (owner, 24 Dec; was AZ-500)
 
