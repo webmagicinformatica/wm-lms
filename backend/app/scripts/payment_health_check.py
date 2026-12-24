@@ -16,6 +16,8 @@ For the last N days (default 14):
   [E] Premium auto-pay: Razorpay subscriptions by status, local rows by state,
       charges recorded and how (checkout or webhook).
   [F] App error log rows about payments (counts by source and path).
+  [G] Which methods Razorpay Checkout offers on this account (on/off flags
+      from the public preferences call checkout.js makes; public key id only).
 
 Usage: python -m app.scripts.payment_health_check [days]
 """
@@ -26,8 +28,10 @@ import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
+import requests
 from sqlalchemy import func, select
 
+from app.config import get_settings
 from app.database import AsyncSessionLocal
 from app.models.error_log import AppErrorLog
 from app.models.order import Order, PaymentMethod
@@ -220,7 +224,43 @@ async def main(days: int) -> None:
                 safe = re.sub(r"[0-9a-fA-F-]{8,}|\d+", "{id}", path or "")
                 pay[f"{source} | {etype} | {method or ''} {safe}"] += n
         _print_counter("[F] Error log rows about payments in the window:", pay, indent="")
+    # [G] Which methods Razorpay Checkout offers on this account. The same
+    # public "preferences" call checkout.js makes in every buyer's browser
+    # (only the public key id is sent). Only on/off flags are printed.
+    try:
+        resp = await asyncio.to_thread(
+            requests.get,
+            "https://api.razorpay.com/v1/preferences",
+            params={"key_id": get_settings().razorpay_key_id, "currency": "INR"},
+            timeout=(4, 8),
+        )
+        methods = (resp.json() or {}).get("methods") or {}
+        flags = _flags(methods)
+        print(f"[G] Checkout methods enabled on the account (HTTP {resp.status_code}):")
+        for key in sorted(flags):
+            print(f"      {key}: {flags[key]}")
+    except Exception as exc:
+        print(f"[G] couldn't read checkout preferences ({type(exc).__name__})")
     print("=== Done. Nothing was changed.")
+
+
+def _flags(node, prefix: str = "") -> dict[str, bool]:
+    """Booleans only (method on/off), nested keys joined with dots; bank or
+    wallet code lists are summarised as a count."""
+    out: dict[str, bool | int] = {}
+    if isinstance(node, dict):
+        for k, v in node.items():
+            key = f"{prefix}{k}"
+            if isinstance(v, bool):
+                out[key] = v
+            elif isinstance(v, dict) and len(prefix.split(".")) < 3:
+                if all(isinstance(x, str) for x in v.values()):
+                    out[key + " (count)"] = len(v)
+                else:
+                    out.update(_flags(v, key + "."))
+            elif isinstance(v, list):
+                out[key + " (count)"] = len(v)
+    return out
 
 
 if __name__ == "__main__":
