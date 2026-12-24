@@ -10,7 +10,7 @@ import {
   submitAttemptAction,
   submitReadinessAction,
 } from "@/app/mock-tests/actions";
-import { miniMarkdown } from "@/lib/mini-markdown";
+import { miniMarkdown, OPTION_HTML_CLASS } from "@/lib/mini-markdown";
 import type { MockAttempt } from "@/lib/mock-tests";
 
 const LETTERS = "ABCDEFGHIJ";
@@ -303,7 +303,7 @@ export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt;
                       />
                       <span className="font-semibold text-muted">{LETTERS[i]}.</span>
                       <span
-                        className="min-w-0 flex-1 [&_code]:rounded [&_code]:bg-background [&_code]:px-1 [&_p]:m-0"
+                        className={OPTION_HTML_CLASS}
                         dangerouslySetInnerHTML={{ __html: miniMarkdown(option) }}
                       />
                     </label>

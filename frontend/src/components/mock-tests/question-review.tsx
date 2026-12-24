@@ -1,4 +1,4 @@
-import { miniMarkdown } from "@/lib/mini-markdown";
+import { miniMarkdown, OPTION_HTML_CLASS } from "@/lib/mini-markdown";
 
 const LETTERS = "ABCDEFGHIJ";
 
@@ -65,7 +65,7 @@ export function QuestionReview({
               }`}
             >
               <span className="font-semibold text-muted">{LETTERS[i]}.</span>
-              <span className="min-w-0 flex-1 break-words [&_p]:m-0" dangerouslySetInnerHTML={{ __html: miniMarkdown(option) }} />
+              <span className={OPTION_HTML_CLASS} dangerouslySetInnerHTML={{ __html: miniMarkdown(option) }} />
               {isCorrect && <span className="shrink-0 text-xs font-semibold text-emerald-700 dark:text-emerald-400">Correct</span>}
               {picked && !isCorrect && <span className="shrink-0 text-xs font-semibold text-red-700 dark:text-red-400">Your answer</span>}
               {picked && isCorrect && <span className="sr-only">(your answer)</span>}
