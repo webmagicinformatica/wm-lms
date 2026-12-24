@@ -1,0 +1,2764 @@
+{
+  "certification_slug": "kubernetes-kcna",
+  "exam_code": "KCNA",
+  "duration_minutes": 90,
+  "pass_percent": 75,
+  "certification": {
+    "title": "Kubernetes and Cloud Native Associate (KCNA)",
+    "description": "Shows foundational knowledge of Kubernetes and the cloud native ecosystem: Kubernetes architecture, objects, administration and scheduling, containers and runtimes, networking, security, storage and troubleshooting, cloud native application delivery with GitOps, Helm and CI/CD, and cloud native architecture, observability and the CNCF community. A beginner certification and the first step toward the CKA, CKAD and CKS.",
+    "official_url": "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
+    "exam_duration": "90 minutes",
+    "exam_questions": "About 60 multiple-choice questions; 75% to pass",
+    "exam_fee": "USD 250 (includes one retake)",
+    "exam_delivery": "Online, proctored (PSI secure browser)"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "kcna-exam-prep"
+  ],
+  "domains": [
+    {
+      "name": "Kubernetes Fundamentals",
+      "weight": 44
+    },
+    {
+      "name": "Container Orchestration",
+      "weight": 28
+    },
+    {
+      "name": "Cloud Native Application Delivery",
+      "weight": 16
+    },
+    {
+      "name": "Cloud Native Architecture",
+      "weight": 12
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A learner wants a free Kubernetes cluster on a laptop for practice, running the nodes as Docker containers. Which tool is built for this?",
+          "options": [
+            "A managed service such as Amazon EKS",
+            "kind (Kubernetes in Docker)",
+            "Helm",
+            "kubeadm on three cloud VMs"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "kind runs Kubernetes nodes as containers, which makes local and CI clusters quick and free (minikube is a similar option). kubeadm bootstraps clusters on real machines, managed services cost money and run in the cloud, and Helm installs applications rather than clusters.",
+          "references": [
+            {
+              "title": "Getting started",
+              "url": "https://kubernetes.io/docs/setup/"
+            },
+            {
+              "title": "kind",
+              "url": "https://kind.sigs.k8s.io/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A data team needs a report generated at 02:00 every night; each run should finish and stop. Which resource should they create?",
+          "options": [
+            "Deployment",
+            "CronJob",
+            "Job",
+            "DaemonSet"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A CronJob creates a Job on a cron schedule, and each Job runs Pods to completion. A plain Job runs once, while Deployments and DaemonSets keep Pods running continuously.",
+          "references": [
+            {
+              "title": "CronJob",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+            },
+            {
+              "title": "Jobs",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which of these objects is cluster-scoped rather than namespaced?",
+          "options": [
+            "ConfigMap",
+            "Node",
+            "Service",
+            "Pod"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Nodes, PersistentVolumes, StorageClasses, ClusterRoles and Namespaces themselves are cluster-scoped. Pods, Services and ConfigMaps live inside a namespace (`kubectl api-resources --namespaced=false` lists the cluster-scoped kinds).",
+          "references": [
+            {
+              "title": "Namespaces",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A Pod can reach another Service by its cluster IP but not by its name. What should you check first?",
+          "options": [
+            "Whether CoreDNS is running and the Pod resolves through the cluster DNS Service",
+            "Whether the target Service has `externalTrafficPolicy: Local` set on it",
+            "Whether the readiness probes of the target Pods are currently passing",
+            "Whether the calling Pod has enough memory left to resolve names quickly"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "If the IP works but the name doesn't, DNS is the problem: check the CoreDNS Pods and Service, and that the Pod's resolver points at the cluster DNS (for example with `nslookup` from a debug Pod). Readiness affects endpoints, which already work by IP, external traffic policy applies to external traffic, and memory isn't the issue.",
+          "references": [
+            {
+              "title": "Debugging DNS resolution",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A developer must be able to view and restart Deployments in the `team-a` namespace only, and nothing else. What is the least-privilege setup?",
+          "options": [
+            "The built-in `cluster-admin` ClusterRole granted with a RoleBinding in `team-a`",
+            "A ClusterRole with full Deployment access, granted with a ClusterRoleBinding",
+            "A namespaced Role for Deployments in `team-a`, granted with a RoleBinding",
+            "A ServiceAccount in `team-a` whose long-lived token is handed to the developer"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A namespaced Role lists only the verbs and resources needed, and a RoleBinding grants it to the developer in that namespace only. A ClusterRoleBinding applies cluster-wide, `cluster-admin` grants far more than Deployments even when bound in one namespace, and sharing a service account token gives a person a workload identity and loses accountability.",
+          "references": [
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Container Orchestration",
+          "prompt": "Which two belong to the 4Cs of cloud native security? (Choose two.)",
+          "options": [
+            "Compiler",
+            "Compliance",
+            "Container",
+            "Cluster",
+            "Certificate"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "The 4Cs are Cloud, Cluster, Container and Code, each layer building on the security of the one outside it. Compilers, certificates and compliance matter for security but are not layers of the 4Cs model.",
+          "references": [
+            {
+              "title": "Cloud native security and Kubernetes",
+              "url": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "Developers want every service to emit traces, metrics and logs in one vendor-neutral format, and the platform team wants to change the tracing backend later without touching application code. What should they adopt?",
+          "options": [
+            "OpenTelemetry instrumentation sending OTLP to an OpenTelemetry Collector",
+            "Fluent Bit sidecars that convert application logs into trace spans",
+            "A service mesh that replaces all application-level instrumentation",
+            "A Prometheus exporter in every service that also forwards trace spans"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "OpenTelemetry provides vendor-neutral APIs, SDKs and the OTLP protocol for traces, metrics and logs, and the Collector can export to any backend, so switching backends is a Collector configuration change. Prometheus exporters expose metrics only, Fluent Bit ships logs and cannot invent spans, and a mesh adds network-level telemetry but does not replace in-process instrumentation.",
+          "references": [
+            {
+              "title": "What is OpenTelemetry?",
+              "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+            },
+            {
+              "title": "OpenTelemetry Collector",
+              "url": "https://opentelemetry.io/docs/collector/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "Which two practices make deployments traceable and easy to roll back in a CI/CD pipeline for Kubernetes? (Choose two.)",
+          "options": [
+            "Always deploy the `latest` tag so clusters get the newest build",
+            "Edit live objects with `kubectl edit` after each deployment",
+            "Build images directly on the production nodes",
+            "Keep the manifests that describe each release in version control",
+            "Tag each image with the commit SHA or a version number"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "Immutable tags such as the commit SHA tie each running image to a known build, and manifests in Git record exactly what each release contained, so rolling back means redeploying a known version. `latest` changes over time and hides which build is running, building on production nodes is neither reproducible nor secure, and manual edits leave no reviewed record.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            },
+            {
+              "title": "OpenGitOps principles",
+              "url": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A web app needs a helper process that refreshes a cache file in a shared volume for as long as the app runs, and it must be running before the app starts. In current Kubernetes, how should you define the helper?",
+          "options": [
+            "As a second Deployment that mounts the same volume",
+            "As an ordinary init container that runs once and exits",
+            "As a sidecar: an init container with `restartPolicy: Always`",
+            "As a CronJob that refreshes the cache every minute"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Native sidecar containers are init containers with `restartPolicy: Always`: they start before the app containers and keep running alongside them for the Pod's life. Ordinary init containers must exit before the app starts, a separate Deployment can't share an `emptyDir` with the app, and a CronJob runs in separate Pods.",
+          "references": [
+            {
+              "title": "Sidecar containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+            },
+            {
+              "title": "Init containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A backend Deployment's Pods are replaced several times a day and get new IP addresses each time. Frontend Pods in the same cluster need one stable address to reach the backend. What should you create?",
+          "options": [
+            "A NetworkPolicy that allows traffic from the frontend",
+            "A ConfigMap that lists the current backend Pod IPs",
+            "A ClusterIP Service that selects the backend Pods by label",
+            "A NodePort Service on every node that runs a frontend Pod"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A ClusterIP Service gives the backend a stable virtual IP and DNS name inside the cluster and forwards to whichever Pods match its selector. NodePort exposes the Service on node ports, which isn't needed for in-cluster traffic, a NetworkPolicy controls what is allowed but gives no address, and a hand-kept list of Pod IPs goes stale.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A team keeps manifests in Git and wants `kubectl` to create objects that don't exist and update those that changed, running the same command every time. Which command fits?",
+          "options": [
+            "`kubectl apply -f ./manifests/`",
+            "`kubectl create -f ./manifests/`",
+            "`kubectl run app --image=app:1.0`",
+            "`kubectl replace --force -f ./manifests/`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`kubectl apply` is declarative: it creates missing objects and patches existing ones to match the files, so it can be re-run safely. `kubectl create` fails for objects that already exist, `kubectl run` imperatively creates a single Pod, and `replace --force` deletes and recreates objects.",
+          "references": [
+            {
+              "title": "Declarative management of Kubernetes objects",
+              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "An Argo CD Application shows `OutOfSync` although nobody has pushed new commits. Someone recently changed the replica count with `kubectl scale`. What does the status mean?",
+          "options": [
+            "The Git repository can no longer be reached by Argo CD",
+            "Argo CD has finished applying the latest commit successfully",
+            "The Application's health checks report that Pods are failing",
+            "The live state in the cluster differs from the desired state in Git"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Sync status compares the live cluster state with the desired state in Git; a manual `kubectl scale` makes them differ, so the Application is OutOfSync (and self-heal would revert it). Repository errors show as a comparison error, failing Pods affect health status rather than sync status, and a successful apply shows Synced.",
+          "references": [
+            {
+              "title": "Argo CD: diffing customization",
+              "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/"
+            },
+            {
+              "title": "Argo CD core concepts",
+              "url": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which two components run on every worker node? (Choose two.)",
+          "options": [
+            "kube-proxy (unless a CNI plugin replaces it)",
+            "kubelet",
+            "etcd",
+            "kube-scheduler",
+            "cloud-controller-manager"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "Each node runs the kubelet, which manages Pods through the container runtime, and kube-proxy (or a replacement) for Service networking, plus the runtime itself. etcd, the scheduler and the cloud controller manager are control plane components.",
+          "references": [
+            {
+              "title": "Kubernetes components",
+              "url": "https://kubernetes.io/docs/concepts/overview/components/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Which statement describes the Kubernetes network model?",
+          "options": [
+            "Each namespace gets its own isolated network by default",
+            "Every Pod gets its own IP address and can reach every other Pod without NAT",
+            "Pods can reach each other only through a Service of type NodePort",
+            "Pods share the node's IP address and are told apart only by port"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The model gives each Pod a unique, cluster-wide IP, and Pods can communicate with all other Pods without network address translation; CNI plugins implement it. Pods don't share the node IP, Services are optional for Pod-to-Pod traffic, and namespaces aren't network boundaries unless NetworkPolicies make them so.",
+          "references": [
+            {
+              "title": "Cluster networking",
+              "url": "https://kubernetes.io/docs/concepts/cluster-administration/networking/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A new open source project has just been accepted by the CNCF. It is experimental, has a few contributors from one company and no production adopters yet. At which maturity level does it most likely enter?",
+          "options": [
+            "Sandbox",
+            "Graduated",
+            "Archived",
+            "Incubating"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Sandbox is the entry level for early-stage, experimental projects. Incubating requires production use by several adopters and a healthy contributor base, graduated requires wide adoption, a security audit and committers from several organisations, and archived is for projects that are no longer maintained.",
+          "references": [
+            {
+              "title": "CNCF projects",
+              "url": "https://www.cncf.io/projects/"
+            },
+            {
+              "title": "CNCF TOC process",
+              "url": "https://github.com/cncf/toc/tree/main/process"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A contributor wants Kubernetes to gain a significant new feature that touches several components. How is such a change proposed and tracked in the Kubernetes project?",
+          "options": [
+            "By publishing the feature as a CNCF Sandbox project first",
+            "By asking the CNCF Governing Board to vote on the feature",
+            "By opening a pull request directly against the release branch",
+            "By writing a Kubernetes Enhancement Proposal (KEP) owned by the relevant SIG"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Significant changes go through a Kubernetes Enhancement Proposal, which is discussed and owned by the Special Interest Group responsible for the area and tracked through alpha, beta and stable. A direct pull request to a release branch skips design review, the Governing Board handles budget and business matters rather than features, and the Sandbox is for whole projects, not Kubernetes features.",
+          "references": [
+            {
+              "title": "Kubernetes enhancements (KEPs)",
+              "url": "https://github.com/kubernetes/enhancements"
+            },
+            {
+              "title": "Kubernetes community",
+              "url": "https://github.com/kubernetes/community"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A company wants Kubernetes to manage its in-house database clusters with commands like `kubectl get databases`, and to automate backups and failover the way an expert operator would. What pattern fits?",
+          "options": [
+            "A CustomResourceDefinition with an operator (custom controller)",
+            "A ConfigMap per database read by a CronJob",
+            "A Helm chart with a post-install hook for backups",
+            "An annotation on each StatefulSet with backup times"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A CustomResourceDefinition adds a `Database` resource to the API, and an operator is a controller that watches those resources and encodes operational knowledge such as backups and failover. ConfigMaps, Helm hooks and annotations can't add new API types or continuously reconcile them.",
+          "references": [
+            {
+              "title": "Custom resources",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+            },
+            {
+              "title": "Operator pattern",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "An internal tool receives traffic only during office hours. The team wants it to use no Pods at all when nobody calls it and to start automatically on the first request. Which CNCF project fits best?",
+          "options": [
+            "Knative Serving",
+            "CoreDNS",
+            "Helm",
+            "Kustomize"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Knative Serving runs stateless containers with request-driven autoscaling, including scale to zero and starting again on demand. Helm and Kustomize only package and customise manifests, and CoreDNS provides service discovery; none of them scale workloads.",
+          "references": [
+            {
+              "title": "Knative Serving overview",
+              "url": "https://knative.dev/docs/serving/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An app needs a feature flag file and a few environment settings that differ between environments and aren't sensitive. Where should they be stored?",
+          "options": [
+            "In a Secret, base64-encoded so the values stay private",
+            "In a ConfigMap kept separate from the image",
+            "Inside the container image, rebuilt for each environment",
+            "In annotations on the Deployment, read by the app at start"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "ConfigMaps hold non-confidential configuration separately from the image and can be used as environment variables or files. Secrets are for sensitive data, baking config into images ties images to environments, and annotations aren't meant as application configuration.",
+          "references": [
+            {
+              "title": "ConfigMaps",
+              "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which file should an administrator back up regularly to be able to restore a cluster's objects, such as Deployments, Services and Secrets?",
+          "options": [
+            "A snapshot of etcd",
+            "The container images in the registry",
+            "The kube-proxy logs on each node",
+            "The kubelet's configuration on each node"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "etcd stores all cluster state, so an etcd snapshot (for example with `etcdctl snapshot save`) lets you restore objects. Kubelet configuration and kube-proxy logs don't contain the cluster's objects, and images are application artefacts, not cluster state.",
+          "references": [
+            {
+              "title": "Operating etcd clusters for Kubernetes",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "In a Kubernetes manifest, which part do you write to describe what you want, and which part does the system fill in to report what exists?",
+          "options": [
+            "You write `kind`; the system writes `apiVersion`",
+            "You write `status`; the system writes `spec`",
+            "You write `spec`; the system writes `status`",
+            "You write `metadata`; the system writes `kind`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`spec` holds the desired state you declare, and controllers update `status` with the observed state. `metadata` (name, labels) and the type fields `apiVersion` and `kind` are also written by you.",
+          "references": [
+            {
+              "title": "Objects in Kubernetes",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A company installs a third-party database on Kubernetes and needs to upgrade it later, roll back a bad upgrade and override settings such as storage size. What should they use?",
+          "options": [
+            "A raw manifest copied from the vendor's website",
+            "A Kubernetes Job that runs the vendor's install script",
+            "A ConfigMap containing the vendor's manifests",
+            "A Helm chart installed as a release with their own values"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Helm packages an application as a chart, installs it as a release, lets users override settings with values and keeps a release history for upgrades and rollbacks (`helm upgrade`, `helm rollback`). A copied manifest has no versioned release or easy overrides, an install script in a Job hides what was changed, and a ConfigMap only stores data.",
+          "references": [
+            {
+              "title": "Helm: using Helm",
+              "url": "https://helm.sh/docs/intro/using_helm/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A Deployment runs version 1.4 of an app. After `kubectl set image` rolls out version 1.5, error rates jump. What is the quickest way to return to the previous version?",
+          "options": [
+            "Scale the Deployment to zero replicas and back up again",
+            "Run `kubectl rollout pause deployment/<name>`",
+            "Delete the Deployment and create it again from an old manifest",
+            "Run `kubectl rollout undo deployment/<name>`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`kubectl rollout undo` rolls the Deployment back to the previous revision kept in its ReplicaSet history. Deleting and recreating causes downtime, scaling to zero and back keeps the new image, and pausing a rollout only stops further changes without reverting the ones already made.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A StatefulSet's database Pod must keep its data when it is rescheduled to another node. What should provide the storage?",
+          "options": [
+            "A `hostPath` volume on the node where the Pod first started",
+            "An `emptyDir` volume mounted at the database's data directory",
+            "A ConfigMap mounted as a volume at the database's data directory",
+            "A PersistentVolumeClaim per replica, from `volumeClaimTemplates`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "PersistentVolumeClaims bind to PersistentVolumes whose lifecycle is independent of the Pod, and a StatefulSet's `volumeClaimTemplates` give each replica its own claim that follows it. `emptyDir` is deleted with the Pod, `hostPath` data stays on one node, and ConfigMaps hold small read-only configuration.",
+          "references": [
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            },
+            {
+              "title": "StatefulSets",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A Pod restarts every few seconds and shows `CrashLoopBackOff`. The current container has no useful logs because it was just restarted. Which command shows what the crashed container printed?",
+          "options": [
+            "`kubectl logs <pod> --previous`",
+            "`kubectl top pod <pod>`",
+            "`kubectl describe node <node>`",
+            "`kubectl get events --all-namespaces`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`kubectl logs --previous` returns the logs of the previous, terminated instance of the container, which usually contains the error that made it exit. Node descriptions and cluster events show scheduling and lifecycle information rather than the application's output, and `kubectl top` shows current resource use.",
+          "references": [
+            {
+              "title": "Debug running Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A database cluster needs Pods with stable names such as `db-0`, `db-1` and `db-2`, started in order, each keeping its own volume when rescheduled. Which workload resource should you use?",
+          "options": [
+            "DaemonSet",
+            "Deployment",
+            "ReplicaSet",
+            "StatefulSet"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "StatefulSets give each Pod a stable ordinal name and network identity, create them in order and keep a PersistentVolumeClaim per Pod. Deployments and ReplicaSets treat Pods as interchangeable with random names, and DaemonSets place one Pod per node.",
+          "references": [
+            {
+              "title": "StatefulSets",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An administrator wants to keep ordinary Pods off three expensive GPU nodes, while letting GPU workloads that explicitly allow it run there. What should they configure?",
+          "options": [
+            "Taint the GPU nodes and add a matching toleration to GPU Pods",
+            "Give ordinary Pods a low PriorityClass so they avoid GPU nodes",
+            "Label the GPU nodes and add node affinity to ordinary Pods",
+            "Cordon the GPU nodes and uncordon them for each GPU job"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A taint repels every Pod that doesn't tolerate it, and GPU Pods with the toleration (often with a node selector too) can run there. Affinity on all ordinary Pods is fragile, cordoning blocks all new Pods, and priority doesn't control where Pods go.",
+          "references": [
+            {
+              "title": "Taints and tolerations",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which control plane component is the only one that reads and writes the cluster's state in etcd directly?",
+          "options": [
+            "kube-scheduler",
+            "kube-apiserver",
+            "kubelet",
+            "kube-controller-manager"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "All components talk to the kube-apiserver, and only the API server talks to etcd, which keeps access, validation and authorization in one place. The scheduler, controller manager and kubelets watch and update objects through the API server.",
+          "references": [
+            {
+              "title": "Kubernetes components",
+              "url": "https://kubernetes.io/docs/concepts/overview/components/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which Linux feature limits how much CPU and memory a container can use?",
+          "options": [
+            "Union file systems",
+            "seccomp profiles",
+            "Namespaces",
+            "Control groups (cgroups)"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "cgroups account for and limit resources such as CPU and memory, which is how Kubernetes limits are enforced. Namespaces isolate what a process can see (PIDs, network, mounts), union file systems layer images, and seccomp filters system calls.",
+          "references": [
+            {
+              "title": "Resource management for Pods and containers",
+              "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            },
+            {
+              "title": "Containers",
+              "url": "https://kubernetes.io/docs/concepts/containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A team is choosing how to route HTTP traffic from outside the cluster to several Services. They want role-oriented resources, where the platform team manages the entry point and application teams manage their own routes. Which API is designed for this?",
+          "options": [
+            "The Ingress API with one Ingress object shared by every team",
+            "A headless Service in front of each application",
+            "A Service of type NodePort for each application",
+            "The Gateway API, with Gateway and HTTPRoute resources"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The Gateway API separates roles: infrastructure providers offer a GatewayClass, the platform team runs a Gateway, and application teams attach HTTPRoutes. NodePort Services expose raw ports with no HTTP routing, a single shared Ingress mixes every team's rules in one object, and headless Services only return Pod IPs through DNS.",
+          "references": [
+            {
+              "title": "Gateway API",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A log collector must run exactly one Pod on every node, including nodes that join the cluster later. Which workload resource fits?",
+          "options": [
+            "StatefulSet",
+            "DaemonSet",
+            "CronJob",
+            "Deployment with one replica per node"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A DaemonSet ensures one copy of a Pod runs on each (selected) node and adds Pods to new nodes automatically. A Deployment doesn't guarantee one Pod per node, a StatefulSet gives stable identities rather than per-node placement, and a CronJob runs work on a schedule.",
+          "references": [
+            {
+              "title": "DaemonSet",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An engineer manages three clusters and keeps switching to the wrong one. Which kubeconfig feature lets them name each cluster-user-namespace combination and switch safely?",
+          "options": [
+            "Contexts, selected with `kubectl config use-context`",
+            "Namespaces, selected with `kubectl config set-namespace`",
+            "Separate API versions for each cluster in the manifests",
+            "Labels on each cluster's nodes, used with `-l`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A kubeconfig context combines a cluster, a user and an optional namespace, and `kubectl config use-context` (or `--context`) switches between them. Namespaces live inside one cluster, node labels don't choose clusters, and API versions describe object schemas.",
+          "references": [
+            {
+              "title": "Organizing cluster access using kubeconfig files",
+              "url": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A Pod in the namespace `shop` must call the Service `orders` in the namespace `billing`. Which DNS name works from any namespace?",
+          "options": [
+            "`orders.billing.svc.cluster.local`",
+            "`orders.cluster.local.billing`",
+            "`billing.orders.svc.cluster.local`",
+            "`orders.shop.svc.cluster.local`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Service DNS names follow `<service>.<namespace>.svc.<cluster-domain>`, and `cluster.local` is the default cluster domain, so `orders.billing.svc.cluster.local` works everywhere (`orders.billing` also works). Swapping the service and namespace, using the caller's namespace, or reordering the labels gives names CoreDNS doesn't serve.",
+          "references": [
+            {
+              "title": "DNS for Services and Pods",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Several Pods on different nodes must read and write the same shared files at the same time. Which access mode must the volume support?",
+          "options": [
+            "ReadOnlyMany (ROX)",
+            "ReadWriteOnce (RWO)",
+            "ReadWriteMany (RWX)",
+            "ReadWriteOncePod (RWOP)"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "ReadWriteMany lets the volume be mounted read-write by many nodes at once, which shared file systems support. ReadWriteOnce allows read-write mounting by a single node, ReadOnlyMany allows many nodes but read-only, and ReadWriteOncePod restricts the volume to a single Pod.",
+          "references": [
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A Service `web` exists, but requests to it time out. `kubectl get endpointslices -l kubernetes.io/service-name=web` shows no endpoints, although the Pods are Running and Ready. What is the most likely cause?",
+          "options": [
+            "The Service is of type ClusterIP instead of NodePort",
+            "The Pods' liveness probes are failing",
+            "CoreDNS isn't running in the cluster",
+            "The Service's selector doesn't match the Pods' labels"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A Service only gets endpoints for Ready Pods whose labels match its selector, so empty EndpointSlices with healthy Pods almost always mean a selector or label mismatch. Failing liveness probes would restart the Pods, a DNS failure would stop name resolution rather than empty the endpoints, and the Service type doesn't affect endpoint selection.",
+          "references": [
+            {
+              "title": "Debug Services",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Since Kubernetes v1.24 removed dockershim, a team worries that images built with `docker build` will stop working on their containerd-based clusters. What is true?",
+          "options": [
+            "They must convert the images to a Kubernetes-only image format",
+            "They must rebuild every image with Podman before deploying",
+            "The images still run, because they follow the OCI image format",
+            "They must install Docker Engine on each node to run the images"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Docker builds OCI-compliant images, and containerd and CRI-O run OCI images, so nothing changes for images; only the node runtime changed. Rebuilding, installing Docker Engine on nodes or converting images isn't needed, and there is no Kubernetes-only image format.",
+          "references": [
+            {
+              "title": "Container runtimes",
+              "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/"
+            },
+            {
+              "title": "Open Container Initiative",
+              "url": "https://opencontainers.org/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A namespace must reject Pods that run privileged containers, use host namespaces or run as root, following the current Kubernetes standard. Which built-in mechanism should you use?",
+          "options": [
+            "`automountServiceAccountToken: false` on the namespace's default ServiceAccount",
+            "A NetworkPolicy in the namespace that denies all ingress traffic to its Pods",
+            "A PodSecurityPolicy in the namespace that denies privileged Pods",
+            "Pod Security Admission enforcing the `restricted` standard on the namespace"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Pod Security Admission enforces the Pod Security Standards per namespace through labels such as `pod-security.kubernetes.io/enforce: restricted`. PodSecurityPolicy was removed in v1.25, token automount controls API credentials rather than privileges, and NetworkPolicies control traffic, not Pod settings.",
+          "references": [
+            {
+              "title": "Pod Security Admission",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+            },
+            {
+              "title": "Pod Security Standards",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A team wants to select all Pods of the `checkout` app in production with one query, and also record the Git commit each Pod was built from without using it for selection. What should they use?",
+          "options": [
+            "The Pod name for the app, and a ConfigMap for the commit",
+            "A separate namespace for every Git commit that is deployed",
+            "Labels for app and environment, and an annotation for the commit",
+            "Annotations for app and environment, and a label for the commit"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Labels are identifying key-value pairs used by selectors (for example `app=checkout,env=prod`), while annotations hold non-identifying metadata such as a commit SHA. Annotations can't be used in selectors, a namespace per commit is unmanageable, and names and ConfigMaps aren't selection tools.",
+          "references": [
+            {
+              "title": "Labels and selectors",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+            },
+            {
+              "title": "Annotations",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A security review asks that Pods in the `payments` namespace accept traffic only from Pods labelled `app: checkout`. The cluster's network plugin supports NetworkPolicy. What should you do?",
+          "options": [
+            "An RBAC Role in `payments` that only the checkout service account is bound to",
+            "A ClusterIP type on every `payments` Service so that outside traffic is blocked",
+            "Moving all of the checkout Pods into the `payments` namespace next to them",
+            "A NetworkPolicy in `payments` allowing ingress only from Pods labelled `app: checkout`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Once a NetworkPolicy selects Pods for ingress, only the traffic it allows reaches them, so a policy allowing only `app: checkout` (with a namespace selector if checkout runs elsewhere) meets the requirement. A ClusterIP Service still accepts traffic from every Pod in the cluster, RBAC controls API access rather than network traffic, and sharing a namespace doesn't isolate anything.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Which interface lets storage vendors ship drivers for Kubernetes without adding code to the Kubernetes project itself?",
+          "options": [
+            "The Container Runtime Interface (CRI)",
+            "The Container Network Interface (CNI)",
+            "The Container Storage Interface (CSI)",
+            "The OCI image specification"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The Container Storage Interface is a standard for exposing block and file storage to container orchestrators, so vendors maintain CSI drivers outside the Kubernetes code base. CNI is for network plugins, CRI for container runtimes, and the OCI image specification describes image formats.",
+          "references": [
+            {
+              "title": "Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+            },
+            {
+              "title": "Container Storage Interface (CSI)",
+              "url": "https://github.com/container-storage-interface/spec"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "An auditor notes that a team stores database passwords in Kubernetes Secrets and assumes they are encrypted. What is true by default?",
+          "options": [
+            "Values are only base64-encoded and sit unencrypted in etcd unless encryption at rest is set",
+            "Values are encrypted with the namespace's service account token before storage",
+            "Values can be read only by the Pod that mounts them, whatever the RBAC rules say",
+            "Values are always encrypted in etcd with a key that each node's kubelet manages"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "base64 is an encoding, not encryption, and by default the API server stores Secrets unencrypted in etcd; you configure encryption at rest (for example with a KMS provider) and restrict access with RBAC. The kubelet holds no encryption key for etcd, anyone with RBAC permission to read Secrets in the namespace can read them, and service account tokens are not encryption keys.",
+          "references": [
+            {
+              "title": "Secrets",
+              "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+            },
+            {
+              "title": "Encrypting confidential data at rest",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Before upgrading a cluster, an administrator learns that a manifest uses an API version that the target release no longer serves. What should they do?",
+          "options": [
+            "Remove `apiVersion` from the manifests so the default is used",
+            "Upgrade anyway, because old versions are converted automatically",
+            "Pin the cluster to the old version permanently to avoid changes",
+            "Update the manifests to the replacement API version before upgrading"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "When an API version is removed, requests using it fail, so manifests (and Helm charts) must move to the replacement version first; the deprecated API migration guide lists them. There is no automatic conversion for removed versions, `apiVersion` is required, and staying on an unsupported release loses security patches.",
+          "references": [
+            {
+              "title": "Deprecated API migration guide",
+              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/"
+            },
+            {
+              "title": "Kubernetes deprecation policy",
+              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-policy/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A team asks why containers start in seconds while virtual machines take minutes. What is the main reason?",
+          "options": [
+            "Containers run without any isolation from the other processes on the host",
+            "Containers keep all of their data in memory and never touch the disk",
+            "Containers share the host's kernel instead of booting their own operating system",
+            "Containers are compiled to machine code, while VMs interpret their programs"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Containers are isolated processes that share the host kernel, so there is no guest OS to boot; VMs virtualise hardware and boot a full kernel. Compilation, in-memory storage and lack of isolation aren't the reason, and containers are isolated with namespaces and cgroups.",
+          "references": [
+            {
+              "title": "Containers",
+              "url": "https://kubernetes.io/docs/concepts/containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A Pod requests 500m CPU and 256Mi memory and has limits of 1 CPU and 512Mi. Which values does the scheduler use to choose a node?",
+          "options": [
+            "The requests: 500m CPU and 256Mi memory",
+            "The average of the requests and the limits",
+            "The node's current measured CPU and memory use",
+            "The limits: 1 CPU and 512Mi memory"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The scheduler places Pods by their requests against each node's allocatable capacity minus other Pods' requests. Limits cap what the container may use at runtime, and live usage isn't the scheduling basis.",
+          "references": [
+            {
+              "title": "Resource management for Pods and containers",
+              "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A team ships the same application to dev, staging and production. The manifests should stay plain YAML, and each environment only changes a few values such as replica count and image tag, with no templating language. Which tool fits?",
+          "options": [
+            "Helm with a separate chart per environment",
+            "Kustomize with a base and one overlay per environment",
+            "Argo Workflows with a workflow per environment",
+            "A Job that rewrites manifests with sed before each deploy"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Kustomize patches plain YAML: a shared base plus an overlay per environment, with no templates, and it is built into kubectl (`kubectl apply -k`). Helm uses Go templates and one chart with different values files rather than a chart per environment, Argo Workflows runs workflows rather than customising manifests, and sed scripts are fragile and not declarative.",
+          "references": [
+            {
+              "title": "Declarative management with Kustomize",
+              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A team runs `kubectl top pods` successfully, but when an incident happens they cannot see how memory use changed over the past week. Which change gives them that history?",
+          "options": [
+            "Raise the event TTL of the API server so resource readings are kept for a week",
+            "Deploy Prometheus to scrape and store metrics from the cluster and its workloads",
+            "Increase the metrics-server resolution so it keeps a longer window of samples",
+            "Add a VerticalPodAutoscaler in recommendation mode to every Deployment"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Prometheus scrapes metrics on a schedule and stores them as time series, so the team can query past values. metrics-server only holds the latest readings for the Metrics API (used by `kubectl top` and autoscalers) and is not a monitoring system. Events are a separate, short-lived record of what happened to objects, not resource usage, and a VPA recommends requests but does not give a queryable history.",
+          "references": [
+            {
+              "title": "Resource metrics pipeline",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/"
+            },
+            {
+              "title": "Prometheus overview",
+              "url": "https://prometheus.io/docs/introduction/overview/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An administrator stops the kube-scheduler on a running cluster for a few minutes. What happens during that time?",
+          "options": [
+            "Nodes are marked NotReady and their Pods are evicted",
+            "All running Pods are stopped until the scheduler comes back",
+            "Existing Pods keep running, but new Pods stay Pending without a node",
+            "The API server rejects every request to create new objects"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The scheduler only assigns new Pods to nodes; running Pods are managed by their kubelets and keep running, while newly created Pods wait in Pending. The API server still accepts objects, and node readiness comes from the kubelets, not the scheduler.",
+          "references": [
+            {
+              "title": "Kubernetes components",
+              "url": "https://kubernetes.io/docs/concepts/overview/components/"
+            },
+            {
+              "title": "Kubernetes scheduler",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A payments API promises customers 99.9% monthly availability in a contract. Internally, the team aims for 99.95% and measures the share of successful requests. In this setup, what is the share of successful requests?",
+          "options": [
+            "A service level objective (SLO)",
+            "A service level indicator (SLI)",
+            "An error budget",
+            "A service level agreement (SLA)"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The measured share of successful requests is the indicator, the SLI. The internal 99.95% target is the SLO, the 99.9% promise in the contract is the SLA, and the error budget is the amount of failure the SLO allows (100% minus the SLO).",
+          "references": [
+            {
+              "title": "Google SRE book: service level objectives",
+              "url": "https://sre.google/sre-book/service-level-objectives/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A Pod's containers have no CPU or memory requests or limits at all. What QoS class does Kubernetes give it?",
+          "options": [
+            "Burstable",
+            "Guaranteed",
+            "BestEffort",
+            "Critical"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Pods with no requests or limits are BestEffort and are the first to be evicted under node pressure. Burstable Pods have some requests or limits, Guaranteed Pods have requests equal to limits for CPU and memory in every container, and there is no Critical QoS class.",
+          "references": [
+            {
+              "title": "Pod quality of service classes",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A Deployment specifies 3 replicas. Someone deletes one of its Pods by hand. What brings the count back to 3?",
+          "options": [
+            "The kubelet on the same node restarts the deleted Pod in place",
+            "The ReplicaSet controller notices the difference and creates a new Pod",
+            "The scheduler copies another running Pod onto a free node",
+            "Nothing until someone runs `kubectl apply` on the manifest again"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Controllers run a reconcile loop: the ReplicaSet controller compares the desired 3 replicas with the 2 it sees and creates a replacement, which the scheduler then places. The kubelet doesn't recreate deleted Pods, the scheduler only places Pods, and no manual apply is needed because the desired state is already stored.",
+          "references": [
+            {
+              "title": "Controllers",
+              "url": "https://kubernetes.io/docs/concepts/architecture/controller/"
+            },
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A request to create a Pod passes authentication and authorization, and is then changed to add default labels before it is rejected for running as root. Which stage did both of those things?",
+          "options": [
+            "Authorization (RBAC rules)",
+            "Scheduling (filtering and scoring)",
+            "Authentication (bearer token checks)",
+            "Admission control (mutating, then validating)"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Admission control runs after authorization: mutating admission can change the object (adding defaults), then validating admission can reject it (for example Pod Security Admission). Authentication only establishes who is calling, authorization decides whether the caller may perform the action, and scheduling happens after the Pod is stored.",
+          "references": [
+            {
+              "title": "Controlling access to the Kubernetes API",
+              "url": "https://kubernetes.io/docs/concepts/security/controlling-access/"
+            },
+            {
+              "title": "Admission control",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A developer creates a PersistentVolumeClaim and a matching volume is created automatically by the cloud provider's storage driver. Which object made this dynamic provisioning possible?",
+          "options": [
+            "A StorageClass that names the CSI provisioner and its parameters",
+            "A DaemonSet running on every node",
+            "A ResourceQuota on the namespace",
+            "A PersistentVolume created in advance by an administrator"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A StorageClass names a provisioner (usually a CSI driver) and parameters, and a claim that requests the class triggers dynamic provisioning of a new PersistentVolume. A pre-created PersistentVolume is static provisioning, a ResourceQuota only limits usage, and although CSI node plugins run as DaemonSets, the StorageClass is what describes how to provision.",
+          "references": [
+            {
+              "title": "Storage Classes",
+              "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+            },
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "After a deployment, `kubectl get pods` shows the new Pods in `ImagePullBackOff`. What is the most likely cause?",
+          "options": [
+            "The Pod's memory limit is lower than the application needs",
+            "The container's liveness probe is failing after start-up",
+            "The image name or tag is wrong, or the registry needs credentials the Pod doesn't have",
+            "No node has enough CPU left to schedule the Pod"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`ImagePullBackOff` means the kubelet cannot pull the image: typically a typo in the name or tag, a missing tag, or a private registry without an `imagePullSecret`. A failing liveness probe restarts a running container (CrashLoopBackOff), a low memory limit causes OOMKilled, and lack of CPU keeps a Pod Pending before any pull happens.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            },
+            {
+              "title": "Debug Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A Pod stays `Pending`. `kubectl describe pod` shows `0/4 nodes are available: 4 node(s) had untolerated taint {dedicated: gpu}`. What will let the Pod schedule on those nodes?",
+          "options": [
+            "Remove the Pod's resource requests",
+            "Add a matching toleration for `dedicated=gpu` to the Pod spec",
+            "Increase the Deployment's replica count",
+            "Add the label `dedicated=gpu` to the Pod"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Taints repel Pods that don't tolerate them, so the Pod needs a toleration that matches the taint's key, value and effect (or the taint must be removed). A Pod label doesn't override a taint, removing requests doesn't affect taints, and more replicas would create more Pending Pods.",
+          "references": [
+            {
+              "title": "Taints and tolerations",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A company wants an application that can be deployed many times a day, scales individual parts on demand and recovers from failures automatically. Which two practices match the cloud native approach described by the CNCF? (Choose two.)",
+          "options": [
+            "Combine all services into one large deployable unit to reduce network calls",
+            "Treat servers as immutable and replace them instead of patching them in place",
+            "Run each service on a dedicated, hand-configured virtual machine",
+            "Package each service as a container and manage it through declarative APIs",
+            "Schedule a monthly maintenance window for every production change"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "The CNCF definition lists containers, microservices, immutable infrastructure and declarative APIs, with automation that makes frequent, predictable changes possible. Hand-configured VMs and monthly change windows work against frequent, automated changes, and merging everything into one unit is a monolith that cannot scale parts independently.",
+          "references": [
+            {
+              "title": "CNCF Cloud Native Definition",
+              "url": "https://github.com/cncf/toc/blob/main/DEFINITION.md"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An online shop's traffic doubles every evening. The team wants the number of web Pods to rise and fall automatically with CPU use. What should they configure?",
+          "options": [
+            "A CronJob that scales the Deployment at fixed times",
+            "A VerticalPodAutoscaler in Auto mode on the Deployment",
+            "A HorizontalPodAutoscaler targeting the Deployment",
+            "A PodDisruptionBudget for the Deployment"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The HorizontalPodAutoscaler adjusts the replica count from metrics such as CPU utilisation, using the Metrics API. The VPA changes the resources of each Pod rather than the count, a CronJob only follows fixed times, and a PodDisruptionBudget limits voluntary disruptions.",
+          "references": [
+            {
+              "title": "Horizontal Pod autoscaling",
+              "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A team wants every change to production to be a reviewed commit in Git. An agent inside the cluster should notice the new commit, apply it, and undo any manual `kubectl edit` changes that drift from Git. Which approach is this?",
+          "options": [
+            "A CI pipeline that runs `kubectl apply` after each merge",
+            "GitOps with an in-cluster agent such as Argo CD or Flux",
+            "A nightly CronJob that exports live objects back into Git",
+            "Helm releases upgraded by hand after each review"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "GitOps keeps the desired state in Git and uses an agent in the cluster that pulls changes and continuously reconciles, which also reverts drift. A CI job running `kubectl apply` is push-based and does not correct later manual edits, exporting live objects into Git reverses the source of truth, and manual Helm upgrades are neither automatic nor continuously reconciled.",
+          "references": [
+            {
+              "title": "OpenGitOps principles",
+              "url": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+            },
+            {
+              "title": "Argo CD documentation",
+              "url": "https://argo-cd.readthedocs.io/en/stable/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A container image is distroless and has no shell, so `kubectl exec` cannot open one. The team needs to inspect the running Pod's processes and network. What should they do?",
+          "options": [
+            "Rebuild the image with a shell and redeploy it to production",
+            "Use `kubectl port-forward` to open a shell into the container",
+            "Restart the Pod with `restartPolicy: Never` and attach to it",
+            "Use `kubectl debug` to add an ephemeral debug container to the Pod"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`kubectl debug` adds an ephemeral container with debugging tools to a running Pod, which can share the Pod's network and, with `--target`, the process namespace of a container. Rebuilding images just to debug changes what runs in production, port-forward only forwards network ports and gives no shell, and changing the restart policy does not add tools.",
+          "references": [
+            {
+              "title": "Ephemeral containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/"
+            },
+            {
+              "title": "Debug running Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A machine-learning Pod must run only on nodes that have the label `accelerator=gpu`. What is the simplest way to require this?",
+          "options": [
+            "Add the label `accelerator=gpu` to the Pod itself",
+            "Add `nodeSelector: {accelerator: gpu}` to the Pod spec",
+            "Set a PriorityClass named `gpu` on the Pod",
+            "Add a toleration for `accelerator=gpu` to the Pod spec"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`nodeSelector` (or required node affinity) limits a Pod to nodes with matching labels. A toleration only allows a Pod onto tainted nodes and doesn't require them, a Pod label doesn't affect placement, and priority decides scheduling order and preemption.",
+          "references": [
+            {
+              "title": "Assigning Pods to nodes",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A new version should first receive 5% of real user traffic. If error rates stay low, traffic should rise step by step to 100%; if they rise, it should go back automatically. Which approach is this?",
+          "options": [
+            "A rolling update with maxUnavailable set to zero",
+            "A Recreate strategy on the Deployment",
+            "A canary release with progressive delivery, for example with Argo Rollouts or Flagger",
+            "A blue-green deployment that switches all traffic at once"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Canary releases send a small share of traffic to the new version and increase it in steps; progressive delivery tools such as Argo Rollouts and Flagger automate the steps and roll back on bad metrics. Blue-green switches all traffic at once, Recreate stops all old Pods first, and a rolling update replaces Pods by count without measuring traffic or analysing metrics.",
+          "references": [
+            {
+              "title": "Argo Rollouts",
+              "url": "https://argo-rollouts.readthedocs.io/en/stable/"
+            },
+            {
+              "title": "Flagger",
+              "url": "https://fluxcd.io/flagger/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "multiple",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "Which two commands give the quickest first view of why a single Pod is unhealthy? (Choose two.)",
+          "options": [
+            "`kubectl get nodes --show-labels` to list node labels",
+            "`kubectl describe pod <pod>` to read its status, conditions and events",
+            "`kubectl api-resources` to list resource types",
+            "`kubectl config view` to read the kubeconfig file",
+            "`kubectl logs <pod>` to read what the container printed"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "`kubectl describe pod` shows the Pod's state, container states and recent events (scheduling, pulls, probe failures, kills), and `kubectl logs` shows the application's own output. Node labels, the list of API resources and the kubeconfig are useful elsewhere but say nothing about why one Pod is unhealthy.",
+          "references": [
+            {
+              "title": "Debug Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A cluster administrator applies a NetworkPolicy that should deny all ingress traffic to a namespace, but Pods can still be reached. The policy's YAML is correct. What is the most likely reason?",
+          "options": [
+            "NetworkPolicies need the kube-scheduler to be restarted",
+            "NetworkPolicies only apply to Services of type LoadBalancer",
+            "The cluster's CNI plugin doesn't enforce NetworkPolicies",
+            "The policy must also be added to an RBAC Role to take effect"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "NetworkPolicies are implemented by the network plugin; with a plugin that doesn't support them, the API accepts the policy but nothing enforces it. Policies select Pods, not Service types, RBAC doesn't activate policies, and the scheduler isn't involved in traffic.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A team wants to see the documented fields of the `spec` of a Deployment without leaving the terminal. Which command helps?",
+          "options": [
+            "`kubectl explain deployment.spec`",
+            "`kubectl describe deployment.spec`",
+            "`kubectl get deployment -o spec`",
+            "`kubectl api-versions deployment`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`kubectl explain` prints the schema documentation for a resource and its fields, for example `kubectl explain deployment.spec.strategy`. `describe` shows a live object, `-o spec` isn't an output format, and `api-versions` lists API group versions.",
+          "references": [
+            {
+              "title": "kubectl",
+              "url": "https://kubernetes.io/docs/reference/kubectl/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "Why do open interfaces such as the CRI, CNI and CSI matter to the cloud native ecosystem?",
+          "options": [
+            "They remove the need for a container runtime",
+            "Vendors can swap implementations without changing Kubernetes",
+            "They make Kubernetes run only on certified hardware",
+            "They let the API server store its data outside etcd"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Standard interfaces separate Kubernetes from the products behind them: any conforming runtime (CRI), network plugin (CNI) or storage driver (CSI) can be plugged in, so vendors compete and users avoid lock-in without changes to Kubernetes itself. They don't tie Kubernetes to hardware, a runtime is still needed behind the CRI, and they have nothing to do with where the API server stores data.",
+          "references": [
+            {
+              "title": "Network plugins",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/"
+            },
+            {
+              "title": "Container Runtime Interface",
+              "url": "https://kubernetes.io/docs/concepts/architecture/cri/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A deployment pins the image `web@sha256:4f1c...` instead of `web:1.4`. What does this guarantee?",
+          "options": [
+            "The exact same image content runs every time, even if a tag moves",
+            "The image is automatically scanned before it starts",
+            "The image is always pulled from the closest registry mirror",
+            "The newest patch release of version 1.4 is always used"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A digest identifies image content immutably, so the same bytes run everywhere; a tag such as `1.4` can be moved to a different image. Digests don't choose mirrors, trigger scans or track the newest patch.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which two steps does the kube-scheduler perform when choosing a node for a Pod? (Choose two.)",
+          "options": [
+            "Writing the Pod's logs to the chosen node",
+            "Scoring the remaining nodes to pick the best one",
+            "Pulling the Pod's container images onto every node",
+            "Starting the containers on the chosen node",
+            "Filtering out nodes that can't run the Pod"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "The scheduler filters nodes that fail requirements (resources, taints, affinity) and then scores the feasible ones, binding the Pod to the highest-scoring node. Pulling images, starting containers and handling logs are done by the kubelet and runtime on the node.",
+          "references": [
+            {
+              "title": "Kubernetes scheduler",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "After an upgrade, some Pods are `Running` but receive no traffic from their Service. `kubectl describe pod` shows `Readiness probe failed: HTTP probe failed with statuscode: 404`. What is happening?",
+          "options": [
+            "The Pods were evicted because the node ran out of memory",
+            "The readiness probe fails, so the Pods are removed from the Service's endpoints",
+            "The Service selector was deleted during the upgrade",
+            "The liveness probe fails, so the kubelet keeps restarting the containers"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A failing readiness probe marks the Pod not Ready, and Services only send traffic to Ready Pods; the 404 suggests the probe path changed with the new version. A liveness failure would restart the containers, a missing selector would affect all Pods, and evicted Pods would not be Running.",
+          "references": [
+            {
+              "title": "Configure liveness, readiness and startup probes",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "People in a company sign in to Kubernetes with their corporate identity provider. Which statement about users in Kubernetes is true?",
+          "options": [
+            "People sign in with the token of a ServiceAccount named after each of them",
+            "There are no User objects; people come from OIDC, certificates or similar",
+            "The kubelet on every node stores and checks the list of allowed users",
+            "Each person is created as a User object with `kubectl create user` first"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Kubernetes doesn't store normal users; the API server authenticates people through mechanisms such as OpenID Connect tokens or client certificates, and RBAC binds permissions to the user and group names those provide. There is no `kubectl create user`, ServiceAccounts are for workloads, and the kubelet doesn't manage user lists.",
+          "references": [
+            {
+              "title": "Authenticating",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Two containers in the same Pod need a scratch directory to share temporary files, and the data may be lost when the Pod is deleted. Which volume type fits best?",
+          "options": [
+            "`hostPath`",
+            "`emptyDir`",
+            "A Secret volume",
+            "A PersistentVolumeClaim with ReadWriteMany"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`emptyDir` is created when the Pod starts, is shared by its containers and is deleted with the Pod, which suits temporary shared files. A PersistentVolumeClaim keeps data beyond the Pod, `hostPath` exposes the node's file system and is risky, and Secret volumes are read-only data from a Secret.",
+          "references": [
+            {
+              "title": "Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "How often does the Kubernetes project release a new minor version, and how many recent minor versions receive patches?",
+          "options": [
+            "Every two years, with long-term support for every version",
+            "About one a year, with the latest five minor versions supported",
+            "Every month, with only the newest minor version supported",
+            "About three a year, with the latest three minor versions supported"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Kubernetes ships about three minor releases a year and maintains release branches for the most recent three, each getting roughly 14 months of patches. The other cadences don't match the project's release policy.",
+          "references": [
+            {
+              "title": "Releases",
+              "url": "https://kubernetes.io/releases/"
+            },
+            {
+              "title": "Version skew policy",
+              "url": "https://kubernetes.io/releases/version-skew-policy/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A PersistentVolumeClaim stays in `Pending` and no volume is created. The cluster uses dynamic provisioning. What is the most likely cause?",
+          "options": [
+            "The claim was created in the `default` namespace instead of a team one",
+            "The node chosen for the Pod has no free CPU left to attach the volume",
+            "The claim names a StorageClass that is missing or has no working provisioner",
+            "The Pod that uses the claim has no memory limit set in its container spec"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Dynamic provisioning needs the claim's StorageClass to exist and its provisioner (CSI driver) to be working; otherwise the claim waits unbound (check its events). Memory limits and CPU don't affect provisioning, and claims work in any namespace.",
+          "references": [
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            },
+            {
+              "title": "Storage Classes",
+              "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Container Orchestration",
+          "prompt": "Besides the provisioner, which two settings can a StorageClass define? (Choose two.)",
+          "options": [
+            "The volume binding mode",
+            "The namespace that owns the claims",
+            "The number of replicas of the Pod that uses the volume",
+            "The container image used to format the disk",
+            "The reclaim policy for volumes it creates"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Alongside its provisioner and parameters, a StorageClass sets the reclaim policy for the volumes it creates and the volume binding mode (Immediate or WaitForFirstConsumer), and can allow volume expansion. Replica counts belong to workloads, formatting images aren't a StorageClass setting, and StorageClasses are cluster-scoped, so they don't own claims in a namespace.",
+          "references": [
+            {
+              "title": "Storage Classes",
+              "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Many microservices need mutual TLS between every service, automatic retries and per-request metrics, and the teams don't want to change application code. What should the platform team introduce?",
+          "options": [
+            "A service mesh such as Istio or Linkerd",
+            "An Ingress controller in front of each service",
+            "A headless Service for each microservice",
+            "A NetworkPolicy per microservice"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A service mesh adds a data plane (sidecar or ambient proxies) and a control plane that provide mTLS, traffic management such as retries, and telemetry without code changes. NetworkPolicies allow or deny traffic but don't encrypt or retry, Ingress controllers handle north-south entry traffic, and headless Services only change DNS.",
+          "references": [
+            {
+              "title": "Istio: what is Istio",
+              "url": "https://istio.io/latest/docs/overview/what-is-istio/"
+            },
+            {
+              "title": "Linkerd overview",
+              "url": "https://linkerd.io/2/overview/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "What is the relationship between a Deployment, a ReplicaSet and Pods?",
+          "options": [
+            "The ReplicaSet manages Deployments, and each Deployment manages Pods",
+            "The Deployment manages ReplicaSets, and each ReplicaSet manages Pods",
+            "The Deployment manages Pods directly, and ReplicaSets are optional logs",
+            "The Pods manage a ReplicaSet, which reports to the Deployment"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A Deployment creates a ReplicaSet per Pod template version, and each ReplicaSet keeps its number of Pods running; rolling updates move Pods from the old ReplicaSet to the new one. The other orders reverse the ownership, and ReplicaSets aren't logs.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A namespace has a LimitRange with default CPU and memory requests and limits. A developer creates a Pod whose container sets no resources. What happens?",
+          "options": [
+            "Admission adds the LimitRange defaults to the container",
+            "The Pod runs as BestEffort with no limits at all",
+            "The Pod is rejected because it has no requests set",
+            "The scheduler sets requests from the node's average use"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The LimitRange admission controller fills in the namespace's default requests and limits for containers that don't set them, so the scheduler sees requests. Pods without resources are rejected only if a LimitRange or ResourceQuota requires values it cannot default; with defaults applied the Pod isn't BestEffort, and the scheduler never invents requests.",
+          "references": [
+            {
+              "title": "Limit Ranges",
+              "url": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A developer wants to test a ClusterIP Service from a laptop without exposing it publicly. Which command helps?",
+          "options": [
+            "`kubectl cp <pod>:/app ./app`",
+            "`kubectl proxy --address 0.0.0.0`",
+            "`kubectl port-forward service/<name> 8080:80`",
+            "`kubectl expose service <name> --type=LoadBalancer`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`kubectl port-forward` opens a tunnel from a local port to the Service (or Pod) through the API server, so it can be tested privately. Changing the Service to a LoadBalancer exposes it publicly, `kubectl proxy` on all addresses exposes the API to the network, and `kubectl cp` copies files.",
+          "references": [
+            {
+              "title": "Use port forwarding to access applications in a cluster",
+              "url": "https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A security team wants untrusted customer code in Pods to run with stronger isolation from the host kernel than a normal container gives. What should the platform team offer?",
+          "options": [
+            "A dedicated namespace with a restrictive ConfigMap",
+            "A NodePort Service placed in front of the untrusted Pods",
+            "A RuntimeClass for a sandboxed runtime such as gVisor",
+            "A larger memory limit set on every untrusted Pod"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A RuntimeClass selects a different runtime handler per Pod; gVisor (a user-space kernel) and Kata Containers (lightweight VMs) add isolation. Memory limits, a namespace with a ConfigMap and a Service don't change kernel isolation.",
+          "references": [
+            {
+              "title": "Runtime class",
+              "url": "https://kubernetes.io/docs/concepts/containers/runtime-class/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A pipeline builds an image, runs tests and pushes the image to a registry automatically, but a person must approve before anything reaches production. Which practice does this describe?",
+          "options": [
+            "GitOps self-healing",
+            "Continuous delivery",
+            "Continuous deployment",
+            "Continuous integration only"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Continuous delivery keeps every change ready to release and automates the path up to production, with a manual approval for the final step. Continuous deployment releases to production automatically with no approval, continuous integration alone stops at building and testing, and self-healing is a GitOps behaviour that corrects drift rather than an approval model.",
+          "references": [
+            {
+              "title": "CNCF glossary: continuous delivery",
+              "url": "https://glossary.cncf.io/continuous-delivery/"
+            },
+            {
+              "title": "CNCF glossary: continuous deployment",
+              "url": "https://glossary.cncf.io/continuous-deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "Which body in the CNCF decides whether a project is accepted and when it moves from incubating to graduated?",
+          "options": [
+            "The End User Community",
+            "The Kubernetes Steering Committee",
+            "The Governing Board",
+            "The Technical Oversight Committee (TOC)"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The TOC sets the CNCF's technical vision and votes on accepting projects and moving them between maturity levels. The Governing Board handles budget, marketing and business decisions, the Kubernetes Steering Committee governs only the Kubernetes project, and the End User Community gives feedback as adopters.",
+          "references": [
+            {
+              "title": "CNCF TOC",
+              "url": "https://github.com/cncf/toc"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A team installs a CRD named `certificates.example.com` and creates Certificate objects, but nothing happens: no certificates are issued. What is missing?",
+          "options": [
+            "A restart of kube-apiserver to load the type",
+            "A Service exposing the new type to the API server",
+            "A node label telling the scheduler where they run",
+            "A controller (operator) that watches Certificate objects"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A CRD only adds a new resource type to the API: objects are stored but nothing acts on them. A custom controller, often called an operator, watches those objects and does the work, such as issuing certificates. CRDs need no Service, node labels or API server restart.",
+          "references": [
+            {
+              "title": "Custom resources",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "What is the relationship between a PersistentVolume (PV) and a PersistentVolumeClaim (PVC)?",
+          "options": [
+            "A PV and a PVC are two names for the same object in different API versions",
+            "A PVC is the storage itself; a PV is the Pod's request to use that storage",
+            "PVs are namespaced objects, while PVCs are scoped to the whole cluster",
+            "A PV is cluster storage; a PVC is a namespaced request that binds to a PV"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "PersistentVolumes are cluster-scoped storage resources, provisioned statically or dynamically; PersistentVolumeClaims are namespaced requests for size and access mode that bind one-to-one with a suitable PV. The roles are not reversed, the scopes are the other way round, and they are distinct objects.",
+          "references": [
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A Pod has one application container and one init container. The init container exits with an error. What happens with the default `restartPolicy: Always`?",
+          "options": [
+            "The kubelet retries the init container; the app waits until it succeeds",
+            "The Pod is deleted and the scheduler places a new copy on another node",
+            "The app container starts anyway and the failed init container is skipped",
+            "The init container's error is ignored after its first failed attempt"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Init containers must complete successfully, in order, before app containers start; a failing one is restarted (with back-off) under the Pod's restart policy. The app doesn't start early, the Pod isn't automatically deleted, and errors aren't ignored.",
+          "references": [
+            {
+              "title": "Init containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A team deletes a PersistentVolumeClaim and wants the underlying volume and its data to stay so an administrator can recover it. Which reclaim policy should the PersistentVolume have?",
+          "options": [
+            "Retain",
+            "Immediate",
+            "Recycle",
+            "Delete"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With `Retain`, the PersistentVolume and its data stay after the claim is deleted, and an administrator reclaims them by hand. `Delete` removes the volume and the storage asset, `Recycle` is deprecated, and `Immediate` is a volume binding mode, not a reclaim policy.",
+          "references": [
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A database migration must run once before a release, finish successfully and be retried a few times if it fails. Which resource fits?",
+          "options": [
+            "DaemonSet",
+            "Deployment",
+            "StatefulSet",
+            "Job"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A Job runs Pods until a set number complete successfully and retries failed Pods up to its `backoffLimit`. Deployments, DaemonSets and StatefulSets keep Pods running continuously rather than to completion.",
+          "references": [
+            {
+              "title": "Jobs",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A cloud-hosted cluster must expose a web application to the internet on a single external IP address managed by the cloud provider, without an HTTP router. Which Service type should you use?",
+          "options": [
+            "ExternalName",
+            "ClusterIP",
+            "LoadBalancer",
+            "Headless (clusterIP: None)"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A LoadBalancer Service asks the cloud provider (through the cloud controller manager) for an external load balancer that forwards to the Service. ClusterIP is internal only, a headless Service returns Pod IPs through DNS without a virtual IP, and ExternalName maps the Service name to an outside DNS name.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A Deployment is deleted with the default cascading deletion. What happens to its ReplicaSets and their Pods?",
+          "options": [
+            "They stay in etcd and restart on the next apply",
+            "They are deleted too, because their owner references point to it",
+            "They keep running as orphans until a node restarts",
+            "They move to the default namespace for later reuse"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Each ReplicaSet has an owner reference to its Deployment, and each Pod to its ReplicaSet. With the default cascading deletion, the garbage collector deletes these dependents once the owner is gone. Orphaning happens only if you ask for it with `--cascade=orphan`; objects never move namespaces, and deleted objects are removed from etcd.",
+          "references": [
+            {
+              "title": "Garbage collection",
+              "url": "https://kubernetes.io/docs/concepts/architecture/garbage-collection/"
+            },
+            {
+              "title": "Owners and dependents",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A Service has the selector `app: web, tier: frontend`. Which Pods receive its traffic?",
+          "options": [
+            "Every Pod in the namespace that carries either label",
+            "Pods whose names start with `web-frontend`",
+            "Ready Pods in the same namespace that carry both labels",
+            "Pods in any namespace that carry the label `app: web`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Equality-based selectors with several labels are ANDed, and a Service selects Ready Pods in its own namespace. Matching either label, matching across namespaces or matching names isn't how selectors work.",
+          "references": [
+            {
+              "title": "Labels and selectors",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+            },
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A Deployment has 10 replicas with the default RollingUpdate strategy. The team must never have fewer than 10 Pods ready during an update but can briefly run extra Pods. Which settings achieve this?",
+          "options": [
+            "`maxSurge: 0` with `maxUnavailable` above zero",
+            "`strategy: Recreate` with readiness probes",
+            "`maxUnavailable: 0` with `maxSurge` above zero",
+            "`maxSurge: 0` with `maxUnavailable: 0`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`maxUnavailable: 0` forbids dropping below the desired count of available Pods, and a positive `maxSurge` lets the Deployment start new Pods before old ones are removed. `maxSurge: 0` with unavailability allowed reduces capacity, Recreate removes all old Pods first, and setting both `maxSurge` and `maxUnavailable` to 0 is rejected by validation because the rollout could never make progress.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A release must switch all users from the old version to the new one at once, and the team wants to switch back instantly if something goes wrong. They can afford to run both versions for a short time. Which strategy fits?",
+          "options": [
+            "Canary release",
+            "Recreate strategy",
+            "A/B testing by user segment",
+            "Blue-green deployment"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Blue-green runs the new version next to the old one and switches all traffic at once, so switching back is instant; the cost is double the resources while both run. A canary shifts traffic gradually, Recreate stops the old version before starting the new one (causing downtime and no instant switch back), and A/B testing compares variants for different users rather than replacing a version.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            },
+            {
+              "title": "Argo Rollouts: blue-green",
+              "url": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An administrator needs to take a node out of service for maintenance. Which steps move its workloads off safely?",
+          "options": [
+            "`kubectl taint node <node> key=value:PreferNoSchedule`",
+            "`kubectl label node <node> maintenance=true`",
+            "`kubectl delete node <node>` while its Pods are running",
+            "`kubectl drain <node>` to cordon it and evict its Pods"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`kubectl drain` cordons the node so no new Pods land there and evicts existing Pods, respecting PodDisruptionBudgets; `kubectl uncordon` returns it to service. Deleting the node object is abrupt, a PreferNoSchedule taint only discourages new Pods, and a label has no effect by itself.",
+          "references": [
+            {
+              "title": "Safely drain a node",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A cluster runs on a public cloud. When a Service of type LoadBalancer is created, which control plane component talks to the cloud provider to create the load balancer?",
+          "options": [
+            "kube-scheduler on the control plane",
+            "kube-proxy on every node",
+            "etcd, the cluster's state store",
+            "cloud-controller-manager"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The cloud-controller-manager runs cloud-specific controllers, such as the service controller that creates cloud load balancers and the node controller. The scheduler places Pods, kube-proxy programs Service rules on nodes, and etcd only stores state.",
+          "references": [
+            {
+              "title": "Kubernetes components",
+              "url": "https://kubernetes.io/docs/concepts/overview/components/"
+            },
+            {
+              "title": "Cloud controller manager",
+              "url": "https://kubernetes.io/docs/concepts/architecture/cloud-controller/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Before deploying, a team wants to know whether the ServiceAccount `ci-bot` in the `build` namespace may delete Pods there. Which command answers this?",
+          "options": [
+            "`kubectl get rolebindings,clusterrolebindings -A -o yaml | grep -B5 ci-bot`",
+            "`kubectl auth can-i delete pods -n build --as system:serviceaccount:build:ci-bot`",
+            "`kubectl describe serviceaccount ci-bot -n build --show-events=true`",
+            "`kubectl api-resources --namespaced=true --verbs=delete -o wide`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`kubectl auth can-i` with `--as` asks the API server to evaluate the authorization rules for that identity and returns yes or no. Grepping bindings only shows which roles are bound, not what those roles allow (or aggregated rules), describing the ServiceAccount doesn't show its permissions, and `api-resources` lists resource types that support a verb.",
+          "references": [
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Two teams share a cluster and both want a Deployment called `api`. How can they do this without a name clash?",
+          "options": [
+            "Give the two Deployments different labels only",
+            "Run the second Deployment with a different image tag",
+            "Create each Deployment in its own namespace",
+            "Use different `apiVersion` values for the two objects"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Names must be unique per kind within a namespace, so separate namespaces allow the same name. Labels, image tags and API versions don't change the object's name or scope.",
+          "references": [
+            {
+              "title": "Namespaces",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A company wants Kubernetes without running the control plane itself: the provider should run and upgrade the API server and etcd. What should they choose?",
+          "options": [
+            "A managed Kubernetes service from a cloud provider",
+            "kind running on a shared build server",
+            "kubeadm installed on their own virtual machines",
+            "minikube running on each developer's laptop"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Managed Kubernetes services (for example Amazon EKS, Azure Kubernetes Service or Google Kubernetes Engine) run and upgrade the control plane for you, so you manage only workloads and usually the nodes. kubeadm bootstraps clusters you operate yourself, and kind and minikube are local clusters for learning and testing.",
+          "references": [
+            {
+              "title": "Getting started",
+              "url": "https://kubernetes.io/docs/setup/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Two replicas of a web app should preferably run on different nodes so that one node failure doesn't take both down, but scheduling must still succeed on a single-node test cluster. What should you use?",
+          "options": [
+            "Preferred Pod anti-affinity on the app's label with `kubernetes.io/hostname`",
+            "Required Pod anti-affinity on the app's label with `kubernetes.io/hostname`",
+            "A `nodeSelector` that names two different nodes in one list",
+            "A taint on each node that only one replica can tolerate"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Preferred (soft) anti-affinity spreads the replicas across hosts when possible but still schedules them together if needed; topology spread constraints are another option. Required anti-affinity would leave the second replica Pending on one node, `nodeSelector` can't spread replicas, and taints don't express spreading.",
+          "references": [
+            {
+              "title": "Assigning Pods to nodes",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Why do Kubernetes users usually create Deployments rather than bare Pods for long-running applications?",
+          "options": [
+            "A Deployment gives each Pod a stable name and its own volume",
+            "A Deployment runs its Pods to completion and then stops them",
+            "A Deployment runs exactly one Pod on every node in the cluster",
+            "A Deployment replaces failed Pods and manages rolling updates"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A Deployment manages ReplicaSets that keep the desired number of Pods running and roll out new versions gradually with rollback. Stable names and per-Pod volumes describe StatefulSets, one Pod per node describes DaemonSets, and running to completion describes Jobs.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "Which command lists recent events in a namespace in time order, useful for seeing what happened to Pods during an incident?",
+          "options": [
+            "`kubectl rollout history -n <namespace>`",
+            "`kubectl events -n <namespace>`",
+            "`kubectl top pods -n <namespace>`",
+            "`kubectl get endpoints -n <namespace>`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`kubectl events` (or `kubectl get events --sort-by=.lastTimestamp`) lists scheduling, image, probe and kill events in order. `kubectl top` shows resource use, endpoints show Service backends, and rollout history needs a specific workload and shows revisions rather than events.",
+          "references": [
+            {
+              "title": "kubectl events",
+              "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_events/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "On each node, which component watches Services and EndpointSlices and programs the node so that traffic to a Service's cluster IP reaches a backend Pod?",
+          "options": [
+            "kube-controller-manager and its Service controller",
+            "kube-proxy, or a CNI plugin that replaces it",
+            "kube-scheduler, which runs on the control plane",
+            "etcd, through a watch on Service objects"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "kube-proxy runs on every node and programs iptables or nftables rules for Services (IPVS mode is deprecated since v1.35); some CNI plugins such as Cilium can replace it with eBPF. The scheduler places Pods, the controller manager runs controllers such as the EndpointSlice controller, and etcd stores cluster state.",
+          "references": [
+            {
+              "title": "kube-proxy",
+              "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/"
+            },
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Pods of a Deployment often stay Pending because the cluster's nodes are full, even though the HorizontalPodAutoscaler is working. What adds capacity automatically?",
+          "options": [
+            "A node autoscaler such as Cluster Autoscaler or Karpenter",
+            "A PodDisruptionBudget with `minAvailable: 0`",
+            "A higher `maxReplicas` value on the HorizontalPodAutoscaler",
+            "A VerticalPodAutoscaler that raises the Pods' requests"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Node autoscalers add nodes when Pods can't be scheduled and remove underused ones. A VPA raising requests makes Pods harder to place, more HPA replicas create more Pending Pods, and a PodDisruptionBudget only limits voluntary evictions.",
+          "references": [
+            {
+              "title": "Autoscaling workloads",
+              "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "An application running in a Pod must list ConfigMaps in its own namespace through the Kubernetes API. What is the recommended way to give it that permission?",
+          "options": [
+            "A dedicated ServiceAccount bound to a Role that can list ConfigMaps",
+            "An administrator's kubeconfig stored in a Secret and mounted in the Pod",
+            "The setting `hostNetwork: true` so the Pod can reach the API server",
+            "The namespace's `default` ServiceAccount bound to `cluster-admin`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Workloads authenticate as service accounts; a dedicated account bound to a narrow Role follows least privilege, and the Pod receives a short-lived, bound token automatically. A person's admin kubeconfig in a Pod is a serious risk, giving the default account `cluster-admin` affects every Pod using it, and host networking grants no API permissions.",
+          "references": [
+            {
+              "title": "Service accounts",
+              "url": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+            },
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "An application takes two minutes to load data at start-up. During that time it must not receive traffic. The team also wants a liveness probe to restart it if it hangs later, but the kubelet must not restart it for being slow at start-up. Which probes should the team configure?",
+          "options": [
+            "A readiness probe and a liveness probe, with no startup probe",
+            "A liveness probe with a very short timeout",
+            "An exec liveness probe that always returns success",
+            "A startup probe, plus readiness and liveness probes"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A startup probe holds off liveness checks until the app has started, a readiness probe keeps the Pod out of Service endpoints until it can serve, and the liveness probe then restarts it if it hangs. A short liveness timeout would restart the slow app, readiness and liveness without a startup probe would let liveness restart the app before it finishes loading, and an always-passing liveness probe hides real failures.",
+          "references": [
+            {
+              "title": "Liveness, readiness and startup probes",
+              "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A platform team wants to install the same Helm chart into five clusters with different values, and to add new clusters automatically from a list, all managed by GitOps. Which Argo CD feature helps most?",
+          "options": [
+            "An AppProject per cluster with no Applications",
+            "A Helm post-install hook that copies the release",
+            "A single Application with five destination clusters",
+            "ApplicationSet with a generator"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "An ApplicationSet uses generators (for example a list or cluster generator) to create one Argo CD Application per cluster from a template, including new clusters as they are added. An Application has exactly one destination, an AppProject only sets boundaries for Applications, and Helm hooks run inside a single release.",
+          "references": [
+            {
+              "title": "Argo CD ApplicationSet",
+              "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which interface does the kubelet use to talk to containerd or CRI-O?",
+          "options": [
+            "The Container Network Interface (CNI)",
+            "The Container Storage Interface (CSI)",
+            "The Container Runtime Interface (CRI)",
+            "The OCI distribution specification"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The CRI is a gRPC API between the kubelet and container runtimes such as containerd and CRI-O. CNI connects network plugins, CSI connects storage drivers, and the OCI distribution specification describes registries.",
+          "references": [
+            {
+              "title": "Container runtimes",
+              "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A cluster's application Pods write logs to standard output. When a node fails and is replaced, the team loses the logs that were on it. What is the usual fix?",
+          "options": [
+            "Mount the logs into a ConfigMap so they survive Pod restarts",
+            "Run `kubectl logs --previous` against the Pods after the node is replaced",
+            "Run a node-level log agent such as Fluent Bit as a DaemonSet that ships logs to a central backend",
+            "Increase the kubelet's container log rotation size so more logs fit on each node"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Container logs are stored on the node by the runtime, so they disappear with the node unless an agent ships them elsewhere; a DaemonSet agent such as Fluent Bit or Fluentd on every node is the common pattern. Larger rotation sizes still keep the logs on the failing node, `--previous` reads the previous container's logs from the same node, and ConfigMaps hold configuration, not log streams.",
+          "references": [
+            {
+              "title": "Logging architecture",
+              "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A team wants to preview what `kubectl apply` would change on the live cluster before applying a large edit. Which command shows this?",
+          "options": [
+            "`kubectl rollout status -f manifest.yaml`",
+            "`kubectl diff -f manifest.yaml`",
+            "`kubectl get -f manifest.yaml --watch`",
+            "`kubectl apply --dry-run=client -o yaml -f manifest.yaml`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`kubectl diff` compares the files with the live objects (using a server-side dry run) and prints the differences. A client-side dry run only prints the object locally without comparing, `--watch` streams changes, and `rollout status` waits for a rollout.",
+          "references": [
+            {
+              "title": "Declarative management of Kubernetes objects",
+              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A StatefulSet of database replicas needs each Pod to have its own stable DNS name, such as `db-0.db.data.svc.cluster.local`, rather than one load-balanced IP. What kind of Service does the StatefulSet need?",
+          "options": [
+            "A LoadBalancer Service with one IP",
+            "A headless Service (`clusterIP: None`)",
+            "An ExternalName Service for the set",
+            "A NodePort Service with a fixed port"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A headless Service has no virtual IP; DNS returns the individual Pod addresses and, with a StatefulSet, gives each Pod a stable name. NodePort and LoadBalancer Services provide one load-balanced address, and ExternalName points to an outside DNS name.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            },
+            {
+              "title": "StatefulSets",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "An auditor asks the team to show exactly what was declared for production last Tuesday and who approved it. Which OpenGitOps principle makes this easy?",
+          "options": [
+            "Clusters are rebuilt from scratch every night",
+            "Desired state is versioned and immutable, with full history",
+            "Configuration lives only in the live cluster objects",
+            "Software agents push changes to clusters from CI"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "OpenGitOps requires the desired state to be stored in a way that is versioned and immutable with a complete history, so the commit log shows what was declared at any time and the reviews show who approved it. The principles say agents pull the desired state rather than CI pushing it, nightly rebuilds aren't a principle, and live objects alone keep no history.",
+          "references": [
+            {
+              "title": "OpenGitOps principles",
+              "url": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "A cluster is full. A critical payment Pod with a high PriorityClass is created and can't fit anywhere. What can the scheduler do?",
+          "options": [
+            "Shrink the memory limits of other Pods on the node",
+            "Queue it until a node is added by hand, ignoring priority",
+            "Preempt (evict) lower-priority Pods to make room for it",
+            "Start the Pod on the control plane without checking taints"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "With Pod priority and preemption, the scheduler may evict lower-priority Pods so a pending higher-priority Pod can be scheduled. It doesn't change other Pods' limits, still respects taints, and priority does affect the scheduling queue.",
+          "references": [
+            {
+              "title": "Pod priority and preemption",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A new Pod stays `Pending` for several minutes. `kubectl describe pod` shows the event `0/3 nodes are available: 3 Insufficient memory`. What should the team check first?",
+          "options": [
+            "Whether the liveness probe path is correct",
+            "Whether the container image exists in the registry",
+            "Whether the Service selector matches the Pod's labels",
+            "Whether the Pod's memory request is larger than the free allocatable memory on the nodes"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The scheduler cannot find a node with enough unrequested memory for the Pod's request, so the request or the cluster's capacity must change. Image problems appear after scheduling (ImagePullBackOff), probes only run on started containers, and Service selectors affect traffic, not scheduling.",
+          "references": [
+            {
+              "title": "Debug Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+            },
+            {
+              "title": "Resource management for Pods and containers",
+              "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A Pod's container keeps restarting and `kubectl describe pod` shows `Last State: Terminated, Reason: OOMKilled`. What is happening?",
+          "options": [
+            "The kubelet could not pull the image because of a timeout",
+            "The node ran out of disk space for container images",
+            "The container used more memory than its memory limit and was killed",
+            "The container failed its readiness probe too many times"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "OOMKilled means the kernel killed the container for exceeding its memory limit (or the node ran out of memory); raising the limit or fixing the memory use solves it. Disk pressure causes evictions with a different reason, readiness failures remove the Pod from Service endpoints without restarting it, and pull timeouts show as ErrImagePull or ImagePullBackOff.",
+          "references": [
+            {
+              "title": "Assign memory resources to containers and Pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Application Delivery",
+          "prompt": "A team wants a GitOps tool built from separate controllers, with resources such as `GitRepository`, `Kustomization` and `HelmRelease`, and automatic image updates committed back to Git. Which tool matches?",
+          "options": [
+            "Jenkins",
+            "Tekton",
+            "Flux",
+            "Argo CD"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Flux is a set of GitOps Toolkit controllers (source, kustomize, helm, notification and image automation) and uses `GitRepository`, `Kustomization` and `HelmRelease` resources. Argo CD uses `Application` and `ApplicationSet` resources with a web UI, while Jenkins and Tekton are CI/CD pipeline tools, not GitOps reconcilers.",
+          "references": [
+            {
+              "title": "Flux components",
+              "url": "https://fluxcd.io/flux/components/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which component on a node receives Pod specs from the API server and asks the container runtime to start the containers?",
+          "options": [
+            "kubelet",
+            "CoreDNS",
+            "kube-controller-manager",
+            "kube-proxy"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The kubelet watches for Pods assigned to its node and uses the Container Runtime Interface to start and monitor their containers. kube-proxy handles Service networking, the controller manager runs controllers in the control plane, and CoreDNS answers DNS queries.",
+          "references": [
+            {
+              "title": "Kubernetes components",
+              "url": "https://kubernetes.io/docs/concepts/overview/components/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Container Orchestration",
+          "prompt": "A node shows `NotReady` in `kubectl get nodes`. Which component on that node should you check first?",
+          "options": [
+            "CoreDNS, which resolves names for Pods on that node",
+            "The kubelet, which reports the node's status to the API server",
+            "The cloud controller manager, which runs on the node",
+            "kube-scheduler, which assigns Pods to that node"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The node's Ready condition is reported by its kubelet; if the kubelet stops or can't reach the API server (or the runtime or network fails), the node turns NotReady. The scheduler runs on the control plane, CoreDNS problems don't change node status, and the cloud controller manager runs in the control plane, not on each node.",
+          "references": [
+            {
+              "title": "Nodes",
+              "url": "https://kubernetes.io/docs/concepts/architecture/nodes/"
+            },
+            {
+              "title": "Troubleshooting clusters",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "Finance asks why the Kubernetes bill is high although average CPU use on the nodes is only 20%. Most Pods request far more CPU and memory than they use. What should the team do first?",
+          "options": [
+            "Rightsize the Pods' requests from observed usage so the cluster needs fewer nodes",
+            "Move every workload into one namespace to simplify billing",
+            "Remove all resource limits so Pods can use any idle capacity",
+            "Raise the HorizontalPodAutoscaler target so more replicas run"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The scheduler reserves node capacity by requests, so oversized requests keep nodes busy on paper and force more nodes; setting requests from real usage (for example from metrics or VPA recommendations) lets the cluster pack Pods onto fewer nodes. Removing limits does not free reserved capacity, a single namespace hides cost ownership, and more replicas increase cost.",
+          "references": [
+            {
+              "title": "Resource management for Pods and containers",
+              "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "An SRE team wants alerts that fire when a service starts using its monthly error budget much faster than planned, rather than on every short spike of errors. What should they base the alerts on?",
+          "options": [
+            "The burn rate of the error budget derived from the service's SLO",
+            "The number of Pod restarts reported by the kubelet",
+            "CPU utilisation of the nodes that run the service",
+            "The raw count of HTTP 500 responses in the last minute"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Burn-rate alerts compare how fast errors consume the error budget with the rate the SLO allows, so they react to sustained problems that threaten the objective and ignore harmless spikes. A per-minute error count is noisy, and node CPU or Pod restarts are causes or symptoms that do not measure user-facing reliability directly.",
+          "references": [
+            {
+              "title": "Google SRE workbook: alerting on SLOs",
+              "url": "https://sre.google/workbook/alerting-on-slos/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "Several teams use the same Kubernetes clusters. The platform team wants to see the cost of each team's workloads by namespace and label so teams can own their spending. Which CNCF project is built for this?",
+          "options": [
+            "OpenCost",
+            "Falco",
+            "Harbor",
+            "Linkerd"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "OpenCost allocates Kubernetes costs to namespaces, workloads and labels, supporting FinOps practices. Falco detects runtime threats, Harbor is a container registry and Linkerd is a service mesh.",
+          "references": [
+            {
+              "title": "OpenCost documentation",
+              "url": "https://opencost.io/docs/"
+            },
+            {
+              "title": "CNCF projects",
+              "url": "https://www.cncf.io/projects/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "Which two are valid ways for a container to use a ConfigMap? (Choose two.)",
+          "options": [
+            "As a node label for scheduling",
+            "As the Pod's service account",
+            "As files in a mounted volume",
+            "As environment variables",
+            "As the container's base image"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "ConfigMap data can be injected as environment variables (`env`, `envFrom`) or mounted as files in a volume. Images, node labels and service accounts are unrelated to ConfigMaps.",
+          "references": [
+            {
+              "title": "ConfigMaps",
+              "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Cloud Native Architecture",
+          "prompt": "A company is reorganising around Kubernetes. One new team will build self-service golden paths and templates so application teams can create environments without filing tickets. What is this practice usually called?",
+          "options": [
+            "Site reliability engineering",
+            "Release management",
+            "Quality assurance",
+            "Platform engineering"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Platform engineering builds an internal developer platform with golden paths that application teams use themselves. Site reliability engineering focuses on reliability targets, error budgets and toil reduction, while release management and quality assurance coordinate and test releases rather than build self-service tooling.",
+          "references": [
+            {
+              "title": "CNCF Platforms white paper",
+              "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Container Orchestration",
+          "prompt": "Which two practices reduce software supply chain risk for images deployed to Kubernetes? (Choose two.)",
+          "options": [
+            "Generate an SBOM for each image and scan it for known vulnerabilities",
+            "Run containers as root so security tools can inspect them",
+            "Always pull the `latest` tag so patches arrive automatically",
+            "Disable image pull secrets so every registry is reachable",
+            "Sign images and verify the signatures before deployment"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Signing (for example with Sigstore cosign) and verifying at admission proves where an image came from, and an SBOM plus vulnerability scanning shows what it contains and whether it is affected by known issues. Floating `latest` tags make deployments unpredictable, running as root increases risk, and removing pull secrets doesn't improve trust.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            },
+            {
+              "title": "Cloud native security and Kubernetes",
+              "url": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Kubernetes Fundamentals",
+          "prompt": "In a kubeconfig file, what does the `users` section hold?",
+          "options": [
+            "The service accounts created in each namespace",
+            "The RBAC roles granted to each person in the cluster",
+            "Client credentials such as a token or a certificate",
+            "The people allowed to log in to the cluster's nodes"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A kubeconfig has clusters (API server addresses and CA data), users (client credentials or auth plugins) and contexts that pair them. It doesn't list node logins, RBAC grants live in the cluster, and service accounts are cluster objects.",
+          "references": [
+            {
+              "title": "Organizing cluster access using kubeconfig files",
+              "url": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -22,8 +22,8 @@ Coming-soon shell. A new DOP-C02 mock-test pack was built with it.
 **Written in the session, not by the Claude API.** No API key; at most one subagent at a time; everything saved with
 `tools/ingest_answers.py` (same `check` and `save` code as the API path). No paid Curriculum or `mock` run.
 
-**PRs:** wm-content #49 (shared keys), #60 (course, labs, quizzes, mock source); wm-lms: this PR (plan v68, tracker,
-CHANGELOG, mock pack).
+**PRs:** wm-content #49 (shared keys), #60 (course, labs, quizzes, mock source); wm-lms #342 (plan v68, tracker,
+CHANGELOG, mock pack) and this report; wm-course-renderer #112 (jobs), #114 (Security Specialty outros).
 
 ## Learner records
 
@@ -61,7 +61,56 @@ CHANGELOG, mock pack).
    managed vs automatic rotation; Access Analyzer organization analyzer; multi-Region keys; NACLs and countries; SNS
    body filtering; two prompts clarified).
 
-## Still to do (tracked in CB25-06…11)
+## Import, practice exams and renders
 
-Import on merge of #60, renderer sync and renders, no-course-name check and stills, `import_mock_tests`, live checks
-(desktop 1440 and iPhone 13: course page, a lesson, a lab, the pack page), publish at ₹149.
+- **Import:** wm-content #60 merged; import run 51401068751 added 18 sections, 37 new lessons, 58 shared by key,
+  15 labs and 18 quizzes as Coming soon (2 free previews).
+- **Practice exams:** `import_mock_tests` (run 51403129651): new pack for AWS Certified DevOps Engineer – Professional,
+  DOP-C02 Practice Exam 1 and 2 (75 questions each); the certification's empty fields (description, official URL,
+  duration, questions, fee, delivery) were filled.
+- **Renders:** renderer #112 (37 jobs, all `course_title: ""`, slug appended to `jobs/order.txt`);
+  `claim_video_lessons` claimed 37; the scheduled and queued `daily` runs rendered all 37 (none dispatched by hand,
+  because a run was always pending or queued). `course_learner_records` (run 51452657785): **lesson videos 95/95**.
+
+## Every video names no course (P10-41/42)
+
+- The 37 new jobs and the jobs of all 58 reused lessons have `course_title: ""` (the renderer ignores the field
+  anyway). Three reused `core-cicd` jobs still carried old course titles in their files; their videos were re-made
+  after the 22 Dec cutoff.
+- All 58 reused lessons have videos published after the 22 Dec 17:28 cutoff.
+- **Stills of the start and end of all 58 reused videos** (current renderer, `--stills auto --no-voice`): title cards
+  show only "WebMagic Informatica", the lesson title and subtitle; end cards say "Thanks for learning with us". No
+  course name appears.
+- **Known gap (agreed with the parent):** the 13 reused Security Specialty lessons now have shared-style outros in
+  wm-content and in their renderer jobs (renderer #114), and are claimed for re-render (`rerender_video_lessons
+  --apply`, 13/13). Their published videos still end with "Next: <topic>" from the Security Specialty order, as the
+  stills show. `only` takes one job per run, so they are re-rendered one at a time after the wave-6 renders, not now.
+
+![Reused lessons, stills 1](screenshots/cb25-reused-stills-1.jpg)
+![Reused lessons, stills 2](screenshots/cb25-reused-stills-2.jpg)
+![Reused lessons, stills 3](screenshots/cb25-reused-stills-3.jpg)
+
+## Publish
+
+`set_course_price_and_publish aws-devops-engineer-professional-exam-prep 149 publish`: dry run, then `--apply` (run
+51452504603): ₹0 → ₹149, Coming soon → Published, 1 launch announcement (waitlist email and push) sent.
+
+## Live check after publishing (Playwright, Chromium, logged out, 23 Dec 22:4x UTC)
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/aws-devops-engineer-professional-exam-prep` | 200, ₹149, "95 lessons", "Log in to enroll"; 1440 = 1440, 0 console errors | 390 = 390, 0 errors |
+| lesson 1 (free preview, 4:22 video) | 200, plays logged out; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| a lab (section 2, CodePipeline V2) | 200; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| `/mock-tests/aws-devops-engineer-professional` | 200, "DOP-C02 practice test", 2 mock exams; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+| `/certifications/aws-devops-engineer-professional` | 200; 1440 = 1440, 0 errors | 390 = 390, 0 errors |
+
+![Course, desktop](screenshots/cb25-course-desktop.jpg)
+![Course, iPhone 13](screenshots/cb25-course-iphone13.jpg)
+![Lesson 1, desktop](screenshots/cb25-lesson-desktop.jpg)
+![Lab, iPhone 13](screenshots/cb25-lab-iphone13.jpg)
+![Practice tests, iPhone 13](screenshots/cb25-pack-iphone13.jpg)
+
+## Not tested
+
+- The 15 labs were not run in a real AWS account; they were reviewed line by line by two reviewers.
