@@ -350,11 +350,11 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB44-02 | done | Research 24 Dec (NIST SP 800-145, current free offers of the three clouds, current names) and plan (BLUEPRINT v79): 12 sections, 47 lessons (29 new shared `cloud-fund.*`, 18 reused), 8 labs, 12 quizzes; registry wm-content #91; outline `generator/inputs/outlines/cloud-computing-fundamentals.py` | Planning | Claude |
 | CB44-03 | done | Write the 29 lessons (`lesson.md`, `video.json`), 12 quizzes and 8 lab guides, saved through `tools/ingest_answers.py` (wm-content #96) | Content | Claude |
 | CB44-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1-6, 7-12); fix every finding. 18 + 17 findings, none high, all fixed; check 0 problems, validate 0/0 (wm-content #96) | Quality | Claude |
-| CB44-05 | in_progress | Import: dry run, merge (Coming soon); check the course on the site | Content | Claude |
-| CB44-06 | todo | Renderer sync PR (all jobs `course_title: ""`, slug in `jobs/order.txt`), merge, `claim_video_lessons`, `daily` runs by hand under the queue rule until every lesson has its video; stills of reused videos | Content | Claude |
+| CB44-05 | done | Import: dry run, merge (Coming soon); check the course on the site (wm-content #96; Import run 51507352692) | Content | Claude |
+| CB44-06 | done | Renderer sync PR (all jobs `course_title: ""`, slug in `jobs/order.txt`), merge, `claim_video_lessons`, `daily` runs by hand under the queue rule until every lesson has its video; stills of reused videos. Renderer #126, claim run 51508442151, `daily` 51508788486: 29/29 succeeded, 47/47 lessons with video | Content | Claude |
 | CB44-07 | done | Cover image (render.js) and `set_course_images`: the course already had a cover (CI-02, #355); `set_course_images` run 51500826005 skipped it | Content | Claude |
-| CB44-08 | todo | Live checks desktop 1440 and iPhone 13, report `testing/cb44-cloud-fundamentals.md`, CHANGELOG | Quality | Claude |
-| CB44-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB44-08 | done | Live checks desktop 1440 and iPhone 13, report `testing/cb44-cloud-fundamentals.md`, CHANGELOG (PRNUM) | Quality | Claude |
+| CB44-09 | done | Price ₹129 and publish (`set_course_price_and_publish`, dry run 51514134766, then `--apply` 51514228546); live (PRNUM) | Publishing | Claude |
 
 ## Course build: Python for Cloud, DevOps and AI (owner, 24 Dec)
 
