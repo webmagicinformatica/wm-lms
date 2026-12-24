@@ -944,8 +944,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 - **Needs the owner:** confirm the monthly Visual Studio credit (to tune the ₹8,000 budget); decide on the 4 sample
   jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI); optionally switch on the AI course assistant;
   turn Premium on when ready to sell; for monthly auto-pay, enable Razorpay Subscriptions + UPI AutoPay and add the
-  subscription webhook events (section "Premium monthly auto-pay"); tell Claude when AdSense is approved (ad placements: Auto ads, excluding
-  /learn, /admin, /login, /signup, /checkout; no vignette or desktop anchor ads).
+  subscription webhook events (section "Premium monthly auto-pay"). The site shows no ads (owner, 24 Dec, SR-03): AdSense was removed.
 - **Security:** the website admin password was shared in chat; it must be changed (and 2-step sign-in turned on for
   the Microsoft/Azure account if it uses the same password).
 - **Security (Dec):** these were also pasted in chat and must be revoked or changed: an Anthropic `sk-ant-usr-…` key
@@ -1012,9 +1011,10 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 - Job descriptions imported by the feed are sanitised with `nh3` before storage, because job pages render description HTML directly.
 
 - Cloudflare blocks non-browser requests to the site (error 1010). Use server scripts via Actions instead.
-- AdSense's loader inserts its own (non-async) `<script>` before the first script in the document. Never put an
-  inline React `<script>` in the root layout's `<head>`: React would hydrate it against AdSense's script (the old dev
-  "1 issue" hydration warning, fixed in P5-10). The theme script and the Organization JSON-LD open `<body>` instead.
+- No ads (SR-03, 24 Dec): AdSense, `ads.txt` and its security-policy hosts were removed; don't add an ad network
+  without the owner asking. Still keep inline React `<script>`s out of the root layout's `<head>`: a loader that
+  injects its own script before the first one (AdSense did) breaks hydration. The theme script and the Organization
+  JSON-LD open `<body>`.
 - **Public data cache (P5-08).** Catalog data that's the same for every visitor is fetched with `publicFetch`
   (`lib/public-fetch.ts`): cached in Next's data cache for 5 minutes under the tag `public-data`. Header menu, footer,
   site switches, SEO head scripts, nav catalog, course/path/certification lists, Google reviews, subscription plans,

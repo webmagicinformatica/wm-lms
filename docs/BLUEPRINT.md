@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 88** · 24 Dec 2026
+**Version 89** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -2827,8 +2827,10 @@ From the website review (`reviews/2026-12-22-site-review.md`, P9-05). The owner 
 - **SR-02 One Premium price phrase.** A shared `premiumPrice(premium)` gives "₹499/month" while monthly auto-pay is
   offered and "₹499 / 30 days" only when it isn't (then the 30-day pass is what's sold). Every upgrade prompt, the
   header's Premium link and the Premium share image use it.
-- **SR-03 Ads.** Waiting on the owner (Y-42): the AdSense script is on every page for the pending AdSense approval
-  (Y-06), so removing it or limiting it to the blog is the owner's call.
+- **SR-03 Ads.** Owner decision (24 Dec, v89): **no ads on the website.** Remove the AdSense script from the root
+  layout, `lib/adsense.ts`, `public/ads.txt`, the AdSense hosts in the security policy (script, connect, frame) and
+  the `ads.txt` proxy exclusion; the privacy policy says we show no ads and use no advertising cookies. Admin-pasted
+  head snippets (GA/GTM) are unchanged. Check: no `googlesyndication` request or tag on live pages.
 
 ### Mock tests: buy one pack alongside Premium (`MT-xx`) · improved before building (v47)
 

@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 237 | 7 | 58 | 24 |
+| 239 | 7 | 58 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -71,7 +71,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
-| Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -94,7 +93,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
-| Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
 ## Course audit (24 Dec 2026, read-only)
 
@@ -242,7 +240,8 @@ Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
 |---|---|---|---|---|
 | SR-01 | done (#260) | `/pricing` shows what's sold: Premium, one course, one mock test, free; old Trial/Standard cards removed | Frontend | Claude |
 | SR-02 | done (#260) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
-| SR-03 | blocked | AdSense: keep everywhere, limit to the blog, or remove (owner, Y-42; AdSense approval is pending, Y-06) | Decision | You |
+| SR-03 | done (#462) | Ads removed (owner, 24 Dec: "I don't want ads on the website"): AdSense script, `ads.txt`, its security-policy hosts and the privacy policy's ad text are gone. Decision row below | Frontend | Claude |
+| SR-03d | done | Decision (owner, 24 Dec): **remove ads from the whole site**; the AdSense application (Y-06) is no longer needed | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 

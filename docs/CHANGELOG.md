@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+
+## 24 Dec 2026 (No ads on the site, SR-03, PR #462)
+
+- **Google ads are gone from every page**, at the owner's request. Pages load about 250 KB less, and the privacy
+  policy now says we show no ads and use no advertising cookies.
+
 ## 24 Dec 2026 ("Start here" on course pages, SEO-10, PR #460)
 
 - **Every course page shows where to start its topic.** An Azure exam course says "New to Microsoft Azure? Start
