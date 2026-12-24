@@ -2,15 +2,66 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362)
+## 24 Dec 2026 (Azure Fundamentals (AZ-900) Exam Prep, CB30, wm-content #59, wm-lms #335, #336, #344, #357)
+
+- **Course rebuilt and published:** **Azure Fundamentals (AZ-900) Exam Prep**, ₹149.
+  - 13 sections and 53 video lessons (about 3 hr 43 min), following the AZ-900 skills measured as of 20 July 2026.
+  - Topics: cloud concepts; Azure architecture, compute, networking, storage, identity and security; cost management,
+    governance, management tools and monitoring.
+  - 10 guided hands-on labs in the learner's own Azure account, each with its cost and clean-up, and 13 quizzes
+    (130 questions).
+  - 33 new shared Azure lessons (`az-core`) are course-neutral and reused by the AZ-104, AZ-305 and AZ-401 courses.
+    No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- **Existing learners:** all 305 keep their access. The old lessons were replaced on the safe path: a backup first,
+  then 2 progress rows and 1 bookmark cleared (owner decision).
+- **Mock tests refreshed:** **AZ-900 Practice Exam 1** and **Practice Exam 2** have 45 questions each, weighted by
+  domain, with current service names. The certification details (fee, duration, delivery) are filled in.
+- **Short course retired:** the duplicate `azure-fundamentals-az-900-prep` is archived, and its page now redirects
+  permanently to the main course.
+- **Course replace (admin import):**
+  - `--clear-progress` now also backs up and clears lesson bookmarks on removed lessons (#344).
+  - A bare render claim no longer blocks `--replace` (#357).
+- Testing report: `docs/testing/cb30-azure-az-900.md`.
+## 24 Dec 2026 (Azure Solutions Architect Expert (AZ-305) Exam Prep, CB27, wm-content #63, #345, #346)
+
+- **New course: Azure Solutions Architect Expert (AZ-305) Exam Prep**, ₹149. It replaces the old 51-lesson course.
+  - **Size:** 15 sections and 70 video lessons (about 5 hr 43 min), following the four domains of Microsoft's
+    AZ-305 study guide (skills measured as of 17 April 2026).
+  - **Identity, governance and monitoring:** management groups and Azure Policy, Microsoft Entra authentication,
+    Conditional Access and hybrid identity, RBAC, PIM and Key Vault, and Azure Monitor design.
+  - **Data storage:** Azure SQL tiers and scaling, Cosmos DB APIs and consistency, Blob, Files and Data Lake, data
+    protection, and data integration and analysis with Data Factory, Databricks and Microsoft Fabric.
+  - **Business continuity:** RTO and RPO, Azure Backup and Site Recovery, database recovery, and high availability
+    with zones and regions.
+  - **Infrastructure:** compute choices, messaging and API design, caching with Azure Managed Redis, migrations with
+    Azure Migrate, and network connectivity, security and load balancing.
+  - **Practice:** a full case study, a final review, 15 section quizzes (150 questions) and 9 guided labs in the
+    learner's own Azure subscription.
+  - **Enrolments:** everyone enrolled in the old course keeps access (317 enrolments).
+- **New mock-test pack: AZ-305**, two practice exams of 50 questions weighted by domain, linked from the course page.
+- **Course replace (admin):** `clear_progress` now also backs up and clears quiz attempts on removed quizzes (#345).
+
+## 24 Dec 2026 (Course covers for every course, CI, #354, #355)
+
+- 26 courses that showed a plain colour block now have a proper cover in the site's style: a glowing tile with the
+  course's main product and the logos of the tools it teaches. Among them: HashiCorp Vault, CAPA (Argo), Cloud and
+  DevOps Interview Prep, the Google Cloud, AWS and Azure AI exam courses, LLMOps, n8n and the Coming-soon courses
+  (Python, Networking, Observability, Platform Engineering and SRE and more).
+- Link previews on WhatsApp, LinkedIn and X show the new cover too.
+- AI for DevOps and Cloud Engineers (AIOps) has its cover too (#380). Every course on the site now has one.
+
+## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362, #375, #361)
 
 - **CKA: Certified Kubernetes Administrator Exam Prep** is rebuilt on the CNCF CKA curriculum v1.37 and its five
   domains: 14 sections, 75 video lessons, 15 hands-on labs on three local VMs (kubeadm install and upgrade, etcd
   restore, RBAC, Gateway API, NetworkPolicies, storage, troubleshooting, a timed mock exam) and 14 quizzes with
-  explained answers. It is Coming soon and publishes at ₹149 once the checks pass.
+  explained answers. Published at ₹149 on 24 Dec 2026; lesson 1 and lab 1 are free previews.
 - **Mock tests:** the CKA pack (2 practice exams, 40 questions each, 120 minutes) is refreshed for current Kubernetes.
 - **Mock tests on phones:** an answer option that is a code block now scrolls inside the option instead of making the
   page wider than the screen (the CKA pack page was 496px wide on a 390px phone).
+- **Retired:** the short "Kubernetes Essentials (CKA/CKAD)" course is archived; its page redirects to the CKA course and
+  its learner was enrolled there at no charge.
 
 ## 24 Dec 2026 (CKAD exam prep, CB34, wm-content #75, #363, #364)
 
@@ -184,6 +235,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - Everyone already enrolled (181 learners) keeps access to the new course at no charge.
 - 20 new shared AWS operations lessons (CloudWatch, EventBridge, Systems Manager, AWS Backup, CloudFormation, VPC,
   Route 53, CloudFront, flow logs) are ready for the other AWS courses to reuse.
+
+## 24 Dec 2026 (CB25-12: Security Specialty video endings)
+
+- The 13 Security Specialty lessons that the DevOps Engineer – Professional course also uses have new videos. They
+  now end with the shared "Thanks for learning with us" card instead of a "Next: …" line from the Security
+  Specialty order.
 
 ## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
 

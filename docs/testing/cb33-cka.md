@@ -115,8 +115,8 @@ Before publishing (Coming soon):
 | `/certifications/kubernetes-cka` | 200; prep plan; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
 | `/mock-tests/kubernetes-cka` | 200, 2 exams, 80 questions, 120 min, 66%; 1440 = 1440; 0 errors | **496 ≠ 390: failed** (fixed below) |
 
-![Coming soon, desktop](screenshots/cb33/desktop-courses_cka-exam-prep.png)
-![Coming soon, iPhone 13](screenshots/cb33/iphone13-courses_cka-exam-prep.png)
+![Coming soon, desktop](screenshots/cb33/pre-desktop-courses_cka-exam-prep.png)
+![Coming soon, iPhone 13](screenshots/cb33/pre-iphone13-courses_cka-exam-prep.png)
 
 ### The pack page on phones
 
@@ -131,3 +131,36 @@ the attempt review, the exam runner and the admin question browser. With the bui
 iPhone 13: 390 = 390, every `<pre>` ends at 344px and scrolls inside its option.
 
 ![Pack page with the fix, iPhone 13](screenshots/cb33/iphone13-pack-option-code-fixed.png)
+
+The fix shipped in #375. After the deploy the live pack page measured 390 = 390 on iPhone 13, with the YAML options
+scrolling inside their blocks.
+
+## Publish and retire (24 Dec 2026, about 01:30 UTC)
+
+- `set_course_price_and_publish cka-exam-prep 149 publish`: dry run (run 51472674012) printed
+  "price 0.00 -> 149 INR; status COMING_SOON -> PUBLISHED; launch announcement"; `--apply` (run 51484757658):
+  "saved; 1 launch announcement(s) sent".
+- `retire_course kubernetes-essentials-cka-ckad cka-exam-prep --apply` (run 51485064813), after the redirect #361
+  merged and deployed: `kubernetes-essentials-cka-ckad` COMING_SOON → ARCHIVED; its 1 active learner enrolled in
+  `cka-exam-prep` at no charge; "Saved."
+- `/courses/kubernetes-essentials-cka-ckad` answers 308 → `/courses/cka-exam-prep`.
+
+## Live checks after publishing
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/cka-exam-prep` | 200, ₹149, "Log in to enroll"; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| lesson 1 (free preview) | 200, opens logged out, "Free preview", video player; 0 errors | 390 = 390; 0 errors |
+| lab 1 (free preview) | 200, opens logged out, "Free preview"; 0 errors | 390 = 390; 0 errors |
+| lesson 3 (paid) | redirects to `/login?next=…`; 0 errors | 390 = 390; 0 errors |
+| `/mock-tests/kubernetes-cka` | 200; 1440 = 1440; 0 errors | **390 = 390** (was 496); 0 errors |
+| `/certifications/kubernetes-cka` | 200; 0 errors | 390 = 390; 0 errors |
+| `/courses/kubernetes-essentials-cka-ckad` | 308 → `/courses/cka-exam-prep`; 0 errors | same; 0 errors |
+
+The ₹199 on the course page is the mock pack's "buy just this mock test" price.
+
+![Published, desktop](screenshots/cb33/post-desktop-course.png)
+![Published, iPhone 13](screenshots/cb33/post-iphone13-course.png)
+![Lesson 1, iPhone 13](screenshots/cb33/post-iphone13-lesson1.png)
+![Lab 1, iPhone 13](screenshots/cb33/post-iphone13-lab1.png)
+![Pack page, iPhone 13](screenshots/cb33/iphone13-mock-tests_kubernetes-cka.png)
