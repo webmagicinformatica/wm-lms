@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 ("Start here" on course pages, SEO-10, PR #PRNUM)
+## 24 Dec 2026 ("Start here" on course pages, SEO-10, PR #460)
 
 - **Every course page shows where to start its topic.** An Azure exam course says "New to Microsoft Azure? Start
   with Azure Foundation, the first of 10 courses in the learning path", and Azure Foundation says "Start here".
