@@ -2,6 +2,36 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Google Cloud Foundation, CB38, wm-content #86)
+
+- **New course published: Google Cloud Foundation**, ₹129. It fills the empty Coming-soon page.
+  - 10 sections and 47 video lessons (about 3 hr 28 min): a hands-on start on the December 2026 console and gcloud.
+  - Topics: projects and billing, cost control, IAM, Compute Engine, VPC networking and load balancing, storage
+    and databases, Cloud Run and events, GKE, monitoring and logging, infrastructure as code, and security.
+  - 17 guided labs in the learner's own project in Cloud Shell, each with its cost and clean-up, ending with a
+    clean-up lab that deletes the project. 10 quizzes (100 questions).
+  - 36 new shared Google Cloud lessons (`gcp-core`) are course-neutral; the Associate Cloud Engineer course
+    reuses them. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- Testing report: `docs/testing/cb38-gcp-foundation.md`.
+
+## 24 Dec 2026 (Azure AI Cloud Developer (AI-200) Exam Prep, CB37, wm-content #82, #88, #89, wm-lms #379, #389, #393)
+
+- **Course rebuilt and published:** **Azure AI Cloud Developer (AI-200) Exam Prep**, ₹149. It replaces the AZ-204
+  course at the same address. AZ-204 and its certification are retired.
+  - 15 sections and 57 video lessons (about 4 hr 31 min), following the four skill areas of Microsoft's AI-200 study
+    guide (updated 30 Nov 2026).
+  - Topics: container images and Azure Container Registry, App Service, Azure Container Apps with KEDA, and AKS;
+    vector search and the change feed in Azure Cosmos DB for NoSQL; PostgreSQL with pgvector and RAG; Azure Managed
+    Redis; Service Bus, Event Grid and Azure Functions; Key Vault, App Configuration, OpenTelemetry and KQL.
+  - 12 guided hands-on labs in the learner's own Azure account, and 15 quizzes (150 questions).
+  - 31 new shared Azure developer lessons (`az-dev`) and 23 reused library lessons. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- **Existing learners:** all 308 keep their access. The old lessons were replaced on the safe path: a backup first,
+  then 1 progress row cleared.
+- **New mock tests:** **AI-200 Practice Exam 1** and **Practice Exam 2**, 50 questions each, weighted by skill area
+  and independently reviewed. The certification page lists the course and the tests.
+- Testing report: `docs/testing/cb37-ai-200.md`.
 ## 24 Dec 2026 (Azure Fundamentals (AZ-900) Exam Prep, CB30, wm-content #59, wm-lms #335, #336, #344, #357)
 
 - **Course rebuilt and published:** **Azure Fundamentals (AZ-900) Exam Prep**, ₹149.

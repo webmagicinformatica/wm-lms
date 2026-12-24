@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 82** · 24 Dec 2026
+**Version 83** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,36 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 45 of `docs/curriculum-resume.md` end to end in its own session (brief
+`docs/briefs/cb45.md`), **written in the session, no API key**, rendered by hand-dispatched runs under the queue rule
+and published by size. Tracker: "Course build: Terraform: Zero to Pro" (CB45-xx). Not an exam course (no mock pack),
+but planned so the Terraform Associate course (row 46) reuses it.
+
+- **What was there** (`course_learner_records`, run 51498085420): Coming soon, ₹250, 6 sections, 21 placeholder
+  lessons (no video), 3 quizzes, 0 labs; 147 active enrolments (146 manual, 1 free from a ₹0 order); no money taken;
+  no progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Under the owner's rule ("Replace; tiny
+  progress is fine") the old lessons are **replaced** on the safe import path (backup first); everyone enrolled keeps
+  access at no charge, and the enrolment count is checked afterwards.
+- **Current state taught (read 24 Dec):** Terraform **1.17.3** (1.17.0 on 21 Oct 2026: variables in provider
+  requirements, `-minimal-refresh`, Terraform Policy GA); 1.16 import blocks in modules; 1.15 `deprecated` variables
+  and outputs, `convert()`; 1.14 `terraform query` and `action` blocks; ephemeral values (1.10) and write-only
+  arguments (1.11); S3 native locking (`use_lockfile`, DynamoDB locking deprecated). **Licence, stated factually:**
+  BUSL 1.1 since 1.6 (Aug 2023); OpenTofu is the MPL 2.0 fork under the Linux Foundation (1.13.x); IBM completed its
+  HashiCorp acquisition in Feb 2025. HCP Terraform Free: 500 managed resources, one concurrent run. **Terraform
+  Associate (004)** (developer.hashicorp.com): one hour, multiple choice, tests Terraform 1.12, eight objectives; each
+  objective maps to `tf-core.*` lessons (registry column "004").
+- **Shape:** 10 sections, **50 lessons**: 43 new shared `tf-core.*` lessons and 3 new library lessons
+  (`core-iac.01`–`.03`), registered in wm-content `generator/inputs/tf-shared.md` (wm-content #90), written
+  course-neutral; 2 course-only lessons (start here; production checklist and next steps); 2 reused (`core-security.06`,
+  `core-iac.06`). **16 labs** in a GitHub Codespace (Terraform 1.17 and Docker-in-Docker): the Docker provider builds
+  real containers, networks and volumes; SeaweedFS (an S3-compatible store in a container) is the backend with locking; Vault runs as a dev server;
+  the last two labs use a free HCP Terraform organization (CLI-driven, then VCS-driven with pull-request plans). No
+  cloud account or card. **10 quizzes** (100 questions). Price ₹129 (35–50 lessons).
+- **Quality:** every lab command is run with Terraform 1.17.3 and Docker in this sandbox before it is written down
+  (HCP Terraform steps are checked against the docs), two independent reviews split by sections, every reused
+  lesson's job checked for `course_title: ""`.
 ### Course build: Networking for Cloud and DevOps (`networking-for-cloud-and-devops`) · improved before building (v81)
 
 Owner (24 Dec, wave 9: "Next 5"): build row 43 of `docs/curriculum-resume.md` end to end in its own session (brief
@@ -2714,6 +2744,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Terraform: Zero to Pro (CB45): replace the old lessons (brief rule, v83):** `course_learner_records` (run 51498085420) showed 147 active enrolments (146 manual, 1 free from a ₹0 order), no money taken and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 21 old lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 24 Dec | **Professional Cloud Architect (CB41): replace the old lessons (brief rule, v82):** `course_learner_records` (run 51498221629) showed 93 active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 50 old lessons are replaced on the safe import path (backup first) and everyone enrolled keeps access. |
 | 24 Dec | **Networking for Cloud and DevOps (CB43): nothing to replace (brief rule, v81):** `course_learner_records` (run 51498325269) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. |
 | 24 Dec | **Python for Cloud, DevOps and AI (CB42): replace the old lessons (brief rule, v80):** `course_learner_records` showed 1 manual enrolment, no orders and no progress, quiz attempts, lab progress, notes, bookmarks or ratings (1 community post), so the broken placeholder lessons are replaced on the safe import path with a backup first; the enrolled learner keeps access and the count is checked after the import. If the community post blocks the replace, the parent session is told and the build waits. Written in the session, no API key, English only, ₹129 by size. |

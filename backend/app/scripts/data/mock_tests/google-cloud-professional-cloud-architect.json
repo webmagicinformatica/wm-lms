@@ -1,0 +1,2339 @@
+{
+  "certification_slug": "google-cloud-professional-cloud-architect",
+  "exam_code": "Professional Cloud Architect",
+  "duration_minutes": 120,
+  "certification": {
+    "title": "Google Cloud Professional Cloud Architect",
+    "description": "Shows that you can design, develop and manage robust, secure, scalable, highly available and cost-effective solutions on Google Cloud that drive business objectives, across cloud-native, hybrid and multicloud environments: design and plan a solution architecture, manage and provision infrastructure, design for security and compliance, analyse and optimise technical and business processes, manage implementation, and ensure solution and operations excellence, including generative AI solutions.",
+    "official_url": "https://cloud.google.com/learn/certification/cloud-architect",
+    "exam_duration": "2 hours",
+    "exam_questions": "50 to 60 multiple-choice and multiple-select questions, including questions on 2 of the 4 published case studies",
+    "exam_fee": "USD 200 plus tax where applicable",
+    "exam_delivery": "Online-proctored from a remote location, or onsite at a testing center; English and Japanese"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "google-cloud-professional-cloud-architect"
+  ],
+  "domains": [
+    {
+      "name": "Designing and planning a cloud solution architecture",
+      "weight": 25
+    },
+    {
+      "name": "Managing and provisioning a cloud solution infrastructure",
+      "weight": 17.5
+    },
+    {
+      "name": "Designing for security and compliance",
+      "weight": 17.5
+    },
+    {
+      "name": "Analyzing and optimizing technical and business processes",
+      "weight": 15
+    },
+    {
+      "name": "Managing implementation",
+      "weight": 12.5
+    },
+    {
+      "name": "Ensuring solution and operations excellence",
+      "weight": 12.5
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A company is migrating a large Oracle database to AlloyDB with Database Migration Service. Before cut-over, it must prove that the data in the target matches the source. What should it do?",
+          "options": [
+            "Check that the migration job's status shows that it is running",
+            "Compare row counts and checksums between source and target with a data validation tool",
+            "Ask users to log in after cut-over and report any missing data",
+            "Compare the sizes of the database files on each system"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Data validation compares row counts, column aggregates or checksums between source and target, which proves the data matches before cut-over; Google's open-source Data Validation Tool is built for this. A running job doesn't prove correctness. Waiting for users to report problems is too late. File sizes differ between engines and prove nothing.",
+          "references": [
+            {
+              "title": "Database Migration Service",
+              "url": "https://cloud.google.com/database-migration/docs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the Cymbal Retail case study. For conversational commerce, Cymbal wants its online store to answer shoppers' questions in natural language about products, using only Cymbal's own product catalogue and policies. The team wants a managed approach without training a model. What should you recommend?",
+          "options": [
+            "Use the Cloud Translation API to translate shopper questions into catalogue keywords",
+            "Train a custom language model from scratch on the catalogue using custom training jobs",
+            "Use a Gemini model on Agent Platform grounded in the catalogue with Agent Search",
+            "Export the catalogue to BigQuery and let shoppers run SQL queries from the store"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **Gemini** model on Gemini Enterprise Agent Platform, **grounded** in the retailer's data with **Agent Search**, answers in natural language from trusted sources without any model training. Training a language model from scratch is slow, costly and unnecessary. The Translation API translates languages; it doesn't answer questions. Shoppers can't be expected to write SQL.",
+          "references": [
+            {
+              "title": "Grounding overview",
+              "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview"
+            },
+            {
+              "title": "Vertex AI Search",
+              "url": "https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A company is moving its developers to a new cloud platform. Several senior engineers resist the change, and adoption is slow. What should the architect recommend first?",
+          "options": [
+            "Announce a fixed date after which the old platform will be switched off",
+            "Replace the senior engineers with new hires who know the platform",
+            "Explain the reasons for the change, train the teams and start with a pilot project",
+            "Let each team decide whether to adopt the platform at some point"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Good change management **explains why**, builds skills through **training**, and proves value with a **pilot** that others can learn from. A hard deadline without support increases resistance. Replacing engineers loses knowledge and damages trust. Leaving adoption entirely optional stalls the programme.",
+          "references": [
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company has 30 projects. A central network team must control subnets, firewall rules and hybrid connectivity, while application teams deploy VMs in their own projects. What should you recommend?",
+          "options": [
+            "Create one Shared VPC host project and attach the application projects as service projects",
+            "Use Cloud VPN tunnels between the projects so that traffic stays encrypted",
+            "Give the network team the Owner role on all 30 projects and let them build each VPC",
+            "Create a VPC in every project and connect them all with VPC Network Peering"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Shared VPC** lets one host project own the network, subnets, firewall rules and hybrid connections, while service projects deploy resources into it, which separates network control from application ownership. Peering 30 VPCs creates a mesh that is hard to manage and leaves each network with its own owner. Giving Owner everywhere breaks least privilege. VPN between projects adds cost and complexity without central control.",
+          "references": [
+            {
+              "title": "Shared VPC overview",
+              "url": "https://cloud.google.com/vpc/docs/shared-vpc"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "Refer to the Altostrat Media case study. Altostrat's data scientists retrain the recommendation model by hand each month in notebooks. Its AI systems must be auditable, so every production model must be traced to the data and code that produced it, and retraining should run automatically. What should you recommend?",
+          "options": [
+            "Schedule a cron job on a VM that runs the notebook files in order",
+            "Build an Agent Platform Pipelines workflow with metadata and lineage tracking",
+            "Export the notebooks to Cloud Storage with a date in each filename",
+            "Ask the team to record each training run in a shared spreadsheet"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Agent Platform Pipelines** runs reproducible, scheduled ML workflows, and its metadata records each run's inputs, parameters and outputs, giving the **lineage** auditors need. A cron job on a VM gives no lineage and adds operations. Saving notebooks with dates doesn't link models to data. A spreadsheet is manual and unreliable.",
+          "references": [
+            {
+              "title": "Introduction to Vertex AI Pipelines",
+              "url": "https://cloud.google.com/vertex-ai/docs/pipelines/introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A research team runs a nightly batch job that processes 10,000 independent image files on Compute Engine. The job can be restarted for any file that fails, and the team wants the lowest compute cost. What should you recommend?",
+          "options": [
+            "Standard VMs with a three-year committed use discount",
+            "Standard VMs with live migration enabled during maintenance",
+            "Spot VMs in a managed instance group, with the job retrying failed files",
+            "Sole-tenant nodes sized for the maximum number of VMs"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Independent, restartable batch work is ideal for **Spot VMs**, which cost much less than standard VMs but can be stopped at any time; retries handle interrupted files. A three-year commitment doesn't fit a short nightly job. Sole-tenant nodes cost more and are for licensing or isolation needs. Live migration helps availability, not cost.",
+          "references": [
+            {
+              "title": "Spot VMs",
+              "url": "https://cloud.google.com/compute/docs/instances/spot"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "An application on Cloud Run calls the Cloud Storage API and sometimes receives transient 503 errors during traffic peaks. What should the developers do?",
+          "options": [
+            "Ask Google support to raise the API's availability for the project",
+            "Switch from the client library to raw HTTP calls without retries",
+            "Retry failed requests immediately in a tight loop until they succeed",
+            "Retry failed requests with exponential backoff and jitter, using the client library's retry settings"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Transient errors should be retried with **exponential backoff and jitter**, which Google client libraries support, so clients don't overload the service. Immediate tight retries make congestion worse. Dropping the library loses its built-in retry logic. Support can't change an API's availability for one project.",
+          "references": [
+            {
+              "title": "Retry strategy",
+              "url": "https://cloud.google.com/storage/docs/retry-strategy"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A company groups its projects into folders for production and development. The security team must be able to view every resource in all production projects, including projects created in the future, and nothing in development. What is the best way to grant this?",
+          "options": [
+            "Grant the Viewer role to each security engineer's account on the organisation",
+            "Create a custom role in every production project and assign it to the group",
+            "Grant the Viewer role to the security team's group on the production folder",
+            "Grant the Viewer role to the security team's group on each production project"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "IAM policies are **inherited** down the hierarchy, so granting the role to a **group** on the **production folder** covers all current and future projects in it, and nothing in development. Granting on each project misses new projects. Granting on the organisation includes development. Per-project custom roles are more work and still miss new projects.",
+          "references": [
+            {
+              "title": "Resource hierarchy",
+              "url": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+            },
+            {
+              "title": "IAM overview",
+              "url": "https://cloud.google.com/iam/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "Employees need access to an internal web application on Compute Engine from home. The company wants to check each user's identity and device context per request, without a VPN and without giving the VMs external IP addresses. What should you recommend?",
+          "options": [
+            "A bastion host with SSH keys shared among the employees",
+            "Identity-Aware Proxy in front of the application's load balancer",
+            "External IP addresses on the VMs with firewall rules for home IPs",
+            "Cloud NAT so that the VMs can reach the employees directly"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Identity-Aware Proxy** checks identity and context for each request before allowing access to the application, with no VPN and no public VM addresses; with Chrome Enterprise Premium, device context can be added. A shared bastion with shared keys is weak. External IPs and home IP allowlists are fragile and expose the VMs. Cloud NAT is for outbound traffic.",
+          "references": [
+            {
+              "title": "Identity-Aware Proxy overview",
+              "url": "https://cloud.google.com/iap/docs/concepts-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "An architecture team wants help designing and reviewing Google Cloud architectures, including generating architecture diagrams from a description and getting suggestions to troubleshoot and optimise running resources. Which Google Cloud capability is designed for this?",
+          "options": [
+            "Gemini Notebook",
+            "Cloud Asset Inventory",
+            "Active Assist recommenders only",
+            "Gemini Cloud Assist"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Gemini Cloud Assist** is the AI assistant for Google Cloud that helps design architectures (including from natural-language descriptions), troubleshoot and optimise resources across the application lifecycle. Cloud Asset Inventory lists resources but doesn't design. Gemini Notebook answers questions from documents you upload, not from your cloud environment. Active Assist recommenders give specific recommendations but don't design architectures.",
+          "references": [
+            {
+              "title": "Gemini Cloud Assist overview",
+              "url": "https://cloud.google.com/gemini/docs/cloud-assist/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "Refer to the EHR Healthcare case study. To maintain regulatory compliance, auditors ask EHR to prove who read patient data in a Cloud Storage bucket over the last six months. What must be in place for this evidence to exist?",
+          "options": [
+            "VPC Flow Logs enabled on every subnet in the project",
+            "Object Versioning enabled on the bucket with soft delete",
+            "Admin Activity audit logs, which record object reads by default",
+            "Data Access audit logs enabled for Cloud Storage, retained long enough"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Reading object data is recorded in **Data Access audit logs**, which are off by default for most services, including Cloud Storage, so they must be enabled and kept in a log bucket with enough retention. Admin Activity logs record configuration changes, not object reads. VPC Flow Logs record network flows, not API reads. Versioning keeps old copies of objects; it doesn't show who read them.",
+          "references": [
+            {
+              "title": "Cloud Audit Logs overview",
+              "url": "https://cloud.google.com/logging/docs/audit"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the EHR Healthcare case study. EHR needs a secure, high-performance connection between its remaining colocation facility and Google Cloud carrying a steady 20 Gbps, with predictable latency and a 99.99% availability SLA. The facility is near a Google colocation facility. What should you recommend?",
+          "options": [
+            "Dedicated Interconnect with four connections across two metropolitan areas",
+            "A single HA VPN gateway with two tunnels to one on-premises router",
+            "Direct Peering with Google at the nearest internet exchange point",
+            "Partner Interconnect with one 10 Gbps VLAN attachment in one metro"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "For high, steady bandwidth with predictable latency near a colocation facility, use **Dedicated Interconnect**, and for the 99.99% SLA, the topology needs four connections across two metros. HA VPN runs over the internet and each tunnel has limited bandwidth. One Partner Interconnect attachment in one metro has no redundancy for 99.99%. Direct Peering reaches Google services, not your VPC networks, and has no SLA.",
+          "references": [
+            {
+              "title": "Cloud Interconnect overview",
+              "url": "https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview"
+            },
+            {
+              "title": "Dedicated Interconnect 99.99% topology",
+              "url": "https://cloud.google.com/network-connectivity/docs/interconnect/tutorials/dedicated-creating-9999-availability"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the EHR Healthcare case study. EHR's customer-facing web applications, recently containerised, must meet a 99.9% availability target with the least operational effort, and latency must drop for customers in several countries. Which design should you recommend?",
+          "options": [
+            "Self-managed Kubernetes on Compute Engine VMs spread across two zones",
+            "Containers on a single large Compute Engine VM with a static external IP",
+            "A zonal GKE Standard cluster with a regional external passthrough Network Load Balancer",
+            "A regional GKE cluster behind a global external Application Load Balancer"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **regional GKE cluster** runs the control plane and nodes across several zones, so a zone failure doesn't take the app down, and a **global external Application Load Balancer** gives users worldwide one anycast IP and routes them to healthy backends. A zonal cluster depends on one zone. Self-managed Kubernetes adds operational effort. A single VM is a single point of failure.",
+          "references": [
+            {
+              "title": "Regional clusters",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/regional-clusters"
+            },
+            {
+              "title": "External Application Load Balancer overview",
+              "url": "https://cloud.google.com/load-balancing/docs/https"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A team releases a large batch of changes every three months, and each release causes long outages that are hard to diagnose. What should the architect recommend?",
+          "options": [
+            "Even larger releases every six months to reduce the number of outages",
+            "Releases only on Friday evenings when traffic is lower",
+            "Manual releases performed only by the most senior engineer",
+            "Smaller, more frequent automated releases with quick rollback"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Small, frequent, automated releases** reduce the risk of each change, make problems easier to find, and quick rollback limits impact. Bigger, rarer releases make each one riskier. Relying on one person is a bottleneck and a single point of failure. Friday evening releases leave issues to the weekend with fewer people available.",
+          "references": [
+            {
+              "title": "Well-Architected Framework: operational excellence",
+              "url": "https://cloud.google.com/architecture/framework/operational-excellence"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "After a release, a web service's error rate rises for 20 minutes until it's rolled back. Leaders want to avoid repeats without blaming individuals. What should the team do next?",
+          "options": [
+            "Freeze all releases for three months until the cause is forgotten",
+            "Remove deployment rights from the engineer who made the release",
+            "Increase the alert threshold so that short spikes don't page anyone",
+            "Write a blameless post-mortem with the timeline, root cause and action items"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **blameless post-mortem** records what happened, the root cause and contributing factors, and concrete action items such as better tests or a canary step, without blaming people. A long release freeze slows the business and fixes nothing. Removing one person's rights blames an individual instead of fixing the process. Raising thresholds hides real problems.",
+          "references": [
+            {
+              "title": "Well-Architected Framework: operational excellence",
+              "url": "https://cloud.google.com/architecture/framework/operational-excellence"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company connects its data centre to a VPC with Dedicated Interconnect and a Cloud Router in us-east4. New workloads in europe-west1 in the same VPC can't reach on-premises systems, although workloads in us-east4 can. What is the most likely fix?",
+          "options": [
+            "Change the VPC's dynamic routing mode from regional to global",
+            "Add a firewall rule that allows egress from europe-west1 to the internet",
+            "Create a VPC Network Peering connection between the two regions",
+            "Add a second VLAN attachment in europe-west1 using Partner Interconnect"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In **regional** dynamic routing mode, routes learned by a Cloud Router apply only in its own region. Switching the VPC to **global** dynamic routing makes the on-premises routes available in every region. A second attachment adds cost when the routing mode is the issue. Peering connects separate VPC networks, not regions of one VPC. Internet egress has nothing to do with private routes to on-premises.",
+          "references": [
+            {
+              "title": "Dynamic routing mode",
+              "url": "https://cloud.google.com/vpc/docs/vpc#routing_for_hybrid_networks"
+            },
+            {
+              "title": "Cloud Router overview",
+              "url": "https://cloud.google.com/network-connectivity/docs/router/concepts/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A company's monthly Google Cloud bill rose 30% in a quarter, and finance can't tell which team caused it. What should you recommend first?",
+          "options": [
+            "Move every workload to the cheapest region regardless of latency",
+            "Apply labels for team and environment to resources and analyse billing data by label",
+            "Delete all development projects at the end of each month",
+            "Buy three-year committed use discounts for all current usage"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Labels** on resources, combined with billing reports or a billing export to BigQuery, show costs per team and environment, which is the first step to accountability and optimisation. Moving regions without analysis may break latency or residency requirements. Commitments before understanding usage lock in waste. Deleting development projects is disruptive and may not be the cause.",
+          "references": [
+            {
+              "title": "Creating and managing labels",
+              "url": "https://cloud.google.com/resource-manager/docs/creating-managing-labels"
+            },
+            {
+              "title": "Export Cloud Billing data to BigQuery",
+              "url": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company is moving Windows Server workloads to Compute Engine. It owns Windows Server licences that are licensed per physical core and have no License Mobility rights, and it wants to keep using them. What should you recommend?",
+          "options": [
+            "Run the VMs on sole-tenant nodes and bring the existing licences",
+            "Convert the workloads to Linux containers before moving them",
+            "Use Google's licence-included Windows Server images on shared VMs",
+            "Run the VMs on Spot VMs so that licence fees are not charged"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Licences tied to physical cores without mobility rights need dedicated hardware, which **sole-tenant nodes** provide, along with core and socket tracking for licence reporting. Licence-included images charge for a new licence, so the owned licences go unused. Spot VMs don't remove licence charges. Rewriting for Linux containers isn't needed to reuse the licences and adds a large project.",
+          "references": [
+            {
+              "title": "Bring your own licences",
+              "url": "https://cloud.google.com/compute/docs/nodes/bringing-your-own-licenses"
+            },
+            {
+              "title": "Sole-tenant nodes",
+              "url": "https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "Application teams in a large company create Google Cloud resources in many different ways, and security reviews keep finding the same mistakes. The platform team wants teams to self-serve approved, pre-configured solutions such as a compliant Cloud SQL setup. Which TWO approaches fit? (Choose two.)",
+          "options": [
+            "Disable the Google Cloud console and the APIs for application teams",
+            "Grant every developer the Owner role so they can fix mistakes quickly",
+            "Offer approved solutions through a service catalogue that teams can deploy",
+            "Publish approved Terraform modules that encode the security settings",
+            "Ask teams to email the platform team for each new resource request"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "Approved **Terraform modules** and a **service catalogue** of pre-configured solutions let teams self-serve within guardrails, which removes repeated mistakes without slowing teams down. Owner for everyone breaks least privilege. Disabling the console and APIs blocks the work. Emailing requests creates a bottleneck.",
+          "references": [
+            {
+              "title": "Terraform on Google Cloud",
+              "url": "https://cloud.google.com/docs/terraform"
+            },
+            {
+              "title": "Infrastructure Manager overview",
+              "url": "https://cloud.google.com/infrastructure-manager/docs/overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "Refer to the KnightMotives Automotive case study. To monetise corporate data with strict security and privacy measures, KnightMotives stores driving data in BigQuery and Cloud Storage. Even an insider with valid IAM permissions must not be able to copy that data to a project outside the company. Which control is designed for this?",
+          "options": [
+            "VPC Service Controls with a service perimeter around the projects",
+            "Uniform bucket-level access on every Cloud Storage bucket",
+            "Firewall rules that deny all egress from the VPC networks",
+            "Customer-managed encryption keys for the datasets and buckets"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**VPC Service Controls** perimeters stop data in supported services moving to resources outside the perimeter, even for identities that have IAM permissions, which reduces exfiltration risk. CMEK controls encryption keys, not where data can be copied. Firewall rules govern VM network traffic, not Google API calls such as copying to another project. Uniform bucket-level access simplifies permissions but doesn't stop copying.",
+          "references": [
+            {
+              "title": "Overview of VPC Service Controls",
+              "url": "https://cloud.google.com/vpc-service-controls/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "Before a seasonal peak, an architect wants to know whether a service keeps working when one dependency becomes slow, and whether it can handle the expected peak traffic, and wants to do this safely. Which TWO practices fit? (Choose two.)",
+          "options": [
+            "Test by shutting down production databases without warning anyone",
+            "Skip testing because the service has run well for a year",
+            "Load test the service at the expected peak traffic before the season starts",
+            "Turn off monitoring during tests so alerts don't distract the team",
+            "Run a chaos engineering experiment that injects latency, with a small blast radius"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "A **chaos engineering** experiment injects a fault such as latency, in a controlled way with a small blast radius, to see how the service copes, and a **load test** at expected peak shows whether capacity and autoscaling hold. Turning off monitoring hides the results. Unannounced production shutdowns are uncontrolled and harmful. Past calm doesn't prove peak readiness.",
+          "references": [
+            {
+              "title": "Well-Architected Framework: reliability",
+              "url": "https://cloud.google.com/architecture/framework/reliability"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A company runs revenue-critical systems on Google Cloud and needs fast responses from Google for business-critical incidents at any hour, plus a technical account manager who knows its environment. What should it choose?",
+          "options": [
+            "A partner's training course for the operations team",
+            "Basic Support with community forums",
+            "Premium Support from Google Cloud Customer Care",
+            "Standard Support during business hours only"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Premium Support** offers the fastest response times for critical cases at any hour and includes a technical account manager. Basic Support doesn't include technical support cases. Standard Support suits less critical workloads. Training doesn't provide incident support from Google.",
+          "references": [
+            {
+              "title": "Google Cloud Customer Care",
+              "url": "https://cloud.google.com/support"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company runs about 40 microservices on GKE. The platform team wants Google to manage nodes, scaling and security settings, and to pay for the resources pods request rather than for whole nodes. Which option fits?",
+          "options": [
+            "GKE in Autopilot mode",
+            "GKE Standard with a single large node pool",
+            "GKE Standard with node auto-provisioning turned off",
+            "Compute Engine VMs running Docker Compose"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**GKE Autopilot** manages nodes, scaling and many security settings for you and bills for the CPU, memory and storage that pods request. GKE Standard leaves node management to you and bills for nodes. Docker Compose on VMs isn't an orchestrator for 40 services. A single large node pool still bills by node and needs management.",
+          "references": [
+            {
+              "title": "Autopilot overview",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A company wants to make sure that only container images built by its own CI pipeline and scanned for vulnerabilities can be deployed to its production GKE clusters. What should you use?",
+          "options": [
+            "Cloud Armor security policies on the cluster's ingress",
+            "Binary Authorization with attestations required by policy",
+            "A GKE node pool that uses Container-Optimized OS",
+            "Network policies that block traffic between namespaces"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Binary Authorization** enforces deploy-time policy: images need attestations, for example from the CI pipeline and a vulnerability scan, before they can run. Container-Optimized OS hardens nodes but doesn't check images. Network policies control pod traffic. Cloud Armor protects HTTP traffic at the edge, not what gets deployed.",
+          "references": [
+            {
+              "title": "Binary Authorization overview",
+              "url": "https://cloud.google.com/binary-authorization/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Designing for security and compliance",
+          "prompt": "Refer to the Cymbal Retail case study. Cymbal's virtual shopping agent uses a Gemini model, and customer interactions must be handled securely. The security team worries about prompt injection and about the model returning sensitive data in responses. Which TWO controls address these risks? (Choose two.)",
+          "options": [
+            "Sensitive Data Protection to detect and mask sensitive data",
+            "Model Armor to screen prompts and responses",
+            "Higher model temperature to vary the responses",
+            "A larger model context window for every request",
+            "Cloud CDN in front of the assistant's endpoint"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "**Model Armor** screens prompts and responses for threats such as prompt injection and for unsafe content, and **Sensitive Data Protection** finds and masks sensitive data such as card numbers. A larger context window doesn't add security. Cloud CDN caches content; it doesn't inspect prompts. A higher temperature makes output more random, not safer.",
+          "references": [
+            {
+              "title": "Model Armor overview",
+              "url": "https://cloud.google.com/security-command-center/docs/model-armor-overview"
+            },
+            {
+              "title": "Sensitive Data Protection overview",
+              "url": "https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A team has a stateless HTTP API packaged as a container. Traffic is unpredictable, with long quiet periods at night. The team has no Kubernetes experience and wants to pay as little as possible when there is no traffic. Where should they run it?",
+          "options": [
+            "Cloud Run, with the minimum number of instances set to zero",
+            "A Compute Engine managed instance group with a minimum size of one",
+            "App Engine flexible environment with manual scaling of two instances",
+            "GKE Standard with the cluster autoscaler and a node pool of two VMs"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cloud Run** runs stateless containers without cluster management, scales with requests and can scale to zero, so the team pays almost nothing when idle. GKE Standard needs Kubernetes skills and always pays for nodes. A managed instance group with a minimum of one always runs a VM. App Engine flexible with manual scaling keeps instances running all the time.",
+          "references": [
+            {
+              "title": "What is Cloud Run",
+              "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A developer is writing code locally that will later run on Cloud Run with an attached service account. The code should find credentials automatically in both places without code changes and without key files. What should the developer use?",
+          "options": [
+            "An API key for all Google Cloud APIs in a configuration file",
+            "The developer's password stored in an environment variable",
+            "A service account key file path hard-coded in the application settings",
+            "Application Default Credentials, with gcloud auth application-default login locally"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Application Default Credentials** look for credentials in a set order: locally, the user credentials from `gcloud auth application-default login`; on Cloud Run, the attached service account. No code change and no key files are needed. Hard-coded key files are a security risk. Passwords in variables are worse. API keys don't authorise most Google Cloud APIs and identify a project, not a user or workload.",
+          "references": [
+            {
+              "title": "How Application Default Credentials works",
+              "url": "https://cloud.google.com/docs/authentication/application-default-credentials"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A European car maker must ensure that personal data of EU drivers is stored only in EU regions, and that the rule is enforced for any new resource a team creates. What should you do?",
+          "options": [
+            "Encrypt the data with CMEK keys created in a US region",
+            "Set an organisation policy that restricts resource locations to EU regions",
+            "Use VPC firewall rules that block traffic to non-EU IP ranges",
+            "Ask teams to choose EU regions and review resources each quarter"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **resource locations** organisation policy constraint prevents resources being created outside the allowed locations, enforcing the rule for every team; Assured Workloads can add EU controls on top. Asking teams relies on people. A US key region doesn't keep data in the EU. Firewall rules don't control where resources are stored.",
+          "references": [
+            {
+              "title": "Restricting resource locations",
+              "url": "https://cloud.google.com/resource-manager/docs/organization-policy/defining-locations"
+            },
+            {
+              "title": "Assured Workloads overview",
+              "url": "https://cloud.google.com/assured-workloads/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "An application uses Cloud SQL for MySQL. It must keep running with minimal downtime if the zone that hosts the primary instance fails, with no data loss. What should you configure?",
+          "options": [
+            "The high availability configuration with a standby in another zone",
+            "A read replica in another zone that the application reads from",
+            "A cross-region replica that you promote manually during outages",
+            "Automated backups with point-in-time recovery enabled"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Cloud SQL's **high availability** configuration keeps a standby in another zone with synchronous replication and fails over automatically, giving minimal downtime and no committed data loss. A read replica doesn't fail over automatically. Backups need a restore, which takes longer. A cross-region replica is asynchronous and needs manual promotion, so it's for regional disasters, not zone failures.",
+          "references": [
+            {
+              "title": "About high availability",
+              "url": "https://cloud.google.com/sql/docs/mysql/high-availability"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "During an incident, an operations team wants to know quickly whether a Google Cloud service problem is affecting its own projects, and to receive alerts about such incidents. What should it use?",
+          "options": [
+            "Personalized Service Health with alerts configured for its projects",
+            "VPC Flow Logs filtered for Google IP ranges",
+            "The public status page refreshed manually every few minutes",
+            "Cloud Asset Inventory searches for recently changed resources"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Personalized Service Health** shows Google Cloud incidents relevant to your projects and can send alerts, so teams know quickly whether a provider issue is the cause. The public status page is general and not specific to your projects. Flow Logs and Asset Inventory don't report Google service incidents.",
+          "references": [
+            {
+              "title": "Personalized Service Health overview",
+              "url": "https://cloud.google.com/service-health/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company must leave its data centre within 18 months. It has about 600 servers, an incomplete spreadsheet inventory and no data about which servers talk to each other. What should you do first?",
+          "options": [
+            "Ask each application owner to estimate their own server sizes and costs by email",
+            "Buy committed use discounts for 600 VMs so the target capacity is reserved",
+            "Start rehosting the largest servers with Migrate to Virtual Machines to save time",
+            "Run Migration Center discovery for several weeks to collect inventory, performance and dependencies"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Start by **assessing**: Migration Center's discovery collects configuration, performance and network connections over weeks, which gives a reliable inventory, right-sized recommendations, a TCO and the dependencies needed to plan waves. Migrating before assessing risks splitting dependent systems. Owner estimates are unreliable. Buying commitments before right-sizing locks in the wrong capacity.",
+          "references": [
+            {
+              "title": "Migration Center overview",
+              "url": "https://cloud.google.com/migration-center/docs/migration-center-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "Refer to the KnightMotives Automotive case study. KnightMotives must expose pricing and dealer discount data from its outdated ERP system to modern dealer apps and partners. It needs API keys or OAuth, quotas per partner, analytics on usage and a developer portal, while protecting the ERP from load. What should you recommend?",
+          "options": [
+            "Cloud NAT with an allowlist of partner IP addresses",
+            "A Cloud Run service that calls the ERP directly",
+            "Apigee API proxies in front of the ERP",
+            "Direct database access to the ERP for each partner"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Apigee** provides API proxies with security (API keys, OAuth), quotas and spike arrest, analytics, caching to protect the backend and a developer portal. A plain Cloud Run service would need all of this built by hand. Direct database access is insecure and couples partners to the ERP. Cloud NAT handles outbound traffic.",
+          "references": [
+            {
+              "title": "What is Apigee",
+              "url": "https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "An IoT company collects billions of sensor readings a day. The application writes readings at very high throughput and reads them back by device ID and time range with single-digit millisecond latency. Analysts run SQL reports separately. Which database should store the readings for the application?",
+          "options": [
+            "Cloud SQL for PostgreSQL with read replicas",
+            "Bigtable with a row key based on device ID and timestamp",
+            "Firestore in Native mode with a composite index",
+            "BigQuery with a table partitioned by ingestion time"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Bigtable** is built for very high write throughput and low-latency reads over huge time-series data, and a row key of device ID plus timestamp makes range reads by device and time efficient. Cloud SQL doesn't scale to billions of writes a day on one primary. Firestore suits document data at lower write rates. BigQuery is for analytics, not millisecond application reads.",
+          "references": [
+            {
+              "title": "Bigtable overview",
+              "url": "https://cloud.google.com/bigtable/docs/overview"
+            },
+            {
+              "title": "Schema design for time series data",
+              "url": "https://cloud.google.com/bigtable/docs/schema-design-time-series"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A company's DR plan says an application can be restored in a second region within four hours. The plan has never been tested. What should the architect recommend?",
+          "options": [
+            "Double the backup frequency so that recovery will be faster",
+            "Run regular DR tests that restore the application in the second region and measure the time",
+            "Wait for a real outage and record how long the recovery takes",
+            "Add a note to the DR plan stating that the four-hour target is approximate"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A DR plan is only trustworthy if it's **tested**: regular exercises show whether the RTO is met and reveal missing steps. A note doesn't verify anything. More frequent backups improve RPO, not necessarily RTO. Waiting for a real outage is the worst time to find out.",
+          "references": [
+            {
+              "title": "Disaster recovery planning guide",
+              "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A company runs Prometheus on its GKE clusters and wants to keep its existing queries and dashboards, but no longer wants to operate Prometheus storage and scaling itself. What should you recommend?",
+          "options": [
+            "Exporting Prometheus data to Cloud Storage every hour",
+            "Running a larger self-managed Prometheus server per cluster",
+            "Google Cloud Managed Service for Prometheus",
+            "Replacing Prometheus metrics with VPC Flow Logs"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Managed Service for Prometheus** collects Prometheus metrics, stores them globally and supports PromQL, so existing queries and dashboards keep working without operating storage. Hourly exports don't give live monitoring. Flow Logs are network records, not application metrics. A bigger self-managed server keeps the operational burden.",
+          "references": [
+            {
+              "title": "Managed Service for Prometheus",
+              "url": "https://cloud.google.com/stackdriver/docs/managed-prometheus"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "An application on an on-premises server must upload files to Cloud Storage. The current design stores a service account key file on the server, and the security team wants to remove long-lived keys. The company already uses an identity provider that supports OIDC. What should you recommend?",
+          "options": [
+            "Rotate the service account key every 90 days with a script",
+            "Make the bucket public for uploads and remove the service account",
+            "Store the key file in Secret Manager and download it at start-up",
+            "Use Workload Identity Federation with the existing identity provider"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Workload Identity Federation** lets external workloads exchange credentials from a trusted identity provider for short-lived Google Cloud tokens, so no service account key is needed. Rotating keys still leaves long-lived keys. Storing a key in Secret Manager still uses a key. A public bucket removes access control entirely.",
+          "references": [
+            {
+              "title": "Workload Identity Federation",
+              "url": "https://cloud.google.com/iam/docs/workload-identity-federation"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Two designs meet all of a company's functional requirements. Design one uses managed services and costs slightly more each month. Design two uses self-managed software on VMs and costs slightly less, but needs a person to patch and monitor it. The executive statement says outages from misconfiguration are the company's biggest problem. Which TWO reasons support choosing design one? (Choose two.)",
+          "options": [
+            "Managed services always cost less than self-managed software",
+            "Self-managed software can never meet a 99.9% availability target",
+            "Managed services remove the need to define any SLOs or monitoring",
+            "The total cost of ownership includes staff time, not only the monthly bill",
+            "Managed services reduce the operational work that leads to misconfiguration"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "The operational excellence and reliability pillars favour **managed services** that cut the manual work behind misconfiguration, which is the stated pain. And **total cost of ownership** includes the staff time to patch and monitor, so the cheaper bill may not be cheaper overall. Managed services still need SLOs and monitoring. Self-managed software can meet 99.9% with enough effort. Managed services don't always cost less.",
+          "references": [
+            {
+              "title": "Google Cloud Well-Architected Framework",
+              "url": "https://cloud.google.com/architecture/framework"
+            },
+            {
+              "title": "Well-Architected Framework: operational excellence",
+              "url": "https://cloud.google.com/architecture/framework/operational-excellence"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A company's policy says it must control the encryption keys for its Cloud Storage data, be able to rotate them on a schedule and disable them to make data unreadable. Keys may be held in Google Cloud. What should you use?",
+          "options": [
+            "Customer-supplied encryption keys sent with every request",
+            "Customer-managed encryption keys in Cloud KMS",
+            "Client-side encryption with keys stored in a source repository",
+            "Google default encryption with Google-managed keys"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**CMEK in Cloud KMS** gives the company control of key rotation, disabling and IAM on the key, while Google services use the key on its behalf. Default encryption doesn't give the company control. Customer-supplied keys must be sent with each request and managed outside Google Cloud, which adds risk and effort. Keys in a source repository are a serious security flaw.",
+          "references": [
+            {
+              "title": "Customer-managed encryption keys",
+              "url": "https://cloud.google.com/kms/docs/cmek"
+            },
+            {
+              "title": "Use CMEK with Cloud Storage",
+              "url": "https://cloud.google.com/storage/docs/encryption/customer-managed-keys"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A platform team manages Google Cloud resources with Terraform. Several engineers sometimes run terraform apply at the same time from their laptops, and the state file has been corrupted twice. What should you recommend?",
+          "options": [
+            "Store state in a Cloud Storage backend and run applies from a CI pipeline after review",
+            "Delete the state file and let Terraform recreate it on the next apply",
+            "Keep the state file in the Git repository and commit it after every apply",
+            "Ask engineers to message the team chat before running apply"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **remote backend in Cloud Storage** stores state centrally with locking, and running applies from a **pipeline** after code review removes laptop conflicts. State in Git has no locking and can expose secrets. Chat messages are an unreliable lock. Deleting state makes Terraform lose track of existing resources.",
+          "references": [
+            {
+              "title": "Store Terraform state in a Cloud Storage bucket",
+              "url": "https://cloud.google.com/docs/terraform/resource-management/store-state"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "Refer to the EHR Healthcare case study. EHR wants continuous deployment for its containerised apps on GKE; today releases are manual, and outages come from misconfigured systems because test and production differ. It wants an automated pipeline that builds once and promotes the same image through test, staging and production with an approval before production. What should you recommend?",
+          "options": [
+            "A separate Cloud Build trigger per environment that rebuilds the image each time",
+            "A nightly script that copies production settings into the test cluster",
+            "Cloud Build to build and push to Artifact Registry, and Cloud Deploy to promote releases",
+            "Developers run kubectl apply from their laptops after a team review"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Cloud Build** builds and pushes one image to **Artifact Registry**, and **Cloud Deploy** promotes that same release through a delivery pipeline of targets, with approvals and rollback. Rebuilding per environment means production may run a different artifact from what was tested. Laptop deployments are manual and error-prone. Copying settings nightly doesn't add a controlled release process.",
+          "references": [
+            {
+              "title": "Cloud Deploy overview",
+              "url": "https://cloud.google.com/deploy/docs/overview"
+            },
+            {
+              "title": "Cloud Build overview",
+              "url": "https://cloud.google.com/build/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A team wants to test code that uses Pub/Sub and Firestore on developers' machines and in CI without creating cloud resources or paying for them. What should you recommend?",
+          "options": [
+            "Create a shared production project for all developers",
+            "Use the local emulators for Pub/Sub and Firestore",
+            "Mock every API call with hand-written fake responses only",
+            "Run all tests against production during the night"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Google Cloud provides **local emulators** for services including Pub/Sub and Firestore, so code can be tested locally and in CI without cloud resources. Sharing production for development risks data and outages. Hand-written mocks miss real API behaviour. Testing against production is risky at any hour.",
+          "references": [
+            {
+              "title": "Testing apps locally with the emulator",
+              "url": "https://cloud.google.com/pubsub/docs/emulator"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "An insurance company receives thousands of scanned claim forms a day and needs to extract the printed text and form fields into structured data. The team wants a managed service designed for documents, not a general chat model. What should you recommend?",
+          "options": [
+            "The Speech-to-Text API with long audio support",
+            "A custom image classification model in AutoML",
+            "Document AI with a form parser processor",
+            "The Cloud Translation API with glossaries"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Document AI** processes scanned documents, and its form parser extracts text and key-value pairs into structured output. Translation translates text between languages. An image classifier labels whole images; it doesn't extract fields. Speech-to-Text transcribes audio.",
+          "references": [
+            {
+              "title": "Document AI overview",
+              "url": "https://cloud.google.com/document-ai/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "Refer to the Altostrat Media case study. Altostrat keeps its media library in a Standard class Cloud Storage bucket and must optimise storage costs for growing media volumes. Access patterns vary by file and are hard to predict, and the team wants the least ongoing effort. What should you do?",
+          "options": [
+            "Copy files older than a year to a new Archive bucket by script",
+            "Change the bucket's default class to Coldline for new uploads",
+            "Turn on Object Versioning and delete old versions every month",
+            "Enable Autoclass on the bucket"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Autoclass** moves each object to colder classes as it stops being accessed, and back to Standard when it's read again, so unpredictable patterns are handled automatically with no retrieval fees from those moves. A script is ongoing effort. Coldline for new uploads would charge retrieval fees in the busy first month. Versioning protects against overwrites; it doesn't cut storage costs.",
+          "references": [
+            {
+              "title": "Autoclass",
+              "url": "https://cloud.google.com/storage/docs/autoclass"
+            },
+            {
+              "title": "Storage classes",
+              "url": "https://cloud.google.com/storage/docs/storage-classes"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A retail company runs a steady order-processing service on Compute Engine 24 hours a day, every day, and expects the same load for the next three years. Finance asks you to cut the compute bill without changing the application. What should you recommend?",
+          "options": [
+            "Switch the VMs to a larger machine type so that fewer instances are needed overall",
+            "Purchase a three-year committed use discount for the vCPUs and memory the service uses",
+            "Move the service to Spot VMs and rely on the managed instance group to recreate them",
+            "Schedule the VMs to stop every night and start again early each morning"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A steady, predictable workload that runs all the time is the classic case for **committed use discounts**: the price drops in exchange for a one- or three-year commitment, with no code change. Spot VMs can be stopped at any time, which doesn't suit an always-on order service. A larger machine type doesn't reduce the total resources paid for. Stopping the VMs at night breaks a service that must run 24 hours a day.",
+          "references": [
+            {
+              "title": "Committed use discounts",
+              "url": "https://cloud.google.com/compute/docs/instances/committed-use-discounts-overview"
+            },
+            {
+              "title": "Google Cloud Well-Architected Framework",
+              "url": "https://cloud.google.com/architecture/framework"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A payments platform needs a recovery point objective (RPO) close to zero and a recovery time objective (RTO) of a few minutes if an entire region becomes unavailable. The data is relational and must stay strongly consistent. Which database design best meets these requirements?",
+          "options": [
+            "Spanner with a multi-region instance configuration",
+            "A Bigtable instance with replication to a second cluster in another region",
+            "Firestore in a single region with scheduled backups every hour",
+            "Cloud SQL with high availability in one region and daily exports to Cloud Storage"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Spanner multi-region** configurations replicate data synchronously across regions with strong consistency, so a regional outage loses no committed data and service continues. Cloud SQL high availability protects against a zone failure, not a region, and daily exports give an RPO of up to a day. Bigtable is not a relational database and its replication is eventually consistent. Hourly Firestore backups allow up to an hour of data loss.",
+          "references": [
+            {
+              "title": "Spanner instance configurations",
+              "url": "https://cloud.google.com/spanner/docs/instance-configurations"
+            },
+            {
+              "title": "Disaster recovery planning guide",
+              "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A team runs a service on Cloud Run. It wants to send 5% of users to a new revision, watch error rates, and move back instantly if they rise. What should it do?",
+          "options": [
+            "Deploy the new revision with all traffic and roll back if users complain",
+            "Deploy a second Cloud Run service and change DNS records gradually",
+            "Run both versions in one container and pick one at random in code",
+            "Deploy the new revision and split traffic 95/5 between the revisions"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Cloud Run **traffic splitting** sends a percentage of requests to a new revision, a canary release, and moving traffic back is immediate. DNS changes are slow to take effect because of caching. Sending all traffic at once risks every user. Choosing versions in code mixes releases and is hard to control.",
+          "references": [
+            {
+              "title": "Rollbacks, gradual rollouts and traffic migration",
+              "url": "https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A team must fine-tune a large model on 128 accelerators for exactly ten days starting on a fixed date next month, and the start date can't slip. Which TWO options help guarantee the capacity? (Choose two.)",
+          "options": [
+            "Dynamic Workload Scheduler in calendar mode for that time window",
+            "On-demand VMs requested on the morning the training starts",
+            "A future reservation for the accelerators in the chosen zone",
+            "Cloud Run functions with GPUs for the training job",
+            "Spot VMs requested on the morning the training starts"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "**Calendar mode** in Dynamic Workload Scheduler reserves accelerators for a fixed future period, and a **future reservation** holds capacity for a set start time; both give confidence the chips are there on the day. Spot and on-demand VMs depend on capacity being free that morning. Cloud Run functions aren't a platform for multi-day training on 128 accelerators.",
+          "references": [
+            {
+              "title": "Reservations of Compute Engine zonal resources",
+              "url": "https://cloud.google.com/compute/docs/instances/reservations-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "An order system receives sudden bursts of ten times its normal traffic during flash sales. Orders are sometimes lost because the backend that writes to the database can't keep up. Which TWO changes should you make? (Choose two.)",
+          "options": [
+            "Write orders to local disk on the web servers and copy them later",
+            "Move the database to a larger machine type only during flash sales",
+            "Increase the database's backup frequency to every five minutes during sales",
+            "Publish incoming orders to a Pub/Sub topic and process them from a subscription",
+            "Run the order processors on an autoscaling platform that scales on backlog or load"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "A **Pub/Sub** topic absorbs bursts and keeps orders durably until they're processed, and an **autoscaling** processor (for example on Cloud Run or a managed instance group) adds capacity as the backlog grows. More frequent backups don't stop orders being dropped. Resizing the database during each sale is manual and doesn't decouple the burst. Local disk on web servers risks losing orders if a server fails.",
+          "references": [
+            {
+              "title": "What is Pub/Sub",
+              "url": "https://cloud.google.com/pubsub/docs/overview"
+            },
+            {
+              "title": "Well-Architected Framework: reliability",
+              "url": "https://cloud.google.com/architecture/framework/reliability"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "An operations team gets hundreds of alert emails a day about high CPU on individual VMs, and real outages go unnoticed. What should you recommend?",
+          "options": [
+            "Add more CPU alerts with lower thresholds so that nothing is missed",
+            "Turn off alerting and rely on users to report outages",
+            "Alert on symptoms users feel, such as SLO burn rate, and route alerts to on-call channels",
+            "Send all alerts to a shared mailbox that one person reviews each week"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Alerting on **user-facing symptoms**, such as SLO burn rates, cuts noise and catches real outages, and routing alerts to **on-call channels** ensures someone acts. More CPU alerts add noise. A weekly mailbox review is too slow. Relying on users means outages are found late.",
+          "references": [
+            {
+              "title": "Alerting on your burn rate",
+              "url": "https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring/alerting-on-budget-burn-rate"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A provider runs an API behind an internal load balancer in its own VPC. Several customer organisations need private access to that API from their VPCs, without connecting whole networks and with overlapping IP ranges between customers. What should you use?",
+          "options": [
+            "Shared VPC with each customer project attached as a service project",
+            "Cloud NAT in the provider VPC with an allowlist of customer IPs",
+            "Private Service Connect with a published service and consumer endpoints",
+            "VPC Network Peering between the provider and each customer"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Private Service Connect** publishes one service behind a service attachment, and each consumer creates an endpoint with an IP from its own range, so overlapping ranges don't matter and networks aren't joined. Peering joins whole networks and fails with overlapping ranges. Shared VPC is for projects in one organisation. Cloud NAT handles outbound traffic, not private inbound access.",
+          "references": [
+            {
+              "title": "Private Service Connect",
+              "url": "https://cloud.google.com/vpc/docs/private-service-connect"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company runs hundreds of existing Apache Spark jobs on an on-premises Hadoop cluster. It wants to move them to Google Cloud quickly with minimal code changes, and to stop paying for idle clusters between jobs. What should you recommend?",
+          "options": [
+            "Rewrite every job as a Dataflow pipeline using Apache Beam",
+            "Run them on Managed Service for Apache Spark, as ephemeral clusters or batches",
+            "Run Spark on a large Compute Engine VM that stays on all the time",
+            "Load all the data into Cloud SQL and replace the jobs with stored procedures"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Managed Service for Apache Spark** (formerly Dataproc) runs existing Spark and Hadoop jobs with minimal changes, and ephemeral clusters or serverless batches avoid paying for idle clusters. Rewriting for Dataflow takes time. Cloud SQL isn't built for large-scale Spark processing. An always-on VM pays for idle time and adds operations.",
+          "references": [
+            {
+              "title": "Dataproc overview",
+              "url": "https://cloud.google.com/dataproc/docs/concepts/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A platform team reviews every Terraform change by hand to catch resources that break company rules, such as public buckets. Reviews are slow and miss problems. What should it add?",
+          "options": [
+            "A rule that only the platform lead may run terraform apply",
+            "A monthly audit that deletes resources breaking the rules",
+            "Automated policy checks of the Terraform plan in the CI pipeline before apply",
+            "A larger review team that reads every change line by line"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Automated **policy checks** against the Terraform plan in CI, such as policy-as-code validation, catch rule violations consistently before anything is created. More reviewers are slow and still miss things. One person running apply is a bottleneck. A monthly audit acts too late.",
+          "references": [
+            {
+              "title": "Terraform on Google Cloud",
+              "url": "https://cloud.google.com/docs/terraform"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A company wants to run a penetration test against its own applications on Google Cloud. What must it do?",
+          "options": [
+            "Get written approval from Google for every individual test before it starts",
+            "Run the tests only from VMs inside Google's own data centres and regions",
+            "Test only its own resources and follow Google Cloud's Acceptable Use Policy and terms",
+            "Also test other customers' resources to check the shared infrastructure"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Customers can penetration test **their own** Google Cloud resources without notifying Google, but must follow the **Acceptable Use Policy** and terms of service. Prior approval for each test isn't required. Testing other customers' resources is prohibited. Tests don't need to run from Google's data centres.",
+          "references": [
+            {
+              "title": "Cloud security FAQ",
+              "url": "https://cloud.google.com/security/faq"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the Altostrat Media case study. Altostrat must detect and filter inappropriate content in the videos it ingests, and wants the least custom machine learning work. What should you recommend?",
+          "options": [
+            "Run Video Intelligence API explicit content detection on each new upload, and send flagged videos to reviewers",
+            "Add Cloud Armor rules at the load balancer so that requests for harmful videos are blocked at the edge",
+            "Train a custom image model from scratch on GPUs and run it on every frame of each video uploaded",
+            "Rely on viewers to report unsuitable videos and have a moderation team review the reports each week"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The **Video Intelligence API** detects explicit content in video with a pretrained model, so no ML work is needed, and sending flagged items to people keeps a human check. A custom model from scratch is far more work. Viewer reports find harmful content only after people have seen it. Cloud Armor filters web requests, not the content of videos.",
+          "references": [
+            {
+              "title": "Video Intelligence API overview",
+              "url": "https://cloud.google.com/video-intelligence/docs"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company runs analytics on Google Cloud and transactional systems on another major cloud provider. It moves several terabytes between the two every day and wants a private, high-bandwidth connection that doesn't use the public internet. What should you recommend?",
+          "options": [
+            "Cross-Cloud Interconnect between Google Cloud and the other provider",
+            "HA VPN tunnels over the internet between the two clouds",
+            "A Compute Engine VM acting as a router with an external IP",
+            "Exporting data to public buckets that both clouds can read"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cross-Cloud Interconnect** provides a dedicated physical connection between Google Cloud and another supported cloud, with high bandwidth that stays off the public internet. HA VPN runs over the internet with lower bandwidth per tunnel. Public buckets are insecure. A VM router is a single point of failure with limited throughput.",
+          "references": [
+            {
+              "title": "Cross-Cloud Interconnect overview",
+              "url": "https://cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the KnightMotives Automotive case study. Vehicles must keep AI features working in rural areas where connectivity is poor or missing, and data must still reach Google Cloud for analysis. What should you recommend?",
+          "options": [
+            "Store all vehicle data on the vehicle permanently and never send it to the cloud",
+            "Stream all sensor data continuously to Cloud Run and run every AI feature in the cloud",
+            "Require drivers to connect each vehicle to a dealer network once a month",
+            "Process data and run models on the vehicle, buffering events and syncing them to Pub/Sub when connected"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Edge processing** keeps AI features working offline, and buffering with **sync when connected** to Pub/Sub gets the data to Google Cloud for analysis. Running everything in the cloud fails without connectivity. Never sending data loses analysis and model improvement. Monthly dealer visits are impractical and slow.",
+          "references": [
+            {
+              "title": "What is Pub/Sub",
+              "url": "https://cloud.google.com/pubsub/docs/overview"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A gaming company keeps player accounts in a relational database. Its leaderboard and session data are read thousands of times a second and need sub-millisecond reads, and losing a few seconds of session data is acceptable. What should you add?",
+          "options": [
+            "A BigQuery table refreshed every minute that the game queries for the leaderboard",
+            "Memorystore for Redis in front of the database, holding leaderboard and session data",
+            "Cloud Storage objects holding the leaderboard, downloaded by each game client in turn",
+            "More read replicas of the relational database in each region where players are found"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Memorystore for Redis** is a managed in-memory store with sub-millisecond reads, and Redis sorted sets suit leaderboards, so it takes this read load off the database. Read replicas still read from disk-based tables with higher latency. BigQuery is for analytics, not low-latency serving. Cloud Storage objects are slow to update and read for this pattern.",
+          "references": [
+            {
+              "title": "Memorystore for Redis overview",
+              "url": "https://cloud.google.com/memorystore/docs/redis/memorystore-for-redis-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A service has a 99.9% availability SLO over 30 days. In the first week it has already used most of its error budget. What does this mean for the team's decisions?",
+          "options": [
+            "Prioritise reliability work and slow risky releases until the budget recovers",
+            "Ignore the error budget because the 30-day window isn't over yet",
+            "Raise the SLO to 99.99% so that the remaining error budget looks larger",
+            "Turn off the SLO burn-rate alerts for the rest of the month"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "An **error budget** that's nearly used up signals that reliability is at risk, so teams typically **prioritise reliability** and reduce risky changes until the budget recovers. Raising the SLO shrinks the budget. Ignoring it risks breaking the SLO. Turning off alerts hides the problem.",
+          "references": [
+            {
+              "title": "Concepts in service monitoring",
+              "url": "https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A car maker has suffered data breaches in the past. It wants a central view of misconfigurations, vulnerabilities and active threats across all of its Google Cloud projects. What should you recommend?",
+          "options": [
+            "Security Command Center activated at the organisation level",
+            "Cloud Monitoring dashboards for CPU and memory use",
+            "A weekly manual review of IAM policies in each project",
+            "VPC Flow Logs exported to a bucket for each project"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Security Command Center** at the organisation level gives a central view of misconfigurations, vulnerabilities and threats across projects. CPU dashboards don't show security issues. Flow Logs per project are raw data without analysis. Manual weekly reviews are slow and miss threats.",
+          "references": [
+            {
+              "title": "Security Command Center overview",
+              "url": "https://cloud.google.com/security-command-center/docs/security-command-center-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A security team wants to stop anyone in the organisation from creating service account keys, and from giving VMs external IP addresses, while allowing exceptions for one approved project. What should it use?",
+          "options": [
+            "Security Command Center findings reviewed by the team every week",
+            "A custom IAM role that removes these permissions from every user",
+            "Organisation policy constraints set on the organisation, with an exception on the project",
+            "VPC firewall rules that deny traffic to external IP addresses"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Organisation policies** with constraints such as disabling service account key creation and restricting external IPs on VMs apply to the whole hierarchy, and a policy on one project can allow an exception. A custom role would have to be applied everywhere and still allows those with other roles. Findings detect problems after they happen. Firewall rules don't stop external IPs being assigned.",
+          "references": [
+            {
+              "title": "Organization Policy Service overview",
+              "url": "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "An engineer needs to create Compute Engine VMs, change IAM bindings and deploy Cloud Run services from scripts that run in Cloud Shell. Which tool is designed for this?",
+          "options": [
+            "The Cloud Console mobile app",
+            "kubectl",
+            "The bq command-line tool",
+            "The gcloud CLI"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **gcloud CLI** manages most Google Cloud resources, including Compute Engine, IAM and Cloud Run, and is preinstalled in Cloud Shell. bq is for BigQuery. kubectl manages Kubernetes objects. The mobile app isn't for scripting.",
+          "references": [
+            {
+              "title": "gcloud CLI overview",
+              "url": "https://cloud.google.com/sdk/gcloud"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company's internal reporting tool can tolerate up to 24 hours of downtime and up to 24 hours of data loss in a regional disaster. The company wants the lowest-cost DR design that meets these targets. What should you recommend?",
+          "options": [
+            "A warm standby with a running replica database in a second region",
+            "Active-active deployment in two regions with a global load balancer",
+            "A hot standby with synchronous replication to a second region",
+            "Regular backups to a multi-region bucket, restored in another region when needed"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With an RTO and RPO of 24 hours, **backup and restore** is enough, and storing backups in a **multi-region** bucket keeps them available if one region fails; it's the cheapest option. Active-active, warm and hot standby all pay for running capacity that these targets don't need.",
+          "references": [
+            {
+              "title": "Disaster recovery planning guide",
+              "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A Cloud Run service needs a database password and a third-party API key. Today they are stored in the container image's configuration file. What should you recommend?",
+          "options": [
+            "Store them in a public Cloud Storage bucket with an unguessable name",
+            "Put them in plain-text environment variables in the deployment script",
+            "Store them in Secret Manager and expose them to the service as secrets",
+            "Keep them in the image but encrypt the configuration file with base64"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Secret Manager** stores secrets with IAM access control, versioning and audit logs, and Cloud Run can mount them or expose them as environment variables at runtime. Base64 is encoding, not encryption. Plain-text variables in scripts leak through source control. A public bucket is not secure, whatever its name.",
+          "references": [
+            {
+              "title": "Secret Manager overview",
+              "url": "https://cloud.google.com/secret-manager/docs/overview"
+            },
+            {
+              "title": "Configure secrets for Cloud Run",
+              "url": "https://cloud.google.com/run/docs/configuring/services/secrets"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "Refer to the Altostrat Media case study. Altostrat wants to modernise CI/CD for containerised deployments with a centralised management platform, deploying to GKE both in Google Cloud and on-premises. What should you recommend?",
+          "options": [
+            "Manual kubectl deployments approved by email for every cluster",
+            "Register cloud and on-premises clusters in a GKE fleet and apply configuration from Git with Config Sync",
+            "Moving all workloads to Cloud Run functions to avoid any CI/CD",
+            "Separate hand-written deployment scripts maintained by each environment's team"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Registering the cloud and on-premises clusters in a **fleet** gives one place to manage them, and **Config Sync** applies the same configuration from Git to every cluster (GitOps), with drift corrected automatically. Separate scripts and manual deployments are the problems to fix. Cloud Run functions still need CI/CD and don't suit Altostrat's GKE platform.",
+          "references": [
+            {
+              "title": "Config Sync overview",
+              "url": "https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/overview"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "Refer to the EHR Healthcare case study. EHR manages users in Microsoft Active Directory and wants employees to sign in to Google Cloud with their existing credentials, with Active Directory remaining the source of truth. What should you recommend?",
+          "options": [
+            "Move all users from Active Directory into Cloud Identity and retire Active Directory",
+            "Sync users and groups to Cloud Identity with Google Cloud Directory Sync and set up SSO",
+            "Create Google accounts by hand for each employee and ask them to choose new passwords",
+            "Give every employee a service account key to use when signing in"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Google Cloud Directory Sync** keeps Cloud Identity users and groups in step with Active Directory, and **single sign-on** with the existing identity provider lets employees use their current credentials, with Active Directory as the source of truth. Manual accounts and new passwords add work and risk. Retiring Active Directory isn't required. Service account keys are for workloads, not people.",
+          "references": [
+            {
+              "title": "Google Cloud Directory Sync",
+              "url": "https://cloud.google.com/architecture/identity/federating-gcp-with-active-directory-introduction"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "Refer to the EHR Healthcare case study. EHR needs a consistent way to manage container-based applications across several environments, including clusters that remain outside Google Cloud for now. Which TWO capabilities help? (Choose two.)",
+          "options": [
+            "Running each environment's clusters with different tools by design",
+            "Managing configuration and policy centrally across the fleet",
+            "Using a separate monitoring tool for each cluster",
+            "Registering the clusters to a GKE fleet",
+            "Replacing all containers with VMs before migrating"
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "A **fleet** groups clusters, including those outside Google Cloud, so they can be managed together, and central **configuration and policy management** keeps them consistent, which addresses the misconfiguration outages in the executive statement. Different tools per environment is the problem EHR wants to fix. Replacing containers with VMs goes backwards. Separate monitoring per cluster prevents consistent visibility.",
+          "references": [
+            {
+              "title": "Fleet management overview",
+              "url": "https://cloud.google.com/kubernetes-engine/fleet-management/docs"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "During migration planning, an architect sees that an order application and its database are scheduled in different waves three months apart. Why is this a problem?",
+          "options": [
+            "Database Migration Service can only move databases in the first wave",
+            "Migration Center can't produce TCO reports for split applications",
+            "The application would call its database across hybrid links, adding latency and risk",
+            "Compute Engine doesn't allow an application and database in one project"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Systems that talk to each other should move in the **same wave**; otherwise the application calls its database across hybrid connectivity for months, which adds latency, cost and failure points. Database Migration Service has no first-wave rule. TCO reports aren't affected by wave order. Compute Engine has no such project limit.",
+          "references": [
+            {
+              "title": "Migration to Google Cloud: planning",
+              "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company's VMs have no external IP addresses. They need to download operating system updates from the internet and call Google Cloud APIs such as Cloud Storage. Which TWO features should you configure? (Choose two.)",
+          "options": [
+            "External IP addresses on every VM for outbound traffic",
+            "An internal Application Load Balancer for outbound traffic",
+            "VPC Network Peering with a Google-owned network",
+            "Private Google Access on the subnets",
+            "Cloud NAT for the subnets that need outbound internet access"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "**Cloud NAT** gives private VMs outbound internet access without external IPs, and **Private Google Access** lets them reach Google APIs. External IPs contradict the design. Peering with a Google network isn't how VMs reach Google APIs. Internal load balancers handle inbound traffic to backends, not outbound access. Configuring Private Google Access explicitly makes API access independent of the NAT configuration; Cloud NAT doesn't translate traffic to Google APIs.",
+          "references": [
+            {
+              "title": "Cloud NAT overview",
+              "url": "https://cloud.google.com/nat/docs/overview"
+            },
+            {
+              "title": "Private Google Access",
+              "url": "https://cloud.google.com/vpc/docs/private-google-access"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "Refer to the KnightMotives Automotive case study. KnightMotives wants to monetise its corporate data to fund new technology, but its data is siloed and past breaches make security paramount. What should you recommend first?",
+          "options": [
+            "Selling direct read access to the mainframe and ERP databases to partners",
+            "A governed data platform with BigQuery and Dataplex, sharing curated datasets through Analytics Hub",
+            "Emailing CSV exports of raw driver data to interested partner companies",
+            "Copying every on-premises database into separate buckets with public links"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **governed data platform** brings siloed data together in BigQuery, with **Dataplex** for cataloguing, quality and lineage, and **Analytics Hub** (BigQuery sharing) to share curated, de-identified datasets under control. Emailing raw data and public links are insecure. Direct access to legacy systems exposes them and gives no governance.",
+          "references": [
+            {
+              "title": "Analytics Hub introduction",
+              "url": "https://cloud.google.com/bigquery/docs/analytics-hub-introduction"
+            },
+            {
+              "title": "Dataplex overview",
+              "url": "https://cloud.google.com/dataplex/docs/introduction"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A team updates a Deployment on GKE. During each rollout, capacity drops and users see errors, because old pods stop before the new pods are ready to serve. What should it change?",
+          "options": [
+            "Delete the Deployment and create it again with the new image during each release window",
+            "Set maxUnavailable to 100% so that each rollout replaces every pod at once and ends sooner",
+            "Remove the readiness probes so that the new pods start receiving traffic as soon as they start",
+            "Set maxUnavailable to 0 and maxSurge to at least 1, and add readiness probes to the pods"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "With **maxUnavailable: 0** and **maxSurge** of at least 1, the rollout adds new pods before removing old ones, and **readiness probes** make sure a new pod gets traffic only when it can serve, so capacity never drops. Replacing every pod at once or recreating the Deployment causes an outage. Removing readiness probes sends traffic to pods that aren't ready.",
+          "references": [
+            {
+              "title": "Performing rolling updates",
+              "url": "https://cloud.google.com/kubernetes-engine/docs/how-to/updating-apps"
+            },
+            {
+              "title": "Kubernetes Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A company's regulator requires that encryption keys for certain data are held in the company's own external key manager, outside Google Cloud, while the data is stored in Google Cloud services. What should you use?",
+          "options": [
+            "Cloud External Key Manager (Cloud EKM)",
+            "Cloud HSM keys in the same region as the data",
+            "Google default encryption at rest",
+            "Cloud KMS software keys in a multi-region key ring"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cloud EKM** lets Google Cloud services use keys held in a supported external key manager, so the keys stay outside Google Cloud. Cloud KMS software keys and Cloud HSM keys are held in Google Cloud. Default encryption uses Google-managed keys.",
+          "references": [
+            {
+              "title": "Cloud External Key Manager",
+              "url": "https://cloud.google.com/kms/docs/ekm"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the EHR Healthcare case study. Which TWO of the following are technical requirements rather than business requirements? (Choose two.)",
+          "options": [
+            "Provide a secure, high-performance connection between on-premises systems and Google Cloud",
+            "Increase the ability to provide insights into healthcare trends",
+            "On-board new insurance providers as quickly as possible",
+            "Reduce infrastructure administration costs",
+            "Provide consistent logging, log retention, monitoring and alerting capabilities"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "**Technical requirements** describe how the solution must work, such as a secure, high-performance connection and consistent logging and alerting. **Business requirements** describe outcomes the business wants: lower administration costs, faster on-boarding and better insights. Telling them apart helps you find which requirement decides a question.",
+          "references": [
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            },
+            {
+              "title": "Google Cloud Well-Architected Framework",
+              "url": "https://cloud.google.com/architecture/framework"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A company plans to move most workloads to Google Cloud over two years, but only two engineers have cloud experience. What should the architect recommend as part of the plan?",
+          "options": [
+            "Delaying all training until the migration is complete and stable",
+            "A skills assessment, a training and certification plan, and a cloud centre of excellence",
+            "Asking the two experienced engineers to do every migration task themselves",
+            "Hiring an external team to run everything so internal staff don't need training"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Team readiness is part of the business process: assess **skills gaps**, plan **training and certification**, and form a **centre of excellence** to share standards. Outsourcing everything leaves the company unable to run its own systems. Delaying training slows the migration. Two people can't carry a two-year programme.",
+          "references": [
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A team wants to catch performance regressions before they reach users, after a release once doubled a service's response time. What should it add?",
+          "options": [
+            "Automated performance tests in the pipeline with latency thresholds that block releases",
+            "A survey of users after each release asking whether the service feels fast",
+            "More logging of every request in production at debug level for later analysis",
+            "Larger VMs in production so that slow code has more CPU and memory"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Automated **performance tests** with **thresholds** in the pipeline catch regressions before release. User surveys find problems too late. Debug logging adds cost and noise without preventing regressions. Larger VMs hide problems and raise costs.",
+          "references": [
+            {
+              "title": "Well-Architected Framework: operational excellence",
+              "url": "https://cloud.google.com/architecture/framework/operational-excellence"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A production outage is stopping customers from placing orders, and the company believes a Google Cloud service is involved. How should the team open a support case?",
+          "options": [
+            "Open a low-priority case so that it doesn't disturb the support engineers",
+            "Wait until the next business day to see if the issue clears by itself",
+            "Post the issue on a public community forum and wait for other users to reply",
+            "Open a case at the highest priority its support plan allows, with impact and evidence"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "For business-critical impact, open a case at the **highest priority** the plan allows, and include the business impact, affected resources, times and evidence so Customer Care can act quickly. Public forums aren't a support channel for outages. Low priority delays response. Waiting prolongs the outage.",
+          "references": [
+            {
+              "title": "Google Cloud Customer Care",
+              "url": "https://cloud.google.com/support"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A model performs well in training but poorly in production. The team finds that features are computed one way in the training pipeline and another way in the online application. What should it use to fix this?",
+          "options": [
+            "A different region for the prediction endpoint",
+            "More training epochs with the existing features",
+            "Feature Store so that training and serving use the same feature definitions",
+            "A bigger machine type for the online prediction endpoint"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "This is **training-serving skew**. **Feature Store** manages features centrally so training and online serving use the same definitions and values. A bigger endpoint, more epochs or a different region don't fix inconsistent features.",
+          "references": [
+            {
+              "title": "Vertex AI Feature Store",
+              "url": "https://cloud.google.com/vertex-ai/docs/featurestore/latest/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "Refer to the Cymbal Retail case study. Data arrives through legacy SFTP file transfers and ETL batch processing, and errors are found late and fixed by hand. Which TWO changes best address this? (Choose two.)",
+          "options": [
+            "Validate and transform records with Dataflow, sending bad records to a dead-letter path",
+            "Ask suppliers to email files directly to the catalogue team",
+            "Run the ETL batch more often on the same schedule-based design",
+            "Land supplier files in Cloud Storage and trigger processing when each file arrives",
+            "Add a second SFTP server in the on-premises data centre"
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Landing files in **Cloud Storage** with **event-driven** processing removes the wait for a scheduled batch, and **Dataflow** validation with a **dead-letter** path catches errors as data arrives. Running the batch more often still delays errors until the next run. Email is manual and unreliable. A second SFTP server keeps the legacy pattern.",
+          "references": [
+            {
+              "title": "Dataflow overview",
+              "url": "https://cloud.google.com/dataflow/docs/overview"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company has 300 VMware VMs and a data centre lease that ends in five months. The operations team has strong VMware skills, and the applications can't be changed before the deadline. What should you recommend?",
+          "options": [
+            "Use Migrate to Containers for every VM to move them onto GKE",
+            "Move the VMs to Google Cloud VMware Engine, then modernise after the deadline",
+            "Extend the lease and postpone the migration until the apps are rewritten",
+            "Rewrite the applications as microservices on Cloud Run before the lease ends"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Google Cloud VMware Engine** runs VMware workloads unchanged, keeps the team's tools and skills, and is a fast way to exit a data centre; modernisation can follow. Rewriting or containerising everything in five months is high risk. Extending the lease ignores the business decision to leave.",
+          "references": [
+            {
+              "title": "VMware Engine overview",
+              "url": "https://cloud.google.com/vmware-engine/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A company wants alerts when a project's monthly spending is forecast to exceed its plan, so that teams can act before the bill arrives. What should you configure?",
+          "options": [
+            "A Cloud Billing budget with alert thresholds based on forecasted spend",
+            "Committed use discounts for every service the project uses",
+            "A quota limit that stops all services when spending reaches the plan",
+            "A weekly export of invoices to a spreadsheet for manual review"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Cloud Billing budgets** can send alerts at thresholds of actual or **forecasted** spend, so teams hear about overspending early. Quotas limit resource usage, not spending, and budgets don't stop services by themselves. Weekly manual reviews are slow. Commitments lower prices but don't warn about overspending.",
+          "references": [
+            {
+              "title": "Create, edit or delete budgets and budget alerts",
+              "url": "https://cloud.google.com/billing/docs/how-to/budgets"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A platform team wants Google Cloud to run its Terraform configurations as a managed service, store the state and keep a history of deployments, instead of running Terraform from engineers' laptops. What should it use?",
+          "options": [
+            "Cloud Scheduler",
+            "Config Connector only",
+            "Infrastructure Manager",
+            "Cloud Deploy"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Infrastructure Manager** deploys and manages Google Cloud resources from Terraform configurations as a managed service, storing state and revisions. Cloud Deploy delivers applications to runtimes such as GKE and Cloud Run. Cloud Scheduler runs jobs on a schedule. Config Connector manages resources through Kubernetes objects, not Terraform.",
+          "references": [
+            {
+              "title": "Infrastructure Manager overview",
+              "url": "https://cloud.google.com/infrastructure-manager/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A data analyst needs to run queries on one BigQuery dataset in a project, and nothing else. What is the best way to grant access?",
+          "options": [
+            "Share the credentials of a service account that has BigQuery Admin",
+            "Grant the Owner role on the project for one week, then remove it with a scheduled script",
+            "Grant the basic Editor role on the whole project to the analyst's group for simplicity",
+            "Grant BigQuery Data Viewer on the dataset and BigQuery Job User on the project to the analyst's group"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Least privilege means **predefined roles** at the narrowest scope: **Data Viewer** on the one dataset to read it, and **Job User** on the project to run query jobs, granted to a **group**. Basic Editor and Owner grant far too much. Sharing a service account's credentials removes accountability and grants admin rights.",
+          "references": [
+            {
+              "title": "BigQuery IAM roles",
+              "url": "https://cloud.google.com/bigquery/docs/access-control"
+            },
+            {
+              "title": "Use IAM securely",
+              "url": "https://cloud.google.com/iam/docs/using-iam-securely"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company must move 500 TB of archived files from its data centre to Cloud Storage. Its internet link is 1 Gbps and is already busy, and the move must finish within a few weeks. What should you recommend?",
+          "options": [
+            "Emailing compressed archives to a Google Cloud support address",
+            "gcloud storage cp run from one server over the existing internet link",
+            "Storage Transfer Service over the existing internet link",
+            "Transfer Appliance shipped to the data centre and returned to Google"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "At 1 Gbps, 500 TB would take well over a month even with the link fully free, so an offline **Transfer Appliance** is the practical choice. Copying over the busy link is too slow. Storage Transfer Service still depends on the same link. Email isn't a data transfer method.",
+          "references": [
+            {
+              "title": "Transfer Appliance overview",
+              "url": "https://cloud.google.com/transfer-appliance/docs/4.0/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A company has just finished rehosting its applications on Compute Engine. Leaders now ask how to reduce operations work and improve release speed over the next year. What should the architect recommend?",
+          "options": [
+            "Plan to move suitable services to managed platforms such as Cloud Run, GKE and managed databases",
+            "Move the applications back on-premises to regain control of releases",
+            "Keep the VMs unchanged permanently because the migration is complete",
+            "Add more VMs to each application so that releases are less risky"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "After a lift and shift, the next step is to **modernise**: move suitable services to managed platforms and databases, which cuts operational work and enables faster, automated releases. Leaving everything unchanged misses the benefits. Moving back on-premises reverses the strategy. More VMs add cost without improving releases.",
+          "references": [
+            {
+              "title": "Migrate to Google Cloud: optimize your environment",
+              "url": "https://cloud.google.com/architecture/migration-to-google-cloud-optimizing-your-environment"
+            },
+            {
+              "title": "Google Cloud Well-Architected Framework",
+              "url": "https://cloud.google.com/architecture/framework"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the Cymbal Retail case study. Cymbal wants generative AI to create product attributes and descriptions from supplier data, and associates must approve, reject or edit each suggestion before the catalogue is updated. Which design meets these requirements?",
+          "options": [
+            "Gemini on Agent Platform writes directly to the product catalogue database without review",
+            "Associates write every description by hand and Gemini only checks the spelling",
+            "A rules engine copies supplier text into the catalogue and associates fix errors later",
+            "Gemini on Agent Platform generates drafts that go to a review app before the catalogue is updated"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The case study requires **human-in-the-loop review**: **Gemini** generates attributes and descriptions, and associates approve, reject or edit them in a review application before the catalogue changes. Writing directly skips the required review. Copying supplier text doesn't enrich the catalogue. Writing everything by hand misses the goal of automation.",
+          "references": [
+            {
+              "title": "Generative AI on Vertex AI overview",
+              "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/overview"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "Several teams disagree about who decides which database each new service should use, and decisions keep stalling. What should the architect propose?",
+          "options": [
+            "Letting every engineer vote on every database decision for each service",
+            "Waiting for the cloud provider to publish a recommendation for each service",
+            "A RACI matrix that names one accountable person for each type of decision",
+            "Allowing each team to choose any database without informing anyone"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A **RACI** matrix clarifies who is responsible, who is **accountable** (one person), who is consulted and who is informed, which unblocks decisions. Voting on everything is slow. No coordination leads to sprawl. Waiting for a provider recommendation for each service isn't realistic.",
+          "references": [
+            {
+              "title": "Well-Architected Framework: operational excellence",
+              "url": "https://cloud.google.com/architecture/framework/operational-excellence"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "After launch, a SaaS company wants to know whether its architecture changes actually improve customers' experience. What should it measure?",
+          "options": [
+            "How many lines of code each engineering team writes per week",
+            "The number of meetings held with the cloud provider each quarter",
+            "The number of VMs and clusters running at the end of each month",
+            "Service level indicators such as latency and availability against agreed SLOs"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**SLIs** such as latency, availability and error rate, compared with **SLOs**, measure what customers experience. VM counts, lines of code and meeting counts don't measure customer outcomes.",
+          "references": [
+            {
+              "title": "SLO monitoring concepts",
+              "url": "https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Managing implementation",
+          "prompt": "A batch job calls a Google Cloud API thousands of times a minute and starts receiving quota-exceeded errors during busy hours. Which TWO actions should the team take? (Choose two.)",
+          "options": [
+            "Retry failed calls immediately and as fast as possible",
+            "Batch requests where the API supports it and spread them over time",
+            "Check the API's quotas in the console and request an increase if justified",
+            "Switch to a different region's console to reset quotas",
+            "Create a new project for every run to get fresh quotas"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "Review the **quotas** and request an **increase** if the use is legitimate, and **batch** requests where possible while smoothing request rates over time. A new project per run is an abuse of quotas and hard to manage. Immediate fast retries make the errors worse. The console's region doesn't reset quotas.",
+          "references": [
+            {
+              "title": "View and manage quotas",
+              "url": "https://cloud.google.com/docs/quotas/view-manage"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company has 25 VPC networks across several projects that all need to talk to each other and to two on-premises sites. Managing a full mesh of peering connections has become hard. What should you recommend?",
+          "options": [
+            "Network Connectivity Center with VPC spokes and hybrid spokes",
+            "Public IP addresses on all VMs and firewall rules between them",
+            "More VPC Network Peering connections between every pair of networks",
+            "Cloud NAT gateways in every VPC to route traffic between them"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Network Connectivity Center** connects many VPC networks as **VPC spokes** and on-premises sites as **hybrid spokes** through a central hub, replacing a mesh. More peering connections make the mesh worse and have limits. Cloud NAT is for outbound internet access. Public IPs expose VMs and don't provide private routing.",
+          "references": [
+            {
+              "title": "Network Connectivity Center overview",
+              "url": "https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Designing for security and compliance",
+          "prompt": "An online retailer processes card payments on Google Cloud and must meet PCI DSS. Which TWO design choices reduce its compliance scope and risk? (Choose two.)",
+          "options": [
+            "Run payment and marketing workloads together in one project",
+            "Grant all developers access to the payment database for speed",
+            "Tokenise or mask card numbers so that most systems never store them",
+            "Isolate the payment processing environment in its own projects and network",
+            "Store full card numbers in application logs for troubleshooting"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "**Isolating** the cardholder data environment limits which systems are in scope, and **tokenising or masking** card numbers (for example with Sensitive Data Protection) means most systems never handle them. Logging card numbers spreads sensitive data. Mixing workloads widens the scope. Broad developer access breaks least privilege.",
+          "references": [
+            {
+              "title": "PCI DSS on Google Cloud",
+              "url": "https://cloud.google.com/architecture/pci-dss-compliance-in-gcp"
+            },
+            {
+              "title": "Sensitive Data Protection overview",
+              "url": "https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "Users report that some requests to a microservices application are slow, but each service's average latency looks normal. What should the team use to find where time is spent in slow requests?",
+          "options": [
+            "Uptime checks from more regions every minute",
+            "Cloud Asset Inventory searches for changed resources",
+            "Cloud Trace to follow single requests across services",
+            "Billing reports filtered by service and region"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Cloud Trace** records distributed traces, showing how long each service takes within a single slow request, which averages hide. Billing reports and Asset Inventory don't show latency. Uptime checks show whether endpoints respond, not where time goes inside a request.",
+          "references": [
+            {
+              "title": "Cloud Trace overview",
+              "url": "https://cloud.google.com/trace/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A team needs to resize each image uploaded to a Cloud Storage bucket. Each task takes under a second, uploads arrive irregularly, and the team wants the least code and operations. What should you recommend?",
+          "options": [
+            "A GKE cluster with a Deployment that polls the bucket every minute",
+            "A Cloud Run function triggered by the bucket's object finalize event",
+            "A Compute Engine VM running a cron job that lists the bucket",
+            "A Managed Service for Apache Spark cluster that processes images in nightly batches"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **Cloud Run function** triggered by the **finalize** event runs only when a file arrives and scales automatically, with minimal code and no servers. A polling GKE Deployment or a cron VM runs all the time and adds operations. A nightly Managed Service for Apache Spark batch is heavy and delays processing.",
+          "references": [
+            {
+              "title": "Cloud Run functions overview",
+              "url": "https://cloud.google.com/functions/docs/concepts/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "A legal team wants to ask questions about a fixed set of 50 contracts and get answers with citations, using only those documents. The team doesn't want to build an application. What should you recommend?",
+          "options": [
+            "A custom model trained on the contracts with AutoML",
+            "A BigQuery table of contract text with SQL search",
+            "The Vision API's text detection run on each contract",
+            "Gemini Notebook with the contracts uploaded as sources"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Gemini Notebook** (called NotebookLM in the exam guide) answers questions grounded in the sources you upload, with citations, and needs no development. Training a custom model is slow and unnecessary. Text detection extracts text but doesn't answer questions. SQL search over text doesn't give natural-language answers.",
+          "references": [
+            {
+              "title": "Gemini Enterprise overview",
+              "url": "https://cloud.google.com/gemini/enterprise/docs/overview"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing implementation",
+          "prompt": "A small team exposes three Cloud Run functions as a simple public API. It needs API key checks and an OpenAPI definition, but not a developer portal, monetisation or advanced analytics. Which option has the least overhead?",
+          "options": [
+            "Cloud NAT in front of the functions",
+            "A self-managed proxy on Compute Engine",
+            "API Gateway with an OpenAPI specification",
+            "Apigee with a full developer portal"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**API Gateway** is a fully managed gateway for serverless backends, configured with an **OpenAPI** spec, and supports API keys and JWT checks with little overhead. Apigee is more than this team needs. A self-managed proxy adds operations. Cloud NAT handles outbound traffic.",
+          "references": [
+            {
+              "title": "API Gateway overview",
+              "url": "https://cloud.google.com/api-gateway/docs/about-api-gateway"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing and planning a cloud solution architecture",
+          "prompt": "Refer to the EHR Healthcare case study. EHR wants to on-board new insurance providers as quickly as possible, and each provider sends data in different formats. Which design best supports this requirement?",
+          "options": [
+            "A shared FTP server in one colocation facility that every provider uses",
+            "An ingestion layer of APIs and Cloud Storage landing zones feeding Dataflow pipelines",
+            "Manual imports of provider files into Cloud SQL by the operations team",
+            "A new Compute Engine VM with custom scripts set up for each new provider"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A reusable **ingestion layer**, with APIs and Cloud Storage landing zones feeding **Dataflow** pipelines that transform each format, lets new providers be added by configuration, which speeds on-boarding and matches the requirement to create interfaces to ingest and process data from new providers. A VM per provider multiplies operations. A shared FTP server in a facility that is being replaced goes backwards. Manual imports are slow and error-prone.",
+          "references": [
+            {
+              "title": "Dataflow overview",
+              "url": "https://cloud.google.com/dataflow/docs/overview"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company stores contracts in Cloud Storage that legally must not be changed or deleted for seven years, even by administrators. What should you configure?",
+          "options": [
+            "Object Versioning with a lifecycle rule that keeps versions",
+            "A bucket retention policy of seven years that is then locked",
+            "IAM conditions that deny delete permissions to most users",
+            "Soft delete with the maximum retention duration"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **retention policy** prevents objects being deleted or replaced until they reach the retention age, and **locking** it makes the policy permanent so no one can shorten or remove it. Versioning keeps old versions but objects can still be deleted. IAM can be changed by administrators. Soft delete keeps deleted objects for a limited time only.",
+          "references": [
+            {
+              "title": "Bucket Lock",
+              "url": "https://cloud.google.com/storage/docs/bucket-lock"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Analyzing and optimizing technical and business processes",
+          "prompt": "A team wants to catch defects before production for a service built and deployed by Cloud Build. Which approach fits best?",
+          "options": [
+            "Run unit and integration tests in the pipeline and block the release when they fail",
+            "Run the full test suite by hand once a quarter on a developer's laptop",
+            "Skip tests in the pipeline and rely on production monitoring to find defects",
+            "Run the test suite only after the release has reached all users"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Automated **unit and integration tests** in the CI pipeline that **block** failing releases catch defects early and consistently. Quarterly manual tests are too rare. Monitoring finds problems after users are affected. Testing after full release is too late.",
+          "references": [
+            {
+              "title": "Cloud Build overview",
+              "url": "https://cloud.google.com/build/docs/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Ensuring solution and operations excellence",
+          "prompt": "A company wants to apply the operational excellence pillar of the Well-Architected Framework to a new service. Which TWO practices align with it? (Choose two.)",
+          "options": [
+            "Define operational readiness with SLOs, runbooks and on-call before launch",
+            "Make all changes by hand so engineers stay familiar with the system",
+            "Launch first and decide later who will support the service",
+            "Avoid documenting incidents so that teams aren't discouraged",
+            "Automate routine tasks and learn from incidents through post-mortems"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "The operational excellence pillar covers **operational readiness** (SLOs, runbooks, on-call), **automation** of routine work, incident management and **continuous improvement** through post-mortems. Launching without support, manual changes and avoiding incident records go against it.",
+          "references": [
+            {
+              "title": "Well-Architected Framework: operational excellence",
+              "url": "https://cloud.google.com/architecture/framework/operational-excellence"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "Refer to the Altostrat Media case study. Altostrat must be able to explain why its AI system removed a video as harmful. What should the design include?",
+          "options": [
+            "Logging of each decision with the model version, inputs, scores and any reviewer action",
+            "Only the final removal result, stored with a timestamp in the video's metadata record",
+            "A larger model with stricter safety settings so that its decisions are always correct",
+            "Deleting removed videos immediately to reduce storage cost"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "To make AI decisions **auditable and explainable**, record each decision with the model and version, its inputs and scores, and any human reviewer's action, kept somewhere tamper-resistant. The final result alone can't explain anything. No model is always correct. Deleting the video removes the evidence needed to explain the decision.",
+          "references": [
+            {
+              "title": "Cloud Audit Logs overview",
+              "url": "https://cloud.google.com/logging/docs/audit"
+            },
+            {
+              "title": "Professional Cloud Architect certification",
+              "url": "https://cloud.google.com/learn/certification/cloud-architect"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Managing and provisioning a cloud solution infrastructure",
+          "prompt": "A company wants to use an open model from Model Garden, such as Gemma, with full control over the machine type, scaling and region, inside its own project. What should it do?",
+          "options": [
+            "Train a new model from scratch with the same architecture",
+            "Deploy the model from Model Garden to an endpoint in its project",
+            "Use the Natural Language API, which includes every open model",
+            "Call the model only through a third-party consumer chat website"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Many open models in **Model Garden** can be **deployed to an endpoint** in your own project, where you choose the machine type, scaling and region. A consumer website gives no control and may break data rules. Training from scratch is unnecessary. The Natural Language API is a prebuilt service, not a host for open models.",
+          "references": [
+            {
+              "title": "Overview of Model Garden",
+              "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Designing for security and compliance",
+          "prompt": "A company needs to run workloads that must meet specific regulatory programs, such as data residency and personnel access controls, and wants Google Cloud to enforce the required controls on a folder. What should it use?",
+          "options": [
+            "Active Assist",
+            "Cloud Billing budgets",
+            "Assured Workloads",
+            "Cloud Asset Inventory"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Assured Workloads** creates folders with controls for chosen compliance regimes, such as data residency and access restrictions, and enforces them through organisation policies. Cloud Asset Inventory lists resources. Billing budgets track spending. Active Assist gives recommendations but doesn't enforce compliance controls.",
+          "references": [
+            {
+              "title": "Assured Workloads overview",
+              "url": "https://cloud.google.com/assured-workloads/docs/overview"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
