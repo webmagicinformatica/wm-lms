@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 24 Dec 2026 (Learning path pages in search, SEO-22, SEO-09, PR #PRNUM)
+## 24 Dec 2026 (Learning path pages in search, SEO-22, SEO-09, PR #458)
 
 - **Learning path pages tell Google what they are.** Search titles now read like "Microsoft Azure Courses and
   Learning Path" or "Cloud Security Engineer Career Path and Courses" instead of just "Microsoft Azure". A short
