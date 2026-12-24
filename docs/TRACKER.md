@@ -306,13 +306,13 @@ this repo gets docs, the tracker and the mock-test pack.
 | CB40-01 | done | Learner records (`course_learner_records`, run 51482335113): Coming soon, ₹8,000 list price, 16 sections, 125 old lessons (no videos, none shared), 9 quizzes, 0 labs; 93 active enrolments (90 manual, 3 FREE from ₹0 orders); 0 paid money; 0 progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Counts sent to the parent; replace goes ahead (everyone enrolled keeps access) | Planning | Claude |
 | CB40-02 | done | Exam research: the current guide (cloud.google.com, read 24 Dec): 4 sections 20/30/30/20%, AI tooling added (Gemini Cloud Assist, Gemini CLI, Antigravity, Application Design Center, Agent Runtime, Workbench), Workforce Identity Federation, Cloud NGFW, Hyperdisk, AlloyDB, Kafka, NetApp Volumes, Managed Lustre, Database Center, Cloud Hub; 2 h, 50-60 questions, US$125, EN/JA/ES/PT, valid 3 years; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
 | CB40-03 | done | Plan (BLUEPRINT): sections, lessons (reused `gcp-*`, `k8s-core.*`, CB2/CB11 lessons; new shared `gcp-ace.*`; course-only), labs, quizzes; outline script; `gcp-ace.*` keys registered in `gcp-shared.md` with CB38/CB39 | Planning | Claude |
-| CB40-04 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session | Content | Claude |
-| CB40-05 | todo | Validate (0 errors), `check`, unit tests; two independent reviews split by sections, every finding fixed | Quality | Claude |
+| CB40-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session (26 new lessons, 14 labs, 17 quizzes; wm-content branch `claude/cb40-gcp-ace`) | Content | Claude |
+| CB40-05 | done | Validate (0 errors), `check`, unit tests; two independent reviews split by sections, every finding fixed (lessons in 2 halves, then quizzes+labs, then the mock pack) | Quality | Claude |
 | CB40-06 | todo | Import: replace the old lessons on the safe path (backup, dry run, `replace` for this course), merge (Coming soon); enrolment count unchanged | Content | Claude |
 | CB40-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` by hand under the queue rule until every lesson has its video | Content | Claude |
 | CB40-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB40-09 | todo | Mock pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
-| CB40-10 | todo | Course cover in the house style (`render.js`) and `set_course_images` | Content | Claude |
+| CB40-09 | in_progress | Mock pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB40-10 | in_progress | Course cover in the house style (`render.js`) and `set_course_images` | Content | Claude |
 | CB40-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb40-gcp-ace.md`; CHANGELOG | Quality | Claude |
 | CB40-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
 ## Course build: Google Cloud Foundation (owner, 24 Dec)
