@@ -431,6 +431,27 @@ docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wo
 | OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
 | OC3-08 | todo | Keep the current price and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: AWS Foundation (old course rebuild) (owner, 24 Dec)
+
+`aws-foundation`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
+possible" (rebuild the old courses the new way; replaces the P8-27/P8-30 re-render plan for this course). Its own
+session (process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹75: stays PAID at its
+CURRENT price. Built from the shared AWS library (every lesson reused, each already has its video, `course_title`
+""), with new labs (full written guides; lab videos later) and quizzes in `wm-content`. No "dabeer.ai",
+"subscribe", "YouTube" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC4-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹75); replace in place; `--clear-progress`. Learners (run 51559435273): PUBLISHED, 39 YouTube lessons, 2 quizzes, 18 labs; 2 enrolments from 2 paid Razorpay orders (₹150 in all); no progress, bookmarks, notes, ratings, posts, quiz or lab records → replace, both keep access; counts sent to the parent | Decision | You |
+| OC4-01 | in_progress | Plan: outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
+| OC4-02 | todo | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC4-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04; backend path with the parent) | Content | Claude |
+| OC4-05 | todo | Videos: every lesson is reused with its published video, so no renderer jobs; confirm each lesson plays our video after import | Content | Claude |
+| OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
+| OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
+| OC4-08 | todo | Keep the current price (₹75) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
 `terraform-for-beginners`, row 45 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 9,
