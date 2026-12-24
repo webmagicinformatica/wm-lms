@@ -20,11 +20,11 @@ from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreate, OrderCreateResponse, OrderVerifyRequest
 from app.services.cart import fulfill_cart_checkout
+from app.services.payment_settlement import settle_order
 from app.services.enrollment import (
     CLASSROOM_ITEMS_OPTION,
     enroll_user,
     enroll_user_in_classroom,
-    fulfill_order,
     send_purchase_confirmation,
 )
 from app.services.razorpay_client import (
@@ -240,14 +240,15 @@ async def verify_order(
         await db.commit()
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Signature verification failed")
 
-    order.status = OrderStatus.PAID
-    order.paid_at = datetime.now(timezone.utc)
-    razorpay_payment.razorpay_payment_id = payload.razorpay_payment_id
-    razorpay_payment.razorpay_signature = payload.razorpay_signature
-    razorpay_payment.status = RazorpayPaymentStatus.CAPTURED
-    await db.commit()
-
-    await fulfill_order(db, order)
+    # One conditional UPDATE: if the webhook or the reconcile loop marked it
+    # paid meanwhile, nothing is fulfilled twice (payment_settlement).
+    await settle_order(
+        db,
+        order,
+        razorpay_payment,
+        payment_id=payload.razorpay_payment_id,
+        signature=payload.razorpay_signature,
+    )
 
     return OrderCreateResponse(
         status="paid", order_id=order.id, amount=order.amount, currency=order.currency
@@ -294,13 +295,7 @@ async def razorpay_webhook(request: Request, db: AsyncSession = Depends(get_db))
     order = await db.get(Order, razorpay_payment.order_id)
 
     if event == "payment.captured" and order.status != OrderStatus.PAID:
-        order.status = OrderStatus.PAID
-        order.paid_at = datetime.now(timezone.utc)
-        razorpay_payment.status = RazorpayPaymentStatus.CAPTURED
-        razorpay_payment.razorpay_payment_id = entity.get("id")
-        razorpay_payment.raw_payload = payload
-        await db.commit()
-        await fulfill_order(db, order)
+        await settle_order(db, order, razorpay_payment, payment_id=entity.get("id"), payload=payload)
     elif event == "payment.failed" and order.status == OrderStatus.CREATED:
         order.status = OrderStatus.FAILED
         razorpay_payment.status = RazorpayPaymentStatus.FAILED
