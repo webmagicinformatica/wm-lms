@@ -295,6 +295,27 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Terraform: Zero to Pro (owner, 24 Dec)
+
+`terraform-for-beginners`, row 45 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 9,
+its own session (brief `docs/briefs/cb45.md`; plan BLUEPRINT v79). Written in the session, no API key. Not an exam
+course: no mock-test pack. Owns the shared `tf-core.*` lessons (registry wm-content `generator/inputs/tf-shared.md`)
+that the Terraform Associate course (row 46) reuses. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB45-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `tf-core.*` lessons; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51498085420): Coming soon, ₹250, 21 old lessons, 147 enrolments (146 manual, 1 free), one ₹0 order, no progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| CB45-01 | done | Research 24 Dec: Terraform 1.17.3 and the 1.14–1.17 changes, BUSL/OpenTofu, HCP Terraform Free, Terraform Associate (004) objectives; registry `tf-shared.md` with `tf-core.01`–`.43` and `core-iac.01`–`.03` (wm-content #90) | Planning | Claude |
+| CB45-02 | done | Plan (BLUEPRINT v79): 10 sections, 50 lessons (46 new shared, 2 course-only, 2 reused), 16 labs in a Codespace with Terraform and Docker, 10 quizzes; outline script `generator/inputs/outlines/terraform-for-beginners.py` | Planning | Claude |
+| CB45-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (every command run with Terraform 1.17.3) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB45-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB45-05 | todo | Import: replace dry run, merge (Coming soon), replace import with backup; enrolments still 147 | Content | Claude |
+| CB45-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB45-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB45-08 | todo | Cover image (render.js, Terraform mark with the tool icons) and `set_course_images` | Content | Claude |
+| CB45-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb45-terraform.md`, CHANGELOG | Quality | Claude |
+| CB45-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Google Cloud Associate Cloud Engineer Exam Prep (owner, 24 Dec)
 
 `google-cloud-associate-cloud-engineer`, row 35 of `curriculum-resume.md` (existing Coming-soon course, content
