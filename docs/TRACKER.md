@@ -348,11 +348,11 @@ course: no mock-test pack. Content lives in `wm-content`; this repo gets docs an
 | CB44-00 | done | Decisions (owner, 22-24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; vendor-neutral, reuse AWS/Azure/Google Cloud intro lessons, new `cloud-fund.*` only for gaps; existing learners "Replace; tiny progress is fine"; render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
 | CB44-01 | done | Learner records (`course_learner_records`, run 51498095535): Coming soon, ₹0, 0 sections, 0 lessons, 0 enrolments, 0 orders, 0 progress. Nothing to replace or retire; counts sent to the parent | Quality | Claude |
 | CB44-02 | done | Research 24 Dec (NIST SP 800-145, current free offers of the three clouds, current names) and plan (BLUEPRINT v79): 12 sections, 47 lessons (29 new shared `cloud-fund.*`, 18 reused), 8 labs, 12 quizzes; registry wm-content #91; outline `generator/inputs/outlines/cloud-computing-fundamentals.py` | Planning | Claude |
-| CB44-03 | in_progress | Write the 29 lessons (`lesson.md`, `video.json`), 12 quizzes and 8 lab guides, saved through `tools/ingest_answers.py` | Content | Claude |
-| CB44-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1-6, 7-12); fix every finding | Quality | Claude |
-| CB44-05 | todo | Import: dry run, merge (Coming soon); check the course on the site | Content | Claude |
+| CB44-03 | done | Write the 29 lessons (`lesson.md`, `video.json`), 12 quizzes and 8 lab guides, saved through `tools/ingest_answers.py` (wm-content #96) | Content | Claude |
+| CB44-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1-6, 7-12); fix every finding. 18 + 17 findings, none high, all fixed; check 0 problems, validate 0/0 (wm-content #96) | Quality | Claude |
+| CB44-05 | in_progress | Import: dry run, merge (Coming soon); check the course on the site | Content | Claude |
 | CB44-06 | todo | Renderer sync PR (all jobs `course_title: ""`, slug in `jobs/order.txt`), merge, `claim_video_lessons`, `daily` runs by hand under the queue rule until every lesson has its video; stills of reused videos | Content | Claude |
-| CB44-07 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB44-07 | done | Cover image (render.js) and `set_course_images`: the course already had a cover (CI-02, #355); `set_course_images` run 51500826005 skipped it | Content | Claude |
 | CB44-08 | todo | Live checks desktop 1440 and iPhone 13, report `testing/cb44-cloud-fundamentals.md`, CHANGELOG | Quality | Claude |
 | CB44-09 | todo | Price ₹129 and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
