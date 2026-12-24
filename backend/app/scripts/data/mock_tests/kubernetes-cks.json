@@ -1,0 +1,1838 @@
+{
+  "certification_slug": "kubernetes-cks",
+  "exam_code": "CKS",
+  "certification": {
+    "title": "Certified Kubernetes Security Specialist (CKS)",
+    "description": "The CKS proves you can secure Kubernetes clusters and the workloads on them during build, deployment and runtime: cluster setup and hardening, node hardening, workload isolation, supply chain security and runtime detection. It is a hands-on exam taken in a remote desktop, and an active CKA is required first.",
+    "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/",
+    "exam_duration": "2 hours",
+    "exam_questions": "15 to 20 hands-on tasks in live clusters",
+    "exam_fee": "USD 445 (check the current price)",
+    "exam_delivery": "Online, proctored through PSI, in a remote desktop"
+  },
+  "certification_fill_empty": true,
+  "link_courses": [
+    "cks-exam-prep"
+  ],
+  "duration_minutes": 120,
+  "pass_percent": 67,
+  "domains": [
+    {
+      "name": "Cluster Setup",
+      "weight": 15
+    },
+    {
+      "name": "Cluster Hardening",
+      "weight": 15
+    },
+    {
+      "name": "System Hardening",
+      "weight": 10
+    },
+    {
+      "name": "Minimize Microservice Vulnerabilities",
+      "weight": 20
+    },
+    {
+      "name": "Supply Chain Security",
+      "weight": 20
+    },
+    {
+      "name": "Monitoring, Logging and Runtime Security",
+      "weight": 20
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "Namespace `payments` must block all incoming traffic to its pods unless another policy allows it. Outgoing traffic must keep working. Which NetworkPolicy spec does this?",
+          "options": [
+            "`podSelector: {}` with `policyTypes: [Ingress, Egress]` and no rules",
+            "`podSelector: {}` with an `ingress` rule of `- {}`",
+            "`podSelector: {}` with `policyTypes: [Ingress]` and no `ingress` rules",
+            "`podSelector: {matchLabels: {app: all}}` with `policyTypes: [Ingress]`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An empty pod selector selects every pod in the namespace, and listing only `Ingress` with no rules denies all incoming traffic while leaving egress alone.\n\n- Adding `Egress` would also block outgoing traffic.\n- An ingress rule of `{}` allows everything.\n- A label selector only protects pods with that label.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "Pods in namespace `web` may only receive traffic from pods labelled `role=frontend` **in namespaces labelled `env=prod`**. Which `from` entry is correct?",
+          "options": [
+            "Two entries: a `namespaceSelector` for `env=prod`, and separately a `podSelector` for `role=frontend`",
+            "One entry with only `podSelector: {matchLabels: {role: frontend, env: prod}}` and no namespace selector",
+            "One entry with both `namespaceSelector: {matchLabels: {env: prod}}` and `podSelector: {matchLabels: {role: frontend}}`",
+            "One entry with an `ipBlock` set to the pod CIDR range used by the prod namespaces"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Selectors in the same `from` item are ANDed: the pod must match the labels and be in a matching namespace.\n\n- Two separate items are ORed, so any pod in a prod namespace, or any frontend pod anywhere, would get in.\n- `env` is a namespace label, not a pod label.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "kube-bench reports: *Ensure that the --profiling argument is set to false* for the API server on a kubeadm cluster. What is the correct fix?",
+          "options": [
+            "Run `kubectl edit deployment kube-apiserver -n kube-system`",
+            "Add `profiling: false` to `/var/lib/kubelet/config.yaml`",
+            "Run `kubeadm init phase control-plane apiserver --profiling`",
+            "Add `--profiling=false` to `/etc/kubernetes/manifests/kube-apiserver.yaml`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "On kubeadm clusters the API server is a static pod; edit its manifest and the kubelet recreates it.\n\n- There is no API server Deployment.\n- The kubelet config controls the kubelet, not the API server.",
+          "references": [
+            {
+              "title": "kube-apiserver reference",
+              "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/"
+            },
+            {
+              "title": "Create static pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "You must stop unauthenticated requests to the kubelet API on `worker1` and make the kubelet ask the API server whether each request is allowed. Which settings in `/var/lib/kubelet/config.yaml` do this?",
+          "options": [
+            "`authentication.anonymous.enabled: false` and `authorization.mode: Webhook`",
+            "`authentication.anonymous.enabled: true` and `authorization.mode: AlwaysAllow`",
+            "`readOnlyPort: 10255` and `authorization.mode: Webhook`",
+            "`authentication.webhook.enabled: false` and `authorization.mode: RBAC`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Turning anonymous auth off rejects requests with no credentials, and `Webhook` mode sends a SubjectAccessReview to the API server. Restart the kubelet afterwards.\n\n- `RBAC` is not a kubelet authorization mode.\n- Port 10255 is the unauthenticated read-only port, which should be 0.",
+          "references": [
+            {
+              "title": "Kubelet authentication and authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/"
+            },
+            {
+              "title": "Kubelet configuration (v1beta1)",
+              "url": "https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "Pods in namespace `apps` must reach any address on the internet except the cloud metadata service at 169.254.169.254. Which egress rule does this?",
+          "options": [
+            "`to: [{ipBlock: {cidr: 169.254.169.254/32}}]`",
+            "`to: [{ipBlock: {cidr: 0.0.0.0/0}}]` plus a deny rule for 169.254.169.254/32",
+            "`to: [{ipBlock: {cidr: 0.0.0.0/0, except: [169.254.169.254/32]}}]`",
+            "`to: [{namespaceSelector: {}}]` with `except: [169.254.169.254/32]`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`ipBlock.except` removes ranges from the allowed CIDR.\n\n- NetworkPolicies have no deny rules; they only allow.\n- `except` exists only inside `ipBlock`.\n- A `cidr` of `169.254.169.254/32` on its own allows only the metadata service.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "An Ingress must serve `shop.example.com` over HTTPS with a certificate in `tls.crt` and key in `tls.key`. Which steps are right?",
+          "options": [
+            "`kubectl create configmap shop-tls --from-file=tls.crt`, then annotate the Ingress with its name",
+            "`kubectl create secret generic shop-tls --from-file=tls.crt`, then set `spec.rules[0].tls: true`",
+            "`kubectl create secret tls shop-tls --cert=tls.crt --key=tls.key`, then list `shop-tls` and the host under `spec.tls`",
+            "Copy both files into the ingress controller pod and restart it"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Ingress TLS reads a Secret of type `kubernetes.io/tls` named in `spec.tls` together with the hosts it covers.\n\n- Keys don't belong in ConfigMaps.\n- There is no `tls` field inside rules.",
+          "references": [
+            {
+              "title": "Ingress: TLS",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/#tls"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "Service account `deployer` in namespace `ci` needs to create and update Deployments in `ci` only. What is the least-privilege setup?",
+          "options": [
+            "A ClusterRole with verbs `create`, `update` on `deployments`, bound with a ClusterRoleBinding",
+            "The built-in `edit` ClusterRole bound with a ClusterRoleBinding",
+            "A Role in `ci` with verbs `create`, `update` on `deployments`, bound with a RoleBinding in `ci`",
+            "A Role in `ci` with verb `*` on resource `*`, bound with a RoleBinding"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A namespaced Role and RoleBinding grant exactly those verbs in that namespace.\n\n- A ClusterRoleBinding grants them in every namespace.\n- `edit` and `*` give far more than needed.",
+          "references": [
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            },
+            {
+              "title": "Role based access control good practices",
+              "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "How do you check, without logging in as it, whether service account `app` in namespace `shop` can read Secrets in `shop`?",
+          "options": [
+            "`kubectl auth can-i get secrets -n shop --as=app --as-group=system:serviceaccounts`",
+            "`kubectl get secrets -n shop --token=$(kubectl create token app -n shop)`",
+            "`kubectl describe rolebinding -n shop --serviceaccount=shop:app`",
+            "`kubectl auth can-i get secrets -n shop --as=system:serviceaccount:shop:app`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`--as` impersonates the full service account user name, `system:serviceaccount:<namespace>:<name>`.\n\n- `--as=app` checks a user called `app`.\n- Describing the account shows no permissions.",
+          "references": [
+            {
+              "title": "Authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/authorization/"
+            },
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Cluster Hardening",
+          "prompt": "Which RBAC verbs let the holder gain permissions beyond what they already have? (Choose two.)",
+          "options": [
+            "`watch` on pods",
+            "`list` on configmaps",
+            "`get` on namespaces",
+            "`bind` on roles or clusterroles",
+            "`escalate` on roles"
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "`escalate` allows creating or updating roles with permissions you don't hold, and `bind` allows binding roles you don't hold. `impersonate` is similarly sensitive.\n\nThe other verbs only read objects that don't grant access.",
+          "references": [
+            {
+              "title": "Role based access control good practices",
+              "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+            },
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "A Deployment's pods never call the Kubernetes API. What is the simplest way to stop a token being mounted into them?",
+          "options": [
+            "Set `automountServiceAccountToken: false` in the pod template",
+            "Delete the namespace's `default` service account",
+            "Set `serviceAccountName: \"\"` in the pod template",
+            "Add `readOnlyRootFilesystem: true` to every container"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With automount off, no token volume is projected into the pod.\n\n- Deleting `default` is undone by the controller and breaks pod creation until it returns.\n- An empty name falls back to `default`.",
+          "references": [
+            {
+              "title": "Configure service accounts for pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "On a kubeadm control plane, which API server setting should never appear in a hardened cluster?",
+          "options": [
+            "`--authorization-mode=AlwaysAllow`",
+            "`--authorization-mode=Node,RBAC`",
+            "`--enable-admission-plugins=NodeRestriction`",
+            "`--anonymous-auth=false`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`AlwaysAllow` lets every authenticated request do anything. The other three are hardening settings.",
+          "references": [
+            {
+              "title": "Authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/authorization/"
+            },
+            {
+              "title": "kube-apiserver reference",
+              "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "You are upgrading a kubeadm cluster from v1.36 to v1.37. The control plane is done. What is the right order on worker `worker1`?",
+          "options": [
+            "Upgrade kubelet, `kubeadm upgrade apply v1.37.x`, restart kubelet, then drain and uncordon",
+            "Uncordon, `kubeadm upgrade node`, upgrade kubelet and kubectl, restart kubelet, then drain",
+            "`kubeadm reset`, upgrade the kubeadm and kubelet packages, then `kubeadm join` again",
+            "Upgrade kubeadm, `kubeadm upgrade node`, drain, upgrade kubelet and kubectl, restart kubelet, uncordon"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Workers use `kubeadm upgrade node`; `kubeadm upgrade apply` is only for the first control plane node. Drain before the kubelet upgrade so pods move, and uncordon last.",
+          "references": [
+            {
+              "title": "Upgrading kubeadm clusters",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/"
+            },
+            {
+              "title": "Safely drain a node",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "Pod `web` must run with the AppArmor profile `k8s-deny-write`, already loaded on every node. Which container setting applies it?",
+          "options": [
+            "`securityContext.seccompProfile: {type: Localhost, localhostProfile: k8s-deny-write}`",
+            "`securityContext.appArmorProfile: {type: Localhost, localhostProfile: k8s-deny-write}`",
+            "`securityContext.appArmorProfile: {type: RuntimeDefault, name: k8s-deny-write}`",
+            "`securityContext.capabilities: {add: [k8s-deny-write]}`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Current Kubernetes sets AppArmor with the `appArmorProfile` field; `Localhost` names a profile loaded on the node.\n\n- `seccompProfile` is a different mechanism.\n- `RuntimeDefault` takes no profile name.",
+          "references": [
+            {
+              "title": "Restrict a container's access to resources with AppArmor",
+              "url": "https://kubernetes.io/docs/tutorials/security/apparmor/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "A custom seccomp profile `audit.json` must be used by a pod with `seccompProfile: {type: Localhost, localhostProfile: profiles/audit.json}`. Where must the file be on the node?",
+          "options": [
+            "`/etc/kubernetes/seccomp/profiles/audit.json`",
+            "`/etc/apparmor.d/profiles/audit.json`",
+            "`/var/lib/containerd/profiles/audit.json`",
+            "`/var/lib/kubelet/seccomp/profiles/audit.json`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`localhostProfile` is relative to the kubelet's seccomp root, `/var/lib/kubelet/seccomp/`.",
+          "references": [
+            {
+              "title": "Restrict a container's syscalls with seccomp",
+              "url": "https://kubernetes.io/docs/tutorials/security/seccomp/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "On a node you find an unknown service listening on port 8888. Which command shows the process that owns the port?",
+          "options": [
+            "`systemctl list-timers | grep 8888`",
+            "`ps aux --port 8888`",
+            "`ss -tlnp | grep 8888`",
+            "`ip addr show | grep 8888`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`ss -tlnp` lists listening TCP sockets with the owning process. You can then stop and disable the service with `systemctl disable --now`.",
+          "references": [
+            {
+              "title": "Ports and protocols",
+              "url": "https://kubernetes.io/docs/reference/networking/ports-and-protocols/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "Which practice reduces a node's attack surface the most?",
+          "options": [
+            "Install a desktop environment for easier admin",
+            "Give every admin a shared root login",
+            "Open all ports and rely on NetworkPolicies",
+            "Remove packages and services the node doesn't need"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Every package and service is something more to patch and exploit. NetworkPolicies protect pods, not the node's own services.",
+          "references": [
+            {
+              "title": "Security checklist",
+              "url": "https://kubernetes.io/docs/concepts/security/security-checklist/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Namespace `team-a` must reject pods that break the `restricted` Pod Security Standard. Which command does this?",
+          "options": [
+            "`kubectl annotate ns team-a pod-security.kubernetes.io/enforce=restricted`",
+            "`kubectl label ns team-a pod-security.kubernetes.io/enforce=restricted`",
+            "`kubectl label ns team-a pod-security.kubernetes.io/warn=restricted`",
+            "`kubectl create podsecuritypolicy restricted -n team-a`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Pod Security Admission reads namespace **labels**; `enforce` rejects, while `warn` and `audit` only report. PodSecurityPolicy was removed in v1.25.",
+          "references": [
+            {
+              "title": "Pod Security Admission",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "After labelling namespace `team-a` with `enforce=restricted`, an old privileged pod is still running. Why?",
+          "options": [
+            "Admission only checks pods when they are created",
+            "The label takes effect after the next API server restart",
+            "The `restricted` level still allows privileged pods",
+            "Existing pods are exempt until the namespace is recreated"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Admission runs on requests, so existing pods keep running. Restart the workload and its new pods are checked; the API server also warns when you add the label.",
+          "references": [
+            {
+              "title": "Pod Security Admission",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "A container must pass the `restricted` Pod Security Standard. Which two settings are required? (Choose two.)",
+          "options": [
+            "`allowPrivilegeEscalation: false`",
+            "`readOnlyRootFilesystem: true`",
+            "`runAsUser: 0`",
+            "`hostNetwork: true`",
+            "`capabilities: {drop: [\"ALL\"]}`"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "`restricted` requires no privilege escalation, dropping ALL capabilities, running as non-root and a RuntimeDefault or Localhost seccomp profile.\n\n- A read-only root filesystem is good practice but not required.\n- UID 0 and host networking are forbidden.",
+          "references": [
+            {
+              "title": "Pod Security Standards",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "You add `encryption-config.yaml` with an `aescbc` provider and add `--encryption-provider-config` to the API server manifest. The API server no longer starts. What is the most likely cause?",
+          "options": [
+            "`aescbc` is not supported by Kubernetes v1.37",
+            "The config file isn't mounted into the API server pod",
+            "The kubelet needs `--encryption-provider-config` too",
+            "etcd must be restarted before the API server"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The API server runs in a container, so the file needs a `hostPath` volume and a `volumeMount`. Check `crictl logs` for the error.",
+          "references": [
+            {
+              "title": "Encrypting confidential data at rest",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+            },
+            {
+              "title": "Create static pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Which EncryptionConfiguration encrypts new Secrets with AES-CBC while still reading existing plain-text Secrets?",
+          "options": [
+            "`providers: [identity: {}, aescbc: {...}]`",
+            "`providers: [aescbc: {...}, identity: {}]`",
+            "`providers: [identity: {}]` with `aescbc` in a second file",
+            "`providers: [aescbc: {...}]` and `--encrypt-existing=true`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The first provider encrypts writes and every provider is tried on reads. With `identity` first, new data is written unencrypted.",
+          "references": [
+            {
+              "title": "Encrypting confidential data at rest",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Untrusted workloads must run under gVisor. A RuntimeClass `gvisor` with `handler: runsc` exists and containerd is configured. What do you change in the pods?",
+          "options": [
+            "Set `spec.runtimeClassName: gvisor`",
+            "Set `spec.securityContext.runtime: runsc`",
+            "Add the annotation `runtime: gvisor`",
+            "Set `spec.nodeName` to a gVisor node"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`runtimeClassName` selects the RuntimeClass, which maps to the containerd handler. Check with `kubectl exec ... -- dmesg`, which shows gVisor's messages.",
+          "references": [
+            {
+              "title": "Runtime class",
+              "url": "https://kubernetes.io/docs/concepts/containers/runtime-class/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "A ValidatingAdmissionPolicy that requires `runAsNonRoot` exists, but non-compliant pods are still created. What is most likely missing?",
+          "options": [
+            "A webhook Service that runs the CEL expression",
+            "A ValidatingAdmissionPolicyBinding with `validationActions: [Deny]`",
+            "The `ValidatingAdmissionWebhook` plugin in the API server",
+            "A restart of every node's kubelet"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A policy has no effect until a binding selects resources, and `Deny` makes it reject. CEL runs inside the API server, so no webhook is needed.",
+          "references": [
+            {
+              "title": "Validating admission policy",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Workloads in namespace `mesh` run with Istio sidecars. Plain-text traffic between them must be refused. What do you apply?",
+          "options": [
+            "A `PeerAuthentication` in `mesh` with `mtls.mode: PERMISSIVE`",
+            "A `PeerAuthentication` in `mesh` with `mtls.mode: STRICT`",
+            "A NetworkPolicy that allows only port 15443",
+            "A TLS Secret named in every Service"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`STRICT` accepts only mutual TLS. `PERMISSIVE` accepts both and is meant for migration.",
+          "references": [
+            {
+              "title": "Istio PeerAuthentication",
+              "url": "https://istio.io/latest/docs/reference/config/security/peer_authentication/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Which command lists only HIGH and CRITICAL vulnerabilities in `nginx:1.27`?",
+          "options": [
+            "`trivy image --level HIGH,CRITICAL nginx:1.27`",
+            "`trivy config --severity HIGH,CRITICAL nginx:1.27`",
+            "`trivy image --severity HIGH,CRITICAL nginx:1.27`",
+            "`trivy image --ignore LOW,MEDIUM nginx:1.27`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`--severity` filters findings by level. `trivy config` scans configuration files, not images.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "You must produce an SPDX SBOM for the image `registry.example.com/shop:2.1` with the bom tool. Which command does this?",
+          "options": [
+            "`bom scan --image registry.example.com/shop:2.1 --severity HIGH`",
+            "`bom sign --image registry.example.com/shop:2.1 --output shop.spdx.json`",
+            "`bom pull registry.example.com/shop:2.1 --sbom spdx`",
+            "`bom generate --image registry.example.com/shop:2.1 --format json --output shop.spdx.json`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`bom generate` writes an SPDX document; `--format json` gives SPDX JSON. bom doesn't scan for vulnerabilities or sign images.",
+          "references": [
+            {
+              "title": "bom documentation",
+              "url": "https://kubernetes-sigs.github.io/bom/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Why should a Deployment refer to `registry.example.com/api@sha256:...` rather than `registry.example.com/api:1.4`?",
+          "options": [
+            "Digests download faster than tags from most registries",
+            "The digest always names the same image content; a tag can be moved",
+            "Tags can't be used with `imagePullPolicy: IfNotPresent`",
+            "Digests skip the admission checks for registries"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Anyone with push rights can move a tag to a different image. A digest is the hash of the content, so it can't change.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "The cluster must only run images from `registry.example.com`. Which approach enforces this?",
+          "options": [
+            "A ValidatingAdmissionPolicy checking each `image` prefix",
+            "A NetworkPolicy that blocks pod egress to other registries",
+            "A label `registry=example` on every namespace in the cluster",
+            "`imagePullPolicy: Always` on every container in the cluster"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Admission control rejects pods with other images before they're stored. Image pulls are done by the node's container runtime, so a pod NetworkPolicy doesn't stop them.",
+          "references": [
+            {
+              "title": "Validating admission policy",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+            },
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "You configure the ImagePolicyWebhook admission plugin. If its backend is unreachable, new pods must be rejected. Which setting does this?",
+          "options": [
+            "`defaultAllow: true` in the plugin's configuration",
+            "`retryBackoff: 0` in the plugin's configuration",
+            "`defaultAllow: false` in the plugin's configuration",
+            "`failurePolicy: Ignore` on a webhook object"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`defaultAllow: false` makes the plugin fail closed. It's configured through the `--admission-control-config-file` AdmissionConfiguration, which must be mounted into the API server pod.",
+          "references": [
+            {
+              "title": "Admission controllers reference",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Which Dockerfile change reduces the attack surface of a Go service the most?",
+          "options": [
+            "Installing curl and bash in the final image for debugging",
+            "A multi-stage build that copies the binary into a distroless base image",
+            "Using `FROM ubuntu:latest` for the final stage",
+            "Running `apt-get upgrade` in the final image at start-up"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The final image then holds only the binary and its runtime needs, with no shell or package manager. `latest` tags aren't reproducible.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "`kubesec scan pod.yaml` gives the pod a negative score. What does this tell you?",
+          "options": [
+            "The image in the manifest has known CVEs to fix",
+            "It has a critical setting, such as `privileged: true`",
+            "The manifest is not valid YAML and can't be parsed",
+            "The pod has no resource requests or limits set"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "kubesec scores manifests on security settings; critical findings make the score negative. It doesn't scan images. Missing requests only lower the advice score.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Supply Chain Security",
+          "prompt": "Which two files describe what is inside an image in a standard SBOM format? (Choose two.)",
+          "options": [
+            "A cosign signature bundle",
+            "A Falco rules file",
+            "A CycloneDX JSON document",
+            "An SPDX JSON document",
+            "A Trivy table report"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "SPDX and CycloneDX are the two common SBOM standards. A vulnerability table, detection rules and signatures are not SBOMs.",
+          "references": [
+            {
+              "title": "bom documentation",
+              "url": "https://kubernetes-sigs.github.io/bom/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "An audit policy must record who read Secrets, without logging the Secret data. Which rule does this?",
+          "options": [
+            "`- level: RequestResponse` with `resources: [{group: \"\", resources: [\"secrets\"]}]`",
+            "`- level: Request` with `resources: [{group: \"\", resources: [\"secrets\"]}]`",
+            "`- level: None` with `resources: [{group: \"\", resources: [\"secrets\"]}]`",
+            "`- level: Metadata` with `resources: [{group: \"\", resources: [\"secrets\"]}]`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`Metadata` logs user, verb, resource and time without bodies. `Request` and `RequestResponse` would put Secret data in the log.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "An audit policy starts with `- level: None` and then `- level: Metadata` for Secrets. What is logged for a Secret read?",
+          "options": [
+            "Metadata, because the more specific rule wins",
+            "Both entries, because rules are combined",
+            "RequestResponse, the default level",
+            "Nothing, because the first matching rule decides"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Audit rules are evaluated in order and the first match wins. Put specific rules first and catch-all rules last.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "You add `--audit-policy-file=/etc/kubernetes/audit/policy.yaml` and `--audit-log-path=/var/log/kubernetes/audit/audit.log`. What else must the API server static pod have?",
+          "options": [
+            "hostPath volumes and mounts for the policy and log folder",
+            "A ConfigMap in kube-system that holds the audit policy",
+            "A sidecar container that ships the log to a collector",
+            "An `--audit-webhook-config-file` flag pointing at the policy"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Both paths must be visible inside the API server container. Without the mounts it fails to start or writes the log inside the container.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            },
+            {
+              "title": "Create static pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Falco is installed from packages. Where should you change the output of a default rule so the change survives Falco upgrades?",
+          "options": [
+            "In `/etc/falco/falco_rules.local.yaml`, overriding the rule",
+            "In `/etc/falco/falco_rules.yaml`, editing the rule",
+            "In `/etc/falco/falco.yaml`, under `rules_files: none`",
+            "In the kubelet config, under `falcoRules`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The shipped rules file is replaced on upgrade. Local rules files load later and can override parts of a rule.",
+          "references": [
+            {
+              "title": "Falco: overriding rules",
+              "url": "https://falco.org/docs/concepts/rules/overriding/"
+            },
+            {
+              "title": "Falco rules",
+              "url": "https://falco.org/docs/concepts/rules/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "A Falco alert names container ID `4f2a9c1e8b7d`. How do you find the pod and namespace it belongs to?",
+          "options": [
+            "`crictl inspect 4f2a9c1e8b7d` and read its pod name and namespace labels",
+            "`kubectl get pods -A --field-selector status.containerID=4f2a9c1e8b7d`",
+            "`kubectl logs 4f2a9c1e8b7d --all-namespaces --tail=20`",
+            "`journalctl -u kubelet --container 4f2a9c1e8b7d --since today`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "crictl talks to the container runtime on the node, and the container's labels include `io.kubernetes.pod.name` and `io.kubernetes.pod.namespace`. kubectl can't search by container ID.",
+          "references": [
+            {
+              "title": "Debugging Kubernetes nodes with crictl",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which Falco rule condition fires when a shell starts inside a container?",
+          "options": [
+            "`k8s.ns.name = default and fd.name contains bash`",
+            "`container.image.repository = bash`",
+            "`evt.type = open and fd.name = /bin/sh`",
+            "`spawned_process and container and proc.name in (bash, sh)`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`spawned_process` is the macro for a new process, `container` limits it to containers, and `proc.name` checks the program. Opening a file is not starting it.",
+          "references": [
+            {
+              "title": "Falco supported fields",
+              "url": "https://falco.org/docs/concepts/rules/supported-fields/"
+            },
+            {
+              "title": "Falco rules",
+              "url": "https://falco.org/docs/concepts/rules/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which setting makes a container's filesystem immutable at runtime?",
+          "options": [
+            "`imagePullPolicy: Always` on every container in the pod",
+            "`restartPolicy: Never` so changed containers aren't restarted",
+            "`readOnlyRootFilesystem: true`, with `emptyDir` for writes",
+            "`terminationGracePeriodSeconds: 0` on the pod spec"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A read-only root filesystem stops attackers changing binaries or config inside the container. The other settings affect pulls and restarts.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "An attacker uses a stolen service account token to list Secrets across namespaces. Which audit event fields show the identity and what was done?",
+          "options": [
+            "`user.username`, `verb` and `objectRef`",
+            "`metadata.name`, `spec` and `status`",
+            "`level`, `stage` and `auditID` only",
+            "`sourceIPs` and `userAgent` only"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`user.username` shows the identity (here `system:serviceaccount:<ns>:<name>`), `verb` the action and `objectRef` the object. Source IPs help but don't name the identity.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "Namespace `db` has a default deny for ingress and egress. Pods there now can't resolve service names. Which extra policy fixes this with the least access?",
+          "options": [
+            "Allow ingress on port 53 from every namespace to pods in `db`",
+            "Allow egress on all ports to every pod in `kube-system`",
+            "Remove `Egress` from the default deny policy's `policyTypes`",
+            "Allow egress on UDP and TCP 53 to the kube-dns pods"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "DNS lookups are egress to the cluster DNS pods on port 53. The other options either don't help or open far more than needed.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "How can a NetworkPolicy select the namespace `monitoring` when nobody has added labels to it?",
+          "options": [
+            "`namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}`",
+            "`namespaceSelector: {matchLabels: {name: monitoring, team: monitoring}}`",
+            "`namespaceSelector: {matchNames: [monitoring], matchLabels: {}}`",
+            "`podSelector: {matchLabels: {kubernetes.io/namespace: monitoring}}`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Kubernetes adds `kubernetes.io/metadata.name` to every namespace. A `name` label exists only if someone added it, and there is no `matchNames`.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "A NetworkPolicy is created and accepted, but traffic it should block still flows. What is the most likely reason?",
+          "options": [
+            "NetworkPolicies take effect after the next node reboot",
+            "The policy must be created in kube-system first",
+            "kube-proxy must be restarted to load policies",
+            "The cluster's network plugin doesn't enforce NetworkPolicies"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The API server only stores policies; the CNI plugin enforces them. With a plugin that doesn't, they are ignored.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "With Cilium, pods labelled `app=api` must accept only `GET` requests on path `/public/.*` from `app=web`. What do you use?",
+          "options": [
+            "A NetworkPolicy with `ports: [{port: 80}]` and a path",
+            "An Ingress with a path rule for `/public`",
+            "A Service with `sessionAffinity: ClientIP`",
+            "A CiliumNetworkPolicy with L7 `http` rules"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Cilium's L7 rules can match HTTP methods and paths. Standard NetworkPolicies only match addresses and ports.",
+          "references": [
+            {
+              "title": "Cilium network policy",
+              "url": "https://docs.cilium.io/en/stable/security/policy/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "Which etcd flags make it require client certificates signed by the cluster's etcd CA?",
+          "options": [
+            "`--auto-tls=true` and `--peer-auto-tls=true`",
+            "`--client-cert-auth=false` and `--cert-file=/etc/kubernetes/pki/etcd/server.crt`",
+            "`--client-cert-auth=true` and `--trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt`",
+            "`--listen-client-urls=http://0.0.0.0:2379`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`client-cert-auth` with a trusted CA rejects clients without a valid certificate. `auto-tls` uses self-signed certificates and plain HTTP has no TLS at all.",
+          "references": [
+            {
+              "title": "etcd security model",
+              "url": "https://etcd.io/docs/v3.5/op-guide/security/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Setup",
+          "prompt": "You downloaded `kubelet` v1.37.1. How do you check the file is the one the Kubernetes project published?",
+          "options": [
+            "Run `kubelet --version` and confirm it prints v1.37.1",
+            "Check that the file is owned by root with mode 755",
+            "Compare its size with the kubelet that is already installed",
+            "Compare `sha512sum kubelet` with the published `.sha512` file"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Published checksums let you prove the binary wasn't changed. A version string and file size are easy to fake.",
+          "references": [
+            {
+              "title": "Install and set up kubectl on Linux",
+              "url": "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "A RoleBinding in namespace `dev` refers to the ClusterRole `view` and the user `sam`. Where can `sam` read resources?",
+          "options": [
+            "In every namespace",
+            "Only cluster-scoped resources such as nodes",
+            "Only in namespace `dev`",
+            "Nowhere, because a RoleBinding can't use a ClusterRole"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A RoleBinding always grants within its own namespace, even when it refers to a ClusterRole.",
+          "references": [
+            {
+              "title": "Using RBAC authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "Which permission lets a user run commands in running containers and use whatever credentials they hold?",
+          "options": [
+            "`get` on `pods/log`",
+            "`create` on `pods/exec`",
+            "`list` on `pods`",
+            "`get` on `events`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`pods/exec` opens a shell in the container, with its files, tokens and network access. Reading logs and listing pods don't.",
+          "references": [
+            {
+              "title": "Role based access control good practices",
+              "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "A CI job needs a token for service account `ci` in namespace `build` that expires after one hour. Which command gives one?",
+          "options": [
+            "`kubectl get secret ci-token -n build -o yaml`",
+            "`kubectl create secret generic ci-token -n build --type=token`",
+            "`kubectl create token ci -n build --duration=1h`",
+            "`kubectl describe sa ci -n build --token`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`kubectl create token` uses the TokenRequest API for a short-lived, bound token. No long-lived Secret is created.",
+          "references": [
+            {
+              "title": "Service accounts",
+              "url": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+            },
+            {
+              "title": "Configure service accounts for pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "You create a CSR for user `jane` in group `dev`. Which values must the certificate request and the CSR object have?",
+          "options": [
+            "Subject `CN=jane, O=dev` and `signerName: kubernetes.io/kube-apiserver-client`",
+            "Subject `CN=dev, O=jane` and `signerName: kubernetes.io/kube-apiserver-client`",
+            "Subject `CN=jane, O=dev` and `signerName: kubernetes.io/kubelet-serving`",
+            "Subject `O=jane` and `signerName: kubernetes.io/legacy-unknown`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The API server takes the user name from CN and groups from O. Client certificates for users use the `kube-apiserver-client` signer.",
+          "references": [
+            {
+              "title": "Certificates and certificate signing requests",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/"
+            },
+            {
+              "title": "Authenticating",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Cluster Hardening",
+          "prompt": "What does the `NodeRestriction` admission plugin prevent?",
+          "options": [
+            "Pods being scheduled onto control plane nodes",
+            "A kubelet changing Node and Pod objects that aren't its own",
+            "Nodes joining the cluster without a bootstrap token",
+            "Pods using more CPU than their node has"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "NodeRestriction limits what each kubelet's credentials can change, so one compromised node can't modify others.",
+          "references": [
+            {
+              "title": "Admission controllers reference",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Cluster Hardening",
+          "prompt": "Which two statements about kubeadm upgrades are correct? (Choose two.)",
+          "options": [
+            "You must run `kubeadm reset` on each node first",
+            "The control plane is upgraded before the workers",
+            "You upgrade one minor version at a time",
+            "Kubelets may be one minor version newer than the API server",
+            "Workers are upgraded with `kubeadm upgrade apply`"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "Skipping minor versions isn't supported, and the API server must never be older than the kubelets. Workers use `kubeadm upgrade node`.",
+          "references": [
+            {
+              "title": "Upgrading kubeadm clusters",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/"
+            },
+            {
+              "title": "Version skew policy",
+              "url": "https://kubernetes.io/releases/version-skew-policy/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "A pod with an AppArmor `Localhost` profile starts on `worker1` but fails with an AppArmor error on `worker2`. What is the most likely cause?",
+          "options": [
+            "`worker2` has seccomp turned off",
+            "The profile isn't loaded on `worker2`",
+            "The profile is in complain mode on `worker1`",
+            "The pod needs `privileged: true` on `worker2`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "AppArmor profiles are loaded per node (`apparmor_parser -q <file>`). Load it on every node the pod can run on, or pin the pod.",
+          "references": [
+            {
+              "title": "Restrict a container's access to resources with AppArmor",
+              "url": "https://kubernetes.io/docs/tutorials/security/apparmor/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "Which pod setting applies the container runtime's default seccomp filter?",
+          "options": [
+            "`securityContext.seccompProfile.type: RuntimeDefault`",
+            "`securityContext.seccompProfile.type: Unconfined`",
+            "`securityContext.privileged: true`",
+            "`securityContext.appArmorProfile.type: RuntimeDefault`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`RuntimeDefault` blocks a set of risky syscalls. `Unconfined` disables filtering, and the AppArmor field is a different mechanism.",
+          "references": [
+            {
+              "title": "Restrict a container's syscalls with seccomp",
+              "url": "https://kubernetes.io/docs/tutorials/security/seccomp/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "You enable `ufw` on a control plane node over SSH. What must you do first?",
+          "options": [
+            "Allow SSH and the cluster's ports, such as 6443",
+            "Allow only port 443 so the API server stays reachable",
+            "Set the default for incoming traffic to allow",
+            "Stop the kubelet so the firewall doesn't block it"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With default deny, enabling the firewall without allowing SSH and the Kubernetes ports cuts you off and breaks the cluster.",
+          "references": [
+            {
+              "title": "Ports and protocols",
+              "url": "https://kubernetes.io/docs/reference/networking/ports-and-protocols/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "System Hardening",
+          "prompt": "In a seccomp profile, what does `defaultAction: SCMP_ACT_LOG` do?",
+          "options": [
+            "Blocks every syscall not listed",
+            "Allows every syscall not listed and logs it",
+            "Kills the container on any unlisted syscall",
+            "Ignores the profile and uses RuntimeDefault"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`SCMP_ACT_LOG` allows and logs, which is useful to learn what an app needs. `SCMP_ACT_ERRNO` blocks with an error.",
+          "references": [
+            {
+              "title": "Restrict a container's syscalls with seccomp",
+              "url": "https://kubernetes.io/docs/tutorials/security/seccomp/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "`runAsUser: 1000` is set in the pod's securityContext and `runAsUser: 2000` in container `app`. Which UID does `app` run as?",
+          "options": [
+            "1000",
+            "0",
+            "2000",
+            "The pod is rejected"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Container-level securityContext settings override pod-level ones for that container.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "A container must bind to port 80 but should have no other Linux capabilities. Which setting is right?",
+          "options": [
+            "`capabilities: {add: [\"ALL\"], drop: [\"NET_ADMIN\"]}`",
+            "`capabilities: {drop: [\"ALL\"], add: [\"NET_BIND_SERVICE\"]}`",
+            "`capabilities: {add: [\"NET_ADMIN\"]}` with `privileged: true`",
+            "`capabilities: {drop: [\"NET_BIND_SERVICE\"]}`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Drop everything and add back only what's needed; `NET_BIND_SERVICE` allows ports below 1024.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "An app fails after you set `readOnlyRootFilesystem: true` because it writes to `/tmp`. What keeps the protection?",
+          "options": [
+            "Set `readOnlyRootFilesystem: false` for that container",
+            "Run the container as root",
+            "Add the `SYS_ADMIN` capability",
+            "Mount an `emptyDir` volume at `/tmp`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "An `emptyDir` gives a writable folder while the rest stays read-only. The other options weaken the container.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Secrets were created before encryption at rest was turned on. How do you encrypt them?",
+          "options": [
+            "Restart etcd with `--encrypt-existing=true` on every member",
+            "`kubectl get secrets -A -o json | kubectl replace -f -`",
+            "Remove the `identity` provider from the config and wait an hour",
+            "Run `kubeadm upgrade apply` again to rewrite cluster data"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Encryption happens on write, so rewriting every Secret stores it with the first provider.",
+          "references": [
+            {
+              "title": "Encrypting confidential data at rest",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "How do you prove the Secret `db-pass` in namespace `shop` is encrypted in etcd?",
+          "options": [
+            "Read `/registry/secrets/shop/db-pass` with etcdctl; look for `k8s:enc:`",
+            "`kubectl get secret db-pass -n shop -o yaml` shows base64 data",
+            "`kubectl describe secret db-pass -n shop` shows `Encrypted: true`",
+            "The API server log prints `secret encrypted` for each write"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Only reading etcd directly shows what is stored. kubectl always returns decrypted data.",
+          "references": [
+            {
+              "title": "Encrypting confidential data at rest",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Why is mounting a Secret as a volume usually safer than exposing it as an environment variable?",
+          "options": [
+            "Env vars spread to child processes and into logs",
+            "Volumes encrypt the Secret inside the container",
+            "Environment variables are stored unencrypted in etcd",
+            "Only volumes are allowed by the restricted level"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Env vars spread to every child process and crash dumps. Mounted Secrets also update when the Secret changes.",
+          "references": [
+            {
+              "title": "Good practices for Kubernetes Secrets",
+              "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+            },
+            {
+              "title": "Secrets",
+              "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Which ValidatingAdmissionPolicy expression rejects Deployments with more than 5 replicas?",
+          "options": [
+            "`input.review.object.spec.replicas <= 5`",
+            "`$.spec.replicas <= 5`",
+            "`object.spec.replicas <= 5`",
+            "`request.spec.replicas > 5`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "CEL validations refer to the incoming object as `object` and must be true to admit. `input.review` is Gatekeeper's Rego form.",
+          "references": [
+            {
+              "title": "Validating admission policy",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Minimize Microservice Vulnerabilities",
+          "prompt": "Which two ways isolate pod-to-pod traffic with encryption? (Choose two.)",
+          "options": [
+            "A RuntimeClass with handler `runsc`",
+            "A NetworkPolicy with `policyTypes: [Egress]`",
+            "Cilium transparent encryption with WireGuard",
+            "An EncryptionConfiguration with `aescbc`",
+            "Istio with a `STRICT` PeerAuthentication"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "Cilium encrypts traffic between nodes and Istio enforces mTLS between workloads. An EncryptionConfiguration protects data in etcd; NetworkPolicies and RuntimeClasses don't encrypt.",
+          "references": [
+            {
+              "title": "Cilium transparent encryption",
+              "url": "https://docs.cilium.io/en/stable/security/network/encryption/"
+            },
+            {
+              "title": "Istio PeerAuthentication",
+              "url": "https://istio.io/latest/docs/reference/config/security/peer_authentication/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Which list contains components and versions, not vulnerabilities?",
+          "options": [
+            "A Trivy vulnerability report",
+            "A kubesec report",
+            "A Falco alert",
+            "An SBOM"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A software bill of materials lists what is inside an artefact. Scanners compare that list with vulnerability databases.",
+          "references": [
+            {
+              "title": "bom documentation",
+              "url": "https://kubernetes-sigs.github.io/bom/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Several pods in namespace `legacy` may use images with a critical CVE. What is a fast way to find them?",
+          "options": [
+            "Run `kubesec scan` on each pod's YAML and read the score",
+            "Read the kubelet logs on each node for CVE warnings",
+            "List their images, then scan each with `trivy image --severity CRITICAL`",
+            "Run `kubectl describe ns legacy` and check its events"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Get the image list, then scan the images. kubesec checks manifests, not image contents.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "In an ImagePolicyWebhook setup, where is `defaultAllow` set?",
+          "options": [
+            "In a ValidatingWebhookConfiguration object",
+            "In the kubelet config file on each node",
+            "In a ConfigMap in the kube-system namespace",
+            "In the AdmissionConfiguration file for the plugin"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The plugin reads its settings, including `defaultAllow` and the kubeconfig for the backend, from the AdmissionConfiguration. Enable the plugin with `--enable-admission-plugins`.",
+          "references": [
+            {
+              "title": "Admission controllers reference",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Which Dockerfile line is a supply chain risk?",
+          "options": [
+            "`COPY --from=build /app /app`",
+            "`ADD https://example.com/tool.tar.gz /opt/`",
+            "`USER 10001`",
+            "`FROM gcr.io/distroless/static@sha256:...`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Downloading at build time from a URL without verifying a checksum trusts whatever the server returns. The others are good practice.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Which tool checks Kubernetes manifests against security best practices, such as containers running as root?",
+          "options": [
+            "Falco",
+            "KubeLinter",
+            "etcdctl",
+            "crictl"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "KubeLinter is static analysis for YAML and Helm charts. Falco detects at runtime; etcdctl and crictl are clients.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "Why use a distroless base image?",
+          "options": [
+            "It is the only image type that supports non-root users",
+            "It makes Kubernetes skip image pulls",
+            "It has no shell or package manager, so fewer CVEs and tools",
+            "It enables seccomp automatically"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Fewer components mean fewer vulnerabilities and nothing for an attacker to use. Debug with ephemeral containers instead.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            },
+            {
+              "title": "Ephemeral containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Supply Chain Security",
+          "prompt": "A signed image must be verified before deployment. Which tool verifies a Sigstore signature?",
+          "options": [
+            "`cosign verify`",
+            "`trivy sbom`",
+            "`bom generate`",
+            "`kubesec scan`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "cosign signs and verifies images with Sigstore. The other tools scan, generate SBOMs or check manifests.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Supply Chain Security",
+          "prompt": "Which two choices reduce the risk of running a changed or unknown image? (Choose two.)",
+          "options": [
+            "Use `latest` tags so images stay current",
+            "Give every pod the `default` service account",
+            "Pin images by digest",
+            "Allow only an approved registry with admission control",
+            "Set `imagePullPolicy: Never` on every pod"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "Digests stop a tag being moved to a different image, and a registry allowlist stops images from elsewhere. `latest` makes changes invisible.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            },
+            {
+              "title": "Validating admission policy",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which audit stage is generated as soon as the API server receives a request, before handling it?",
+          "options": [
+            "`ResponseStarted`",
+            "`ResponseComplete`",
+            "`Panic`",
+            "`RequestReceived`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`RequestReceived` comes first; `ResponseStarted` is for long-running requests such as watch; `ResponseComplete` when the response is sent. `omitStages` can drop stages you don't need.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which API server flag limits how many old audit log files are kept?",
+          "options": [
+            "`--audit-log-maxage`",
+            "`--audit-log-maxsize`",
+            "`--audit-log-maxbackup`",
+            "`--audit-log-path`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`maxbackup` is the number of rotated files kept; `maxage` is days and `maxsize` is megabytes per file.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which part of a Falco rule decides what text the alert shows?",
+          "options": [
+            "`output`",
+            "`condition`",
+            "`priority`",
+            "`desc`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`output` is the alert's format string with fields such as `%proc.name` and `%container.id`. `condition` decides when it fires.",
+          "references": [
+            {
+              "title": "Falco rules",
+              "url": "https://falco.org/docs/concepts/rules/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "You add a custom Falco rule file. What must happen for Falco to use it?",
+          "options": [
+            "Apply it to the cluster with `kubectl apply -f`",
+            "Copy it over the shipped `falco_rules.yaml` file",
+            "List it under `rules_files` in `falco.yaml`, then restart",
+            "Add its path to the kubelet configuration file"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Falco loads the files and folders listed under `rules_files` (by default including `falco_rules.local.yaml` and `rules.d`). Restart or reload Falco after changes.",
+          "references": [
+            {
+              "title": "Falco rules",
+              "url": "https://falco.org/docs/concepts/rules/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "To see the network connections of a suspicious container process with PID 4321 on the node, which command works?",
+          "options": [
+            "`ss -tnp` on the node without options",
+            "`kubectl logs --pid 4321`",
+            "`crictl stats 4321`",
+            "`nsenter -t 4321 -n ss -tnp`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The container has its own network namespace, so enter it with `nsenter -n`. A plain `ss` on the node shows the node's namespace.",
+          "references": [
+            {
+              "title": "Debugging Kubernetes nodes with crictl",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Falco reports a write below `/etc` in a pod of Deployment `api`. What is the right response?",
+          "options": [
+            "Contain the workload, then fix its image or securityContext",
+            "Delete the Falco rule that fired so it stays quiet",
+            "Restart Falco to clear the alert and carry on",
+            "Add `privileged: true` so the writes are allowed"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Investigate and contain the workload, then fix the cause, for example a read-only root filesystem. Removing the rule hides future attacks.",
+          "references": [
+            {
+              "title": "Falco rules",
+              "url": "https://falco.org/docs/concepts/rules/"
+            },
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which audit level logs the request body but not the response?",
+          "options": [
+            "`Metadata`",
+            "`Request`",
+            "`RequestResponse`",
+            "`None`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Levels from least to most: `None`, `Metadata`, `Request`, `RequestResponse`.",
+          "references": [
+            {
+              "title": "Auditing",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Monitoring, Logging and Runtime Security",
+          "prompt": "Which two settings help keep a container immutable at runtime? (Choose two.)",
+          "options": [
+            "`restartPolicy: OnFailure`",
+            "`shareProcessNamespace: true`",
+            "No `privileged: true` and no writable `hostPath` mounts",
+            "`imagePullPolicy: Always`",
+            "`readOnlyRootFilesystem: true`"
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "A read-only root filesystem stops changes inside the container, and privileged mode or writable host paths would let it change the node. Pull and restart policies don't affect immutability.",
+          "references": [
+            {
+              "title": "Configure a security context for a pod or container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

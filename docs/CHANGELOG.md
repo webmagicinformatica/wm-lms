@@ -2,6 +2,140 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (CKAD exam prep, CB34, wm-content #75, #363, #364)
+
+- **CKAD: Certified Kubernetes Application Developer Exam Prep** is rebuilt and published at ₹149. It follows the
+  CNCF CKAD curriculum v1.37 and its five domains: 15 sections, 66 video lessons, 15 hands-on labs on a local kind
+  cluster in a GitHub Codespace, and 15 quizzes with explained answers.
+- **Exam practice:** two timed drills, kubectl speed (imperative commands, dry-run YAML), Helm and Kustomize,
+  debugging, deprecated APIs, Gateway API and NetworkPolicies, plus an exam-day checklist.
+- **Mock tests:** the CKAD pack (2 practice exams, 40 questions each) is refreshed for current Kubernetes and
+  linked to the course and the CKAD prep plan (Docker → Kubernetes: Zero to Pro → CKAD).
+- **For other courses:** 18 new shared application-developer lessons (`k8s-dev.*`); the CKA course reuses several.
+- Test report: `docs/testing/cb34-ckad.md`.
+## 24 Dec 2026 (KCNA: Kubernetes and Cloud Native Associate Exam Prep, CB32, wm-content #70, #79, wm-lms #360, #368)
+
+- New **KCNA: Kubernetes and Cloud Native Associate Exam Prep**, published at ₹149.
+  - 14 sections, 75 video lessons, 8 free hands-on labs on a kind cluster in a GitHub Codespace, and 14 quizzes.
+  - It follows the four-domain KCNA curriculum in force since November 2025: Kubernetes Fundamentals 44%,
+    Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
+- Current to December 2026: Kubernetes v1.38, the Gateway API and the retirement of Ingress NGINX, native sidecars,
+  Pod Security Admission, OpenTelemetry as a graduated CNCF project, and Argo CD and Flux.
+- New **KCNA practice tests**: two timed 60-question exams weighted like the real one, every answer explained with
+  official documentation links. The KCNA certification page now has the exam facts and links the course.
+- 15 new shared cloud native lessons (`cloudnative.*`) that other courses can reuse: what cloud native means,
+  container runtimes, service mesh, API request checks, CI/CD, GitOps tools, progressive delivery, serverless,
+  open standards, telemetry, cost, the CNCF, how Kubernetes is built, the landscape, and cloud native roles.
+
+## 23 Dec 2026 (Kubernetes: Zero to Pro, CB31, wm-content #76, #371)
+
+- **Kubernetes: Zero to Pro** is rebuilt and published at ₹129: a hands-on path from containers to production on
+  current Kubernetes (v1.38). It has 10 sections, 45 video lessons (about 3.5 hours), 18 labs and 10 quizzes.
+- **Labs:** they build one app, step by step, on your own three-node kind cluster in a GitHub Codespace. They cover:
+  - Pods, probes and resources;
+  - rollouts and rollbacks;
+  - Services, DNS, Gateway API and NetworkPolicies;
+  - ConfigMaps, Secrets and Postgres storage;
+  - scheduling, autoscaling and drains;
+  - RBAC and the restricted Pod Security level;
+  - Helm, Kustomize and GitOps;
+  - a troubleshooting drill;
+  - a production capstone.
+- **Current to December 2026:**
+  - **Kubernetes:** native sidecars, in-place resize, kuberc, nftables kube-proxy.
+  - **Networking:** Gateway API v1.6 with Envoy Gateway, and what replaced Ingress NGINX.
+  - **Tools:** Helm 4 with OCI charts.
+- **Existing learners:** everyone already enrolled (173 learners) keeps access. The old lessons were replaced after a
+  backup.
+- **For other courses:** 36 new shared Kubernetes lessons (`k8s-core.*`, `core-containers.*`) are ready for the CKA,
+  CKAD, KCNA and CKS courses to reuse.
+## 23 Dec 2026 (CKS: Certified Kubernetes Security Specialist Exam Prep, CB35, wm-content #69, #77, #365)
+
+- New course **CKS: Certified Kubernetes Security Specialist Exam Prep**, ₹149. It has 11 sections and 51 video
+  lessons (about 3 hr 55 min), following the six domains of the CNCF's CKS curriculum for Kubernetes v1.37.
+  - It covers network policies (including Cilium L7 rules), CIS benchmark fixes with kube-bench, ingress TLS, RBAC
+    and service accounts, API access and upgrades, AppArmor and seccomp, Pod Security Admission and admission
+    policies, Secrets encryption, gVisor, pod-to-pod encryption, image scanning, SBOMs, trusted registries, audit
+    logs, Falco and investigating a suspicious pod.
+  - It has 17 guided labs on one free practice cluster on the learner's own computer (kubeadm, containerd and Cilium
+    on two Multipass VMs), with an upgrade lab and a 60-minute timed mini exam, and 11 quizzes (110 questions).
+  - 36 new shared Kubernetes security lessons (`k8s-security`) are course-neutral and are reused by the CKA course.
+    10 lessons are reused from other courses. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **CKS Practice Exam 1** and **Practice Exam 2**: 40 questions in 120 minutes each, weighted by
+  domain like the real exam. They are linked from the course page.
+- Testing report: `docs/testing/cb35-cks.md`.
+
+## 23 Dec 2026 (Azure Administrator (AZ-104) Exam Prep, CB26, wm-content #65, #347)
+
+- New **Azure Administrator (AZ-104) Exam Prep**, published at ₹149. It replaces the old Coming-soon course with
+  18 sections, 71 video lessons (about 5.5 hours), 16 hands-on labs in your own Azure subscription and 18 quizzes,
+  following the five skill areas of the AZ-104 skills outline dated 17 April 2026:
+  - identities and governance
+  - storage
+  - compute
+  - networking
+  - monitoring and maintenance
+- Current to December 2026:
+  - private-by-default subnets and NAT gateway
+  - the Cold access tier and the redundancy conversion rules
+  - restoring blobs from versions
+  - App Service linked-database backup retirement
+  - Node 22
+  - ACR Tasks limits on free subscriptions
+  - Backup vaults and Azure Disk Backup
+  - Site Recovery for Azure VMs
+- Refreshed **AZ-104 practice tests**: two timed 50-question exams weighted like the real one, with 7 new questions
+  and every answer explained with Microsoft Learn links.
+- Everyone already enrolled (389 learners) keeps access to the new course at no charge.
+- 49 new shared Azure administration lessons (`az-admin.*`) are ready for the other Azure courses to reuse.
+
+## 23 Dec 2026 (Agentic DevOps Engineer Expert (AZ-401) Exam Prep, CB28, wm-content #61, #68, #348)
+
+- New **Agentic DevOps Engineer Expert (AZ-401) Exam Prep**, published at ₹149. It replaces the old Coming-soon
+  AZ-400 course at the same address.
+  - 16 sections, 100 video lessons, 15 hands-on labs in your own Azure DevOps and GitHub accounts, and 16 quizzes.
+  - It follows the five domains of the AZ-401 study guide.
+- The course page says plainly that **AZ-401 is still in beta**. One lesson explains that AZ-400 closes on
+  1 February 2027.
+- Current to December 2026:
+  - GitHub Agentic Workflows and the Copilot cloud agent.
+  - Azure SRE Agent and the Azure Copilot Observability Agent.
+  - The Azure DevOps MCP server.
+  - Workload identity federation with the Microsoft Entra issuer.
+  - GitHub Advanced Security for Azure DevOps.
+- New **AZ-401 practice tests**: two timed 50-question exams weighted like the real one, every answer explained
+  with Microsoft and GitHub documentation links.
+- Everyone already enrolled (106 learners) keeps access to the new course at no charge.
+- 30 new shared Azure DevOps lessons (Boards, Repos, Pipelines, Artifacts, environments and checks, service
+  connections, GitHub Advanced Security for Azure DevOps, monitoring) that other courses can reuse.
+
+## 23 Dec 2026 (WhatsApp Status video for Premium, MV-01..03)
+
+- New **WhatsApp Status video** that sells Premium, for the owner to post: a 30-second video, a 15-second cut and a
+  poster, in the site's colours and font, with real phone screenshots of the live site and a voice-over. Files and
+  suggested captions: `docs/marketing/whatsapp-status/`. Nothing on the site changed.
+
+## 23 Dec 2026 (AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep, CB24, wm-content #58, #64, #66)
+
+- New course **AWS Certified Solutions Architect – Professional (SAP-C03) Exam Prep**, ₹149. It has 15 sections and
+  103 video lessons (about 17 hr 29 min), following the five domains of AWS's SAP-C03 exam guide (live since
+  17 Nov 2026).
+  - It covers multi-account organizations and governance, hybrid and multi-Region networking, security at scale,
+    and new designs (multi-tenant SaaS, event-driven, edge, generative AI with Amazon Bedrock).
+  - It also covers cost and performance improvement, migration and modernization with AWS Transform, and
+    resilience and operations (disaster recovery, ARC, FIS, observability).
+  - It has 12 guided hands-on labs in the learner's own account, each with its cost and clean-up, and 15 quizzes
+    (150 questions).
+  - 25 new shared architecture lessons (`aws-arch`) are course-neutral. 75 lessons are reused from other AWS
+    courses, 7 of them from the new DevOps Professional module. No video names a course or an exam.
+  - Lesson 1 and lab 1 are free previews.
+- New mock tests **SAP-C03 Practice Exam 1** and **Practice Exam 2**: 75 questions in 180 minutes each, weighted by
+  domain like the real exam. They are linked from the course page.
+- Fix: 14 Associate lessons shared with this course said "SAA-C03" in their notes, and 3 also said it in their
+  videos. The wording is now neutral, and those 3 videos were re-rendered.
+- Testing report: `docs/testing/cb24-aws-sap.md`.
+
 ## 23 Dec 2026 (AWS Certified Cloud Practitioner (CLF-C02) Exam Prep, CB29, wm-content #57, #331)
 
 - New **AWS Certified Cloud Practitioner (CLF-C02) Exam Prep**. It replaces the old Coming-soon course of the same
@@ -44,8 +178,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 23 Dec 2026 (AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep, CB25, wm-content #60)
 
 - New course **AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep**: 18 sections and 95 video lessons,
-  following the six domains of the DOP-C02 exam guide. It imports as Coming soon and is published at ₹149 once every
-  lesson has its video.
+  following the six domains of the DOP-C02 exam guide. Published at ₹149 with every lesson's video
+  (95/95); lesson 1 is a free preview.
   - It covers pipelines with CodePipeline V2 and CodeBuild, testing and scanning, and deployments to EC2, Lambda, ECS
     (native blue/green, linear and canary) and EKS.
   - It covers CloudFormation, CDK, StackSets, Control Tower and Systems Manager.
