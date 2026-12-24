@@ -364,6 +364,14 @@ const COURSES = [
       g("doc", "#E11D48"), g("shield", "#16A34A")],
     accent: "#fb7185",
   },
+  {
+    slug: "networking-for-cloud-and-devops",
+    glow: "#0ea5e9", glow2: "#22c55e",
+    centre: { bg: "linear-gradient(145deg,#38bdf8,#0369a1)", mark: g("globe", "#fff") },
+    tiles: [c("amazonwebservices", "#232F3E"), c("googlecloud", "#4285F4"), c("kubernetes", "#326CE5"), c("nginx", "#009639"),
+      c("wireguard", "#88171A"), c("wireshark", "#1679A7")],
+    accent: "#38bdf8",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover

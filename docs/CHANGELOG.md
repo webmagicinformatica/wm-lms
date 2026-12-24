@@ -33,6 +33,21 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   linked to the course.
 - Testing report: `docs/testing/cb36-sc-500.md`.
 
+## 24 Dec 2026 (Cloud Computing Fundamentals, CB44, wm-content #91, #96, wm-lms #394, #402)
+
+- **New course published: Cloud Computing Fundamentals**, ₹129. It fills the empty Coming-soon page.
+  - 12 sections and 47 video lessons (about 3 hr 43 min): a vendor-neutral beginner course that explains the cloud
+    once and shows AWS, Microsoft Azure and Google Cloud side by side.
+  - Topics: what the cloud is (NIST's five characteristics), service and deployment models, shared responsibility,
+    regions and zones, compute, storage, networking, databases and AI services, identity and security, pricing and
+    cost control, monitoring, infrastructure as code, well-architected design, migration, choosing a provider and
+    cloud careers.
+  - 8 guided labs on free tiers (budgets and MFA, the cloud shells, a VM, Cloud Run, a static website, a virtual
+    network, IAM and the pricing calculators), each with a clean-up. 12 quizzes (120 questions).
+  - 29 new shared lessons (`cloud-fund`) plus 18 reused library lessons. No video names a course.
+  - Lesson 1 and the first lab are free previews.
+- Testing report: `docs/testing/cb44-cloud-fundamentals.md`.
+
 ## 24 Dec 2026 (Google Cloud Foundation, CB38, wm-content #86)
 
 - **New course published: Google Cloud Foundation**, ₹129. It fills the empty Coming-soon page.
