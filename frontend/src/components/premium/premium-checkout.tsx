@@ -11,6 +11,14 @@ import {
   verifyPremiumAutopayAction,
   verifyPremiumOrderAction,
 } from "@/app/premium/actions";
+import {
+  AUTOPAY_CONFIRMING_LATER_MESSAGE,
+  CONFIRMING_LATER_MESSAGE,
+  SITE_UPDATED_MESSAGE,
+  confirmPayment,
+  isStaleAction,
+  reloadSoon,
+} from "@/lib/checkout-resilience";
 import { formatMoney } from "@/lib/format-money";
 import type { AutopayStatus } from "@/lib/premium-status";
 
@@ -57,6 +65,12 @@ export function PremiumCheckout({
   const monthlyMoney = formatMoney(monthly, "INR");
 
   function fail(err: unknown) {
+    if (isStaleAction(err)) {
+      // A page from before a deploy: Next's own error text isn't for buyers.
+      setError(SITE_UPDATED_MESSAGE);
+      reloadSoon();
+      return;
+    }
     setError(
       err instanceof Error && err.message !== "timeout"
         ? err.message
@@ -85,13 +99,17 @@ export function PremiumCheckout({
           razorpay_signature: string;
         }) => {
           setBusy("Confirming payment…");
-          const verified = await verifyPremiumAutopayAction(response);
-          if (verified.ok) {
+          const confirmed = await confirmPayment(() => verifyPremiumAutopayAction(response));
+          if (confirmed.status === "paid") {
             setBusy("You're Premium! Setting up…");
             router.push(active ? "/student/profile?tab=security#premium" : "/student/onboarding");
-          } else {
-            setError(verified.error);
+          } else if (confirmed.status === "refused") {
+            setError(confirmed.error);
             setBusy(null);
+          } else {
+            // Paid but not confirmed yet: keep the button disabled so nobody pays twice.
+            setError(AUTOPAY_CONFIRMING_LATER_MESSAGE);
+            setBusy("Payment received, confirming…");
           }
         },
         modal: { ondismiss: () => setBusy(null) },
@@ -122,13 +140,16 @@ export function PremiumCheckout({
         order_id: order.razorpay_order_id,
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           setBusy("Confirming payment…");
-          const verified = await verifyPremiumOrderAction(order.order_id, response);
-          if (verified.ok) {
+          const confirmed = await confirmPayment(() => verifyPremiumOrderAction(order.order_id, response));
+          if (confirmed.status === "paid") {
             setBusy("You're Premium! Setting up…");
             router.push("/student/onboarding");
-          } else {
-            setError(verified.error);
+          } else if (confirmed.status === "refused") {
+            setError(confirmed.error);
             setBusy(null);
+          } else {
+            setError(CONFIRMING_LATER_MESSAGE);
+            setBusy("Payment received, confirming…");
           }
         },
         modal: { ondismiss: () => setBusy(null) },
