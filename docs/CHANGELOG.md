@@ -9,7 +9,14 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   description adds how many courses the path has and which one to start with. The page heading and the names on
   cards don't change.
 - **Azure Foundation no longer competes with the AZ-104 course in search.** Its description now ends "The base for
-  every Azure certification." (wm-content #WMCPR). Keyword map: `docs/seo/keyword-map.md`.
+  every Azure certification." (wm-content #106). Keyword map: `docs/seo/keyword-map.md`.
+## 24 Dec 2026 (Share images for learning paths and certification pages)
+
+- Sharing a learning path or certification page on WhatsApp, LinkedIn, X or Slack now shows a **generated preview
+  card**, like courses already do: the brand, "Career path", "Learning path" or "Certification", the title, a few
+  facts (courses, labs, exam length) and the page's picture. A certification page uses its exam-prep course's
+  cover, and a path without its own picture uses its first course's cover.
+- New path pictures for AWS, Cloud Security Engineer and Platform Engineer / SRE (`ops/learning-path-images/`).
 
 ## 24 Dec 2026 (Jobs section: only jobs with a matching title, PATH-11)
 

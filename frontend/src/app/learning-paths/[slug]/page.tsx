@@ -93,7 +93,8 @@ export async function generateMetadata({
     title: seo.title,
     description: seo.description,
     path: `/learning-paths/${slug}`,
-    image: path.thumbnail_url,
+    // Generated preview with the title on it (opengraph-image.tsx).
+    image: `/learning-paths/${slug}/opengraph-image`,
   });
 }
 
