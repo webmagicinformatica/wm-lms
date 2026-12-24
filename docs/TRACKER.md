@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 221 | 6 | 15 | 25 |
+| 221 | 7 | 15 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -71,8 +71,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
-| Y-40 | **SEO choices** (SEO-08, SEO-11): (1) confirm or change the proposed leader course for each topic (list in Claude's reply of 24 Dec); (2) weak courses: (a) stay on Google, just not featured (recommended), or (b) hidden from Google until fixed | Tell Claude |
-| Y-39 | **Search Console data, by export** (SEO-15): adding the robot account fails with "email not found", a known Google bug for new service accounts. Instead, in Search Console as info@webmagicinformatica.com: (1) **Performance → Search results**, date **Last 3 months**, **Export → Google Sheets**; (2) **Indexing → Pages**, **Export → Google Sheets**; then open each of the 8 "Why pages aren't indexed" reasons and export it too. Share the sheets with the Google account you use with Claude and tell Claude | Search Console + Google Drive |
+| Y-40 | **Weak courses and Google** (SEO-11): (a) they stay on Google, just not featured (Claude's recommendation), or (b) they are hidden from Google until fixed. Leaders: Claude picks (owner, 24 Dec) | Tell Claude |
+| Y-39 | **Connect Search Console to Claude** (SEO-16; owner chose full API access, 24 Dec): about 10 minutes in Google Cloud (project webmagic-prod) and one script on the VM. Steps: [`ops/search-console/README.md`](../ops/search-console/README.md). No code or token goes in chat. Then tell Claude "Search Console is connected" | Google Cloud + VM |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
@@ -311,14 +311,15 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-05 | done | Azure Foundation SEO title and first line use searched terms ("Azure course", "hands-on labs", "AZ-104"); H1 unchanged (Y-38) (wm-content #15) | Content | Claude |
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
-| SEO-08 | done | Decision (owner, 24 Dec): Azure Foundation is the face of all Azure courses; name kept. Leaders for other topics wait on Y-40 | Decision | You |
+| SEO-08 | done | Decision (owner, 24 Dec): Claude picks the leader course per topic. **Azure: Azure Foundation**, chosen by Claude on merit (broadest beginner course, 42 labs, one per lesson, against 10–16 in the exam courses; the searches "Azure course" and "Azure training" come mostly from beginners; the exam courses keep their exam-code searches). Other leaders as in BLUEPRINT v85; revisited when the quality score (SEO-11) has data | Decision | Claude |
 | SEO-09 | todo | Keyword map: one search phrase per course (`docs/seo-keyword-map.md`); Azure Foundation stops competing with the AZ-104 course | Content | Claude |
 | SEO-10 | todo | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog | Frontend | Claude |
 | SEO-11 | todo | Quality score per course (admin only) from completion, lesson ratings, refunds, videos, labs, enrolments; plus a "Leader of its topic" switch | Full stack | Claude |
 | SEO-12 | todo | SEO launch checklist for new courses (in the course workflow and admin help) | Docs + content | Claude |
 | SEO-13 | todo | Ask learners who finished a course for a rating; show stars on course pages | Full stack | Claude |
 | SEO-14 | todo | Monthly SEO report per leader page from Search Console | Research | Claude |
-| SEO-15 | blocked | Read the Search Console exports (8 not-indexed reasons, queries, pages); waits on Y-39 | Research | Claude |
+| SEO-15 | blocked | Read Search Console through the API (8 not-indexed reasons, queries, pages) and fix what's needed; waits on Y-39 | Research | Claude |
+| SEO-16 | in_progress | Full Search Console API access through the owner's sign-in (OAuth): `ops/search-console/` (`connect.py` once, `gsc.py` for sessions). Waits on the owner's one-time setup (Y-39) | Ops | Claude |
 
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
