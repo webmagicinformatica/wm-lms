@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 75** · 24 Dec 2026
+**Version 77** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,73 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (`microsoft-azure-security-technologies`, was AZ-500) · improved before building (v77)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build CB36 end to end, written in this session (no API key),
+render by hand and publish once every lesson has its video. Tracker: "Course build: Cloud and AI Security Engineer
+(SC-500) Exam Prep" (CB36-xx). Brief `docs/briefs/cb36.md`. Models: CB28 (AZ-401, v66), CB26 (AZ-104, v65).
+
+- **What is live** (`course_learner_records`, run 51482293721): Coming soon, ₹3,000, 5 sections, 42 old AZ-500 lessons
+  (no videos, none shared), 9 quizzes, 19 labs; **288 enrolments** (287 manual, 1 free); orders: one ₹0 FREE and two
+  Razorpay orders that were created but never paid (no money taken); no lesson progress, bookmarks, notes, ratings,
+  posts, quiz attempts or lab progress. Under "Same rule for all" the old lessons are replaced on the safe import path
+  (Blob backup, dry run, then apply) and all 288 keep access at no charge; the enrolment count is checked afterwards.
+- **Exam research (24 Dec):** **AZ-500 and Azure Security Engineer Associate retired on 31 Aug 2026.** The successor is
+  **SC-500 "Implementing End-to-End Security Controls for Cloud and AI Workloads"** (Microsoft Certified: Cloud and AI
+  Security Engineer Associate; beta May 2026, generally available since about July 2026; study guide updated 30 Nov
+  2026): identity, access and governance 20–25%, storage, databases and networking 25–30%, compute (including AI)
+  20–25%, security posture 20–25%; 120 minutes, pass 700, ten languages, free Practice Assessment. Transcribed to
+  wm-content `generator/inputs/exam-guides/microsoft-azure-security-technologies.md`. New against AZ-500: AI security
+  (AI gateway in API Management for Microsoft Foundry, Foundry guardrails for agents, Defender for AI Services and the
+  Data and AI security dashboard, Microsoft Entra Agent ID and Conditional Access for agents, blast radius in Defender
+  XDR, Purview DSPM for AI, SharePoint oversharing, Copilot Studio runtime protection, agents in the Microsoft 365
+  admin center), Microsoft Entra Private Access, Azure Virtual Network Manager, Defender EASM, Azure Machine
+  Configuration and Microsoft Security Copilot. Current state taught: Sentinel's Azure portal experience retires on 31
+  Mar 2027 (Defender portal), the Log Analytics agent is retired (Azure Monitor Agent), Qualys VA retired (Defender
+  Vulnerability Management), Azure Disk Encryption is scheduled to retire (encryption at host).
+- **Improved:**
+  - **Same slug, retitled** "Cloud and AI Security Engineer (SC-500) Exam Prep" (enrolments and search stay); the
+    first lesson explains that AZ-500 retired and what SC-500 adds; the page says "replaces AZ-500".
+  - **20 sections following the four skill areas, 96 lessons (₹149 band):** 59 **new shared lessons
+    `azure-sec.01–.59`** registered in wm-content `generator/inputs/azure-shared.md` (#83), course-neutral for later
+    Azure and security courses; 5 course-only lessons (the exam, four scenario reviews); 32 reused library lessons
+    (`az-core`, `az-admin`, `az-devops`, `az-ai`, `core-security`, `core-exam`) instead of duplicates.
+  - **14 labs** in the learner's own subscription (resource group `rg-sc500-labs`), each with a cost note and clean-up;
+    expensive services (Azure Firewall, VPN gateways, WAF_v2, Front Door Premium, EASM, Security Copilot capacity) are
+    taught but never deployed in a lab; paid Defender plans are switched on only where a lab says so and off again in
+    clean-up. 20 quizzes of 10.
+  - **Mock pack `cloud-and-ai-security-engineer-sc-500` (new; no AZ-500 pack existed):** two practice exams of 50
+    by domain weight (11/14/12/13), 120 minutes, 70% to pass, written in the session, independent accuracy review,
+    `import_mock_tests`, course linked to the certification.
+
+### Course build: Google Cloud Foundation (`google-cloud-foundation`) · improved before building (v76)
+
+Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 33 of `docs/curriculum-resume.md` end to end in its
+own session (brief `docs/briefs/cb38.md`), **written in the session, no API key**, rendered by hand-dispatched runs and
+published by size. Tracker: "Course build: Google Cloud Foundation" (CB38-xx).
+
+- **What was there:** a Coming-soon shell with no sections or lessons (`course_learner_records` run 51482293946: ₹0,
+  0 enrolments, 0 orders, no progress), so the import simply fills it; nothing is replaced.
+- **Not an exam course:** a hands-on foundation that the Cloud Digital Leader (CB39) and Associate Cloud Engineer
+  (CB40) courses build on. The **Associate Cloud Engineer guide v4.0** (live 30 Jun 2026) was used as the scope check,
+  so CB40 can list the shared lessons with its own exam tags.
+- **Current state taught (read 24 Dec on cloud.google.com):** Container Registry is gone (Artifact Registry);
+  `gcloud storage` replaces gsutil; Compute Engine customer-supplied encryption keys deprecated (Jun 2026, shutdown Jun
+  2027), NVIDIA P100 shut down (Sep 2026), P4 and T4 deprecated (Aug 2026); CMEK can be added to existing disks without
+  downtime (Dec 2026); C4/N4 use Hyperdisk only; GKE Autopilot recommended, Policy Controller deprecated (Dec 2026);
+  Cloud Run services, jobs and worker pools with request- or instance-based billing; Cloud Run functions (was Cloud
+  Functions); Cloud NGFW policies with secure tags; deny policies, principal access boundaries and Privileged Access
+  Manager; Gemini Cloud Assist (investigations need Premium Support since Apr 2026), Cloud Hub and Personalized Service
+  Health; Gemini Enterprise Agent Platform (was Vertex AI).
+- **Shape:** 10 sections, **47 lessons**: 36 new shared `gcp-core.*` lessons (registry wm-content
+  `generator/inputs/gcp-shared.md`, #80, written course-neutral; CB39's concept lessons are `gcp-cdl.*`), 2 course-only
+  lessons (start here; reference architecture and next steps) and 9 reused (`gcp-start.01`/`.02`, `gcp-iam.01`,
+  `gcp-ops.04`/`.05`, `gcp-security.01`/`.02`, `core-containers.01`, `k8s-core.01`). **17 labs** in the learner's own
+  lab project with Cloud Shell, a budget alert from the first lab, e2-micro VMs, and a clean-up step in each (load
+  balancers and the GKE cluster deleted the same day); **10 quizzes** (100 questions). Price **₹129** (35–50 lessons).
+- **Quality:** commands checked against the current gcloud reference (no Google Cloud account in this sandbox, so labs
+  are desk-checked, not run); two independent reviews split by sections; every reused lesson's job checked for
+  `course_title: ""`.
 ### Course build: Google Cloud Digital Leader Exam Prep (`google-cloud-digital-leader`) · improved before building (v75)
 
 Owner (24 Dec, wave 8: "Okay work on next 5 courses"): build row 34 of `docs/curriculum-resume.md` end to end and
@@ -920,17 +987,17 @@ CB26 (AZ-104), CB19 (AI-103).
   the Azure Monitor OpenTelemetry Distro. Transcribed to wm-content `generator/inputs/exam-guides/<slug>.md`.
 - **Improved:**
   - **Renamed** to "Azure AI Cloud Developer (AI-200) Exam Prep"; the slug stays (links and enrolments keep working).
-  - **14 sections following the four skill areas**: start here (SDKs and credentials); images and ACR; App Service
+  - **15 sections following the four skill areas**: start here (SDKs and credentials); images and ACR; App Service
     containers; Container Apps and KEDA; AKS; Cosmos DB for NoSQL; vector search and change feed; PostgreSQL and
     pgvector; Azure Managed Redis; Service Bus; Event Grid; Azure Functions; Key Vault and App Configuration;
     OpenTelemetry and KQL; exam review.
-  - **About 57 lessons (₹149 band):** about 31 **new shared developer-depth lessons `az-dev.*`** (course-neutral,
+  - **57 lessons (₹149 band):** 31 **new shared developer-depth lessons `az-dev.*`** (course-neutral,
     registered in wm-content `generator/inputs/azure-shared.md`), 3 course-only (exam intro and two scenario
-    reviews), and about 23 reused library lessons instead of duplicates: `core-exam` (5), `az-core.01/.28`, CB26's
+    reviews), and 23 reused library lessons instead of duplicates: `core-exam` (5), `az-core.01/.28`, CB26's
     `az-admin.25/.27/.28/.43` (ACR, Container Apps, App Service plans, KQL), CB28's `az-devops.25/.26/.28/.29`
     (managed identities, Key Vault, Application Insights, App Configuration), CB27's `az-arch.05` (messaging
     compared), `k8s-dev.02`, `k8s-core.04/.32`, `core-ai.07/.08` (embeddings, RAG) and `core-obs.04`.
-  - **About 11 labs that cost cents** in the learner's own subscription (East US, Cloud Shell with Python, resource
+  - **12 labs that cost cents** in the learner's own subscription (East US, Cloud Shell with Python, resource
     group `rg-ai200-labs`), each with a cost note and clean-up; serverless or burstable tiers only (Cosmos DB
     serverless, PostgreSQL Burstable B1ms, AKS Free tier with one small node, Service Bus Standard deleted at the end).
   - **New mock pack `azure-ai-cloud-developer-ai-200`** (no AZ-204 pack existed): 2 × 50 questions by skill-area weight,
@@ -2472,6 +2539,8 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **AZ-500 course retargeted to SC-500, enrolled learners keep access (CB36, v77):** Microsoft retired AZ-500 on 31 Aug 2026; SC-500 (Cloud and AI Security Engineer Associate) replaced it. Same slug `microsoft-azure-security-technologies`, retitled "Cloud and AI Security Engineer (SC-500) Exam Prep". The old 42-lesson course (288 enrolments, no money taken, no progress) is replaced through the safe import under "Same rule for all"; all 288 keep access at no charge. |
+| 24 Dec | **Google Cloud Foundation (CB38): nothing to replace (brief rule, v76):** `course_learner_records` (run 51482293946) showed a Coming-soon shell with no lessons, enrolments, orders or progress, so the import fills it; CB38 owns the shared `gcp-core.*` lessons (registry `gcp-shared.md`) that CB39 and CB40 reuse. |
 | 23 Dec | **Kubernetes: Zero to Pro (CB31): replace the old lessons (brief rule, v73):** `course_learner_records` showed 173 active enrolments (172 manual, 1 free), one ₹0 order and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the old 32 lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 23 Dec | **Retire the short `kubernetes-essentials-cka-ckad` course into CKA Exam Prep (CB33)** (owner brief `docs/briefs/cb33.md`): it had 35 lessons without videos and one free enrolment with no progress, so `retire_course` moves it to `cka-exam-prep`; the old URL redirects through `RETIRED_COURSES` (site PR sent to the parent). CKA is written in the session, no API key, English only, ₹149 by size. |
 | 23 Dec | **AZ-305 (CB27): replace the old lessons** (owner, via the parent: "Replace; tiny progress is fine"): replace on the safe import path, backup first; clear the 1 lesson-progress row and the 1 quiz attempt; everyone keeps access; enrolments checked still 317. Standing rule for course builds: stop and ask only if real money was paid or more than about 10 learners have progress. |

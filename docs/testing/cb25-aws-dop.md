@@ -81,10 +81,14 @@ CHANGELOG, mock pack) and this report; wm-course-renderer #112 (jobs), #114 (Sec
 - **Stills of the start and end of all 58 reused videos** (current renderer, `--stills auto --no-voice`): title cards
   show only "WebMagic Informatica", the lesson title and subtitle; end cards say "Thanks for learning with us". No
   course name appears.
-- **Known gap (agreed with the parent):** the 13 reused Security Specialty lessons now have shared-style outros in
-  wm-content and in their renderer jobs (renderer #114), and are claimed for re-render (`rerender_video_lessons
-  --apply`, 13/13). Their published videos still end with "Next: <topic>" from the Security Specialty order, as the
-  stills show. `only` takes one job per run, so they are re-rendered one at a time after the wave-6 renders, not now.
+- **The 13 reused Security Specialty lessons (CB25-12, done 24 Dec):** they now have shared-style outros in
+  wm-content and in their renderer jobs (renderer #114). Their earlier videos ended with "Next: <topic>" from the
+  Security Specialty order. Once no wave-6/7 daily run was pending or running, each was re-rendered with its own daily
+  `only` run, one at a time and only when the queue was empty (runs 51464356042 to 51484698910, 23 Dec 23:32 to
+  24 Dec 01:49 UTC). All 13 runs succeeded, and `state/published.json` shows a new video for each. End stills of the
+  13 jobs show only "Thanks for learning with us / See you in the next lesson", with no "Next:" line and no course name.
+
+![Security Specialty outros after re-render](screenshots/cb25-scs-outros.jpg)
 
 ![Reused lessons, stills 1](screenshots/cb25-reused-stills-1.jpg)
 ![Reused lessons, stills 2](screenshots/cb25-reused-stills-2.jpg)
