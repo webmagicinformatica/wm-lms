@@ -7,8 +7,8 @@
 `GET /api/catalog/courses/{slug}/topic-path` returns the course's topic (TECHNOLOGY) learning path and that path's
 first live course (`app/services/topic_path.py`). The course page shows a card under the course facts:
 
-- on the first course: "**Start here.** This is the first of 10 courses in the Microsoft Azure learning path."
-- on the others: "New to Microsoft Azure? **Start with Azure Foundation**, the first of 10 courses in the learning path."
+- on the first course: "**Start here.** This is the first course of the learning path."
+- on the others: "New to Microsoft Azure? **Start with Azure Foundation**, the first course of the path."
 - both: "See the Microsoft Azure learning path ›".
 
 A course on several topic paths gets the one where it sits nearest the start, then the shorter path, then the slug.
@@ -29,6 +29,15 @@ Career-track and draft paths are ignored; a course on no topic path shows no car
 Found while checking and fixed: on phone the arrow sat apart from the wrapped link text, and the link's two lines
 were spaced wider than the paragraph above it.
 
-## Independent review
+## Independent review (a separate agent)
 
-See the PR.
+Nothing serious: SQL, endpoint, route and DB test correct. Fixed:
+
+| Finding | Fix |
+|---|---|
+| A course listed twice on a path counted twice (count, position) | counted once, at its first place |
+| "first of N courses" counted only live courses; the path page also lists coming-soon ones | the card no longer gives a count: "the first course of the path" |
+| Fetched for enrolled learners, who never see the card | skipped when enrolled |
+| Icon not hidden from screen readers | `aria-hidden` on its wrapper |
+| A path title ending "learning path" would read twice | guarded |
+| The endpoint doesn't check the hidden-courses switch | kept, like the sibling `/career` and `/reviews` endpoints (public titles only) |

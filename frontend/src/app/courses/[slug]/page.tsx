@@ -164,7 +164,10 @@ export default async function CourseDetailPage({
   // SEO-10: "New to <topic>? Start with <first course>" (public data, cached).
   const [practice, topicPath] = await Promise.all([
     apiFetch<MockPracticeCard | null>(`/api/mock-tests/for-course/${course.id}`).catch(() => null),
-    publicFetch<CourseTopicPath | null>(`/api/catalog/courses/${slug}/topic-path`).catch(() => null),
+    // Only the visitor view shows it; enrolled learners get their own course view.
+    isEnrolled
+      ? Promise.resolve(null)
+      : publicFetch<CourseTopicPath | null>(`/api/catalog/courses/${slug}/topic-path`).catch(() => null),
   ]);
   const practiceCard =
     practice && (!session || session.role === "STUDENT" || session.role === "ADMIN") ? (

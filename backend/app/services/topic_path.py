@@ -49,10 +49,12 @@ async def topic_path_for_course(db: AsyncSession, course_id: uuid.UUID) -> Topic
     ).all()
     paths: dict[uuid.UUID, dict] = {}
     for pid, ptitle, pslug, order, cid, ctitle, cslug, cstatus in rows:
-        p = paths.setdefault(pid, {"title": ptitle, "slug": pslug, "live": [], "own_order": None})
-        if cid == course_id:
+        p = paths.setdefault(pid, {"title": ptitle, "slug": pslug, "live": [], "seen": set(), "own_order": None})
+        # A course listed twice on a path counts once, at its first place.
+        if cid == course_id and p["own_order"] is None:
             p["own_order"] = order
-        if cstatus == CourseStatus.PUBLISHED:
+        if cstatus == CourseStatus.PUBLISHED and cid not in p["seen"]:
+            p["seen"].add(cid)
             p["live"].append((order, cid, ctitle, cslug))
     best: tuple | None = None
     for p in paths.values():
