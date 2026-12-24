@@ -1361,7 +1361,7 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-37 | todo | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
 | P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
 | P8-39 | done | Decisions (owner, 23 Dec): no "dabeer.ai" or "subscribe" in any video (narration, screen, captions, chapters); Kokoro `am_fenrir` for every lesson, never the owner's voice; lab videos off the site until re-made | Decision | You |
-| P8-40 | todo | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back) | Backend | Claude |
+| P8-40 | in_progress | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back) | Backend | Claude |
 | P8-41 | todo | Re-make the ~50 lab videos as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |

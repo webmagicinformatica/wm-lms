@@ -58,3 +58,20 @@ logs are public and some of these videos are unlisted.
   lapses.
 - `restore_youtube_lessons <lesson_id> --apply`: the way back. The lesson plays its saved YouTube video again, its
   Blob upload is deleted and the claim is released.
+
+## clear_youtube_lab_videos and restore_youtube_lab_videos (P8-40)
+
+The old lab walkthrough videos on YouTube carry the old dabeer.ai branding, so they come off the site until they are
+re-made (owner decision P8-39, 23 Dec 2026). The labs stay: learners still see each lab's written guide. Nothing is
+deleted from YouTube. Both take lab ids, `--course <slug>` (repeatable: the labs attached to that course) and/or
+`--all`, and are dry runs unless `--apply`. Like the lesson scripts they print lab ids, titles and a fingerprint of
+each YouTube id (`yt#` + first 10 hex digits of its sha256), plus counts, **never the video links**.
+
+- `clear_youtube_lab_videos --all --apply`: for every lab whose video is a YouTube link (in a course or not), saves
+  the YouTube id on the lab's pipeline row (`video_pipeline_labs.youtube_id`) and clears the lab's video. Its
+  duration and everything else stay. Other-language videos are left as is and named in the outcome. Labs with no
+  video or another kind of video are skipped; running it again changes nothing. The video pipeline can then fill
+  the lab like any lab with no video.
+- `restore_youtube_lab_videos <lab_id> --apply` (or `--course`, or `--all`: every lab with a saved id): the way
+  back. A lab that still has no video plays its saved YouTube video again; a lab with a video now ("it has a video
+  now; restore by hand") is never overwritten. The saved id stays.
