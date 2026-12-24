@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Path and certification scripts, PATH-03, PATH-06)
+
+- Admin scripts (run through "Run a course setup script", dry run first):
+  - **`update_learning_path`** now adds courses to a path, removes a course only when the data file names it under
+    `remove`, can create a new path, and sets job roles and keywords once the jobs section ships;
+  - **`update_certification_path`** sets a certification page's prep courses (in order, with stage labels), exam
+    facts, domains and FAQs, and can create a page;
+  - **`create_coming_soon_courses`** creates planned courses as Coming-soon pages ("Notify me", no lessons yet,
+    a price so the page never reads ₹0); it never touches a Published course or one that already has lessons.
+- Data for **all 39 certification pages**: each lists the courses to take before the exam course (for example
+  CKS now lists Kubernetes and the CKA course first; AZ-305 lists AZ-104).
+- A PR check validates every path, certification and Coming-soon data file.
 ## 24 Dec 2026 (More labs: Google Cloud Professional Agentic Architect, LAB-10, wm-content #101)
 
 - **13 new guided labs** in Google Cloud Professional Agentic Architect Exam Prep (17 → 30). Each exam objective now has hands-on practice: CX Agent Studio flows, Workflow Builder, multimodal data, a sandboxed coding agent, model choice, Agents CLI, a custom MCP server with Agent Registry, RAG Engine reranking, Agent Runtime with Memory Bank, continuous evaluation, troubleshooting, OAuth tool calls with a Principal Access Boundary, and Sensitive Data Protection.

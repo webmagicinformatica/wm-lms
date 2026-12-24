@@ -1,0 +1,17 @@
+{
+  "slug": "google-cloud-associate-cloud-engineer",
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-associate-cloud-engineer",
+      "stage": "Exam prep"
+    }
+  ]
+}

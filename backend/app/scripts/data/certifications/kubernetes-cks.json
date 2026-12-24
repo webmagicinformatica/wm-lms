@@ -1,0 +1,21 @@
+{
+  "slug": "kubernetes-cks",
+  "courses": [
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "cka-exam-prep",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "cks-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "azure-fundamentals-az-900",
+  "courses": [
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-azure-fundamentals",
+      "stage": "Exam prep"
+    }
+  ]
+}

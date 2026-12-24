@@ -1,0 +1,21 @@
+{
+  "slug": "argo-capa",
+  "courses": [
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "gitops-with-argo-cd",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "capa-argo-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

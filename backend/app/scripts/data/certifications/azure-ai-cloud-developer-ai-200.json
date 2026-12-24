@@ -1,0 +1,21 @@
+{
+  "slug": "azure-ai-cloud-developer-ai-200",
+  "courses": [
+    {
+      "slug": "intro-to-python",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-certified-azure-developer-associate",
+      "stage": "Exam prep"
+    }
+  ]
+}

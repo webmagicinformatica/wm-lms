@@ -1,0 +1,25 @@
+{
+  "slug": "aws-cloudops-engineer-associate",
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-sysops-administrator",
+      "stage": "Exam prep"
+    }
+  ]
+}

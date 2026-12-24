@@ -1,0 +1,25 @@
+{
+  "slug": "aws-generative-ai-developer-professional",
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "generative-ai-on-aws-bedrock",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "llmops-running-ai-in-production",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-generative-ai-developer-professional-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

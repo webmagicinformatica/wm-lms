@@ -1,0 +1,21 @@
+{
+  "slug": "github-administration-gh-100",
+  "courses": [
+    {
+      "slug": "git-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "github-foundations-gh-900-exam-prep",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "github-administration-gh-100-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}
