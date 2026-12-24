@@ -2730,11 +2730,11 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      exam-code searches and link to it. Others: AWS Solutions Architect Associate (AWS Foundation is thin: 2
      quizzes, ~4 h), Google Cloud Foundation, DevOps CI/CD, Docker: Zero to Pro, Kubernetes for Beginners, Linux
      for Beginners, Terraform for Beginners, AI for Beginners, DevSecOps. Revisited when SEO-11 has data.
-  2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo-keyword-map.md`; leaders get the
+  2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo/keyword-map.md`; leaders get the
      broad phrase ("Azure course"), exam courses their code ("AZ-104 course"). SEO titles ≤ 40 characters,
      descriptions ≤ 160. Azure Foundation's description points to all the Azure exams, not AZ-104 alone.
   3. **Links point to the leader** (SEO-10): the topic path page shows the leader first as "Start here" and
-     targets "<topic> courses"; each course in the topic links to the leader ("New to Azure? Start with Azure
+     targets "<topic> learning path" (the leader owns "<topic> course"; SEO-22); each course in the topic links to the leader ("New to Azure? Start with Azure
      Foundation"); the homepage and menu feature leaders; blog posts link their topic's leader.
   4. **Quality score** (SEO-11): admin-only, from data the site has: completion rate, lesson ratings, refunds,
      videos and recorded labs, enrolments; later Search Console clicks. High scores get the featured places;
