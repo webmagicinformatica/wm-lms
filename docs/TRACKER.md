@@ -294,6 +294,27 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Google Cloud Digital Leader Exam Prep (owner, 24 Dec)
+
+`google-cloud-digital-leader`, row 34 of `curriculum-resume.md` ("existing, content replaced"), wave 8, its own
+session (brief `docs/briefs/cb39.md`; plan BLUEPRINT v75). Written in the session, no API key. Content lives in
+`wm-content`; this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB39-00 | done | Decisions (owner, 22-24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; shared Google Cloud lessons via `gcp-shared.md` (CB39 owns `gcp-cdl.*`); existing learners "Replace; tiny progress is fine"; CDL mock pack; render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
+| CB39-01 | done | Exam research 24 Dec: certification page and the exam guide launched 12 Aug 2026: 6 sections ~18/18/18/18/18/10%, 90 min, 50-60 q, US$99, 5 languages, 3 years, renewal exam 20 q; transcribed to wm-content `generator/inputs/exam-guides/`, notes in `generator/inputs/research/`. 2026 names: Agent Platform, Managed Service for Apache Spark, Data Studio (Looker Studio until Apr 2026), Google Security Operations | Planning | Claude |
+| CB39-02 | done | Learner records (`course_learner_records`, run 51482346695): Coming soon, ₹1,500, 16 sections, 42 old lessons (no videos, none shared), 8 quizzes, 8 labs; **9 enrolments (manual); 0 orders; 1 lesson-progress row; 3 community posts (course-level)**; 0 bookmarks, notes, ratings, quiz attempts, lab progress. Counts sent to the parent | Quality | Claude |
+| CB39-02a | done | **Decision (owner rule "Replace; tiny progress is fine", v75):** no money taken, no real progress: replace the old lessons on the safe import path (`replace` + `clear_progress`, backup first); all 9 keep access at no charge; enrolments checked afterwards | Decision | You |
+| CB39-03 | done | Plan (BLUEPRINT v75): registry wm-content `generator/inputs/gcp-shared.md` (#81); 15 sections, 60 lessons (45 new shared `gcp-cdl.*`, 4 course-only, 11 reused), 10 labs, 15 quizzes; outline `generator/inputs/outlines/google-cloud-digital-leader.py` (wm-content branch `claude/cb39-gcp-cdl`) | Planning | Claude |
+| CB39-04 | in_progress | Write in the session (one subagent at a time) and save through `tools/ingest_answers.py`: 49 lessons, 15 quizzes, 10 lab guides; validate 0 errors, `check` 0 problems, unit tests pass | Content | Claude |
+| CB39-05 | todo | Two independent reviews split by sections; fix every finding | Quality | Claude |
+| CB39-06 | todo | Import: wm-content PR dry run, merge (Coming soon); manual Import with `replace` + `clear_progress` (dry run, then apply); enrolments still 9 | Content | Claude |
+| CB39-07 | todo | Renderer sync (English, `course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs by hand under the queue rule until every lesson has its video; stills of reused lessons (P10-42) | Content | Claude |
+| CB39-08 | todo | Mock pack `google-cloud-digital-leader`: 2 × 55 questions by the guide's weights, written in-session, independent accuracy review, `import_mock_tests`, course linked to the certification | Content | Claude |
+| CB39-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, lesson, lab, pack); report `docs/testing/cb39-gcp-cdl.md`; CHANGELOG; cover with render.js and `set_course_images` | Quality | Claude |
+| CB39-10 | todo | Publish at ₹149 with `set_course_price_and_publish` (dry run, then `--apply`) | Publishing | Claude |
+
 ## Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (owner, 24 Dec; was AZ-500)
 
 `microsoft-azure-security-technologies`, row 30 of `curriculum-resume.md` ("existing, content replaced"), wave 8, its
