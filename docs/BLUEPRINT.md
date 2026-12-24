@@ -883,7 +883,7 @@ but planned so the Terraform Associate course (row 46) reuses it.
   (`core-iac.01`–`.03`), registered in wm-content `generator/inputs/tf-shared.md` (wm-content #90), written
   course-neutral; 2 course-only lessons (start here; production checklist and next steps); 2 reused (`core-security.06`,
   `core-iac.06`). **16 labs** in a GitHub Codespace (Terraform 1.17 and Docker-in-Docker): the Docker provider builds
-  real containers, networks and volumes; MinIO is the S3-compatible backend with locking; Vault runs as a dev server;
+  real containers, networks and volumes; SeaweedFS (an S3-compatible store in a container) is the backend with locking; Vault runs as a dev server;
   the last two labs use a free HCP Terraform organization (CLI-driven, then VCS-driven with pull-request plans). No
   cloud account or card. **10 quizzes** (100 questions). Price ₹129 (35–50 lessons).
 - **Quality:** every lab command is run with Terraform 1.17.3 and Docker in this sandbox before it is written down
