@@ -13,8 +13,8 @@ Such a row is detached (unlinked from the course) or left where it is, with a wa
 
 One exception, for rebuilding the old YouTube courses (owner, 24 Dec, OC3): `youtube_only_lessons` and
 `youtube_only_labs` find rows whose only video is a YouTube link (no Blob upload, nothing attached by the pipeline,
-no other-language track). The importer's `rebuild_published` replace may delete those, after the backup has kept
-their links.
+no other-language track; a pipeline row holding only a YouTube id doesn't protect them here). The importer's
+`rebuild_published` replace may delete those, after the backup has kept their links and pipeline rows.
 """
 
 from __future__ import annotations

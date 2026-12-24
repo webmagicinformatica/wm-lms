@@ -797,7 +797,9 @@ async def merge_copies(db, course: Course, bundle: dict, *, protect: bool, libra
 async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print, library_only: bool = False, rebuild_published: bool = False) -> dict:
     """library_only (the content library API): a new course or one that is Coming soon may be changed in any way; a
     Published one only updated in place (owner 19 Dec, "safe auto-update": replace is refused, so nothing is
-    deleted and learner records stay); a Draft or Archived one not at all (the importer would make it Coming soon)."""
+    deleted and learner records stay), unless `rebuild_published` is set with replace (OC3, owner 24 Dec: rebuilding
+    an old YouTube course in place; see the module docstring); a Draft or Archived one not at all (the importer
+    would make it Coming soon)."""
     if bundle is None:
         raise BundleError("no bundle given")
     if rebuild_published and not replace:
@@ -832,6 +834,11 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
             section_ids = [s.id for s in plan["sections"]]
             await _lock(db, lesson_ids, quiz_ids, section_ids)
+            plan_lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
+            if plan_lab_ids:
+                # lab rows too (OC3 review): a learner marking a lab done mid-run then waits, and fails on its key
+                # once the lab is gone, instead of its progress row cascading away without a backup
+                await db.execute(select(Lab.id).where(Lab.id.in_(plan_lab_ids)).with_for_update())
             yt_lessons: set = set()
             yt_labs: set = set()
             if rebuild_published:
