@@ -87,6 +87,14 @@ const COURSES = [
     accent: "#fbbf24",
   },
   {
+    slug: "terraform-for-beginners",
+    glow: "#7b42bc", glow2: "#2496ed",
+    centre: { bg: "linear-gradient(145deg,#8f5bd6,#4b2a84)", mark: colored(icon("terraform"), "#fff") },
+    tiles: [colored(icon("docker"), "#2496ED"), colored(icon("github"), "#181717"), colored(icon("git"), "#F05032"),
+      colored(icon("vault"), "#111827"), colored(icon("hashicorp"), "#111827"), g("terminal", "#111827")],
+    accent: "#c4b5fd",
+  },
+  {
     slug: "terraform-associate-004-prep",
     glow: "#844fba", glow2: "#22d3ee",
     centre: { bg: "linear-gradient(145deg,#a274db,#6a3aa6)", mark: colored(icon("terraform"), "#fff") },
@@ -284,6 +292,13 @@ const COURSES = [
     accent: "#60a5fa",
   },
   {
+    slug: "google-cloud-professional-cloud-architect",
+    glow: "#4285f4", glow2: "#fbbc04",
+    centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
+    tiles: [c("kubernetes", "#326CE5"), c("googlegemini", "#8E75B2"), c("googlebigquery", "#669DF6"), g("globe", "#4285F4"), g("shield", "#34A853"), g("database", "#EA4335")],
+    accent: "#fbbf24",
+  },
+  {
     slug: "google-cloud-digital-leader",
     glow: "#4285f4", glow2: "#34a853",
     centre: { bg: "linear-gradient(145deg,#6ea6ff,#1a5fd6)", mark: W("googlecloud") },
@@ -301,7 +316,7 @@ const COURSES = [
     slug: "intro-to-python",
     glow: "#3776ab", glow2: "#ffd43b",
     centre: { bg: "linear-gradient(145deg,#5a9fd6,#2b5b84)", mark: W("python") },
-    tiles: [c("uv", "#DE5FE9"), c("yaml", "#CB171E"), c("pytest", "#0A9EDC"), g("terminal", "#111827"), g("globe", "#2563EB"), g("cloud", "#0EA5E9")],
+    tiles: [c("uv", "#DE5FE9"), c("pytest", "#0A9EDC"), c("amazons3", "#569A31"), c("docker", "#2496ED"), c("githubactions", "#2088FF"), g("bot", "#7C3AED")],
     accent: "#facc15",
   },
   {
