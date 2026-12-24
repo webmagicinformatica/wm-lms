@@ -134,8 +134,8 @@ The summary is also on wm-content #98.
   sections are left in place.
 - The replace dry run (run 51506443256) refused: "--replace would remove 5 lessons, 0 quizzes, 3 labs and 5
   sections that learner records still point at (1 community posts). Nothing changed."
-- The replace waits for the owner's decision on the community post, the same question as CB39-06a: (A) keep it
-  and detach it from the old lesson, (B) delete it after a backup, or (C) leave the old sections.
+- The owner chose (B) on 24 Dec, the same answer as for CB39-06a: delete the post after a backup. CB39 adds community
+  posts to the replace import's `clear_progress` mode; the replace runs with it.
 
 ## Cover
 
