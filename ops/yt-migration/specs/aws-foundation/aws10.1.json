@@ -1,0 +1,6 @@
+{
+ "text": {
+  "sm15": "It costs a little per secret per month. Parameter Store costs nothing for plain configuration. Choose Secrets Manager when you need rotation."
+ },
+ "note": "'is free' reworded."
+}

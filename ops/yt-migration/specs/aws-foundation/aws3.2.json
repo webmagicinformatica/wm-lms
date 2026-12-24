@@ -1,0 +1,6 @@
+{
+ "text": {
+  "ex25": "Common mistake. Keeping important data on instance store, because it's fast and already included. Fast and included, until the instance stops."
+ },
+ "note": "No 'free' wording check.js reads as course wording."
+}

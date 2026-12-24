@@ -1,0 +1,7 @@
+{
+ "text": {
+  "ct8": "Management events, like creating a server or changing a security group, are recorded automatically, and you can search the last ninety days in the console's event history, at no extra cost.",
+  "x1": "One. CloudTrail records every API call. Ninety days of history come included, and a trail keeps them in S3."
+ },
+ "note": "'for free' / 'are free' reworded."
+}

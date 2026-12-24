@@ -1,0 +1,6 @@
+{
+ "text": {
+  "rc4": "Quick recap. SQS queues hand off work, and SNS topics fan one message out to many listeners. Now three more tools, for events, multi-step workflows, and real-time streams."
+ },
+ "note": "No 'subscribe' in any form."
+}

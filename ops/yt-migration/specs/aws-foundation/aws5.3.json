@@ -1,0 +1,6 @@
+{
+ "text": {
+  "ex15": "A few extras worth knowing. DAX, an in-memory cache, for microsecond reads. Streams, which send every change to a Lambda function. Global tables, which copy the table to several Regions, for local reads and writes. And TTL, which deletes old items at no extra cost."
+ },
+ "note": "'for free' reworded."
+}

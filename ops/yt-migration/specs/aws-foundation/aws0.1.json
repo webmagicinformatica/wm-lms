@@ -1,0 +1,12 @@
+{
+ "text": {
+  "w2": "You don't need any AWS experience. Some basic Linux and networking helps, and if you need a refresher, our Linux and Networking courses on the site cover it."
+ },
+ "replace": [
+  [
+   "Free Linux &amp; Networking courses on the channel",
+   "Our Linux &amp; Networking courses on the site"
+  ]
+ ],
+ "note": "Prerequisite line points to our Linux and Networking courses on the site, not free courses on the channel."
+}

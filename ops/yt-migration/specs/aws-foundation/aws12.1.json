@@ -1,0 +1,6 @@
+{
+ "text": {
+  "ba8": "And data transfer. Data coming into AWS costs nothing. Data going out to the internet is charged per gigabyte. Data between Availability Zones is charged too, in both directions. And NAT gateways charge for every gigabyte they process."
+ },
+ "note": "'is free' reworded."
+}
