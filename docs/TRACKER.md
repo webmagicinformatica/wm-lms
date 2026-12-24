@@ -247,6 +247,16 @@ Plan: BLUEPRINT v47.
 | RZ-04 | done | Decision (owner, 23 Dec): **"Don't do anything"** about the 3 payments of 19 Dec that Razorpay captured but the site never marked paid: no investigation, no enrolment, no refund | Decision | You |
 | RZ-03 | done (#301) | Unit tests (mocked timeouts), typecheck, lint, report, review, docs (HANDOFF, guides, admin-scripts, CHANGELOG) | QA + Docs | Claude |
 
+## PAY · Payments not going through, no UPI on Premium auto-pay (owner, 24 Dec)
+
+Owner report (24 Dec): the ₹499 Premium monthly checkout shows only Cards and EMandate, no UPI; many learners say
+course payments don't go through. Investigation first; payment code is owner-only (PRs not merged by Claude).
+Report `testing/pay-investigation.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| PAY-01 | in_progress | Investigation: payment code end to end, Razorpay UPI AutoPay rules, live read-only data (14 days), live checkout reproduced to the Razorpay window; root causes with evidence and fix options for the owner | Payments | Claude |
+
 ## Free previews and "free" wording (owner, 23 Dec)
 
 Owner decisions from the parent chat (23 Dec). Plan: BLUEPRINT v53 "Free previews and paid AI courses".
