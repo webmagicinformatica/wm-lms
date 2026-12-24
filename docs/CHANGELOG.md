@@ -2,6 +2,28 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Terraform: Zero to Pro, CB45, wm-content #90, #99, wm-lms #395, #404, #411)
+
+- **Course rebuilt and published:** **Terraform: Zero to Pro**, ₹129.
+  - 10 sections, 50 video lessons (about 4 hr), 16 guided labs and 10 quizzes (100 questions).
+  - Teaches current Terraform 1.17:
+    - the workflow, providers and the configuration language;
+    - count, for_each, lifecycle rules and custom conditions;
+    - state and remote backends with locking;
+    - modules and environments, import, debugging and `terraform test`;
+    - secrets with ephemeral values, write-only arguments and Vault;
+    - HCP Terraform for teams.
+  - The licence change (BUSL) and OpenTofu are explained factually.
+  - Labs run in the learner's own GitHub Codespace with Docker and need no cloud account. The last two use a free
+    HCP Terraform organization. Every lab was run end to end before release.
+  - 46 new shared lessons (`tf-core`, `core-iac`) that the Terraform Associate course will reuse, 2 course lessons and
+    2 reused lessons. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- **Existing learners:** all 147 keep their access. The old 21 lessons were replaced on the safe path, with a backup
+  first; there was no progress to clear.
+- **New cover** in the site's house style.
+- Testing report: `docs/testing/cb45-terraform.md`.
+
 ## 24 Dec 2026 (Replace import clears community posts on removed lessons, CB39, #419)
 
 - **Admin:** when an old course is replaced with `clear_progress` (owner's choice per course), community posts on lessons being removed are now saved in the backup and deleted, with their replies, upvotes, reports and tags, instead of stopping the replace. Posts on lessons another course still uses stay. Without `clear_progress` nothing changes.

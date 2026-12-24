@@ -327,11 +327,11 @@ that the Terraform Associate course (row 46) reuses. Content lives in `wm-conten
 | CB45-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (every command run with Terraform 1.17.3) and quizzes, saved through `tools/ingest_answers.py`: 50 lessons, 16 labs, 10 quizzes (wm-content #99) | Content | Claude |
 | CB45-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding. Validate 0/0, check 0 problems, unit tests OK; reviews found 22 and 13 findings, all fixed (wm-content #99) | Quality | Claude |
 | CB45-05 | done | Import: merge (Coming soon, wm-content #99), replace dry run, then replace import run 51513439060 with the backup first; 21 old lessons, 3 quizzes and 6 sections removed; enrolments still 147, checked with `course_learner_records` run 51514177931 | Content | Claude |
-| CB45-06 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video: renderer #129 (48 jobs, `course_title: ""`), 48 lessons claimed (run 51514778454), daily runs under way | Content | Claude |
+| CB45-06 | done | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video: renderer #129 (48 jobs, `course_title: ""`), 48 lessons claimed (run 51514778454), daily run 51515303360 rendered all 48; 50/50 lessons have a video (run 51531272399) | Content | Claude |
 | CB45-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos: the two reused jobs (`core-security.06`, `core-iac.06`) render no course name, opening and end stills checked | Quality | Claude |
 | CB45-08 | done | Cover image (render.js, Terraform mark with the tool icons) and `set_course_images --replace` (#404) | Content | Claude |
-| CB45-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb45-terraform.md`, CHANGELOG | Quality | Claude |
-| CB45-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB45-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb45-terraform.md`, CHANGELOG: all pass, no horizontal scroll, 0 console errors (this PR) | Quality | Claude |
+| CB45-10 | done | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`): published at ₹129, runs 51531881870 (dry run) and 51532126197 | Publishing | Claude |
 ## Course build: Networking for Cloud and DevOps (owner, 24 Dec)
 
 `networking-for-cloud-and-devops`, row 43 of `curriculum-resume.md` (existing empty Coming-soon shell), wave 9, its
