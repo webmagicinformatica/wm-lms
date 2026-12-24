@@ -378,7 +378,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-11 | todo | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
 | LAB-12 | todo | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
 | LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
-| LAB-14 | todo | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
+| LAB-14 | in_progress | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
 | LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
 | LAB-17 | todo | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
