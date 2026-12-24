@@ -134,8 +134,18 @@ The summary is also on wm-content #98.
   sections are left in place.
 - The replace dry run (run 51506443256) refused: "--replace would remove 5 lessons, 0 quizzes, 3 labs and 5
   sections that learner records still point at (1 community posts). Nothing changed."
-- The owner chose (B) on 24 Dec, the same answer as for CB39-06a: delete the post after a backup. CB39 adds community
-  posts to the replace import's `clear_progress` mode; the replace runs with it.
+- The owner chose (B) on 24 Dec, the same answer as for CB39-06a: delete the post after a backup. wm-lms #419 added
+  community posts on removed lessons to the replace import's `clear_progress` mode.
+- Replace dry run (51533069376), then the import with `replace` and `clear_progress` (51533268418). It:
+  - backed up the old structure (15 sections) to Blob (`course-backups/intro-to-python-20261224T071038Z-….json`);
+  - backed up and deleted 1 community post;
+  - removed 5 old sections, 4 old lessons and 3 old labs;
+  - unlinked the old "Welcome to the course" lesson, which has a video (kept, not deleted).
+  All 39 lessons kept their videos.
+- `course_learner_records intro-to-python` afterwards (51533401770):
+  - Coming soon; 10 sections, 39 lessons, 10 quizzes and 13 labs; 39 videos.
+  - Enrolments `{'MANUAL/ACTIVE': 1}`, unchanged; 0 orders.
+  - No progress, bookmarks, notes, ratings, quiz attempts, lab progress or community posts.
 
 ## Cover
 
@@ -154,3 +164,31 @@ Before publishing (Coming soon, before the replace):
 | Course page | Coming soon, "Notify me"; scrollWidth 1440 = clientWidth; 0 console errors. Until the replace, the counts include the old sections (15 sections, 44 lessons, 16 labs) and the old planned length | 390 = 390; 0 errors |
 
 ![Coming soon, iPhone 13](screenshots/cb42-pre-course-iphone13.jpg)
+
+## Publish (CB42-09)
+
+`set_course_price_and_publish intro-to-python 129 publish`:
+- Dry run (51533551239): "price 999.00 -> 129 INR; status COMING_SOON -> PUBLISHED; launch announcement (waitlist
+  email and push)".
+- `--apply` (51533695332): "saved; 1 launch announcement(s) sent".
+- 39 lessons is the medium size band (35–50 lessons), so the price is ₹129.
+- Free previews (set by the import): lesson 1 (Start here) and lab 01-1.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹129, "Log in to enroll", no Coming soon, new cover, "10 sections · 39 lessons · 13 labs · 10 quizzes", "39 video lessons (2 hr 52 min)"; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 | opens logged out, "Free preview", 4:29 video; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| A paid lesson (lesson 2) | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked:
+- Paid lessons and labs from inside, because there is no learner test login.
+- Real cloud accounts and a real AI API call. The labs were run end to end locally with moto, autospecced
+  stand-ins, a local fake API and an offline fake model.
+
+![Published, desktop](screenshots/cb42-post-course-desktop.jpg)
+![Published, iPhone 13](screenshots/cb42-post-course-iphone13.jpg)
+![Lesson 01, logged out, iPhone 13](screenshots/cb42-post-lesson01-iphone13.jpg)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb42-post-lab01-iphone13.jpg)
