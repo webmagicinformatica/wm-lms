@@ -130,7 +130,10 @@ Notable fixes:
   - `google-cloud-associate-cloud-engineer` is added to `jobs/order.txt` after `google-cloud-foundation`.
   - Checks `job-files`, `no-internal-hosts` and `sample` passed.
 - `claim_video_lessons` (run 51495847925): 26 lessons claimed.
-- `daily`: VIDEOS_PENDING
+- `daily`:
+  - A run was already queued, so I waited until none was.
+  - Then I dispatched one by hand (limit 100, run 51502012083), queued behind the run in progress.
+  - Once both finished, `course_learner_records` (run 51508553949) reported **88 of 88 lessons with a video**, with enrolments still 93.
 
 ### Stills of reused lessons (P10-41/42)
 
@@ -157,7 +160,36 @@ Before publishing (Coming soon):
 | `/certifications/google-cloud-associate-cloud-engineer` | 200; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
 | `/mock-tests/google-cloud-associate-cloud-engineer` | 200, 100 questions; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
 
-![Coming soon, desktop](screenshots/cb40/pre-desktop-courses_google-cloud-associate-cloud-engineer.png)
-![Coming soon, iPhone 13](screenshots/cb40/pre-iphone13-courses_google-cloud-associate-cloud-engineer.png)
+![Coming soon, desktop](screenshots/cb40/pre-desktop-courses_google-cloud-associate-cloud-engineer.jpg)
+![Coming soon, iPhone 13](screenshots/cb40/pre-iphone13-courses_google-cloud-associate-cloud-engineer.jpg)
 
-POST_PUBLISH
+## Publish
+
+- `set_course_price_and_publish google-cloud-associate-cloud-engineer 149 publish`:
+  - Dry run (run 51508735509): ₹8,000 → ₹149, Coming soon → Published.
+  - `--apply` (run 51508933375): saved, with 0 launch announcements sent.
+- **₹149** follows the price-by-size rule (a large course, over 50 lessons).
+
+## Live checks after publishing
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/google-cloud-associate-cloud-engineer` | 200, "Buy just this course ₹149", "Log in to enroll", 93 enrolled, 88 lessons, 14 labs, 17 quizzes; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 1 (free preview) | 200; opens logged out; "Free preview"; video player (4:57); 0 errors | 390 = 390; 0 errors |
+| Lab 1 (free preview) | 200; opens logged out; "Free preview"; 0 errors | 390 = 390; 0 errors |
+| Lesson 4 (paid) | Redirects to `/login?next=…`; 0 errors | 390 = 390; 0 errors |
+| `/mock-tests/google-cloud-associate-cloud-engineer` | 200, 100 questions; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| `/certifications/google-cloud-associate-cloud-engineer` | 200; lists Google Cloud Foundation (47 lessons) and this course (88 lessons); 0 errors | 390 = 390; 0 errors |
+
+The ₹199 on the course page is the price for buying the mock pack on its own.
+
+![Published, desktop](screenshots/cb40/post-desktop-course.jpg)
+![Published, iPhone 13](screenshots/cb40/post-iphone13-course.jpg)
+![Lesson 1, iPhone 13](screenshots/cb40/post-iphone13-lesson1.jpg)
+![Lab 1, iPhone 13](screenshots/cb40/post-iphone13-lab1.jpg)
+
+## Notes
+
+- Two reused Cloud DevOps lessons (`google-cloud-professional-cloud-devops-engineer-exam-prep.39` and `.35`) end with a "Next: …" line that names their own course's next topic. It isn't wrong, just generic for this course, so I left it.
+- The reused `gcp-ops.04`/`.05` lessons may still say "Log Analytics", which is now Observability Analytics. They belong to the Cloud DevOps course and were left to it.
+

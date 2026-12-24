@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Google Cloud Associate Cloud Engineer Exam Prep, CB40, wm-content #87, wm-lms #391, PRNUM)
+
+- **Course rebuilt and published:** **Google Cloud Associate Cloud Engineer Exam Prep**, ₹149.
+  - 17 sections, 88 video lessons (about 19 hr), 14 labs and 17 quizzes (170 questions).
+  - It follows the current exam guide's four domains: setting up the environment, planning and implementing, operating, and access and security.
+  - 26 new lessons: 23 shared Associate Cloud Engineer lessons (`gcp-ace`) and three course lessons on the exam itself, a domain review and scenario practice.
+  - It reuses the Google Cloud Foundation lessons and other Google Cloud, Kubernetes and exam-skills lessons. No video names a course.
+  - Labs run in Cloud Shell in the learner's own project. Each one lists its cost and ends with a clean-up.
+  - The content reflects late-2026 Google Cloud, including Observability Analytics, instance-based billing on Cloud Run, and the shorter renewal exam being offered only until 31 January 2027.
+  - Lesson 1 and lab 1 are free previews. The course builds on Google Cloud Foundation.
+- **Existing learners:** all 93 keep their access. The old lessons were replaced on the safe path, with a backup first.
+- **New mock tests:** **Associate Cloud Engineer Practice Exam 1** and **Practice Exam 2** have 50 questions each, weighted by domain, with links to the official docs. The certification details are filled in.
+- **New cover** in the site's house style.
+
 ## 24 Dec 2026 (Azure Fundamentals (AZ-900) Exam Prep, CB30, wm-content #59, wm-lms #335, #336, #344, #357)
 
 - **Course rebuilt and published:** **Azure Fundamentals (AZ-900) Exam Prep**, ₹149.

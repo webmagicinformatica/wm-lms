@@ -310,12 +310,12 @@ this repo gets docs, the tracker and the mock-test pack.
 | CB40-04 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session (26 new lessons, 14 labs, 17 quizzes; wm-content branch `claude/cb40-gcp-ace`) | Content | Claude |
 | CB40-05 | done | Validate (0 errors), `check`, unit tests; two independent reviews split by sections, every finding fixed (lessons in 2 halves, then quizzes+labs, then the mock pack) | Quality | Claude |
 | CB40-06 | done | Import: replace the old lessons on the safe path (backup, dry run, `replace` for this course), merge (Coming soon); enrolment count unchanged (wm-content #87; replace run 51495047994, backup first; enrolments still 93) | Content | Claude |
-| CB40-07 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` by hand under the queue rule until every lesson has its video (renderer #123; 26 claimed; `gcp-core.*` jobs come from `google-cloud-foundation`) | Content | Claude |
+| CB40-07 | done | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` by hand under the queue rule until every lesson has its video (renderer #123; 26 claimed; `gcp-core.*` jobs come from `google-cloud-foundation`; one `daily` dispatch, run 51502012083; 88/88 videos, run 51508553949) | Content | Claude |
 | CB40-08 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (27 reused videos published after the 22 Dec cutoff; stills sheets and narration search in `testing/cb40-gcp-ace.md`) | Quality | Claude |
 | CB40-09 | done | Mock pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` (#391; `import_mock_tests` run 51497867613: 2 × 50 questions, certification details filled) | Content | Claude |
 | CB40-10 | done | Course cover in the house style (`render.js`) and `set_course_images` (#391; `set_course_images --replace` run 51498122316) | Content | Claude |
-| CB40-11 | in_progress | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb40-gcp-ace.md`; CHANGELOG | Quality | Claude |
-| CB40-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+| CB40-11 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb40-gcp-ace.md`; CHANGELOG (`docs/testing/cb40-gcp-ace.md`; this PR) | Quality | Claude |
+| CB40-12 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video (₹149, published 24 Dec, run 51508933375) | Publishing | Claude |
 ## Course build: Google Cloud Foundation (owner, 24 Dec)
 
 `google-cloud-foundation`, row 33 of `curriculum-resume.md` (existing Coming-soon shell, no lessons), wave 8, its own
