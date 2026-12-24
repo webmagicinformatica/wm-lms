@@ -34,7 +34,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getSiteFeatures(),
   ]);
   // Leave switched-off areas (Admin > Site features) out, so search engines
-  // stop listing pages that currently 404.
+  // stop listing pages that are off (they 404, or redirect to /courses for
+  // live training).
   const hidden = hiddenPathPrefixes(features);
   const entries = allEntries.filter(({ loc }) => !isHiddenHref(loc, hidden));
 

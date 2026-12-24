@@ -2809,6 +2809,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
 | 24 Dec | **Azure Foundation is the face of all the Azure courses** (owner): the leader page for Azure searches; its name stays. Leaders for the other topics and what happens to weak courses wait on Y-40. |

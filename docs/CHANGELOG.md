@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (One address, no dead old pages, SEO-17, SEO-18, PR #435)
+
+- **Old live-class pages lead somewhere.** `/classrooms`, `/events` and `/talk-to-advisor` (and the pages under
+  them) send visitors and Google to the course catalog instead of a "not found" page, while live training is off.
+  One of them was still listed in Google.
+- **One address for the site.** `www.webmagicinformatica.com` now sends visitors to `webmagicinformatica.com`
+  (same page), so Google no longer sees two copies of every page.
+
 ## 24 Dec 2026 (course quality audit, docs only)
 
 - **Read-only audit of every course** (`testing/course-audit-2026-12-24.md`): 7 critical, 13 major and 15 minor issues. Nothing on the site was changed. Follow-ups are tracker rows AUD-02..09; owner decisions are Y-50.
