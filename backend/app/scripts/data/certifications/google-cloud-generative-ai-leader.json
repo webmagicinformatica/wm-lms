@@ -1,0 +1,17 @@
+{
+  "slug": "google-cloud-generative-ai-leader",
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "ai-at-work-prompting-for-professionals",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-generative-ai-leader-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "google-cloud-digital-leader",
+  "courses": [
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-digital-leader",
+      "stage": "Exam prep"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "azure-solutions-architect-expert-az-305",
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-certified-azure-administrator-associate",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-azure-architect-design",
+      "stage": "Exam prep"
+    }
+  ]
+}

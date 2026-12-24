@@ -1,0 +1,17 @@
+{
+  "slug": "linux-foundation-lfcs",
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "lfcs-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

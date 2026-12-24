@@ -1,0 +1,21 @@
+{
+  "slug": "aws-certified-ai-practitioner",
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "generative-ai-on-aws-bedrock",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-ai-practitioner-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

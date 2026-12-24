@@ -1,0 +1,17 @@
+{
+  "slug": "azure-administrator-az-104",
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-certified-azure-administrator-associate",
+      "stage": "Exam prep"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "kubernetes-ckad",
+  "courses": [
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "ckad-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

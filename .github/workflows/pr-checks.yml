@@ -123,6 +123,19 @@ jobs:
           alembic downgrade -1
           alembic upgrade head
 
+      - name: Validate path, certification and Coming-soon data files
+        run: |
+          python - <<'EOF'
+          from app.scripts import create_coming_soon_courses as cs, update_certification_path as cp, update_learning_path as lp
+
+          n = 0
+          for mod in (lp, cp, cs):
+              for f in sorted(mod.DATA_DIR.glob("*.json")):
+                  mod.load(f.stem)  # exits with a message on a bad file
+                  n += 1
+          print(f"{n} data files OK")
+          EOF
+
       - name: Validate mock-test packs
         run: |
           python - <<'EOF'

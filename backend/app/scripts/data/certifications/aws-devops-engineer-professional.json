@@ -1,0 +1,25 @@
+{
+  "slug": "aws-devops-engineer-professional",
+  "courses": [
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-developer-associate",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-devops-engineer-professional-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

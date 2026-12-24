@@ -1,0 +1,21 @@
+{
+  "slug": "aws-certified-security-specialty",
+  "courses": [
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-security-specialty-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}
