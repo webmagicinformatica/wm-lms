@@ -12,6 +12,7 @@ const isDev = process.env.NODE_ENV === "development";
 const RETIRED_COURSES: Record<string, string> = {
   "aws-cloud-practitioner-clf-c02-prep": "aws-certified-cloud-practitioner",
   "azure-fundamentals-az-900-prep": "microsoft-azure-fundamentals",
+  "kubernetes-essentials-cka-ckad": "cka-exam-prep",
 };
 
 const BLOB_ORIGIN = "https://webmagicprodobject.blob.core.windows.net";
