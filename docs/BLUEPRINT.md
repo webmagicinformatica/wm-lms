@@ -987,17 +987,17 @@ CB26 (AZ-104), CB19 (AI-103).
   the Azure Monitor OpenTelemetry Distro. Transcribed to wm-content `generator/inputs/exam-guides/<slug>.md`.
 - **Improved:**
   - **Renamed** to "Azure AI Cloud Developer (AI-200) Exam Prep"; the slug stays (links and enrolments keep working).
-  - **14 sections following the four skill areas**: start here (SDKs and credentials); images and ACR; App Service
+  - **15 sections following the four skill areas**: start here (SDKs and credentials); images and ACR; App Service
     containers; Container Apps and KEDA; AKS; Cosmos DB for NoSQL; vector search and change feed; PostgreSQL and
     pgvector; Azure Managed Redis; Service Bus; Event Grid; Azure Functions; Key Vault and App Configuration;
     OpenTelemetry and KQL; exam review.
-  - **About 57 lessons (₹149 band):** about 31 **new shared developer-depth lessons `az-dev.*`** (course-neutral,
+  - **57 lessons (₹149 band):** 31 **new shared developer-depth lessons `az-dev.*`** (course-neutral,
     registered in wm-content `generator/inputs/azure-shared.md`), 3 course-only (exam intro and two scenario
-    reviews), and about 23 reused library lessons instead of duplicates: `core-exam` (5), `az-core.01/.28`, CB26's
+    reviews), and 23 reused library lessons instead of duplicates: `core-exam` (5), `az-core.01/.28`, CB26's
     `az-admin.25/.27/.28/.43` (ACR, Container Apps, App Service plans, KQL), CB28's `az-devops.25/.26/.28/.29`
     (managed identities, Key Vault, Application Insights, App Configuration), CB27's `az-arch.05` (messaging
     compared), `k8s-dev.02`, `k8s-core.04/.32`, `core-ai.07/.08` (embeddings, RAG) and `core-obs.04`.
-  - **About 11 labs that cost cents** in the learner's own subscription (East US, Cloud Shell with Python, resource
+  - **12 labs that cost cents** in the learner's own subscription (East US, Cloud Shell with Python, resource
     group `rg-ai200-labs`), each with a cost note and clean-up; serverless or burstable tiers only (Cosmos DB
     serverless, PostgreSQL Burstable B1ms, AKS Free tier with one small node, Service Bus Standard deleted at the end).
   - **New mock pack `azure-ai-cloud-developer-ai-200`** (no AZ-204 pack existed): 2 × 50 questions by skill-area weight,
