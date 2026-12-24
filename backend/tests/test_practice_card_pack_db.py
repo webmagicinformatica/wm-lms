@@ -70,5 +70,7 @@ def test_practice_card_prefers_the_track_the_course_finishes():
             assert await code(ids["professional"]) == f"SAP-{tag}"
             assert await code(ids["foundation"]) == f"SAP-{tag}"  # never last: earliest step, as before
             assert await code(ids["other"]) is None
+            for _ in range(3):  # stable: the same pack every time
+                assert await code(ids["foundation"]) == f"SAP-{tag}"
 
     run(body)

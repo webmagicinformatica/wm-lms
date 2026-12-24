@@ -299,7 +299,7 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "title": "Docker: Zero to Pro",
         "certificate_number": "WM-2026-000123",
         "verify_url": f"{site}/certificates/verify/WM-2026-000123",
-        "item_title": "Docker For Beginners",
+        "item_title": "Docker: Zero to Pro",
         "amount": "0",
         "currency": "INR",
         "order_id": "ORD-SAMPLE-1",
