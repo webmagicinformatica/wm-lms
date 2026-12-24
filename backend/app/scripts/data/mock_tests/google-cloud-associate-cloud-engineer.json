@@ -2006,14 +2006,14 @@
           "prompt": "Logs from every project in a folder must be streamed to a third-party SIEM in near real time. What should you configure?",
           "options": [
             "An aggregated sink on the folder that routes to a BigQuery dataset the SIEM queries hourly",
-            "A log bucket in each project with Log Analytics enabled",
+            "A log bucket in each project with Observability Analytics enabled",
             "An aggregated sink on the folder with `--include-children` that routes to a Pub/Sub topic the SIEM reads",
             "A sink in each project that routes to a Cloud Storage bucket the SIEM downloads every day"
           ],
           "correct": [
             2
           ],
-          "explanation": "An aggregated sink on a folder or organization collects logs from all child projects, and Pub/Sub is the usual destination for streaming to external systems. The sink's writer identity needs publish permission on the topic. Cloud Storage and BigQuery are batch or query destinations rather than real-time feeds, and per-project sinks are harder to manage. Log Analytics is for querying in Google Cloud.",
+          "explanation": "An aggregated sink on a folder or organization collects logs from all child projects, and Pub/Sub is the usual destination for streaming to external systems. The sink's writer identity needs publish permission on the topic. Cloud Storage and BigQuery are batch or query destinations rather than real-time feeds, and per-project sinks are harder to manage. Observability Analytics is for querying in Google Cloud.",
           "references": [
             {
               "title": "Route logs to supported destinations",
@@ -2158,20 +2158,20 @@
           "options": [
             "Change the retention period of the `_Required` log bucket to 730 days",
             "Create a log-based metric for each application log entry",
-            "A log bucket with 730-day retention and Log Analytics, fed by a sink",
+            "A log bucket with 730-day retention and Observability Analytics, fed by a sink",
             "A monthly export of the logs to CSV files in a Cloud Storage bucket"
           ],
           "correct": [
             2
           ],
-          "explanation": "You can create user-defined log buckets with custom retention, enable Log Analytics on them for SQL queries, and route chosen logs to them with sinks. The `_Required` bucket's retention can't be changed and it holds audit and system logs. Monthly CSV exports lose real-time querying. Log-based metrics count or measure entries rather than keep them.",
+          "explanation": "You can create user-defined log buckets with custom retention, enable Observability Analytics on them for SQL queries, and route chosen logs to them with sinks. The `_Required` bucket's retention can't be changed and it holds audit and system logs. Monthly CSV exports lose real-time querying. Log-based metrics count or measure entries rather than keep them.",
           "references": [
             {
               "title": "Configure log buckets",
               "url": "https://cloud.google.com/logging/docs/buckets"
             },
             {
-              "title": "Log Analytics overview",
+              "title": "Observability Analytics overview",
               "url": "https://cloud.google.com/logging/docs/log-analytics"
             }
           ]
