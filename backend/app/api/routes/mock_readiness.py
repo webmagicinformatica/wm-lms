@@ -742,15 +742,30 @@ async def practice_for_course(
     user: User | None = Depends(get_current_user_optional),
     db: AsyncSession = Depends(get_db),
 ) -> PracticeCard | None:
-    pack = await db.scalar(
+    pack = await db.scalar(practice_pack_query(course_id).options(*PACK_LOAD))
+    return await _practice_card(db, pack, user) if pack else None
+
+
+def practice_pack_query(course_id: UUID):
+    """The published pack a course's "Practice for <exam>" card offers.
+
+    A course can be a step in several certification tracks (the SAA-C03 course is
+    also step 2 of the SAP-C03 track), so prefer the track where it is the LAST
+    step: that is the exam the course prepares for. Otherwise the earliest step.
+    """
+    last_step = (
+        select(CertificationCourse.certification_id, func.max(CertificationCourse.order).label("last_order"))
+        .group_by(CertificationCourse.certification_id)
+        .subquery()
+    )
+    return (
         select(MockTestPack)
         .join(CertificationCourse, CertificationCourse.certification_id == MockTestPack.certification_id)
+        .join(last_step, last_step.c.certification_id == CertificationCourse.certification_id)
         .where(CertificationCourse.course_id == course_id, MockTestPack.is_published.is_(True))
-        .order_by(CertificationCourse.order)
+        .order_by((CertificationCourse.order == last_step.c.last_order).desc(), CertificationCourse.order)
         .limit(1)
-        .options(*PACK_LOAD)
     )
-    return await _practice_card(db, pack, user) if pack else None
 
 
 @router.get("/student/mock-readiness", response_model=DashboardReadiness)

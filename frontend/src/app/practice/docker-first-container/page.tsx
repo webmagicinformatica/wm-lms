@@ -4,5 +4,5 @@ import { permanentRedirect } from "next/navigation";
  * "docker-first-container" simulator), where only enrolled students can
  * open it. Old links land on the Docker course. */
 export default function DockerFirstContainerPage() {
-  permanentRedirect("/courses/docker-for-beginners");
+  permanentRedirect("/courses/docker-zero-to-pro");
 }

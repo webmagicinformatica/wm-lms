@@ -15,6 +15,17 @@ const RETIRED_COURSES: Record<string, string> = {
   "kubernetes-essentials-cka-ckad": "cka-exam-prep",
 };
 
+// Duplicate certification pages folded into the page with the mock-test pack
+// (AUD-06, backend/app/scripts/merge_certification.py). Old slug -> main slug.
+const RETIRED_CERTIFICATIONS: Record<string, string> = {
+  "azure-security-engineer-sc-500": "cloud-and-ai-security-engineer-sc-500",
+  "azure-devops-engineer-az-400": "azure-devops-engineer-az-401",
+  "azure-solutions-architect-az-305": "azure-solutions-architect-expert-az-305",
+  "azure-ai-apps-and-agents-developer": "azure-ai-apps-and-agents-developer-ai-103",
+  "google-cloud-generative-ai-leader": "google-cloud-certified-generative-ai-leader",
+  "aws-developer-associate": "aws-certified-developer-associate",
+};
+
 const BLOB_ORIGIN = "https://webmagicprodobject.blob.core.windows.net";
 
 /**
@@ -173,6 +184,11 @@ const nextConfig: NextConfig = {
           permanent: true,
         })),
       ),
+      ...Object.entries(RETIRED_CERTIFICATIONS).map(([oldSlug, mainSlug]) => ({
+        source: `/certifications/${oldSlug}`,
+        destination: `/certifications/${mainSlug}`,
+        permanent: true,
+      })),
       {
         source: "/programs/:path*",
         destination: "/classrooms/:path*",
