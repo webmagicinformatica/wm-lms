@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM node:22-alpine AS base
 
 FROM base AS deps
@@ -11,7 +12,16 @@ ARG NEXT_PUBLIC_GOOGLE_CLIENT_ID
 ENV NEXT_PUBLIC_GOOGLE_CLIENT_ID=$NEXT_PUBLIC_GOOGLE_CLIENT_ID
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+# PAY-01: a fixed Server Actions key (GitHub secret, passed as a BuildKit
+# secret so it stays out of the image history) keeps action ids the same
+# from one build to the next. Without it Next makes a random key per build,
+# and every deploy breaks Buy/verify on pages that were open at the time.
+# Missing secret = today's behaviour.
+RUN --mount=type=secret,id=next_actions_key,required=false \
+    if [ -s /run/secrets/next_actions_key ]; then \
+      export NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="$(cat /run/secrets/next_actions_key)"; \
+    fi; \
+    npm run build
 
 FROM base AS runner
 WORKDIR /app
