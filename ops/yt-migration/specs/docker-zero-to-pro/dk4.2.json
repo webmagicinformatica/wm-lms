@@ -1,0 +1,15 @@
+{
+ "text": {
+  "h5": "Docker hands out addresses like hotel rooms. You get whichever one is open. So today, we stop using room numbers, and start using names."
+ },
+ "replace": [
+  [
+   ".2 is free</b>",
+   ".2 is open</b>"
+  ],
+  [
+   "whichever room is free</span>",
+   "whichever room is open</span>"
+  ]
+ ]
+}
