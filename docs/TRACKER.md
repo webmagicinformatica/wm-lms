@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 230 | 7 | 52 | 24 |
+| 231 | 11 | 59 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -291,6 +291,26 @@ Owner decisions from the parent chat (23 Dec). Plan: BLUEPRINT v53 "Free preview
 | FP-02 | done (#290, #293) | `remove_free_wording` admin script (#290; `--all` for every paid course): removes "free" claims about the course from title, description, page lists, SEO, section, lesson, lab and quiz text (prints old and new); site-wide check of homepage, pricing, emails and footer | Content | Claude |
 | FP-03 | done (#296) | Run both scripts on the live site (dry run, then `--apply`). Done 23 Dec: 53 previews, 30 wording changes (runs 51302133468, 51303131645). then AWS Foundation and the four ₹0 prep courses (run 51306693069, 15 changes) | Ops | Claude |
 | FP-04 | done (#293, #296) | Tests, live check (desktop 1440 + iPhone 13, logged out, two courses), report `testing/free-previews.md`, independent review, docs (admin-scripts, guides, HANDOFF, CHANGELOG) | QA + Docs | Claude |
+
+## Complete paths and a jobs section (owner, 24 Dec)
+
+Owner: make sure every learning, career and certification path has all the relevant courses; plan missing courses
+as Coming soon; add a "jobs this path prepares you for" section. Plan: BLUEPRINT v87 `PATH-xx`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| PATH-01 | done | Plan (BLUEPRINT v87) and audit of 15 paths, 39 certification pages and 64 courses | Plan | Claude |
+| PATH-02 | in_progress | Research: roles, skills and experience from real job ads for each career path; gap check; exam facts for GH-900/200/300/500 | Research | Claude |
+| PATH-03 | in_progress | Admin scripts: `update_learning_path` adds/removes courses and creates a path; `update_certification_path`; `create_coming_soon_courses` | Backend | Claude |
+| PATH-04 | todo | Coming-soon course pages for the planned courses PATH-02 backs | Content | Claude |
+| PATH-05 | todo | Every learning path: courses, order, stages, outcomes, audience, prerequisites, FAQs; new GitHub path | Content | Claude |
+| PATH-06 | todo | Every certification page: prerequisite courses before the exam course | Content | Claude |
+| PATH-07 | todo | Certification pages for GH-900, GH-200, GH-300, GH-500 (facts checked; mock packs later) | Content | Claude |
+| PATH-08 | in_progress | Jobs section backend: roles on paths and certification pages, public endpoint with live matches | Backend | Claude |
+| PATH-09 | in_progress | Jobs section on path and certification pages (desktop and phone), admin editing and help text | Frontend | Claude |
+| PATH-10 | todo | Role data for every path and certification page | Content | Claude |
+| PATH-11 | todo | Tests, screenshots, independent review, docs (guides, HANDOFF, CHANGELOG) | QA | Claude |
+| PATH-12 | todo | Apply on live (dry run first) and check every page | Ops | Claude |
 
 ## Review: Forward Deployed Engineer learning path (owner, 22 Dec)
 
