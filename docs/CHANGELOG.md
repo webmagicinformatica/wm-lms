@@ -2,6 +2,21 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Payments: lost payments complete by themselves, PAY-01, #413, #416, #417)
+
+- **Paid orders complete even if the page is lost.** Every 10 minutes the site asks Razorpay about unpaid orders
+  from the last 48 hours and completes any Razorpay says were paid (exact amount, not refunded). Before, only the
+  learner's browser could complete an order, so a payment made while the site was being updated could leave the
+  learner without access.
+- **An order is completed once**, whichever of the browser, Razorpay's notice or the 10-minute check gets there
+  first. Before, two arriving together could, for example, add Premium days twice.
+- **Buy buttons survive a site update.** A page opened before an update reloads itself, instead of showing
+  "Something went wrong" on every try. After paying, the site keeps trying to confirm for about 40 seconds, then
+  tells the learner the payment will be confirmed automatically and not to pay again, instead of spinning forever.
+- New read-only admin script `payment_health_check` (counts only).
+- Investigation report: `docs/testing/pay-investigation.md`. Still with the owner: enabling UPI AutoPay on
+  Razorpay Subscriptions, the Razorpay payment webhook, and #415 (stable checkout across updates).
+
 ## 24 Dec 2026 (Google Cloud Associate Cloud Engineer Exam Prep, CB40, wm-content #87, wm-lms #391, #408)
 
 - **Course rebuilt and published:** **Google Cloud Associate Cloud Engineer Exam Prep**, ₹149.

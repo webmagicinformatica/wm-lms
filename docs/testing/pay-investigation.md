@@ -2,7 +2,7 @@
 
 Owner report (24 Dec): (1) the ₹499 Premium monthly checkout shows only **Cards** and **EMandate**, no UPI;
 (2) "a lot of people" say course payments don't go through. Investigation first. Payment code is owner-only:
-fixes are open PRs for the owner to decide (#415, #416), none merged by Claude. All figures below are counts
+fixes went to the owner as PRs. #416 (payment code) was approved and merged by the owner on 24 Dec; #415 waits for a GitHub secret. All figures below are counts
 from read-only checks: no learner, payment or order is named.
 
 ## Summary
@@ -10,10 +10,10 @@ from read-only checks: no learner, payment or order is named.
 | # | Root cause | Evidence | Fix | Who |
 |---|---|---|---|---|
 | 1 | **UPI AutoPay isn't enabled for Subscriptions on the Razorpay account.** Our code sets no method limits | Account checkout flags: one-time `upi: true`, but the `recurring` section has only credit and prepaid cards (no UPI, no debit cards). Razorpay docs: on Subscriptions Cards always show, eMandate is on by default, UPI is "early access" and must be enabled for the account. ₹499 is far below the ₹15,000 UPI cap | Razorpay dashboard / support | Owner |
-| 2 | **Every deploy breaks checkout on every open page.** Next.js makes new Server Action ids on every build, and the buy and verify buttons are Server Actions | 131 deploys in 14 days (43 on 23 Dec). Deploy #413 changed no frontend file, yet the course checkout actions got new ids, and the old id answers **409 "Server Action unavailable"** on the live site. Clean local builds: same key → same ids, no key → new ids | #415 (stable ids) + #416 (buttons recover) | Owner decides; #415 needs a GitHub secret |
+| 2 | **Every deploy breaks checkout on every open page.** Next.js makes new Server Action ids on every build, and the buy and verify buttons are Server Actions | 131 deploys in 14 days (43 on 23 Dec). Deploy #413 changed no frontend file, yet the course checkout actions got new ids, and the old id answers **409 "Server Action unavailable"** on the live site. Clean local builds: same key → same ids, no key → new ids | #415 (stable ids) + #416 (buttons recover, merged) | #415 needs a GitHub secret |
 | 3 | **The payment webhook isn't completing orders**, so only the browser's verify call can mark an order paid | No order has ever been marked paid by the payment webhook (all 16 PAID orders in the window: verify). The 3 payments captured on 19 Dec were never marked PAID, though Razorpay retries webhooks for 24 h | Owner checks Razorpay → Webhooks; #416 adds a reconcile loop that doesn't depend on it | Owner + PR |
-| 4 | **When verify is lost after payment, nothing recovers it**, and the button just spins | Course / Premium / mock-pack `handler` had no try/catch; a stale action or restart leaves "Enrolling…" with no message. This explains the 3 on 19 Dec (17 deploys that day) | #416 | Owner decides |
-| 5 | **Verify + webhook could fulfil one order twice** (read-then-write, no lock): e.g. double Premium days | Code reading | #416 (one conditional UPDATE) | Owner decides |
+| 4 | **When verify is lost after payment, nothing recovers it**, and the button just spins | Course / Premium / mock-pack `handler` had no try/catch; a stale action or restart leaves "Enrolling…" with no message. This fits the 3 on 19 Dec (17 deploys that day; not investigated further, RZ-04) | #416 (merged) | Done |
+| 5 | **Verify + webhook could fulfil one order twice** (read-then-write, no lock): e.g. double Premium days | Code reading | #416 (one conditional UPDATE, merged) | Done |
 | 6 | Ordinary payment failures at the payer's side | 8 failed payments: 6 wallet (5 declined by the issuer, 1 gateway error), 2 UPI not approved in time; 9 site orders never had a payment attempted | Nothing in our code; see "Options" | — |
 
 ## 1. No UPI on the ₹499 auto-pay
@@ -127,7 +127,7 @@ from automation through Cloudflare, wasn't in scope). No payment was made. Scree
      code change.
    - **B. Razorpay: set up the payment webhook** (URL, two events, the same secret as the server). Orders then
      complete in seconds even when the page is lost.
-   - **C. #416 (payment code):** one atomic "mark paid" (no double fulfilment); a 10-minute reconcile loop that
+   - **C. #416 (payment code), merged 24 Dec:** one atomic "mark paid" (no double fulfilment); a 10-minute reconcile loop that
      completes any order Razorpay captured in the last 48 h (never older: the 19 Dec payments stay untouched);
      buy buttons that reload a stale page, retry verify, and tell a paying learner it will be confirmed instead
      of spinning. Owner: nothing in Razorpay; just merge.
@@ -156,3 +156,13 @@ from automation through Cloudflare, wasn't in scope). No payment was made. Scree
 - #413 (merged; read-only `payment_health_check`): independent review; its 2 findings (emails from mail error
   rows could print; per-day sort across New Year) fixed before merge.
 - Screenshots: logged out only (see above).
+
+## After #416 shipped (24 Dec, 06:59 UTC deploy, run 51530720551)
+
+- Backend healthy (`/health` ok) straight after the deploy.
+- Error log, last day (run 51531998776): no `payment_reconcile` rows; total rows unchanged at 988. A clean pass is
+  silent by design (it logs only when it settles an order or fails), so this shows the loop didn't fail.
+- `payment_health_check 3` (run 51532002618): Razorpay reports 8 paid course orders in the window and the site has
+  the same 8 PAID (all by verify), so there was nothing for the first pass to settle, and none was settled
+  (0 orders marked by neither verify nor webhook). The 19 Dec payments are outside the 48 h window and untouched.
+- In the same window: 5 failed payments, all wallet, all declined by the issuer (23 Dec); 9 UPI payments captured.

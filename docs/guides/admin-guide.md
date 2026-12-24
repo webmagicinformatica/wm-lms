@@ -215,6 +215,18 @@ banner, skills and jobs on course pages, **Add this course's skills to my CV**, 
 a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
 Admins never see them. Learners who already have Premium see their plan instead.
 
+## Payments that complete by themselves (24 Dec)
+
+An order paid at Razorpay normally completes as soon as the learner's browser confirms it. If that confirmation is
+lost (the site was updated or restarted during the payment, or the phone closed the page while the learner was in
+the UPI app), the site now asks Razorpay every 10 minutes about unpaid orders from the last 48 hours and completes
+any that Razorpay says were paid, with the exact amount. The learner gets access and the usual receipt, and the order
+shows as PAID in Orders. Older orders are never changed automatically. The learner is told not to pay again.
+
+To check payments without logging in: **Actions → Run a course setup script → `payment_health_check`** (counts
+only: orders by status, failed payments by reason, which methods Razorpay offers). Its numbers are explained in
+`docs/testing/pay-investigation.md`.
+
 ## Homepage, trust claims and the instructor profile
 
 **Settings → Website & SEO → Homepage** (`/admin/homepage`). Each value here is set once and used across the

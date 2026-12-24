@@ -45,6 +45,11 @@ The dashboard itself, top to bottom (the same order on a phone):
   finishing a course earns a certificate.
 - **"Payment service is slow, please try again."** Our payment provider didn't answer in time. You haven't been
   charged; wait a moment and press the button again.
+- **"The site was just updated. Please reload the page and try again."** The website was updated while the page
+  was open. The page reloads itself once; then press the button again. You haven't been charged.
+- **"Your payment went through, but we couldn't confirm it just now."** Your payment reached us but the page lost
+  touch before confirming it. **Don't pay again:** the site checks with Razorpay and gives you access by itself
+  within about 15 minutes. If you still don't have access after that, contact support.
 - **Try before you buy.** The first lesson and the first lab of every course are **free previews**, marked
   "Preview" on the course page: open them without an account or a purchase. The other lessons ask you to sign in
   and get the course.
