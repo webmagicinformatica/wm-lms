@@ -128,9 +128,8 @@
   {
    "name": "Agent Development Kit",
    "kind": "TOOL",
-   "file": "gcp.svg",
-   "source": "renderer logo library `gcp` (Google Cloud): https://devicon.dev/",
-   "note": "uses the Google Cloud mark (parent product or project)"
+   "file": "agent-development-kit.png",
+   "source": "google/adk-python assets/agent-development-kit.png (https://github.com/google/adk-python)"
   },
   {
    "name": "Agent Platform",
@@ -143,8 +142,7 @@
    "name": "Alertmanager",
    "kind": "TOOL",
    "file": "prometheus.svg",
-   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork",
-   "note": "uses the Prometheus mark (parent product or project)"
+   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork"
   },
   {
    "name": "Amazon API Gateway",
@@ -246,8 +244,7 @@
    "name": "Amazon SageMaker AI",
    "kind": "TOOL",
    "file": "aws-sagemaker.svg",
-   "source": "renderer logo library `aws-sagemaker` (Amazon SageMaker): https://aws.amazon.com/architecture/icons/",
-   "note": "uses the Amazon SageMaker mark (parent product or project)"
+   "source": "renderer logo library `aws-sagemaker` (Amazon SageMaker): https://aws.amazon.com/architecture/icons/"
   },
   {
    "name": "Amazon Textract",
@@ -265,36 +262,31 @@
    "name": "Amazon Web Services",
    "kind": "TOOL",
    "file": "aws.svg",
-   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/",
-   "note": "uses the AWS mark (parent product or project)"
+   "source": "renderer logo library `aws` (AWS): https://aws.amazon.com/architecture/icons/"
   },
   {
    "name": "Argo CD",
    "kind": "TOOL",
    "file": "argo.svg",
-   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
-   "note": "uses the Argo mark (parent product or project)"
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork"
   },
   {
    "name": "Argo Events",
    "kind": "TOOL",
    "file": "argo.svg",
-   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
-   "note": "uses the Argo mark (parent product or project)"
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork"
   },
   {
    "name": "Argo Rollouts",
    "kind": "TOOL",
    "file": "argo.svg",
-   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
-   "note": "uses the Argo mark (parent product or project)"
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork"
   },
   {
    "name": "Argo Workflows",
    "kind": "TOOL",
    "file": "argo.svg",
-   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork",
-   "note": "uses the Argo mark (parent product or project)"
+   "source": "renderer logo library `argo` (Argo): https://github.com/cncf/artwork"
   },
   {
    "name": "Artifact Registry",
@@ -324,8 +316,7 @@
    "name": "Azure Boards",
    "kind": "TOOL",
    "file": "azure-devops.svg",
-   "source": "renderer logo library `azure-devops` (Azure DevOps): https://learn.microsoft.com/en-us/azure/architecture/icons/",
-   "note": "uses the Azure DevOps mark (parent product or project)"
+   "source": "renderer logo library `azure-devops` (Azure DevOps): https://learn.microsoft.com/en-us/azure/architecture/icons/"
   },
   {
    "name": "Azure CLI",
@@ -381,8 +372,7 @@
    "name": "Azure Pipelines",
    "kind": "TOOL",
    "file": "azure-devops.svg",
-   "source": "renderer logo library `azure-devops` (Azure DevOps): https://learn.microsoft.com/en-us/azure/architecture/icons/",
-   "note": "uses the Azure DevOps mark (parent product or project)"
+   "source": "renderer logo library `azure-devops` (Azure DevOps): https://learn.microsoft.com/en-us/azure/architecture/icons/"
   },
   {
    "name": "Azure SDK",
@@ -420,8 +410,7 @@
    "name": "Claude Code",
    "kind": "TOOL",
    "file": "claude.svg",
-   "source": "renderer logo library `claude` (Claude): https://simpleicons.org/",
-   "note": "uses the Claude mark (parent product or project)"
+   "source": "renderer logo library `claude` (Claude): https://simpleicons.org/"
   },
   {
    "name": "Cloud Armor",
@@ -526,15 +515,13 @@
    "name": "GitHub Enterprise Cloud",
    "kind": "TOOL",
    "file": "github.svg",
-   "source": "renderer logo library `github` (GitHub): https://simpleicons.org/",
-   "note": "uses the GitHub mark (parent product or project)"
+   "source": "renderer logo library `github` (GitHub): https://simpleicons.org/"
   },
   {
    "name": "GitHub Enterprise Server",
    "kind": "TOOL",
    "file": "github.svg",
-   "source": "renderer logo library `github` (GitHub): https://simpleicons.org/",
-   "note": "uses the GitHub mark (parent product or project)"
+   "source": "renderer logo library `github` (GitHub): https://simpleicons.org/"
   },
   {
    "name": "Gmail",
@@ -566,8 +553,7 @@
    "name": "Google Cloud VPC",
    "kind": "TOOL",
    "file": "gcp-vpc.svg",
-   "source": "renderer logo library `gcp-vpc` (Virtual Private Cloud (Google Cloud)): https://cloud.google.com/icons",
-   "note": "uses the Virtual Private Cloud (Google Cloud) mark (parent product or project)"
+   "source": "renderer logo library `gcp-vpc` (Virtual Private Cloud (Google Cloud)): https://cloud.google.com/icons"
   },
   {
    "name": "Google Gemini",
@@ -591,15 +577,13 @@
    "name": "HCP Terraform",
    "kind": "TOOL",
    "file": "terraform.svg",
-   "source": "renderer logo library `terraform` (Terraform): https://simpleicons.org/",
-   "note": "uses the Terraform mark (parent product or project)"
+   "source": "renderer logo library `terraform` (Terraform): https://simpleicons.org/"
   },
   {
    "name": "HashiCorp Vault",
    "kind": "TOOL",
    "file": "vault.svg",
-   "source": "renderer logo library `vault` (Vault): https://simpleicons.org/",
-   "note": "uses the Vault mark (parent product or project)"
+   "source": "renderer logo library `vault` (Vault): https://simpleicons.org/"
   },
   {
    "name": "Helm",
@@ -713,8 +697,7 @@
    "name": "PromQL",
    "kind": "TOOL",
    "file": "prometheus.svg",
-   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork",
-   "note": "uses the Prometheus mark (parent product or project)"
+   "source": "renderer logo library `prometheus` (Prometheus): https://github.com/cncf/artwork"
   },
   {
    "name": "Pydantic",
@@ -825,6 +808,12 @@
    "note": "uses the Google Cloud mark (parent product or project)"
   },
   {
+   "name": "httpx",
+   "kind": "TOOL",
+   "file": "httpx.png",
+   "source": "encode/httpx docs/img/butterfly.png (https://github.com/encode/httpx)"
+  },
+  {
    "name": "kind",
    "kind": "TOOL",
    "file": "kind.svg",
@@ -849,6 +838,12 @@
    "kind": "TOOL",
    "file": "n8n.svg",
    "source": "renderer logo library `n8n` (n8n): https://simpleicons.org/"
+  },
+  {
+   "name": "promptfoo",
+   "kind": "TOOL",
+   "file": "promptfoo.svg",
+   "source": "promptfoo/promptfoo site/static/img/logo-panda.svg (https://github.com/promptfoo/promptfoo)"
   },
   {
    "name": "systemd",
@@ -893,9 +888,7 @@
   "LinkedIn",
   "SELinux",
   "SeaweedFS",
-  "httpx",
   "nftables",
-  "promptfoo",
   "tcpdump"
  ]
 }

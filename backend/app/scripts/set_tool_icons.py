@@ -53,29 +53,49 @@ def load_manifest(folder: Path = FOLDER) -> dict:
     return manifest
 
 
+class Ambiguous(Exception):
+    pass
+
+
 async def _find_tool(db, name: str, kind: ToolKind) -> Tool | None:
-    return await db.scalar(select(Tool).where(func.lower(Tool.name) == name.lower(), Tool.kind == kind))
+    """The tool with this name (any case) and kind. Names aren't unique in the
+    table, so two matches are an error for that entry, never a guess."""
+    found = list(await db.scalars(select(Tool).where(func.lower(Tool.name) == name.lower(), Tool.kind == kind)))
+    if len(found) > 1:
+        raise Ambiguous(", ".join(t.slug for t in found))
+    return found[0] if found else None
+
+
+def _digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 
 def _upload(tool: Tool, path: Path) -> str:
     from app.services.storage import upload_bytes
 
-    data = path.read_bytes()
-    digest = hashlib.sha256(data).hexdigest()[:10]
-    return upload_bytes(f"tool-icons/{tool.slug}-{digest}{path.suffix}", data, CONTENT_TYPES[path.suffix])
+    return upload_bytes(f"tool-icons/{tool.slug}-{_digest(path)}{path.suffix}", path.read_bytes(), CONTENT_TYPES[path.suffix])
 
 
 async def run(apply: bool, folder: Path = FOLDER, upload=_upload) -> dict[str, int]:
     manifest = load_manifest(folder)
-    counts = {"set": 0, "replaced": 0, "kept": 0, "not_found": 0, "linked": 0, "already_linked": 0, "link_missing": 0}
+    counts = {"set": 0, "replaced": 0, "kept": 0, "not_found": 0, "ambiguous": 0, "linked": 0, "already_linked": 0,
+              "link_missing": 0}
     async with AsyncSessionLocal() as db:
         for entry in manifest["icons"]:
-            tool = await _find_tool(db, entry["name"], ToolKind(entry["kind"]))
+            try:
+                tool = await _find_tool(db, entry["name"], ToolKind(entry["kind"]))
+            except Ambiguous as many:
+                counts["ambiguous"] += 1
+                print(f"AMBIGUOUS {entry['kind']} {entry['name']}: {many} (skipped; rename one in Admin -> Tools)")
+                continue
             if tool is None:
                 counts["not_found"] += 1
                 print(f"NOT FOUND {entry['kind']} {entry['name']}")
                 continue
-            if tool.icon_url and not entry.get("replace"):
+            target = (
+                f"-{_digest(folder / 'files' / entry['file'])}{Path(entry['file']).suffix}" if "file" in entry else entry["url"]
+            )
+            if tool.icon_url and (not entry.get("replace") or tool.icon_url.endswith(target)):
                 counts["kept"] += 1
                 print(f"kept      {tool.name}: already has a logo")
                 continue
@@ -97,7 +117,12 @@ async def run(apply: bool, folder: Path = FOLDER, upload=_upload) -> dict[str, i
                 continue
             have = {t.id for t in course.tools}
             for name in names:
-                tool = await _find_tool(db, name, ToolKind.TOOL)
+                try:
+                    tool = await _find_tool(db, name, ToolKind.TOOL)
+                except Ambiguous as many:
+                    counts["link_missing"] += 1
+                    print(f"AMBIGUOUS tool {name} (for {slug}): {many}")
+                    continue
                 if tool is None:
                     counts["link_missing"] += 1
                     print(f"NOT FOUND tool {name} (for {slug})")

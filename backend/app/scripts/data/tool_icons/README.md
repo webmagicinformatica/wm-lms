@@ -10,7 +10,8 @@ Owner decision P10-46: official files only, never drawn or AI-made. `manifest.js
   AI Search, Language, Speech, Blob Storage (Storage Accounts icon), Database for PostgreSQL, Container Apps. Used
   unmodified, as Microsoft's icon terms require.
 - **Project repositories**: kind (`kubernetes-sigs/kind`), Envoy Gateway (`envoyproxy/gateway`), Bicep (`Azure/bicep`),
-  gVisor (`google/gvisor`), systemd (`systemd/brand.systemd.io`, the logomark).
+  gVisor (`google/gvisor`), systemd (`systemd/brand.systemd.io`, the logomark), Agent Development Kit
+  (`google/adk-python`), httpx (`encode/httpx`), promptfoo (`promptfoo/promptfoo`).
 - **Simple Icons CDN** (CC0 brand marks, the same place the site's auto-match uses): referenced by URL, not copied.
 
 Where a product has no mark of its own in these sources, the entry uses its parent product's or vendor's official

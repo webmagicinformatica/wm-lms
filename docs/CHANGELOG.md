@@ -4,13 +4,13 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 24 Dec 2026 (Tool logos for every course, TL-01..05)
 
-- **136 tools that showed only a letter now have their official logo**, across 42 courses: every AWS service in the
+- **138 tools that showed only a letter now have their official logo**, across 42 courses: every AWS service in the
   AWS courses, Azure services (Firewall, AI Search, Language, Speech, Container Apps…), Google Cloud services, the
-  Kubernetes, Argo, Prometheus and Vault tools, and Python tools such as uv, Ruff and Pydantic. Certifications show
+  Kubernetes, Argo, Prometheus and Vault tools, and Python and AI tools such as uv, Ruff, Pydantic, httpx and promptfoo. Certifications show
   their vendor's mark.
 - **systemd** shows its own logo instead of a generic gear.
 - **AWS Foundation** lists the tools it teaches (it showed none).
-- Official files only, from the vendors' icon packs and the projects' own repositories; nothing drawn. 12 tools have
+- Official files only, from the vendors' icon packs and the projects' own repositories; nothing drawn. 10 tools have
   no official logo file and keep the letter.
 - Test report: `docs/testing/tool-logos-audit.md`.
 
