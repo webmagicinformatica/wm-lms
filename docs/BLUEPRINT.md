@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 83** · 24 Dec 2026
+**Version 84** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -2617,6 +2617,38 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
+### SEO strategy: promote the best course in each topic (`SEO-08..15`) · improved before building (v84)
+
+Owner (24 Dec): many courses, more being published; good courses should be promoted more than weak ones;
+**Azure Foundation is the face of all the Azure courses**.
+
+- **Why:** Google gives a topic only a few places. When ten Azure pages all say "Azure course", they split the
+  signals and none ranks. One leader page per topic gets the broad search and most internal links; every other
+  page owns one narrower search (its exam code) and points to the leader.
+- **Found on 24 Dec:** 58 published courses, all complete from the outside (lessons, labs, quizzes), no learner
+  ratings yet anywhere, so outside data can't tell good from weak; the signals are inside the site. A hub
+  already exists, `/learning-paths/azure-cloud-path` ("Microsoft Azure"), but it lists Cloud Computing
+  Fundamentals first. SEO-05 put "AZ-104" in Azure Foundation's description although the AZ-104 course (389
+  learners) should own that search: fixed by the keyword map.
+- **Plan:**
+  1. **Leader per topic** (SEO-08): Azure Foundation for Azure (decided). The others are proposed to the owner (Y-40).
+  2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo-keyword-map.md`; leaders get the
+     broad phrase ("Azure course"), exam courses their code ("AZ-104 course"). SEO titles ≤ 40 characters,
+     descriptions ≤ 160. Azure Foundation's description points to all the Azure exams, not AZ-104 alone.
+  3. **Links point to the leader** (SEO-10): the topic path page shows the leader first as "Start here" and
+     targets "<topic> courses"; each course in the topic links to the leader ("New to Azure? Start with Azure
+     Foundation"); the homepage and menu feature leaders; blog posts link their topic's leader.
+  4. **Quality score** (SEO-11): admin-only, from data the site has: completion rate, lesson ratings, refunds,
+     videos and recorded labs, enrolments; later Search Console clicks. High scores get the featured places;
+     weak courses aren't featured and go on a fix list (Y-40 decides whether they also leave Google). An admin
+     "Leader of its topic" switch overrides the score.
+  5. **Launch checklist for new courses** (SEO-12): search phrase from the map, title and description lengths,
+     placed in its path, linked from two related courses, in the sitemap.
+  6. **Reviews** (SEO-13): ask learners who finished a course for a rating; stars on the page help people click.
+  7. **Measure monthly** (SEO-14): Search Console impressions, clicks and position per leader page; adjust.
+  8. **Search Console data** (SEO-15): Google refuses new service accounts ("email not found", a known Google bug
+     since May 2026), so the owner exports the reports to Google Sheets and Claude reads them (Y-39).
+
 ### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v34)
 
 Owner, 22 Dec: "if you have not created the mock test, create it, and then on the course page it should come as a
@@ -2744,6 +2776,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Azure Foundation is the face of all the Azure courses** (owner): the leader page for Azure searches; its name stays. Leaders for the other topics and what happens to weak courses wait on Y-40. |
 | 24 Dec | **Terraform: Zero to Pro (CB45): replace the old lessons (brief rule, v83):** `course_learner_records` (run 51498085420) showed 147 active enrolments (146 manual, 1 free from a ₹0 order), no money taken and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 21 old lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
 | 24 Dec | **Professional Cloud Architect (CB41): replace the old lessons (brief rule, v82):** `course_learner_records` (run 51498221629) showed 93 active enrolments (92 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 50 old lessons are replaced on the safe import path (backup first) and everyone enrolled keeps access. |
 | 24 Dec | **Networking for Cloud and DevOps (CB43): nothing to replace (brief rule, v81):** `course_learner_records` (run 51498325269) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. |
