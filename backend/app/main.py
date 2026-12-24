@@ -17,6 +17,7 @@ from app.services.career_tools import maybe_send_weekly_alerts
 from app.services.course_studio.worker import course_studio_loop
 from app.services.job_feed import maybe_run_daily as maybe_run_job_feed
 from app.services.notifications import run_inactivity_reminders
+from app.services.payment_settlement import reconcile_loop as payment_reconcile_loop
 from app.services.premium_notifications import run_premium_notifications
 
 settings = get_settings()
@@ -107,6 +108,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(_inactivity_reminder_loop()),
         # AI course studio: one generation step at a time (Phase 8).
         asyncio.create_task(course_studio_loop()),
+        # PAY-01: settle recent orders Razorpay says were paid (lost verify/webhook).
+        asyncio.create_task(payment_reconcile_loop()),
     ]
     yield
     for task in tasks:

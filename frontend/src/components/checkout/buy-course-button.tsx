@@ -4,6 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { createCourseOrderAction, verifyCourseOrderAction } from "@/app/courses/[slug]/order-actions";
+import {
+  CONFIRMING_LATER_MESSAGE,
+  SITE_UPDATED_MESSAGE,
+  confirmPayment,
+  isStaleAction,
+  reloadSoon,
+} from "@/lib/checkout-resilience";
 import { enablePushFromGesture } from "@/lib/push-client";
 
 declare global {
@@ -119,14 +126,19 @@ export function BuyCourseButton({
           razorpay_signature: string;
         }) => {
           setPhase("working");
-          const verified = await verifyCourseOrderAction(order.order_id, response);
-          if (verified.ok) finishEnrolled();
-          else fail(verified.error);
+          // Retried through a restart; if it never gets through, the backend
+          // settles the captured payment on its own (PAY-01).
+          if (await confirmPayment(() => verifyCourseOrderAction(order.order_id, response))) finishEnrolled();
+          else fail(CONFIRMING_LATER_MESSAGE);
         },
         modal: { ondismiss: () => setPhase("idle") },
       });
       razorpay.open();
     } catch (err) {
+      if (isStaleAction(err)) {
+        fail(SITE_UPDATED_MESSAGE);
+        return reloadSoon();
+      }
       fail(
         err instanceof Error && err.message === "timeout"
           ? "This is taking longer than usual. Please check your connection and try again."

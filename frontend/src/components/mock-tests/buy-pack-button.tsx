@@ -5,6 +5,13 @@ import { useRouter } from "next/navigation";
 
 import { loadRazorpayScript, withTimeout } from "@/components/checkout/buy-course-button";
 import { orderPackAction, verifyPackOrderAction } from "@/app/mock-tests/actions";
+import {
+  CONFIRMING_LATER_MESSAGE,
+  SITE_UPDATED_MESSAGE,
+  confirmPayment,
+  isStaleAction,
+  reloadSoon,
+} from "@/lib/checkout-resilience";
 
 const SLOW_MS = 30_000;
 
@@ -57,13 +64,16 @@ export function BuyPackButton({
         order_id: order.razorpay_order_id,
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           setBusy("Confirming payment…");
-          const verified = await verifyPackOrderAction(order.order_id, response);
-          if (verified.ok) done();
-          else fail(verified.error);
+          if (await confirmPayment(() => verifyPackOrderAction(order.order_id, response))) done();
+          else fail(CONFIRMING_LATER_MESSAGE);
         },
         modal: { ondismiss: () => setBusy(null) },
       }).open();
     } catch (err) {
+      if (isStaleAction(err)) {
+        fail(SITE_UPDATED_MESSAGE);
+        return reloadSoon();
+      }
       fail(
         err instanceof Error && err.message === "timeout"
           ? "This is taking longer than usual. Please check your connection and try again."
