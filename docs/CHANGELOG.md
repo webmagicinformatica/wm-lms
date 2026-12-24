@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362)
+
+- **CKA: Certified Kubernetes Administrator Exam Prep** is rebuilt on the CNCF CKA curriculum v1.37 and its five
+  domains: 14 sections, 75 video lessons, 15 hands-on labs on three local VMs (kubeadm install and upgrade, etcd
+  restore, RBAC, Gateway API, NetworkPolicies, storage, troubleshooting, a timed mock exam) and 14 quizzes with
+  explained answers. It is Coming soon and publishes at ₹149 once the checks pass.
+- **Mock tests:** the CKA pack (2 practice exams, 40 questions each, 120 minutes) is refreshed for current Kubernetes.
+- **Mock tests on phones:** an answer option that is a code block now scrolls inside the option instead of making the
+  page wider than the screen (the CKA pack page was 496px wide on a 390px phone).
+
 ## 24 Dec 2026 (CKAD exam prep, CB34, wm-content #75, #363, #364)
 
 - **CKAD: Certified Kubernetes Application Developer Exam Prep** is rebuilt and published at ₹149. It follows the
