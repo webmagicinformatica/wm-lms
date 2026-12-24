@@ -294,6 +294,28 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Google Cloud Associate Cloud Engineer Exam Prep (owner, 24 Dec)
+
+`google-cloud-associate-cloud-engineer`, row 35 of `curriculum-resume.md` (existing Coming-soon course, content
+replaced), wave 8, written in the session (no API key). Brief: `docs/briefs/cb40.md`. Content lives in `wm-content`;
+this repo gets docs, the tracker and the mock-test pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB40-00 | done | Decisions (owner, 22-24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum or `mock` run; English only; shared Google Cloud lessons through `gcp-shared.md` (`gcp-ace.*` owned here); existing learners "Replace; tiny progress is fine"; a new ACE mock pack (none existed); render by hand under the queue rule; publish by size once every lesson has its video | Decision | You |
+| CB40-01 | done | Learner records (`course_learner_records`, run 51482335113): Coming soon, ₹8,000 list price, 16 sections, 125 old lessons (no videos, none shared), 9 quizzes, 0 labs; 93 active enrolments (90 manual, 3 FREE from ₹0 orders); 0 paid money; 0 progress, bookmarks, notes, ratings, posts, quiz attempts or lab progress. Counts sent to the parent; replace goes ahead (everyone enrolled keeps access) | Planning | Claude |
+| CB40-02 | in_progress | Exam research: the current guide (cloud.google.com, read 24 Dec): 4 sections 20/30/30/20%, AI tooling added (Gemini Cloud Assist, Gemini CLI, Antigravity, Application Design Center, Agent Runtime, Workbench), Workforce Identity Federation, Cloud NGFW, Hyperdisk, AlloyDB, Kafka, NetApp Volumes, Managed Lustre, Database Center, Cloud Hub; 2 h, 50-60 questions, US$125, EN/JA/ES/PT, valid 3 years; transcribed to wm-content `generator/inputs/exam-guides/` | Planning | Claude |
+| CB40-03 | todo | Plan (BLUEPRINT): sections, lessons (reused `gcp-*`, `k8s-core.*`, CB2/CB11 lessons; new shared `gcp-ace.*`; course-only), labs, quizzes; outline script; `gcp-ace.*` keys registered in `gcp-shared.md` with CB38/CB39 | Planning | Claude |
+| CB40-04 | todo | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes in-session | Content | Claude |
+| CB40-05 | todo | Validate (0 errors), `check`, unit tests; two independent reviews split by sections, every finding fixed | Quality | Claude |
+| CB40-06 | todo | Import: replace the old lessons on the safe path (backup, dry run, `replace` for this course), merge (Coming soon); enrolment count unchanged | Content | Claude |
+| CB40-07 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB40-08 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB40-09 | todo | Mock pack: two practice exams by section weight, written in the session, independent accuracy review, `link_courses`, `import_mock_tests` | Content | Claude |
+| CB40-10 | todo | Course cover in the house style (`render.js`) and `set_course_images` | Content | Claude |
+| CB40-11 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab, the pack page); report `testing/cb40-gcp-ace.md`; CHANGELOG | Quality | Claude |
+| CB40-12 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`) once every lesson has its video | Publishing | Claude |
+
 ## Course build: Kubernetes: Zero to Pro (owner, 23 Dec)
 
 `kubernetes-for-beginners`, row 37 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 7,
