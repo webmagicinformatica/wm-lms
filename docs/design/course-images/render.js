@@ -327,6 +327,14 @@ const COURSES = [
       colored(icon("istio"), "#466BB0"), colored(icon("etcd"), "#419EDA"), colored(icon("containerd"), "#575757")],
     accent: "#22d3ee",
   },
+  {
+    slug: "aiops-for-devops-and-cloud-engineers",
+    glow: "#f43f5e", glow2: "#8b5cf6",
+    centre: { bg: "linear-gradient(145deg,#fb7185,#be123c)", mark: g("bot", "#fff") },
+    tiles: [c("kubernetes", "#326CE5"), c("modelcontextprotocol", "#000"), c("prometheus", "#E6522C"), c("terraform", "#844FBA"),
+      g("doc", "#E11D48"), g("shield", "#16A34A")],
+    accent: "#fb7185",
+  },
 ];
 
 const tilePos = [ // white logo tiles, as in the Docker cover
