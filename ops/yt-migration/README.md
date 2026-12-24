@@ -23,3 +23,22 @@ cd <work> && node render.js ai0.1 --stills 3,20 && node render.js ai0.1 --parall
 - Never the owner's voice (owner, 23 Dec): lessons recorded in his voice clone are narrated again in full, and those
   recordings are never copied out of the source checkout, uploaded or published.
 - Before upload, check: no "dabeer" or "subscribe" in `script.json`, the `.vtt` or the lesson's HTML.
+
+## Running a whole course (24 Dec)
+
+```bash
+# lessons.json: every site lesson (id, title) and its source folder, per course slug
+python3 ops/yt-migration/prep.py <src> pp2 <work> --no-voice && python3 ops/yt-migration/audit.py <work> pp2   # fast wording audit
+ops/yt-migration/run.sh <src> <work> <course-slug> pp2 pp3 ...       # prep (Kokoro) + build.sh, one by one, logs per lesson
+python3 ops/yt-migration/upload.py <work> ops/yt-migration/lessons.json <course-slug>   # needs the YouTube-move claims
+```
+
+- `prep.py` applies shared rewrite rules to every lesson (`GENERIC_TEXT`, `GENERIC_HTML`: "link in the description"
+  becomes "on the course page", "the free AI for Beginners course on this channel" becomes "our AI for Beginners
+  course", "this series" becomes "this course"); a lesson's spec handles the rest.
+- `check.js` (in `build.sh`) fails on dabeer.ai, "subscribe", YouTube wording ("in the description", "the comments",
+  "this channel", Instagram, "lecture") and "free course" wording (the courses are paid, owner 23 Dec).
+- `chapters.py` writes `<lesson>.chapters.vtt`: the old YouTube chapter titles where the source has them
+  (`youtube.json`), else the scene labels.
+- `upload.py` asks the pipeline for upload links, uploads the `.mp4`, `.vtt` and chapters, attaches, and records what
+  it did in `<work>/uploaded.json`. The token comes from the session's network proxy; links are never printed.

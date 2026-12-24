@@ -1,11 +1,15 @@
 // Hard-rule check for a prepared lesson (P8-27, owner 23 Dec): no "dabeer" (any form) and no "subscribe" in the
-// narration text, the captions, or anything visible on screen at the end of every line (visible text and SVG text).
+// narration text, the captions (also YouTube and "free course" wording), or anything visible on screen at the end of every line (visible text and SVG text).
 //   node ops/yt-migration/check.js <work-root>/<lesson>      (run after mix.js; exit 1 on any hit)
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 const dir = path.resolve(process.argv[2]);
-const BAD = /dabeer|d\s*a\s*b\s*e\s*e\s*r|subscri/i;
+const BAD = new RegExp([
+  "dabeer", "d\\s*a\\s*b\\s*e\\s*e\\s*r", "subscri", // owner, 23 Dec
+  "in the description", "the comments", "this channel", "on the channel", "instagram", "\\blecture\\b", // YouTube wording
+  "\\bfree (?:course|series|beginner|ai|a i|linux|lesson)", "\\bis free\\b", "\\bfor free\\b", "\\bfree,", // paid courses (owner, 23 Dec)
+].join("|"), "i");
 const hits = [];
 const script = JSON.parse(fs.readFileSync(path.join(dir, "script.json"), "utf8"));
 for (const l of script.lines) if (!l.drop) for (const k of ["text", "say", "cap"]) if (l[k] && BAD.test(l[k])) hits.push(`script ${l.id}.${k}: ${l[k]}`);
