@@ -2,6 +2,21 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Python for Cloud, DevOps and AI, CB42, wm-content #98, wm-lms #405, #419)
+
+- **Course rebuilt and published: Python for Cloud, DevOps and AI**, ₹129. It replaces the old content of
+  `/courses/intro-to-python`.
+  - 10 sections and 39 video lessons (2 hr 52 min) of practical Python 3.15 for cloud, DevOps and AI work: uv,
+    the language core, files and config formats, errors and logging, secrets, subprocess, argparse and Typer,
+    httpx and Pydantic, concurrency, boto3, the Azure and Google Cloud SDKs, pytest, Ruff and mypy, packaging,
+    Docker and GitHub Actions, and calling AI models safely.
+  - 13 guided labs build one `opsctl` tool in the learner's own repository in a GitHub Codespace. No cloud
+    account or card is needed: fake AWS, test doubles and an offline AI mode. 10 quizzes (100 questions).
+  - 33 new shared lessons (`python.*`) are course-neutral, and no video names a course. New cover.
+  - Lesson 1 and lab 1 are free previews. The 1 existing enrolment was kept; 1 old community post was backed up
+    and deleted, as the owner chose.
+- Testing report: `docs/testing/cb42-python.md`.
+
 ## 24 Dec 2026 (Replace import clears community posts on removed lessons, CB39, #419)
 
 - **Admin:** when an old course is replaced with `clear_progress` (owner's choice per course), community posts on lessons being removed are now saved in the backup and deleted, with their replies, upvotes, reports and tags, instead of stopping the replace. Posts on lessons another course still uses stay. Without `clear_progress` nothing changes.
