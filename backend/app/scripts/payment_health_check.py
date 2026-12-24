@@ -96,12 +96,12 @@ async def main(days: int) -> None:
         by_kind = Counter((_kind(o), o.status.value) for o in orders)
         print(f"[A] Site orders paid online (Razorpay): {len(orders)}")
         _print_counter("by kind and status:", Counter({f"{k} / {s}": n for (k, s), n in by_kind.items()}))
-        per_day: dict[str, Counter] = {}
+        per_day: dict = {}
         for o in orders:
-            per_day.setdefault(_day(o.created_at), Counter())[o.status.value] += 1
+            per_day.setdefault(o.created_at.astimezone(IST).date(), Counter())[o.status.value] += 1
         print("    per day (created: status counts):")
-        for d in sorted(per_day, key=lambda s: datetime.strptime(s + " 2026", "%d %b %Y")):
-            print(f"      {d}: " + ", ".join(f"{s} {n}" for s, n in sorted(per_day[d].items())))
+        for d in sorted(per_day):
+            print(f"      {d:%d %b}: " + ", ".join(f"{s} {n}" for s, n in sorted(per_day[d].items())))
         users = len({o.user_id for o in orders})
         payers = len({o.user_id for o in orders if o.status.value == "PAID"})
         print(f"    distinct learners who started a checkout: {users}; who paid at least once: {payers}")
@@ -179,13 +179,13 @@ async def main(days: int) -> None:
             )
             stuck = [p for p in payments if p.get("status") == "authorized"]
             print(f"    authorized but not captured (Razorpay auto-refunds these): {len(stuck)}")
-            pd: dict[str, Counter] = {}
+            pd: dict = {}
             for p in payments:
-                d = _day(datetime.fromtimestamp(int(p.get("created_at") or 0), timezone.utc))
+                d = datetime.fromtimestamp(int(p.get("created_at") or 0), timezone.utc).astimezone(IST).date()
                 pd.setdefault(d, Counter())[str(p.get("status"))] += 1
             print("    per day:")
-            for d in sorted(pd, key=lambda s: datetime.strptime(s + " 2026", "%d %b %Y")):
-                print(f"      {d}: " + ", ".join(f"{s} {n}" for s, n in sorted(pd[d].items())))
+            for d in sorted(pd):
+                print(f"      {d:%d %b}: " + ", ".join(f"{s} {n}" for s, n in sorted(pd[d].items())))
 
         # [E] Auto-pay.
         try:
@@ -218,10 +218,18 @@ async def main(days: int) -> None:
         ).all()
         pay = Counter()
         for source, etype, method, path, n in rows:
+            # Only request paths (source http / razorpay, from the URL) are
+            # printed; other sources put free text such as an email address
+            # in `path`, so for them only source and error type are shown.
+            if source not in ("http", "razorpay"):
+                if source == "premium_autopay":
+                    pay[f"{source} | {etype}"] += n
+                continue
             text = f"{source} {path or ''}".lower()
             if any(w in text for w in ("razorpay", "order", "payment", "premium", "autopay", "webhook", "cart", "mock")):
-                # Ids in a raw path are replaced, so no order or payment id is printed.
-                safe = re.sub(r"[0-9a-fA-F-]{8,}|\d+", "{id}", path or "")
+                # Ids in a request path are replaced, so no order or payment id is printed.
+                safe = re.sub(r"\S+@\S+", "{email}", (path or "").split(": ")[0])
+                safe = re.sub(r"[0-9a-fA-F-]{8,}|\d+", "{id}", safe)
                 pay[f"{source} | {etype} | {method or ''} {safe}"] += n
         _print_counter("[F] Error log rows about payments in the window:", pay, indent="")
     # [G] Which methods Razorpay Checkout offers on this account. The same
