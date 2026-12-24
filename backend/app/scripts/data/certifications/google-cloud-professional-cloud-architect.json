@@ -1,0 +1,21 @@
+{
+  "slug": "google-cloud-professional-cloud-architect",
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-associate-cloud-engineer",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-professional-cloud-architect",
+      "stage": "Exam prep"
+    }
+  ]
+}

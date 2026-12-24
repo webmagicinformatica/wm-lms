@@ -64,6 +64,9 @@ The dashboard itself, top to bottom (the same order on a phone):
   with a progress ring, each course as a step and a **Continue** button. Tracks you're already part-way
   into (you take some of their courses) and recommended tracks are shown separately, each with **Start
   this track**. **Leave track** on the track's page stops following it (your course progress is kept).
+  Each path and certification page also lists the **jobs it prepares you for**: the roles people move into,
+  with the typical experience, and the open jobs on our job board that match it right now. **See matching
+  jobs** opens the job board; Premium shows your match score for each job and how to apply.
 
 - Every course is taught by the **WebMagic Informatica team**. Its profile (a short bio and a link to our free
   YouTube videos) is on the course page and under the course content in every lesson.

@@ -1,0 +1,25 @@
+{
+  "slug": "google-cloud-professional-cloud-devops-engineer",
+  "courses": [
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-professional-cloud-devops-engineer-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

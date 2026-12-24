@@ -1,0 +1,17 @@
+{
+  "slug": "aws-solutions-architect-professional",
+  "courses": [
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-solutions-architect-associate",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-solutions-architect-professional-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

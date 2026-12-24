@@ -1,0 +1,17 @@
+{
+  "slug": "aws-solutions-architect-associate",
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-solutions-architect-associate",
+      "stage": "Exam prep"
+    }
+  ]
+}

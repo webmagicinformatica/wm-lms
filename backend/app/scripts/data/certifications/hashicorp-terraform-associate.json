@@ -1,0 +1,17 @@
+{
+  "slug": "hashicorp-terraform-associate",
+  "courses": [
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "hashicorp-certified-terraform-associate",
+      "stage": "Exam prep"
+    }
+  ]
+}

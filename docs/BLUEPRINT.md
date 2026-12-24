@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 86** · 24 Dec 2026
+**Version 88** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,31 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Old-course rebuild: AI Builder (`ai-builder`) · improved before building (v88)
+
+Owner (24 Dec): "Should I rebuild the 5 old courses the new way, so their videos go onto our website automatically?"
+→ "Yeah, do it as quickly as possible" (replaces the P8-27/P8-30 re-render plan for this course). Own session, process
+of brief `docs/briefs/cb45.md`; tracker "Course build: AI Builder (old course rebuild)" (OC3-xx).
+
+- **What was there** (`course_learner_records`, run 51556275730): PUBLISHED, ₹99, 12 sections, 60 lessons all on
+  YouTube, 46 labs, 11 quizzes; 23 active enrolments, all from ₹0 orders; lesson progress 9 rows from 4 learners; no
+  bookmarks, notes, ratings, community posts, quiz attempts or lab progress. Under "Replace; tiny progress is fine" the
+  old lessons are replaced in place (backup first, `--clear-progress`); everyone enrolled keeps access; the price stays
+  ₹99 and the course stays paid (FP-00).
+- **Shape (same topic, audience and order as the old course):** 12 sections, **60 lessons** (57 new course-only
+  `ai-builder.NN`, 3 reused: `core-ai.12`, `core-ai-risk.04`, `core-ai.11`), **22 labs** that build one project, the
+  TrailMart Support Copilot, in the learner's own repository in a GitHub Codespace with small open models in Ollama
+  (no paid key; an optional cloud deploy lab and a free-Colab LoRA lab), **12 quizzes**. Outline script wm-content
+  `generator/inputs/outlines/ai-builder.py`.
+- **Current state taught (read 24 Dec):** Claude 5 family, GPT-6.x/5.6 and Gemini named as families only, no prices
+  or ids in narration; MCP specification 2026-07-28 (stateless protocol layer, extensions, HTTP+SSE, Roots, Sampling and
+  Logging deprecated) under the Agentic AI Foundation; Agent Skills (SKILL.md, progressive disclosure); Amazon ECS
+  Express Mode (21 Nov 2025); India's DPDP Rules 2025 (13 Nov 2025; consent managers Nov 2026; main duties 13 May
+  2027); EU AI Act (prohibitions Feb 2025, GPAI Aug 2025, high-risk moved by the Digital Omnibus to Dec 2027 / Aug 2028).
+- **Words:** no "dabeer.ai", "subscribe", "YouTube" or "free course" anywhere; Kokoro `am_fenrir`.
+- **Open point:** the importer refuses `--replace` on a Published course and never deletes a lesson with a video (a
+  YouTube link counts), so replacing a Published old course needs a backend path; raised with the parent (OC3-04).
 
 ### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
 
@@ -2617,6 +2642,49 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
+### Complete learning paths, certification paths and a jobs section (`PATH-xx`) · improved before building (v87)
+
+Owner (24 Dec): "Go through all the learning paths, certification paths, career path, and make sure that we have
+all the relevant courses added to them. If there is any course which is not planned, plan those courses as coming
+soon and place it at least. And also work on this job wala thing" (a "jobs this path prepares you for" section,
+for marketing).
+
+- **Found on 24 Dec:** 15 learning paths (9 career, 6 technology), 39 certification pages, 58 published and 6
+  Coming-soon courses. **12 published courses are in no learning path** (all 12 new courses of the catalog plan:
+  the five GitHub exam preps, LFCS, PCA, CAPA, Vault, Google Cloud DevOps Engineer, AWS Security Specialty,
+  Interview Prep). Several career paths miss courses the role needs (FDE: Python, Git, AI coding assistants,
+  LLMOps). **14 of 15 path pages have no outcomes, audience, prerequisites, FAQs or stages** (only FDE, #312).
+  13 certification pages list only the exam course, with no prerequisite steps; GH-900, GH-200, GH-300 and GH-500
+  have courses but no certification page. The jobs board has about 20 live jobs, matched to courses by skill tags;
+  path pages show nothing about jobs.
+- **Plan:**
+  1. **Evidence first** (PATH-02): for each career path, 10–25 real job ads (India first, then global): role
+     titles, top skills, experience asked. A skill most ads ask for and no course teaches becomes a planned course.
+  2. **Planned courses as Coming soon** (PATH-04): a Coming-soon course page (title, description, price, "Notify
+     me"), no lessons yet, built later as a normal course build (CB). Candidates, kept only if PATH-02 backs them:
+     APIs, SQL and Integrations for AI Engineers; AI Agents and MCP; Cloud Security Fundamentals; Jenkins: Zero to
+     Pro; Cloud Architecture and System Design. Prices follow the rule (₹129 medium, ₹149 exam prep or large), so no
+     page shows ₹0.
+  3. **Every path complete** (PATH-05): courses, order and stages (Foundations → core skills → deploy and run →
+     certify → get hired); technology paths start with the topic's leader course as "Start here" (SEO-08). Every
+     path gets outcomes, audience, prerequisites and FAQs, written plainly, with no job guarantees. A new
+     **GitHub** technology path holds the five GitHub exam preps. All through admin scripts with a dry run first.
+  4. **Every certification page has a route** (PATH-06, PATH-07): prerequisite courses before the exam course
+     (an expert exam lists its associate course); certification pages for GH-900, GH-200, GH-300 and GH-500 with
+     exam facts checked against the official pages (mock packs are a later build). The 6 duplicate pages (AUD-06)
+     get the same steps, so whichever survives the merge is right.
+  5. **"Jobs this path prepares you for"** (PATH-08..10) on every learning path and certification page:
+     - the roles it leads to (title, one line on the work, typical experience), researched in PATH-02;
+     - live jobs from our board that match: by role title or by at least two of the path's skills; count and up to
+       3 examples (title, company, city; no apply links, as on course pages); hidden when there are none;
+     - companies currently hiring on our board (names only, no logos);
+     - a "See matching jobs" button (Premium shows match scores and apply links).
+     No salary figures until we have sourced numbers. Admins can edit the roles in the path and certification
+     editors.
+- **Not touched:** course content, prices of existing courses, publish states of existing courses, videos.
+- **Tested:** typecheck, lint, backend import, migration up/down, API checks, Playwright on desktop and iPhone 13
+  (no horizontal scroll), report in `docs/testing/`, an independent review.
+
 ### Lab coverage: enough hands-on practice in every course (`LAB-xx`) · improved before building (v86)
 
 Owner (24 Dec): too few labs; someone preparing for e.g. the Professional Agentic Architect exam doesn't get the
@@ -2809,6 +2877,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
 | 24 Dec | **Azure Foundation is the face of all the Azure courses** (owner): the leader page for Azure searches; its name stays. Leaders for the other topics and what happens to weak courses wait on Y-40. |

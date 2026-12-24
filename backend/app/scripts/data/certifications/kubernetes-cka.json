@@ -1,0 +1,21 @@
+{
+  "slug": "kubernetes-cka",
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "cka-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

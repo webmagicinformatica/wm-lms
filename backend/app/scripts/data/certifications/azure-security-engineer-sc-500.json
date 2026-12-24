@@ -1,0 +1,21 @@
+{
+  "slug": "azure-security-engineer-sc-500",
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-azure-security-technologies",
+      "stage": "Exam prep"
+    }
+  ]
+}

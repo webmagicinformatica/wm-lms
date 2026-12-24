@@ -14,6 +14,46 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   no official logo file and keep the letter.
 - Test report: `docs/testing/tool-logos-audit.md`.
 
+## 24 Dec 2026 (Jobs on path and certification pages, PATH-08, PATH-09)
+
+- **"Jobs this path prepares you for"** on every learning path and career track page, and **"Jobs this
+  certification helps you get"** on every certification page, with a **Jobs** tab in the page menu:
+  - the roles the path leads to (title, what the job involves, typical experience), written by admins;
+  - how many open jobs on our job board match it (by job title keyword, or by at least two of the skills its
+    courses teach), up to three examples (title, company, city) and the companies hiring now;
+  - a **See matching jobs** button, and one line saying Premium shows match scores and how to apply.
+  No apply links on these pages. The section is hidden when there's nothing to show.
+- **Admin:** a **Jobs** tab in the path and certification editors for the roles (up to 6) and job title keywords
+  (up to 12).
+- New public endpoints `GET /api/catalog/learning-paths/{slug}/jobs` and `/api/catalog/certifications/{slug}/jobs`;
+  migration `e9b4c2d7a1f6` adds `job_roles` and `job_keywords`. No roles are filled in yet: they're added per
+  path in the editor (or by PATH-02's research). Test report: `docs/testing/path-08-09-jobs-section.md`.
+## 24 Dec 2026 (Path and certification scripts, PATH-03, PATH-06)
+
+- Admin scripts (run through "Run a course setup script", dry run first):
+  - **`update_learning_path`** now adds courses to a path, removes a course only when the data file names it under
+    `remove`, can create a new path, and sets job roles and keywords once the jobs section ships;
+  - **`update_certification_path`** sets a certification page's prep courses (in order, with stage labels), exam
+    facts, domains and FAQs, and can create a page;
+  - **`create_coming_soon_courses`** creates planned courses as Coming-soon pages ("Notify me", no lessons yet,
+    a price so the page never reads ₹0); it never touches a Published course or one that already has lessons.
+- Data for **all 39 certification pages**: each lists the courses to take before the exam course (for example
+  CKS now lists Kubernetes and the CKA course first; AZ-305 lists AZ-104).
+- A PR check validates every path, certification and Coming-soon data file.
+## 24 Dec 2026 (More labs: Google Cloud Professional Agentic Architect, LAB-10, wm-content #101)
+
+- **13 new guided labs** in Google Cloud Professional Agentic Architect Exam Prep (17 → 30). Each exam objective now has hands-on practice: CX Agent Studio flows, Workflow Builder, multimodal data, a sandboxed coding agent, model choice, Agents CLI, a custom MCP server with Agent Registry, RAG Engine reranking, Agent Runtime with Memory Bank, continuous evaluation, troubleshooting, OAuth tool calls with a Principal Access Boundary, and Sensitive Data Protection.
+- Each lab lists its cost and ends with a clean-up. No lab videos yet: they are on the owner's recording list (`docs/labs-to-record.md`).
+- Plan for the rest: 251 more labs in 35 courses (`docs/labs-plan.md`).
+
+## 24 Dec 2026 (One address, no dead old pages, SEO-17, SEO-18, PR #435)
+
+- **Old live-class pages lead somewhere.** `/classrooms`, `/events` and `/talk-to-advisor` (and the pages under
+  them) send visitors and Google to the course catalog instead of a "not found" page, while live training is off.
+  One of them was still listed in Google.
+- **One address for the site.** `www.webmagicinformatica.com` now sends visitors to `webmagicinformatica.com`
+  (same page), so Google no longer sees two copies of every page.
+
 ## 24 Dec 2026 (course quality audit, docs only)
 
 - **Read-only audit of every course** (`testing/course-audit-2026-12-24.md`): 7 critical, 13 major and 15 minor issues. Nothing on the site was changed. Follow-ups are tracker rows AUD-02..09; owner decisions are Y-50.

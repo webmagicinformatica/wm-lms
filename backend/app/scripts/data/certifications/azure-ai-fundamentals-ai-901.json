@@ -1,0 +1,17 @@
+{
+  "slug": "azure-ai-fundamentals-ai-901",
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-ai-fundamentals-ai-901-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

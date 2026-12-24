@@ -1,0 +1,17 @@
+{
+  "slug": "hashicorp-vault-associate",
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "hashicorp-vault-associate-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

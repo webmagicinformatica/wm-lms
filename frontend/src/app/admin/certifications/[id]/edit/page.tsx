@@ -4,6 +4,7 @@ import { CertificationDetail, Category, Course } from "@/lib/types";
 import { CuratedListMetaForm } from "@/components/admin/curated-list-meta-form";
 import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
+import { PathJobsForm } from "@/components/admin/path-jobs-form";
 import { LiveLink } from "@/components/admin/live-link";
 import { CertificationContentForm, CertificationExamForm } from "@/components/admin/certification-content-form";
 import { DomainsPanel } from "@/components/admin/path-ai/domains-panel";
@@ -18,6 +19,7 @@ import {
   removeCertificationItemAction,
   updateCertificationAction,
   updateCertificationContentAction,
+  updateCertificationJobsAction,
   updateCertificationExamAction,
   updateCertificationItemStageAction,
 } from "@/app/admin/certifications/actions";
@@ -105,6 +107,20 @@ export default async function EditCertificationPage({
                 key={JSON.stringify(certification.faqs)}
                 certification={certification}
                 updateAction={updateCertificationContentAction.bind(null, certification.id)}
+              />
+            ),
+          },
+          {
+            id: "jobs",
+            label: "Jobs",
+            count: (certification.job_roles ?? []).length || undefined,
+            content: (
+              <PathJobsForm
+                key={JSON.stringify([certification.job_roles, certification.job_keywords])}
+                noun="certification"
+                roles={certification.job_roles ?? []}
+                keywords={certification.job_keywords ?? []}
+                updateAction={updateCertificationJobsAction.bind(null, certification.id)}
               />
             ),
           },

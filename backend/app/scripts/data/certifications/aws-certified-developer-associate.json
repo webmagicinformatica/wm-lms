@@ -1,0 +1,21 @@
+{
+  "slug": "aws-certified-developer-associate",
+  "courses": [
+    {
+      "slug": "intro-to-python",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-developer-associate",
+      "stage": "Exam prep"
+    }
+  ]
+}

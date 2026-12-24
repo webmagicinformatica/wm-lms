@@ -1,0 +1,21 @@
+{
+  "slug": "prometheus-certified-associate",
+  "courses": [
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "prometheus-certified-associate-pca-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

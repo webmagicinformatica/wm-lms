@@ -1,0 +1,25 @@
+{
+  "slug": "azure-ai-apps-and-agents-developer",
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "intro-to-python",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

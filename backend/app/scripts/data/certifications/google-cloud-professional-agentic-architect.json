@@ -1,0 +1,21 @@
+{
+  "slug": "google-cloud-professional-agentic-architect",
+  "courses": [
+    {
+      "slug": "intro-to-python",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "google-cloud-professional-agentic-architect-exam-prep",
+      "stage": "Exam prep"
+    }
+  ]
+}

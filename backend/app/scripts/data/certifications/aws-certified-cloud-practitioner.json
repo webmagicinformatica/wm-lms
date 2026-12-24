@@ -1,0 +1,17 @@
+{
+  "slug": "aws-certified-cloud-practitioner",
+  "courses": [
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-cloud-practitioner",
+      "stage": "Exam prep"
+    }
+  ]
+}
