@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 86** · 24 Dec 2026
+**Version 87** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -2616,6 +2616,49 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
   - **Search Console** (read-only service account) once its credentials arrive: not-indexed reasons and search
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
+
+### Complete learning paths, certification paths and a jobs section (`PATH-xx`) · improved before building (v87)
+
+Owner (24 Dec): "Go through all the learning paths, certification paths, career path, and make sure that we have
+all the relevant courses added to them. If there is any course which is not planned, plan those courses as coming
+soon and place it at least. And also work on this job wala thing" (a "jobs this path prepares you for" section,
+for marketing).
+
+- **Found on 24 Dec:** 15 learning paths (9 career, 6 technology), 39 certification pages, 58 published and 6
+  Coming-soon courses. **12 published courses are in no learning path** (all 12 new courses of the catalog plan:
+  the five GitHub exam preps, LFCS, PCA, CAPA, Vault, Google Cloud DevOps Engineer, AWS Security Specialty,
+  Interview Prep). Several career paths miss courses the role needs (FDE: Python, Git, AI coding assistants,
+  LLMOps). **14 of 15 path pages have no outcomes, audience, prerequisites, FAQs or stages** (only FDE, #312).
+  13 certification pages list only the exam course, with no prerequisite steps; GH-900, GH-200, GH-300 and GH-500
+  have courses but no certification page. The jobs board has about 20 live jobs, matched to courses by skill tags;
+  path pages show nothing about jobs.
+- **Plan:**
+  1. **Evidence first** (PATH-02): for each career path, 10–25 real job ads (India first, then global): role
+     titles, top skills, experience asked. A skill most ads ask for and no course teaches becomes a planned course.
+  2. **Planned courses as Coming soon** (PATH-04): a Coming-soon course page (title, description, price, "Notify
+     me"), no lessons yet, built later as a normal course build (CB). Candidates, kept only if PATH-02 backs them:
+     APIs, SQL and Integrations for AI Engineers; AI Agents and MCP; Cloud Security Fundamentals; Jenkins: Zero to
+     Pro; Cloud Architecture and System Design. Prices follow the rule (₹129 medium, ₹149 exam prep or large), so no
+     page shows ₹0.
+  3. **Every path complete** (PATH-05): courses, order and stages (Foundations → core skills → deploy and run →
+     certify → get hired); technology paths start with the topic's leader course as "Start here" (SEO-08). Every
+     path gets outcomes, audience, prerequisites and FAQs, written plainly, with no job guarantees. A new
+     **GitHub** technology path holds the five GitHub exam preps. All through admin scripts with a dry run first.
+  4. **Every certification page has a route** (PATH-06, PATH-07): prerequisite courses before the exam course
+     (an expert exam lists its associate course); certification pages for GH-900, GH-200, GH-300 and GH-500 with
+     exam facts checked against the official pages (mock packs are a later build). The 6 duplicate pages (AUD-06)
+     get the same steps, so whichever survives the merge is right.
+  5. **"Jobs this path prepares you for"** (PATH-08..10) on every learning path and certification page:
+     - the roles it leads to (title, one line on the work, typical experience), researched in PATH-02;
+     - live jobs from our board that match: by role title or by at least two of the path's skills; count and up to
+       3 examples (title, company, city; no apply links, as on course pages); hidden when there are none;
+     - companies currently hiring on our board (names only, no logos);
+     - a "See matching jobs" button (Premium shows match scores and apply links).
+     No salary figures until we have sourced numbers. Admins can edit the roles in the path and certification
+     editors.
+- **Not touched:** course content, prices of existing courses, publish states of existing courses, videos.
+- **Tested:** typecheck, lint, backend import, migration up/down, API checks, Playwright on desktop and iPhone 13
+  (no horizontal scroll), report in `docs/testing/`, an independent review.
 
 ### Lab coverage: enough hands-on practice in every course (`LAB-xx`) · improved before building (v86)
 
