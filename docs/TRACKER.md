@@ -294,6 +294,27 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | blocked | Search Console (read-only service account): confirm access, report the 8 not-indexed reasons and the search queries. 22 Dec: credentials work and the API is enabled (a token is issued), but the property refuses the account (403): waits on Y-39 | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 
+## Course build: Google Cloud Foundation (owner, 24 Dec)
+
+`google-cloud-foundation`, row 33 of `curriculum-resume.md` (existing Coming-soon shell, no lessons), wave 8, its own
+session (brief `docs/briefs/cb38.md`; plan BLUEPRINT v75). Written in the session, no API key. Not an exam course: no
+mock-test pack. Owns the shared `gcp-core.*` lessons (registry wm-content `generator/inputs/gcp-shared.md`) that
+CB39 and CB40 reuse. Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB38-00 | done | Decisions (owner, 22–24 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `gcp-core.*` lessons for wave 8; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51482293946): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace: the import fills the shell | Decision | You |
+| CB38-01 | done | Research 24 Dec: Google Cloud release notes and deprecations (CSEK, P100/P4/T4 GPUs, Container Registry gone, Policy Controller deprecated), Associate Cloud Engineer guide v4.0 (live 30 Jun 2026) as the scope check; registry `gcp-shared.md` with `gcp-core.01`–`.36` (wm-content #80, after CB39's #81) | Planning | Claude |
+| CB38-02 | done | Plan (BLUEPRINT v75): 10 sections, 47 lessons (36 new shared `gcp-core.*`, 2 course-only, 9 reused), 17 labs in the learner's own project with Cloud Shell, 10 quizzes; outline script `generator/inputs/outlines/google-cloud-foundation.py` | Planning | Claude |
+| CB38-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB38-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding | Quality | Claude |
+| CB38-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB38-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB38-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB38-08 | todo | Cover image (render.js, Google Cloud mark with the product icons) and `set_course_images` | Content | Claude |
+| CB38-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb38-gcp-foundation.md`, CHANGELOG | Quality | Claude |
+| CB38-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Cloud and AI Security Engineer (SC-500) Exam Prep (owner, 24 Dec; was AZ-500)
 
 `microsoft-azure-security-technologies`, row 30 of `curriculum-resume.md` ("existing, content replaced"), wave 8, its
