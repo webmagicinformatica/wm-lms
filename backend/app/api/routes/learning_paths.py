@@ -99,6 +99,8 @@ async def create_learning_path(
         category_id=payload.category_id,
         tags=tags,
         tools=tools,
+        job_roles=[r.model_dump() for r in payload.job_roles or []],
+        job_keywords=payload.job_keywords or [],
     )
     db.add(path)
     await db.commit()
@@ -147,6 +149,9 @@ async def update_learning_path(
     tag_names = updates.pop("tag_names", None)
     tool_names = updates.pop("tool_names", None)
     cert_names = updates.pop("cert_names", None)
+    for field in ("job_roles", "job_keywords"):
+        if field in updates and updates[field] is None:
+            updates.pop(field)  # non-nullable columns: null means "leave as is"
     for field, value in updates.items():
         setattr(path, field, value)
     if tag_names is not None:
