@@ -136,8 +136,13 @@ from automation through Cloudflare, wasn't in scope). No payment was made. Scree
      nothing.
 2. **Minimum: A + B only.** Fixes UPI and lets lost payments complete through the webhook. Stale pages after a
    deploy still fail to start checkout until reloaded, and a lost verify still shows a spinning button.
-3. **Also, optional:** deploy less often during the day (batch course imports, or deploy course data without
-   restarting the site). That is a workflow change for the course builds, not payments; not built.
+3. **Also, optional: fewer and gentler deploys** (not payments; not built).
+   - Fewer: batch data-only PRs (mock packs, covers, course imports). The parent session started doing this on 24 Dec.
+   - Gentler, cheapest first: (i) stop `restart caddy` on every deploy (only when the Caddyfile changes) and give
+     Caddy's `reverse_proxy` `lb_try_duration 30s` / `lb_try_interval 1s`, so requests made during the ~10–15 s
+     container swap wait and then succeed instead of getting 502; (ii) a real rolling deploy (start the new
+     backend/frontend next to the old, wait for health, switch Caddy, stop the old). That needs two sets of
+     containers on the VM, which is short of memory and disk. With #415 and #416 in, (i) is enough.
 4. **Optional, Razorpay:** look at the failed wallet payments (Payments → filter Failed). 6 of 9 wallet payments
    failed, mostly declined by the issuer. If one wallet causes them, it can be switched off in Checkout settings.
 
