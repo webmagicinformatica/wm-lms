@@ -28,7 +28,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   DevOps Interview Prep, the Google Cloud, AWS and Azure AI exam courses, LLMOps, n8n and the Coming-soon courses
   (Python, Networking, Observability, Platform Engineering and SRE and more).
 - Link previews on WhatsApp, LinkedIn and X show the new cover too.
-- AI for DevOps and Cloud Engineers (AIOps) gets its cover in the next update.
+- AI for DevOps and Cloud Engineers (AIOps) has its cover too (#380). Every course on the site now has one.
 
 ## 24 Dec 2026 (CKA exam prep, CB33, wm-content #78, #362)
 
