@@ -1,5 +1,6 @@
 {
   "certification_slug": "hashicorp-terraform-associate",
+  "certification_fill_empty": true,
   "exam_code": "Terraform Associate (004)",
   "duration_minutes": 60,
   "pass_percent": 70,

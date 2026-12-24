@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 232 | 9 | 58 | 24 |
+| 232 | 10 | 59 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -103,14 +103,14 @@ Report: `testing/course-audit-2026-12-24.md` (7 critical, 13 major, 15 minor). O
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | AUD-01 | done | Read-only quality audit of all 58 published and 6 Coming-soon courses, catalog, paths, certification pages and mock packs (API, admin read-only scripts, Playwright desktop + iPhone 13) | QA | Claude (this PR) |
-| AUD-02 | todo | C2: the shared lesson "Docker in CI with GitHub Actions…" plays YouTube in GH-200, DevSecOps and CI/CD: re-render and attach (or fold into P8-27) | Content | Claude |
-| AUD-03 | todo | C3: count YouTube lab videos per course (add labs to `course_learner_records`); feeds P8-31/P8-40 | Backend | Claude |
-| AUD-04 | todo | C6: "Practice for" card picks the wrong pack (SAA-C03 course shows SAP-C03): prefer the course's own exam | Backend | Claude |
+| AUD-02 | in_progress | C2: the shared lesson "Docker in CI with GitHub Actions…" plays YouTube in GH-200, DevSecOps and CI/CD: re-render and attach (or fold into P8-27); handed to the P8-27 session (24 Dec) | Content | Claude |
+| AUD-03 | in_progress | C3: count YouTube lab videos per course (add labs to `course_learner_records`); feeds P8-31/P8-40; handed to the P8-27 session (24 Dec) | Backend | Claude |
+| AUD-04 | in_progress | C6: "Practice for" card picks the wrong pack (SAA-C03 course shows SAP-C03): prefer the course's own exam; PR #440 (waiting for merge) | Backend | Claude |
 | AUD-05 | todo | C4: SC-500 course badge still "Azure Security Engineer Associate" (with Y-46): rename the cert Tool | Admin | You / Claude |
-| AUD-06 | todo | M3: merge 6 duplicate certification pages and retire/redirect the AZ-400 page | Data | Claude |
-| AUD-07 | todo | M6, M7, M11, minor wording/order items: wm-content fixes (lab counts, AZ-400 lesson, CodeGuru, Projects classic, SAP-C03 highlights, borrowed titles, ordering) and re-renders | Content | Claude |
-| AUD-08 | todo | M9 + M12: `/practice/docker-first-container` redirects to a missing slug; unknown course pages return 200 instead of 404 | Frontend | Claude |
-| AUD-09 | todo | m1: Azure Foundation lab chapters files missing in Blob (lab 1 confirmed) | Ops | Claude |
+| AUD-06 | in_progress | M3: merge 6 duplicate certification pages and retire/redirect the AZ-400 page; PR #440 adds the script and redirects; run the six merges after deploy | Data | Claude |
+| AUD-07 | in_progress | M6, M7, M11, minor wording/order items: wm-content fixes (lab counts, AZ-400 lesson, CodeGuru, Projects classic, SAP-C03 highlights, borrowed titles, ordering) and re-renders; page copy and placement in wm-content #102 (waiting for merge); lesson-title fixes need a rewrite and re-render | Content | Claude |
+| AUD-08 | in_progress | M9 + M12: `/practice/docker-first-container` redirects to a missing slug; unknown course pages return 200 instead of 404. Docker redirect in PR #440; the 200 status is by design (streamed page with noindex) | Frontend | Claude |
+| AUD-09 | done | m1: Azure Foundation lab chapters files missing in Blob (lab 1 confirmed). By design: chapters are optional and VM lab recordings make none; no change | Ops | Claude |
 
 ## Phase 2 · Premium awareness and conversion
 
@@ -359,6 +359,8 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-17 | done | Old live-class URLs (`/classrooms`, `/events`, `/talk-to-advisor`) answered 404: a permanent redirect to `/courses` while live training is off (#435) | Frontend | Claude |
 | SEO-18 | done | `www.webmagicinformatica.com` redirects to the main address (it served a duplicate copy) (#435) | Ops | Claude |
 | SEO-19 | done | Decisions (owner, 24 Dec): weak courses stay on Google but aren't promoted; old Thane searches ignored; the OAuth client secret is left as it is | Decision | You |
+| SEO-20 | in_progress | Thin certification pages: AZ-104, AWS Cloud Practitioner, Terraform Associate and CKAD had no description or exam facts (their pack files had them, but the import only fills empty fields when asked): `certification_fill_empty` on, then `import_mock_tests` | Content | Claude |
+| SEO-21 | todo | Duplicate certification pages (two AZ-305, AZ-400 and AZ-401, two AI-103, two SC-500, AWS Developer): keep one per exam, redirect the other | Full stack | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 
@@ -408,6 +410,26 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-43 | todo | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5 | Content | Claude |
 | LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
 | LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
+
+## Course build: AI Builder (old course rebuild) (owner, 24 Dec)
+
+`ai-builder`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
+possible" (rebuild the old courses the new way; replaces the P8-27/P8-30 re-render plan for this course). Its own
+session (process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹99: stays PAID at its
+CURRENT price (FP-00). Written in the session with up to 3 subagents; content lives in `wm-content`, this repo gets
+docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC3-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹99, FP-00); replace in place; `--clear-progress` (community posts deleted after backup). Learners (run 51556275730): PUBLISHED, 60 YouTube lessons, 46 labs, 11 quizzes; 23 enrolments, all from ₹0 orders; progress 9 rows / 4 learners; no posts, bookmarks, notes or quiz attempts → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC3-01 | in_progress | Research (Dec 2026: current model families, MCP 2026-07-28, Agent Skills, ECS Express Mode, DPDP Rules phases, EU AI Act Omnibus dates) and plan: outline script `generator/inputs/outlines/ai-builder.py` | Planning | Claude |
+| OC3-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC3-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC3-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses and never deletes lessons with a (YouTube) video; needs a backend path (sent to the parent) | Content | Claude |
+| OC3-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC3-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
+| OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
+| OC3-08 | todo | Keep the current price and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
