@@ -12,6 +12,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 ## Resume here (for a new session)
 
+- **Lab coverage (owner, 24 Dec):** rows LAB-xx. 264 new labs in 36 courses, guides first, videos later (`labs-plan.md`, `labs-to-record.md`). Agentic course first, then highest gap; one stream per cloud.
 - **Phase 10 (19 Dec): content library and safer content.**
   - Plan: BLUEPRINT v25, Phase 10. Review: `reviews/2026-12-19-lessons-and-labs.md`. Owner decisions are row P10-00.
   - Order: 10a safety (P10-01..04) → `wm-content` repo and code-only site (P10-10..13) → videos/labs/publish
@@ -319,6 +320,55 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-13 | todo | Ask learners who finished a course for a rating; show stars on course pages | Full stack | Claude |
 | SEO-14 | todo | Monthly SEO report per leader page from Search Console | Research | Claude |
 | SEO-15 | blocked | Read the Search Console exports (8 not-indexed reasons, queries, pages); waits on Y-39 | Research | Claude |
+
+## Lab coverage: more hands-on labs (owner, 24 Dec)
+
+Owner: "The number of labs across the courses is less … Revisit and see where we can add labs. We'll record the
+labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v85, per-course detail
+[`labs-plan.md`](labs-plan.md), recording list [`labs-to-record.md`](labs-to-record.md). Labs live in wm-content.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LAB-00 | done | Decision (owner brief, 24 Dec): target 1 lab per 3.5 lessons and 2 per exam domain (Agentic: every objective); guides now, videos later; no site code, no prices, no re-renders | Decision | You |
+| LAB-01 | done | Gap analysis of 53 courses (931 labs) and plan: 264 new labs in 36 courses (BLUEPRINT v85, `labs-plan.md`) | Planning | Claude |
+| LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
+| LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
+| LAB-10 | todo | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway | Content | Claude |
+| LAB-11 | todo | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
+| LAB-12 | todo | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
+| LAB-13 | todo | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-14 | todo | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
+| LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
+| LAB-17 | todo | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
+| LAB-18 | todo | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
+| LAB-19 | todo | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
+| LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
+| LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
+| LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
+| LAB-23 | todo | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
+| LAB-24 | todo | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
+| LAB-25 | todo | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8); gaps: D1 | Content | Claude |
+| LAB-26 | todo | `cka-exam-prep`: 15 → 22 labs (+7); gaps: ST | Content | Claude |
+| LAB-27 | todo | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
+| LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
+| LAB-29 | todo | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
+| LAB-30 | todo | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
+| LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
+| LAB-32 | todo | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1 | Content | Claude |
+| LAB-33 | todo | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
+| LAB-34 | todo | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only | Content | Claude |
+| LAB-35 | todo | `ckad-exam-prep`: 15 → 19 labs (+4); gaps: D5 | Content | Claude |
+| LAB-36 | todo | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4); gaps: D1, D3 | Content | Claude |
+| LAB-37 | todo | `hashicorp-vault-associate-exam-prep`: 20 → 24 labs (+4); gaps: D4, D8, D9 | Content | Claude |
+| LAB-38 | todo | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only | Content | Claude |
+| LAB-39 | todo | `github-administration-gh-100-exam-prep`: 21 → 23 labs (+2); gaps: D5 | Content | Claude |
+| LAB-40 | todo | `capa-argo-exam-prep`: 17 → 18 labs (+1); gaps: D4 | Content | Claude |
+| LAB-41 | todo | `cks-exam-prep`: 17 → 18 labs (+1); gaps: SH | Content | Claude |
+| LAB-42 | todo | `generative-ai-on-aws-bedrock`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
+| LAB-43 | todo | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5 | Content | Claude |
+| LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
+| LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
 
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
