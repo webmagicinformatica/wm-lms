@@ -87,6 +87,14 @@ const COURSES = [
     accent: "#fbbf24",
   },
   {
+    slug: "terraform-for-beginners",
+    glow: "#7b42bc", glow2: "#2496ed",
+    centre: { bg: "linear-gradient(145deg,#8f5bd6,#4b2a84)", mark: colored(icon("terraform"), "#fff") },
+    tiles: [colored(icon("docker"), "#2496ED"), colored(icon("github"), "#181717"), colored(icon("git"), "#F05032"),
+      colored(icon("vault"), "#111827"), colored(icon("hashicorp"), "#111827"), g("terminal", "#111827")],
+    accent: "#c4b5fd",
+  },
+  {
     slug: "terraform-associate-004-prep",
     glow: "#844fba", glow2: "#22d3ee",
     centre: { bg: "linear-gradient(145deg,#a274db,#6a3aa6)", mark: colored(icon("terraform"), "#fff") },
