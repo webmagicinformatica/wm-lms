@@ -2,6 +2,13 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 ("Start here" on course pages, SEO-10, PR #460)
+
+- **Every course page shows where to start its topic.** An Azure exam course says "New to Microsoft Azure? Start
+  with Azure Foundation, the first course of the path", and Azure Foundation says "Start here".
+  Both link to the topic's learning path. This helps beginners who land on an exam course, and tells Google which
+  course leads each topic. It follows the order of each topic's learning path, so there is nothing to set up.
+
 ## 24 Dec 2026 (Learning path pages in search, SEO-22, SEO-09, PR #458)
 
 - **Learning path pages tell Google what they are.** Search titles now read like "Microsoft Azure Learning

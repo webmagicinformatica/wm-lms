@@ -467,6 +467,8 @@ on or off). Learning paths and career tracks with no published course are left o
 **robots.txt** (**Website & SEO → SEO**) is served as you write it, plus a `Sitemap:` line pointing at
 `/sitemap.xml` when your text has none, so search engines always find the sitemap.
 
+**Where to start a topic.** Each course page shows a small card that points to the first course of its topic's learning path (for example "New to Microsoft Azure? Start with Azure Foundation"); the first course itself says "Start here". To change which course a topic starts with, reorder that topic's learning path. Courses that aren't on a topic path show no card.
+
 **Course pages for search engines.** Each course page tells search engines its title and description (from the
 course editor's **SEO** tab, or the course's own title and description), its trail (Home › Courses › course), and
 the course facts: full description, price and whether it is free, language, that it is online and self-paced, and

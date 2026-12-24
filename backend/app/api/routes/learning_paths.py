@@ -17,6 +17,7 @@ from app.models.milestone import Milestone, MilestoneTriggerType
 from app.models.user import Role, User
 from app.schemas.course import ReorderItem
 from app.schemas.learning_path import (
+    CourseTopicPath,
     LearningPathCatalogDetail,
     LearningPathCatalogItem,
     LearningPathCreate,
@@ -33,6 +34,7 @@ from app.services.catalog_course_items import path_course_item
 from app.services.course_progress import ItemCounts, completed_counts
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 from app.services.enrollment_stats import learning_path_learner_counts
+from app.services.topic_path import topic_path_for_course
 
 router = APIRouter(prefix="/api", tags=["learning-paths"])
 
@@ -363,3 +365,20 @@ async def get_learning_path_catalog(
         milestones=[LearningPathMilestonePublic.model_validate(m, from_attributes=True) for m in milestones],
         learner_count=(await learning_path_learner_counts(db, [path.id])).get(path.id, 0),
     )
+
+
+@router.get(
+    "/catalog/courses/{slug}/topic-path",
+    response_model=CourseTopicPath | None,
+    dependencies=[Depends(require_feature("courses"))],
+)
+async def get_course_topic_path(slug: str, db: AsyncSession = Depends(get_db)) -> CourseTopicPath | None:
+    """The topic path a public course belongs to and its first course (SEO-10). null when
+    the course is on no published topic path; 404 for a course visitors can't see."""
+    course = await db.scalar(
+        select(Course).where(Course.slug == slug, Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)))
+    )
+    if course is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+    found = await topic_path_for_course(db, course.id)
+    return CourseTopicPath(**found.__dict__) if found else None
