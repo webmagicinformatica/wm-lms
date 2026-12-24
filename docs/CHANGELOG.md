@@ -2,6 +2,28 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Azure Fundamentals (AZ-900) Exam Prep, CB30, wm-content #59, wm-lms #335, #336, #344, #357)
+
+- **Course rebuilt and published:** **Azure Fundamentals (AZ-900) Exam Prep**, ₹149.
+  - 13 sections and 53 video lessons (about 3 hr 43 min), following the AZ-900 skills measured as of 20 July 2026.
+  - Topics: cloud concepts; Azure architecture, compute, networking, storage, identity and security; cost management,
+    governance, management tools and monitoring.
+  - 10 guided hands-on labs in the learner's own Azure account, each with its cost and clean-up, and 13 quizzes
+    (130 questions).
+  - 33 new shared Azure lessons (`az-core`) are course-neutral and reused by the AZ-104, AZ-305 and AZ-401 courses.
+    No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- **Existing learners:** all 305 keep their access. The old lessons were replaced on the safe path: a backup first,
+  then 2 progress rows and 1 bookmark cleared (owner decision).
+- **Mock tests refreshed:** **AZ-900 Practice Exam 1** and **Practice Exam 2** have 45 questions each, weighted by
+  domain, with current service names. The certification details (fee, duration, delivery) are filled in.
+- **Short course retired:** the duplicate `azure-fundamentals-az-900-prep` is archived, and its page now redirects
+  permanently to the main course.
+- **Course replace (admin import):**
+  - `--clear-progress` now also backs up and clears lesson bookmarks on removed lessons (#344).
+  - A bare render claim no longer blocks `--replace` (#357).
+- Testing report: `docs/testing/cb30-azure-az-900.md`.
+
 ## 24 Dec 2026 (Course covers for every course, CI, #354, #355)
 
 - 26 courses that showed a plain colour block now have a proper cover in the site's style: a glowing tile with the
