@@ -55,6 +55,7 @@ GENERIC_TEXT = [
 ]
 GENERIC_HTML = [
     (r"Link in the description", "On the course page"),
+    (r"[Ll]inked in the description", "on the course page"),
     (r"link in the description", "on the course page"),
 ]
 
