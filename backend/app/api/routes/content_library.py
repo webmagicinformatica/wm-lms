@@ -12,7 +12,7 @@ repository's secrets and can't change course content.
   nothing; --replace and --clear-progress as options, with the same Blob
   backup and the same refusals.
   The token may create new courses and update Coming soon and Published ones;
-  a Published one only in place (replace is refused: owner 19 Dec, "safe
+  a Published one only in place (replace is refused unless `rebuild_published` is set: OC3, owner 24 Dec; "safe
   auto-update"); Draft and Archived courses are refused.
 - Azure Foundation (`azure-foundation`) has its own format, the three files
   wm-content's build-azure makes ({"page.json", "labs.json", "quizzes.json"}),
@@ -76,6 +76,8 @@ _import_lock = asyncio.Lock()
 async def import_course(request: Request, payload: ImportIn, slug: str = Slug) -> ImportOut | JSONResponse:
     if payload.clear_progress and not payload.replace:
         raise HTTPException(status_code=422, detail="clear_progress only works with replace")
+    if payload.rebuild_published and not payload.replace:
+        raise HTTPException(status_code=422, detail="rebuild_published only works with replace")
     if slug == azure.SLUG:
         return await _import_azure(request, payload)
     bundle = payload.bundle
@@ -93,6 +95,7 @@ async def import_course(request: Request, payload: ImportIn, slug: str = Slug) -
         try:
             result = await importer.import_outline(
                 slug, bundle=bundle, replace=payload.replace, clear_progress=payload.clear_progress,
+                rebuild_published=payload.rebuild_published,
                 dry_run=payload.dry_run, log=lambda line: lines.append(str(line)), library_only=True,
             )
         except importer.ImportRefused as e:

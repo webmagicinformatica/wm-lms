@@ -787,6 +787,16 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   24 Dec, CB39: each post with its replies, upvotes, reports and tag links): ask the owner. First
   used for Linux: Zero to Pro on 19 Dec (6 old sections, 25 placeholder lessons and 1 quiz removed; backup
   `course-backups/linux-for-beginners-20261219T220233Z-….json`).
+- **Rebuilding an old Published course in place** (OC3, owner 24 Dec: the 5 old YouTube courses): the import body
+  (and the importer's `--rebuild-published`) takes `rebuild_published: true`, only with `replace` (422/`BundleError`
+  without). The replace then runs on a **Published** course, and lessons and labs whose only video is a YouTube link
+  (`content_keys.youtube_only_lessons`/`youtube_only_labs`: a YouTube `video_url`, no other-language track, no
+  pipeline row with a Blob upload or an attach time) are deleted after the Blob backup, which adds
+  `youtube_lessons`, `youtube_labs`, `video_pipeline_lessons` and `video_pipeline_labs` (the YouTube ids the
+  P8-27 claims kept); those claims go with their lessons. Lessons with any other video are still only unlinked; a
+  lesson or lab still linked from another course stays. Status, price and enrolments are not touched. Use with
+  `clear_progress` (backed up) and a dry run first. Without the flag every guard is unchanged (wm-content's import
+  workflow passes it from its `rebuild_published` input).
 - **The importer** (`app/scripts/import_course_outline.py`, `import_outline`) is what the API runs:
   - Creates the course as **COMING_SOON**; a PUBLISHED one keeps its status. Page copy, tools, sections, lessons
     (notes as HTML, or an outline summary until written), labs and the section quiz (once its 10 questions exist).

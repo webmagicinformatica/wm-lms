@@ -768,3 +768,141 @@ def test_short_labs_sit_after_the_lesson_they_practise(blob):
                 await _cleanup(db, admin)
 
     run(go)
+
+
+async def _published_youtube(db, admin, slug):
+    """OC3: an old Published course on YouTube: a lesson whose only video is a YouTube link (claimed by
+    claim_youtube_lessons, so its pipeline row keeps the YouTube id), a lesson with another (non-YouTube) video, and
+    a lab with a YouTube video."""
+    import datetime as dt
+
+    from app.models.course import Course, CourseStatus, Lesson, LessonType, Section, SectionLesson
+    from app.models.course_studio import VideoPipelineLesson
+    from app.models.lab import CourseLabAttachment, Lab
+
+    c = Course(title="Old AI course", slug=slug, status=CourseStatus.PUBLISHED, instructor_id=admin.id, price=99,
+               highlights=["Old"], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+    db.add(c)
+    await db.flush()
+    s = Section(course_id=c.id, title="Old module", order=0)
+    db.add(s)
+    await db.flush()
+    yt = Lesson(instructor_id=admin.id, title="Old YouTube lesson", type=LessonType.VIDEO,
+                video_url="https://www.youtube.com/watch?v=abcdefghijk", duration_seconds=600)
+    blob_lesson = Lesson(instructor_id=admin.id, title="Old Blob lesson", type=LessonType.VIDEO,
+                         video_url="https://example.com/v.mp4", duration_seconds=300)
+    db.add_all([yt, blob_lesson])
+    await db.flush()
+    db.add(SectionLesson(section_id=s.id, lesson_id=yt.id, order=0))
+    db.add(SectionLesson(section_id=s.id, lesson_id=blob_lesson.id, order=1))
+    db.add(VideoPipelineLesson(lesson_id=yt.id, youtube_id="abcdefghijk", status="claimed",
+                               claimed_at=dt.datetime.now(dt.UTC)))
+    lab = Lab(instructor_id=admin.id, title="Old YouTube lab", video_url="https://youtu.be/abcdefghijk")
+    db.add(lab)
+    await db.flush()
+    db.add(CourseLabAttachment(course_id=c.id, lab_id=lab.id, section_id=s.id, order=2))
+    await db.commit()
+    return {"yt": yt.id, "blob": blob_lesson.id, "lab": lab.id, "course": c.id}
+
+
+def test_rebuild_published_replaces_youtube_only_lessons_and_keeps_the_rest(blob):
+    """OC3: --rebuild-published runs the replace on a Published course; YouTube-only lessons and labs are deleted
+    after the backup (links and pipeline rows saved), a lesson with another video is only unlinked, and
+    status, price and enrolments stay. Without the flag the Published guard is unchanged."""
+    async def go():
+        from sqlalchemy import delete, func, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus, Lesson
+        from app.models.course_studio import VideoPipelineLesson
+        from app.models.enrollment import Enrollment
+        from app.models.lab import Lab
+        from app.models.lesson_progress import LessonProgress
+        from app.models.user import Role, User
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            learner = User(name="Learner", email=f"l-{uuid.uuid4().hex[:8]}@example.com", role=Role.STUDENT)
+            db.add(learner)
+            await db.commit()
+            learner_id = learner.id
+            try:
+                old = await _published_youtube(db, admin, slug)
+                db.add(Enrollment(user_id=learner_id, course_id=old["course"]))
+                db.add(LessonProgress(user_id=learner_id, lesson_id=old["yt"]))
+                await db.commit()
+
+                # without the flag: refused, nothing changed
+                with pytest.raises(ImportRefused, match="PUBLISHED"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
+                                         log=lambda *_: None)
+                # a dry run with the flag: nothing changed, nothing uploaded
+                lines: list = []
+                await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
+                                     rebuild_published=True, dry_run=True, log=lines.append)
+                assert blob == {}
+                assert any("1 YouTube-only lessons and 1 YouTube-only labs" in str(x) for x in lines)
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["yt"])) is not None
+
+                res = await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
+                                           rebuild_published=True, log=lambda *_: None)
+                (_name, data), = blob.items()
+                snap = json.loads(data)
+                assert [r["video_url"] for r in snap["youtube_lessons"]] == ["https://www.youtube.com/watch?v=abcdefghijk"]
+                assert [r["video_url"] for r in snap["youtube_labs"]] == ["https://youtu.be/abcdefghijk"]
+                assert [r["youtube_id"] for r in snap["video_pipeline_lessons"]] == ["abcdefghijk"]
+                assert [r["lesson_id"] for r in snap["lesson_progress"]] == [str(old["yt"])]
+                assert res["stats"]["removed YouTube-only lessons (in the backup)"] == 1
+                assert res["stats"]["removed YouTube-only labs (in the backup)"] == 1
+
+                db.expire_all()
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["yt"])) is None
+                assert await db.scalar(select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == old["yt"])) is None
+                assert await db.scalar(select(Lab).where(Lab.id == old["lab"])) is None
+                # a lesson with any other video is never deleted: only unlinked
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["blob"])) is not None
+                c = await _structure(db, slug)
+                assert [s.title for s in c.sections] == ["Start here", "Going further"]
+                assert old["blob"] not in {link.lesson_id for s in c.sections for link in s.lesson_links}
+                assert c.status == CourseStatus.PUBLISHED and float(c.price) == 99
+                assert await db.scalar(select(func.count()).select_from(Enrollment)
+                                       .where(Enrollment.course_id == old["course"])) == 1
+            finally:
+                await db.rollback()
+                await db.execute(delete(LessonProgress).where(LessonProgress.user_id == learner_id))
+                await db.execute(delete(Enrollment).where(Enrollment.user_id == learner_id))
+                await db.execute(delete(User).where(User.id == learner_id))
+                await db.commit()
+                await _cleanup(db, admin)
+
+    run(go)
+
+
+def test_rebuild_published_needs_replace_and_keeps_youtube_lessons_with_an_upload(blob):
+    """OC3: the flag needs replace; a YouTube lesson that already has a pipeline upload is not YouTube-only, so
+    its pipeline row still refuses the run."""
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.models.course_studio import VideoPipelineLesson
+        from app.scripts.import_course_outline import BundleError, import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            try:
+                old = await _published_youtube(db, admin, slug)
+                with pytest.raises(BundleError, match="only works with replace"):
+                    await import_outline(slug, bundle=_bundle(slug), rebuild_published=True, log=lambda *_: None)
+                row = await db.get(VideoPipelineLesson, old["yt"])
+                row.upload_id, row.status = uuid.uuid4(), "uploaded"
+                await db.commit()
+                with pytest.raises(ImportRefused, match="video pipeline rows"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, rebuild_published=True,
+                                         log=lambda *_: None)
+                assert blob == {}
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)

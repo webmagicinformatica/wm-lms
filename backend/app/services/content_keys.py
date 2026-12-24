@@ -10,6 +10,11 @@ Importers never delete a lesson or lab that has a video. "Has a video" means any
   attach time; a bare claim with nothing uploaded does not count);
 - any other-language video track row.
 Such a row is detached (unlinked from the course) or left where it is, with a warning, never deleted.
+
+One exception, for rebuilding the old YouTube courses (owner, 24 Dec, OC3): `youtube_only_lessons` and
+`youtube_only_labs` find rows whose only video is a YouTube link (no Blob upload, nothing attached by the pipeline,
+no other-language track). The importer's `rebuild_published` replace may delete those, after the backup has kept
+their links.
 """
 
 from __future__ import annotations
@@ -23,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.course import Lesson, LessonType, LessonVideoTrack
 from app.models.course_studio import VideoPipelineLesson
 from app.models.lab import Lab, LabVideoTrack, VideoPipelineLab
+from app.services.youtube import extract_youtube_video_id
 
 KEY_MAX = 128
 
@@ -86,6 +92,49 @@ async def labs_with_video(db: AsyncSession, ids: Iterable[uuid.UUID]) -> set[uui
         (await db.scalars(
             select(VideoPipelineLab.lab_id).where(
                 VideoPipelineLab.lab_id.in_(ids),
+                or_(VideoPipelineLab.upload_id.is_not(None), VideoPipelineLab.attached_at.is_not(None)),
+            )
+        )).all()
+    )
+    return found
+
+
+async def youtube_only_lessons(db: AsyncSession, ids: Iterable[uuid.UUID]) -> set[uuid.UUID]:
+    """Lessons whose only video is a YouTube link: `video_url` is a YouTube URL, no other-language track, and no
+    video pipeline row with a Blob upload or an attach time (a claim that only keeps the YouTube id is fine)."""
+    ids = list(set(ids))
+    if not ids:
+        return set()
+    rows = (await db.execute(select(Lesson.id, Lesson.video_url).where(Lesson.id.in_(ids)))).all()
+    found = {lid for lid, url in rows if url and extract_youtube_video_id(url)}
+    if not found:
+        return set()
+    found -= set((await db.scalars(select(LessonVideoTrack.lesson_id).where(LessonVideoTrack.lesson_id.in_(found)))).all())
+    found -= set(
+        (await db.scalars(
+            select(VideoPipelineLesson.lesson_id).where(
+                VideoPipelineLesson.lesson_id.in_(found),
+                or_(VideoPipelineLesson.upload_id.is_not(None), VideoPipelineLesson.attached_at.is_not(None)),
+            )
+        )).all()
+    )
+    return found
+
+
+async def youtube_only_labs(db: AsyncSession, ids: Iterable[uuid.UUID]) -> set[uuid.UUID]:
+    """Labs whose only video is a YouTube link (as `youtube_only_lessons`)."""
+    ids = list(set(ids))
+    if not ids:
+        return set()
+    rows = (await db.execute(select(Lab.id, Lab.video_url).where(Lab.id.in_(ids)))).all()
+    found = {lid for lid, url in rows if url and extract_youtube_video_id(url)}
+    if not found:
+        return set()
+    found -= set((await db.scalars(select(LabVideoTrack.lab_id).where(LabVideoTrack.lab_id.in_(found)))).all())
+    found -= set(
+        (await db.scalars(
+            select(VideoPipelineLab.lab_id).where(
+                VideoPipelineLab.lab_id.in_(found),
                 or_(VideoPipelineLab.upload_id.is_not(None), VideoPipelineLab.attached_at.is_not(None)),
             )
         )).all()

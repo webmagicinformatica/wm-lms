@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Rebuild an old published course in place, OC3, PR #PRNUM)
+
+- **The old YouTube courses can be rebuilt without taking them off sale.** A course import with `replace` can now
+  also take `rebuild_published` (the command-line `--rebuild-published`): it runs the replace on a Published course,
+  and the old lessons and labs whose only video is a YouTube link are deleted after the usual backup, which keeps
+  their links. The course stays published, at its price, and everyone enrolled keeps access. Without the new option
+  nothing changes: a Published course still refuses a replace. First for AI Builder (OC3).
+
 ## 24 Dec 2026 (One address, no dead old pages, SEO-17, SEO-18, PR #435)
 
 - **Old live-class pages lead somewhere.** `/classrooms`, `/events` and `/talk-to-advisor` (and the pages under

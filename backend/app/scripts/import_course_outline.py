@@ -40,9 +40,16 @@ that are also used by another course are only unlinked from this one. A lesson o
 (video_url, a pipeline upload or a video track) is never deleted: it is only unlinked, with a warning (run
 --dry-run first to see them).
 
+--rebuild-published (with --replace; owner, 24 Dec 2026, OC3: rebuilding the old YouTube courses in place): the
+replace also runs on a PUBLISHED course, and lessons and labs whose only video is a YouTube link (no Blob upload,
+nothing attached by the pipeline, no other-language track) are deleted like any other old row, after the backup,
+which keeps their links and pipeline rows (with the YouTube ids). Their pipeline rows (claims that kept the YouTube
+id) go with them. The course's status, price and enrolments are untouched. Without the flag every guard above is
+unchanged.
+
 --dry-run does everything in a transaction and rolls it back, printing what would change.
 
-Usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH [--replace [--clear-progress]] [--dry-run]
+Usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH [--replace [--clear-progress] [--rebuild-published]] [--dry-run]
 
 --clear-progress (with --replace; owner decisions 14 Dec 2026, 23 Dec for bookmarks (CB30) and quiz attempts
 (CB27), and 24 Dec for community posts (CB39)): learner *lesson progress*, *lesson bookmarks* and *community posts*
@@ -84,7 +91,7 @@ from app.models.course import (
     SectionQuiz,
 )
 from app.models.course_studio import CourseGenItem, VideoPipelineLesson
-from app.models.lab import CourseLabAttachment, Lab, LabResource
+from app.models.lab import CourseLabAttachment, Lab, LabResource, VideoPipelineLab
 from app.models.lab_progress import LabProgress
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
@@ -100,6 +107,8 @@ from app.services.content_keys import (
     lab_key,
     labs_with_video,
     lessons_with_video,
+    youtube_only_labs,
+    youtube_only_lessons,
 )
 from app.services.free_previews import ensure_free_previews_for, shared_with
 from app.services.storage import upload_bytes
@@ -335,7 +344,8 @@ def removal_plan(course: Course, bundle: dict) -> dict:
     return plan
 
 
-async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list, lab_ids: list | None = None) -> Counter:
+async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list, lab_ids: list | None = None,
+                       youtube_lessons: set | None = None) -> Counter:
     """Learner (and other) records that point at things --replace would delete (P10-22: labs marked done too)."""
     found: Counter = Counter()
     checks = [
@@ -360,6 +370,8 @@ async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list, 
             q = select(func.count()).select_from(model).where(col.in_(ids))
             if model is VideoPipelineLesson:
                 q = q.where(~claim_only)
+                if youtube_lessons:  # --rebuild-published: a claim that only keeps the YouTube id goes with its lesson
+                    q = q.where(VideoPipelineLesson.lesson_id.notin_(list(youtube_lessons)))
             n = await db.scalar(q)
             if n:
                 found[name] = n
@@ -438,8 +450,26 @@ async def _post_tree(db, lesson_ids: list) -> list:
 
 
 async def backup(db, course: Course, progress_lesson_ids: list | None = None,
-                 attempt_quiz_ids: list | None = None, post_ids: list | None = None) -> str:
+                 attempt_quiz_ids: list | None = None, post_ids: list | None = None,
+                 youtube_lessons: set | None = None, youtube_labs: set | None = None) -> str:
     snap = await snapshot(db, course)
+    if youtube_lessons or youtube_labs:
+        # --rebuild-published: the YouTube-only lessons and labs about to be deleted, with their links (also in the
+        # lesson and lab rows above) and their pipeline rows (the YouTube ids claim_youtube_lessons kept)
+        yl = list(youtube_lessons or [])
+        yb = list(youtube_labs or [])
+        snap["youtube_lessons"] = [
+            {"id": str(i), "title": t, "video_url": u}
+            for i, t, u in (await db.execute(select(Lesson.id, Lesson.title, Lesson.video_url).where(Lesson.id.in_(yl)))).all()
+        ] if yl else []
+        snap["youtube_labs"] = [
+            {"id": str(i), "title": t, "video_url": u}
+            for i, t, u in (await db.execute(select(Lab.id, Lab.title, Lab.video_url).where(Lab.id.in_(yb)))).all()
+        ] if yb else []
+        snap["video_pipeline_lessons"] = [_row(r) for r in (await db.scalars(
+            select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id.in_(yl)))).all()] if yl else []
+        snap["video_pipeline_labs"] = [_row(r) for r in (await db.scalars(
+            select(VideoPipelineLab).where(VideoPipelineLab.lab_id.in_(yb)))).all()] if yb else []
     if post_ids:
         # --clear-progress: community posts on removed lessons (with their replies) and what hangs off them
         snap["community_posts"] = [_row(r) for r in (await db.scalars(
@@ -487,13 +517,15 @@ async def _used_elsewhere(db, model, col, ids: list, keep_ids: set) -> set:
     return {ref for ref, row_id in rows.all() if row_id not in keep_ids}
 
 
-async def apply_removals(db, plan: dict, log=print) -> Counter:
-    """Removes what the plan lists. Lessons and labs that have a video are never deleted, only unlinked."""
+async def apply_removals(db, plan: dict, log=print, youtube_lessons: set | None = None,
+                        youtube_labs: set | None = None) -> Counter:
+    """Removes what the plan lists. Lessons and labs that have a video are never deleted, only unlinked, except
+    the YouTube-only ones --rebuild-published passes in (already in the backup)."""
     removed: Counter = Counter()
     link_ids = {link.id for link in plan["lesson_links"]}
     lesson_ids = list({link.lesson_id for link in plan["lesson_links"]})
     shared_lessons = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids, link_ids)
-    video_lessons = await lessons_with_video(db, lesson_ids)
+    video_lessons = await lessons_with_video(db, lesson_ids) - set(youtube_lessons or ())
     for link in plan["lesson_links"]:
         await db.delete(link)
         removed["lesson links"] += 1
@@ -509,6 +541,8 @@ async def apply_removals(db, plan: dict, log=print) -> Counter:
         if lesson is not None:
             await db.delete(lesson)
             removed["lessons"] += 1
+            if lid in (youtube_lessons or ()):
+                removed["YouTube-only lessons (in the backup)"] += 1
 
     qlink_ids = {link.id for link in plan["quiz_links"]}
     quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
@@ -527,7 +561,7 @@ async def apply_removals(db, plan: dict, log=print) -> Counter:
     att_ids = {a.id for a in plan["lab_attachments"]}
     lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
     shared_labs = await _used_elsewhere(db, CourseLabAttachment, CourseLabAttachment.lab_id, lab_ids, att_ids)
-    video_labs = await labs_with_video(db, lab_ids)
+    video_labs = await labs_with_video(db, lab_ids) - set(youtube_labs or ())
     for a in plan["lab_attachments"]:
         await db.delete(a)
         removed["lab attachments"] += 1
@@ -543,6 +577,8 @@ async def apply_removals(db, plan: dict, log=print) -> Counter:
         if lab is not None:
             await db.delete(lab)
             removed["labs"] += 1
+            if lab_id in (youtube_labs or ()):
+                removed["YouTube-only labs (in the backup)"] += 1
 
     # labs the bundle keeps but that sit in a section that goes: detach from the section first (the import
     # puts them back in the right one)
@@ -758,12 +794,14 @@ async def merge_copies(db, course: Course, bundle: dict, *, protect: bool, libra
     return changed
 
 
-async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print, library_only: bool = False) -> dict:
+async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print, library_only: bool = False, rebuild_published: bool = False) -> dict:
     """library_only (the content library API): a new course or one that is Coming soon may be changed in any way; a
     Published one only updated in place (owner 19 Dec, "safe auto-update": replace is refused, so nothing is
     deleted and learner records stay); a Draft or Archived one not at all (the importer would make it Coming soon)."""
     if bundle is None:
         raise BundleError("no bundle given")
+    if rebuild_published and not replace:
+        raise BundleError("rebuild_published only works with replace")
     problems = check_bundle(bundle, slug)
     if problems:
         raise BundleError("bundle problems:\n  " + "\n  ".join(problems))
@@ -785,7 +823,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
         # A Published course changed through the content library: quizzes with attempts are protected.
         protect = library_only and course is not None and course.status == CourseStatus.PUBLISHED
 
-        if course is not None and course.status == CourseStatus.PUBLISHED and replace:
+        if course is not None and course.status == CourseStatus.PUBLISHED and replace and not rebuild_published:
             raise ImportRefused(f"{slug} is PUBLISHED: --replace is refused for published courses (nothing changed)")
 
         if replace and course is not None:
@@ -794,14 +832,25 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
             section_ids = [s.id for s in plan["sections"]]
             await _lock(db, lesson_ids, quiz_ids, section_ids)
+            yt_lessons: set = set()
+            yt_labs: set = set()
+            if rebuild_published:
+                # OC3: lessons and labs whose only video is a YouTube link are deleted (after the backup), unless
+                # another course still links them
+                yt_lessons = await youtube_only_lessons(db, lesson_ids) - await _used_elsewhere(
+                    db, SectionLesson, SectionLesson.lesson_id, lesson_ids, {link.id for link in plan["lesson_links"]})
+                all_lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
+                yt_labs = await youtube_only_labs(db, all_lab_ids) - await _used_elsewhere(
+                    db, CourseLabAttachment, CourseLabAttachment.lab_id, all_lab_ids,
+                    {a.id for a in plan["lab_attachments"]})
             # Only labs that would really be deleted: a lab still in another course, or with a video, is only
             # unlinked, so its learners' progress stays (apply_removals uses the same two checks).
             lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
             shared_labs = await _used_elsewhere(db, CourseLabAttachment, CourseLabAttachment.lab_id, lab_ids,
                                                 {a.id for a in plan["lab_attachments"]})
-            video_labs = await labs_with_video(db, lab_ids)
+            video_labs = await labs_with_video(db, lab_ids) - yt_labs
             lab_ids = [lid for lid in lab_ids if lid not in shared_labs and lid not in video_labs]
-            refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids, lab_ids)
+            refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids, lab_ids, youtube_lessons=yt_lessons)
             progress_ids: list = []
             progress_n = bookmark_n = 0
             post_ids: list = []
@@ -811,7 +860,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 # does its progress (it still counts there)
                 shared = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids,
                                                {link.id for link in plan["lesson_links"]})
-                kept = await lessons_with_video(db, lesson_ids)  # unlinked, not deleted: their progress stays
+                kept = await lessons_with_video(db, lesson_ids) - yt_lessons  # unlinked, not deleted: progress stays
                 progress_ids = [lid for lid in lesson_ids if lid not in shared and lid not in kept]
                 if progress_ids:
                     progress_n = await db.scalar(select(func.count()).select_from(LessonProgress)
@@ -836,7 +885,10 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes, {len(lab_ids)} labs and {len(section_ids)} sections "
                     f"that learner records still point at ({detail}). Nothing changed."
                 )
-            video_ids = await lessons_with_video(db, lesson_ids)
+            video_ids = await lessons_with_video(db, lesson_ids) - yt_lessons
+            if yt_lessons or yt_labs:
+                log(f"rebuild: --replace deletes {len(yt_lessons)} YouTube-only lessons and {len(yt_labs)} YouTube-only "
+                    "labs (their YouTube links and pipeline rows are kept in the backup)")
             with_video = sorted({link.lesson.title for link in plan["lesson_links"] if link.lesson_id in video_ids})
             if with_video:
                 log(f"warning: --replace unlinks {len(with_video)} lessons that have a video (kept, not deleted): "
@@ -854,7 +906,8 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 # written before anything is removed; if the upload fails the exception aborts the run and
                 # the transaction is rolled back with nothing changed
                 name = await backup(db, course, progress_ids if (progress_n or bookmark_n) else None,
-                                    attempt_ids if attempts_n else None, post_ids or None)
+                                    attempt_ids if attempts_n else None, post_ids or None,
+                                    yt_lessons or None, yt_labs or None)
                 log(f"backup: {name}")
             if progress_n:
                 res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(progress_ids)))
@@ -876,7 +929,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 res = await db.execute(delete(QuizAttempt).where(QuizAttempt.quiz_id.in_(attempt_ids)))
                 log(f"cleared {res.rowcount} quiz attempts on removed quizzes (they are in the backup)")
                 stats["cleared quiz attempts"] = res.rowcount
-            removed = await apply_removals(db, plan, log)
+            removed = await apply_removals(db, plan, log, youtube_lessons=yt_lessons, youtube_labs=yt_labs)
             stats.update({f"removed {k}": v for k, v in removed.items()})
             await db.flush()
             course = await _load_course(db, slug)
@@ -1175,17 +1228,20 @@ def main(argv: list[str]) -> None:
     args = [a for a in argv if not a.startswith("--")]
     flags = {a for a in argv if a.startswith("--") and not a.startswith("--bundle=")}
     paths = [a.removeprefix("--bundle=") for a in argv if a.startswith("--bundle=")]
-    unknown = flags - {"--replace", "--clear-progress", "--dry-run"}
+    unknown = flags - {"--replace", "--clear-progress", "--rebuild-published", "--dry-run"}
     if len(args) != 1 or unknown or len(paths) != 1:
         raise SystemExit("usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH "
-                         "[--replace [--clear-progress]] [--dry-run]\n(courses normally load from wm-content through "
+                         "[--replace [--clear-progress] [--rebuild-published]] [--dry-run]\n(courses normally load from wm-content through "
                          "the content library API; this is for a bundle file built there by hand)")
     if "--clear-progress" in flags and "--replace" not in flags:
         raise SystemExit("--clear-progress only works with --replace")
+    if "--rebuild-published" in flags and "--replace" not in flags:
+        raise SystemExit("--rebuild-published only works with --replace")
     try:
         bundle = load_bundle(args[0], pathlib.Path(paths[0]))
         asyncio.run(import_outline(args[0], bundle=bundle, replace="--replace" in flags,
-                                   clear_progress="--clear-progress" in flags, dry_run="--dry-run" in flags))
+                                   clear_progress="--clear-progress" in flags, dry_run="--dry-run" in flags,
+                                   rebuild_published="--rebuild-published" in flags))
     except (BundleError, ImportRefused) as e:
         raise SystemExit(str(e)) from e
 

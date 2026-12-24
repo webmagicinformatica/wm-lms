@@ -26,6 +26,9 @@ class ImportIn(BaseModel):
     dry_run: bool = True
     replace: bool = False
     clear_progress: bool = False
+    # OC3 (owner, 24 Dec): with replace, rebuild an old Published course in place; YouTube-only lessons and labs
+    # are deleted after the backup. Status, price and enrolments stay.
+    rebuild_published: bool = False
 
 
 class ImportOut(BaseModel):
