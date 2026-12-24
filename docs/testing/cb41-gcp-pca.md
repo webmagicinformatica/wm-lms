@@ -102,7 +102,7 @@ Three agents that had not written the content reviewed it. Every finding was fix
   - `validate-jobs --strict`: 0 problems in 44 files.
   - The slug was added to the end of `jobs/order.txt`.
 - `claim_video_lessons` claimed 44 lessons. The `daily` workflow was dispatched by hand (limit 100), only when no run was waiting behind a running one.
-- RENDERS_PENDING
+- `daily` run 51512013961 (04:56–06:14 UTC) rendered all 44 new videos. `course_learner_records` then reported **100 of 100 lessons with a video**, with enrolments still 93.
 
 ### Stills of reused lessons (P10-41/42)
 
@@ -127,4 +127,27 @@ Three agents that had not written the content reviewed it. Every finding was fix
 
 ![Coming soon, iPhone 13](screenshots/cb41/pre-iphone13-courses_google-cloud-professional-cloud-architect.jpg)
 
-POST_PUBLISH_PENDING
+## Publishing
+
+- `set_course_price_and_publish google-cloud-professional-cloud-architect 149 publish`:
+  - The dry run showed ₹8,000 → ₹149 and Coming soon → Published.
+  - `--apply` (run 51530061098) saved it. No launch announcements were sent.
+- ₹149 follows the size rule: 100 lessons is "large" (over ~50).
+
+## Live checks after publishing
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| `/courses/google-cloud-professional-cloud-architect` | 200, ₹149, "Log in to enroll", "Free preview", 100 lessons · 10 labs · 15 quizzes, 93 enrolled, "Practice for…"; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 1 (free preview) | 200; opens logged out; "Free preview"; video player (4:02); 0 errors | 390 = 390; 0 errors |
+| Lab 1 (free preview) | 200; opens logged out; "Free preview"; 0 errors | 390 = 390; 0 errors |
+| A paid lesson (Well-Architected Framework) | Redirects to `/login?next=…`; 0 errors | 390 = 390; 0 errors |
+| `/mock-tests/google-cloud-professional-cloud-architect` | 200, 100 questions; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+![Published, iPhone 13](screenshots/cb41/post-iphone13-courses_google-cloud-professional-cloud-architect.jpg)
+![Lesson 1, iPhone 13](screenshots/cb41/post-iphone13-courses_google-cloud-professional-cloud-architect_lessons_6c89396f-19cf-4c63-8954-cf923a57fb81.jpg)
+![Lab 1, iPhone 13](screenshots/cb41/post-iphone13-courses_google-cloud-professional-cloud-architect_labs_7c2d2d74-6710-4108-bb74-38d3668fae68.jpg)
+
+## Result
+
+Published at ₹149: https://webmagicinformatica.com/courses/google-cloud-professional-cloud-architect
