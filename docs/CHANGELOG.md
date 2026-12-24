@@ -2,6 +2,24 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Cloud and AI Security Engineer (SC-500) Exam Prep, CB36, wm-content #83, #95, #378, #388, #399)
+
+- **Course rebuilt and published:** **Cloud and AI Security Engineer (SC-500) Exam Prep**, ₹149.
+  - It replaces the AZ-500 course at the same address. Microsoft retired AZ-500 on 31 Aug 2026.
+  - 20 sections and 96 video lessons (about 7 hr 43 min), following the four SC-500 skill areas.
+  - Topics: identity, access and governance; storage, databases and networking; compute, containers and AI
+    workloads (Foundry, agents, Copilot Studio); security posture with Defender for Cloud, Sentinel and Security
+    Copilot.
+  - 14 guided labs in the learner's own Azure subscription, each with its cost and clean-up, and 20 quizzes (200
+    questions).
+  - 59 new shared Azure security lessons (`azure-sec`) and 32 reused lessons. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- **Existing learners:** all 288 enrolled learners keep their access. The old 42 lessons were replaced with a backup
+  first; there was no progress to clear.
+- **New mock tests:** **SC-500 Practice Exam 1** and **Practice Exam 2**, 50 questions each, weighted by domain, are
+  linked to the course.
+- Testing report: `docs/testing/cb36-sc-500.md`.
+
 ## 24 Dec 2026 (Google Cloud Foundation, CB38, wm-content #86)
 
 - **New course published: Google Cloud Foundation**, ₹129. It fills the empty Coming-soon page.
