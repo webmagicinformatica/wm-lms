@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.slugify import slugify
 from app.models.taxonomy import Tag, Tool, ToolKind
 from app.services.icon_lookup import lookup_icon_url
+from app.services.icon_tone import classify_tool
 
 
 async def get_or_create_tags(db: AsyncSession, names: list[str]) -> list[Tag]:
@@ -56,6 +57,7 @@ async def get_or_create_tools(db: AsyncSession, names: list[str], kind: ToolKind
         if tool is None:
             icon_url = await lookup_icon_url(name)
             tool = Tool(name=name, slug=slug, kind=kind, icon_url=icon_url)
+            await classify_tool(tool)  # UI-02: light/dark tone of the new logo
             db.add(tool)
             await db.flush()
         tools.append(tool)

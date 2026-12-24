@@ -45,12 +45,18 @@ export type Tag = {
 // admin-managed CRUD and only ever attached to a Classroom.
 export type ToolKind = "TOOL" | "CERT" | "HIRING_PARTNER" | "FINANCING_PARTNER";
 
+export type ToolIconTone = "dark" | "light" | "ok";
+
 export type Tool = {
   id: string;
   name: string;
   slug: string;
   kind: ToolKind;
   icon_url: string | null;
+  /** UI-02: how the logo reads on light and dark cards, measured by the backend
+   * (`dark`: flip in the dark theme; `light`: flip in the light theme; `ok` or
+   * null: leave alone). See `toolIconToneClass`. */
+  icon_tone?: ToolIconTone | null;
   /** CERT only (optional): exam code, e.g. "AIF-C01". */
   exam_code?: string | null;
   /** CERT only (optional): e.g. "Foundational", "Associate", "Professional". */

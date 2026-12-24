@@ -228,6 +228,18 @@ Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
 | SR-02 | done (#260) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
 | SR-03 | blocked | AdSense: keep everywhere, limit to the blog, or remove (owner, Y-42; AdSense approval is pending, Y-06) | Decision | You |
 
+## UI · Tool logos readable in both themes (owner, 24 Dec)
+
+Owner: "in the dark theme, black or dark icons aren't visible … if there's a light icon, its colour should change. If the icon is visible in both themes, don't change it." Plan: BLUEPRINT "UI-01..05".
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| UI-01 | in_progress | Audit every tool logo on every surface, light and dark, desktop and phone; list the ones with poor contrast | Quality | Claude |
+| UI-02 | in_progress | Classifier: each tool logo gets a tone (`dark`, `light`, `ok`) from its pixels against the light and dark card colours, computed once per logo URL on save and by a background sweep (new logos are automatic) | Backend | Claude |
+| UI-03 | in_progress | Theme-aware logos: `dark` logos flip in the dark theme, `light` logos flip in the light theme (and on the always-white home rail tiles), `ok` logos untouched; official files only (P10-46) | Frontend | Claude |
+| UI-04 | in_progress | Tests (classifier unit tests, typecheck, lint, migration), screenshots before/after, `testing/ui-icon-themes.md`, independent review | Quality | Claude |
+| UI-05 | in_progress | CHANGELOG, HANDOFF (logo pipeline), admin help text | Docs | Claude |
+
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
 Plan: BLUEPRINT v47.
