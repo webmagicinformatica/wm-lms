@@ -2,6 +2,19 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Google Cloud Foundation, CB38, wm-content #86)
+
+- **New course published: Google Cloud Foundation**, ₹129. It fills the empty Coming-soon page.
+  - 10 sections and 47 video lessons (about 3 hr 28 min): a hands-on start on the December 2026 console and gcloud.
+  - Topics: projects and billing, cost control, IAM, Compute Engine, VPC networking and load balancing, storage
+    and databases, Cloud Run and events, GKE, monitoring and logging, infrastructure as code, and security.
+  - 17 guided labs in the learner's own project in Cloud Shell, each with its cost and clean-up, ending with a
+    clean-up lab that deletes the project. 10 quizzes (100 questions).
+  - 36 new shared Google Cloud lessons (`gcp-core`) are course-neutral; the Associate Cloud Engineer course
+    reuses them. No video names a course.
+  - Lesson 1 and lab 1 are free previews.
+- Testing report: `docs/testing/cb38-gcp-foundation.md`.
+
 ## 24 Dec 2026 (Azure Fundamentals (AZ-900) Exam Prep, CB30, wm-content #59, wm-lms #335, #336, #344, #357)
 
 - **Course rebuilt and published:** **Azure Fundamentals (AZ-900) Exam Prep**, ₹149.

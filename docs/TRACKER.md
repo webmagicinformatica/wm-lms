@@ -309,11 +309,11 @@ CB39 and CB40 reuse. Content lives in `wm-content`; this repo gets docs and the 
 | CB38-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` (wm-content #86): 36 `gcp-core.*`, 2 course-only lessons, 17 labs, 10 quizzes; gcp-core.33 uses the current name Observability Analytics | Content | Claude |
 | CB38-04 | done | Validate, `check`, unit tests, two independent reviews (sections 1–5, 6–10); fix every finding (wm-content #86): validate 0/0, check 0, 108 tests OK; both reviews' findings fixed (labels via `gcloud alpha` or the console, Cloud Shell settings in `~/.bashrc`, CMEK key change, in-use IP billing, Deployment Manager end of support, lab role fixes and clean-up, captions, quiz lengths) | Quality | Claude |
 | CB38-05 | done | Import: wm-content PR dry run, merge (Coming soon) (wm-content #86, import run 51493646059): live page shows Coming soon, 17 labs | Content | Claude |
-| CB38-06 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt` (renderer #122); `claim_video_lessons` (38 claimed); `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB38-06 | done | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt` (renderer #122); `claim_video_lessons` (38 claimed); `daily` runs by hand under the queue rule until every lesson has its video (daily run 51495199712: all 38 videos in) | Content | Claude |
 | CB38-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (report `testing/cb38-gcp-foundation.md`; renderer #122) | Quality | Claude |
 | CB38-08 | done | Cover image (render.js, Google Cloud mark with the product icons) and `set_course_images` (already live, nothing to upload) | Content | Claude |
-| CB38-09 | in_progress | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb38-gcp-foundation.md`, CHANGELOG | Quality | Claude |
-| CB38-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| CB38-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb38-gcp-foundation.md`, CHANGELOG (all pass, no horizontal scroll, 0 console errors) | Quality | Claude |
+| CB38-10 | done | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`) (runs 51503178989, 51504148291; published) | Publishing | Claude |
 ## Course build: Google Cloud Digital Leader Exam Prep (owner, 24 Dec)
 
 `google-cloud-digital-leader`, row 34 of `curriculum-resume.md` ("existing, content replaced"), wave 8, its own

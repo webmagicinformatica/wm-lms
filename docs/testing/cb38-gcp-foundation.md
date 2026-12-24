@@ -122,3 +122,36 @@ Before publishing (Coming soon):
 | Course page | Coming soon, "Notify me", "47 lessons", "17 labs", "10 quizzes"; scrollWidth 1440 = clientWidth; 0 console errors | 390 = 390; 0 errors |
 
 ![Coming soon, iPhone 13](screenshots/cb38-pre-course-iphone13.jpg)
+
+## Videos in
+
+- Renderer `daily` run 51495199712: 100 jobs, all successful. The renderer's `state/published.json` lists all 38
+  new lesson ids; the 9 reused lessons already had their videos.
+- The live course page shows "47 video lessons (3 hr 28 min)".
+
+## Publish (CB38-10)
+
+`set_course_price_and_publish google-cloud-foundation 129 publish`:
+- Dry run (51503178989): "price 0.00 -> 129 INR; status COMING_SOON -> PUBLISHED; launch announcement (waitlist
+  email and push)".
+- `--apply` (51504148291): "saved; 1 launch announcement(s) sent".
+- 47 lessons is the medium size band (about 35–50 lessons), so ₹129.
+- Free previews (set by the import): lesson 1 (Start here) and lab 01-1.
+
+After the 5-minute public cache:
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | ₹129, "Log in to enroll", no Coming soon, "47 lessons · 17 labs · 10 quizzes", "47 video lessons (3 hr 28 min)"; 1440 = 1440; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 | opens logged out, "Free preview", 4:00 video; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| A paid lesson | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+Not checked: paid lessons and labs from inside, because there is no learner test login. The labs were not run in a
+real Google Cloud project from this session; every command and flag was checked against `gcloud --help` (SDK 570),
+and steps that depend on organisation policy (default service account roles) say what to grant if they fail.
+
+![Published, desktop](screenshots/cb38-post-course-desktop.jpg)
+![Published, iPhone 13](screenshots/cb38-post-course-iphone13.jpg)
+![Lesson 01, logged out, iPhone 13](screenshots/cb38-post-lesson01-iphone13.jpg)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb38-post-lab01-iphone13.jpg)
