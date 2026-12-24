@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 80** · 24 Dec 2026
+**Version 81** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,36 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Networking for Cloud and DevOps (`networking-for-cloud-and-devops`) · improved before building (v81)
+
+Owner (24 Dec, wave 9: "Next 5"): build row 43 of `docs/curriculum-resume.md` end to end in its own session (brief
+`docs/briefs/cb43.md`), **written in the session, no API key**, rendered by hand-dispatched runs under the queue rule
+and published by size. Not an exam course: no mock-test pack. Tracker: "Course build: Networking for Cloud and DevOps"
+(CB43-xx).
+
+- **What was there:** an empty Coming-soon shell (run 51498325269: ₹0, no sections, lessons, enrolments, orders or
+  learner records). Nothing to replace: the import fills it. No older or shorter networking course to retire.
+- **Current state taught (checked 24 Dec):** public TLS certificate lifetimes capped at 200 days since 15 Mar 2026,
+  100 days from 15 Mar 2027 and 47 days from 2029 (CA/Browser Forum SC-081), so renewal is automated; Azure virtual
+  networks created after 31 Mar 2026 have private subnets by default (explicit outbound: NAT Gateway); AWS public IPv4
+  charged per hour since Feb 2024 and regional NAT gateways since Nov 2025; Ingress NGINX retired (Gateway API); Azure
+  NSG flow logs giving way to virtual network flow logs.
+- **Shape:** 13 sections, **50 lessons**: 25 new shared `net.*` lessons (registry wm-content
+  `generator/inputs/net-shared.md`, wm-content #92; they replace the unwritten `core-net.01`-`.10` plan and are written
+  course-neutral), 2 course-only lessons (start here; capstone and next steps) and 23 reused as written
+  (`core-net.11`, `linux-for-beginners.12`/`.14`, `aws-net.10`/`.01`/`.11`/`.07`/`.08`, `az-admin.32`/`.36`/`.33`/`.46`,
+  `az-arch.06`, `gcp-core.16`-`.20`, `k8s-core.17`/`.18`/`.19`/`.21`, `k8s-security.06`). Path: layers and the local
+  network, IP addressing and subnetting, routing and NAT, TCP and UDP, DNS, HTTP/TLS/load balancers/CDNs, firewalls,
+  VPNs and private access, the cloud network model, AWS, Azure, Google Cloud, Kubernetes, troubleshooting.
+- **Labs (14):** 11 in the learner's own GitHub Codespace, where Linux network namespaces become hosts and routers
+  (router and NAT with nftables, TCP/UDP captures, a private CoreDNS zone, a private CA and TLS, an nginx load
+  balancer, stateful firewall and a WireGuard tunnel, kind networking, a five-fault troubleshooting drill and a
+  capstone); 3 optional Cloud Shell labs on AWS, Azure and Google Cloud that create only free resources. The
+  namespace labs are run for real in this session's container before they ship. **13 quizzes** (130 questions).
+- **Price:** ₹129 (35–50 lessons), once every lesson has its video.
+- **Overlap:** CB44's `cloud-fund.15`-`.18` compare the clouds' networks at beginner level; `net.22`/`.23` go deeper
+  (differences that bite; connecting many networks) and the two families don't duplicate lessons.
 
 ### Course build: Python for Cloud, DevOps and AI (`intro-to-python`) · improved before building (v80)
 
@@ -2638,6 +2668,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Networking for Cloud and DevOps (CB43): nothing to replace (brief rule, v81):** `course_learner_records` (run 51498325269) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. |
 | 24 Dec | **Python for Cloud, DevOps and AI (CB42): replace the old lessons (brief rule, v80):** `course_learner_records` showed 1 manual enrolment, no orders and no progress, quiz attempts, lab progress, notes, bookmarks or ratings (1 community post), so the broken placeholder lessons are replaced on the safe import path with a backup first; the enrolled learner keeps access and the count is checked after the import. If the community post blocks the replace, the parent session is told and the build waits. Written in the session, no API key, English only, ₹129 by size. |
 | 24 Dec | **Associate Cloud Engineer (CB40): replace the old lessons (brief rule, v78):** `course_learner_records` showed 93 active enrolments (90 manual, 3 free from ₹0 orders), no money taken and no learner records, so the 125 old lessons are replaced on the safe import path with a backup first; everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, a new ACE mock pack, ₹149 by size. |
 | 24 Dec | **AZ-500 course retargeted to SC-500, enrolled learners keep access (CB36, v77):** Microsoft retired AZ-500 on 31 Aug 2026; SC-500 (Cloud and AI Security Engineer Associate) replaced it. Same slug `microsoft-azure-security-technologies`, retitled "Cloud and AI Security Engineer (SC-500) Exam Prep". The old 42-lesson course (288 enrolments, no money taken, no progress) is replaced through the safe import under "Same rule for all"; all 288 keep access at no charge. |
