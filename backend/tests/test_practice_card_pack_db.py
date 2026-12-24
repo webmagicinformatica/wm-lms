@@ -40,8 +40,9 @@ def test_practice_card_prefers_the_track_the_course_finishes():
                               price=Decimal("149"), highlights=[], includes=[], who_this_is_for=[], prerequisites=[],
                               learning_outcomes=[])
 
-            foundation, associate, professional, other = (course(n) for n in ("found", "assoc", "pro", "other"))
-            db.add_all([foundation, associate, professional, other])
+            foundation, associate, professional, other, shared = (
+                course(n) for n in ("found", "assoc", "pro", "other", "shared"))
+            db.add_all([foundation, associate, professional, other, shared])
             sap = Certification(title=f"SAP {tag}", slug=f"sap-{tag}", status=CertificationStatus.PUBLISHED, exam_domains=[])
             saa = Certification(title=f"SAA {tag}", slug=f"saa-{tag}", status=CertificationStatus.PUBLISHED, exam_domains=[])
             db.add_all([sap, saa])
@@ -53,12 +54,15 @@ def test_practice_card_prefers_the_track_the_course_finishes():
                 CertificationCourse(certification_id=sap.id, course_id=professional.id, order=2),
                 CertificationCourse(certification_id=saa.id, course_id=foundation.id, order=1),
                 CertificationCourse(certification_id=saa.id, course_id=associate.id, order=2),
+                # A tie: step 0 (never last) in both tracks. The shorter track (SAA, 3 steps) is the more specific.
+                CertificationCourse(certification_id=sap.id, course_id=shared.id, order=0),
+                CertificationCourse(certification_id=saa.id, course_id=shared.id, order=0),
             ])
             for cert, code in ((sap, "SAP"), (saa, "SAA")):
                 db.add(MockTestPack(certification_id=cert.id, exam_code=f"{code}-{tag}", duration_minutes=30,
                                     is_published=True, domains=[{"name": "D1", "weight": 100}]))
             await db.commit()
-            ids = {c: getattr(locals()[c], "id") for c in ("foundation", "associate", "professional", "other")}
+            ids = {c: getattr(locals()[c], "id") for c in ("foundation", "associate", "professional", "other", "shared")}
 
         async with _client() as client:
             async def code(course_id):
@@ -70,7 +74,7 @@ def test_practice_card_prefers_the_track_the_course_finishes():
             assert await code(ids["professional"]) == f"SAP-{tag}"
             assert await code(ids["foundation"]) == f"SAP-{tag}"  # never last: earliest step, as before
             assert await code(ids["other"]) is None
-            for _ in range(3):  # stable: the same pack every time
-                assert await code(ids["foundation"]) == f"SAP-{tag}"
+            for _ in range(3):  # a tie: the shorter track, every time
+                assert await code(ids["shared"]) == f"SAA-{tag}"
 
     run(body)
