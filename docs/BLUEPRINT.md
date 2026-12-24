@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 85** · 24 Dec 2026
+**Version 86** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -2617,6 +2617,31 @@ with `/courses/azure-foundation`. Tracker: "SEO: course pages" (SEO-xx).
     queries, reported to the owner (SEO-06). Page weight (~490 KB of HTML) comes later (SEO-07).
 - **The 7 GitHub courses' content is not changed**; code changes reach their pages like every other course page.
 
+### Lab coverage: enough hands-on practice in every course (`LAB-xx`) · improved before building (v86)
+
+Owner (24 Dec): too few labs; someone preparing for e.g. the Professional Agentic Architect exam doesn't get the
+hands-on practice they need. Write the guides and labs now; the owner records the videos later.
+
+- **Found on 24 Dec:** 931 labs in the 53 wm-content courses (the live catalog matches). Ratios run from 1 lab per
+  lesson (Azure Foundation) to 1 per 10 (Professional Cloud Architect); 30 exam domains in 22 courses have fewer
+  than 2 labs. The Agentic course meets the ratio (17 for 53 lessons) but its exam has a hands-on part 2 and 6 of
+  its objectives have no lab.
+- **Target:** at least 1 lab per 3.5 lessons, at least 2 labs per exam domain, and for the Agentic course every
+  objective practised once. Not padded: 17 courses already meet it and get none.
+- **Result: 264 new labs in 36 courses (931 → 1,195).** Per course, the gaps and the Agentic lab list:
+  [`labs-plan.md`](labs-plan.md).
+- **Order:** the Agentic course first (owner's example), then highest gap first. Streams by cloud (GCP 60, AWS 84,
+  Azure 67, CNCF and other 47, GitHub 6), run in parallel child sessions; a different agent reviews each batch
+  for technical accuracy before merge.
+- **How:** written in-session (no API key, the 22 Dec rule), same files as today's labs (`guide.md` + `meta.json`,
+  attached with `after_lesson`), each with goal, cost, prerequisites, steps with exact commands and expected
+  output, verification, clean-up and troubleshooting; free tier or a few rupees; current product names checked
+  against official docs. wm-content checks ("Library checks", "Import to the site" dry run) must pass; merging
+  imports them into the published courses in place (added, nothing removed).
+- **Videos:** none now. A lab without a video already shows just its guide, so no new marker is needed; every new
+  lab goes into [`labs-to-record.md`](labs-to-record.md) (lab, course, environment).
+- **Not touched:** lesson videos, renders, prices; no site code needed.
+
 ### SEO strategy: promote the best course in each topic (`SEO-08..15`) · improved before building (v84)
 
 Owner (24 Dec): many courses, more being published; good courses should be promoted more than weak ones;
@@ -2784,6 +2809,7 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 
 | Date | Decision |
 |---|---|
+| 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
 | 24 Dec | **Azure Foundation is the face of all the Azure courses** (owner): the leader page for Azure searches; its name stays. Leaders for the other topics and what happens to weak courses wait on Y-40. |
 | 24 Dec | **Terraform: Zero to Pro (CB45): replace the old lessons (brief rule, v83):** `course_learner_records` (run 51498085420) showed 147 active enrolments (146 manual, 1 free from a ₹0 order), no money taken and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 21 old lessons are replaced on the safe import path with a backup first; every enrolled learner keeps access and the enrolment count is checked after the import. |
