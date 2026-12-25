@@ -30,13 +30,26 @@ function totals(pack: MockPack) {
   return { questions, perExam: pack.exams[0]?.question_count ?? 0 };
 }
 
+/** The year searchers put in "<exam> practice test 2027": from December on, next year's (SEO-27). */
+function examYear(now = new Date()): number {
+  const ist = new Date(now.getTime() + 5.5 * 3600 * 1000);
+  return ist.getUTCFullYear() + (ist.getUTCMonth() === 11 ? 1 : 0);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const pack = await apiFetchOrNotFound<MockPack>(`/api/mock-tests/${slug}`);
-  // P6-05: the landing page targets "<exam code> practice test".
+  // P6-05: the landing page targets "<exam code> practice test"; SEO-27 adds the
+  // year and the number of free questions on the page.
+  const free = pack.samples.length;
+  // Long exam names drop the count, so the whole title fits in Google's ~60 characters with the site suffix.
+  const base = `${pack.exam_code} Practice Test ${examYear()}`;
   return pageMetadata({
-    title: `${pack.exam_code} Practice Test: Free Readiness Check and Mock Exams`,
-    description: `Free ${pack.exam_code} practice test: a 15-question readiness check, practice questions with answers and ${pack.exams.length} timed mock exams.`,
+    title: free > 0 && base.length <= 37 ? `${base}: ${free} Free Questions` : base,
+    description:
+      free > 0
+        ? `Free ${pack.exam_code} practice test: ${free} questions with answers and explanations, no login. Plus a 15-question readiness check and ${pack.exams.length} timed mock exams.`
+        : `Free ${pack.exam_code} practice test: a 15-question readiness check and ${pack.exams.length} timed mock exams with answers explained.`,
     path: `/mock-tests/${slug}`,
   });
 }
@@ -443,12 +456,15 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
             {pack.samples.length > 0 && (
               <section className="flex flex-col gap-3">
                 <div>
-                  <h2 className="text-lg font-bold text-foreground">{pack.samples.length} free {pack.exam_code} sample questions</h2>
-                  <p className="text-sm text-muted">The same style and difficulty as the full exams. Try each one, then check the answer.</p>
+                  <h2 className="text-lg font-bold text-foreground">{pack.samples.length} free {pack.exam_code} practice questions</h2>
+                  <p className="text-sm text-muted">
+                    With answers and explanations, no sign-up needed. The same style and difficulty as the full exams: try each one, then
+                    check the answer.
+                  </p>
                 </div>
                 <div className="flex flex-col gap-4">
                   {pack.samples.map((q, i) => (
-                    <SampleQuestion key={q.id} q={q} number={i + 1} />
+                    <SampleQuestion key={q.id} q={q} number={i + 1} label="Question" />
                   ))}
                 </div>
               </section>

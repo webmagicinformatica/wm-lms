@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 97** · 25 Dec 2026
+**Version 98** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -2930,6 +2930,14 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      `webmasters`), set up once with `ops/search-console/connect.py`; the refresh token stays in
      `~/.config/wmi/` on the dev VM. The API reads search data, inspects URLs and adds or removes sitemaps;
      requesting indexing, removals and "Validate fix" exist only in the Search Console website.
+  9. **Free questions on the practice-test page** (SEO-27, v98): the pages that rank for "<exam> practice test"
+     show 20–50 free questions with answers and no login; ours showed 5 on the landing page and 16–45 more spread
+     over topic pages. The landing page now shows **up to 25** (21 on AI-901) (`landing_questions` in `services/mock_readiness.py`): the
+     5 samples, then the topic pages' questions one per topic in turn. **Only questions that are already public**
+     (owner, 25 Dec): nothing more of the paid exams is given away, the readiness check is untouched, and the
+     topic pages stay (Google already knows them). The title carries the year and the count: "<exam code>
+     Practice Test <year>: 25 Free Questions" (the count is dropped when the exam name is long; from December the next year, since that is what people type);
+     the exam code already carries the version (SAA-C03, Terraform Associate (004)).
 
 ### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v34)
 
@@ -3082,6 +3090,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **SEO owner answers (Y-51 and SEO-27/29):** the CI/CD with GitHub Actions course's search title becomes "CI/CD Course with GitHub Actions" (only the title; the course is untouched), so GH-200 searches go to the GH-200 course; practice-test pages show **25 free questions, using only questions already public** on the topic pages (not new ones, which would make about half of small packs like CKA free); **learner Google reviews: not now**; **listings on course sites: skip for now**. |
 | 25 Dec | **Ansible: Zero to Pro (CB47): replace the old lessons (brief rule, v97):** `course_learner_records` (run 51726374682) showed 30 active enrolments (29 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 26 old placeholder lessons are replaced on the safe import path (backup first); everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, ₹129 by size. |
 | 25 Dec | **Observability (CB49): nothing to replace (brief rule, v96):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |
 | 25 Dec | **Platform Engineering and SRE (CB50): nothing to replace (brief rule, v94):** `course_learner_records` (run 51726302095) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no older SRE or platform course to retire. Written in the session, no API key, English only, ₹129 by size. |

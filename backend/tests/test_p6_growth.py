@@ -11,7 +11,10 @@ from app.services.mock_readiness import (
     PRACTICE_MAX,
     PRACTICE_MIN,
     PRACTICE_MIN_LEFT,
+    LANDING_COUNT,
+    SAMPLE_COUNT,
     domain_slug,
+    landing_questions,
     practice_sets,
     readiness_questions,
     sample_questions,
@@ -55,6 +58,30 @@ def test_mid_sized_domain_gets_a_page():
     assert PRACTICE_MIN_LEFT <= len(left) <= 9, len(left)
     sets = {s[0]: s[3] for s in practice_sets(pack)}
     assert "Mid" in sets and len(sets["Mid"]) == PRACTICE_MIN
+
+
+def test_landing_questions_are_already_public():
+    # SEO-27: the landing page shows 25, all of them samples or topic-page
+    # questions, so nothing beyond what was public is given away.
+    pack = _pack({"Cluster": 30, "Networking": 20, "Storage": 15, "Troubleshooting": 15}, {"Cluster": 25, "Networking": 20, "Storage": 10, "Troubleshooting": 30})
+    landing = landing_questions(pack)
+    public = {q.id for q in sample_questions(pack)} | {q.id for s in practice_sets(pack) for q in s[3]}
+    assert len(landing) == LANDING_COUNT
+    assert len({q.id for q in landing}) == len(landing)
+    assert {q.id for q in landing} <= public
+    assert not {q.id for q in landing} & {q.id for q in readiness_questions(pack)}
+    assert [q.id for q in landing[:SAMPLE_COUNT]] == [q.id for q in sample_questions(pack)]
+    # Topic questions come one per topic in turn, not all from the first topic.
+    assert len({q.domain for q in landing[SAMPLE_COUNT : SAMPLE_COUNT + 4]}) == len(practice_sets(pack))
+    assert [q.id for q in landing] == [q.id for q in landing_questions(pack)]
+
+
+def test_landing_questions_small_pack():
+    # Fewer public questions than 25: show what there is, no more.
+    pack = _pack({"Only": 40}, {"Only": 100})
+    public = {q.id for q in sample_questions(pack)} | {q.id for s in practice_sets(pack) for q in s[3]}
+    landing = landing_questions(pack)
+    assert len(landing) == len(public) < LANDING_COUNT
 
 
 def test_domain_slug():
