@@ -433,7 +433,9 @@ website deploy. It uses its own token: **Settings → Integrations → Content i
   full exams. Nothing to set up: the pages, the topic list on the pack page and the sitemap entries follow the
   pack's domains and questions (the sitemap catches up at once when you edit or import a pack here, or within 10
   minutes otherwise). Adding questions can change which ones a page shows. The pack page itself is
-  titled "<exam code> practice test" for search.
+  titled "<exam code> Practice Test <year>: 25 Free Questions" for search, and shows up to 25 of these free
+  questions: the 5 samples, then the topic pages' questions one per topic in turn (SEO-27). They're all public
+  already, so nothing more of the full exams is shown.
 
 ### Videos in lessons and blog posts
 

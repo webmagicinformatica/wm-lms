@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (25 free practice questions on every practice-test page, SEO-27)
+
+- Every practice-test page (for example the CKA or AZ-104 one) shows **25 free questions with answers and
+  explanations**, no sign-up needed, instead of 5. They're the questions that were already free on the topic
+  pages, now also on the main page Google shows for "<exam> practice test"; the full exams are unchanged.
+- The page's Google title names the year and the count, for example "CKA Practice Test 2027: 25 Free Questions".
+- The CI/CD with GitHub Actions course's Google title is now "CI/CD Course with GitHub Actions" (wm-content #161),
+  so searches for the GH-200 exam go to the GH-200 course.
+
 
 
 ## 25 Dec 2026 (Payment webhook on, PAY-05)

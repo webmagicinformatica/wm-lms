@@ -121,7 +121,8 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
 - **Free readiness check**: sign up (free) and take 15 questions from every exam domain in 20 minutes. You
   get a readiness score, a bar per domain, three questions explained (the ones you missed first) and an
   email with your result. You can start it again 7 days after you last started it; the page shows the date.
-- **Sample questions**: every mock test page has 5 sample questions; tap **Show answer and explanation**.
+- **Free practice questions**: every mock test page shows up to 25 questions with answers, no account needed; tap
+  **Show answer and explanation**. They're never in the readiness check.
 - **Practice questions by topic**: on a mock test page, **Practice questions by topic** lists a free page for each
   exam domain (for example "Cloud Concepts") with 5 to 8 more questions and their explanations. They're never in
   the readiness check, so practising first doesn't spoil it. Each page links to the other topics and to the free

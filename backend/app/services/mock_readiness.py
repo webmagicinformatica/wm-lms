@@ -22,6 +22,13 @@ Practice questions by topic (P6-05)
   PRACTICE_MIN_LEFT (7) left gets no page, so a page never shows (almost)
   all of what is left; bigger domains keep about two thirds for the exams.
 
+Main-page questions (SEO-27)
+  The landing page /mock-tests/<slug> shows up to LANDING_COUNT (25)
+  questions with answers: the 5 samples, then the topic pages' questions
+  taken one per topic in turn. Every one of them is already public on a
+  topic page, so this gives nothing extra away (owner, 25 Dec); it puts the
+  free questions on the page Google ranks for "<exam> practice test".
+
 Study plan (P2-39)
   Exam domains ranked weakest first, each linked to up to 3 lessons from our
   published courses. The AI matches lessons to every domain of a pack in one
@@ -67,6 +74,7 @@ READINESS_MINUTES = 20
 READINESS_COOLDOWN = timedelta(days=7)
 READINESS_REVIEWED = 3
 SAMPLE_COUNT = 5
+LANDING_COUNT = 25  # SEO-27: questions on the landing page (samples + topic-page questions)
 PRACTICE_MIN = 5
 PRACTICE_MAX = 8
 PRACTICE_MIN_LEFT = PRACTICE_MIN + 2  # a domain needs this many unused questions for a practice page
@@ -212,6 +220,23 @@ def practice_sets(pack: MockTestPack) -> list[tuple[str, str, float, list[MockQu
         count = max(PRACTICE_MIN, min(PRACTICE_MAX, len(qs) // 3))
         out.append((name, slug, weights[name], _spread(qs, count)))
     return out
+
+
+def landing_questions(pack: MockTestPack) -> list[MockQuestion]:
+    """Up to LANDING_COUNT questions for the landing page: the samples, then
+    the practice pages' questions one per topic in turn (see the module
+    docstring). Only questions that are already public; deterministic."""
+    picked = list(sample_questions(pack))
+    seen = {q.id for q in picked}
+    sets = [qs for _n, _s, _w, qs in practice_sets(pack)]
+    depth = 0
+    while len(picked) < LANDING_COUNT and any(depth < len(qs) for qs in sets):
+        for qs in sets:
+            if depth < len(qs) and len(picked) < LANDING_COUNT and qs[depth].id not in seen:
+                picked.append(qs[depth])
+                seen.add(qs[depth].id)
+        depth += 1
+    return picked
 
 
 # ---------- grading and labels -----------------------------------------------------
