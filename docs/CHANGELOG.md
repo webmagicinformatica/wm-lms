@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (Prompting for Professionals rebuilt, OC1)
+
+- **Prompting for Professionals now plays our own videos.** Its 12 YouTube lessons are replaced by 18 short animated
+  lessons written for December 2026, in the same three parts: the method (brief, show, give it your material,
+  refine, pick the right mode, check), six roles (managers, sales and marketing, HR, finance, teachers, customer
+  support) and your prompt kit (custom instructions and memory, projects and custom assistants, safe use at work).
+  8 written labs with made-up practice material and a 10-question quiz after every section. Same price (₹59);
+  enrolled learners keep access. Test report: `docs/testing/oc1-prompting-for-professionals.md`.
+
 ## 25 Dec 2026 (Tool logos on the live site, TL-03 and TL-06)
 
 - **138 tools that showed only a letter now show their official logo** on course pages, the catalogue and the
