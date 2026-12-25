@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (GitOps with Argo CD, CB48)
+
+- **GitOps with Argo CD is live (₹149).** 52 short animated lessons on Argo CD 3.6: the Application resource,
+  sync policies, waves and hooks, Helm, Kustomize and OCI sources, repository layouts and promotion by pull request,
+  CI with Argo CD Image Updater, app of apps and ApplicationSets, Sealed Secrets and External Secrets Operator,
+  projects, SSO and RBAC, many clusters, progressive delivery with Argo Rollouts, and day-2 operations. It has 24
+  written labs on a kind cluster in a GitHub Codespace and a quiz after every section. Test report:
+  `docs/testing/cb48-argocd.md` (wm-content #154 and #158, renderer #138).
+
 ## 25 Dec 2026 (Observability course launched, CB49)
 
 - **New course: Observability: Prometheus, Grafana and OpenTelemetry (₹149).**
