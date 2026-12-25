@@ -591,6 +591,10 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 - **Still to do** (TRACKER): P8-21, the daily scheduled Claude session that writes the next empty course; P8-26,
   delete the 9 YouTube copies; P8-27, move the 4 older courses' YouTube videos to Blob, after the owner's Google
   Takeout export (Y-26); P8-28, docs and review.
+- **YouTube lab videos off the site (P8-40, 24 Dec):** `clear_youtube_lab_videos` (run-course-script) clears every
+  lab's YouTube walkthrough (old dabeer.ai branding) and keeps its id in `video_pipeline_labs.youtube_id`;
+  `restore_youtube_lab_videos` puts one back if the lab still has no video. A cleared lab is fillable by the pipeline
+  like any lab with no video. Details: `admin-scripts.md`.
 - **Gotchas:**
   - Cloudflare blocks Python's default user agent on the API (error 1010). Use `curl` or set a User-Agent.
   - A 409 "Claim this lesson first" means the claim lapsed. Claim again and the next run picks the lesson up.
