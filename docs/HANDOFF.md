@@ -50,7 +50,9 @@ Migrations run automatically when the backend container starts (`alembic upgrade
 - Branches: work on a feature branch, open a PR, merge. "Automatically delete head branches" is on in repo settings.
 - **GitHub secrets used** (names only): `VM_HOST`, `VM_USER`, `VM_SSH_PRIVATE_KEY`, `ANTHROPIC_API_KEY` (optional
   fallback), `GOOGLE_CALENDAR_CLIENT_ID/SECRET`, `GOOGLE_CONTACTS_CLIENT_ID/SECRET`, `GOOGLE_GMAIL_CLIENT_ID/SECRET`,
-  `NEXT_PUBLIC_GOOGLE_CLIENT_ID`. Other production settings live in the VM's `/opt/wm-lms/.env` (DATABASE/POSTGRES_*,
+  `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (PAY-04: a fixed key so Server Action ids,
+  and with them Buy/verify on pages open during a deploy, survive deploys; passed to the frontend build as a BuildKit
+  secret; rotating it breaks open pages once, like a deploy did before). Other production settings live in the VM's `/opt/wm-lms/.env` (DATABASE/POSTGRES_*,
   JWT_SECRET_KEY, RAZORPAY_*, AZURE_STORAGE_*, ACS_EMAIL_*, GOOGLE_*, YOUTUBE_API_KEY, SITE_URL, FRONTEND_BASE_URL).
 - Moving to another GitHub account/org: transfer or fork the repo, re-add the secrets above, make sure the new
   account can push to GHCR (the compose file pulls `ghcr.io/webmagicinformatica/...`; update the image names if the

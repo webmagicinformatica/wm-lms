@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 250 | 0 | 60 | 23 |
+| 251 | 0 | 60 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -69,7 +69,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
-| Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
 | Y-51 | **CI/CD course title also claims GH-200** (SEO-25): "CI/CD with GitHub Actions \| Course and GH-200 Prep" competes with the GH-200 exam course. It's a GitHub course, which I don't edit. Options: (a) let me change it to "CI/CD Course with GitHub Actions" (recommended); (b) leave it | Reply in chat |
@@ -305,7 +304,7 @@ Report `testing/pay-investigation.md`.
 | PAY-01 | done (#413, run 51520221345) | Investigation: report `testing/pay-investigation.md`. Causes: UPI AutoPay not enabled for Subscriptions on the Razorpay account (code sets no limits); every deploy changes Server Action ids, breaking Buy/verify on open pages (131 deploys in 14 days; old id → 409 live); the payment webhook never completes orders (0 ever); a lost verify left the button spinning; verify + webhook could fulfil twice | Payments | Claude |
 | PAY-02 | done (#413) | Read-only `payment_health_check` admin script (counts only) | Ops | Claude |
 | PAY-03 | blocked (PR #416, owner decides) | Payment code: one atomic "mark paid", 10-minute reconcile loop for orders Razorpay captured in the last 48 h, buy buttons that survive a deploy | Payments | You |
-| PAY-04 | blocked (PR #415, owner decides) | Stable Server Action ids across deploys (needs GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) | Deploy | You |
+| PAY-04 | done (#415) | Stable Server Action ids across deploys: owner added GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (25 Dec); checkout action ids checked unchanged across the next deploy | Deploy | Claude |
 
 ## Free previews and "free" wording (owner, 23 Dec)
 
