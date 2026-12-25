@@ -14,6 +14,16 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   - **The ending:** SLOs with burn-rate alerts, a planted-fault investigation, and a capstone published to GitHub.
   - **Labs:** they run free in a GitHub Codespace or with Docker on the learner's computer.
   - Test report: `docs/testing/cb49-observability.md` (wm-content #159, renderer #138, wm-lms #518).
+## 25 Dec 2026 (Platform Engineering and SRE, CB50)
+
+- **New course: Platform Engineering and SRE (₹129).** 46 short animated lessons on the two disciplines as they are
+  practised today: SLIs, SLOs and error budgets, burn-rate alerting, toil and capacity, incident response, blameless
+  postmortems and chaos engineering, then platform as a product, Backstage developer portals and golden paths,
+  self-service infrastructure with Kyverno guardrails and Argo CD, DORA metrics, developer experience and FinOps, AI
+  in reliability and platforms, and a capstone review. 15 written labs run in your own GitHub Codespace on a kind
+  cluster, with no cloud account, plus a quiz after every section. Test report: `docs/testing/cb50-platform-sre.md`
+  (wm-content #156, renderer #137, wm-lms #516).
+
 ## 25 Dec 2026 (AI Builder rebuilt, OC3)
 
 - **AI Builder: From AI Demo to Real Product now plays our own videos.** Its 60 YouTube lessons are replaced by 60

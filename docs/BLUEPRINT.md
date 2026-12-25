@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 96** · 25 Dec 2026
+**Version 97** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,35 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Ansible: Zero to Pro (`ansible-for-beginners`) · improved before building (v97)
+
+Owner (25 Dec, wave 10: "Take on new course", then "Yes" to the next 5): build row 47 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb47.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: Ansible: Zero to Pro"
+(CB47-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726374682): Coming soon, ₹250, 6 sections, 26 placeholder
+  lessons (no video), 1 quiz, 0 labs; 30 active enrolments (29 manual, 1 free from a ₹0 order); no money taken; no
+  learner records. Under the owner's rule the old lessons are **replaced** on the safe import path (backup first);
+  everyone enrolled keeps access and the enrolment count is checked afterwards. No shorter Ansible duplicate exists.
+- **Current state taught (read 25 Dec):** ansible-core **2.22.1** (Python 3.13+ on the control node) and the
+  Ansible community package **15.1.0**. Recent changes taught as current practice: the 2.19 templating overhaul
+  (boolean conditionals), `ansible_facts[...]` instead of injected fact variables (deprecated in 2.20, default flips
+  in 2.24), register projections (2.21), automatic secret masking and `no_log` in argument specs (2.22), paramiko
+  removed and `apt_key`/`apt_repository` deprecated (2.21). Tools: ansible-navigator 26.11 with execution
+  environments, ansible-builder 3.2 (EE format v3), ansible-lint 26.11, Molecule 26.12 (Ansible-native create and
+  destroy), ansible-creator, ansible-rulebook 1.3. AWX releases are paused (last 24.6.1, Jul 2024); Red Hat Ansible
+  Automation Platform 2.7 is GA (Jun 2026).
+- **Shape:** 12 sections, **44 lessons**: 39 new shared `ansible.*` lessons (registry wm-content
+  `generator/inputs/ansible-shared.md`, written course-neutral), 2 course-only (start here; production checklist),
+  3 reused (`core-iac.02`, `core-linux.10`, `core-security.06`). **21 labs** (at least one per section, two in most)
+  in a GitHub Codespace: the Codespace is the control node (Python 3.13, ansible-dev-tools, Docker-in-Docker) and a
+  Docker Compose fleet is the managed nodes (web1 and web2 on Ubuntu 24.04, db1 on Rocky Linux 10, later an HAProxy
+  node), each running systemd and SSH so services, packages and users behave like real servers. No cloud account or
+  card. **12 quizzes** (120 questions). Price ₹129 (35–50 lessons).
+- **Quality:** every lab command is run with ansible-core 2.22.1 and the pinned tools on the same fleet in this
+  sandbox before it is written down; two independent reviews split by sections; reused lessons' jobs checked for
+  `course_title: ""` and their opening and end stills.
 ### Course build: Platform Engineering and SRE (`platform-engineering-and-sre`) · improved before building (v94)
 
 Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 50 of `docs/curriculum-resume.md` end to end in its
@@ -3053,6 +3082,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **Ansible: Zero to Pro (CB47): replace the old lessons (brief rule, v97):** `course_learner_records` (run 51726374682) showed 30 active enrolments (29 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 26 old placeholder lessons are replaced on the safe import path (backup first); everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, ₹129 by size. |
 | 25 Dec | **Observability (CB49): nothing to replace (brief rule, v96):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |
 | 25 Dec | **Platform Engineering and SRE (CB50): nothing to replace (brief rule, v94):** `course_learner_records` (run 51726302095) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no older SRE or platform course to retire. Written in the session, no API key, English only, ₹129 by size. |
 | 25 Dec | **Terraform Associate (004) (CB46): replace the old lessons and retire the second page (brief rule, audit C7, v93):** `course_learner_records` (runs 51726421278, 51726431743) showed 8 + 1 active enrolments, only ₹0 orders paid (one ₹5,000 order created, never paid) and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 45 old lessons are replaced on the safe import path with a backup first, everyone enrolled keeps access, and `terraform-associate-004-prep` is retired into the main slug. |
