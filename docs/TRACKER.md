@@ -444,6 +444,27 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-45 | done | `networking-for-cloud-and-devops`: 14 → 15 labs (+1) (wm-content #142) | Content | Claude |
 | LAB-46 | done | GH-300 Copilot UI wording sweep: agent picker, Allow Once/Skip and permissions picker, AI credits, Copilot cloud agent, Edit-mode fallback across the GH-300 labs (wm-content #148) | Content | Claude |
 
+## Course build: Platform Engineering and SRE (owner, 25 Dec)
+
+`platform-engineering-and-sre`, row 50 of `curriculum-resume.md` (existing empty Coming-soon shell), wave 10, its own
+session (brief `docs/briefs/cb50.md`; plan BLUEPRINT v94). Written in the session, no API key. Not an exam course: no
+mock-test pack. Owns the shared `pe-sre.*` lessons (registry wm-content `generator/inputs/pe-sre-shared.md`). Content
+lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB50-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `pe-sre.*` lessons, reuse `core-obs`, `obs-prometheus`, `gitops-argo`, LLMOps; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726302095): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace; no older SRE or platform course to retire | Decision | You |
+| CB50-01 | done | Research 25 Dec (Backstage new frontend system default since v1.49, actions registry and MCP; 2025 DORA report; DORA rework rate; Sloth/Pyrra/OpenSLO; Google SRE workbook burn rates; ValidatingAdmissionPolicy GA; CNCF platform maturity model); registry `pe-sre-shared.md` with `pe-sre.01`–`.32` (wm-content #152) | Planning | Claude |
+| CB50-02 | done | Plan (BLUEPRINT v94): 12 sections, 46 lessons (32 new shared `pe-sre.*`, 2 course-only, 12 reused), 15 labs in a Codespace on kind, 12 quizzes; outline script `generator/inputs/outlines/platform-engineering-and-sre.py` | Planning | Claude |
+| CB50-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB50-04 | todo | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB50-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB50-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB50-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB50-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB50-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb50-platform-sre.md`, CHANGELOG | Quality | Claude |
+| CB50-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about tool logos that show a letter | Publishing | Claude |
+
 ## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
 
 `ai-at-work-prompting-for-professionals`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec:
