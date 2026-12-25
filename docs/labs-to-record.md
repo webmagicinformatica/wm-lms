@@ -63,6 +63,10 @@ When a video is attached, remove the row.
 | `github-copilot-gh-300-exam-prep.03-1` | See what Copilot used: references, models, repeat answers and your allowance | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
 | `github-copilot-gh-300-exam-prep.04-5` | Give agent mode new tools with the GitHub MCP server | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
 | `github-copilot-gh-300-exam-prep.08-5` | Troubleshoot Copilot in your editor: status, logs, log levels and network checks | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
+| `hashicorp-vault-associate-exam-prep.04-3` | One policy for every user: templated paths and the + wildcard | Vault Associate | Vault dev server in Docker (your computer or a Codespace) | 25 Dec |
+| `hashicorp-vault-associate-exam-prep.07-3` | Issue short-lived TLS certificates with the PKI secrets engine | Vault Associate | Vault dev server in Docker + openssl | 25 Dec |
+| `hashicorp-vault-associate-exam-prep.09-2` | Build a three-node Raft cluster, then lose the leader and lose quorum | Vault Associate | Three Vault server containers in Docker | 25 Dec |
+| `hashicorp-vault-associate-exam-prep.10-2` | Run an app under Vault Agent's process supervisor, then use the agent as an API proxy | Vault Associate | Vault dev server in Docker + Vault Agent | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.02-2` | Send Azure Boards and GitHub events to a Logic App with service hooks and webhooks, and get notified when a build fails | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps, GitHub, Azure subscription (Logic App) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.03-2` | Add CODEOWNERS, a licence and a changelog, and generate release notes from Git history | Agentic DevOps Engineer Expert (AZ-401) | GitHub repo, local clone with VS Code + Copilot | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.04-2` | Cut a release branch, fix it with a hotfix in a Git worktree, and carry the fix back to main | Agentic DevOps Engineer Expert (AZ-401) | Local clone, GitHub and Azure DevOps | 25 Dec |
