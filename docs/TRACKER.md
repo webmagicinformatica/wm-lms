@@ -412,6 +412,26 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
 | LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
 
+## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
+
+`ai-at-work-prompting-for-professionals`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec:
+"Yeah, do it as quickly as possible"; 25 Dec: "Yes to all" (start this rebuild; merge wm-lms #453). Its own session
+(process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹59: stays PAID at its CURRENT price
+(FP-00). Written fresh in the session with up to 3 subagents (old course used only as read-only scope); content lives
+in `wm-content`, this repo gets docs and the tracker. No "dabeer.ai", "subscribe", "YouTube", "Instagram", "link in
+the description" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC1-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹59, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup). Learners (run 51695201833): PUBLISHED, 3 sections, 12 YouTube lessons, 3 quizzes, 4 labs; 5 enrolments, all from ₹0 orders; progress 2 rows / 1 learner; no bookmarks, notes, ratings, posts, quiz or lab records → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC1-01 | done | Plan: outline script `generator/inputs/outlines/ai-at-work-prompting-for-professionals.py`: 3 sections in the old order (the method; six roles; your prompt kit), 18 course-only lessons (12 old topics plus start-here, your own material, thinking/research/agent modes, custom instructions and memory, projects and custom assistants, safe use split from the kit), 8 written labs, 3 quizzes; current assistant features described qualitatively (25 Dec 2026) | Planning | Claude |
+| OC1-02 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC1-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC1-04 | todo | Replace import with `rebuild_published` (wm-lms #453 deployed, wm-content #103) and `clear_progress`: dry run, then import from the branch, then merge; enrolments unchanged | Content | Claude |
+| OC1-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC1-06 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc1-prompting-for-professionals.md`, CHANGELOG | Quality | Claude |
+| OC1-07 | todo | Keep the current price (₹59) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: AI for Beginners (old course rebuild) (owner, 24–25 Dec)
 
 `ai-for-beginners`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
