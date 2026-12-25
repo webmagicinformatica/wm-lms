@@ -412,6 +412,27 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
 | LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
 
+## Course build: AI for Beginners (old course rebuild) (owner, 24–25 Dec)
+
+`ai-for-beginners`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
+possible"; 25 Dec: "Yes to all" (start this rebuild; merge wm-lms #453, the `rebuild_published` import flag). Its own
+session (process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹75: stays PAID at its CURRENT
+price (FP-00). Same topic, audience and roughly the same section and lesson order, written fresh for Dec 2026 in
+`wm-content` (shared `core-ai*` lessons reused where they fit); this repo gets docs and the tracker. No "dabeer.ai",
+"subscribe", "YouTube", "Instagram", "link in the description" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC2-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the order; keep the current price (₹75, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup); labs get full written guides, no lab videos needed. Learners (run 51695156003): PUBLISHED, 38 YouTube lessons, 9 quizzes, 17 labs; 85 enrolments (84 from ₹0 orders, 1 paid ₹75); progress 116 rows / 25 learners, quiz attempts 32 rows / 13 learners; no posts, bookmarks, notes, ratings or lab progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC2-01 | in_progress | Plan: outline script `generator/inputs/outlines/ai-for-beginners.py` (9 sections in the old order, shared `core-ai*` lessons reused) | Planning | Claude |
+| OC2-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC2-03 | todo | Validate, `check`, unit tests, independent reviews; fix every finding | Quality | Claude |
+| OC2-04 | todo | Replace import on the Published course with `rebuild_published` + `--clear-progress` (wm-lms #453, wm-content #103), backup first; enrolments unchanged | Content | Claude |
+| OC2-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC2-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
+| OC2-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc2-ai-for-beginners.md`, CHANGELOG | Quality | Claude |
+| OC2-08 | todo | Keep the current price (₹75) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: AI Builder (old course rebuild) (owner, 24 Dec)
 
 `ai-builder`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
