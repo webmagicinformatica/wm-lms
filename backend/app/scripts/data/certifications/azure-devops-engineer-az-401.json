@@ -1,0 +1,59 @@
+{
+  "slug": "azure-devops-engineer-az-401",
+  "courses": [
+    {
+      "slug": "git-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-certified-azure-administrator-associate",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "designing-and-implementing-microsoft-devops-solutions",
+      "stage": "Exam prep"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "DevOps Engineer",
+      "summary": "Builds CI/CD pipelines, containers and Kubernetes deployments, and automates cloud infrastructure with Terraform.",
+      "experience": "0–3 years at entry; most posts 3–6"
+    },
+    {
+      "title": "Junior DevOps / L1 Support Engineer",
+      "summary": "Monitors systems, handles L1 incidents, writes Bash and Python scripts, works shifts.",
+      "experience": "0–2 years"
+    },
+    {
+      "title": "Build and Release Engineer",
+      "summary": "Owns build pipelines, versioning and releases with Jenkins or GitHub Actions; migrates old pipelines.",
+      "experience": "2–8 years"
+    },
+    {
+      "title": "AWS / Azure DevOps Engineer",
+      "summary": "DevOps work tied to one cloud: EKS or AKS, IaC, cloud pipelines and cost control.",
+      "experience": "3–7 years"
+    }
+  ],
+  "job_keywords": [
+    "devops",
+    "dev ops",
+    "release engineer",
+    "build engineer",
+    "ci/cd engineer",
+    "build and release"
+  ]
+}

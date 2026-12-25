@@ -1,0 +1,42 @@
+{
+  "slug": "jenkins-zero-to-pro",
+  "title": "Jenkins: Zero to Pro",
+  "price": 129,
+  "category": "devops",
+  "description": "Jenkins is still behind the build pipelines of many Indian IT companies. Learn to run Jenkins, write declarative pipelines, use agents and shared libraries, secure it, and plan a move to GitHub Actions when a team is ready.",
+  "tools": [
+    "Jenkins",
+    "Docker",
+    "Git",
+    "Maven",
+    "SonarQube",
+    "GitHub Actions"
+  ],
+  "highlights": [
+    "Short video lessons on one idea each, with written notes",
+    "A quiz with explained answers after every section",
+    "Hands-on labs on free tiers or your own laptop",
+    "Declarative pipelines from first build to multi-branch delivery",
+    "Agents in Docker and Kubernetes, shared libraries and credentials",
+    "A final lab that moves a Jenkins pipeline to GitHub Actions"
+  ],
+  "who_this_is_for": [
+    "DevOps and build-and-release engineers who work with Jenkins",
+    "Freshers preparing for DevOps roles in IT-services companies",
+    "Teams planning a move from Jenkins to GitHub Actions"
+  ],
+  "prerequisites": [
+    "Basic Linux and Git",
+    "Docker basics"
+  ],
+  "learning_outcomes": [
+    "Install, configure and back up Jenkins",
+    "Write declarative pipelines with stages, tests and artifacts",
+    "Run builds on Docker and Kubernetes agents",
+    "Reuse steps with shared libraries",
+    "Secure Jenkins: users, credentials and plugins",
+    "Move a Jenkins pipeline to GitHub Actions"
+  ],
+  "seo_title": "Jenkins Course: Pipelines Zero to Pro",
+  "seo_description": "Learn Jenkins pipelines, agents, shared libraries and security, and how to move to GitHub Actions. Hands-on, self-paced."
+}

@@ -1,7 +1,7 @@
 # UI-01..05: tool logos readable in both themes: test report (24 Dec 2026)
 
 Owner (24 Dec): "in the dark theme, black or dark icons aren't visible … if there's a light icon, its colour should
-change. If the icon is visible in both themes, don't change it." Plan: BLUEPRINT v87. Design: HANDOFF "Tool logos in
+change. If the icon is visible in both themes, don't change it." Plan: BLUEPRINT v90. Design: HANDOFF "Tool logos in
 both themes".
 
 ## Where tool logos appear (UI-01)

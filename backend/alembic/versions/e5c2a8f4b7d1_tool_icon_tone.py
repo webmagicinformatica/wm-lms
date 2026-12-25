@@ -4,7 +4,7 @@ Adds tools.icon_tone ("dark", "light" or "ok") and tools.icon_tone_url (the logo
 Both start empty; the backend's background sweep measures every logo within minutes of the deploy.
 
 Revision ID: e5c2a8f4b7d1
-Revises: d7a3c9e1f5b2
+Revises: e9b4c2d7a1f6
 """
 
 from typing import Sequence, Union
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "e5c2a8f4b7d1"
-down_revision: Union[str, Sequence[str], None] = "d7a3c9e1f5b2"
+down_revision: Union[str, Sequence[str], None] = "e9b4c2d7a1f6"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

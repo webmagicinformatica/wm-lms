@@ -1,0 +1,38 @@
+{
+ "text": {
+  "w4": "Then start Docker Desktop from the Start menu. The first time, it doesn't start by itself. Accept the service agreement. Signing in is optional, unless your company requires it.",
+  "l2": "Docker Desktop costs nothing for personal use, education, non-commercial open source projects, and small businesses. Small means fewer than two hundred and fifty employees, and less than ten million US dollars in yearly revenue.",
+  "l3": "Bigger companies, and government, need a paid plan for every Desktop user. Pro, Team, or Business. Terms change, so check the current page on docs dot docker dot com before you install it on a work laptop.",
+  "q2": "You work at a company in Bengaluru with four hundred people, on a Windows laptop. Can you install Docker Desktop for work, without paying?"
+ },
+ "replace": [
+  [
+   "Every command is in the description</div>",
+   "Every command is in the lab guide</div>"
+  ],
+  [
+   "DABEER.AI · DOCKER: ZERO TO PRO",
+   "WEBMAGIC · DOCKER: ZERO TO PRO"
+  ],
+  [
+   "Docker Subscription Service Agreement",
+   "Docker Service Agreement"
+  ],
+  [
+   "docs.docker.com/subscription/desktop-license",
+   "docs.docker.com · Desktop license"
+  ],
+  [
+   "a subscription for <b>every Desktop user</b>",
+   "a paid plan for <b>every Desktop user</b>"
+  ],
+  [
+   "Docker Desktop, for free?",
+   "Docker Desktop, without paying?"
+  ],
+  [
+   "All commands: <b>in the description</b>",
+   "All commands: <b>in the lab guide</b>"
+  ]
+ ]
+}

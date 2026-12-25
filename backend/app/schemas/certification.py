@@ -7,7 +7,14 @@ from app.core.rich_text import clean_rich_html
 from app.models.certification import CertificationStatus
 from app.models.learning_path import LearningPathKind
 from app.schemas.course import CourseRead
-from app.schemas.learning_path import LearningPathCourseCatalogItem, LearningPathFaq, _clean_faqs, _clean_lines
+from app.schemas.learning_path import (
+    JobFields,
+    JobRole,
+    LearningPathCourseCatalogItem,
+    LearningPathFaq,
+    _clean_faqs,
+    _clean_lines,
+)
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
 
 
@@ -26,7 +33,7 @@ def _clean_domains(value: list[ExamDomain] | None) -> list[ExamDomain] | None:
     return [d.model_copy(update={"name": d.name.strip()}) for d in value if d.name.strip()]
 
 
-class CertificationPageContent(BaseModel):
+class CertificationPageContent(JobFields):
     """Admin-editable public page fields (PATCH-able individually)."""
 
     exam_duration: str | None = Field(default=None, max_length=100)
@@ -70,7 +77,7 @@ class CertificationPageContent(BaseModel):
         return _clean_domains(value)
 
 
-class CertificationCreate(BaseModel):
+class CertificationCreate(JobFields):
     title: str
     slug: str | None = None
     description: str | None = None
@@ -126,6 +133,8 @@ class CertificationRead(BaseModel):
     readiness_items: list[str] = []
     readiness_threshold: int | None = None
     faqs: list[LearningPathFaq] = []
+    job_roles: list[JobRole] = []
+    job_keywords: list[str] = []
 
     model_config = {"from_attributes": True, "populate_by_name": True}
 

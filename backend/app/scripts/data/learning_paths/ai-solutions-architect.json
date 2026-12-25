@@ -1,0 +1,118 @@
+{
+  "slug": "ai-solutions-architect",
+  "outcomes": [
+    "Explain cloud and AI building blocks to engineers and to business leaders",
+    "Design AI systems with RAG, agents, security, cost and scale in mind",
+    "Apply system design: high availability, disaster recovery, data choices and migration",
+    "Build generative AI on AWS with Amazon Bedrock and run it in production",
+    "Prepare for AWS Solutions Architect Associate and an AI certification on your cloud"
+  ],
+  "audience": "Cloud engineers, developers and senior engineers moving towards architect roles that include AI.\nTechnical consultants and pre-sales engineers who design AI solutions for clients.",
+  "prerequisites": "Some experience building or running software in the cloud.\nBasic programming helps for the AI Builder labs.\nAn AWS free account; Azure or Google Cloud if you take those certifications.",
+  "faqs": [
+    {
+      "question": "What does an AI Solutions Architect do?",
+      "answer": "They design how AI fits into a company's systems: which models and cloud services to use, how data flows, how it stays secure, what it costs and how it scales. They write design documents, lead reviews and advise teams and customers."
+    },
+    {
+      "question": "Is this track for beginners?",
+      "answer": "No. Most AI architect ads ask for five or more years of experience. The realistic first step is an associate solutions architect or a specialist role at a cloud vendor or consultancy, usually after a few years as an engineer. This track gives you the knowledge and the certifications; experience comes from the job."
+    },
+    {
+      "question": "Do I need to take the courses in order?",
+      "answer": "Take the foundations and AI Builder first. System Design and the agents course can follow in either order. In the last stage, the AWS certifications come first; the Azure and Google Cloud ones are alternatives if you work on those clouds."
+    },
+    {
+      "question": "Does this track include a certification?",
+      "answer": "Every available course gives you a certificate of completion. The track prepares you for AWS Solutions Architect – Associate and AWS Certified Generative AI Developer – Professional, with Azure AI-103 and Google Cloud Professional Agentic Architect as alternatives. Each has a mock test under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Build with AI"
+    },
+    {
+      "slug": "ai-agents-in-practice",
+      "stage": "Build with AI"
+    },
+    {
+      "slug": "generative-ai-on-aws-bedrock",
+      "stage": "Build with AI"
+    },
+    {
+      "slug": "cloud-architecture-and-system-design",
+      "stage": "Design and run at scale"
+    },
+    {
+      "slug": "llmops-running-ai-in-production",
+      "stage": "Design and run at scale"
+    },
+    {
+      "slug": "aws-certified-solutions-architect-associate",
+      "stage": "Certify"
+    },
+    {
+      "slug": "aws-generative-ai-developer-professional-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
+      "stage": "Other clouds (optional)"
+    },
+    {
+      "slug": "google-cloud-professional-agentic-architect-exam-prep",
+      "stage": "Other clouds (optional)"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "AI Solutions Architect",
+      "summary": "Designs enterprise GenAI solutions on AWS, Azure or GCP: RAG, agents, security, cost and scale.",
+      "experience": "5–15 years; rarely entry level"
+    },
+    {
+      "title": "GenAI Architect",
+      "summary": "Sets the reference architecture, frameworks and governance for GenAI and agent platforms across teams.",
+      "experience": "8–15 years"
+    },
+    {
+      "title": "Specialist Solutions Architect, GenAI (cloud vendor)",
+      "summary": "Advises customers on the vendor's AI services, builds demos and reference designs, influences decisions.",
+      "experience": "3–7+ years"
+    },
+    {
+      "title": "Associate Solutions Architect (Data and AI)",
+      "summary": "Junior architect at a consulting or training firm designing data and AI solutions on AWS or Azure.",
+      "experience": "1–3 years (the realistic entry point)"
+    }
+  ],
+  "job_keywords": [
+    "ai solution architect",
+    "ai solutions architect",
+    "genai architect",
+    "gen ai architect",
+    "ai architect",
+    "agentic ai architect"
+  ]
+}

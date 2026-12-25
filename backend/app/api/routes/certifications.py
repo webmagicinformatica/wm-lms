@@ -102,6 +102,8 @@ async def create_certification(
         category_id=payload.category_id,
         tags=tags,
         tools=tools,
+        job_roles=[r.model_dump() for r in payload.job_roles or []],
+        job_keywords=payload.job_keywords or [],
     )
     db.add(certification)
     await db.commit()
@@ -147,7 +149,7 @@ async def update_certification(
     tag_names = updates.pop("tag_names", None)
     tool_names = updates.pop("tool_names", None)
     cert_names = updates.pop("cert_names", None)
-    for field in ("exam_domains", "readiness_items", "faqs", "no_coding"):
+    for field in ("exam_domains", "readiness_items", "faqs", "no_coding", "job_roles", "job_keywords"):
         if field in updates and updates[field] is None:
             updates.pop(field)  # non-nullable columns: null means "leave as is"
     if "exam_domains" in updates:

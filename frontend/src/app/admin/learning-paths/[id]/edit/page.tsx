@@ -4,6 +4,7 @@ import { Category, Course, LearningPathDetail } from "@/lib/types";
 import { CuratedListMetaForm } from "@/components/admin/curated-list-meta-form";
 import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
+import { PathJobsForm } from "@/components/admin/path-jobs-form";
 import { LiveLink } from "@/components/admin/live-link";
 import { LearningPathContentForm } from "@/components/admin/learning-path-content-form";
 import { ImprovePanel } from "@/components/admin/path-ai/improve-panel";
@@ -17,6 +18,7 @@ import {
   removeLearningPathItemAction,
   updateLearningPathAction,
   updateLearningPathContentAction,
+  updateLearningPathJobsAction,
   updateLearningPathItemStageAction,
 } from "@/app/admin/learning-paths/actions";
 
@@ -89,6 +91,20 @@ export default async function EditLearningPathPage({
                 key={JSON.stringify([path.outcomes, path.audience, path.prerequisites, path.faqs])}
                 path={path}
                 updateAction={updateLearningPathContentAction.bind(null, path.id)}
+              />
+            ),
+          },
+          {
+            id: "jobs",
+            label: "Jobs",
+            count: (path.job_roles ?? []).length || undefined,
+            content: (
+              <PathJobsForm
+                key={JSON.stringify([path.job_roles, path.job_keywords])}
+                noun="path"
+                roles={path.job_roles ?? []}
+                keywords={path.job_keywords ?? []}
+                updateAction={updateLearningPathJobsAction.bind(null, path.id)}
               />
             ),
           },
