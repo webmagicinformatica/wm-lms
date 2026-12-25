@@ -478,10 +478,10 @@ docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wo
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | OC3-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹99, FP-00); replace in place; `--clear-progress` (community posts deleted after backup). Learners (run 51556275730): PUBLISHED, 60 YouTube lessons, 46 labs, 11 quizzes; 23 enrolments, all from ₹0 orders; progress 9 rows / 4 learners; no posts, bookmarks, notes or quiz attempts → replace, everyone keeps access; counts sent to the parent | Decision | You |
-| OC3-01 | in_progress | Research (Dec 2026: current model families, MCP 2026-07-28, Agent Skills, ECS Express Mode, DPDP Rules phases, EU AI Act Omnibus dates) and plan: outline script `generator/inputs/outlines/ai-builder.py` | Planning | Claude |
-| OC3-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC3-01 | done | Research (Dec 2026: current model families, MCP 2026-07-28, Agent Skills, ECS Express Mode, DPDP Rules phases, EU AI Act Omnibus dates) and plan: outline script `generator/inputs/outlines/ai-builder.py` (12 sections, 60 lessons incl. 3 reused, 22 labs, 12 quizzes; wm-content branch `claude/oc3-ai-builder`) | Planning | Claude |
+| OC3-02 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
 | OC3-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
-| OC3-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses and never deletes lessons with a (YouTube) video; needs a backend path (sent to the parent) | Content | Claude |
+| OC3-04 | todo | Replace import on the PUBLISHED course with `replace` + `rebuild_published` + `clear_progress` (dry run first). Unblocked: the `rebuild_published` path shipped in #453 (owner OK 24 Dec) and wm-content #103 | Content | Claude |
 | OC3-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
 | OC3-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
 | OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
