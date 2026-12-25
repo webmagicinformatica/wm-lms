@@ -30,7 +30,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import get_current_user_optional, require_role
 from app.database import get_db
-from app.models.certification import Certification, CertificationCourse
+from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.enrollment import Enrollment
 from app.models.mock_test import (
     MockAttempt,
@@ -742,15 +742,45 @@ async def practice_for_course(
     user: User | None = Depends(get_current_user_optional),
     db: AsyncSession = Depends(get_db),
 ) -> PracticeCard | None:
-    pack = await db.scalar(
+    pack = await db.scalar(practice_pack_query(course_id).options(*PACK_LOAD))
+    return await _practice_card(db, pack, user) if pack else None
+
+
+def practice_pack_query(course_id: UUID):
+    """The published pack a course's "Practice for <exam>" card offers.
+
+    A course can be a step in several certification tracks (the SAA-C03 course is
+    also step 2 of the SAP-C03 track), so prefer the track where it is the LAST
+    step: that is the exam the course prepares for. Otherwise the earliest step. Ties go to the shorter track
+    (the more specific exam), then the exam code, so the answer is stable.
+    """
+    last_step = (
+        select(
+            CertificationCourse.certification_id,
+            func.max(CertificationCourse.order).label("last_order"),
+            func.count().label("steps"),
+        )
+        .group_by(CertificationCourse.certification_id)
+        .subquery()
+    )
+    return (
         select(MockTestPack)
         .join(CertificationCourse, CertificationCourse.certification_id == MockTestPack.certification_id)
-        .where(CertificationCourse.course_id == course_id, MockTestPack.is_published.is_(True))
-        .order_by(CertificationCourse.order)
+        .join(last_step, last_step.c.certification_id == CertificationCourse.certification_id)
+        .join(Certification, Certification.id == MockTestPack.certification_id)
+        .where(
+            CertificationCourse.course_id == course_id,
+            MockTestPack.is_published.is_(True),
+            Certification.status == CertificationStatus.PUBLISHED,
+        )
+        .order_by(
+            (CertificationCourse.order == last_step.c.last_order).desc(),
+            CertificationCourse.order,
+            last_step.c.steps,
+            MockTestPack.exam_code,
+        )
         .limit(1)
-        .options(*PACK_LOAD)
     )
-    return await _practice_card(db, pack, user) if pack else None
 
 
 @router.get("/student/mock-readiness", response_model=DashboardReadiness)

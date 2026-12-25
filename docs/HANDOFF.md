@@ -867,6 +867,9 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
 - `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day
   (India time); dry run first. Use it for the 29 Nov reminder-burst rows once the P2-29 resend is done.
+- `merge_certification` (args `old-slug main-slug [--skip-cert] --apply`): fold a duplicate certification page into
+  the one with the mock pack (steps, track followers, tags, badge if none, empty fields; old page to Draft; refuses an
+  unpublished main page); add the old slug to `RETIRED_CERTIFICATIONS` in `frontend/next.config.ts` (AUD-06).
 
 To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
 `.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
