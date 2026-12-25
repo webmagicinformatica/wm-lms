@@ -55,6 +55,10 @@ When a video is attached, remove the row.
 | `cloud-computing-fundamentals.08-1` | Create a managed NoSQL table in Amazon DynamoDB, then write and query items | Cloud Computing Fundamentals | AWS account (Free plan), CloudShell | 25 Dec |
 | `cloud-computing-fundamentals.11-1` | Get an email when something breaks: a CloudWatch alarm on a Lambda function's errors | Cloud Computing Fundamentals | AWS account (Free plan), console + email | 25 Dec |
 | `cloud-computing-fundamentals.11-2` | Deploy, change and remove a storage account with infrastructure as code (Bicep) in Azure Cloud Shell | Cloud Computing Fundamentals | Azure account (free), Cloud Shell | 25 Dec |
+| `ckad-exam-prep.02-2` | Declarative changes: kubectl apply, diff, drift and server-side apply conflicts | CKAD | kind cluster on your computer | 25 Dec |
+| `ckad-exam-prep.04-2` | When Jobs fail: backoff limits, deadlines, restart policies, a Pod failure policy and a stuck CronJob | CKAD | kind cluster on your computer | 25 Dec |
+| `ckad-exam-prep.05-2` | Adapter and ambassador containers: reformat logs and proxy outgoing calls | CKAD | kind cluster on your computer | 25 Dec |
+| `ckad-exam-prep.14-2` | Route traffic with the Gateway API: a Gateway, HTTPRoutes, a header-based canary and a weighted split | CKAD | kind cluster on your computer + Traefik (from 14-1) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.02-2` | Send Azure Boards and GitHub events to a Logic App with service hooks and webhooks, and get notified when a build fails | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps, GitHub, Azure subscription (Logic App) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.03-2` | Add CODEOWNERS, a licence and a changelog, and generate release notes from Git history | Agentic DevOps Engineer Expert (AZ-401) | GitHub repo, local clone with VS Code + Copilot | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.04-2` | Cut a release branch, fix it with a hotfix in a Git worktree, and carry the fix back to main | Agentic DevOps Engineer Expert (AZ-401) | Local clone, GitHub and Azure DevOps | 25 Dec |
