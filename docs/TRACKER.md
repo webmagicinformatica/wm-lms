@@ -611,7 +611,7 @@ Associate pages (audit C7). Content lives in `wm-content`; this repo gets docs, 
 | CB46-08 | done | Renderer #136 (6 English jobs, `course_title: ""`, slug in `jobs/order.txt`); `claim_video_lessons` 51735402296 (6); `daily` 51735496218 dispatched by hand (nothing queued): all 6 published, 59/59 lessons with video; opening and end stills of the 53 reused and 6 new lessons name no course (P10-42, `docs/testing/screenshots/cb46-*-stills*.jpg`) | Content | Claude |
 | CB46-09 | done | Cover image (render.js: Terraform mark with HashiCorp, Vault, Docker, GitHub tiles) (#515); `set_course_images --replace` 51736501244 | Content | Claude |
 | CB46-10 | done | Live checks desktop 1440 and iPhone 13 after publishing (course page, free-preview lesson and lab, a paid lesson): no horizontal scroll, 0 console errors; report `testing/cb46-terraform-associate.md`; CHANGELOG | Quality | Claude |
-| CB46-11 | done | `set_course_price_and_publish` dry runs, `--apply` 51736895375: ₹149, Published; tool logos: SeaweedFS shows a letter, reported to the parent | Publishing | Claude |
+| CB46-11 | done | `set_course_price_and_publish` dry runs, `--apply` 51736895375: ₹149, Published; tool logos: SeaweedFS showed a letter; removed from the course's tools at the parent's request (wm-content #157), every remaining tool has a logo | Publishing | Claude |
 
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 

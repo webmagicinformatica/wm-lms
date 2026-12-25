@@ -83,7 +83,7 @@ retired into it (owner decision, audit C7). Live at `/courses/hashicorp-certifie
 | Lab 01-1 (free preview) | opens logged out, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
 | A paid lesson | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
 
-Finding: in "Tools you'll learn", SeaweedFS shows a letter ("S") instead of a logo; reported to the parent session.
+Finding: in "Tools you'll learn", SeaweedFS (only the labs' state backend) showed a letter ("S") instead of a logo. Fixed: removed from the course's tools (wm-content #157, in-place import 51738827525); the page now lists Docker, Terraform, Git, GitHub Codespaces, GitHub, HashiCorp Vault and HCP Terraform, all with logos.
 
 ![Course page, desktop](screenshots/cb46-course-desktop.jpg)
 ![Course page, iPhone 13](screenshots/cb46-course-iphone13.jpg)
