@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 92** · 25 Dec 2026
+**Version 93** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,38 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Platform Engineering and SRE (`platform-engineering-and-sre`) · improved before building (v93)
+
+Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 50 of `docs/curriculum-resume.md` end to end in its
+own session (brief `docs/briefs/cb50.md`), **written in the session, no API key**, rendered by hand-dispatched runs
+under the queue rule and published by size. Not an exam course: no mock-test pack. Tracker: "Course build: Platform
+Engineering and SRE" (CB50-xx).
+
+- **What was there:** an empty Coming-soon shell (run 51726302095: ₹0, no sections, lessons, enrolments, orders or
+  learner records). Nothing to replace: the import fills it. No older or shorter SRE or platform course to retire.
+- **Current state taught (checked 25 Dec):** Backstage (CNCF incubating, monthly releases) with the new frontend
+  system as the default for new apps since v1.49, Node.js 24/26 and Yarn 4, an actions registry and an experimental
+  MCP actions backend with permission gating; the 2025 DORA report (AI amplifies the system it lands in; about 90%
+  of organisations use an internal platform); DORA's five metrics including rework rate; SLOs as code with
+  OpenSLO, Sloth and Pyrra and the SRE workbook's multi-window burn-rate alerts; ValidatingAdmissionPolicy GA
+  (Kubernetes 1.30); Crossplane graduated; the CNCF platform engineering maturity model; AI SRE agents with
+  read-only-by-default permissions.
+- **Shape:** 12 sections, **46 lessons**: 32 new shared `pe-sre.*` lessons (registry wm-content
+  `generator/inputs/pe-sre-shared.md`, written course-neutral), 2 course-only (start here; capstone) and 12 reused as
+  written (`cloudnative.15`, `.11`, `core-obs.05`, `.06`, `obs-prometheus.35`, `.36`, `core-cicd.05`, `gitops-argo.01`,
+  `.15`, `core-iac.06`, `llmops-running-ai-in-production.22`, `.24`). Path: SRE and platform principles, SLIs/SLOs and
+  error budgets, measuring and alerting, toil/capacity/resilience, incident response, postmortems and chaos, platform as
+  a product, Backstage, self-service infrastructure and guardrails, DORA/DevEx/FinOps, AI in reliability and
+  platforms, capstone review.
+- **Labs (15):** all in the learner's own GitHub Codespace on a kind cluster with the podinfo demo service:
+  Prometheus SLIs, Sloth burn-rate alert, k6 load test and HPA, an incident game day, a blameless postmortem, Chaos
+  Mesh, a platform discovery charter, Backstage catalog and TechDocs, a Backstage golden path template, Kyverno
+  guardrails, Argo CD ApplicationSet team environments, DORA metrics in Python and a capstone review. No cloud
+  account. **12 quizzes** (120 questions).
+- **Price:** ₹129 (35–50 lessons), once every lesson has its video.
+- **Overlap with wave 10:** CB49 (Observability) is asked to reuse `pe-sre.06`/`.07` for SLO tooling; CB50 writes no
+  Prometheus, Grafana, OpenTelemetry or Argo CD lessons.
 
 ### Old-course rebuild: Prompting for Professionals (`ai-at-work-prompting-for-professionals`) · improved before building (v91)
 
@@ -2929,6 +2961,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **Platform Engineering and SRE (CB50): nothing to replace (brief rule, v93):** `course_learner_records` (run 51726302095) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no older SRE or platform course to retire. Written in the session, no API key, English only, ₹129 by size. |
 | 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
