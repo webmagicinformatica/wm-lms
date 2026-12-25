@@ -14,6 +14,14 @@
       "answer": "Start with CI/CD with GitHub Actions if you already know Linux and Git; otherwise take Linux and Git first. Docker and Kubernetes come next, then infrastructure as code, then the delivery, monitoring and security courses."
     },
     {
+      "question": "What is the syllabus of this DevOps course path?",
+      "answer": "Seven courses that are live today, in this order: CI/CD with GitHub Actions, Linux, Git and GitHub, Docker, Kubernetes, Terraform, and DevSecOps. Ansible, Jenkins, GitOps with Argo CD, observability, platform engineering and AIOps are coming soon. Each course page has its full syllabus, section by section."
+    },
+    {
+      "question": "Is this a DevOps roadmap?",
+      "answer": "Yes. It covers the DevOps toolchain step by step: Linux and Git as the foundations, then Docker and Kubernetes, then infrastructure as code with Terraform, then pipelines and security. If you already know Linux and Git, start with CI/CD with GitHub Actions. Every course has hands-on labs."
+    },
+    {
       "question": "Is there a career track for this?",
       "answer": "Yes. The DevOps Engineer and Platform Engineer / SRE career tracks use these courses in a job-focused order and add certification and interview prep."
     },
@@ -103,5 +111,6 @@
     "sre",
     "release engineer",
     "platform engineer"
-  ]
+  ],
+  "description": "DevOps course roadmap for beginners: learn Linux, Git, Docker, Kubernetes, Terraform, CI/CD and DevSecOps in order, with hands-on labs in every course."
 }

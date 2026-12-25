@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (search words people use, SEO-26, PR #PRNUM)
+
+- Course pages call the lesson list the **Course syllabus**, and the price is labelled a **course fee**: both are
+  how people in India search ("devops course syllabus", "aws course fees").
+- Certification pages show the exam fee **in rupees too**, for example "USD 150 (about ₹14,000)", for searches like
+  "cka exam cost in india".
+- The DevOps learning path has a description and two new questions: its syllabus and whether it is a roadmap.
+- A competitor review for 20 searches is in `docs/seo/2026-12-25-competitor-analysis.md`.
+
 ## 25 Dec 2026 (GitOps with Argo CD, CB48)
 
 - **GitOps with Argo CD is live (₹149).** 52 short animated lessons on Argo CD 3.6: the Application resource,

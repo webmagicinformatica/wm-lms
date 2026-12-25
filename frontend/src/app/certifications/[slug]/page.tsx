@@ -139,6 +139,21 @@ export async function generateMetadata({
   });
 }
 
+/** SEO-26: people search "<exam> cost in India". A US-dollar fee gets a rough
+ * rupee figure ("USD 150 (about ₹14,000)"); the provider charges the real
+ * amount. Rate checked 24 Dec 2026 (₹92.89); refresh it with the monthly report. */
+const USD_TO_INR = 93;
+function withRupees(fee: string | null | undefined): string | null | undefined {
+  if (!fee || /₹|INR|rupee/i.test(fee)) return fee;
+  const m = fee.match(/(?:USD|US\$|\$)\s?(\d+(?:,\d{3})*(?:\.\d+)?)|(\d+(?:,\d{3})*(?:\.\d+)?)\s?USD/i);
+  if (!m) return fee;
+  const usd = Number((m[1] ?? m[2]).replace(/,/g, ""));
+  if (!Number.isFinite(usd) || usd <= 0) return fee;
+  const inr = Math.round((usd * USD_TO_INR) / 100) * 100;
+  const at = (m.index ?? 0) + m[0].length;
+  return `${fee.slice(0, at)} (about ₹${inr.toLocaleString("en-IN")})${fee.slice(at)}`;
+}
+
 export default async function CertificationDetailPage({
   params,
 }: {
@@ -218,7 +233,7 @@ export default async function CertificationDetailPage({
       ["Level", level],
       ["Duration", cert.exam_duration],
       ["Questions", cert.exam_questions],
-      ["Exam fee", cert.exam_fee],
+      ["Exam fee", withRupees(cert.exam_fee)],
       ["Delivery", cert.exam_delivery],
     ] as [string, string | null | undefined][]
   ).filter((f): f is [string, string] => !!f[1]);
@@ -226,7 +241,7 @@ export default async function CertificationDetailPage({
     [
       [level, "level"],
       [cert.exam_duration, "exam"],
-      [cert.exam_fee, "exam fee"],
+      [withRupees(cert.exam_fee) ?? null, "exam fee"],
     ] as [string | null, string][]
   ).filter((t): t is [string, string] => !!t[0]);
 
