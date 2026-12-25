@@ -101,7 +101,27 @@ linked. The API serves every new logo straight away; public pages follow within 
 | Postman | apis-and-integrations-for-ai-engineers | Simple Icons `postman` | Simple Icons |
 | SonarQube | jenkins-zero-to-pro | Simple Icons `sonarqubeserver` | Simple Icons |
 
-Run `set_tool_icons` (dry run, `--apply`, `--missing`) after this merges. `--missing` should then list only the 10.
+**Run after #479 (25 Dec):** dry run, then `--apply`: set 9, linked 1. The AWS Foundation rebuild (OC4) had
+replaced its tool list and dropped Amazon CloudWatch, which the course still teaches, so it was linked again.
+`--missing` then listed 12: the 10 above plus 2 tools from courses published that hour. Google Colab now has its
+Simple Icons logo (TL-07). Microsoft Copilot has no official file in our sources: Simple Icons carries no Microsoft
+marks, and GitHub Copilot is a different product. It keeps the neutral letter with the other 10 (owner, 25 Dec).
+
+### Live site after the run
+
+Four course pages on webmagicinformatica.com, light and dark, desktop (1440) and iPhone 13. No horizontal scroll and
+no broken images in any of the 16 shots. The only letters left are Calico (CKA) and Grok Build (AI Coding
+Assistants), both without an official logo. Dark logos (Helm, containerd, GitHub Copilot) turn light in the dark
+theme (#433).
+
+| Page | Logos | Letters |
+|---|---|---|
+| CKA Exam Prep | 10 | 1 (Calico) |
+| AWS Foundation | 10 (was 10 letters) | 0 |
+| AI Coding Assistants | 5 | 1 (Grok Build) |
+| Linux: Zero to Pro | no tools section | n/a |
+
+Files: `tool-logos-audit/live-<page>-<desktop|phone>-<light|dark>.jpg`.
 
 ## Every change
 

@@ -59,7 +59,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   Foundation lists Amazon CloudWatch among its tools.
 - **9 more logos** for tools that courses gained after the audit: the Terraform Associate certification, Amazon ECS,
   FastAPI, HCL (HashiCorp's mark), LangGraph, Maven, Model Context Protocol, Postman and SonarQube. Official files
-  only; 10 tools still have no official file (TL-05). Report: `docs/testing/tool-logos-audit.md`.
+  only. Google Colab added the same day. 11 tools have no official file and keep the neutral letter (TL-05). Report: `docs/testing/tool-logos-audit.md`.
 
 ## 25 Dec 2026 (AWS Foundation rebuilt, OC4)
 
