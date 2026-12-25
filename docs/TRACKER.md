@@ -427,8 +427,8 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-33 | todo | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-34 | todo | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only | Content | Claude |
 | LAB-35 | done | `ckad-exam-prep`: 15 → 19 labs (+4) (wm-content #126) | Content | Claude |
-| LAB-36 | in_progress | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4); gaps: D1, D3 | Content | Claude |
-| LAB-37 | todo | `hashicorp-vault-associate-exam-prep`: 20 → 24 labs (+4); gaps: D4, D8, D9 | Content | Claude |
+| LAB-36 | done | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4) (wm-content #132) | Content | Claude |
+| LAB-37 | in_progress | `hashicorp-vault-associate-exam-prep`: 20 → 24 labs (+4); gaps: D4, D8, D9 | Content | Claude |
 | LAB-38 | todo | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only | Content | Claude |
 | LAB-39 | todo | `github-administration-gh-100-exam-prep`: 21 → 23 labs (+2); gaps: D5 | Content | Claude |
 | LAB-40 | todo | `capa-argo-exam-prep`: 17 → 18 labs (+1); gaps: D4 | Content | Claude |

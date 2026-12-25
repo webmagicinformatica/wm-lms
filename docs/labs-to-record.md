@@ -59,6 +59,10 @@ When a video is attached, remove the row.
 | `ckad-exam-prep.04-2` | When Jobs fail: backoff limits, deadlines, restart policies, a Pod failure policy and a stuck CronJob | CKAD | kind cluster on your computer | 25 Dec |
 | `ckad-exam-prep.05-2` | Adapter and ambassador containers: reformat logs and proxy outgoing calls | CKAD | kind cluster on your computer | 25 Dec |
 | `ckad-exam-prep.14-2` | Route traffic with the Gateway API: a Gateway, HTTPRoutes, a header-based canary and a weighted split | CKAD | kind cluster on your computer + Traefik (from 14-1) | 25 Dec |
+| `github-copilot-gh-300-exam-prep.02-1` | Catch a hallucination, an insecure suggestion and a prompt injection before they reach your code | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
+| `github-copilot-gh-300-exam-prep.03-1` | See what Copilot used: references, models, repeat answers and your allowance | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
+| `github-copilot-gh-300-exam-prep.04-5` | Give agent mode new tools with the GitHub MCP server | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
+| `github-copilot-gh-300-exam-prep.08-5` | Troubleshoot Copilot in your editor: status, logs, log levels and network checks | GH-300 | GitHub Codespace + Copilot Free | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.02-2` | Send Azure Boards and GitHub events to a Logic App with service hooks and webhooks, and get notified when a build fails | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps, GitHub, Azure subscription (Logic App) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.03-2` | Add CODEOWNERS, a licence and a changelog, and generate release notes from Git history | Agentic DevOps Engineer Expert (AZ-401) | GitHub repo, local clone with VS Code + Copilot | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.04-2` | Cut a release branch, fix it with a hotfix in a Git worktree, and carry the fix back to main | Agentic DevOps Engineer Expert (AZ-401) | Local clone, GitHub and Azure DevOps | 25 Dec |
