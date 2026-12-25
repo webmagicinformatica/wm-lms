@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 235 | 7 | 59 | 24 |
+| 239 | 7 | 58 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -71,7 +71,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
-| Y-42 | **AdSense: keep it everywhere, limit it to the blog, or remove it?** (SR-03) It adds about 250 KB to every page and all ad slots were empty on 22 Dec (likely because AdSense isn't approved yet, Y-06). Limiting it to the blog keeps speed on the sales pages; Google's approval check may need it on the homepage until approved | Chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -94,7 +93,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
-| Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
 ## Course audit (24 Dec 2026, read-only)
 
@@ -242,7 +240,8 @@ Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
 |---|---|---|---|---|
 | SR-01 | done (#260) | `/pricing` shows what's sold: Premium, one course, one mock test, free; old Trial/Standard cards removed | Frontend | Claude |
 | SR-02 | done (#260) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
-| SR-03 | blocked | AdSense: keep everywhere, limit to the blog, or remove (owner, Y-42; AdSense approval is pending, Y-06) | Decision | You |
+| SR-03 | done (#462) | Ads removed (owner, 24 Dec: "I don't want ads on the website"): AdSense script, `ads.txt`, its security-policy hosts and the privacy policy's ad text are gone. Decision row below | Frontend | Claude |
+| SR-03d | done | Decision (owner, 24 Dec): **remove ads from the whole site**; the AdSense application (Y-06) is no longer needed | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
@@ -348,8 +347,8 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-06 | done | Search Console read (24 Dec): brand searches bring almost all clicks; 380 pages checked one by one; AZ-104 and AWS Cloud Practitioner course pages crawled but not indexed. Report: `docs/seo/2026-12-24-search-console.md` (#434) | Research | Claude |
 | SEO-07 | todo | Course page weight: ~490 KB of HTML, reduce it | Frontend | Claude |
 | SEO-08 | done | Decision (owner, 24 Dec): Claude picks the leader course per topic. **Azure: Azure Foundation**, chosen by Claude on merit (broadest beginner course, 42 labs, one per lesson, against 10–16 in the exam courses; the searches "Azure course" and "Azure training" come mostly from beginners; the exam courses keep their exam-code searches). Other leaders as in BLUEPRINT v85; revisited when the quality score (SEO-11) has data | Decision | Claude |
-| SEO-09 | todo | Keyword map: one search phrase per course (`docs/seo-keyword-map.md`); Azure Foundation stops competing with the AZ-104 course; course, certification and mock-test pages of the same exam get different jobs (AZ-104 and AWS Cloud Practitioner course pages are crawled but not indexed) | Content | Claude |
-| SEO-10 | todo | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog | Frontend | Claude |
+| SEO-09 | in_progress | Keyword map: one search phrase per course (`docs/seo/keyword-map.md`); Azure Foundation stops competing with the AZ-104 course; course, certification and mock-test pages of the same exam get different jobs (AZ-104 and AWS Cloud Practitioner course pages are crawled but not indexed); Azure done first: `docs/seo/keyword-map.md`; Azure live (#458, wm-content #106), other topics next | Content | Claude |
+| SEO-10 | done | Links point to the leader: path page "Start here" first, "Start with <leader>" on each topic course, homepage, menu, blog (#460; live 24 Dec: "Start here" card from each topic path's first course; homepage/menu/blog links follow with SEO-11) | Frontend | Claude |
 | SEO-11 | todo | Quality score per course (weak courses stay on Google, not promoted: owner, 24 Dec) (admin only) from completion, lesson ratings, refunds, videos, labs, enrolments; plus a "Leader of its topic" switch | Full stack | Claude |
 | SEO-12 | todo | SEO launch checklist for new courses (in the course workflow and admin help) | Docs + content | Claude |
 | SEO-13 | todo | Ask learners who finished a course for a rating; show stars on course pages | Full stack | Claude |
@@ -360,7 +359,9 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-18 | done | `www.webmagicinformatica.com` redirects to the main address (it served a duplicate copy) (#435) | Ops | Claude |
 | SEO-19 | done | Decisions (owner, 24 Dec): weak courses stay on Google but aren't promoted; old Thane searches ignored; the OAuth client secret is left as it is | Decision | You |
 | SEO-20 | done | Thin certification pages: AZ-104, AWS Cloud Practitioner, Terraform Associate and CKAD had no description or exam facts (their pack files had them, but the import only fills empty fields when asked): `certification_fill_empty` on, then `import_mock_tests` (#439; imported 24 Dec, live; sitemap resubmitted) | Content | Claude |
-| SEO-21 | todo | Duplicate certification pages (two AZ-305, AZ-400 and AZ-401, two AI-103, two SC-500, AWS Developer): keep one per exam, redirect the other | Full stack | Claude |
+| SEO-21 | blocked | Duplicate certification pages (six pairs): covered by AUD-06 in PR #440 from the course-audit session (`merge_certification` + `RETIRED_CERTIFICATIONS`); not duplicated here. Waits on #440 being merged and its six commands run | Full stack | Claude |
+| SEO-22 | done | Learning path pages: search title "<topic> Learning Path" / "<role> Career Path"; a short description gets the course count and the first (leader) course. Heading and card names unchanged (#458; live 24 Dec) | Frontend | Claude |
+| SEO-23 | todo | Certification page search titles: "<code> exam" first (today "Microsoft Certified: Azure Solutions Architect Expert" has no AZ-305; AZ-900 and AZ-104 lack "exam"). Page copy is PATH-06's data files: agree with that stream, then a search-title rule like the paths' | Frontend + content | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 
@@ -443,10 +444,10 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | OC4-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹75); replace in place; `--clear-progress`. Learners (run 51559435273): PUBLISHED, 39 YouTube lessons, 2 quizzes, 18 labs; 2 enrolments from 2 paid Razorpay orders (₹150 in all); no progress, bookmarks, notes, ratings, posts, quiz or lab records → replace, both keep access; counts sent to the parent | Decision | You |
-| OC4-01 | in_progress | Plan: outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
-| OC4-02 | todo | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| OC4-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
-| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04; backend path with the parent) | Content | Claude |
+| OC4-01 | done | Plan (wm-content #104): outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
+| OC4-02 | done | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` (wm-content #104) | Content | Claude |
+| OC4-03 | done | Validate (0/0), `check` (0 problems), unit tests (108 OK), three independent reviews (quizzes; labs 1–5; labs 6–13), every finding fixed (wm-content #104) | Quality | Claude |
+| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04). Proposed to the parent: Coming soon for a few minutes → replace from the branch → republish at ₹75. wm-content #104 is held unmerged until then (a merge would import in place next to the old lessons) | Content | Claude |
 | OC4-05 | todo | Videos: every lesson is reused with its published video, so no renderer jobs; confirm each lesson plays our video after import | Content | Claude |
 | OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
 | OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |

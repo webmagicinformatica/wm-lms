@@ -95,7 +95,7 @@ export function PathJobsSection({
               <strong className="text-base leading-snug text-foreground">
                 {jobCount} open {jobCount === 1 ? "job" : "jobs"} on our job board {jobCount === 1 ? "matches" : "match"} this {noun}
               </strong>
-              <span className="text-[13px] text-muted">Matched by job title or by at least two of the skills it teaches.</span>
+              <span className="text-[13px] text-muted">Jobs whose title matches the roles above.</span>
             </div>
           </div>
 
