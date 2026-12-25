@@ -13,6 +13,7 @@ const RETIRED_COURSES: Record<string, string> = {
   "aws-cloud-practitioner-clf-c02-prep": "aws-certified-cloud-practitioner",
   "azure-fundamentals-az-900-prep": "microsoft-azure-fundamentals",
   "kubernetes-essentials-cka-ckad": "cka-exam-prep",
+  "terraform-associate-004-prep": "hashicorp-certified-terraform-associate",
 };
 
 // Duplicate certification pages folded into the page with the mock-test pack
