@@ -35,6 +35,7 @@ from app.schemas.taxonomy import (
     ToolUpdate,
 )
 from app.services.icon_lookup import lookup_icon_url
+from app.services.icon_tone import classify_tool
 
 router = APIRouter(prefix="/api", tags=["taxonomy"])
 
@@ -185,6 +186,8 @@ async def create_tool(
     if icon_url is None:
         icon_url = await lookup_icon_url(payload.name)
     tool = Tool(name=payload.name, slug=slug, kind=payload.kind, icon_url=icon_url)
+    # UI-02: measure the logo now so it shows right in both themes at once.
+    await classify_tool(tool)
     db.add(tool)
     await db.commit()
     await db.refresh(tool)
@@ -214,6 +217,7 @@ async def update_tool(
         tool.slug = await _unique_tool_slug(db, updates["name"], tool.kind)
     for field, value in updates.items():
         setattr(tool, field, value)
+    await classify_tool(tool)  # UI-02: no-op unless the logo changed
     await db.commit()
     await db.refresh(tool)
     return tool

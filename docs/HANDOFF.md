@@ -662,6 +662,30 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
 - **First run (20 Dec):** renderer #42 queued Linux: Zero to Pro (37 English, 37 Hindi, and the Hindi job of the
   shared `core-security.01` next to its job in the DevSecOps folder); 37 lessons claimed; re-runs open no PR.
 
+### Tool logos in both themes (UI-01..05, 24 Dec)
+
+Owner, 24 Dec: black logos vanished in the dark theme. Report: `docs/testing/ui-icon-themes.md`.
+
+- **Pipeline:** tool and certification logos are `tools.icon_url` (Simple Icons CDN from the auto-match, or an
+  official file in blob storage). `app/services/icon_tone.py` renders the file once (SVG with `resvg-py`, bitmaps
+  with Pillow), composites it on the light card (`#ffffff`) and the dark card (`#131b2e`), measures how much of it
+  melts into each (under 1.8:1 contrast and connected to the open page, so fills inside an outline don't count) and stores
+  `tools.icon_tone` = `dark` / `light` / `ok` with `tools.icon_tone_url` (the URL it measured). The API serves
+  `icon_tone` only while `icon_tone_url == icon_url`, so a changed logo is never shown with an old tone.
+- **When it runs:** on admin create/update and on `get_or_create_tools` (inline, at most 3 s), and in
+  `_icon_tone_loop` (`app/main.py`, every 10 minutes, 50 logos per pass) for anything else, scripts and SQL
+  included. The sweep fetches with no transaction open and writes a tone only if the logo is unchanged. A logo that
+  can't be fetched is retried on the next pass; one that can't be decoded is `ok` (left alone).
+- **Safety:** fetches are https only, redirects followed by hand (max 3) to public addresses only, 2 MB and 8 s in
+  total; SVGs with `image`/`feImage` elements or entity declarations aren't rendered; bitmaps over 4096×4096 aren't
+  decoded.
+- **Frontend:** `toolIconToneClass` in `components/ui/tool-icon.tsx`: `dark` → `dark:invert dark:hue-rotate-180`,
+  `light` → flipped in the light theme; the home rail's always-white tiles flip only `light` logos. All tool
+  logos go through `ToolAvatar` or that tile, so a new surface should use `ToolAvatar`. Tuning: `MIN_CONTRAST`
+  (1.8), `POOR_ON_DARK` (0.45), `POOR_ON_LIGHT` (0.3), `GOOD_SHARE` and `SELF_CONTAINED_COVERAGE` at the top of
+  `icon_tone.py`; changing them
+  needs `UPDATE tools SET icon_tone_url = NULL` so the sweep re-measures.
+
 ### Product logos in lesson videos (P10-45, 23 Dec)
 
 Owner, 22 Dec: "use actual icons of the products … Don't draw product logo." The renderer

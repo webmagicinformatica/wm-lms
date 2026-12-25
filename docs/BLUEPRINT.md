@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 89** · 24 Dec 2026
+**Version 90** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -2874,6 +2874,28 @@ Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before buil
 - **Concepts first:** 2–3 hook + storyboard options go to the owner; render only the one picked.
 - **Check before handing over:** stills of every scene for typos, clipping and safe margins; ffprobe for size,
   codec and length. Files go in `docs/marketing/whatsapp-status/` with a caption note. Nothing is posted.
+
+### Tool logos readable in both themes (`UI-01..05`) · improved before building (v90)
+
+Owner (24 Dec): dark logos (GitHub, Anthropic…) vanish in the dark theme; light logos should change in the light
+theme; logos that read well in both stay as they are.
+
+- **Where logos come from.** Every tool and certification logo is `tools.icon_url` in the database: a Simple Icons
+  CDN link from the auto-match, or an official file uploaded to blob storage. They are drawn by one component,
+  `ToolAvatar` (cards, course pages, collections, admin), plus the white logo tiles on the home page rail.
+- **Improved before building.** Instead of a hand-kept list of "dark" logos, the backend **measures each logo
+  once**: it renders the file (SVG or bitmap), composites its pixels on the light card colour (`#ffffff`) and the
+  dark one (`#131b2e`), and counts how much of the logo **melts into the page**: parts under 1.8:1 contrast that
+  touch the open background (a white fill inside a coloured ring, as in Azure Key Vault, doesn't melt). Result per
+  logo URL: `dark` (under 45% still reads on the dark card), `light` (under 30% reads on white: official files are
+  drawn for white pages, so the light side is stricter) or `ok`. Logos that fill their own square
+  (avatars with a background) are always `ok`. The tone is stored with the URL it was measured for, so a new or
+  changed logo is re-measured automatically (on save, and by a sweep every 10 minutes that also catches scripts).
+- **Theme treatment.** `dark` logos get `invert(1) hue-rotate(180deg)` in the dark theme; `light` logos get the
+  same in the light theme. For one-colour logos this is exactly the brand's own white/black variant; for coloured
+  ones it flips lightness and keeps the hue. `ok` logos are never touched. No drawn or generated logos (P10-46).
+- **Not doing.** No per-brand variant files to maintain; no client-side canvas sampling (cross-origin images and
+  work on every page view).
 
 ## 3. Decisions agreed
 
