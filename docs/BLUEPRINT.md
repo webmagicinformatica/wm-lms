@@ -859,6 +859,36 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Ansible: Zero to Pro (`ansible-for-beginners`) · improved before building (CB47)
+
+Owner (25 Dec, wave 10: "Take on new course", then "Yes" to the next 5): build row 47 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb47.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: Ansible: Zero to Pro"
+(CB47-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726374682): Coming soon, ₹250, 6 sections, 26 placeholder
+  lessons (no video), 1 quiz, 0 labs; 30 active enrolments (29 manual, 1 free from a ₹0 order); no money taken; no
+  learner records. Under the owner's rule the old lessons are **replaced** on the safe import path (backup first);
+  everyone enrolled keeps access and the enrolment count is checked afterwards. No shorter Ansible duplicate exists.
+- **Current state taught (read 25 Dec):** ansible-core **2.22.1** (Python 3.13+ on the control node) and the
+  Ansible community package **15.1.0**. Recent changes taught as current practice: the 2.19 templating overhaul
+  (boolean conditionals), `ansible_facts[...]` instead of injected fact variables (deprecated in 2.20, default flips
+  in 2.24), register projections (2.21), automatic secret masking and `no_log` in argument specs (2.22), paramiko
+  removed and `apt_key`/`apt_repository` deprecated (2.21). Tools: ansible-navigator 26.11 with execution
+  environments, ansible-builder 3.2 (EE format v3), ansible-lint 26.11, Molecule 26.12 (Ansible-native create and
+  destroy), ansible-creator, ansible-rulebook 1.3. AWX releases are paused (last 24.6.1, Jul 2024); Red Hat Ansible
+  Automation Platform 2.7 is GA (Jun 2026).
+- **Shape:** 12 sections, **44 lessons**: 39 new shared `ansible.*` lessons (registry wm-content
+  `generator/inputs/ansible-shared.md`, written course-neutral), 2 course-only (start here; production checklist),
+  3 reused (`core-iac.02`, `core-linux.10`, `core-security.06`). **21 labs** (at least one per section, two in most)
+  in a GitHub Codespace: the Codespace is the control node (Python 3.13, ansible-dev-tools, Docker-in-Docker) and a
+  Docker Compose fleet is the managed nodes (web1 and web2 on Ubuntu 24.04, db1 on Rocky Linux 10, later an HAProxy
+  node), each running systemd and SSH so services, packages and users behave like real servers. No cloud account or
+  card. **12 quizzes** (120 questions). Price ₹129 (35–50 lessons).
+- **Quality:** every lab command is run with ansible-core 2.22.1 and the pinned tools on the same fleet in this
+  sandbox before it is written down; two independent reviews split by sections; reused lessons' jobs checked for
+  `course_title: ""` and their opening and end stills.
+
 ### Old-course rebuild: Prompting for Professionals (`ai-at-work-prompting-for-professionals`) · improved before building (v91)
 
 Owner (24 Dec): "Yeah, do it as quickly as possible"; 25 Dec: "Yes to all" (start this rebuild; merge #453). Own
@@ -2929,6 +2959,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **Ansible: Zero to Pro (CB47): replace the old lessons (brief rule):** `course_learner_records` (run 51726374682) showed 30 active enrolments (29 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 26 old placeholder lessons are replaced on the safe import path (backup first); everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, ₹129 by size. |
 | 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
