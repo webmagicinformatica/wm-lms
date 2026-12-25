@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 247 | 0 | 57 | 22 |
+| 247 | 2 | 57 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -71,6 +71,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
 | Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
+| Y-51 | **CI/CD course title also claims GH-200** (SEO-25): "CI/CD with GitHub Actions \| Course and GH-200 Prep" competes with the GH-200 exam course. It's a GitHub course, which I don't edit. Options: (a) let me change it to "CI/CD Course with GitHub Actions" (recommended); (b) leave it | Reply in chat |
 | Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -388,6 +389,8 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-21 | done | Duplicate certification pages (six pairs): done under AUD-06 (PR #440 plus the six `merge_certification` runs on 25 Dec); old URLs redirect permanently to the main pages | Full stack | Claude |
 | SEO-22 | done | Learning path pages: search title "<topic> Learning Path" / "<role> Career Path"; a short description gets the course count and the first (leader) course. Heading and card names unchanged (#458; live 24 Dec) | Frontend | Claude |
 | SEO-23 | todo | Certification page search titles: "<code> exam" first (today "Microsoft Certified: Azure Solutions Architect Expert" has no AZ-305; AZ-900 and AZ-104 lack "exam"). Page copy is PATH-06's data files: agree with that stream, then a search-title rule like the paths' | Frontend + content | Claude |
+| SEO-24 | in_progress | Old classroom pages forward to their topic's learning path, not the catalog ("devops training online" ranked 6th on `/classrooms/devops-training-online`; the agentic AI one had 94 impressions) | Frontend | Claude |
+| SEO-25 | in_progress | Every topic: leader rechecked (AWS → AWS Foundation; DevOps → the DevOps path page), leader search titles phrase-first and ≤ ~40 characters (wm-content; GitHub courses untouched), exam-heavy topic paths titled "<topic> Certification Path" ("aws certification": 1,009 impressions at position 7 went to the homepage); map in `docs/seo/keyword-map.md` | Frontend + content | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 
