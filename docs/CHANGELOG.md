@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Rebuild an old published course in place, OC3, PR #453)
+
+- **The old YouTube courses can be rebuilt without taking them off sale.** A course import with `replace` can now
+  also take `rebuild_published` (the command-line `--rebuild-published`): it runs the replace on a Published course,
+  and the old lessons and labs whose only video is a YouTube link are deleted after the usual backup, which keeps
+  their links. The course stays published, at its price, and everyone enrolled keeps access. Without the new option
+  nothing changes: a Published course still refuses a replace. First for AI Builder (OC3). Every replace backup now also keeps
+  the labs' video pipeline rows, so a YouTube id saved by P8-40 survives a lab being deleted.
 ## 24 Dec 2026 (YouTube lab videos off the site, P8-40, #430)
 
 - **New admin scripts `clear_youtube_lab_videos` and `restore_youtube_lab_videos`** (run-course-script): take the old lab walkthrough videos on YouTube (old dabeer.ai branding) off the site until they are re-made, by lab id, `--course <slug>` or `--all`. Each lab keeps its written guide; its YouTube id is saved so it can be put back. Nothing is deleted from YouTube, and the logs never show a video link.
