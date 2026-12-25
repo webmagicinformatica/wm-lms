@@ -583,11 +583,33 @@ session, no API key. Not an exam course: no mock-test pack. Owns the shared `ans
 | CB47-03 | done (wm-content #160) | Write lessons (`lesson.md`, `video.json`), lab guides (every command run with ansible-core 2.22) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
 | CB47-04 | done (wm-content #160) | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding (validate 0/0, check 0, unit tests OK; review 2: 1 high, 5 medium, 5 low, all fixed) | Quality | Claude |
 | CB47-05 | done (wm-content #160) | Import: merge (Coming soon), replace dry run, replace import with backup first; enrolments unchanged (`course_learner_records`) (push import ok; replace run 51747558107, backup `course-backups/` first; 26 old lessons, 1 quiz, 6 sections removed; enrolments still 30, run 51747650629) | Content | Claude |
-| CB47-06 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB47-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB47-08 | todo | Cover image (render.js) and `set_course_images --replace` | Content | Claude |
+| CB47-06 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video (renderer #139: 41 jobs, all `course_title: ""`, slug last in `order.txt`; claim run 51748148585: 41 lessons; a `daily` run was already pending, so none dispatched yet) | Content | Claude |
+| CB47-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (the 3 reused videos were published after the 22 Dec re-render cutoff; stills rendered with the current renderer show only the brand, lesson title and subtitle; narration search found no course name; `testing/screenshots/cb47-reused-stills.jpg`) | Quality | Claude |
+| CB47-08 | in_progress | Cover image (render.js) and `set_course_images --replace` | Content | Claude |
 | CB47-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb47-ansible.md`, CHANGELOG | Quality | Claude |
 | CB47-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent any tool showing a letter instead of a logo | Publishing | Claude |
+
+## Course build: Observability: Prometheus, Grafana and OpenTelemetry (owner, 25 Dec)
+
+`observability-prometheus-grafana-opentelemetry`, row 49 of `curriculum-resume.md` (existing Coming-soon course,
+content replaced), wave 10, its own session (brief `docs/briefs/cb49.md`; plan BLUEPRINT "Course build: Observability"). Written in
+the session, no API key. Not an exam course: no mock-test pack. Reuses the CB7 Prometheus lessons (`obs-prometheus.*`,
+`obs-grafana.*`, `core-obs.*`) and owns the new shared `obs.*` family (registry wm-content
+`generator/inputs/obs-shared.md`). Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB49-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; reuse CB7 and `k8s-*` lessons, own `obs.*`; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726335214): Coming soon, ₹0, 0 sections, 0 lessons, 0 enrolments, 0 orders, no learner records → nothing to replace, the import fills it; no shorter duplicate course to retire; counts sent to the parent | Decision | You |
+| CB49-01 | done | Research 25 Dec (Prometheus 3.17, Alertmanager 0.35, Grafana 13.4 with dynamic dashboards and Git Sync GA, Collector 0.167, OTel Python 1.46, OBI 1.0, profiles signal alpha, Loki 3.7, Promtail EOL 2 Mar 2026, Alloy 1.23, Tempo 3.x new architecture, Jaeger 2.23, kube-prometheus-stack 96) and registry `obs-shared.md` with `obs.01`–`.23` (wm-content #150) | Planning | Claude |
+| CB49-02 | done | Plan: 16 sections, ~58 lessons (23 new shared `obs.*`, 3 course-only, ~32 reused), ~22 labs (Docker Compose in a Codespace; two in a kind cluster), 16 quizzes; outline script `generator/inputs/outlines/observability-prometheus-grafana-opentelemetry.py` | Planning | Claude |
+| CB49-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (every command run in this sandbox on the pinned images) and quizzes, saved through `tools/ingest_answers.py`. 58 lessons, 24 labs, 16 quizzes; Kubernetes labs run end to end on a GitHub runner (kind can't run in the sandbox) | Content | Claude |
+| CB49-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding. Done 25 Dec: sections 1–8 (5 must-fix, 10 should-fix, nits) and 9–16 (2 must-fix, 11 should-fix, nits), all fixed or answered; quiz option lengths balanced (wm-content #159) | Quality | Claude |
+| CB49-05 | done | Import: merge (Coming soon), check the course page. wm-content #159, Import run 51745536042: 16 sections, 26 new lessons, 32 shared, 24 labs, 16 quizzes; live page Coming soon | Content | Claude |
+| CB49-06 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| CB49-07 | in_progress | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42) | Quality | Claude |
+| CB49-08 | in_progress | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB49-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
+| CB49-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo | Publishing | Claude |
 
 ## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
 
