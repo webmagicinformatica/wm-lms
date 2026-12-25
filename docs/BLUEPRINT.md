@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 92** · 25 Dec 2026
+**Version 93** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,36 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Course build: Observability: Prometheus, Grafana and OpenTelemetry (`observability-prometheus-grafana-opentelemetry`) · improved before building (v93)
+
+Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 49 of `docs/curriculum-resume.md` end to end in its
+own session (brief `docs/briefs/cb49.md`), **written in the session, no API key**, rendered by hand-dispatched runs
+under the queue rule and published by size. Tracker: "Course build: Observability: Prometheus, Grafana and
+OpenTelemetry" (CB49-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726335214): an empty Coming-soon shell (₹0, no sections,
+  lessons, enrolments, orders or learner records). The import fills it; nothing to replace, no shorter duplicate to
+  retire.
+- **Current state taught (read 25 Dec):** Prometheus **3.17** (native histograms stable since 3.8 with opt-in
+  scraping, OTLP receiver, UTF-8 names), Alertmanager 0.35; Grafana **13.4** (dynamic dashboards and the v2 schema on
+  by default, Git Sync GA, "Filters" for ad hoc filters); OpenTelemetry: traces, metrics and logs stable, **profiles
+  in public alpha** (since March 2026), **OBI 1.0** (eBPF instrumentation, from the Grafana Beyla donation), Collector
+  0.167 (core and contrib), Python SDK 1.46, Operator 0.165, semantic conventions 1.46; Loki 3.7, **Promtail end of
+  life on 2 Mar 2026** (Grafana Alloy 1.23 replaces it; Grafana Agent already retired); **Tempo 3** (Kafka-based
+  write path in microservices mode, TraceQL metrics GA, monolithic mode unchanged for small setups); Jaeger v2 (built
+  on the Collector); Thanos 0.42, Grafana Mimir; kube-prometheus-stack chart 96; kind 0.33.
+- **Shape:** 16 sections, **~58 lessons**: **23 new shared `obs.*` lessons** (registry wm-content
+  `generator/inputs/obs-shared.md`, written course-neutral), 3 course-only lessons (the lab, the capstone, where
+  next), and **~32 reused** as written (`core-obs.01`–`.07`, 22 `obs-prometheus.*`, `obs-grafana.01`–`.02`,
+  `cloudnative.10`). **~22 labs** with full written guides in one folder `obs-lab/` built up lab by lab: Docker
+  Compose in a GitHub Codespace or on the learner's computer (Prometheus, Alertmanager, Grafana, the Collector, Loki,
+  Tempo, Alloy, Pyroscope, a small two-service Python shop app), and two labs in a local kind cluster
+  (kube-prometheus-stack, the OpenTelemetry Operator). No cloud account or card. **16 quizzes** (160 questions). Price
+  ₹149 (over 50 lessons).
+- **Quality:** every lab command run in this sandbox on the pinned images before it is written down; validate and
+  `check` with 0 problems; two independent reviews split by sections; every reused lesson's job checked for
+  `course_title: ""` and its opening and end stills checked.
 
 ### Old-course rebuild: Prompting for Professionals (`ai-at-work-prompting-for-professionals`) · improved before building (v91)
 
@@ -2929,6 +2959,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **Observability (CB49): nothing to replace (brief rule, v93):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |
 | 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
