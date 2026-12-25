@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (AI for Beginners rebuilt, OC2)
+
+- **AI for Beginners now plays our own videos.** Its 38 YouTube lessons are replaced by 39 short animated lessons
+  written for December 2026, in the same nine parts: how AI works, prompting, AI for everyday work, no-code
+  assistants and n8n automation, Python and AI APIs, chatting with your documents (RAG), agents, tool calling and
+  MCP (with your own MCP server), and responsible AI and careers. 19 written labs on free plans (no card) and a
+  10-question quiz after every section. Same price (₹75); enrolled learners keep access. Test report:
+  `docs/testing/oc2-ai-for-beginners.md`.
+
 ## 25 Dec 2026 (More hands-on labs in six AWS courses, LAB-21 to LAB-42)
 
 - **33 new written labs, each checked by an independent review**, in the learner's own AWS account with costs stated:
