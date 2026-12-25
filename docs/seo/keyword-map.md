@@ -58,5 +58,7 @@ characters so Google shows them whole after " | WebMagic Informatica").
 | Networking | `networking-for-cloud-and-devops` "Networking Course for Cloud and DevOps" → networking for DevOps | – | – |
 | GitHub | `git-for-beginners` (text unchanged: the GitHub courses are not edited) | "GitHub Learning Path" | GH-900, GH-200, GH-300, GH-500, GH-100 |
 
+**The 60% line:** GitHub has 5 exam courses of 9 (56%), so it stays "GitHub Learning Path"; one more GitHub exam course would turn it into "GitHub Certification Path". Kubernetes' title (44 characters) is cut short in Google; acceptable.
+
 **Known overlap left as is:** "CI/CD with GitHub Actions | Course and GH-200 Prep" also claims GH-200, which the GH-200
-course owns. It is one of the GitHub courses, which are not edited (brief, 22 Dec); waiting on the owner (Y-41).
+course owns. It is one of the GitHub courses, which are not edited (brief, 22 Dec); waiting on the owner (Y-51).

@@ -18,7 +18,7 @@
 |---|---|
 | `tsc`, `eslint src`, `next build` with no API | pass |
 | wm-content `tools/validate.py` | 0 errors, 0 warnings |
-| 11 leader search titles | 30–41 characters, each starts with its phrase; two descriptions cut to 154 and 157 |
+| 11 leader search titles | 30–41 characters, each starts with its phrase; five descriptions brought under 160 (cloud computing 154, networking 157, Docker, Google Cloud, Terraform after review) |
 | Built site against the live API: path titles | AWS / Microsoft Azure / Google Cloud / Kubernetes and Containers **Certification Path**; GitHub (5 of 9 exam), DevOps, Generative AI **Learning Path** |
 | `/classrooms/devops-training-online` | 308 → `/learning-paths/devops` |
 | `/classrooms/agentic-ai-training-online` | 308 → `/learning-paths/ai` |
@@ -27,6 +27,11 @@
 
 No visible layout change (titles and redirects only), so no new screenshots.
 
-## Independent review
+## Independent review (a separate agent)
 
-See the PR.
+Nothing serious; safe to merge. Fixed: the `learningPathSeo` doc comment had been split from its function by the
+new regex (moved, and it now mentions Certification Path); wrong tracker id in the keyword map (Y-51); three leader
+descriptions over 160 (Docker 165, Google Cloud 162, Terraform 170; Terraform's last sentence "Covers Terraform
+Associate 004" would have been cut); the exam-code pattern now also matches AWS codes like SAA-C03; the GitHub 60%
+line noted in the keyword map. Left: the Kubernetes path title is long (would need a per-path override); slug
+matching is substring-based (no real slug is affected).

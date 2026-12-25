@@ -238,16 +238,17 @@ export function robotsWithSitemap(robotsTxt: string, siteUrl: string): string {
   return text ? `${text}\n\n${line}` : line;
 }
 
+/** An exam prep course by its title: "… Exam Prep", "AWS Certified …", "(AZ-104)", "(SAA-C03)". */
+const EXAM_COURSE = /exam prep|certified|\b[A-Z]{2,4}-[A-Z]?\d{2,3}\b/i;
+
 /** Search title and description for a learning path page (SEO-22). The path's
  * own title stays the heading and the name on cards ("Microsoft Azure"); search
  * engines get the words people search: "<topic> learning path" for a technology
- * path (the topic's leader course owns "<topic> course"), "<role> career path"
+ * path, or "<topic> certification path" when at least 60% of its live courses
+ * are exam courses (SEO-25; the topic's leader course owns "<topic> course"), "<role> career path"
  * for a job path. A short description gets the course
  * count and the first course (the topic's leader, SEO-08), so no two path
  * snippets read alike. */
-/** An exam prep course by its title: "… Exam Prep", "AWS Certified …", "(AZ-104)". */
-const EXAM_COURSE = /exam prep|certified|\b[A-Z]{2,4}-\d{3}\b/i;
-
 export function learningPathSeo(path: {
   title: string;
   kind: string;
