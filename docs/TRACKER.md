@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 240 | 6 | 58 | 22 |
+| 247 | 0 | 57 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -1529,19 +1529,19 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-24 | done | Renderer: YouTube switched off (renderer #4); claim-first 409 is a retryable failure (renderer #3) | Renderer | Claude |
 | P8-25 | done | Site video player: core controls, chapters, phone gestures and PiP, Media Session, watermark; `chapters_url` in lesson content and a chapters write link at upload | Full stack | Claude (#152) |
 | P8-26 | done | Renderer writes `chapters.vtt` from scenes. Move the 9 YouTube lessons to Blob, then delete them from YouTube | Renderer | Claude (renderer #5, #6; YouTube copies deleted 19 Dec) |
-| P8-27 | in_progress | Old courses off YouTube, **re-rendered from their own source** with WebMagic branding (owner, 23 Dec; plan BLUEPRINT v48 "P8-27"). Sources found for all five courses' lessons; lab screen recordings have none. Items P8-30..P8-38 | Content | Claude |
+| P8-27 | done | Old courses off YouTube. **Superseded (owner, 24 Dec):** the 5 courses are rebuilt the new way (wm-content + renderer) by OC1–OC5; the re-render from the old source stopped before any upload. Kept: the lesson map and tools in `ops/yt-migration/` (#429, #432), claims (removed by the replace imports), lab videos off (P8-40) | Content | Claude |
 | P8-30 | done | Decision (owner, 23 Dec): reuse the source, change the logo, re-render; don't rewrite. Owner's-voice lines about dabeer.ai, YouTube or "free" are cut, never re-voiced | Decision | You |
-| P8-31 | in_progress | Inventory: which lessons and labs on the site still play from YouTube, matched to source folders | Content | Claude |
-| P8-32 | in_progress | Tools: `ops/yt-migration/` (brand shim, `prep.py` edits, edit specs) | Content | Claude |
+| P8-31 | done | Inventory: 188 lessons in 5 courses mapped to source folders (`ops/yt-migration/lessons.json`, #429); 158 labs with a YouTube video (dry run 25 Dec) | Content | Claude |
+| P8-32 | done | Tools: `ops/yt-migration/` (brand shim, `prep.py`, `audit.py`, `check.js`, `chapters.py`, `upload.py`, specs) (#280, #429, #432) | Content | Claude |
 | P8-33 | done | Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons` (keep the YouTube id on the pipeline row, no links in logs). Reviewed by a second agent; fixed: a YouTube attach on a move claim is refused, restore never overwrites a video changed since and drops language tracks, the queue clears stale YouTube ids, odd ids skipped | Backend | Claude (#277) |
 | P8-34 | done | Pilot: AI for Beginners "How This Course Works" and Prompting lesson 1, stills to the owner for a go-ahead. Redone with Kokoro `am_fenrir` (owner, 23 Dec) | Content | Claude |
-| P8-35 | in_progress | Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check (go-ahead 23-24 Dec; top priority 24 Dec; shared rewrite rules in `prep.py`, `audit.py`, `chapters.py`, `upload.py`, `run.sh`) | Content | Claude |
-| P8-36 | in_progress | AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
-| P8-37 | in_progress | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
-| P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
+| P8-35 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check (go-ahead 23-24 Dec; top priority 24 Dec; shared rewrite rules in `prep.py`, `audit.py`, `chapters.py`, `upload.py`, `run.sh`) | Content | Claude |
+| P8-36 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
+| P8-37 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
+| P8-38 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
 | P8-39 | done | Decisions (owner, 23 Dec): no "dabeer.ai" or "subscribe" in any video (narration, screen, captions, chapters); Kokoro `am_fenrir` for every lesson, never the owner's voice; lab videos off the site until re-made | Decision | You |
-| P8-40 | done | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back): `clear_youtube_lab_videos` / `restore_youtube_lab_videos` (lab ids, `--course`, `--all`), id kept in `video_pipeline_labs.youtube_id`. PR #430 | Backend | Claude |
-| P8-41 | todo | Re-make the ~50 lab videos as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
+| P8-40 | done | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back): `clear_youtube_lab_videos` / `restore_youtube_lab_videos` (lab ids, `--course`, `--all`), id kept in `video_pipeline_labs.youtube_id`. PR #430; run 25 Dec: 158 YouTube lab videos taken off the site, ids kept (`restore_youtube_lab_videos` puts them back) | Backend | Claude |
+| P8-41 | todo | Re-make the 158 lab videos (and the Docker capstone review, a screen recording) as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
 
