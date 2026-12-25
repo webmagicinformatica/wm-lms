@@ -30,7 +30,7 @@ The old Capstone Review was a screen recording. It is now a normal scripted less
 **The shared "Docker in CI with GitHub Actions" lesson** (`ee639cb2…`) is also linked from the GH-200, DevSecOps and CI/CD courses.
 
 - It was rewritten and rendered first, keeping its lesson id, so all 4 courses play the new 268 s video.
-- Its notes are replaced once it has the key `docker.32`. The importer never keys a keyless shared lesson, so this needs the `set_lesson_key` script (wm-lms #494).
+- Its notes are replaced too. The importer never keys a keyless shared lesson, so `set_lesson_key` (wm-lms #494, runs 51722210925 dry and 51722319505 applied) gave it the key `docker.32`, and import 51722654129 replaced its notes. `find_text` (run 51722815683) shows the new notes on the lesson, which all 4 courses link.
 
 ## Checks
 
