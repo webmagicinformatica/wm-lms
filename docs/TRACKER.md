@@ -457,10 +457,10 @@ price (FP-00). Same topic, audience and roughly the same section and lesson orde
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| OC2-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the order; keep the current price (₹75, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup); labs get full written guides, no lab videos needed. Learners (run 51695156003): PUBLISHED, 38 YouTube lessons, 9 quizzes, 17 labs; 85 enrolments (84 from ₹0 orders, 1 paid ₹75); progress 116 rows / 25 learners, quiz attempts 32 rows / 13 learners; no posts, bookmarks, notes, ratings or lab progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
-| OC2-01 | in_progress | Plan: outline script `generator/inputs/outlines/ai-for-beginners.py` (9 sections in the old order, shared `core-ai*` lessons reused) | Planning | Claude |
-| OC2-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| OC2-03 | todo | Validate, `check`, unit tests, independent reviews; fix every finding | Quality | Claude |
+| OC2-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the order; keep the current price (₹75, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup); labs get full written guides, no lab videos needed. Learners (run 51695156003): PUBLISHED, 38 YouTube lessons, 9 quizzes, 17 labs; 85 enrolments (84 from ₹0 orders, 1 paid ₹75); progress 116 rows / 25 learners, quiz attempts 32 rows / 13 learners; no posts, bookmarks, notes, ratings or lab progress → counts sent to the parent; owner asked again (progress of 25 learners resets, 1 paid): **approved 25 Dec ("Yes")**, everyone keeps access | Decision | You |
+| OC2-01 | done | Plan: outline script `generator/inputs/outlines/ai-for-beginners.py`: 9 sections in the old order, 39 lessons (17 reused shared lessons with videos, 22 new), 19 labs, 9 quizzes | Planning | Claude |
+| OC2-02 | done | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC2-03 | in_progress | Validate, `check`, unit tests, independent reviews; fix every finding | Quality | Claude |
 | OC2-04 | todo | Replace import on the Published course with `rebuild_published` + `--clear-progress` (wm-lms #453, wm-content #103), backup first; enrolments unchanged | Content | Claude |
 | OC2-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
 | OC2-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
