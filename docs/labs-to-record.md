@@ -48,3 +48,11 @@ When a video is attached, remove the row.
 | `designing-and-implementing-microsoft-devops-solutions.13-2` | Connect Azure DevOps to Defender for Cloud DevOps security, and scan a container image in GitHub Actions | Agentic DevOps Engineer Expert (AZ-401) | Azure subscription (Defender for Cloud) + Azure DevOps + GitHub | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.14-2` | Alert on failed pipeline runs, chart work in GitHub Projects insights, and stream Azure DevOps audit events to Log Analytics | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps (Entra-backed for auditing), GitHub, Azure subscription | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.14-3` | Inspect CPU, memory, disk and network with VM insights and KQL, and ask Azure Copilot why a VM is busy | Agentic DevOps Engineer Expert (AZ-401) | Azure subscription (small VM) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.02-1` | One service, three signals: Prometheus's own metrics, logs and traces | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.02-2` | Watch targets come and go with DNS service discovery | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.04-2` | Send samples to a central Prometheus with remote write, and pull with federation | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.05-2` | Time in PromQL: offset, @, staleness and the HTTP API | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.06-2` | PromQL drill: write the query for each question | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.08-3` | Expose custom metrics with the node exporter's textfile collector and lint them with promtool | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.09-2` | Inhibit, time-limit and silence alerts with Alertmanager and amtool | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.11-1` | Try Prometheus 3: native histograms, the OTLP receiver and UTF-8 names | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
