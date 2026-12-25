@@ -426,8 +426,8 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-32 | todo | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1 | Content | Claude |
 | LAB-33 | todo | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-34 | todo | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only | Content | Claude |
-| LAB-35 | in_progress | `ckad-exam-prep`: 15 → 19 labs (+4); gaps: D5 | Content | Claude |
-| LAB-36 | todo | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4); gaps: D1, D3 | Content | Claude |
+| LAB-35 | done | `ckad-exam-prep`: 15 → 19 labs (+4) (wm-content #126) | Content | Claude |
+| LAB-36 | in_progress | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4); gaps: D1, D3 | Content | Claude |
 | LAB-37 | todo | `hashicorp-vault-associate-exam-prep`: 20 → 24 labs (+4); gaps: D4, D8, D9 | Content | Claude |
 | LAB-38 | todo | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only | Content | Claude |
 | LAB-39 | todo | `github-administration-gh-100-exam-prep`: 21 → 23 labs (+2); gaps: D5 | Content | Claude |
@@ -454,9 +454,9 @@ the description" or "free course" wording; Kokoro `am_fenrir`.
 | OC1-02 | done | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py`: 18 lessons, 8 labs, 3 quizzes (wm-content #117) | Content | Claude |
 | OC1-03 | done | Validate 0/0, `check` 0 problems, unit tests OK; three independent reviews (labs and quizzes 15 findings, lessons 1–8 15, lessons 9–18 18), every finding fixed (wm-content #117) | Quality | Claude |
 | OC1-04 | done | Replace import with `rebuild_published` and `clear_progress`: dry run 51699311655, import run 51699997046 from the branch (backup first; 12 YouTube lessons, 3 quizzes, 4 labs, 3 sections and 2 progress rows removed; 18 lessons, 8 labs, 3 quizzes added; the import was run by the parent because this session's permission check stopped the destructive step), then wm-content #117 merged; enrolments still 5 (run 51700267388) | Content | Claude |
-| OC1-05 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video: renderer #132 (18 jobs, `kokoro:am_fenrir`), 18 lessons claimed (run 51700942237), daily run 51701091369 | Content | Claude |
-| OC1-06 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc1-prompting-for-professionals.md`, CHANGELOG | Quality | Claude |
-| OC1-07 | todo | Keep the current price (₹59) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| OC1-05 | done | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video: renderer #132 (18 jobs, `kokoro:am_fenrir`), 18 lessons claimed (run 51700942237), daily run 51701091369; all 18 lessons have our video (`{'S3': 18}`, run 51702236943) | Content | Claude |
+| OC1-06 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab): no horizontal scroll, 0 console errors; all 26 lesson and lab pages have no youtube.com iframe and no banned words; report `testing/oc1-prompting-for-professionals.md`, CHANGELOG (this PR) | Quality | Claude |
+| OC1-07 | done | Price and publish: `set_course_price_and_publish ... 59 publish` dry run 51702368484 says "no change" (already Published at ₹59 with free previews), so no `--apply` and no launch email | Publishing | Claude |
 
 ## Course build: AI for Beginners (old course rebuild) (owner, 24–25 Dec)
 
