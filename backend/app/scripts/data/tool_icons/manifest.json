@@ -864,6 +864,62 @@
    "kind": "TOOL",
    "url": "https://cdn.simpleicons.org/vllm",
    "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Amazon ECS",
+   "kind": "TOOL",
+   "file": "aws-ecs.svg",
+   "source": "renderer logo library `aws-ecs` (Amazon ECS): https://aws.amazon.com/architecture/icons/"
+  },
+  {
+   "name": "FastAPI",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/fastapi",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "HCL",
+   "kind": "TOOL",
+   "file": "hashicorp.svg",
+   "source": "renderer logo library `hashicorp` (HashiCorp): https://simpleicons.org/",
+   "note": "HashiCorp's mark: the HashiCorp Configuration Language has no mark of its own (Simple Icons' `hcl` is HCLTech, a different company)"
+  },
+  {
+   "name": "LangGraph",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/langgraph",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Maven",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/apachemaven",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Model Context Protocol",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/modelcontextprotocol",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Postman",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/postman",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "SonarQube",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/sonarqubeserver",
+   "source": "Simple Icons (CC0 brand marks)"
+  },
+  {
+   "name": "Terraform Associate",
+   "kind": "CERT",
+   "file": "terraform.svg",
+   "source": "renderer logo library `terraform` (Terraform): https://simpleicons.org/",
+   "note": "uses the Terraform mark (the product the certification covers)"
   }
  ],
  "course_tools": {

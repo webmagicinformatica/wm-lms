@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (Tool logos on the live site, TL-03 and TL-06)
+
+- **138 tools that showed only a letter now show their official logo** on course pages, the catalogue and the
+  home page (`set_tool_icons --apply` after #444). systemd's generic gear is replaced by its own mark, and AWS
+  Foundation lists Amazon CloudWatch among its tools.
+- **9 more logos** for tools that courses gained after the audit: the Terraform Associate certification, Amazon ECS,
+  FastAPI, HCL (HashiCorp's mark), LangGraph, Maven, Model Context Protocol, Postman and SonarQube. Official files
+  only; 10 tools still have no official file (TL-05). Report: `docs/testing/tool-logos-audit.md`.
+
 ## 25 Dec 2026 (AWS Foundation rebuilt, OC4)
 
 - **AWS Foundation now plays our own videos.** Its 39 YouTube lessons are replaced by 56 short animated lessons from
