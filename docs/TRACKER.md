@@ -418,7 +418,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-24 | done | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5. 8 labs added (wm-content #122) | Content | Claude |
 | LAB-25 | done | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8) (wm-content #110) | Content | Claude |
 | LAB-26 | done | `cka-exam-prep`: 15 → 22 labs (+7) (wm-content #113) | Content | Claude |
-| LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
+| LAB-27 | done | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only. 6 labs added, 10 → 16 (wm-content #129); an Agent Search lab was left out (console flow and cost unconfirmed) | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
 | LAB-29 | done | `cloud-computing-fundamentals`: 8 → 14 labs (+6) (wm-content #120) | Content | Claude |
 | LAB-30 | done | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1; 6 labs added (wm-content #124) | Content | Claude |
