@@ -430,9 +430,9 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-36 | done | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4) (wm-content #132) | Content | Claude |
 | LAB-37 | done | `hashicorp-vault-associate-exam-prep`: 15 → 19 labs (+4) (wm-content #135) | Content | Claude |
 | LAB-38 | done | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only. wm-content #138 | Content | Claude |
-| LAB-39 | done | `github-administration-gh-100-exam-prep`: 21 → 23 labs (+2) (wm-content #140) | Content | Claude |
-| LAB-40 | in_progress | `capa-argo-exam-prep`: 17 → 18 labs (+1); gaps: D4 | Content | Claude |
-| LAB-41 | in_progress | `cks-exam-prep`: 17 → 18 labs (+1); gaps: SH | Content | Claude |
+| LAB-39 | done | `github-administration-gh-100-exam-prep`: 21 → 24 labs (+3) (wm-content #140, #146) | Content | Claude |
+| LAB-40 | done | `capa-argo-exam-prep`: 17 → 19 labs (+2) (wm-content #144) | Content | Claude |
+| LAB-41 | done | `cks-exam-prep`: 17 → 19 labs (+2) (wm-content #145) | Content | Claude |
 | LAB-42 | done | `generative-ai-on-aws-bedrock`: 13 → 14 labs (+1); gaps: ratio only. wm-content #139 | Content | Claude |
 | LAB-43 | done | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5. 1 lab added (wm-content #133) | Content | Claude |
 | LAB-44 | done | `llmops-running-ai-in-production`: 13 → 14 labs (+1) (wm-content #141) | Content | Claude |
