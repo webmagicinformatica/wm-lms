@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 90** · 25 Dec 2026
+**Version 91** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -858,6 +858,26 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
     progress says one combined % with the split ("6/12 lessons · 2/5 labs") where there is room.
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
+
+### Old-course rebuild: Prompting for Professionals (`ai-at-work-prompting-for-professionals`) · improved before building (v91)
+
+Owner (24 Dec): "Yeah, do it as quickly as possible"; 25 Dec: "Yes to all" (start this rebuild; merge #453). Own
+session, process of brief `docs/briefs/cb45.md`; tracker "Course build: Prompting for Professionals (old course
+rebuild)" (OC1-xx).
+
+- **What was there** (run 51695201833): PUBLISHED, ₹59, 3 sections, 12 YouTube lessons, 4 labs, 3 quizzes; 5
+  enrolments, all from ₹0 orders; 2 progress rows from 1 learner; nothing else. Under "Replace; tiny progress is fine"
+  it was replaced in place with `rebuild_published` and `--clear-progress` (backup first); everyone keeps access; the
+  price stays ₹59 (FP-00).
+- **Shape:** the old three parts in the old order, 18 course-only lessons (the old 12 topics plus start-here, giving
+  AI your own material, thinking/research/agent modes, custom instructions and memory, projects and custom
+  assistants, safe use split from the kit), 8 full written labs with made-up practice material (no lab videos), 3
+  quizzes. No shared lesson fit a non-technical course. Outline script wm-content
+  `generator/inputs/outlines/ai-at-work-prompting-for-professionals.py`.
+- **Current state taught (25 Dec):** assistant features described qualitatively (modes, research with sources,
+  memory controls, temporary chats, custom instructions, projects, GPTs/Gems/Copilot agents) with "check the current
+  help pages"; no versions, prices or plan limits; laws (DPDP Act, GDPR, EU AI Act) named only generally.
+- **Words:** none of the old brand, video-platform or "free course" wording; Kokoro `am_fenrir`.
 
 ### Old-course rebuild: AI Builder (`ai-builder`) · improved before building (v88)
 
