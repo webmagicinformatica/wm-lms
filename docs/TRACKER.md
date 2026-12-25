@@ -410,7 +410,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-15 | done | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only; 12 labs added (wm-content #112) | Content | Claude |
 | LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
 | LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
-| LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
+| LAB-18 | done | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3; 10 labs added (wm-content #116) | Content | Claude |
 | LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
@@ -422,7 +422,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
 | LAB-29 | todo | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
-| LAB-30 | todo | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
+| LAB-30 | in_progress | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
 | LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-32 | todo | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1 | Content | Claude |
 | LAB-33 | todo | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
