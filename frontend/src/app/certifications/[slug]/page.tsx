@@ -144,8 +144,9 @@ export async function generateMetadata({
  * amount. Rate checked 24 Dec 2026 (₹92.89); refresh it with the monthly report. */
 const USD_TO_INR = 93;
 function withRupees(fee: string | null | undefined): string | null | undefined {
-  if (!fee || /₹|INR|rupee/i.test(fee)) return fee;
-  const m = fee.match(/(?:USD|US\$|\$)\s?(\d+(?:,\d{3})*(?:\.\d+)?)|(\d+(?:,\d{3})*(?:\.\d+)?)\s?USD/i);
+  // A US price where India's differs (Microsoft) would mislead "cost in India" readers.
+  if (!fee || /₹|INR|rupee|varies by country|United States/i.test(fee)) return fee;
+  const m = fee.match(/(?:USD|US\$|\$)\s?(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s?USD)?|(\d+(?:,\d{3})*(?:\.\d+)?)\s?USD/i);
   if (!m) return fee;
   const usd = Number((m[1] ?? m[2]).replace(/,/g, ""));
   if (!Number.isFinite(usd) || usd <= 0) return fee;

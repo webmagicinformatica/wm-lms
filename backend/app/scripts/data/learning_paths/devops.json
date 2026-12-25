@@ -15,11 +15,11 @@
     },
     {
       "question": "What is the syllabus of this DevOps course path?",
-      "answer": "Seven courses that are live today, in this order: CI/CD with GitHub Actions, Linux, Git and GitHub, Docker, Kubernetes, Terraform, and DevSecOps. Ansible, Jenkins, GitOps with Argo CD, observability, platform engineering and AIOps are coming soon. Each course page has its full syllabus, section by section."
+      "answer": "The whole DevOps toolchain, one course per step: CI/CD with GitHub Actions, Linux, Git and GitHub, Docker, Kubernetes, Terraform and Ansible, Jenkins, GitOps with Argo CD, observability, DevSecOps, platform engineering and SRE, and AIOps. The list above shows which are live and which are coming soon, and each course page has its full syllabus, section by section."
     },
     {
       "question": "Is this a DevOps roadmap?",
-      "answer": "Yes. It covers the DevOps toolchain step by step: Linux and Git as the foundations, then Docker and Kubernetes, then infrastructure as code with Terraform, then pipelines and security. If you already know Linux and Git, start with CI/CD with GitHub Actions. Every course has hands-on labs."
+      "answer": "Yes. It covers DevOps step by step: Linux and Git as the foundations, then Docker and Kubernetes, then infrastructure as code, then pipelines, GitOps, observability and security. If you already know Linux and Git, start with CI/CD with GitHub Actions. Every course has hands-on labs."
     },
     {
       "question": "Is there a career track for this?",
