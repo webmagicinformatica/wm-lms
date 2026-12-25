@@ -95,6 +95,14 @@ const COURSES = [
     accent: "#c4b5fd",
   },
   {
+    slug: "ansible-for-beginners",
+    glow: "#ee0000", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#2b2b2b,#0b0b0b)", mark: colored(icon("ansible"), "#fff") },
+    tiles: [colored(icon("ubuntu"), "#E95420"), colored(icon("rockylinux"), "#10B981"), colored(icon("docker"), "#2496ED"),
+      colored(icon("redhat"), "#EE0000"), colored(icon("githubactions"), "#2088FF"), g("terminal", "#111827")],
+    accent: "#fca5a5",
+  },
+  {
     slug: "terraform-associate-004-prep",
     glow: "#844fba", glow2: "#22d3ee",
     centre: { bg: "linear-gradient(145deg,#a274db,#6a3aa6)", mark: colored(icon("terraform"), "#fff") },
@@ -373,7 +381,7 @@ const COURSES = [
     slug: "observability-prometheus-grafana-opentelemetry",
     glow: "#f46800", glow2: "#425cc7",
     centre: { bg: "linear-gradient(145deg,#ffa04d,#e05600)", mark: W("grafana") },
-    tiles: [c("prometheus", "#E6522C"), c("opentelemetry", "#425CC7"), c("jaeger", "#66CFE3"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), c("linux", "#111827")],
+    tiles: [c("prometheus", "#E6522C"), c("opentelemetry", "#425CC7"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), c("python", "#3776AB"), g("chart", "#16A34A")],
     accent: "#fb923c",
   },
   {

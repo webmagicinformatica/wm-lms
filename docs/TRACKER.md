@@ -459,11 +459,11 @@ lives in `wm-content`; this repo gets docs and the tracker.
 | CB50-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 34 new lessons, 12 quizzes, 15 lab guides on wm-content branch `claude/cb50-platform-sre`; lab commands checked against podinfo, Prometheus, Sloth and k6 in containers | Content | Claude |
 | CB50-04 | done | Validate (0 errors), `check` (0 problems), unit tests (108 pass), two independent reviews (sections 1-6: 18 findings; 7-12: 12 findings), every finding fixed and re-checked (wm-content #156) | Quality | Claude |
 | CB50-05 | done | Import: wm-content #156 dry run (34 new lessons, 12 shared, 15 labs, 12 quizzes), merged; import run 51735351524 created the course content as Coming soon | Content | Claude |
-| CB50-06 | in_progress | Renderer #137 merged (34 English jobs, all `course_title: ""`, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 34 (run 51736290088); `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB50-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB50-08 | in_progress | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo CD, Helm, GitHub tiles) and `set_course_images` | Content | Claude |
-| CB50-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb50-platform-sre.md`, CHANGELOG | Quality | Claude |
-| CB50-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about tool logos that show a letter | Publishing | Claude |
+| CB50-06 | done | Renderer #137 merged (34 English jobs, all `course_title: ""`, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 34 (run 51736290088); `daily` 51738251960 dispatched by hand when nothing was running or waiting: all 34 succeeded; 46 of 46 lessons with video (run 51750968644) | Content | Claude |
+| CB50-07 | done | Every video names no course (P10-41/42): new jobs `course_title: ""`; the 12 reused videos rendered to opening and end stills with the current renderer: no course named (`testing/screenshots/cb50-reused-stills-1..2.jpg`; two LLMOps end cards say "Next: …", noted) | Quality | Claude |
+| CB50-08 | done | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo, Helm, GitHub tiles, #516) and `set_course_images --replace` (run 51738016920); `/opengraph-image` checked | Content | Claude |
+| CB50-09 | done | Live checks desktop 1440 and iPhone 13 (course page, free lesson with video, free lab, paid lesson → login): no horizontal scroll, 0 console errors; report `testing/cb50-platform-sre.md`; CHANGELOG | Quality | Claude |
+| CB50-10 | done | Published at ₹129 (46 lessons): `set_course_price_and_publish` dry run 51751215297, `--apply` 51751499578 (1 launch announcement). Sloth, k6, Chaos Mesh and Backstage show a letter in "Tools you'll learn": told the parent | Publishing | Claude |
 ## Course build: GitOps with Argo CD (owner, 25 Dec)
 
 `gitops-with-argo-cd`, row 48 of `curriculum-resume.md` (existing empty Coming-soon shell, content filled), wave 10,
@@ -567,6 +567,49 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-06 | done | Reused lessons' jobs checked: `course_title` "", no course or exam wording (aws-ops.02 and sysops.19 left out); stills were checked when their own courses shipped | Quality | Claude |
 | OC4-07 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; 0 youtube iframes on 75 pages), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
 | OC4-08 | done | Price kept: PUBLISHED at ₹75 throughout (rebuild_published keeps status and price; confirmed by learner records and the live page) | Publishing | Claude |
+
+## Course build: Ansible: Zero to Pro (owner, 25 Dec)
+
+`ansible-for-beginners`, row 47 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 10,
+its own session (brief `docs/briefs/cb47.md`; plan BLUEPRINT "Course build: Ansible: Zero to Pro"). Written in the
+session, no API key. Not an exam course: no mock-test pack. Owns the shared `ansible.*` lessons (registry wm-content
+`generator/inputs/ansible-shared.md`). Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB47-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key; English only; shared `ansible.*` lessons; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726374682): Coming soon, ₹250, 26 old lessons (no videos), 1 quiz, 0 labs; 30 enrolments (29 manual, 1 free), one ₹0 order, no progress or other learner records → replace, everyone keeps access; counts sent to the parent. No shorter duplicate Ansible course to retire | Decision | You |
+| CB47-01 | done (wm-content #153) | Research 25 Dec: ansible-core 2.22.1, Ansible 15.1.0, the 2.19–2.22 changes, navigator/builder/lint/Molecule 26.x, AWX paused, AAP 2.7; registry `ansible-shared.md` with `ansible.01`–`.39` (wm-content #153) | Planning | Claude |
+| CB47-02 | done (wm-content #153) | Plan: 12 sections, 44 lessons (39 new shared, 2 course-only, 3 reused), 21 labs in a Codespace managing a Docker fleet (Ubuntu 24.04 and Rocky Linux 10 with SSH and systemd), 12 quizzes; outline script `generator/inputs/outlines/ansible-for-beginners.py` | Planning | Claude |
+| CB47-03 | done (wm-content #160) | Write lessons (`lesson.md`, `video.json`), lab guides (every command run with ansible-core 2.22) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB47-04 | done (wm-content #160) | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding (validate 0/0, check 0, unit tests OK; review 2: 1 high, 5 medium, 5 low, all fixed) | Quality | Claude |
+| CB47-05 | done (wm-content #160) | Import: merge (Coming soon), replace dry run, replace import with backup first; enrolments unchanged (`course_learner_records`) (push import ok; replace run 51747558107, backup `course-backups/` first; 26 old lessons, 1 quiz, 6 sections removed; enrolments still 30, run 51747650629) | Content | Claude |
+| CB47-06 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video (renderer #139: 41 jobs, all `course_title: ""`, slug last in `order.txt`; claim run 51748148585: 41 lessons; a `daily` run was already pending, so none dispatched yet) | Content | Claude |
+| CB47-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (the 3 reused videos were published after the 22 Dec re-render cutoff; stills rendered with the current renderer show only the brand, lesson title and subtitle; narration search found no course name; `testing/screenshots/cb47-reused-stills.jpg`) | Quality | Claude |
+| CB47-08 | in_progress | Cover image (render.js) and `set_course_images --replace` | Content | Claude |
+| CB47-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb47-ansible.md`, CHANGELOG | Quality | Claude |
+| CB47-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent any tool showing a letter instead of a logo | Publishing | Claude |
+
+## Course build: Observability: Prometheus, Grafana and OpenTelemetry (owner, 25 Dec)
+
+`observability-prometheus-grafana-opentelemetry`, row 49 of `curriculum-resume.md` (existing Coming-soon course,
+content replaced), wave 10, its own session (brief `docs/briefs/cb49.md`; plan BLUEPRINT "Course build: Observability"). Written in
+the session, no API key. Not an exam course: no mock-test pack. Reuses the CB7 Prometheus lessons (`obs-prometheus.*`,
+`obs-grafana.*`, `core-obs.*`) and owns the new shared `obs.*` family (registry wm-content
+`generator/inputs/obs-shared.md`). Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB49-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; reuse CB7 and `k8s-*` lessons, own `obs.*`; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726335214): Coming soon, ₹0, 0 sections, 0 lessons, 0 enrolments, 0 orders, no learner records → nothing to replace, the import fills it; no shorter duplicate course to retire; counts sent to the parent | Decision | You |
+| CB49-01 | done | Research 25 Dec (Prometheus 3.17, Alertmanager 0.35, Grafana 13.4 with dynamic dashboards and Git Sync GA, Collector 0.167, OTel Python 1.46, OBI 1.0, profiles signal alpha, Loki 3.7, Promtail EOL 2 Mar 2026, Alloy 1.23, Tempo 3.x new architecture, Jaeger 2.23, kube-prometheus-stack 96) and registry `obs-shared.md` with `obs.01`–`.23` (wm-content #150) | Planning | Claude |
+| CB49-02 | done | Plan: 16 sections, ~58 lessons (23 new shared `obs.*`, 3 course-only, ~32 reused), ~22 labs (Docker Compose in a Codespace; two in a kind cluster), 16 quizzes; outline script `generator/inputs/outlines/observability-prometheus-grafana-opentelemetry.py` | Planning | Claude |
+| CB49-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (every command run in this sandbox on the pinned images) and quizzes, saved through `tools/ingest_answers.py`. 58 lessons, 24 labs, 16 quizzes; Kubernetes labs run end to end on a GitHub runner (kind can't run in the sandbox) | Content | Claude |
+| CB49-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding. Done 25 Dec: sections 1–8 (5 must-fix, 10 should-fix, nits) and 9–16 (2 must-fix, 11 should-fix, nits), all fixed or answered; quiz option lengths balanced (wm-content #159) | Quality | Claude |
+| CB49-05 | done | Import: merge (Coming soon), check the course page. wm-content #159, Import run 51745536042: 16 sections, 26 new lessons, 32 shared, 24 labs, 16 quizzes; live page Coming soon | Content | Claude |
+| CB49-06 | done | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video. Done 25 Dec: renderer #138 (26 jobs, `course_title` ""), `order.txt`, claimed 26 (run 51746859176), daily run 51749571082 published 26 of 26; 58 of 58 lessons have videos | Content | Claude |
+| CB49-07 | done | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42). Done 25 Dec: 32 reused jobs `course_title` "", stills of all 32 (wm-lms #518) and 2 new videos show no course name | Quality | Claude |
+| CB49-08 | done | Cover image (render.js) and `set_course_images`. Done 25 Dec: new cover (wm-lms #518), `set_course_images --replace` run 51748472527 | Content | Claude |
+| CB49-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG. Done 25 Dec: course, lesson 1 and lab 1 at 1440 and iPhone 13, no horizontal scroll, 0 console errors; report `docs/testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
+| CB49-10 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo. Done 25 Dec: published at ₹149 (dry run 51752629167, `--apply` 51752816148, one launch announcement); Grafana Loki, Tempo and Alloy show a letter, told the parent | Publishing | Claude |
 
 ## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
 
