@@ -412,28 +412,28 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-18 | done | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3; 10 labs added (wm-content #116) | Content | Claude |
 | LAB-19 | done | `aws-certified-cloud-practitioner`: 13 → 24 labs (+11); gaps: D1, D4. wm-content #115 | Content | Claude |
 | LAB-20 | done | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5. wm-content #123 (an Agents Classic lab was dropped: closed to new customers since 30 Jul 2026) | Content | Claude |
-| LAB-21 | in_progress | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
-| LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
+| LAB-21 | done | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4. wm-content #128 | Content | Claude |
+| LAB-22 | done | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only. wm-content #131 | Content | Claude |
 | LAB-23 | done | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only; 7 labs added (wm-content #119) | Content | Claude |
 | LAB-24 | done | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5. 8 labs added (wm-content #122) | Content | Claude |
 | LAB-25 | done | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8) (wm-content #110) | Content | Claude |
 | LAB-26 | done | `cka-exam-prep`: 15 → 22 labs (+7) (wm-content #113) | Content | Claude |
 | LAB-27 | done | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only. 6 labs added, 10 → 16 (wm-content #129); an Agent Search lab was left out (console flow and cost unconfirmed) | Content | Claude |
-| LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
+| LAB-28 | done | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4. wm-content #134 | Content | Claude |
 | LAB-29 | done | `cloud-computing-fundamentals`: 8 → 14 labs (+6) (wm-content #120) | Content | Claude |
 | LAB-30 | done | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1; 6 labs added (wm-content #124) | Content | Claude |
-| LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
+| LAB-31 | done | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only. wm-content #136 | Content | Claude |
 | LAB-32 | done | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1; 5 labs added (wm-content #125) | Content | Claude |
 | LAB-33 | done | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only; 5 labs added (wm-content #127) | Content | Claude |
 | LAB-34 | done | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only; 4 labs added (wm-content #130) | Content | Claude |
 | LAB-35 | done | `ckad-exam-prep`: 15 → 19 labs (+4) (wm-content #126) | Content | Claude |
 | LAB-36 | done | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4) (wm-content #132) | Content | Claude |
 | LAB-37 | done | `hashicorp-vault-associate-exam-prep`: 15 → 19 labs (+4) (wm-content #135) | Content | Claude |
-| LAB-38 | todo | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only | Content | Claude |
+| LAB-38 | done | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only. wm-content #138 | Content | Claude |
 | LAB-39 | in_progress | `github-administration-gh-100-exam-prep`: 21 → 23 labs (+2); gaps: D5 | Content | Claude |
 | LAB-40 | todo | `capa-argo-exam-prep`: 17 → 18 labs (+1); gaps: D4 | Content | Claude |
 | LAB-41 | todo | `cks-exam-prep`: 17 → 18 labs (+1); gaps: SH | Content | Claude |
-| LAB-42 | todo | `generative-ai-on-aws-bedrock`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
+| LAB-42 | done | `generative-ai-on-aws-bedrock`: 13 → 14 labs (+1); gaps: ratio only. wm-content #139 | Content | Claude |
 | LAB-43 | done | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5. 1 lab added (wm-content #133) | Content | Claude |
 | LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
 | LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
