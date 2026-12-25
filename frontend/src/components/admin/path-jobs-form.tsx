@@ -24,8 +24,8 @@ export function PathJobsForm({
       <p className="text-sm text-muted">
         These show in the &ldquo;Jobs this {noun === "path" ? "path prepares you for" : "certification helps you get"}
         &rdquo; section of the public page. Open jobs on our job board match when their title contains one of the
-        keywords below, or when they share at least two skills with the courses on this {noun} (course tools and
-        tags). The section is hidden while there are no roles and no matching jobs.
+        keywords below as whole words. With no keywords, jobs match by sharing at least two skills with the courses
+        on this {noun} instead. The section is hidden while there are no roles and no matching jobs.
       </p>
 
       <FieldGroup title="Job roles (up to 6)">

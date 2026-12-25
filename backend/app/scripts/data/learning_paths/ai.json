@@ -1,0 +1,88 @@
+{
+  "slug": "ai",
+  "outcomes": [
+    "Use AI tools well at work and write prompts that give reliable results",
+    "Automate work with no-code AI workflows",
+    "Build LLM apps and agents with Python",
+    "Run AI apps in production and use AI coding assistants"
+  ],
+  "audience": "Anyone learning AI, from beginners to developers building AI products.",
+  "prerequisites": "None for the first courses.\nBasic Python for AI Builder and the courses after it.",
+  "faqs": [
+    {
+      "question": "Where should I start?",
+      "answer": "Start with AI for Beginners. If you don't code, continue with Prompting for Professionals and AI Automation With n8n. If you do, go on to AI Builder, AI Agents and LLMOps."
+    },
+    {
+      "question": "Is there a career track for this?",
+      "answer": "Yes: Generative AI Engineer, Forward Deployed Engineer and AI Solutions Architect for engineers, and AI-Powered Professional for everyone else."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole path with Premium?",
+      "answer": "Yes. Premium includes every available course in this path and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-for-beginners",
+      "stage": "Start here"
+    },
+    {
+      "slug": "ai-at-work-prompting-for-professionals",
+      "stage": "Use AI (no code)"
+    },
+    {
+      "slug": "ai-automation-with-n8n",
+      "stage": "Use AI (no code)"
+    },
+    {
+      "slug": "ai-builder",
+      "stage": "Build with AI"
+    },
+    {
+      "slug": "ai-coding-assistants-for-engineers",
+      "stage": "Build with AI"
+    },
+    {
+      "slug": "ai-agents-in-practice",
+      "stage": "Build with AI"
+    },
+    {
+      "slug": "llmops-running-ai-in-production",
+      "stage": "Run AI in production"
+    },
+    {
+      "slug": "generative-ai-on-aws-bedrock",
+      "stage": "Run AI in production"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "AI Engineer / Generative AI Engineer",
+      "summary": "Builds LLM apps: RAG, agents, APIs, evaluation.",
+      "experience": "0–5 years"
+    },
+    {
+      "title": "AI Automation Specialist",
+      "summary": "No-code AI workflows with n8n, Make or Zapier.",
+      "experience": "0–3 years"
+    },
+    {
+      "title": "Forward Deployed Engineer",
+      "summary": "Builds AI solutions inside customer teams.",
+      "experience": "2–5+ years"
+    }
+  ],
+  "job_keywords": [
+    "ai engineer",
+    "generative ai",
+    "genai",
+    "llm",
+    "ai automation",
+    "forward deployed"
+  ]
+}

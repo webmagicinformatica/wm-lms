@@ -13,5 +13,31 @@
       "slug": "google-cloud-generative-ai-leader-exam-prep",
       "stage": "Exam prep"
     }
+  ],
+  "job_roles": [
+    {
+      "title": "AI Automation Specialist",
+      "summary": "Builds no-code automations with n8n, Make or Zapier connected to ChatGPT, Claude or Gemini APIs.",
+      "experience": "0–3 years"
+    },
+    {
+      "title": "AI Adoption / Enablement Specialist",
+      "summary": "Trains staff to use ChatGPT, Copilot and Gemini well, writes prompts and guides, tracks adoption.",
+      "experience": "1–3 years"
+    },
+    {
+      "title": "AI Operations Associate",
+      "summary": "Runs and monitors AI tools and workflows for a team, fixes failures, reports quality to clients.",
+      "experience": "0–2 years (freshers welcome)"
+    }
+  ],
+  "job_keywords": [
+    "ai automation",
+    "automation specialist",
+    "ai adoption",
+    "ai enablement",
+    "prompt engineer",
+    "ai operations",
+    "n8n"
   ]
 }

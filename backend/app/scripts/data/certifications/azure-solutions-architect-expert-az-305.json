@@ -17,5 +17,35 @@
       "slug": "microsoft-azure-architect-design",
       "stage": "Exam prep"
     }
+  ],
+  "job_roles": [
+    {
+      "title": "Cloud Solutions Architect",
+      "summary": "Designs secure, scalable cloud systems for clients; leads reviews, workshops and design documents.",
+      "experience": "5–14 years; rarely entry level"
+    },
+    {
+      "title": "Cloud Migration Architect",
+      "summary": "Plans and runs moves between data centres and clouds: discovery, waves, cutover and rollback.",
+      "experience": "8+ years"
+    },
+    {
+      "title": "AWS / Azure Solutions Architect",
+      "summary": "Vendor-specific architect: landing zones, multi-account design, Well-Architected reviews, cost optimisation.",
+      "experience": "2–5 years at the low end, mostly 8+"
+    },
+    {
+      "title": "Associate Cloud Architect",
+      "summary": "Junior architect at a consultancy who designs under a lead and builds the infrastructure.",
+      "experience": "1–3 years (the realistic entry point)"
+    }
+  ],
+  "job_keywords": [
+    "cloud architect",
+    "solutions architect",
+    "solution architect",
+    "cloud solution architect",
+    "migration architect",
+    "infrastructure architect"
   ]
 }

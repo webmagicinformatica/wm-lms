@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 88** · 24 Dec 2026
+**Version 89** · 24 Dec 2026
 
 ## 1. What we're building
 
@@ -2730,11 +2730,11 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      exam-code searches and link to it. Others: AWS Solutions Architect Associate (AWS Foundation is thin: 2
      quizzes, ~4 h), Google Cloud Foundation, DevOps CI/CD, Docker: Zero to Pro, Kubernetes for Beginners, Linux
      for Beginners, Terraform for Beginners, AI for Beginners, DevSecOps. Revisited when SEO-11 has data.
-  2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo-keyword-map.md`; leaders get the
+  2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo/keyword-map.md`; leaders get the
      broad phrase ("Azure course"), exam courses their code ("AZ-104 course"). SEO titles ≤ 40 characters,
      descriptions ≤ 160. Azure Foundation's description points to all the Azure exams, not AZ-104 alone.
   3. **Links point to the leader** (SEO-10): the topic path page shows the leader first as "Start here" and
-     targets "<topic> courses"; each course in the topic links to the leader ("New to Azure? Start with Azure
+     targets "<topic> learning path" (the leader owns "<topic> course"; SEO-22); each course in the topic links to the leader ("New to Azure? Start with Azure
      Foundation"); the homepage and menu feature leaders; blog posts link their topic's leader.
   4. **Quality score** (SEO-11): admin-only, from data the site has: completion rate, lesson ratings, refunds,
      videos and recorded labs, enrolments; later Search Console clicks. High scores get the featured places;
@@ -2827,8 +2827,10 @@ From the website review (`reviews/2026-12-22-site-review.md`, P9-05). The owner 
 - **SR-02 One Premium price phrase.** A shared `premiumPrice(premium)` gives "₹499/month" while monthly auto-pay is
   offered and "₹499 / 30 days" only when it isn't (then the 30-day pass is what's sold). Every upgrade prompt, the
   header's Premium link and the Premium share image use it.
-- **SR-03 Ads.** Waiting on the owner (Y-42): the AdSense script is on every page for the pending AdSense approval
-  (Y-06), so removing it or limiting it to the blog is the owner's call.
+- **SR-03 Ads.** Owner decision (24 Dec, v89): **no ads on the website.** Remove the AdSense script from the root
+  layout, `lib/adsense.ts`, `public/ads.txt`, the AdSense hosts in the security policy (script, connect, frame) and
+  the `ads.txt` proxy exclusion; the privacy policy says we show no ads and use no advertising cookies. Admin-pasted
+  head snippets (GA/GTM) are unchanged. Check: no `googlesyndication` request or tag on live pages.
 
 ### Mock tests: buy one pack alongside Premium (`MT-xx`) · improved before building (v47)
 

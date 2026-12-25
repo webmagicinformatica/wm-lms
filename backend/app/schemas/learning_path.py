@@ -252,3 +252,15 @@ class LearningPathCatalogDetail(BaseModel):
     milestones: list[LearningPathMilestonePublic] = []
 
     model_config = {"from_attributes": True, "populate_by_name": True}
+
+
+class CourseTopicPath(BaseModel):
+    """GET /api/catalog/courses/{slug}/topic-path (SEO-10): the course's topic
+    learning path and its first course, for "New to <topic>? Start with ..."."""
+
+    path_title: str
+    path_slug: str
+    course_count: int
+    leader_title: str
+    leader_slug: str
+    is_leader: bool

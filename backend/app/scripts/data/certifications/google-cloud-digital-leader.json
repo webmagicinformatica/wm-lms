@@ -13,5 +13,26 @@
       "slug": "google-cloud-digital-leader",
       "stage": "Exam prep"
     }
+  ],
+  "job_roles": [
+    {
+      "title": "GCP DevOps / Cloud Engineer",
+      "summary": "Runs GKE, Terraform and GitHub Actions on Google Cloud.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "GCP Site Reliability Engineer",
+      "summary": "SRE work on Google Cloud: SLOs, error budgets, monitoring.",
+      "experience": "3+ years"
+    },
+    {
+      "title": "Google Cloud Architect",
+      "summary": "Designs GCP landing zones, networking, IAM and migrations.",
+      "experience": "1–3 years (associate) to 8+"
+    }
+  ],
+  "job_keywords": [
+    "gcp",
+    "google cloud"
   ]
 }

@@ -33,28 +33,22 @@ JOBS = [
 KEYS = {"kubernetes", "terraform", "aws", "docker"}
 
 
-def test_title_match_and_two_skill_overlap():
-    titles = [m.job.title for m in match_path_jobs(JOBS, ["devops"], KEYS)]
-    assert "Senior DevOps Engineer" in titles
-    assert "Platform Engineer" in titles
-    assert "Cloud Support Associate" in titles
+def test_keywords_match_titles_only():
+    # With keywords, skill overlap alone doesn't count (too loose on big paths).
+    titles = [m.job.title for m in match_path_jobs(JOBS, ["devops", "platform engineer"], KEYS)]
+    assert titles == ["Platform Engineer", "Senior DevOps Engineer"] or titles == ["Senior DevOps Engineer", "Platform Engineer"]
+    assert "Cloud Support Associate" not in titles
 
 
-def test_one_shared_skill_is_not_enough():
-    titles = [m.job.title for m in match_path_jobs(JOBS, ["devops"], KEYS)]
-    assert "Data Analyst" not in titles
-    assert "Frontend Developer" not in titles
+def test_no_keywords_falls_back_to_two_skills():
+    titles = [m.job.title for m in match_path_jobs(JOBS, [], KEYS)]
+    assert titles == ["Platform Engineer", "Cloud Support Associate"]  # 3 shared, then 2; 1 shared excluded
 
 
-def test_ranking_title_first_then_overlap_then_newest():
-    newer = job("Cloud Engineer", "Hooli", "AWS", "Docker")  # 2 shared, newer than "Cloud Support Associate"
-    matches = match_path_jobs([newer] + JOBS, ["devops"], KEYS)
-    assert [m.job.title for m in matches] == [
-        "Senior DevOps Engineer",
-        "Platform Engineer",
-        "Cloud Engineer",
-        "Cloud Support Associate",
-    ]
+def test_ranking_title_matches_by_overlap_then_newest():
+    newer = job("DevOps Lead", "Hooli")  # title match, 0 shared, newest
+    matches = match_path_jobs([newer] + JOBS, ["devops", "platform engineer"], KEYS)
+    assert [m.job.title for m in matches] == ["Platform Engineer", "DevOps Lead", "Senior DevOps Engineer"]
 
 
 def test_keywords_case_insensitive_and_no_keywords():

@@ -14,6 +14,55 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   no official logo file and keep the letter.
 - Test report: `docs/testing/tool-logos-audit.md`.
 
+
+## 24 Dec 2026 (No ads on the site, SR-03, PR #462)
+
+- **Google ads are gone from every page**, at the owner's request. Pages load about 250 KB less, and the privacy
+  policy now says we show no ads and use no advertising cookies.
+
+## 24 Dec 2026 ("Start here" on course pages, SEO-10, PR #460)
+
+- **Every course page shows where to start its topic.** An Azure exam course says "New to Microsoft Azure? Start
+  with Azure Foundation, the first course of the path", and Azure Foundation says "Start here".
+  Both link to the topic's learning path. This helps beginners who land on an exam course, and tells Google which
+  course leads each topic. It follows the order of each topic's learning path, so there is nothing to set up.
+
+## 24 Dec 2026 (Learning path pages in search, SEO-22, SEO-09, PR #458)
+
+- **Learning path pages tell Google what they are.** Search titles now read like "Microsoft Azure Learning
+  Path" or "Cloud Security Engineer Career Path" instead of just "Microsoft Azure". A short
+  description adds how many courses the path has and which one to start with. The page heading and the names on
+  cards don't change.
+- **Azure Foundation no longer competes with the AZ-104 course in search.** Its description now ends "The base for
+  every Azure certification." (wm-content #106). Keyword map: `docs/seo/keyword-map.md`.
+## 24 Dec 2026 (Share images for learning paths and certification pages)
+
+- Sharing a learning path or certification page on WhatsApp, LinkedIn, X or Slack now shows a **generated preview
+  card**, like courses already do: the brand, "Career path", "Learning path" or "Certification", the title, a few
+  facts (courses, labs, exam length) and the page's picture. A certification page uses its exam-prep course's
+  cover, and a path without its own picture uses its first course's cover.
+- New path pictures for AWS, Cloud Security Engineer and Platform Engineer / SRE (`ops/learning-path-images/`).
+
+## 24 Dec 2026 (Jobs section: only jobs with a matching title, PATH-11)
+
+- "Jobs this path prepares you for" now counts only open jobs whose **title** matches the page's roles (whole
+  words). Matching by two shared skills was too loose on large paths: the Forward Deployed Engineer page listed
+  security-architect and SRE jobs. A page with no role keywords still matches by skills.
+
+## 24 Dec 2026 (Every learning path and certification page complete, PATH-04/05/07/10)
+
+- **All 15 learning paths** now hold every course their role or topic needs, in order and grouped into stages
+  (Foundations → build → run → certify → get hired), with outcomes, who it's for, what you need before you start,
+  FAQs, and the jobs they lead to. Every one of our courses is now in at least one path. Technology paths start
+  with the topic's main course ("Start here").
+- **New GitHub path** with Git, CI/CD, Copilot, DevSecOps and all five GitHub exam preps.
+- **Five planned courses as Coming soon**, each backed by real job ads (`docs/research/path-jobs-2026-12.md`):
+  AI Agents in Practice; APIs and Integrations for AI Engineers; Cloud Security Fundamentals; Jenkins: Zero to Pro;
+  Cloud Architecture and System Design. Visitors can tap "Notify me"; lessons come in later course builds.
+- **New certification pages** for GitHub Foundations (GH-900), GitHub Actions (GH-200), GitHub Copilot (GH-300) and
+  GitHub Advanced Security (GH-500), with facts from the official exam pages.
+- Every path and certification page shows **"Jobs this path prepares you for"** with researched roles.
+
 ## 24 Dec 2026 (Jobs on path and certification pages, PATH-08, PATH-09)
 
 - **"Jobs this path prepares you for"** on every learning path and career track page, and **"Jobs this
