@@ -1,6 +1,8 @@
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import AliasChoices, BaseModel, Field
 
 from app.models.taxonomy import ToolKind
 
@@ -40,6 +42,11 @@ class ToolRead(BaseModel):
     slug: str
     kind: ToolKind
     icon_url: str | None
+    # UI-02: "dark" (flip in the dark theme), "light" (flip in the light theme),
+    # "ok" or None (not measured yet): see app/services/icon_tone.py.
+    icon_tone: Literal["dark", "light", "ok"] | None = Field(
+        default=None, validation_alias=AliasChoices("current_icon_tone", "icon_tone")
+    )
     # CERT only (optional).
     exam_code: str | None = None
     level: str | None = None

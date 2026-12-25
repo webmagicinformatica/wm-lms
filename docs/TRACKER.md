@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 240 | 6 | 58 | 22 |
+| 247 | 0 | 57 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -66,6 +66,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | What's needed | Where |
 |---|---|---|
 | Y-52 | **OK to merge PR #444: official logos for 138 tools that show only a letter** (TL-03). Adds the `set_tool_icons` script and the official logo files. After the merge Claude runs it (dry run, then `--apply`). Before/after screenshots in `testing/tool-logos-audit.md` | GitHub |
+| Y-51 | **OK to merge PR #433: tool logos readable in both themes** (UI-06). Black logos (GitHub, Anthropic…) turn light in the dark theme; the yellow Linux penguin turns gold in the light theme; the other 53 logos are untouched. Before/after screenshots in `testing/ui-icon-themes.md` | GitHub |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
@@ -256,6 +257,19 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
 
+## UI · Tool logos readable in both themes (owner, 24 Dec)
+
+Owner: "in the dark theme, black or dark icons aren't visible … if there's a light icon, its colour should change. If the icon is visible in both themes, don't change it." Plan: BLUEPRINT "UI-01..05".
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| UI-01 | done (#433) | Audit every tool logo on every surface, light and dark, desktop and phone; list the ones with poor contrast | Quality | Claude |
+| UI-02 | done (#433) | Classifier: each tool logo gets a tone (`dark`, `light`, `ok`) from its pixels against the light and dark card colours, computed once per logo URL on save and by a background sweep (new logos are automatic) | Backend | Claude |
+| UI-03 | done (#433, waits for UI-06) | Theme-aware logos: `dark` logos flip in the dark theme, `light` logos flip in the light theme (and on the always-white home rail tiles), `ok` logos untouched; official files only (P10-46) | Frontend | Claude |
+| UI-04 | done (#433) | Tests (classifier unit tests, typecheck, lint, migration), screenshots before/after, `testing/ui-icon-themes.md`, independent review | Quality | Claude |
+| UI-05 | done (#433) | CHANGELOG, HANDOFF (logo pipeline), admin help text | Docs | Claude |
+| UI-06 | blocked | Owner OK to merge #433 (site code; merging deploys). Report `testing/ui-icon-themes.md` | Decision | You |
+
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
 Plan: BLUEPRINT v47.
@@ -389,14 +403,14 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
 | LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
-| LAB-11 | in_progress | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
+| LAB-11 | done | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6; 19 labs added (wm-content #111) | Content | Claude |
 | LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
-| LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-13 | done | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only; 14 labs added (wm-content #107) | Content | Claude |
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
-| LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-15 | in_progress | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
 | LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
-| LAB-18 | todo | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
+| LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
 | LAB-19 | todo | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
@@ -1542,19 +1556,19 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-24 | done | Renderer: YouTube switched off (renderer #4); claim-first 409 is a retryable failure (renderer #3) | Renderer | Claude |
 | P8-25 | done | Site video player: core controls, chapters, phone gestures and PiP, Media Session, watermark; `chapters_url` in lesson content and a chapters write link at upload | Full stack | Claude (#152) |
 | P8-26 | done | Renderer writes `chapters.vtt` from scenes. Move the 9 YouTube lessons to Blob, then delete them from YouTube | Renderer | Claude (renderer #5, #6; YouTube copies deleted 19 Dec) |
-| P8-27 | in_progress | Old courses off YouTube, **re-rendered from their own source** with WebMagic branding (owner, 23 Dec; plan BLUEPRINT v48 "P8-27"). Sources found for all five courses' lessons; lab screen recordings have none. Items P8-30..P8-38 | Content | Claude |
+| P8-27 | done | Old courses off YouTube. **Superseded (owner, 24 Dec):** the 5 courses are rebuilt the new way (wm-content + renderer) by OC1–OC5; the re-render from the old source stopped before any upload. Kept: the lesson map and tools in `ops/yt-migration/` (#429, #432), claims (removed by the replace imports), lab videos off (P8-40) | Content | Claude |
 | P8-30 | done | Decision (owner, 23 Dec): reuse the source, change the logo, re-render; don't rewrite. Owner's-voice lines about dabeer.ai, YouTube or "free" are cut, never re-voiced | Decision | You |
-| P8-31 | in_progress | Inventory: which lessons and labs on the site still play from YouTube, matched to source folders | Content | Claude |
-| P8-32 | in_progress | Tools: `ops/yt-migration/` (brand shim, `prep.py` edits, edit specs) | Content | Claude |
+| P8-31 | done | Inventory: 188 lessons in 5 courses mapped to source folders (`ops/yt-migration/lessons.json`, #429); 158 labs with a YouTube video (dry run 25 Dec) | Content | Claude |
+| P8-32 | done | Tools: `ops/yt-migration/` (brand shim, `prep.py`, `audit.py`, `check.js`, `chapters.py`, `upload.py`, specs) (#280, #429, #432) | Content | Claude |
 | P8-33 | done | Admin scripts `claim_youtube_lessons` and `restore_youtube_lessons` (keep the YouTube id on the pipeline row, no links in logs). Reviewed by a second agent; fixed: a YouTube attach on a move claim is refused, restore never overwrites a video changed since and drops language tracks, the queue clears stale YouTube ids, odd ids skipped | Backend | Claude (#277) |
 | P8-34 | done | Pilot: AI for Beginners "How This Course Works" and Prompting lesson 1, stills to the owner for a go-ahead. Redone with Kokoro `am_fenrir` (owner, 23 Dec) | Content | Claude |
-| P8-35 | in_progress | Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check (go-ahead 23-24 Dec; top priority 24 Dec; shared rewrite rules in `prep.py`, `audit.py`, `chapters.py`, `upload.py`, `run.sh`) | Content | Claude |
-| P8-36 | in_progress | AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
-| P8-37 | in_progress | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
-| P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
+| P8-35 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** Prompting for Professionals (12) and AI for Beginners (38): edit specs, render, upload, switch, check (go-ahead 23-24 Dec; top priority 24 Dec; shared rewrite rules in `prep.py`, `audit.py`, `chapters.py`, `upload.py`, `run.sh`) | Content | Claude |
+| P8-36 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** AWS Foundation (39) and AI Builder (60): edit specs (Kokoro re-voice allowed), render, upload, switch | Content | Claude |
+| P8-37 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
+| P8-38 | done | **Superseded by OC1–OC5 (owner, 24 Dec), not done this way.** Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
 | P8-39 | done | Decisions (owner, 23 Dec): no "dabeer.ai" or "subscribe" in any video (narration, screen, captions, chapters); Kokoro `am_fenrir` for every lesson, never the owner's voice; lab videos off the site until re-made | Decision | You |
-| P8-40 | done | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back): `clear_youtube_lab_videos` / `restore_youtube_lab_videos` (lab ids, `--course`, `--all`), id kept in `video_pipeline_labs.youtube_id`. PR #430 | Backend | Claude |
-| P8-41 | todo | Re-make the ~50 lab videos as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
+| P8-40 | done | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back): `clear_youtube_lab_videos` / `restore_youtube_lab_videos` (lab ids, `--course`, `--all`), id kept in `video_pipeline_labs.youtube_id`. PR #430; run 25 Dec: 158 YouTube lab videos taken off the site, ids kept (`restore_youtube_lab_videos` puts them back) | Backend | Claude |
+| P8-41 | todo | Re-make the 158 lab videos (and the Docker capstone review, a screen recording) as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
 

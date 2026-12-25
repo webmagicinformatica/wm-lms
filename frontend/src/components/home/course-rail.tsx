@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { Tool } from "@/lib/types";
-import { ToolAvatar } from "@/components/ui/tool-icon";
+import { ToolAvatar, toolIconToneClass } from "@/components/ui/tool-icon";
 import {
   BeakerIcon,
   ChevronLeftIcon,
@@ -96,7 +96,12 @@ function CourseCard({ course, index }: { course: RailCourse; index: number }) {
                 {logos.map((tool) => (
                   <span key={tool.id} className="flex h-14 w-14 items-center justify-center rounded-xl bg-white p-2 shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={tool.icon_url!} alt="" className="h-full w-full object-contain" />
+                    <img
+                      src={tool.icon_url!}
+                      alt=""
+                      data-icon-tone={tool.icon_tone ?? undefined}
+                      className={`h-full w-full object-contain ${toolIconToneClass(tool.icon_tone, "white")}`}
+                    />
                   </span>
                 ))}
               </div>
