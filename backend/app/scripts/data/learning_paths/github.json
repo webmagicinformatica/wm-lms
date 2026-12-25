@@ -1,0 +1,93 @@
+{
+  "slug": "github",
+  "create": {
+    "title": "GitHub",
+    "kind": "TECHNOLOGY",
+    "description": "Git and GitHub from your first commit to running GitHub for a company: pull requests, GitHub Actions, Copilot, Advanced Security and administration, with prep for all five GitHub certifications.",
+    "category": "devops"
+  },
+  "outcomes": [
+    "Use Git and GitHub confidently: branches, pull requests, reviews and projects",
+    "Automate builds, tests and deployments with GitHub Actions",
+    "Use GitHub Copilot well and safely",
+    "Secure code with GitHub Advanced Security: code scanning, secret protection and supply chain",
+    "Prepare for GH-900, GH-200, GH-300, GH-500 and GH-100"
+  ],
+  "audience": "Developers, DevOps engineers and students who use GitHub, and admins who run it for a company.",
+  "prerequisites": "No Git experience needed for the first course.\nA free GitHub account.",
+  "faqs": [
+    {
+      "question": "Where should I start?",
+      "answer": "Start with Git and GitHub: Zero to Pro. Then GitHub Foundations (GH-900) for a first certificate, CI/CD with GitHub Actions and GH-200 for automation, GH-300 for Copilot, GH-500 for security and GH-100 for administrators."
+    },
+    {
+      "question": "Who runs the GitHub certifications?",
+      "answer": "GitHub, through Microsoft Learn. You book the exams online and take them with Pearson VUE. Our courses prepare you; the exams themselves are booked with GitHub."
+    },
+    {
+      "question": "Can I get the whole path with Premium?",
+      "answer": "Yes. Premium includes every available course in this path and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "git-for-beginners",
+      "stage": "Start here"
+    },
+    {
+      "slug": "github-foundations-gh-900-exam-prep",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Automate"
+    },
+    {
+      "slug": "github-actions-gh-200-exam-prep",
+      "stage": "Automate"
+    },
+    {
+      "slug": "ai-coding-assistants-for-engineers",
+      "stage": "Code with AI"
+    },
+    {
+      "slug": "github-copilot-gh-300-exam-prep",
+      "stage": "Code with AI"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Secure and administer"
+    },
+    {
+      "slug": "github-advanced-security-gh-500-exam-prep",
+      "stage": "Secure and administer"
+    },
+    {
+      "slug": "github-administration-gh-100-exam-prep",
+      "stage": "Secure and administer"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "DevOps Engineer (GitHub Actions)",
+      "summary": "Builds and secures CI/CD with GitHub Actions, including self-hosted runners and OIDC to clouds.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Build and Release Engineer",
+      "summary": "Owns release pipelines; many posts mention moving Jenkins pipelines to GitHub Actions.",
+      "experience": "2–8 years"
+    },
+    {
+      "title": "DevSecOps / GitHub Security Engineer",
+      "summary": "Configures GitHub Advanced Security: code scanning with CodeQL, secret scanning, Dependabot.",
+      "experience": "4–8 years; not entry level"
+    }
+  ],
+  "job_keywords": [
+    "github",
+    "release engineer",
+    "build engineer",
+    "devsecops"
+  ]
+}

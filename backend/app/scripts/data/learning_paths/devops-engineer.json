@@ -1,0 +1,151 @@
+{
+  "slug": "devops-engineer",
+  "outcomes": [
+    "Work confidently with Linux, networking, Git and Python scripting",
+    "Containerise apps with Docker and run them on Kubernetes",
+    "Build CI/CD pipelines with GitHub Actions and Jenkins, and deliver with GitOps",
+    "Manage infrastructure as code with Terraform and Ansible",
+    "Monitor systems and secure the pipeline",
+    "Prepare for CKA, AWS DevOps Professional or Terraform Associate, and for DevOps interviews"
+  ],
+  "audience": "Freshers, developers, testers and system administrators who want DevOps engineer jobs.\nDevOps engineers who want to fill gaps and get certified.",
+  "prerequisites": "Comfortable using a computer; no prior DevOps experience needed.\nA free GitHub account; free AWS account for the cloud labs.",
+  "faqs": [
+    {
+      "question": "What does a DevOps Engineer do?",
+      "answer": "They build and run the systems that get code from a developer's laptop to production safely: CI/CD pipelines, containers, Kubernetes, infrastructure as code, monitoring and on-call. Titles include DevOps Engineer, Build and Release Engineer and AWS or Azure DevOps Engineer."
+    },
+    {
+      "question": "Is this track for beginners?",
+      "answer": "Yes. It starts with Linux and Git. Junior DevOps and L1 support roles hire freshers; most DevOps Engineer ads ask for three or more years, so expect to start in a junior role and build projects alongside."
+    },
+    {
+      "question": "Why both GitHub Actions and Jenkins?",
+      "answer": "GitHub Actions is the modern default, and our main CI/CD course uses it. Many IT-services companies in India still run Jenkins, so the Jenkins course covers it and ends by moving a Jenkins pipeline to GitHub Actions."
+    },
+    {
+      "question": "Does this track include a certification?",
+      "answer": "Every available course gives you a certificate of completion. The certify stage prepares you for CKA, AWS Certified DevOps Engineer – Professional and HashiCorp Terraform Associate, with mock tests under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "git-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "intro-to-python",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Containers and Kubernetes"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Containers and Kubernetes"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Build and deliver"
+    },
+    {
+      "slug": "jenkins-zero-to-pro",
+      "stage": "Build and deliver"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Build and deliver"
+    },
+    {
+      "slug": "ansible-for-beginners",
+      "stage": "Build and deliver"
+    },
+    {
+      "slug": "gitops-with-argo-cd",
+      "stage": "Build and deliver"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Run and secure"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Run and secure"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Run and secure"
+    },
+    {
+      "slug": "ai-coding-assistants-for-engineers",
+      "stage": "Run and secure"
+    },
+    {
+      "slug": "aiops-for-devops-and-cloud-engineers",
+      "stage": "Run and secure"
+    },
+    {
+      "slug": "cka-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "aws-devops-engineer-professional-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "hashicorp-certified-terraform-associate",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cloud-devops-interview-prep",
+      "stage": "Get hired"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "DevOps Engineer",
+      "summary": "Builds CI/CD pipelines, containers and Kubernetes deployments, and automates cloud infrastructure with Terraform.",
+      "experience": "0–3 years at entry; most posts 3–6"
+    },
+    {
+      "title": "Junior DevOps / L1 Support Engineer",
+      "summary": "Monitors systems, handles L1 incidents, writes Bash and Python scripts, works shifts.",
+      "experience": "0–2 years"
+    },
+    {
+      "title": "Build and Release Engineer",
+      "summary": "Owns build pipelines, versioning and releases with Jenkins or GitHub Actions; migrates old pipelines.",
+      "experience": "2–8 years"
+    },
+    {
+      "title": "AWS / Azure DevOps Engineer",
+      "summary": "DevOps work tied to one cloud: EKS or AKS, IaC, cloud pipelines and cost control.",
+      "experience": "3–7 years"
+    }
+  ],
+  "job_keywords": [
+    "devops",
+    "dev ops",
+    "release engineer",
+    "build engineer",
+    "ci/cd engineer",
+    "build and release"
+  ]
+}

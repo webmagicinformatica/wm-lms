@@ -1,0 +1,29 @@
+{
+ "text": {
+  "q2": "Which two sit closest on the meaning map? Cancel my membership. Stop my monthly plan. Renew my membership.",
+  "q3": "The first two. Same intent, different words. The third one also says membership, but its meaning is almost the opposite."
+ },
+ "replace": [
+  [
+   "<span class=\"chip d qo\" id=\"qo0\">Cancel my subscription</span>",
+   "<span class=\"chip d qo\" id=\"qo0\">Cancel my membership</span>"
+  ],
+  [
+   "<span class=\"chip d qo\" id=\"qo2\">Subscribe to the newsletter</span>",
+   "<span class=\"chip d qo\" id=\"qo2\">Renew my membership</span>"
+  ],
+  [
+   "\"Subscribe\" shares a word, not the meaning.",
+   "\"Membership\" shares a word, not the meaning."
+  ],
+  [
+   "[\"subscribe\", 1]]",
+   "[\"renew\", 1]]"
+  ],
+  [
+   "const OT = [\"Cancel my subscription\", \"Stop my monthly plan\", \"Subscribe to the newsletter\"];",
+   "const OT = [\"Cancel my membership\", \"Stop my monthly plan\", \"Renew my membership\"];"
+  ]
+ ],
+ "note": "Owner, 23-24 Dec: no 'subscribe', YouTube or 'free course' wording in any video; the meaning of the lesson is kept."
+}

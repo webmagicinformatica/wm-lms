@@ -1,0 +1,46 @@
+{
+  "slug": "argo-capa",
+  "courses": [
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "gitops-with-argo-cd",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "capa-argo-exam-prep",
+      "stage": "Exam prep"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Site Reliability Engineer",
+      "summary": "Keeps production up: monitoring, alerts, SLOs, incident response, root-cause analysis and automation.",
+      "experience": "2–6 years; few true entry posts"
+    },
+    {
+      "title": "Platform Engineer",
+      "summary": "Builds the internal platform: Kubernetes, IaC, CI/CD, observability and self-service tooling for developers.",
+      "experience": "3–6 years"
+    },
+    {
+      "title": "Production / Platform Reliability Engineer",
+      "summary": "Owns platform health during set hours, runs on-call and incident playbooks.",
+      "experience": "2–5 years"
+    }
+  ],
+  "job_keywords": [
+    "site reliability",
+    "sre",
+    "platform engineer",
+    "reliability engineer",
+    "production engineer",
+    "infrastructure engineer"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "azure-cloud-path",
+  "outcomes": [
+    "Run real workloads on Microsoft Azure: identity, networking, compute, storage and monitoring",
+    "Build AI apps and agents with Microsoft Foundry and Azure OpenAI",
+    "Prepare for Azure certifications from AZ-900 to the expert exams"
+  ],
+  "audience": "Anyone starting with Azure, and Azure users preparing for certification.",
+  "prerequisites": "No Azure experience needed for Azure Foundation.\nAn Azure free account for the labs; labs include clean-up steps.",
+  "faqs": [
+    {
+      "question": "Where should I start?",
+      "answer": "Start with Azure Foundation, the hands-on introduction with a lab in every lesson. Then take AZ-900 if you want a first certificate, or go straight to AZ-104 if you want an administrator job."
+    },
+    {
+      "question": "Which certification should I take?",
+      "answer": "AZ-104 for administrator roles, AI-200 for developers, AI-103 for AI apps and agents, SC-500 for security, AZ-305 for architects and AZ-401 for DevOps. The expert exams (AZ-305, AZ-401) also need an associate certification. Each has a mock test under Mock tests."
+    },
+    {
+      "question": "Can I get the whole path with Premium?",
+      "answer": "Yes. Premium includes every available course in this path and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "azure-foundation",
+      "stage": "Start here"
+    },
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "microsoft-azure-fundamentals",
+      "stage": "Fundamentals certifications"
+    },
+    {
+      "slug": "azure-ai-fundamentals-ai-901-exam-prep",
+      "stage": "Fundamentals certifications"
+    },
+    {
+      "slug": "microsoft-certified-azure-administrator-associate",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "microsoft-certified-azure-developer-associate",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "microsoft-azure-security-technologies",
+      "stage": "Associate certifications"
+    },
+    {
+      "slug": "microsoft-azure-architect-design",
+      "stage": "Expert certifications"
+    },
+    {
+      "slug": "designing-and-implementing-microsoft-devops-solutions",
+      "stage": "Expert certifications"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Azure Administrator / Cloud Operations Engineer",
+      "summary": "Runs Azure VMs, networks, storage, identity and monitoring; AZ-104 often preferred.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Azure DevOps Engineer",
+      "summary": "Builds pipelines in Azure DevOps or GitHub Actions and runs AKS.",
+      "experience": "3–6 years"
+    },
+    {
+      "title": "Azure Cloud Architect",
+      "summary": "Designs Azure landing zones, migrations and governance.",
+      "experience": "8+ years"
+    }
+  ],
+  "job_keywords": [
+    "azure"
+  ]
+}

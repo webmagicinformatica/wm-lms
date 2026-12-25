@@ -1,0 +1,107 @@
+{
+  "slug": "devops",
+  "outcomes": [
+    "Work with Linux, Git and CI/CD every day",
+    "Containerise with Docker and run on Kubernetes",
+    "Automate infrastructure with Terraform and Ansible",
+    "Deliver with GitOps, monitor with observability tools and secure the pipeline"
+  ],
+  "audience": "Anyone learning DevOps tools, from freshers to engineers filling gaps.",
+  "prerequisites": "Comfortable using a computer; no DevOps experience needed.\nA free GitHub account for the labs.",
+  "faqs": [
+    {
+      "question": "Where should I start?",
+      "answer": "Start with CI/CD with GitHub Actions if you already know Linux and Git; otherwise take Linux and Git first. Docker and Kubernetes come next, then infrastructure as code, then the delivery, monitoring and security courses."
+    },
+    {
+      "question": "Is there a career track for this?",
+      "answer": "Yes. The DevOps Engineer and Platform Engineer / SRE career tracks use these courses in a job-focused order and add certification and interview prep."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole path with Premium?",
+      "answer": "Yes. Premium includes every available course in this path and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Start here"
+    },
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "git-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Containers"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Containers"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Automation"
+    },
+    {
+      "slug": "ansible-for-beginners",
+      "stage": "Automation"
+    },
+    {
+      "slug": "jenkins-zero-to-pro",
+      "stage": "Automation"
+    },
+    {
+      "slug": "gitops-with-argo-cd",
+      "stage": "Deliver, monitor and secure"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Deliver, monitor and secure"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Deliver, monitor and secure"
+    },
+    {
+      "slug": "platform-engineering-and-sre",
+      "stage": "Deliver, monitor and secure"
+    },
+    {
+      "slug": "aiops-for-devops-and-cloud-engineers",
+      "stage": "Deliver, monitor and secure"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "DevOps Engineer",
+      "summary": "CI/CD, containers, Kubernetes and infrastructure as code.",
+      "experience": "0–6 years"
+    },
+    {
+      "title": "Site Reliability Engineer",
+      "summary": "Production reliability, monitoring and incident response.",
+      "experience": "2–6 years"
+    },
+    {
+      "title": "Build and Release Engineer",
+      "summary": "Owns build pipelines and releases.",
+      "experience": "2–8 years"
+    }
+  ],
+  "job_keywords": [
+    "devops",
+    "site reliability",
+    "sre",
+    "release engineer",
+    "platform engineer"
+  ]
+}

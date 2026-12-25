@@ -31,7 +31,7 @@ export default async function LearningPathsPage({
   const isCareerTrack = activeTab.kind === "CAREER_TRACK";
 
   // Paths with no courses yet aren't listed: an empty "0 courses" card reads
-  // as an unfinished site (and AdSense reviewers reject "under construction").
+  // as an unfinished site.
   const paths = (
     await publicFetch<LearningPathCatalogItem[]>(`/api/catalog/learning-paths?kind=${activeTab.kind}`).catch(
       () => [] as LearningPathCatalogItem[],

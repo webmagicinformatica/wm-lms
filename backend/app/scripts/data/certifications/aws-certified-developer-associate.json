@@ -1,0 +1,42 @@
+{
+  "slug": "aws-certified-developer-associate",
+  "courses": [
+    {
+      "slug": "intro-to-python",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "aws-certified-developer-associate",
+      "stage": "Exam prep"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "AWS Cloud Engineer / Cloud Support Associate",
+      "summary": "Builds and supports workloads on EC2, VPC, IAM, S3 and RDS.",
+      "experience": "0–3 years"
+    },
+    {
+      "title": "AWS DevOps Engineer",
+      "summary": "Runs EKS, Terraform and CI/CD on AWS.",
+      "experience": "3–7 years"
+    },
+    {
+      "title": "AWS Solutions Architect",
+      "summary": "Designs AWS systems and multi-account landing zones; often asks for the SA certificate.",
+      "experience": "2–5 years at the low end, mostly 8+"
+    }
+  ],
+  "job_keywords": [
+    "aws",
+    "amazon web services"
+  ]
+}

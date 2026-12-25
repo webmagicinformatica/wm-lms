@@ -1,0 +1,952 @@
+{
+ "ai-for-beginners": [
+  {
+   "lesson": "479ca509-8338-4e7f-a742-fd1071844f5f",
+   "title": "Learn AI From Zero, No Coding Needed: Free Course Intro",
+   "src": "ai0.1"
+  },
+  {
+   "lesson": "88634685-0d00-4019-81c5-728dc7a1d855",
+   "title": "The Only 4 AI Tools You Need to Start",
+   "src": "ai0.2"
+  },
+  {
+   "lesson": "7e97d6f9-d38b-456c-84e8-5fbbd8d3bbb9",
+   "title": "AI vs ML vs Deep Learning vs Generative AI, Explained Simply",
+   "src": "ai1.1"
+  },
+  {
+   "lesson": "80abfad9-0462-4f8a-8ad3-addd370af346",
+   "title": "How ChatGPT Actually Writes Answers (It's Guessing)",
+   "src": "ai1.2"
+  },
+  {
+   "lesson": "6bb2179c-6449-46ff-b2ae-3a538fa5cab3",
+   "title": "Tokens and Context Windows: Why AI Forgets Your Chat",
+   "src": "ai1.3"
+  },
+  {
+   "lesson": "2f3bc250-a495-4457-b8f1-52a10fc631e9",
+   "title": "Does ChatGPT Learn From Your Chats? Training vs Inference",
+   "src": "ai1.4"
+  },
+  {
+   "lesson": "a09f33f1-fb59-4b3c-a808-c34f218f55fe",
+   "title": "Why AI Makes Things Up (Hallucinations) and How to Catch It",
+   "src": "ai1.5"
+  },
+  {
+   "lesson": "7355d8f7-c9aa-42c3-b3a4-64c007225d14",
+   "title": "The 4-Part Prompt Formula That Fixes Bad AI Answers",
+   "src": "ai2.1"
+  },
+  {
+   "lesson": "b3f75e26-6e12-4d0c-95be-059e9cd539ad",
+   "title": "Few-Shot Prompting: Show AI Examples, Get Better Results",
+   "src": "ai2.2"
+  },
+  {
+   "lesson": "fd256c66-aacb-4d2b-902b-b20c066383eb",
+   "title": "\"Think Step by Step\": The Prompt Trick That Boosts AI Accuracy",
+   "src": "ai2.3"
+  },
+  {
+   "lesson": "ca8049f5-fda8-42ec-8fdf-112da7d4cc74",
+   "title": "Get Tables and JSON From ChatGPT Every Time",
+   "src": "ai2.4"
+  },
+  {
+   "lesson": "c8209514-8ca3-42d0-b0df-5fcc05cb0805",
+   "title": "Stop Saying \"Make It Better\": How Pros Iterate With AI",
+   "src": "ai2.5"
+  },
+  {
+   "lesson": "b393b0a7-947c-458f-bd0e-e5cf44561dcf",
+   "title": "Summarise a 60-Page Report in Minutes With AI (and Check It)",
+   "src": "ai3.1"
+  },
+  {
+   "lesson": "a0a99d45-eff4-4d77-92b9-a8a3a8d9ed32",
+   "title": "Write Better Emails and Reports With AI",
+   "src": "ai3.2"
+  },
+  {
+   "lesson": "84ab5345-a6ef-4b0b-8271-42be86ea713b",
+   "title": "Analyse Excel Spreadsheets With AI (and Check the Numbers)",
+   "src": "ai3.3"
+  },
+  {
+   "lesson": "6ce2c253-47a6-47cd-81f2-bfaa3efdc1d1",
+   "title": "Use AI on Images and Screenshots: Read, Extract, Explain",
+   "src": "ai3.4"
+  },
+  {
+   "lesson": "2a4f5b07-a2a9-4eba-ba9c-907d55870ee9",
+   "title": "AI Research With Real Sources (and How to Spot Fake Links)",
+   "src": "ai3.5"
+  },
+  {
+   "lesson": "566d1aa7-0047-42b9-a7ae-17347bc01349",
+   "title": "Build a Custom AI Assistant With Your Own Files (No Code)",
+   "src": "ai4.1"
+  },
+  {
+   "lesson": "60382d12-3e79-4a0b-92c0-6d90c4689922",
+   "title": "How to Write Instructions for a Custom GPT or AI Assistant",
+   "src": "ai4.2"
+  },
+  {
+   "lesson": "9a5b7640-e895-400a-a54e-65107f2fce1d",
+   "title": "Automate Your Inbox With AI and n8n (No Code)",
+   "src": "ai4.3"
+  },
+  {
+   "lesson": "8dba2979-61ab-47a1-8dfe-5ef1cf8ed9a4",
+   "title": "No-Code vs Code for AI: When to Switch",
+   "src": "ai4.4"
+  },
+  {
+   "lesson": "768f8ea5-78d6-43fa-84e7-2f1755ee5c8f",
+   "title": "Python in 10 Minutes for AI Beginners",
+   "src": "ai5.1"
+  },
+  {
+   "lesson": "64923b0c-fbb9-4908-b997-534d22843004",
+   "title": "What Is an API Key? (and How Not to Leak It)",
+   "src": "ai5.2"
+  },
+  {
+   "lesson": "991490df-9cd3-405d-b7b0-0a21c25764e2",
+   "title": "Your First AI API Call in Python (OpenAI and Claude)",
+   "src": "ai5.3"
+  },
+  {
+   "lesson": "9d25a997-de8f-4c21-a135-e7e22112ce75",
+   "title": "System Prompts, Temperature and Cost: AI API Basics",
+   "src": "ai5.4"
+  },
+  {
+   "lesson": "adb8bfe2-084d-4b1c-b7f1-8799e1151063",
+   "title": "Get Clean JSON From AI in Python (Invoice Example)",
+   "src": "ai5.5"
+  },
+  {
+   "lesson": "fe4f7e1f-561f-4657-93eb-36e900c50967",
+   "title": "Why You Can't Paste Everything Into ChatGPT (Intro to RAG)",
+   "src": "ai6.1"
+  },
+  {
+   "lesson": "31ed0733-7281-4d29-acef-dd9bacbfc941",
+   "title": "Embeddings Explained Simply: Meaning as Numbers",
+   "src": "ai6.2"
+  },
+  {
+   "lesson": "04450b0a-9ca6-4ba0-9782-6802c134518a",
+   "title": "Chunking and Vector Search Explained for Beginners",
+   "src": "ai6.3"
+  },
+  {
+   "lesson": "011f9848-02f7-483c-8b9a-f0cd1b308e5c",
+   "title": "RAG Explained: Chat With Your Own Documents",
+   "src": "ai6.4"
+  },
+  {
+   "lesson": "96fc94d4-adc0-4ad7-8c92-86067bb39472",
+   "title": "From Chatbot to AI Agent: How Agents Actually Work",
+   "src": "ai7.1"
+  },
+  {
+   "lesson": "6e1c4a03-6011-4029-bf6b-3106fe8be06e",
+   "title": "AI Tool Calling Explained Step by Step",
+   "src": "ai7.2"
+  },
+  {
+   "lesson": "d116a7ed-14c2-4a5d-9df5-1d1fd8d0f46a",
+   "title": "MCP (Model Context Protocol) Explained Simply",
+   "src": "mcp"
+  },
+  {
+   "lesson": "8d5c110d-9fd6-47b1-bb9f-9d28a765113d",
+   "title": "Build Your Own MCP Server in Python",
+   "src": "ai7.4"
+  },
+  {
+   "lesson": "41678e0a-4fae-4d30-bb08-956e333f9b47",
+   "title": "Keep AI Agents Safe: Rules Before You Give Them Access",
+   "src": "ai7.5"
+  },
+  {
+   "lesson": "c38f2aef-e062-49fb-a51d-2e251a48ff26",
+   "title": "AI Privacy, Bias and Copyright: What Not to Share",
+   "src": "ai8.1"
+  },
+  {
+   "lesson": "b474910c-9453-4bf0-b9ca-de79456dd5cc",
+   "title": "Prompt Injection: The Hidden AI Hack Explained",
+   "src": "ai8.2"
+  },
+  {
+   "lesson": "52b9a56b-2da3-4cfb-9b5d-1f6befa52205",
+   "title": "AI Careers: Build a Portfolio That Gets Noticed",
+   "src": "ai8.3"
+  }
+ ],
+ "ai-at-work-prompting-for-professionals": [
+  {
+   "lesson": "666d1970-d073-4717-a4f9-14eddcc7ad15",
+   "title": "Why AI Gives You Generic Answers (and How to Fix It)",
+   "src": "pp1"
+  },
+  {
+   "lesson": "031ec2dd-4b8b-419a-8aa2-4a2a91a07dea",
+   "title": "How to Brief AI Like a New Colleague",
+   "src": "pp2"
+  },
+  {
+   "lesson": "8f1946da-2674-4b3c-8aec-18cc5b340a6b",
+   "title": "Show AI What Good Looks Like: Examples, Templates, Formats",
+   "src": "pp3"
+  },
+  {
+   "lesson": "b9b07eed-4a54-4aa6-8fdf-de3bd37341fd",
+   "title": "Let AI Interview You, Then Edit Together",
+   "src": "pp4"
+  },
+  {
+   "lesson": "b0ba313d-7429-46c4-822a-011e43d304a4",
+   "title": "Check AI's Work Before You Send It",
+   "src": "pp5"
+  },
+  {
+   "lesson": "b2aa0f8c-3b84-45b6-b3f7-1f55eb90d782",
+   "title": "AI for Managers and Team Leads: Notes, Updates, Tough Messages",
+   "src": "pp6"
+  },
+  {
+   "lesson": "21d83b5e-86bb-401a-962c-a59784864fdb",
+   "title": "AI for Sales and Marketing: Research, Outreach, Campaigns",
+   "src": "pp7"
+  },
+  {
+   "lesson": "2ce64968-7145-4bad-ae1f-4d4f0654d850",
+   "title": "AI for HR and Recruiting: Job Posts, Interviews, Policies",
+   "src": "pp8"
+  },
+  {
+   "lesson": "951d1f4b-c78f-4a3f-9432-45ff220c7b5e",
+   "title": "AI for Finance and Analysts: Explain, Comment, Check",
+   "src": "pp9"
+  },
+  {
+   "lesson": "333f599b-4669-4284-9578-399cb2fe57f5",
+   "title": "AI for Teachers and Trainers: Lesson Plans and Quizzes",
+   "src": "pp10"
+  },
+  {
+   "lesson": "c5ed5a36-f2b9-49a1-a5a6-ff8eab5fa529",
+   "title": "AI for Customer Support: Calm Replies, Done Safely",
+   "src": "pp11"
+  },
+  {
+   "lesson": "09e4345a-bbda-4877-b2a5-51cecd1cd8c7",
+   "title": "Build Your Personal Prompt Kit and Use AI Safely at Work",
+   "src": "pp12"
+  }
+ ],
+ "ai-builder": [
+  {
+   "lesson": "ff22308a-4f06-4bb7-816d-6f0ecf589e23",
+   "title": "AI Demo vs Real AI Product: The 6 Gaps Nobody Teaches",
+   "src": "ib0.1"
+  },
+  {
+   "lesson": "21ed854c-38fc-445f-a0ff-75a4715c1cf8",
+   "title": "Set Up Python for AI Like a Pro: uv, Git and API Keys",
+   "src": "ib0.2"
+  },
+  {
+   "lesson": "4df37202-474c-4042-b27e-036334632b47",
+   "title": "Avoid Surprise AI API Bills: Cost Guardrails for AI Apps",
+   "src": "ib0.3"
+  },
+  {
+   "lesson": "e5e8f9fa-1aa7-4019-ae9b-c7cdae9c0918",
+   "title": "Which LLM Should You Use? Choosing a Model for Quality, Speed and Cost",
+   "src": "ib1.1"
+  },
+  {
+   "lesson": "69e658ed-eea4-4bc2-b0e1-4043b8aaad55",
+   "title": "Why Your AI App Feels Slow: Streaming LLM Responses",
+   "src": "ib1.2"
+  },
+  {
+   "lesson": "751068c8-603b-4999-a24b-493ba4dc1cd9",
+   "title": "Structured Outputs Done Right: JSON Schema, Pydantic and Validation",
+   "src": "ib1.3"
+  },
+  {
+   "lesson": "53383d29-8800-4ff8-aa2d-41fefb818fca",
+   "title": "LLM API Errors, Rate Limits and Retries (429, 529, Backoff)",
+   "src": "ib1.4"
+  },
+  {
+   "lesson": "02147620-ee18-4a17-9ee4-6b62347316dc",
+   "title": "Cut Your LLM API Bill in Half: Prompt Caching, Batching and Token Budgets",
+   "src": "ib1.5"
+  },
+  {
+   "lesson": "8db229c8-8026-415c-8a8e-b3fd69e4eab4",
+   "title": "System Prompts as Specifications: Role, Rules, Format and Examples",
+   "src": "ib2.1"
+  },
+  {
+   "lesson": "fb2b67d5-7f29-4144-904c-d898ba8c1354",
+   "title": "Context Engineering: What Goes Into the LLM Context Window, and in What Order",
+   "src": "ib2.2"
+  },
+  {
+   "lesson": "b41f0ee2-0eaa-4cfc-acb3-5874262b62e8",
+   "title": "Prompt Chaining: Split One Big Prompt into Reliable Steps",
+   "src": "ib2.3"
+  },
+  {
+   "lesson": "fb2a5d8d-663b-49dc-a49e-b43af66e4fff",
+   "title": "Managing Prompts Like Code: Templates, Versions and Reviews",
+   "src": "ib2.4"
+  },
+  {
+   "lesson": "5e7a0ca9-4d4b-4fce-a8d0-54311595a3e1",
+   "title": "Why Beginner RAG Fails in Production: The 5 Common Failures",
+   "src": "ib3.1"
+  },
+  {
+   "lesson": "28244f93-b100-4d0d-b60a-a22a59d31bfd",
+   "title": "Parsing Real Documents for RAG: PDFs, Tables, Scans and Messy Formatting",
+   "src": "ib3.2"
+  },
+  {
+   "lesson": "91b57c57-3598-4d54-bfba-eab6800fd7c2",
+   "title": "Chunking Strategies That Keep Meaning: Structure, Overlap, Parent-Child",
+   "src": "ib3.3"
+  },
+  {
+   "lesson": "66a77f53-95d5-462d-b7c9-62df8a5a28fe",
+   "title": "Better Retrieval, Part 1: Hybrid Search and Metadata Filters",
+   "src": "ib3.4a"
+  },
+  {
+   "lesson": "067cba89-f36b-409e-bbf6-667032756481",
+   "title": "Better Retrieval, Part 2: Reranking (Cross-Encoders, Rerank APIs, LLM Rerankers)",
+   "src": "ib3.4b"
+  },
+  {
+   "lesson": "54ed6b2f-15c0-4828-a8bb-0bd3f0a1a429",
+   "title": "Answers You Can Trust: Citations, \"I Don't Know\" and Grounding Checks",
+   "src": "ib3.5"
+  },
+  {
+   "lesson": "da5e390f-dee2-4fc9-bc4a-22198ce2d2aa",
+   "title": "Keeping the RAG Index Fresh: Updates, Deletes and Per-User Access Control",
+   "src": "ib3.6"
+  },
+  {
+   "lesson": "0ab3acc7-1e54-4f80-afee-4f45055be5a2",
+   "title": "Why \"Looks Fine\" Isn't Testing: Building a Golden Test Set",
+   "src": "ib4.1"
+  },
+  {
+   "lesson": "0bab0a33-7d6c-4bb4-be0e-3b70315d3f07",
+   "title": "Measuring RAG: Retrieval Hit Rate vs Answer Faithfulness",
+   "src": "ib4.2"
+  },
+  {
+   "lesson": "93326555-bdfb-49e8-a5ee-f304761b3cf5",
+   "title": "LLM as Judge: Grading AI Answers with a Model, and When Not to Trust It",
+   "src": "ib4.3"
+  },
+  {
+   "lesson": "a853f18a-4dd6-4d24-8070-29f778a74b72",
+   "title": "Regression Testing for LLM Apps: Catch It Before a Prompt Change Breaks Things",
+   "src": "ib4.4"
+  },
+  {
+   "lesson": "3fa939ca-b00c-42fe-903e-670347a890f0",
+   "title": "Error Analysis for LLM Apps: Reading Eval Results and Deciding What to Fix",
+   "src": "ib4.5"
+  },
+  {
+   "lesson": "84072049-6001-4d4e-bc7f-045484b70e67",
+   "title": "Workflows vs Agents: When You Need an Agent, and When You Don't",
+   "src": "ib5.1"
+  },
+  {
+   "lesson": "7e620a71-62cc-47b9-8805-39475589af6d",
+   "title": "The 5 Workflow Patterns, Part 1: Chaining, Routing and Parallel LLM Calls",
+   "src": "ib5.2a"
+  },
+  {
+   "lesson": "7e913be9-37d4-4b64-b2fa-a2ebd13cd107",
+   "title": "The 5 Workflow Patterns, Part 2: Orchestrator-Workers and Evaluator-Optimizer",
+   "src": "ib5.2b"
+  },
+  {
+   "lesson": "4d4f798b-bdd0-400e-bb86-0ddb47cfa7da",
+   "title": "The Agent Loop from Scratch, Part 1: The Loop and Tool Calls",
+   "src": "ib5.3a"
+  },
+  {
+   "lesson": "1638b673-54c1-464b-a754-8ebf9cc6b03e",
+   "title": "The Agent Loop from Scratch, Part 2: Stopping, Errors and Budgets",
+   "src": "ib5.3b"
+  },
+  {
+   "lesson": "1b32cec0-3f57-4a00-ab7c-ced0012c2de7",
+   "title": "Designing Good Tools for AI Agents: Names, Descriptions, Inputs and Errors",
+   "src": "ib5.4"
+  },
+  {
+   "lesson": "6dd564fb-4388-4491-9b60-67a3f1fe7489",
+   "title": "Memory and State for AI Agents: Short-Term, Long-Term, and What to Forget",
+   "src": "ib5.5"
+  },
+  {
+   "lesson": "ee620043-fb1f-4266-96bd-b92cd3439d2e",
+   "title": "Human-in-the-Loop for AI Agents: Approvals, Stopping Conditions and Spending Limits",
+   "src": "ib5.6"
+  },
+  {
+   "lesson": "eafec4be-2df3-4e0c-9e33-533cd23084ad",
+   "title": "MCP Beyond the Basics: Resources, Prompts and Tools in One Server",
+   "src": "ib6.1"
+  },
+  {
+   "lesson": "5eb1a17a-870b-466f-ba1d-b8b9b72e9b09",
+   "title": "Remote MCP Servers: Hosting, OAuth Authentication and Least-Privilege Permissions",
+   "src": "ib6.2"
+  },
+  {
+   "lesson": "1ff71f51-50d3-43f6-b53c-7e50d300b9ef",
+   "title": "Agent Skills Explained: SKILL.md, Progressive Disclosure and Skills vs MCP",
+   "src": "ib6.3"
+  },
+  {
+   "lesson": "14a4782a-e2c5-4de4-80e8-6edb9f31551d",
+   "title": "Coding Agents for Builders: Using Claude Code (and Others) Safely in a Real Repo",
+   "src": "ib6.4"
+  },
+  {
+   "lesson": "a62d3bd8-8d7e-480f-a9c5-e284bc595109",
+   "title": "Vision for Business Documents: Invoices, Forms, Screenshots and Charts",
+   "src": "ib7.1"
+  },
+  {
+   "lesson": "b316876e-b7cd-429b-bff1-b6bcc38a42b3",
+   "title": "AI Document Extraction Pipelines: Document to Validated JSON to Database",
+   "src": "ib7.2"
+  },
+  {
+   "lesson": "57871ba9-1e12-4662-ab56-612d8c3b3d84",
+   "title": "Speech AI: Transcription In, Voice Out (Calls, Meetings, Voice Bots)",
+   "src": "ib7.3"
+  },
+  {
+   "lesson": "29d14101-7dce-4a15-9d01-878e9feb1319",
+   "title": "Specialist Models vs General Models: How to Choose",
+   "src": "ib7.4"
+  },
+  {
+   "lesson": "a145a043-ee11-4e10-8a80-21d45eaa39ad",
+   "title": "FastAPI for AI Apps: Endpoints, Async and Streaming (SSE)",
+   "src": "ib8.1"
+  },
+  {
+   "lesson": "2aef105e-8f38-4781-8e3e-42631c454b7c",
+   "title": "A Simple Front End People Will Actually Use: Streamlit, React and Chat UX",
+   "src": "ib8.2"
+  },
+  {
+   "lesson": "9b16873d-0849-475b-8112-8ca117ce295b",
+   "title": "Packaging with Docker: Images, Layers, Secrets and Compose",
+   "src": "ib8.3"
+  },
+  {
+   "lesson": "00fe2ebf-032c-46a2-969f-f9c84feb4bfb",
+   "title": "Deploying to the Cloud, Part 1: Containers on AWS with ECS Express Mode",
+   "src": "ib8.4a"
+  },
+  {
+   "lesson": "40146e47-a0af-4677-886d-2308bd6503de",
+   "title": "Deploying to the Cloud, Part 2: Serverless with AWS Lambda (and Google Cloud Run)",
+   "src": "ib8.4b"
+  },
+  {
+   "lesson": "85bcf0e9-03db-499a-9e2f-b7b42e9a8de9",
+   "title": "Observability for LLM Apps: Tracing, Cost and Latency Dashboards",
+   "src": "ib8.5"
+  },
+  {
+   "lesson": "e5265bc2-2cf9-4e42-bec1-89d1585ab084",
+   "title": "Running Costs in Production: Caching, Per-User Limits, Model Routing",
+   "src": "ib8.6"
+  },
+  {
+   "lesson": "6c5b5546-82e7-47a2-a93e-f870f6480236",
+   "title": "Prompt Injection, Part 1: How Attacks Get In (Inputs, Documents, Tools)",
+   "src": "ib9.1a"
+  },
+  {
+   "lesson": "61249da6-41e2-4ad4-86e6-51fa47cbd2cc",
+   "title": "Prompt Injection Defence in Depth, Part 2: Permissions, Output Checks and Isolation",
+   "src": "ib9.1b"
+  },
+  {
+   "lesson": "759c2362-de94-40a0-9fb1-ca9248627ea9",
+   "title": "Protecting Data in AI Apps: PII Redaction, Data Residency, Logs That Don't Leak",
+   "src": "ib9.2"
+  },
+  {
+   "lesson": "7bff8271-3f78-4457-a932-c55d3d370326",
+   "title": "Least Privilege for Agents: Scoped Keys, Sandboxes, Audit Trails",
+   "src": "ib9.3"
+  },
+  {
+   "lesson": "09c24a5f-74d5-492a-b480-f11fbcb07c28",
+   "title": "Rules You Must Know: India's DPDP Act, EU AI Act Basics, Company AI Policies",
+   "src": "ib9.4"
+  },
+  {
+   "lesson": "5ce7f60d-9a1c-442b-ba6b-b85b22874378",
+   "title": "Open-Weight Models: When Running Your Own Makes Sense",
+   "src": "ib10.1"
+  },
+  {
+   "lesson": "cce8af01-5d5d-486d-9b3d-20688404ff5a",
+   "title": "Run AI Models Locally with Ollama: Commands, Hardware, OpenAI-Compatible API",
+   "src": "ib10.2"
+  },
+  {
+   "lesson": "a18b208e-33aa-4f73-92c3-7fdd601522ca",
+   "title": "Prompting vs RAG vs Fine-Tuning: The Decision Guide",
+   "src": "ib10.3"
+  },
+  {
+   "lesson": "28b91f8a-235a-4c1b-8060-d5ca80996ecf",
+   "title": "Fine-tuning in Practice, Part 1: LoRA and Preparing a Small Dataset",
+   "src": "ib10.4a"
+  },
+  {
+   "lesson": "be865eef-ead5-4d46-a041-1e045889fe9c",
+   "title": "Fine-tuning in Practice, Part 2: Training and Evaluating the Result (LoRA, evals)",
+   "src": "ib10.4b"
+  },
+  {
+   "lesson": "f1f11631-34b7-4d8b-a0d9-de86910400a0",
+   "title": "Capstone Review: A RAG Document Assistant, Real Eval Numbers and What Broke",
+   "src": "cap1-review"
+  },
+  {
+   "lesson": "3a36be69-e9f5-4809-86a3-5c5289d359db",
+   "title": "Capstone Review: An Action Agent with Human Approval, the Model Solution",
+   "src": "cap2-review"
+  },
+  {
+   "lesson": "7a215b17-3b52-4d3c-87f9-e066bd9a14df",
+   "title": "Capstone Review: An AI App in Production, Real Numbers and What Broke",
+   "src": "cap3-review"
+  }
+ ],
+ "aws-foundation": [
+  {
+   "lesson": "244b70b1-4574-4aea-b68a-f23dfd45dfa6",
+   "title": "What the cloud really is",
+   "src": "aws0.1"
+  },
+  {
+   "lesson": "baa54e70-a9df-40ba-a129-f0ce0a3b3950",
+   "title": "AWS global infrastructure: Regions, Availability Zones and the edge",
+   "src": "aws0.2"
+  },
+  {
+   "lesson": "513cc09f-ab39-428c-8f73-e3915e9cd324",
+   "title": "Set up your AWS account safely",
+   "src": "aws0.3"
+  },
+  {
+   "lesson": "dbe76bff-169c-4ec8-aa76-247d3b26633b",
+   "title": "Users, groups, roles and policies",
+   "src": "aws1.1"
+  },
+  {
+   "lesson": "87867bfc-84b4-4341-875f-9be7fcd828a2",
+   "title": "How AWS decides: policy evaluation and least privilege",
+   "src": "aws1.2"
+  },
+  {
+   "lesson": "88e21ae7-693e-4820-8c1d-6ba8bcf5fcf6",
+   "title": "Roles for services and other accounts",
+   "src": "aws1.3"
+  },
+  {
+   "lesson": "dbf5a91e-62dd-4356-a732-843816e20636",
+   "title": "Your own network in the cloud: VPC, CIDR, subnets and routes",
+   "src": "aws2.1"
+  },
+  {
+   "lesson": "8bf714ac-44b3-4a5f-97db-c742147e4c39",
+   "title": "Public vs private subnets, and NAT",
+   "src": "aws2.2"
+  },
+  {
+   "lesson": "404a43e1-0d71-47aa-8f4f-90ff8408aae0",
+   "title": "Security groups vs network ACLs",
+   "src": "aws2.3"
+  },
+  {
+   "lesson": "d94533d0-5f7a-458b-ad02-224648b708ca",
+   "title": "Connecting networks: endpoints, peering, Transit Gateway, VPN and Direct Connect",
+   "src": "aws2.4"
+  },
+  {
+   "lesson": "fff17488-b896-48b3-a075-2328d8384664",
+   "title": "EC2 in depth: instance types, AMIs, Session Manager and user data",
+   "src": "aws3.1"
+  },
+  {
+   "lesson": "566fc0f4-3508-41d9-9cb0-61c386383336",
+   "title": "Storage for servers: EBS, snapshots, instance store and EFS",
+   "src": "aws3.2"
+  },
+  {
+   "lesson": "39899083-7de8-46e0-a3b8-6a88b18e907f",
+   "title": "Load balancing: ALB vs NLB, target groups, health checks and HTTPS",
+   "src": "aws3.3"
+  },
+  {
+   "lesson": "3bd86953-0e30-4f3f-a510-c8b116d21c33",
+   "title": "Auto Scaling and multi-AZ high availability",
+   "src": "aws3.4"
+  },
+  {
+   "lesson": "46fd2630-03b2-45d7-9193-0a0d8ca5dcca",
+   "title": "S3 fundamentals: buckets, objects, storage classes and lifecycle",
+   "src": "aws4.1"
+  },
+  {
+   "lesson": "9bfecd8a-c748-46c5-849e-8768e4e32e05",
+   "title": "S3 security: Block Public Access, policies, encryption and versioning",
+   "src": "aws4.2"
+  },
+  {
+   "lesson": "8003170c-cb70-4b03-bc08-57623e5ecf5b",
+   "title": "Serving content fast: static websites and CloudFront",
+   "src": "aws4.3"
+  },
+  {
+   "lesson": "b8b2e0f7-eb75-43cc-9c6b-4c5c30eacaec",
+   "title": "Amazon RDS: Multi-AZ, read replicas and backups",
+   "src": "aws5.1"
+  },
+  {
+   "lesson": "ec51024f-b637-4ba6-bcb1-fa72d84f85fd",
+   "title": "Amazon Aurora: what's different",
+   "src": "aws5.2"
+  },
+  {
+   "lesson": "c6997a5d-b6b4-4163-8f3d-f2997d8a76bf",
+   "title": "DynamoDB: keys, capacity and indexes",
+   "src": "aws5.3"
+  },
+  {
+   "lesson": "e138d8c2-f1ff-4809-84c9-c17f9b955868",
+   "title": "Caching with ElastiCache, and choosing the right database",
+   "src": "aws5.4"
+  },
+  {
+   "lesson": "0de4fe28-afd1-47f0-8e94-3779ed777c7f",
+   "title": "Route 53: hosted zones, records and routing policies",
+   "src": "aws6.1"
+  },
+  {
+   "lesson": "ba0048e9-cf20-4e27-b97b-3acf11f5b969",
+   "title": "Going global: CloudFront vs Global Accelerator",
+   "src": "aws6.2"
+  },
+  {
+   "lesson": "4a10e5c1-8722-426a-81ba-0848ccbab219",
+   "title": "Containers on AWS: ECR, ECS on Fargate and EKS",
+   "src": "aws7.1"
+  },
+  {
+   "lesson": "04795fac-a91e-4882-9656-4bae2279d27b",
+   "title": "Serverless with Lambda",
+   "src": "aws7.2"
+  },
+  {
+   "lesson": "851207f0-205f-47a2-83a5-a48e61db58c2",
+   "title": "APIs with API Gateway, and when serverless is the wrong choice",
+   "src": "aws7.3"
+  },
+  {
+   "lesson": "70383d4f-d424-47c8-8964-2313fc117fbc",
+   "title": "Queues and topics: SQS and SNS",
+   "src": "aws8.1"
+  },
+  {
+   "lesson": "c21f2a04-4748-43d9-ac8a-c1713735c5fc",
+   "title": "Events and workflows: EventBridge, Step Functions and Kinesis",
+   "src": "aws8.2"
+  },
+  {
+   "lesson": "89afba52-c7e8-43f5-9105-c974e78f0bfa",
+   "title": "CloudWatch: metrics, logs, alarms and dashboards",
+   "src": "aws9.1"
+  },
+  {
+   "lesson": "39206fbc-1d30-4ac5-b1a9-bb68885e98d6",
+   "title": "Who did what: CloudTrail and AWS Config",
+   "src": "aws9.2"
+  },
+  {
+   "lesson": "aff45bfa-6bec-4122-8608-1ec43a0b1755",
+   "title": "Operating fleets with Systems Manager",
+   "src": "aws9.3"
+  },
+  {
+   "lesson": "39f20a4c-1ab6-4ffb-99d9-1337b7ea8914",
+   "title": "Encryption and secrets: KMS and Secrets Manager",
+   "src": "aws10.1"
+  },
+  {
+   "lesson": "cdb3395f-8378-4113-bca7-f6085389f54e",
+   "title": "Protecting the edge: WAF, Shield and Firewall Manager",
+   "src": "aws10.2"
+  },
+  {
+   "lesson": "8b886cad-654b-4ac3-bb6d-2500ad738ca6",
+   "title": "Detecting threats: GuardDuty, Security Hub, Inspector and Macie",
+   "src": "aws10.3"
+  },
+  {
+   "lesson": "5a4cd990-3fe0-4921-804d-7cb89a989e80",
+   "title": "Why IaC, and CloudFormation basics",
+   "src": "aws11.1"
+  },
+  {
+   "lesson": "281990c1-f203-4164-a307-4356af03ffbb",
+   "title": "CloudFormation vs CDK vs Terraform",
+   "src": "aws11.2"
+  },
+  {
+   "lesson": "2e7d4b6e-2ca7-4c7d-ae2f-9de09de49434",
+   "title": "How AWS charges you: pricing models and data transfer",
+   "src": "aws12.1"
+  },
+  {
+   "lesson": "dc871747-237e-4c26-890b-b1710b11c3ef",
+   "title": "Keeping costs under control: Budgets, Cost Explorer and tags",
+   "src": "aws12.2"
+  },
+  {
+   "lesson": "155e400f-62e1-4373-b9e5-966ca82a189a",
+   "title": "Designing for failure: disaster recovery and the Well-Architected Framework",
+   "src": "aws12.3"
+  }
+ ],
+ "docker-zero-to-pro": [
+  {
+   "lesson": "eb16c5b3-fbaf-4873-99b5-27496b5dbacb",
+   "title": "Why Containers? Works on My Machine, Containers vs VMs, What Docker Is",
+   "src": "dk0.1"
+  },
+  {
+   "lesson": "d69cfb7d-36af-4ccf-bf60-3932c2b04000",
+   "title": "How Docker Works Inside: Engine, Images, Containers, Namespaces and cgroups",
+   "src": "dk0.2"
+  },
+  {
+   "lesson": "c06d71e1-6d7e-4967-865c-47edb78fc83f",
+   "title": "How to Install Docker: Desktop (Windows, Mac), Engine (Ubuntu) or Codespaces",
+   "src": "dk0.3"
+  },
+  {
+   "lesson": "d8da3f25-f781-46cc-9bde-50dc3eedba7c",
+   "title": "docker run Explained: Images, Tags, -d, -p, --name, --rm and -e",
+   "src": "dk1.1"
+  },
+  {
+   "lesson": "a05841fc-9ede-4ec4-a53b-3805702effd5",
+   "title": "Docker Container Lifecycle: stop vs kill, Exit Codes (137) and Restart Policies",
+   "src": "dk1.2"
+  },
+  {
+   "lesson": "b68e9649-d2a1-45f9-a282-476f5b15bc79",
+   "title": "Looking Inside a Docker Container: logs, exec, inspect, top, stats",
+   "src": "dk1.3"
+  },
+  {
+   "lesson": "053eb86b-2ffe-47e1-b07b-be69d5413a8f",
+   "title": "Docker Limits and Clean-up: Memory, CPU, docker system df and prune",
+   "src": "dk1.4"
+  },
+  {
+   "lesson": "76302d3f-ef7d-4c12-b2f7-463070a3bc9b",
+   "title": "What Is a Docker Image Really? Layers, Build Cache, Tags vs Digests",
+   "src": "dk2.1"
+  },
+  {
+   "lesson": "2fb5e036-3e29-4012-b54d-dfb88064ff93",
+   "title": "Your First Dockerfile: FROM, WORKDIR, COPY, RUN, CMD (Containerize FastAPI)",
+   "src": "dk2.2"
+  },
+  {
+   "lesson": "4a943bd0-92f1-4fb0-8657-16ff6afb0d9d",
+   "title": "Fast Docker Builds: Layer Cache, Instruction Order and .dockerignore",
+   "src": "dk2.3"
+  },
+  {
+   "lesson": "a0f5e367-bf29-486c-9d7e-984fa68ac701",
+   "title": "Dockerfile CMD vs ENTRYPOINT, ARG vs ENV, EXPOSE and HEALTHCHECK Explained",
+   "src": "dk2.4"
+  },
+  {
+   "lesson": "060a29bf-7622-4767-be03-3b5c50741c92",
+   "title": "Docker Registries Explained: Docker Hub, GHCR, Tags and the latest Trap",
+   "src": "dk3.1"
+  },
+  {
+   "lesson": "f4da6f18-c475-4104-94bb-e567cd421c7a",
+   "title": "docker login Safely: Tokens, --password-stdin, Private Images, Digest Pins",
+   "src": "dk3.2"
+  },
+  {
+   "lesson": "4cbb23fe-01c9-4286-b416-01f666336e9c",
+   "title": "Docker Networking Explained: Bridge, Host, None and Publishing Ports",
+   "src": "dk4.1"
+  },
+  {
+   "lesson": "7d104c83-fe74-45a2-91cb-943a86c3e7fd",
+   "title": "Docker Networks by Name: User-Defined Networks, Container DNS and 127.0.0.11",
+   "src": "dk4.2"
+  },
+  {
+   "lesson": "65a0716d-d66e-4f82-9162-d3174e815631",
+   "title": "Why Docker Containers Forget Your Data: The Writable Layer Explained",
+   "src": "dk4.3"
+  },
+  {
+   "lesson": "9a06c134-b3b0-4d13-9e5a-8f64b98b2df3",
+   "title": "Docker Volumes vs Bind Mounts vs tmpfs: Which One When",
+   "src": "dk4.4"
+  },
+  {
+   "lesson": "7faeea39-965a-469c-993c-3e9bba2c1332",
+   "title": "Why Docker Compose: From Five docker run Commands to One compose.yaml",
+   "src": "dk5.1"
+  },
+  {
+   "lesson": "6f3dbd9e-788e-4c2e-a7c5-afdf1ade5495",
+   "title": "Writing compose.yaml: Services, Networks, Volumes, depends_on + Healthchecks",
+   "src": "dk5.2"
+  },
+  {
+   "lesson": "ceb7a8ce-c325-4382-8eaa-13af6d04bd55",
+   "title": "The Docker Compose Workflow: up, down, logs, exec, scale and profiles",
+   "src": "dk5.3"
+  },
+  {
+   "lesson": "f1e43307-6af9-48cb-b881-87fc334e0f8a",
+   "title": "Docker Compose for Development: Override Files, Bind Mounts and compose watch",
+   "src": "dk5.4"
+  },
+  {
+   "lesson": "1fdcda76-3ecd-43e0-9a05-edeb0474c001",
+   "title": "Docker Environment Variables: -e, --env-file, env_file and .env Explained",
+   "src": "dk6.1"
+  },
+  {
+   "lesson": "afb0f297-e23e-401b-a910-328b8b05f142",
+   "title": "Docker Secrets Done Right: Build Secrets and Compose Secrets",
+   "src": "dk6.2"
+  },
+  {
+   "lesson": "a5211449-66e3-4b20-8232-4ff13889999b",
+   "title": "Multi-stage Builds: Build Tools Out, App In (COPY --from, --target)",
+   "src": "dk7.1"
+  },
+  {
+   "lesson": "ccd080b7-c6f1-495f-9b52-4e126367b1b8",
+   "title": "Docker Base Images: Full vs Slim vs Alpine vs Distroless vs Scratch",
+   "src": "dk7.2"
+  },
+  {
+   "lesson": "ecba38c9-0838-4d2e-91d8-c270f77f153e",
+   "title": "Docker BuildKit: Cache Mounts, Secret Mounts, Parallel Stages and buildx",
+   "src": "dk7.3"
+  },
+  {
+   "lesson": "60cc2fae-28b8-439e-99e9-01197c3e4856",
+   "title": "Databases in Containers: Init Scripts, POSTGRES_* and When Not To",
+   "src": "dk8.1"
+  },
+  {
+   "lesson": "52ab8647-c144-43d2-9d95-29fce3aeb6f3",
+   "title": "Docker Volume Backup and Restore: pg_dump vs Tarballs, Moving Data",
+   "src": "dk8.2"
+  },
+  {
+   "lesson": "4214fe34-a525-430e-b539-3206897b14e8",
+   "title": "Container Security Basics: Non-root, Read-only, cap_drop, no-new-privileges",
+   "src": "dk9.1"
+  },
+  {
+   "lesson": "6e0c713b-75fe-43fc-9370-1292665f213c",
+   "title": "Image Scanning and Supply Chain: CVEs, Trivy, Docker Scout, SBOMs and cosign",
+   "src": "dk9.2"
+  },
+  {
+   "lesson": "922b9683-298e-43f0-b538-d93a718f13e6",
+   "title": "The Docker Socket Risk, Rootless Docker and userns-remap",
+   "src": "dk9.3"
+  },
+  {
+   "lesson": "ae1703db-706a-4ec9-9fd9-5709285a3ca2",
+   "title": "Docker Logging, Health Checks and Restart Policies: Log Drivers, Rotation",
+   "src": "dk10.1"
+  },
+  {
+   "lesson": "c732f380-6077-4bda-8a60-16c88af004b0",
+   "title": "Docker Resource Limits: CPU Throttling, OOM Kills, PIDs and docker stats",
+   "src": "dk10.2"
+  },
+  {
+   "lesson": "211faecb-98ab-44bd-a2df-307eb38dcade",
+   "title": "Debugging Docker Containers Like a Pro: docker debug, netshoot, nsenter, events",
+   "src": "dk10.3"
+  },
+  {
+   "lesson": "09005ea5-b16d-4114-8682-774fc73d74f9",
+   "title": "Multi-platform Docker Images: amd64 + arm64 with buildx, QEMU, Cross-compile",
+   "src": "dk10.4"
+  },
+  {
+   "lesson": "ee639cb2-23cb-4b60-9f93-e7f869ecd5c9",
+   "title": "Docker in CI with GitHub Actions: Build, Test, Scan, Push to GHCR + Caching",
+   "src": "dk11.1"
+  },
+  {
+   "lesson": "e54c7599-6b43-4df5-b142-a1a0af2af621",
+   "title": "Deploy Docker Containers: Compose on a Server, Rollbacks, Managed Services",
+   "src": "dk11.2"
+  },
+  {
+   "lesson": "1d66647f-7bff-4abe-923b-8d57c47c0bb7",
+   "title": "Where Next After Docker: Swarm, Kubernetes, OCI, containerd and Podman",
+   "src": "dk11.3"
+  },
+  {
+   "lesson": "b3d33171-b51c-4834-b712-d38d365e94f2",
+   "title": "Docker Capstone Review: Reference Solution, Common Mistakes and Rubric",
+   "src": "dcap-review"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "azure-security-engineer-sc-500",
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Before you start"
+    },
+    {
+      "slug": "microsoft-azure-security-technologies",
+      "stage": "Exam prep"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Cloud Security Engineer",
+      "summary": "Secures AWS, Azure or GCP: IAM, network controls, encryption, logging, posture management and fixes.",
+      "experience": "3–8 years"
+    },
+    {
+      "title": "Cloud Security Analyst",
+      "summary": "Monitors cloud security tools, triages alerts, writes CSPM policies and tracks fixes.",
+      "experience": "0–3 years (the realistic entry point)"
+    },
+    {
+      "title": "DevSecOps Engineer",
+      "summary": "Adds security scanning and policy to CI/CD pipelines, containers and infrastructure code.",
+      "experience": "4–8 years"
+    },
+    {
+      "title": "Cloud Security Architect",
+      "summary": "Designs security controls and governance across clouds for an organisation.",
+      "experience": "6–12 years; not entry level"
+    }
+  ],
+  "job_keywords": [
+    "cloud security",
+    "devsecops",
+    "security engineer",
+    "security analyst",
+    "cspm",
+    "application security"
+  ]
+}
