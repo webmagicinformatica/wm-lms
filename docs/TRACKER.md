@@ -65,6 +65,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-52 | **OK to merge PR #444: official logos for 138 tools that show only a letter** (TL-03). Adds the `set_tool_icons` script and the official logo files. After the merge Claude runs it (dry run, then `--apply`). Before/after screenshots in `testing/tool-logos-audit.md` | GitHub |
 | Y-51 | **OK to merge PR #433: tool logos readable in both themes** (UI-06). Black logos (GitHub, Anthropic…) turn light in the dark theme; the yellow Linux penguin turns gold in the light theme; the other 53 logos are untouched. Before/after screenshots in `testing/ui-icon-themes.md` | GitHub |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
@@ -243,6 +244,18 @@ Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
 | SR-02 | done (#260) | One Premium price phrase everywhere ("₹499/month" while auto-pay is offered) | Frontend | Claude |
 | SR-03 | done (#462) | Ads removed (owner, 24 Dec: "I don't want ads on the website"): AdSense script, `ads.txt`, its security-policy hosts and the privacy policy's ad text are gone. Decision row below | Frontend | Claude |
 | SR-03d | done | Decision (owner, 24 Dec): **remove ads from the whole site**; the AdSense application (Y-06) is no longer needed | Decision | You |
+
+## TL · Tool logos: missing and wrong logos fixed (owner, 24 Dec)
+
+Owner: "a lot of tools don't have proper images fixed for different courses." Official files only (P10-46). Follow-up to UI-01..06 (#433). Report `testing/tool-logos-audit.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| TL-01 | done (#444) | Audit: every tool and cert on the 58 live courses: 148 with no logo (138 fixed), 1 generic glyph (systemd), 1 course with no tools (AWS Foundation); existing logos checked for wrong marks and resolution | Quality | Claude |
+| TL-02 | done (#444) | `set_tool_icons` admin script (dry run, `--apply`, `--missing`) + `data/tool_icons/` manifest and official files (renderer logo library, Azure Public Service Icons, project repos, Simple Icons) | Admin script | Claude |
+| TL-03 | blocked | Run `set_tool_icons` on the live site after #444 merges (owner OK, Y-52): dry run, then `--apply` (Actions → Run a course setup script) | Publishing | Claude |
+| TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
+| TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
