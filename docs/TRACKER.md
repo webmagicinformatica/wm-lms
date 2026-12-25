@@ -540,10 +540,10 @@ the session, no API key. Not an exam course: no mock-test pack. Reuses the CB7 P
 | CB49-01 | done | Research 25 Dec (Prometheus 3.17, Alertmanager 0.35, Grafana 13.4 with dynamic dashboards and Git Sync GA, Collector 0.167, OTel Python 1.46, OBI 1.0, profiles signal alpha, Loki 3.7, Promtail EOL 2 Mar 2026, Alloy 1.23, Tempo 3.x new architecture, Jaeger 2.23, kube-prometheus-stack 96) and registry `obs-shared.md` with `obs.01`–`.23` (wm-content #150) | Planning | Claude |
 | CB49-02 | done | Plan: 16 sections, ~58 lessons (23 new shared `obs.*`, 3 course-only, ~32 reused), ~22 labs (Docker Compose in a Codespace; two in a kind cluster), 16 quizzes; outline script `generator/inputs/outlines/observability-prometheus-grafana-opentelemetry.py` | Planning | Claude |
 | CB49-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (every command run in this sandbox on the pinned images) and quizzes, saved through `tools/ingest_answers.py`. 58 lessons, 24 labs, 16 quizzes; Kubernetes labs run end to end on a GitHub runner (kind can't run in the sandbox) | Content | Claude |
-| CB49-04 | in_progress | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
-| CB49-05 | todo | Import: merge (Coming soon), check the course page | Content | Claude |
-| CB49-06 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
-| CB49-07 | todo | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42) | Quality | Claude |
+| CB49-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding. Done 25 Dec: sections 1–8 (5 must-fix, 10 should-fix, nits) and 9–16 (2 must-fix, 11 should-fix, nits), all fixed or answered; quiz option lengths balanced (wm-content #159) | Quality | Claude |
+| CB49-05 | done | Import: merge (Coming soon), check the course page. wm-content #159, Import run 51745536042: 16 sections, 26 new lessons, 32 shared, 24 labs, 16 quizzes; live page Coming soon | Content | Claude |
+| CB49-06 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| CB49-07 | in_progress | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42) | Quality | Claude |
 | CB49-08 | in_progress | Cover image (render.js) and `set_course_images` | Content | Claude |
 | CB49-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
 | CB49-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo | Publishing | Claude |
