@@ -591,6 +591,10 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 - **Still to do** (TRACKER): P8-21, the daily scheduled Claude session that writes the next empty course; P8-26,
   delete the 9 YouTube copies; P8-27, move the 4 older courses' YouTube videos to Blob, after the owner's Google
   Takeout export (Y-26); P8-28, docs and review.
+- **YouTube lab videos off the site (P8-40, 24 Dec):** `clear_youtube_lab_videos` (run-course-script) clears every
+  lab's YouTube walkthrough (old dabeer.ai branding) and keeps its id in `video_pipeline_labs.youtube_id`;
+  `restore_youtube_lab_videos` puts one back if the lab still has no video. A cleared lab is fillable by the pipeline
+  like any lab with no video. Details: `admin-scripts.md`.
 - **Gotchas:**
   - Cloudflare blocks Python's default user agent on the API (error 1010). Use `curl` or set a User-Agent.
   - A 409 "Claim this lesson first" means the claim lapsed. Claim again and the next run picks the lesson up.
@@ -788,6 +792,16 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   24 Dec, CB39: each post with its replies, upvotes, reports and tag links): ask the owner. First
   used for Linux: Zero to Pro on 19 Dec (6 old sections, 25 placeholder lessons and 1 quiz removed; backup
   `course-backups/linux-for-beginners-20261219T220233Z-….json`).
+- **Rebuilding an old Published course in place** (OC3, owner 24 Dec: the 5 old YouTube courses): the import body
+  (and the importer's `--rebuild-published`) takes `rebuild_published: true`, only with `replace` (422/`BundleError`
+  without). The replace then runs on a **Published** course, and lessons and labs whose only video is a YouTube link
+  (`content_keys.youtube_only_lessons`/`youtube_only_labs`: a YouTube `video_url`, no other-language track, no
+  pipeline row with a Blob upload or an attach time) are deleted after the Blob backup, which adds
+  `youtube_lessons`, `youtube_labs`, `video_pipeline_lessons` and `video_pipeline_labs` (the YouTube ids the
+  P8-27 claims kept); those claims go with their lessons. Lessons with any other video are still only unlinked; a
+  lesson or lab still linked from another course stays. Status, price and enrolments are not touched. Use with
+  `clear_progress` (backed up) and a dry run first. Without the flag every guard is unchanged (wm-content's import
+  workflow passes it from its `rebuild_published` input).
 - **The importer** (`app/scripts/import_course_outline.py`, `import_outline`) is what the API runs:
   - Creates the course as **COMING_SOON**; a PUBLISHED one keeps its status. Page copy, tools, sections, lessons
     (notes as HTML, or an outline summary until written), labs and the section quiz (once its 10 questions exist).
@@ -863,6 +877,9 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
 - `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day
   (India time); dry run first. Use it for the 29 Nov reminder-burst rows once the P2-29 resend is done.
+- `merge_certification` (args `old-slug main-slug [--skip-cert] --apply`): fold a duplicate certification page into
+  the one with the mock pack (steps, track followers, tags, badge if none, empty fields; old page to Draft; refuses an
+  unpublished main page); add the old slug to `RETIRED_CERTIFICATIONS` in `frontend/next.config.ts` (AUD-06).
 
 To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
 `.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
