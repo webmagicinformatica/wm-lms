@@ -568,6 +568,27 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-07 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; 0 youtube iframes on 75 pages), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
 | OC4-08 | done | Price kept: PUBLISHED at ₹75 throughout (rebuild_published keeps status and price; confirmed by learner records and the live page) | Publishing | Claude |
 
+## Course build: Ansible: Zero to Pro (owner, 25 Dec)
+
+`ansible-for-beginners`, row 47 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 10,
+its own session (brief `docs/briefs/cb47.md`; plan BLUEPRINT "Course build: Ansible: Zero to Pro"). Written in the
+session, no API key. Not an exam course: no mock-test pack. Owns the shared `ansible.*` lessons (registry wm-content
+`generator/inputs/ansible-shared.md`). Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB47-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key; English only; shared `ansible.*` lessons; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726374682): Coming soon, ₹250, 26 old lessons (no videos), 1 quiz, 0 labs; 30 enrolments (29 manual, 1 free), one ₹0 order, no progress or other learner records → replace, everyone keeps access; counts sent to the parent. No shorter duplicate Ansible course to retire | Decision | You |
+| CB47-01 | done (wm-content #153) | Research 25 Dec: ansible-core 2.22.1, Ansible 15.1.0, the 2.19–2.22 changes, navigator/builder/lint/Molecule 26.x, AWX paused, AAP 2.7; registry `ansible-shared.md` with `ansible.01`–`.39` (wm-content #153) | Planning | Claude |
+| CB47-02 | done (wm-content #153) | Plan: 12 sections, 44 lessons (39 new shared, 2 course-only, 3 reused), 21 labs in a Codespace managing a Docker fleet (Ubuntu 24.04 and Rocky Linux 10 with SSH and systemd), 12 quizzes; outline script `generator/inputs/outlines/ansible-for-beginners.py` | Planning | Claude |
+| CB47-03 | done (wm-content #160) | Write lessons (`lesson.md`, `video.json`), lab guides (every command run with ansible-core 2.22) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB47-04 | done (wm-content #160) | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding (validate 0/0, check 0, unit tests OK; review 2: 1 high, 5 medium, 5 low, all fixed) | Quality | Claude |
+| CB47-05 | done (wm-content #160) | Import: merge (Coming soon), replace dry run, replace import with backup first; enrolments unchanged (`course_learner_records`) (push import ok; replace run 51747558107, backup `course-backups/` first; 26 old lessons, 1 quiz, 6 sections removed; enrolments still 30, run 51747650629) | Content | Claude |
+| CB47-06 | in_progress | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video (renderer #139: 41 jobs, all `course_title: ""`, slug last in `order.txt`; claim run 51748148585: 41 lessons; a `daily` run was already pending, so none dispatched yet) | Content | Claude |
+| CB47-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (the 3 reused videos were published after the 22 Dec re-render cutoff; stills rendered with the current renderer show only the brand, lesson title and subtitle; narration search found no course name; `testing/screenshots/cb47-reused-stills.jpg`) | Quality | Claude |
+| CB47-08 | in_progress | Cover image (render.js) and `set_course_images --replace` | Content | Claude |
+| CB47-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb47-ansible.md`, CHANGELOG | Quality | Claude |
+| CB47-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent any tool showing a letter instead of a logo | Publishing | Claude |
+
 ## Course build: Observability: Prometheus, Grafana and OpenTelemetry (owner, 25 Dec)
 
 `observability-prometheus-grafana-opentelemetry`, row 49 of `curriculum-resume.md` (existing Coming-soon course,

@@ -95,6 +95,14 @@ const COURSES = [
     accent: "#c4b5fd",
   },
   {
+    slug: "ansible-for-beginners",
+    glow: "#ee0000", glow2: "#22d3ee",
+    centre: { bg: "linear-gradient(145deg,#2b2b2b,#0b0b0b)", mark: colored(icon("ansible"), "#fff") },
+    tiles: [colored(icon("ubuntu"), "#E95420"), colored(icon("rockylinux"), "#10B981"), colored(icon("docker"), "#2496ED"),
+      colored(icon("redhat"), "#EE0000"), colored(icon("githubactions"), "#2088FF"), g("terminal", "#111827")],
+    accent: "#fca5a5",
+  },
+  {
     slug: "terraform-associate-004-prep",
     glow: "#844fba", glow2: "#22d3ee",
     centre: { bg: "linear-gradient(145deg,#a274db,#6a3aa6)", mark: colored(icon("terraform"), "#fff") },
