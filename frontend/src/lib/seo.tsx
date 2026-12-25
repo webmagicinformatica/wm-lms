@@ -245,16 +245,27 @@ export function robotsWithSitemap(robotsTxt: string, siteUrl: string): string {
  * for a job path. A short description gets the course
  * count and the first course (the topic's leader, SEO-08), so no two path
  * snippets read alike. */
+/** An exam prep course by its title: "… Exam Prep", "AWS Certified …", "(AZ-104)". */
+const EXAM_COURSE = /exam prep|certified|\b[A-Z]{2,4}-\d{3}\b/i;
+
 export function learningPathSeo(path: {
   title: string;
   kind: string;
   description: string | null;
   courses: { title: string; coming_soon?: boolean | null }[];
 }): { title: string; description: string } {
-  const title =
-    path.kind === "CAREER_TRACK" ? `${path.title} Career Path` : `${path.title} Learning Path`;
-  const base = stripHtml(path.description);
   const live = path.courses.filter((c) => !c.coming_soon);
+  // SEO-25: a topic path made mostly of exam courses (AWS, Azure, Google Cloud,
+  // Kubernetes) answers "<topic> certification" searches, which are far more
+  // common than "<topic> learning path"; the leader course keeps "<topic> course".
+  const exams = live.filter((c) => EXAM_COURSE.test(c.title)).length;
+  const title =
+    path.kind === "CAREER_TRACK"
+      ? `${path.title} Career Path`
+      : live.length >= 3 && exams / live.length >= 0.6
+        ? `${path.title} Certification Path`
+        : `${path.title} Learning Path`;
+  const base = stripHtml(path.description);
   let description = base;
   if (base.length < 120 && live.length >= 2) {
     const sentence = `${live.length} courses in order, starting with ${live[0].title}, with hands-on labs.`;

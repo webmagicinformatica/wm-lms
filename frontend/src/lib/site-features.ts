@@ -38,8 +38,26 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
  * when live training is off they send visitors, and search engines, on to the
  * course catalog with a permanent redirect instead of a 404 (SEO-17). Old
  * links to these pages are still in Google and on other sites. */
-export async function requireLiveTraining() {
-  if (!(await getSiteFeatures()).live_training_enabled) permanentRedirect("/courses");
+export async function requireLiveTraining(slug?: string) {
+  if (!(await getSiteFeatures()).live_training_enabled) permanentRedirect(liveTrainingReplacement(slug));
+}
+
+/** SEO-24: an old classroom page goes to its topic's learning path, so the
+ * ranking it earned (e.g. "devops training online") passes to the page that now
+ * sells that topic, not to the general catalog. First match wins. */
+const TOPIC_PATHS: [RegExp, string][] = [
+  [/azure/, "/learning-paths/azure-cloud-path"],
+  [/aws|amazon/, "/learning-paths/aws"],
+  [/google|gcp/, "/learning-paths/google-cloud-path"],
+  [/docker|kubernetes|k8s|container/, "/learning-paths/docker-container-orchestration-path"],
+  [/devops|jenkins|ci-?cd|terraform|ansible/, "/learning-paths/devops"],
+  [/github|\bgit\b/, "/learning-paths/github"],
+  [/(^|-)ai(-|$)|agentic|generative|genai|llm|machine-learning/, "/learning-paths/ai"],
+];
+
+export function liveTrainingReplacement(slug?: string): string {
+  const s = (slug ?? "").toLowerCase();
+  return TOPIC_PATHS.find(([re]) => re.test(s))?.[1] ?? "/courses";
 }
 
 /** P6-22: catalog pages (courses, paths, tracks, certifications) 404 while

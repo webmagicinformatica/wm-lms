@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (SEO for every topic, SEO-24 and SEO-25, PR #PRNUM)
+
+- **Every topic now has one main page for Google.** AWS Foundation, Google Cloud Foundation, Docker, Kubernetes,
+  Linux, Terraform, AI for Beginners, DevSecOps, Cloud Computing, Python and Networking have search titles that
+  start with what people type ("Docker Course with Hands-On Labs") and fit in Google's results. The DevOps learning
+  path is the main DevOps page.
+- **AWS, Azure, Google Cloud and Kubernetes paths are now "Certification Paths"**, matching searches like "aws
+  certification", which Google was answering with our homepage.
+- **Old classroom pages forward to their topic** (DevOps, AI, AWS…) instead of the course list, so the rankings
+  they had pass to the right page.
+
 ## 25 Dec 2026 (Docker: Zero to Pro rebuilt, OC5)
 
 - **Docker: Zero to Pro now plays our own videos.** Its 39 YouTube lessons are replaced by 39 short animated

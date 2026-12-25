@@ -29,8 +29,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   // Redirect before the API call, which 404s while live training is off:
   // otherwise some crawlers can get the 404 instead of the redirect (SEO-17).
-  await requireLiveTraining();
   const { slug } = await params;
+  await requireLiveTraining(slug);
   const classroom = await apiFetchOrNotFound<ClassroomCatalogDetail>(`/api/catalog/classrooms/${slug}`);
   return pageMetadata({
     title: classroom.title,
@@ -45,8 +45,8 @@ export default async function ClassroomDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  await requireLiveTraining();
   const { slug } = await params;
+  await requireLiveTraining(slug);
   const classroom = await apiFetchOrNotFound<ClassroomCatalogDetail>(`/api/catalog/classrooms/${slug}`);
   const session = await getOptionalSession();
 
