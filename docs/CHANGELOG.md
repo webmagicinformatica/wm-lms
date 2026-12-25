@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (More hands-on labs in six AWS courses, LAB-21 to LAB-42)
+
+- **33 new written labs, each checked by an independent review**, in the learner's own AWS account with costs stated:
+  - Developer Associate (+9, 21 in all)
+  - Solutions Architect Associate (+9)
+  - AI Practitioner (+6)
+  - SysOps / CloudOps (+5)
+  - Security Specialty (+3)
+  - Generative AI on Amazon Bedrock (+1)
+
+  Videos are recorded later; the list is in `docs/labs-to-record.md`.
+
 ## 25 Dec 2026 (Prompting for Professionals rebuilt, OC1)
 
 - **Prompting for Professionals now plays our own videos.** Its 12 YouTube lessons are replaced by 18 short animated
