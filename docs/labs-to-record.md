@@ -147,3 +147,11 @@ When a video is attached, remove the row.
 | `microsoft-azure-architect-design.11-1` | Choose a compute service and watch Azure Container Apps scale out and back to zero | Azure Solutions Architect Expert (AZ-305) Exam Prep | Azure subscription (Container Apps) | 25 Dec |
 | `microsoft-azure-architect-design.13-1` | Assess servers for migration with Azure Catalyst (formerly Azure Migrate) using an imported inventory | Azure Solutions Architect Expert (AZ-305) Exam Prep | Azure subscription (Azure Catalyst / Azure Migrate project) | 25 Dec |
 | `microsoft-azure-architect-design.14-2` | Fail over between two regions with Azure Traffic Manager priority routing | Azure Solutions Architect Expert (AZ-305) Exam Prep | Azure subscription (two Free web apps, Traffic Manager) | 25 Dec |
+| `google-cloud-digital-leader.04-1` | Measure data quality with SQL in the BigQuery sandbox | Google Cloud Digital Leader Exam Prep | BigQuery sandbox (no billing) | 25 Dec |
+| `google-cloud-digital-leader.07-1` | See an AI model use tools and safety settings in Google AI Studio | Google Cloud Digital Leader Exam Prep | Google AI Studio, personal Google account | 25 Dec |
+| `google-cloud-digital-leader.08-2` | Use pre-trained AI APIs for images and text | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.08-3` | Train, test and explain a model with SQL in BigQuery ML | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, BigQuery console | 25 Dec |
+| `google-cloud-digital-leader.10-1` | Use a Google API like a customer: keys, restrictions and metrics | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.11-1` | Secure your own Google account: 2-Step Verification, passkeys and Security Checkup | Google Cloud Digital Leader Exam Prep | Personal Google account and phone | 25 Dec |
+| `google-cloud-digital-leader.11-2` | Encrypt data with your own key and switch it off | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.12-2` | Find and mask personal data with Sensitive Data Protection | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
