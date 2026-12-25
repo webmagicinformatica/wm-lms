@@ -475,10 +475,10 @@ price (FP-00). Same topic, audience and roughly the same section and lesson orde
 | OC2-02 | done | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
 | OC2-03 | done | Validate 0/0, `check` 0 problems, unit tests OK; three independent reviews (lessons 01–11; lessons 12–22 + labs 06–09; labs 01–05 + all quizzes), every finding fixed (wm-content #121) | Quality | Claude |
 | OC2-04 | done | Replace import on the Published course with `rebuild_published` + `--clear-progress` (run 51700159131, backup first): 38 YouTube lessons, 17 labs, 9 quizzes removed; 116 progress rows and 32 quiz attempts backed up and cleared; still Published ₹75, enrolments 85 unchanged (`course_learner_records` run 51700258144); wm-content #121 merged after | Content | Claude |
-| OC2-05 | in_progress | Renderer sync: renderer #133 (22 jobs, `course_title: ""`, slug in `jobs/order.txt`); 22 lessons claimed (run 51702618698); `daily` run 51702774427 under the queue rule, more until every lesson has its video | Content | Claude |
-| OC2-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
-| OC2-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc2-ai-for-beginners.md`, CHANGELOG | Quality | Claude |
-| OC2-08 | todo | Keep the current price (₹75) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| OC2-05 | done | Renderer sync: renderer #133 (22 jobs, `course_title: ""`, slug in `jobs/order.txt`); 22 lessons claimed (run 51702618698); `daily` run 51702774427 rendered all 22: 39/39 lessons have our own video (run 51707474027) |
+| OC2-06 | done | Reused lessons kept their checked videos (P10-42); new jobs name no course; opening and end stills of a new video checked |
+| OC2-07 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab: no horizontal scroll, 0 console errors; 58 lesson and lab pages, no youtube.com iframe), report `testing/oc2-ai-for-beginners.md`, CHANGELOG |
+| OC2-08 | done | Price kept: `set_course_price_and_publish ai-for-beginners 75` dry run 51707749207 "no change" (already Published at ₹75) |
 
 ## Course build: AI Builder (old course rebuild) (owner, 24 Dec)
 
