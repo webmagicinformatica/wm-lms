@@ -13,7 +13,7 @@ What it does (dry run unless --apply):
 - moves learners who follow the old track ("Start this track") onto the main one;
 - copies tags and TOOL-kind tools across; copies CERT-kind tools (the "Prepares you for" badge) only when the
   main page has none, unless --skip-cert (use it when the old page names a retired certification);
-- fills the main page's empty fields (thumbnail, category, readiness items, FAQs, exam facts) from the old one;
+- fills the main page's empty fields (thumbnail, category, readiness items, FAQs, exam facts, job roles) from the old one;
 - sets the old page to DRAFT, which hides it from the catalog and returns not found.
 
 It never deletes either page or any course. The permanent URL redirect lives in frontend/next.config.ts
@@ -38,7 +38,7 @@ from app.models.taxonomy import ToolKind
 FILL_FIELDS = (
     "description", "thumbnail_url", "category_id", "exam_duration", "exam_questions", "exam_fee", "exam_delivery",
     "official_url", "facts_checked_on", "practice_target_percent", "exam_domains", "readiness_items",
-    "readiness_threshold", "faqs",
+    "readiness_threshold", "faqs", "job_roles",
 )
 
 
