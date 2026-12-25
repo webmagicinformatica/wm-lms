@@ -778,7 +778,7 @@ async def _published_youtube(db, admin, slug):
 
     from app.models.course import Course, CourseStatus, Lesson, LessonType, Section, SectionLesson
     from app.models.course_studio import VideoPipelineLesson
-    from app.models.lab import CourseLabAttachment, Lab
+    from app.models.lab import CourseLabAttachment, Lab, VideoPipelineLab
 
     c = Course(title="Old AI course", slug=slug, status=CourseStatus.PUBLISHED, instructor_id=admin.id, price=99,
                highlights=["Old"], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
@@ -800,9 +800,15 @@ async def _published_youtube(db, admin, slug):
     lab = Lab(instructor_id=admin.id, title="Old YouTube lab", video_url="https://youtu.be/abcdefghijk")
     db.add(lab)
     await db.flush()
+    # a lab whose walkthrough already came off the site (P8-40): no video, its YouTube id only on the pipeline row
+    cleared = Lab(instructor_id=admin.id, title="Old cleared lab")
+    db.add(cleared)
+    await db.flush()
     db.add(CourseLabAttachment(course_id=c.id, lab_id=lab.id, section_id=s.id, order=2))
+    db.add(CourseLabAttachment(course_id=c.id, lab_id=cleared.id, section_id=s.id, order=3))
+    db.add(VideoPipelineLab(lab_id=cleared.id, youtube_id="clearedlab0"))
     await db.commit()
-    return {"yt": yt.id, "blob": blob_lesson.id, "lab": lab.id, "course": c.id}
+    return {"yt": yt.id, "blob": blob_lesson.id, "lab": lab.id, "cleared": cleared.id, "course": c.id}
 
 
 def test_rebuild_published_replaces_youtube_only_lessons_and_keeps_the_rest(blob):
@@ -853,6 +859,7 @@ def test_rebuild_published_replaces_youtube_only_lessons_and_keeps_the_rest(blob
                 assert [r["video_url"] for r in snap["youtube_lessons"]] == ["https://www.youtube.com/watch?v=abcdefghijk"]
                 assert [r["video_url"] for r in snap["youtube_labs"]] == ["https://youtu.be/abcdefghijk"]
                 assert [r["youtube_id"] for r in snap["video_pipeline_lessons"]] == ["abcdefghijk"]
+                assert [r["youtube_id"] for r in snap["video_pipeline_labs"]] == ["clearedlab0"]
                 assert [r["lesson_id"] for r in snap["lesson_progress"]] == [str(old["yt"])]
                 assert res["stats"]["removed YouTube-only lessons (in the backup)"] == 1
                 assert res["stats"]["removed YouTube-only labs (in the backup)"] == 1

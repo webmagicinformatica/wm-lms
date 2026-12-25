@@ -468,8 +468,11 @@ async def backup(db, course: Course, progress_lesson_ids: list | None = None,
         ] if yb else []
         snap["video_pipeline_lessons"] = [_row(r) for r in (await db.scalars(
             select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id.in_(yl)))).all()] if yl else []
-        snap["video_pipeline_labs"] = [_row(r) for r in (await db.scalars(
-            select(VideoPipelineLab).where(VideoPipelineLab.lab_id.in_(yb)))).all()] if yb else []
+    # the pipeline rows of every lab on the course: a lab whose walkthrough came off the site (P8-40) keeps its
+    # YouTube id only there, and the row goes with the lab if --replace deletes it
+    lab_ids = {a.lab_id for a in course.lab_attachments} | set(youtube_labs or ())
+    snap["video_pipeline_labs"] = [_row(r) for r in (await db.scalars(
+        select(VideoPipelineLab).where(VideoPipelineLab.lab_id.in_(lab_ids)))).all()] if lab_ids else []
     if post_ids:
         # --clear-progress: community posts on removed lessons (with their replies) and what hangs off them
         snap["community_posts"] = [_row(r) for r in (await db.scalars(

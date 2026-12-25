@@ -1277,3 +1277,103 @@ def test_youtube_move_claim_upload_attach_restore(pipe):
                 await _finish(db, admin)
 
     run(scenario)
+
+
+def test_youtube_lab_videos_clear_and_restore(pipe):
+    """P8-40: clear_youtube_lab_videos takes a lab's YouTube video off (the lab and its duration stay, the YouTube
+    id is kept on its pipeline row); other labs and dry runs are not touched; the pipeline can fill the cleared lab;
+    restore_youtube_lab_videos puts the video back, but never over a newer video; clearing again changes nothing."""
+
+    async def scenario():
+        from sqlalchemy import delete
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus
+        from app.models.lab import CourseLabAttachment, Lab, LabVideoProvider, LabVideoTrack, VideoPipelineLab
+        from app.scripts._lab_args import _course_labs, saved_youtube_labs, youtube_labs
+        from app.services import video_pipeline as vp
+
+        yt_url = "https://youtu.be/eeeeeeeeeee"
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            course_ids: list = []
+            try:
+                course, _ = await _course(db, admin, CourseStatus.PUBLISHED)
+                course_ids.append(course.id)
+                yt = await _lab(db, admin, [course.id], video=yt_url, provider=LabVideoProvider.YOUTUBE)
+                loose = await _lab(db, admin, [], video="https://www.youtube.com/watch?v=fffffffffff", provider=None)
+                other = await _lab(db, admin, [course.id], video="https://cdn.example.com/lab.mp4", provider=LabVideoProvider.S3)
+                empty = await _lab(db, admin, [course.id])
+                lab = await db.get(Lab, yt)
+                lab.duration_seconds = 300
+                db.add(LabVideoTrack(lab_id=yt, lang="hi", video_url="https://cdn.example.com/hi.mp4"))
+                await db.commit()
+
+                # Script selection: the course's labs; --all takes labs in no course too.
+                assert sorted(map(str, (await _course_labs(db, [course.slug, "no-such-course"]))[0])) == sorted(map(str, [yt, other, empty]))
+                assert {yt, loose} <= set(await youtube_labs(db)) and other not in await youtube_labs(db)
+
+                # Dry run: nothing changes.
+                res = dict(await vp.clear_youtube_lab_videos(db, [yt, loose, other, empty, uuid.uuid4()], apply=False))
+                assert res[yt].startswith("would clear") and "hi video left as is" in res[yt]
+                assert res[loose].startswith("would clear")
+                assert "isn't a YouTube link" in res[other] and res[empty] == "skipped: no video"
+                assert await db.get(VideoPipelineLab, yt) is None
+                lab = await db.get(Lab, yt, populate_existing=True)
+                assert lab.video_url == yt_url
+
+                # Apply: video off, YouTube id kept, duration, guide and other-language track untouched.
+                res = dict(await vp.clear_youtube_lab_videos(db, [yt, loose, other], apply=True))
+                assert res[yt].startswith("cleared (YouTube id kept)") and res[loose].startswith("cleared")
+                assert res[other].startswith("skipped")
+                for lid, yid in ((yt, "eeeeeeeeeee"), (loose, "fffffffffff")):
+                    lab = await db.get(Lab, lid, populate_existing=True)
+                    assert (lab.video_url, lab.video_provider) == (None, None)
+                    row = await db.get(VideoPipelineLab, lid, populate_existing=True)
+                    assert row.youtube_id == yid
+                lab = await db.get(Lab, yt, populate_existing=True)
+                assert lab.duration_seconds == 300 and lab.description == "<p>Steps</p>"
+                assert lab.video_languages == ["hi"]
+                o = await db.get(Lab, other, populate_existing=True)
+                assert o.video_url == "https://cdn.example.com/lab.mp4" and await db.get(VideoPipelineLab, other) is None
+                assert {yt, loose} <= set(await saved_youtube_labs(db))
+
+                # Clearing again is a no-op.
+                res = dict(await vp.clear_youtube_lab_videos(db, [yt], apply=True))
+                assert res[yt] == "skipped: no video"
+                assert (await db.get(VideoPipelineLab, yt, populate_existing=True)).youtube_id == "eeeeeeeeeee"
+
+                # The pipeline can fill the cleared lab (it has no video now).
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    r = await client.post(f"{BASE}/labs/{yt}/upload", headers=tok)
+                    assert r.status_code == 200, r.text
+                await db.rollback()
+                assert (await db.get(VideoPipelineLab, yt, populate_existing=True)).youtube_id == "eeeeeeeeeee"
+
+                # Restore: dry run, then the video is back; the id stays on the row.
+                res = dict(await vp.restore_youtube_lab_videos(db, [yt, other, empty], apply=False))
+                assert res[yt].startswith("would put") and res[other] == res[empty] == "skipped: nothing to restore"
+                assert (await db.get(Lab, yt, populate_existing=True)).video_url is None
+                res = dict(await vp.restore_youtube_lab_videos(db, [yt], apply=True))
+                assert res[yt] == "YouTube video back"
+                lab = await db.get(Lab, yt, populate_existing=True)
+                assert lab.video_url == "https://www.youtube.com/watch?v=eeeeeeeeeee"
+                assert lab.video_provider == LabVideoProvider.YOUTUBE
+                assert (await db.get(VideoPipelineLab, yt, populate_existing=True)).youtube_id == "eeeeeeeeeee"
+
+                # A lab with a new video is never overwritten.
+                lab = await db.get(Lab, loose, populate_existing=True)
+                lab.video_url, lab.video_provider = "https://cdn.example.com/new.mp4", LabVideoProvider.S3
+                await db.commit()
+                res = dict(await vp.restore_youtube_lab_videos(db, [loose], apply=True))
+                assert res[loose] == "skipped: it has a video now; restore by hand"
+                assert (await db.get(Lab, loose, populate_existing=True)).video_url == "https://cdn.example.com/new.mp4"
+            finally:
+                await db.rollback()
+                await db.execute(delete(CourseLabAttachment).where(CourseLabAttachment.course_id.in_(course_ids)))
+                await db.execute(delete(Lab).where(Lab.instructor_id == admin.id))
+                await db.commit()
+                await _finish(db, admin)
+
+    run(scenario)
