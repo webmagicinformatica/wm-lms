@@ -379,7 +379,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-11 | todo | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
 | LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
 | LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
-| LAB-14 | in_progress | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
+| LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
 | LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
 | LAB-17 | todo | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
@@ -390,7 +390,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
 | LAB-23 | todo | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
 | LAB-24 | todo | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
-| LAB-25 | todo | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8); gaps: D1 | Content | Claude |
+| LAB-25 | in_progress | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8); gaps: D1 | Content | Claude |
 | LAB-26 | todo | `cka-exam-prep`: 15 → 22 labs (+7); gaps: ST | Content | Claude |
 | LAB-27 | todo | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
