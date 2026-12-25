@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 25 Dec 2026 (search words people use, SEO-26, PR #PRNUM)
+## 25 Dec 2026 (search words people use, SEO-26, PR #523)
 
 - Course pages call the lesson list the **Course syllabus**, and the price is labelled a **course fee**: both are
   how people in India search ("devops course syllabus", "aws course fees").
