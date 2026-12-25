@@ -254,7 +254,7 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 | TL-03 | done (run 25 Dec) | Ran `set_tool_icons` on the live site after #444 merged (owner OK): dry run, then `--apply`: 138 logos set, systemd replaced, 1 course link added (8 already there); a second dry run changes nothing | Publishing | Claude |
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
-| TL-06 | in_progress | 9 more tools with no logo, from course changes after the audit (`--missing` on 25 Dec): Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Official logos added to the manifest; run `set_tool_icons --apply` after merge | Publishing | Claude |
+| TL-06 | in_progress (#479) | 9 more tools with no logo, from course changes after the audit (`--missing` on 25 Dec): Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Official logos added to the manifest; run `set_tool_icons --apply` after merge | Publishing | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
