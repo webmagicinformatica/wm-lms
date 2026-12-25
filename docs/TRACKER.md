@@ -409,7 +409,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
 | LAB-15 | done | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only; 12 labs added (wm-content #112) | Content | Claude |
 | LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
-| LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
+| LAB-17 | done | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4. 12 labs added (wm-content #118) | Content | Claude |
 | LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
 | LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
