@@ -378,12 +378,12 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
 | LAB-11 | in_progress | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
 | LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
-| LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-13 | done | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only; 14 labs added (wm-content #107) | Content | Claude |
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
-| LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-15 | in_progress | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
 | LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
-| LAB-18 | todo | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
+| LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
 | LAB-19 | todo | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
