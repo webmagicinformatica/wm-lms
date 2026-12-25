@@ -1,5 +1,10 @@
 {
   "slug": "hashicorp-terraform-associate",
+  "exam_duration": "1 hour",
+  "exam_questions": "Not published by HashiCorp; true/false, multiple choice and multiple answer questions",
+  "exam_fee": "USD 70.50 plus locally applicable taxes and fees",
+  "exam_delivery": "Online proctored, in English",
+  "facts_checked_on": "2026-12-25",
   "courses": [
     {
       "slug": "cloud-computing-fundamentals",
