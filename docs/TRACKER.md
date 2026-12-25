@@ -256,7 +256,9 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 11 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, Microsoft Copilot, SELinux, SeaweedFS, nftables, tcpdump): keep the neutral letter (owner decision 25 Dec), or the owner supplies files | Content | You |
 | TL-06 | done (#479, run 25 Dec) | 9 more tools with no logo, from course changes after the audit: Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Applied on live (set 9); AWS Foundation re-linked to CloudWatch after its rebuild dropped it | Publishing | Claude |
-| TL-07 | in_progress (#499) | Google Colab (new on AI for Beginners, 25 Dec): Simple Icons logo; Microsoft Copilot has no official file in our sources (→ TL-05). Live screenshots of four course pages, both themes | Publishing | Claude |
+| TL-07 | done (#499, run 25 Dec) | Google Colab logo set on live (`--apply`: set 1). Microsoft Copilot has no official file (→ TL-05). 16 live screenshots in `testing/tool-logos-audit/` | Publishing | Claude |
+| TL-08 | todo | 4 tools from the Docker: Zero to Pro and AI Builder rebuilds have no logo yet (`--missing`, 25 Dec): BuildKit, Docker Scout, GitHub Container Registry, Google Cloud Run. Add official files to `backend/app/scripts/data/tool_icons/manifest.json` and run `set_tool_icons`, or set them on Admin → Tools | Publishing | Claude |
+| TL-09 | todo | AWS Foundation's tool list is replaced on each course re-import (OC4), which drops Amazon CloudWatch; `set_tool_icons` re-linked it twice. Put CloudWatch in the course's own tool list in wm-content, then remove the `aws-foundation` entry from the manifest's `course_tools` | Content | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
