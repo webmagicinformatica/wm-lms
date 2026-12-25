@@ -168,4 +168,8 @@ class VideoPipelineLab(Base):
     lab_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("labs.id", ondelete="CASCADE"), primary_key=True)
     upload_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
     attached_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # P8-40: the YouTube video `clear_youtube_lab_videos` took off this lab
+    # (old dabeer.ai branding), kept so `restore_youtube_lab_videos` can put
+    # it back. Never printed: some of those videos are unlisted.
+    youtube_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
