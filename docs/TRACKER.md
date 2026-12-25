@@ -380,7 +380,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
 | LAB-13 | done | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only; 14 labs added (wm-content #107) | Content | Claude |
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
-| LAB-15 | in_progress | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-15 | done | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only; 12 labs added (wm-content #112) | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
 | LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
 | LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
@@ -388,7 +388,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
-| LAB-23 | todo | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
+| LAB-23 | in_progress | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
 | LAB-24 | in_progress | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
 | LAB-25 | in_progress | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8); gaps: D1 | Content | Claude |
 | LAB-26 | todo | `cka-exam-prep`: 15 → 22 labs (+7); gaps: ST | Content | Claude |
