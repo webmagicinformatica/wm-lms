@@ -34,6 +34,21 @@ When a video is attached, remove the row.
 | `kcna-exam-prep.12-1` | Monitor the cluster with Prometheus, an alert rule and Grafana | KCNA | kind cluster in a GitHub Codespace | 24 Dec |
 | `kcna-exam-prep.12-2` | Trace requests across microservices with OpenTelemetry and Jaeger | KCNA | kind cluster in a GitHub Codespace | 24 Dec |
 | `kcna-exam-prep.13-1` | Find your way around the CNCF and the Kubernetes project | KCNA | Browser only | 24 Dec |
+| `prometheus-certified-associate-pca-exam-prep.02-1` | One service, three signals: Prometheus's own metrics, logs and traces | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.02-2` | Watch targets come and go with DNS service discovery | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.04-2` | Send samples to a central Prometheus with remote write, and pull with federation | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.05-2` | Time in PromQL: offset, @, staleness and the HTTP API | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.06-2` | PromQL drill: write the query for each question | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.08-3` | Expose custom metrics with the node exporter's textfile collector and lint them with promtool | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.09-2` | Inhibit, time-limit and silence alerts with Alertmanager and amtool | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `prometheus-certified-associate-pca-exam-prep.11-1` | Try Prometheus 3: native histograms, the OTLP receiver and UTF-8 names | PCA | GitHub Codespace (Docker Compose) | 25 Dec |
+| `cka-exam-prep.04-3` | Check and renew the cluster's certificates with kubeadm | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cka-exam-prep.04-4` | Drain a node safely with a PodDisruptionBudget and graceful termination | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cka-exam-prep.08-2` | Pod priority and preemption | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cka-exam-prep.09-2` | Customise CoreDNS and a Pod's DNS settings | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cka-exam-prep.11-2` | Volumes inside a Pod: emptyDir, projected volumes and subPath | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cka-exam-prep.11-3` | Administer StorageClasses: binding mode, reclaim policy, the default class, expansion and access modes | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cka-exam-prep.13-2` | Troubleshoot Service traffic: endpoints, ports, kube-proxy and a NetworkPolicy | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.02-2` | Send Azure Boards and GitHub events to a Logic App with service hooks and webhooks, and get notified when a build fails | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps, GitHub, Azure subscription (Logic App) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.03-2` | Add CODEOWNERS, a licence and a changelog, and generate release notes from Git history | Agentic DevOps Engineer Expert (AZ-401) | GitHub repo, local clone with VS Code + Copilot | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.04-2` | Cut a release branch, fix it with a hotfix in a Git worktree, and carry the fix back to main | Agentic DevOps Engineer Expert (AZ-401) | Local clone, GitHub and Azure DevOps | 25 Dec |
