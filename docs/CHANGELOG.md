@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+
+## 25 Dec 2026 (Checkout survives site updates, PAY-04, PR #415)
+
+- A course page left open while the site is updated can still start a payment: the buy and payment-check buttons
+  keep working across updates, instead of showing "Something went wrong" until the page is reloaded.
+
 ## 25 Dec 2026 (search words people use, SEO-26, PR #523)
 
 - Course pages call the lesson list the **Course syllabus**, and the price is labelled a **course fee**: both are
