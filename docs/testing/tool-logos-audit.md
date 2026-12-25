@@ -75,6 +75,34 @@ library's one-colour marks.
 Actions → Run a course setup script → `set_tool_icons` with no args (dry run, check the list), then `--apply`, then
 `--missing` (expect the 10 tools above).
 
+**Run on 25 Dec** (after #444 deployed, `f1502bc`):
+
+| Run | Actions run | Result |
+|---|---|---|
+| Dry run | 51699715076 | set 138, replaced 1 (systemd), not found 0, ambiguous 0, linked 1, already linked 8 |
+| `--apply` | 51699815447 | APPLIED, same counts |
+| Dry run again | 51699939972 | kept 139, already linked 9: nothing left to change |
+| `--missing` | 51699893667 | 19: the 10 above plus 9 tools that courses gained after the audit |
+
+The other 8 AWS Foundation links already existed (added with the course rebuild, OC4), so only Amazon CloudWatch was
+linked. The API serves every new logo straight away; public pages follow within their five-minute cache.
+
+### The 9 new tools (TL-06)
+
+| Tool | Course | Logo | Source |
+|---|---|---|---|
+| Terraform Associate (cert) | hashicorp-certified-terraform-associate | Terraform mark | library `terraform` (the product the cert covers) |
+| Amazon ECS | aws-foundation | `aws-ecs.svg` | library `aws-ecs` (AWS Architecture Icons) |
+| FastAPI | apis-and-integrations-for-ai-engineers | Simple Icons `fastapi` | Simple Icons |
+| HCL | terraform-associate-004-prep | HashiCorp mark | library `hashicorp`; HCL has no mark of its own, and Simple Icons' `hcl` is HCLTech |
+| LangGraph | ai-agents-in-practice | Simple Icons `langgraph` | Simple Icons |
+| Maven | jenkins-zero-to-pro | Simple Icons `apachemaven` | Simple Icons |
+| Model Context Protocol | ai-agents-in-practice | Simple Icons `modelcontextprotocol` | Simple Icons |
+| Postman | apis-and-integrations-for-ai-engineers | Simple Icons `postman` | Simple Icons |
+| SonarQube | jenkins-zero-to-pro | Simple Icons `sonarqubeserver` | Simple Icons |
+
+Run `set_tool_icons` (dry run, `--apply`, `--missing`) after this merges. `--missing` should then list only the 10.
+
 ## Every change
 
 | Tool | Change | Source | Note | Courses |

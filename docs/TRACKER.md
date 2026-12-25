@@ -65,8 +65,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-52 | **OK to merge PR #444: official logos for 138 tools that show only a letter** (TL-03). Adds the `set_tool_icons` script and the official logo files. After the merge Claude runs it (dry run, then `--apply`). Before/after screenshots in `testing/tool-logos-audit.md` | GitHub |
-| Y-51 | **OK to merge PR #433: tool logos readable in both themes** (UI-06). Black logos (GitHub, Anthropic…) turn light in the dark theme; the yellow Linux penguin turns gold in the light theme; the other 53 logos are untouched. Before/after screenshots in `testing/ui-icon-themes.md` | GitHub |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
@@ -253,9 +251,10 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 |---|---|---|---|---|
 | TL-01 | done (#444) | Audit: every tool and cert on the 58 live courses: 148 with no logo (138 fixed), 1 generic glyph (systemd), 1 course with no tools (AWS Foundation); existing logos checked for wrong marks and resolution | Quality | Claude |
 | TL-02 | done (#444) | `set_tool_icons` admin script (dry run, `--apply`, `--missing`) + `data/tool_icons/` manifest and official files (renderer logo library, Azure Public Service Icons, project repos, Simple Icons) | Admin script | Claude |
-| TL-03 | blocked | Run `set_tool_icons` on the live site after #444 merges (owner OK, Y-52): dry run, then `--apply` (Actions → Run a course setup script) | Publishing | Claude |
+| TL-03 | done (run 25 Dec) | Ran `set_tool_icons` on the live site after #444 merged (owner OK): dry run, then `--apply`: 138 logos set, systemd replaced, 1 course link added (8 already there); a second dry run changes nothing | Publishing | Claude |
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
+| TL-06 | in_progress (#479) | 9 more tools with no logo, from course changes after the audit (`--missing` on 25 Dec): Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Official logos added to the manifest; run `set_tool_icons --apply` after merge | Publishing | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
@@ -265,10 +264,10 @@ Owner: "in the dark theme, black or dark icons aren't visible … if there's a l
 |---|---|---|---|---|
 | UI-01 | done (#433) | Audit every tool logo on every surface, light and dark, desktop and phone; list the ones with poor contrast | Quality | Claude |
 | UI-02 | done (#433) | Classifier: each tool logo gets a tone (`dark`, `light`, `ok`) from its pixels against the light and dark card colours, computed once per logo URL on save and by a background sweep (new logos are automatic) | Backend | Claude |
-| UI-03 | done (#433, waits for UI-06) | Theme-aware logos: `dark` logos flip in the dark theme, `light` logos flip in the light theme (and on the always-white home rail tiles), `ok` logos untouched; official files only (P10-46) | Frontend | Claude |
+| UI-03 | done (#433) | Theme-aware logos: `dark` logos flip in the dark theme, `light` logos flip in the light theme (and on the always-white home rail tiles), `ok` logos untouched; official files only (P10-46) | Frontend | Claude |
 | UI-04 | done (#433) | Tests (classifier unit tests, typecheck, lint, migration), screenshots before/after, `testing/ui-icon-themes.md`, independent review | Quality | Claude |
 | UI-05 | done (#433) | CHANGELOG, HANDOFF (logo pipeline), admin help text | Docs | Claude |
-| UI-06 | blocked | Owner OK to merge #433 (site code; merging deploys). Report `testing/ui-icon-themes.md` | Decision | You |
+| UI-06 | done (#433 merged 25 Dec) | Owner OK to merge #433 (site code; merging deploys). Report `testing/ui-icon-themes.md` | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
@@ -410,7 +409,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-15 | done | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only; 12 labs added (wm-content #112) | Content | Claude |
 | LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
 | LAB-17 | done | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4. 12 labs added (wm-content #118) | Content | Claude |
-| LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
+| LAB-18 | done | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3; 10 labs added (wm-content #116) | Content | Claude |
 | LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
@@ -422,7 +421,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
 | LAB-29 | done | `cloud-computing-fundamentals`: 8 → 14 labs (+6) (wm-content #120) | Content | Claude |
-| LAB-30 | todo | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
+| LAB-30 | in_progress | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
 | LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-32 | todo | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1 | Content | Claude |
 | LAB-33 | todo | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
