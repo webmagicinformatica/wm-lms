@@ -65,6 +65,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-52 | **OK to merge PR #444: official logos for 138 tools that show only a letter** (TL-03). Adds the `set_tool_icons` script and the official logo files. After the merge Claude runs it (dry run, then `--apply`). Before/after screenshots in `testing/tool-logos-audit.md` | GitHub |
 | Y-51 | **OK to merge PR #433: tool logos readable in both themes** (UI-06). Black logos (GitHub, Anthropic…) turn light in the dark theme; the yellow Linux penguin turns gold in the light theme; the other 53 logos are untouched. Before/after screenshots in `testing/ui-icon-themes.md` | GitHub |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
@@ -244,6 +245,18 @@ Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
 | SR-03 | done (#462) | Ads removed (owner, 24 Dec: "I don't want ads on the website"): AdSense script, `ads.txt`, its security-policy hosts and the privacy policy's ad text are gone. Decision row below | Frontend | Claude |
 | SR-03d | done | Decision (owner, 24 Dec): **remove ads from the whole site**; the AdSense application (Y-06) is no longer needed | Decision | You |
 
+## TL · Tool logos: missing and wrong logos fixed (owner, 24 Dec)
+
+Owner: "a lot of tools don't have proper images fixed for different courses." Official files only (P10-46). Follow-up to UI-01..06 (#433). Report `testing/tool-logos-audit.md`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| TL-01 | done (#444) | Audit: every tool and cert on the 58 live courses: 148 with no logo (138 fixed), 1 generic glyph (systemd), 1 course with no tools (AWS Foundation); existing logos checked for wrong marks and resolution | Quality | Claude |
+| TL-02 | done (#444) | `set_tool_icons` admin script (dry run, `--apply`, `--missing`) + `data/tool_icons/` manifest and official files (renderer logo library, Azure Public Service Icons, project repos, Simple Icons) | Admin script | Claude |
+| TL-03 | blocked | Run `set_tool_icons` on the live site after #444 merges (owner OK, Y-52): dry run, then `--apply` (Actions → Run a course setup script) | Publishing | Claude |
+| TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
+| TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
+
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
 Owner: "in the dark theme, black or dark icons aren't visible … if there's a light icon, its colour should change. If the icon is visible in both themes, don't change it." Plan: BLUEPRINT "UI-01..05".
@@ -391,24 +404,24 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
 | LAB-11 | done | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6; 19 labs added (wm-content #111) | Content | Claude |
-| LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
+| LAB-12 | done | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only; 18 labs added (wm-content #108) | Content | Claude |
 | LAB-13 | done | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only; 14 labs added (wm-content #107) | Content | Claude |
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
 | LAB-15 | in_progress | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
-| LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
+| LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
 | LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
 | LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
-| LAB-19 | todo | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
+| LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
 | LAB-23 | todo | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
 | LAB-24 | in_progress | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
 | LAB-25 | done | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8) (wm-content #110) | Content | Claude |
-| LAB-26 | in_progress | `cka-exam-prep`: 15 → 22 labs (+7); gaps: ST | Content | Claude |
+| LAB-26 | done | `cka-exam-prep`: 15 → 22 labs (+7) (wm-content #113) | Content | Claude |
 | LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
-| LAB-29 | todo | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
+| LAB-29 | in_progress | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
 | LAB-30 | todo | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
 | LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-32 | todo | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1 | Content | Claude |
@@ -478,10 +491,10 @@ docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wo
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | OC3-00 | done | Decisions (owner, 24 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹99, FP-00); replace in place; `--clear-progress` (community posts deleted after backup). Learners (run 51556275730): PUBLISHED, 60 YouTube lessons, 46 labs, 11 quizzes; 23 enrolments, all from ₹0 orders; progress 9 rows / 4 learners; no posts, bookmarks, notes or quiz attempts → replace, everyone keeps access; counts sent to the parent | Decision | You |
-| OC3-01 | in_progress | Research (Dec 2026: current model families, MCP 2026-07-28, Agent Skills, ECS Express Mode, DPDP Rules phases, EU AI Act Omnibus dates) and plan: outline script `generator/inputs/outlines/ai-builder.py` | Planning | Claude |
-| OC3-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC3-01 | done | Research (Dec 2026: current model families, MCP 2026-07-28, Agent Skills, ECS Express Mode, DPDP Rules phases, EU AI Act Omnibus dates) and plan: outline script `generator/inputs/outlines/ai-builder.py` (12 sections, 60 lessons incl. 3 reused, 22 labs, 12 quizzes; wm-content branch `claude/oc3-ai-builder`) | Planning | Claude |
+| OC3-02 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
 | OC3-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
-| OC3-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses and never deletes lessons with a (YouTube) video; needs a backend path (sent to the parent) | Content | Claude |
+| OC3-04 | todo | Replace import on the PUBLISHED course with `replace` + `rebuild_published` + `clear_progress` (dry run first). Unblocked: the `rebuild_published` path shipped in #453 (owner OK 24 Dec) and wm-content #103 | Content | Claude |
 | OC3-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
 | OC3-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
 | OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |

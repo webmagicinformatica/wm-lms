@@ -14,6 +14,18 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   that course.
 - Audit report: `docs/testing/course-audit-2026-12-24.md`.
 
+## 24 Dec 2026 (Tool logos for every course, TL-01..05)
+
+- **138 tools that showed only a letter now have their official logo**, across 42 courses: every AWS service in the
+  AWS courses, Azure services (Firewall, AI Search, Language, Speech, Container Apps…), Google Cloud services, the
+  Kubernetes, Argo, Prometheus and Vault tools, and Python and AI tools such as uv, Ruff, Pydantic, httpx and promptfoo. Certifications show
+  their vendor's mark.
+- **systemd** shows its own logo instead of a generic gear.
+- **AWS Foundation** lists the tools it teaches (it showed none).
+- Official files only, from the vendors' icon packs and the projects' own repositories; nothing drawn. 10 tools have
+  no official logo file and keep the letter.
+- Test report: `docs/testing/tool-logos-audit.md`.
+
 ## 24 Dec 2026 (Tool logos readable in both themes, UI-01..05)
 
 - **Dark logos no longer vanish in the dark theme.** Black or near-black tool logos (GitHub, GitHub CLI, Copilot,
@@ -33,6 +45,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   their links. The course stays published, at its price, and everyone enrolled keeps access. Without the new option
   nothing changes: a Published course still refuses a replace. First for AI Builder (OC3). Every replace backup now also keeps
   the labs' video pipeline rows, so a YouTube id saved by P8-40 survives a lab being deleted.
+
 ## 24 Dec 2026 (YouTube lab videos off the site, P8-40, #430)
 
 - **New admin scripts `clear_youtube_lab_videos` and `restore_youtube_lab_videos`** (run-course-script): take the old lab walkthrough videos on YouTube (old dabeer.ai branding) off the site until they are re-made, by lab id, `--course <slug>` or `--all`. Each lab keeps its written guide; its YouTube id is saved so it can be put back. Nothing is deleted from YouTube, and the logs never show a video link.
@@ -58,6 +71,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   cards don't change.
 - **Azure Foundation no longer competes with the AZ-104 course in search.** Its description now ends "The base for
   every Azure certification." (wm-content #106). Keyword map: `docs/seo/keyword-map.md`.
+
 ## 24 Dec 2026 (Share images for learning paths and certification pages)
 
 - Sharing a learning path or certification page on WhatsApp, LinkedIn, X or Slack now shows a **generated preview
@@ -100,6 +114,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - New public endpoints `GET /api/catalog/learning-paths/{slug}/jobs` and `/api/catalog/certifications/{slug}/jobs`;
   migration `e9b4c2d7a1f6` adds `job_roles` and `job_keywords`. No roles are filled in yet: they're added per
   path in the editor (or by PATH-02's research). Test report: `docs/testing/path-08-09-jobs-section.md`.
+
 ## 24 Dec 2026 (Path and certification scripts, PATH-03, PATH-06)
 
 - Admin scripts (run through "Run a course setup script", dry run first):
@@ -112,6 +127,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - Data for **all 39 certification pages**: each lists the courses to take before the exam course (for example
   CKS now lists Kubernetes and the CKA course first; AZ-305 lists AZ-104).
 - A PR check validates every path, certification and Coming-soon data file.
+
 ## 24 Dec 2026 (More labs: Google Cloud Professional Agentic Architect, LAB-10, wm-content #101)
 
 - **13 new guided labs** in Google Cloud Professional Agentic Architect Exam Prep (17 → 30). Each exam objective now has hands-on practice: CX Agent Studio flows, Workflow Builder, multimodal data, a sandboxed coding agent, model choice, Agents CLI, a custom MCP server with Agent Registry, RAG Engine reranking, Agent Runtime with Memory Bank, continuous evaluation, troubleshooting, OAuth tool calls with a Principal Access Boundary, and Sensitive Data Protection.
@@ -156,6 +172,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
     only free resources.
   - Lesson 1 and lab 1 are free previews.
 - **New cover** in the site's house style.
+
 ## 24 Dec 2026 (Google Cloud Digital Leader Exam Prep, CB39, wm-content #85, wm-lms #390, #419)
 
 - **Course rebuilt and published:** **Google Cloud Digital Leader Exam Prep**, ₹149.
@@ -168,6 +185,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **Existing learners:** all 9 keep their access. The old lessons were replaced on the safe path, with a backup first.
 - **New mock tests:** **Cloud Digital Leader Practice Exam 1** and **Practice Exam 2** have 55 questions each, weighted by the guide's sections, with links to the official docs. The certification details are filled in.
 - **New cover** in the site's house style.
+
 ## 24 Dec 2026 (Python for Cloud, DevOps and AI, CB42, wm-content #98, wm-lms #405, #419)
 
 - **Course rebuilt and published: Python for Cloud, DevOps and AI**, ₹129. It replaces the old content of
@@ -200,6 +218,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **Existing learners:** all 93 keep their access. The old lessons were replaced on the safe path, with a backup first.
 - **New mock tests:** **Associate Cloud Engineer Practice Exam 1** and **Practice Exam 2** have 50 questions each, weighted by domain, with links to the official docs. The certification details are filled in.
 - **New cover** in the site's house style.
+
 ## 24 Dec 2026 (Cloud and AI Security Engineer (SC-500) Exam Prep, CB36, wm-content #83, #95, #378, #388, #399)
 
 - **Course rebuilt and published:** **Cloud and AI Security Engineer (SC-500) Exam Prep**, ₹149.
@@ -263,6 +282,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **New mock tests:** **AI-200 Practice Exam 1** and **Practice Exam 2**, 50 questions each, weighted by skill area
   and independently reviewed. The certification page lists the course and the tests.
 - Testing report: `docs/testing/cb37-ai-200.md`.
+
 ## 24 Dec 2026 (Azure Fundamentals (AZ-900) Exam Prep, CB30, wm-content #59, wm-lms #335, #336, #344, #357)
 
 - **Course rebuilt and published:** **Azure Fundamentals (AZ-900) Exam Prep**, ₹149.
@@ -284,6 +304,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   - `--clear-progress` now also backs up and clears lesson bookmarks on removed lessons (#344).
   - A bare render claim no longer blocks `--replace` (#357).
 - Testing report: `docs/testing/cb30-azure-az-900.md`.
+
 ## 24 Dec 2026 (Azure Solutions Architect Expert (AZ-305) Exam Prep, CB27, wm-content #63, #345, #346)
 
 - **New course: Azure Solutions Architect Expert (AZ-305) Exam Prep**, ₹149. It replaces the old 51-lesson course.
@@ -335,6 +356,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   linked to the course and the CKAD prep plan (Docker → Kubernetes: Zero to Pro → CKAD).
 - **For other courses:** 18 new shared application-developer lessons (`k8s-dev.*`); the CKA course reuses several.
 - Test report: `docs/testing/cb34-ckad.md`.
+
 ## 24 Dec 2026 (KCNA: Kubernetes and Cloud Native Associate Exam Prep, CB32, wm-content #70, #79, wm-lms #360, #368)
 
 - New **KCNA: Kubernetes and Cloud Native Associate Exam Prep**, published at ₹149.
@@ -371,6 +393,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   backup.
 - **For other courses:** 36 new shared Kubernetes lessons (`k8s-core.*`, `core-containers.*`) are ready for the CKA,
   CKAD, KCNA and CKS courses to reuse.
+
 ## 23 Dec 2026 (CKS: Certified Kubernetes Security Specialist Exam Prep, CB35, wm-content #69, #77, #365)
 
 - New course **CKS: Certified Kubernetes Security Specialist Exam Prep**, ₹149. It has 11 sections and 51 video
@@ -539,6 +562,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   real exam, for the new certification "Microsoft Certified: Azure AI Apps and Agents Developer Associate", which
   is linked from the course page (#319).
 - Testing report: `docs/testing/cb19-azure-ai-103.md`.
+
 ## 23 Dec 2026 (AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep, CB21, wm-content #47)
 
 - **AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep** is rebuilt for exam guide v1.1 and published
@@ -555,6 +579,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - 15 lessons are reused from other courses, and 34 new AWS lessons are written so other courses can reuse them. No
   video names a course.
 - Testing report: `docs/testing/cb21-aws-saa-c03.md`.
+
 ## 23 Dec 2026 (Google Cloud Generative AI Leader Exam Prep, CB20, wm-content #42, #44)
 
 - New course **Google Cloud Generative AI Leader Exam Prep**, ₹149: 14 sections and 59 video lessons (about 5 hours),
@@ -591,6 +616,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
     needed, and 10 quizzes (100 questions).
   - 11 lessons are shared with other courses. No video names a course.
 - Testing report: `docs/testing/cb14-llmops.md`.
+
 ## 23 Dec 2026 (AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep, CB17, wm-content #36, #38)
 
 - New course **AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep**, ₹149: 16 sections and
@@ -608,6 +634,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   real exam. They are linked from the course page ("Practice for AIP-C01"), and the certification page now lists
   the exam's duration, question count, fee and delivery (wm-lms #289).
 - Testing report: `docs/testing/cb17-aws-aip-c01.md`.
+
 ## 23 Dec 2026 (AWS Certified Developer – Associate (DVA-C03) Exam Prep rebuilt, CB23, wm-content #40, #315)
 
 - **AWS Certified Developer – Associate (DVA-C03) Exam Prep** is rebuilt for the DVA-C03 exam (live since 1 Dec
@@ -948,6 +975,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   and whether it is free, online and self-paced, and how many hours it takes; plus the trail Home › Courses ›
   course. (Google stopped showing course rich results in 2025; Bing and AI search still read this.)
 - **Azure Foundation** is described for what people search: "Azure Course with Hands-On Labs", with a 152-character description that mentions the AZ-104 exam (wm-content #15).
+
 ## 22 Dec 2026 (Google Cloud Professional Agentic Architect Exam Prep is live, CB2-10)
 
 - **Google Cloud Professional Agentic Architect Exam Prep is published at ₹149**: 53 video lessons, 17 short labs
