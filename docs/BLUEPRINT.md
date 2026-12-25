@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 93** · 25 Dec 2026
+**Version 96** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -859,7 +859,38 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
-### Course build: Observability: Prometheus, Grafana and OpenTelemetry (`observability-prometheus-grafana-opentelemetry`) · improved before building (v93)
+### Course build: Platform Engineering and SRE (`platform-engineering-and-sre`) · improved before building (v94)
+
+Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 50 of `docs/curriculum-resume.md` end to end in its
+own session (brief `docs/briefs/cb50.md`), **written in the session, no API key**, rendered by hand-dispatched runs
+under the queue rule and published by size. Not an exam course: no mock-test pack. Tracker: "Course build: Platform
+Engineering and SRE" (CB50-xx).
+
+- **What was there:** an empty Coming-soon shell (run 51726302095: ₹0, no sections, lessons, enrolments, orders or
+  learner records). Nothing to replace: the import fills it. No older or shorter SRE or platform course to retire.
+- **Current state taught (checked 25 Dec):** Backstage (CNCF incubating, monthly releases) with the new frontend
+  system as the default for new apps since v1.49, Node.js 24/26 and Yarn 4, an actions registry and an experimental
+  MCP actions backend with permission gating; the 2025 DORA report (AI amplifies the system it lands in; about 90%
+  of organisations use an internal platform); DORA's five metrics including rework rate; SLOs as code with
+  OpenSLO, Sloth and Pyrra and the SRE workbook's multi-window burn-rate alerts; ValidatingAdmissionPolicy GA
+  (Kubernetes 1.30); Crossplane graduated; the CNCF platform engineering maturity model; AI SRE agents with
+  read-only-by-default permissions.
+- **Shape:** 12 sections, **46 lessons**: 32 new shared `pe-sre.*` lessons (registry wm-content
+  `generator/inputs/pe-sre-shared.md`, written course-neutral), 2 course-only (start here; capstone) and 12 reused as
+  written (`cloudnative.15`, `.11`, `core-obs.05`, `.06`, `obs-prometheus.35`, `.36`, `core-cicd.05`, `gitops-argo.01`,
+  `.15`, `core-iac.06`, `llmops-running-ai-in-production.22`, `.24`). Path: SRE and platform principles, SLIs/SLOs and
+  error budgets, measuring and alerting, toil/capacity/resilience, incident response, postmortems and chaos, platform as
+  a product, Backstage, self-service infrastructure and guardrails, DORA/DevEx/FinOps, AI in reliability and
+  platforms, capstone review.
+- **Labs (15):** all in the learner's own GitHub Codespace on a kind cluster with the podinfo demo service:
+  Prometheus SLIs, Sloth burn-rate alert, k6 load test and HPA, an incident game day, a blameless postmortem, Chaos
+  Mesh, a platform discovery charter, Backstage catalog and TechDocs, a Backstage golden path template, Kyverno
+  guardrails, Argo CD ApplicationSet team environments, DORA metrics in Python and a capstone review. No cloud
+  account. **12 quizzes** (120 questions).
+- **Price:** ₹129 (35–50 lessons), once every lesson has its video.
+- **Overlap with wave 10:** CB49 (Observability) is asked to reuse `pe-sre.06`/`.07` for SLO tooling; CB50 writes no
+  Prometheus, Grafana, OpenTelemetry or Argo CD lessons.
+### Course build: Observability: Prometheus, Grafana and OpenTelemetry (`observability-prometheus-grafana-opentelemetry`) · improved before building (v96)
 
 Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 49 of `docs/curriculum-resume.md` end to end in its
 own session (brief `docs/briefs/cb49.md`), **written in the session, no API key**, rendered by hand-dispatched runs
@@ -933,6 +964,69 @@ of brief `docs/briefs/cb45.md`; tracker "Course build: AI Builder (old course re
 - **Words:** no "dabeer.ai", "subscribe", "YouTube" or "free course" anywhere; Kokoro `am_fenrir`.
 - **Open point:** the importer refuses `--replace` on a Published course and never deletes a lesson with a video (a
   YouTube link counts), so replacing a Published old course needs a backend path; raised with the parent (OC3-04).
+
+### Course build: HashiCorp Terraform Associate (004) Exam Prep (`hashicorp-certified-terraform-associate`) · improved before building (v93)
+
+Owner (25 Dec, wave 10: "Take on new course", then "Yes" to rows 46–50): build row 46 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb46.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: HashiCorp Terraform Associate
+(004) Exam Prep" (CB46-xx). Audit item 3 (C7, owner 25 Dec): this slug is the one Terraform Associate course; the
+second page `terraform-associate-004-prep` is retired into it with `retire_course` (redirect PR to the parent).
+
+- **What was there** (`course_learner_records`, runs 51726421278 and 51726431743): the main slug was Coming soon at
+  ₹5,000 with 45 old 003-outline lessons (no video), 8 quizzes, 0 labs; 8 active enrolments (2 free from ₹0 orders,
+  6 manual), 1 Razorpay order created but never paid; no progress, notes, bookmarks, ratings, posts, quiz attempts or
+  lab progress. `terraform-associate-004-prep`: Coming soon, ₹0, 29 lessons, 1 free enrolment, no progress. Nothing
+  paid and no progress, so under the owner's rule ("Replace; tiny progress is fine") the old lessons are **replaced**
+  on the safe import path (backup first), everyone enrolled keeps access, and the second slug is retired.
+- **Exam checked (25 Dec, developer.hashicorp.com):** **004 is current**, no newer version announced; 1 hour, online
+  proctored, English; true/false, multiple choice and multiple answer; tests **Terraform 1.12** and includes HCP
+  Terraform; US$70.50, valid 2 years; **no question count or weights published**. 8 objectives, 37 sub-objectives;
+  004 added 4f, 4g, 4h and 8c over 003. Transcribed to wm-content `generator/inputs/exam-guides/<slug>.md`.
+- **Improved before building:** (1) **reuse first**: all 43 `tf-core.*` lessons from CB45, `core-iac.01`–`.03`,
+  `core-security.06` and six `core-exam.*` lessons keep their videos; only **6 new exam-only `tf-assoc.*` lessons**
+  (format and version scope, HCP Terraform extras, the CLI, true/false traps, final review), registered in
+  `tf-shared.md` (wm-content #151). (2) **Sections follow the eight objectives**, so the course page and the quizzes
+  map one to one onto the exam. (3) **Labs pin Terraform 1.12.2**, the version the exam tests, in the learner's own
+  Codespace repo `tf-assoc-lab` (Docker-in-Docker, no cloud account); labs are exam drills (variable precedence,
+  plan prediction, state CLI, locking and migration), different from CB45's project labs so learners who take both
+  don't repeat themselves. (4) **The existing mock pack is refreshed in place**: it claimed per-domain weights
+  HashiCorp doesn't publish; the refreshed pack spreads questions by sub-objective count and says so.
+- **Shape:** 12 sections, **59 lessons** (53 reused, 6 new), **16 labs** (two use a free HCP Terraform organization),
+  **12 quizzes** (120 questions). Price ₹149 (over ~50 lessons). Mock pack `hashicorp-terraform-associate`: two
+  practice exams, refreshed and independently reviewed.
+- **Quality:** every lab command run with Terraform 1.12.2 and Docker in the sandbox before it is written down (HCP
+  Terraform steps checked against the docs); validate, `check` and unit tests; two independent reviews split by
+  sections; reused lessons' jobs checked for `course_title: ""`.
+### Course build: GitOps with Argo CD (`gitops-with-argo-cd`) · improved before building (v95)
+
+Owner (25 Dec, wave 10: "Take on new course" → "Yes" to rows 46–50): build row 48 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb48.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: GitOps with Argo CD"
+(CB48-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726323694): an empty Coming-soon shell (₹0, no sections,
+  lessons, enrolments, orders or learner records), so the import fills it. No shorter duplicate course: the CAPA
+  course is the exam course and stays.
+- **Current state taught (read 25 Dec):** Argo CD **3.6.7** (15 Dec 2026; 3.5 and 3.4 still patched; 3.7.0-rc1 on
+  16 Dec). What changed since 2.x, from the official upgrading pages: 3.0 defaults (annotation tracking, fine-grained
+  RBAC, logs RBAC, repositories only as Secrets, default exclusions), OCI sources (3.1), server-side apply needed for
+  the ApplicationSet CRD (3.3), Helm 4 and Source Integrity (3.5), Server-Side Diff for ServerSideApply apps and a
+  separate rollback permission (3.6). Argo Rollouts 1.11.0, Argo CD Image Updater 1.5.1 (CRD-based since 1.0), Argo
+  CD Agent pre-1.0.
+- **Shape:** 12 sections, **52 lessons**: 23 reused (`gitops-argo.01`–`.21` from CAPA, `cloudnative.07`,
+  `k8s-security.26`), 26 new shared `gitops.*` lessons registered in wm-content `generator/inputs/gitops-shared.md`
+  (written course-neutral so CB50 Platform Engineering can reuse them), 3 course-only (start here, capstone,
+  production checklist). **24 labs** (at least one per section; the owner wants plenty) in a GitHub Codespace on the
+  learner's own public `gitops-lab` repository with a kind cluster and Argo CD 3.6: podinfo in three environments
+  promoted by pull request, GitHub Actions to GHCR, Image Updater, app of apps and ApplicationSets, Sealed Secrets and
+  External Secrets Operator, RBAC and sync windows, a second cluster, Rollouts canary and blue-green with analysis,
+  notifications, a Lua health check, troubleshooting, export/import, and a capstone that rebuilds the cluster from Git.
+  No cloud account or card. **12 quizzes** (120 questions). Price **₹149** (over 50 lessons).
+- **Quality:** kind can't start in this sandbox (nested runc), so lab commands run against Argo CD 3.6.7 on a k3s
+  cluster started in the sandbox (same manifests and CLI); GitHub-side steps (Codespaces, Actions, GHCR) are checked
+  against the docs. Two independent reviews split by sections; reused lessons' jobs checked for `course_title: ""`.
+- **Not doing.** No Argo Workflows or Argo Events lessons (that's the CAPA course); no Flux labs.
 
 ### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
 
@@ -2959,7 +3053,10 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
-| 25 Dec | **Observability (CB49): nothing to replace (brief rule, v93):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |
+| 25 Dec | **Observability (CB49): nothing to replace (brief rule, v96):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |
+| 25 Dec | **Platform Engineering and SRE (CB50): nothing to replace (brief rule, v94):** `course_learner_records` (run 51726302095) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no older SRE or platform course to retire. Written in the session, no API key, English only, ₹129 by size. |
+| 25 Dec | **Terraform Associate (004) (CB46): replace the old lessons and retire the second page (brief rule, audit C7, v93):** `course_learner_records` (runs 51726421278, 51726431743) showed 8 + 1 active enrolments, only ₹0 orders paid (one ₹5,000 order created, never paid) and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 45 old lessons are replaced on the safe import path with a backup first, everyone enrolled keeps access, and `terraform-associate-004-prep` is retired into the main slug. |
+| 25 Dec | **GitOps with Argo CD (CB48): nothing to replace (brief rule, v95):** `course_learner_records` (run 51726323694) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire (CAPA is the exam course). Written in the session, no API key, English only, ₹149 by size. |
 | 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
