@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { Certification, CertificationItem, CuratedListStatus, Tool } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
+import { pathJobsPayload } from "@/lib/path-jobs-payload";
 
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
   const results = await Promise.allSettled(ids.map(fn));
@@ -254,4 +255,18 @@ export async function moveCertificationItemAction(
     handleActionError(id, err);
   }
   redirect(editPath(id));
+}
+
+/** "Jobs" tab (PATH-08/09): roles shown on the public page and job title keywords. */
+export async function updateCertificationJobsAction(id: string, formData: FormData) {
+  try {
+    await apiFetch<Certification>(`/api/admin/certifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(pathJobsPayload(formData)),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  revalidatePath("/certifications", "layout");
+  redirect(`${editPath(id)}?tab=jobs`);
 }

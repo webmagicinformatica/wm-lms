@@ -1,0 +1,119 @@
+{
+  "slug": "cloud-solutions-architect",
+  "outcomes": [
+    "Design secure, scalable systems on AWS, Azure and Google Cloud",
+    "Apply system design: high availability, disaster recovery, data choices, migration and cost",
+    "Build cloud security in from the start: identity, networks, encryption and compliance",
+    "Describe infrastructure as code with Terraform",
+    "Prepare for AWS Solutions Architect Associate and Professional, Azure AZ-305 or Google Professional Cloud Architect",
+    "Explain your designs clearly in reviews and interviews"
+  ],
+  "audience": "Cloud engineers, administrators and developers moving towards architect roles.\nAssociate architects at consultancies preparing for certification.",
+  "prerequisites": "Some hands-on experience with at least one cloud.\nBasic networking (taught in the first course).\nCloud accounts for the labs; labs include clean-up steps.",
+  "faqs": [
+    {
+      "question": "Is this track for beginners?",
+      "answer": "Not really. Cloud architect ads usually ask for five or more years of experience; Associate Cloud Architect roles at consultancies accept one to three. Use this track to grow from engineer to architect, alongside real project work."
+    },
+    {
+      "question": "Which certification should I take?",
+      "answer": "Start with AWS Solutions Architect – Associate if you are unsure; it is the most asked for. Then go to the Professional level on your main cloud: AWS Solutions Architect – Professional, Azure Solutions Architect Expert (AZ-305) or Google Professional Cloud Architect."
+    },
+    {
+      "question": "What is in System Design?",
+      "answer": "How to turn requirements into an architecture and explain the trade-offs: availability and disaster recovery targets, databases and caches, event-driven design, migration plans, cost and Well-Architected reviews. It also prepares you for system design interviews."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "cloud-computing-fundamentals",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "aws-foundation",
+      "stage": "Learn the clouds"
+    },
+    {
+      "slug": "azure-foundation",
+      "stage": "Learn the clouds"
+    },
+    {
+      "slug": "google-cloud-foundation",
+      "stage": "Learn the clouds"
+    },
+    {
+      "slug": "cloud-architecture-and-system-design",
+      "stage": "Design"
+    },
+    {
+      "slug": "cloud-security-fundamentals",
+      "stage": "Design"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Design"
+    },
+    {
+      "slug": "aws-certified-solutions-architect-associate",
+      "stage": "Certify"
+    },
+    {
+      "slug": "aws-solutions-architect-professional-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "microsoft-azure-architect-design",
+      "stage": "Certify"
+    },
+    {
+      "slug": "google-cloud-professional-cloud-architect",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cloud-devops-interview-prep",
+      "stage": "Get hired"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Cloud Solutions Architect",
+      "summary": "Designs secure, scalable cloud systems for clients; leads reviews, workshops and design documents.",
+      "experience": "5–14 years; rarely entry level"
+    },
+    {
+      "title": "Cloud Migration Architect",
+      "summary": "Plans and runs moves between data centres and clouds: discovery, waves, cutover and rollback.",
+      "experience": "8+ years"
+    },
+    {
+      "title": "AWS / Azure Solutions Architect",
+      "summary": "Vendor-specific architect: landing zones, multi-account design, Well-Architected reviews, cost optimisation.",
+      "experience": "2–5 years at the low end, mostly 8+"
+    },
+    {
+      "title": "Associate Cloud Architect",
+      "summary": "Junior architect at a consultancy who designs under a lead and builds the infrastructure.",
+      "experience": "1–3 years (the realistic entry point)"
+    }
+  ],
+  "job_keywords": [
+    "cloud architect",
+    "solutions architect",
+    "solution architect",
+    "cloud solution architect",
+    "migration architect",
+    "infrastructure architect"
+  ]
+}

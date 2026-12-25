@@ -320,6 +320,17 @@ page.
   check, shows the course or lesson covering each one, and flags uncovered domains. From an uncovered domain,
   **Add section with AI** opens a course you choose. **Save domains** doesn't set "Facts last checked on"; set it
   once you've checked the source.
+- **Jobs** tab (paths and certifications, PATH-08/09): the "Jobs this path prepares you for" ("Jobs this
+  certification helps you get") section of the public page.
+  - **Job roles** (up to 6): a title (80 characters), one line on the work (200) and the typical experience (40,
+    e.g. "0–2 years"). They show as cards on the public page.
+  - **Job title keywords** (up to 12, comma-separated, saved in lower case): an open job on our job board matches
+    when its title contains one of them as whole words. Only a page with **no** keywords matches by skills instead
+    (tags sharing at least two skills with the page's courses). Keep keywords specific:
+    "engineer" alone matches almost every job.
+  - The page shows how many open jobs match, up to three of them (title, company, city; no apply links) and the
+    companies hiring, with a **See matching jobs** button. Jobs show only while Premium is on; the roles always
+    show. The section is hidden while there are no roles and no matching jobs. Changes show within about 5 minutes.
 
 **What it costs and the spending stop.** The studio uses GPT-5.5 (scripts, reviews, labs, outlines) and
 gpt-4.1-mini (reading notes, quizzes) in your Azure OpenAI resource, so it's paid from the monthly Azure credit.
@@ -455,6 +466,8 @@ on or off). Learning paths and career tracks with no published course are left o
 
 **robots.txt** (**Website & SEO → SEO**) is served as you write it, plus a `Sitemap:` line pointing at
 `/sitemap.xml` when your text has none, so search engines always find the sitemap.
+
+**Where to start a topic.** Each course page shows a small card that points to the first course of its topic's learning path (for example "New to Microsoft Azure? Start with Azure Foundation"); the first course itself says "Start here". To change which course a topic starts with, reorder that topic's learning path. Courses that aren't on a topic path show no card.
 
 **Course pages for search engines.** Each course page tells search engines its title and description (from the
 course editor's **SEO** tab, or the course's own title and description), its trail (Home › Courses › course), and

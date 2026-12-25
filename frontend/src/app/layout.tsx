@@ -15,7 +15,6 @@ import { publicFetch } from "@/lib/public-fetch";
 import { SeoSettings } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
 import { DEFAULT_DESCRIPTION, HOME_TITLE, JsonLd, organizationJsonLd } from "@/lib/seo";
-import { ADSENSE_CLIENT } from "@/lib/adsense";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,10 +62,11 @@ async function getHeadScripts(): Promise<string> {
 /**
  * Admin-pasted head snippets, parsed into real elements and split in two:
  * <meta>/<link>/<style>/... stay in <head> (verification crawlers need real
- * server-rendered tags there), while <script> tags open <body>. AdSense
- * inserts its own script before the first script in the document, so an
- * inline script of ours in <head> gets hydrated against the injected one;
- * whitespace and comments between pasted tags are dropped too, since React
+ * server-rendered tags there), while <script> tags open <body>: a third-party
+ * loader that injects a script before the first one in the document would
+ * otherwise break hydration of an inline script of ours in <head> (SR-03
+ * removed AdSense, the original case; the rule still holds for any such tag).
+ * Whitespace and comments between pasted tags are dropped too, since React
  * can't hydrate text nodes inside <head>. GA/GTM work the same from <body>.
  */
 function splitHeadSnippets(html: string): { head: ReactElement[]; body: ReactElement[] } {
@@ -98,18 +98,6 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* Google AdSense (lib/adsense.ts). Plain <script> so it is in the
-            server-rendered <head>, where AdSense verification looks for it.
-            It inserts its own (non-async) <script> before the first script
-            in the document while the page loads, so no inline script of
-            ours may sit in <head>: React would try to hydrate our script
-            against the injected one (the dev "hydration mismatch" warning).
-            The theme script and JSON-LD therefore open <body> instead. */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
         {/* Admin-pasted snippets (SEO settings) are parsed into real elements
             rather than dumped into one dangerouslySetInnerHTML <script> --
             a nested `</script>` in the pasted HTML would otherwise close our

@@ -52,6 +52,11 @@ class LearningPath(Base):
     audience: Mapped[str | None] = mapped_column(Text, nullable=True)
     prerequisites: Mapped[str | None] = mapped_column(Text, nullable=True)
     faqs: Mapped[list[dict]] = mapped_column(JSON, default=list)
+    # "Jobs this path prepares you for" (PATH-08/09): [{"title", "summary",
+    # "experience"}] shown on the public page, and lowercase keywords matched
+    # against job titles on our job board (app/services/path_jobs.py).
+    job_roles: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    job_keywords: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

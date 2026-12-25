@@ -1,6 +1,5 @@
-"""Removes footer links that lead nowhere useful, so visitors (and AdSense
-reviewers, who reject sites with broken or "under construction"
-navigation) never land on an empty or login-only page:
+"""Removes footer links that lead nowhere useful, so visitors never land on
+an empty or login-only page:
 
 - course filters (/courses?category_id=… or ?q=…) that match no published course
 - pages that only signed-in users can open (/jobs, /instructors)
