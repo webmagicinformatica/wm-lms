@@ -410,9 +410,9 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
 | LAB-17 | done | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4. 12 labs added (wm-content #118) | Content | Claude |
 | LAB-18 | done | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3; 10 labs added (wm-content #116) | Content | Claude |
-| LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
-| LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
-| LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
+| LAB-19 | done | `aws-certified-cloud-practitioner`: 13 → 24 labs (+11); gaps: D1, D4. wm-content #115 | Content | Claude |
+| LAB-20 | done | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5. wm-content #123 (an Agents Classic lab was dropped: closed to new customers since 30 Jul 2026) | Content | Claude |
+| LAB-21 | in_progress | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
 | LAB-23 | done | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only; 7 labs added (wm-content #119) | Content | Claude |
 | LAB-24 | done | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5. 8 labs added (wm-content #122) | Content | Claude |
