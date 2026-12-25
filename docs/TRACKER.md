@@ -584,11 +584,11 @@ the session, no API key. Not an exam course: no mock-test pack. Reuses the CB7 P
 | CB49-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (every command run in this sandbox on the pinned images) and quizzes, saved through `tools/ingest_answers.py`. 58 lessons, 24 labs, 16 quizzes; Kubernetes labs run end to end on a GitHub runner (kind can't run in the sandbox) | Content | Claude |
 | CB49-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding. Done 25 Dec: sections 1–8 (5 must-fix, 10 should-fix, nits) and 9–16 (2 must-fix, 11 should-fix, nits), all fixed or answered; quiz option lengths balanced (wm-content #159) | Quality | Claude |
 | CB49-05 | done | Import: merge (Coming soon), check the course page. wm-content #159, Import run 51745536042: 16 sections, 26 new lessons, 32 shared, 24 labs, 16 quizzes; live page Coming soon | Content | Claude |
-| CB49-06 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
-| CB49-07 | in_progress | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42) | Quality | Claude |
-| CB49-08 | in_progress | Cover image (render.js) and `set_course_images` | Content | Claude |
-| CB49-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
-| CB49-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo | Publishing | Claude |
+| CB49-06 | done | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video. Done 25 Dec: renderer #138 (26 jobs, `course_title` ""), `order.txt`, claimed 26 (run 51746859176), daily run 51749571082 published 26 of 26; 58 of 58 lessons have videos | Content | Claude |
+| CB49-07 | done | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42). Done 25 Dec: 32 reused jobs `course_title` "", stills of all 32 (wm-lms #518) and 2 new videos show no course name | Quality | Claude |
+| CB49-08 | done | Cover image (render.js) and `set_course_images`. Done 25 Dec: new cover (wm-lms #518), `set_course_images --replace` run 51748472527 | Content | Claude |
+| CB49-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG. Done 25 Dec: course, lesson 1 and lab 1 at 1440 and iPhone 13, no horizontal scroll, 0 console errors; report `docs/testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
+| CB49-10 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo. Done 25 Dec: published at ₹149 (dry run 51752629167, `--apply` 51752816148, one launch announcement); Grafana Loki, Tempo and Alloy show a letter, told the parent | Publishing | Claude |
 
 ## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
 
