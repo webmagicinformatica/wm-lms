@@ -459,11 +459,11 @@ lives in `wm-content`; this repo gets docs and the tracker.
 | CB50-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 34 new lessons, 12 quizzes, 15 lab guides on wm-content branch `claude/cb50-platform-sre`; lab commands checked against podinfo, Prometheus, Sloth and k6 in containers | Content | Claude |
 | CB50-04 | done | Validate (0 errors), `check` (0 problems), unit tests (108 pass), two independent reviews (sections 1-6: 18 findings; 7-12: 12 findings), every finding fixed and re-checked (wm-content #156) | Quality | Claude |
 | CB50-05 | done | Import: wm-content #156 dry run (34 new lessons, 12 shared, 15 labs, 12 quizzes), merged; import run 51735351524 created the course content as Coming soon | Content | Claude |
-| CB50-06 | in_progress | Renderer #137 merged (34 English jobs, all `course_title: ""`, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 34 (run 51736290088); `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB50-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB50-08 | in_progress | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo CD, Helm, GitHub tiles) and `set_course_images` | Content | Claude |
-| CB50-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb50-platform-sre.md`, CHANGELOG | Quality | Claude |
-| CB50-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about tool logos that show a letter | Publishing | Claude |
+| CB50-06 | done | Renderer #137 merged (34 English jobs, all `course_title: ""`, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 34 (run 51736290088); `daily` 51738251960 dispatched by hand when nothing was running or waiting: all 34 succeeded; 46 of 46 lessons with video (run 51750968644) | Content | Claude |
+| CB50-07 | done | Every video names no course (P10-41/42): new jobs `course_title: ""`; the 12 reused videos rendered to opening and end stills with the current renderer: no course named (`testing/screenshots/cb50-reused-stills-1..2.jpg`; two LLMOps end cards say "Next: …", noted) | Quality | Claude |
+| CB50-08 | done | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo, Helm, GitHub tiles, #516) and `set_course_images --replace` (run 51738016920); `/opengraph-image` checked | Content | Claude |
+| CB50-09 | done | Live checks desktop 1440 and iPhone 13 (course page, free lesson with video, free lab, paid lesson → login): no horizontal scroll, 0 console errors; report `testing/cb50-platform-sre.md`; CHANGELOG | Quality | Claude |
+| CB50-10 | done | Published at ₹129 (46 lessons): `set_course_price_and_publish` dry run 51751215297, `--apply` 51751499578 (1 launch announcement). Sloth, k6, Chaos Mesh and Backstage show a letter in "Tools you'll learn": told the parent | Publishing | Claude |
 ## Course build: GitOps with Argo CD (owner, 25 Dec)
 
 `gitops-with-argo-cd`, row 48 of `curriculum-resume.md` (existing empty Coming-soon shell, content filled), wave 10,
