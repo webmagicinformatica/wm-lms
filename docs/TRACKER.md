@@ -253,8 +253,9 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 | TL-02 | done (#444) | `set_tool_icons` admin script (dry run, `--apply`, `--missing`) + `data/tool_icons/` manifest and official files (renderer logo library, Azure Public Service Icons, project repos, Simple Icons) | Admin script | Claude |
 | TL-03 | done (run 25 Dec) | Ran `set_tool_icons` on the live site after #444 merged (owner OK): dry run, then `--apply`: 138 logos set, systemd replaced, 1 course link added (8 already there); a second dry run changes nothing | Publishing | Claude |
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
-| TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
-| TL-06 | in_progress (#479) | 9 more tools with no logo, from course changes after the audit (`--missing` on 25 Dec): Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Official logos added to the manifest; run `set_tool_icons --apply` after merge | Publishing | Claude |
+| TL-05 | todo | 11 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, Microsoft Copilot, SELinux, SeaweedFS, nftables, tcpdump): keep the neutral letter (owner decision 25 Dec), or the owner supplies files | Content | You |
+| TL-06 | done (#479, run 25 Dec) | 9 more tools with no logo, from course changes after the audit: Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Applied on live (set 9); AWS Foundation re-linked to CloudWatch after its rebuild dropped it | Publishing | Claude |
+| TL-07 | in_progress (PR below) | Google Colab (new on AI for Beginners, 25 Dec): Simple Icons logo; Microsoft Copilot has no official file in our sources (→ TL-05). Live screenshots of four course pages, both themes | Publishing | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 

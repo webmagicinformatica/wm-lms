@@ -920,6 +920,12 @@
    "file": "terraform.svg",
    "source": "renderer logo library `terraform` (Terraform): https://simpleicons.org/",
    "note": "uses the Terraform mark (the product the certification covers)"
+  },
+  {
+   "name": "Google Colab",
+   "kind": "TOOL",
+   "url": "https://cdn.simpleicons.org/googlecolab",
+   "source": "Simple Icons (CC0 brand marks)"
   }
  ],
  "course_tools": {
@@ -945,6 +951,7 @@
   "SELinux",
   "SeaweedFS",
   "nftables",
-  "tcpdump"
+  "tcpdump",
+  "Microsoft Copilot"
  ]
 }
