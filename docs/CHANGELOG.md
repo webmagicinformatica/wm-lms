@@ -3,6 +3,12 @@
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 
+
+## 25 Dec 2026 (Payment webhook on, PAY-05)
+
+- Razorpay now tells the site directly when a payment succeeds or fails, so an order completes even if the buyer
+  closes the page or loses signal mid-payment. The webhook's secret was a placeholder and has been replaced.
+
 ## 25 Dec 2026 (Checkout survives site updates, PAY-04, PR #415)
 
 - A course page left open while the site is updated can still start a payment: the buy and payment-check buttons
