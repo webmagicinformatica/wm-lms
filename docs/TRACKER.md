@@ -549,6 +549,28 @@ No "dabeer.ai", "subscribe", "YouTube", "link in the description" or "free cours
 | OC5-08 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc5-docker.md`, CHANGELOG. 59 pages with no youtube.com iframe (including the CI lesson in all 4 courses); desktop and iPhone: 0 horizontal scroll, 0 console errors; description without inline code (wm-content #143) | Quality | Claude |
 | OC5-09 | done | Keep the current price (₹99) and publish/confirm (`set_course_price_and_publish`, dry run then `--apply`). Run 51711269561: "no change" (published, ₹99) | Publishing | Claude |
 
+## Course build: HashiCorp Terraform Associate (004) Exam Prep (owner, 25 Dec)
+
+`hashicorp-certified-terraform-associate`, row 46 of `curriculum-resume.md` (existing Coming-soon course, renamed,
+content replaced), wave 10, its own session (brief `docs/briefs/cb46.md`; plan BLUEPRINT v93). Written in the session,
+no API key. Reuses CB45's `tf-core.*` lessons; exam-only lessons are `tf-assoc.*`. Replaces the 2 old Terraform
+Associate pages (audit C7). Content lives in `wm-content`; this repo gets docs, the tracker and the mock pack.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB46-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key; English only; reuse `tf-core.*`; one Terraform Associate course, `terraform-associate-004-prep` retired into it (audit C7). Learners (runs 51726421278, 51726431743): 8 + 1 enrolments, only ₹0 orders paid, no progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| CB46-01 | done | Research 25 Dec: 004 is current (Terraform 1.12, 1 hour, three question types, no weights or count published, 37 sub-objectives); exam guide transcribed to wm-content `generator/inputs/exam-guides/`; `tf-assoc.*` registered in `tf-shared.md` (wm-content #151) | Planning | Claude |
+| CB46-02 | done | Plan (BLUEPRINT v93): 12 sections by objective, 59 lessons (53 reused, 6 new `tf-assoc.*`), 16 labs in a Codespace with Terraform 1.12.2 and Docker, 12 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB46-03 | in_progress | Write the 6 new lessons (`lesson.md`, `video.json`), 16 lab guides (every command run with Terraform 1.12.2) and 12 quizzes through `tools/ingest_answers.py` | Content | Claude |
+| CB46-04 | todo | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB46-05 | todo | Import: merge (Coming soon), replace dry run, replace import with the backup first; enrolments unchanged (`course_learner_records`) | Content | Claude |
+| CB46-06 | todo | Retire `terraform-associate-004-prep` into the main slug (`retire_course`), redirect line in `RETIRED_COURSES` sent to the parent as a PR | Content | Claude |
+| CB46-07 | todo | Mock pack `hashicorp-terraform-associate`: check against the 004 guide, refresh in place (weights by sub-objective count, accuracy review), `import_mock_tests`, course linked to the certification | Content | Claude |
+| CB46-08 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs by hand under the queue rule until every lesson has its video; reused lessons' jobs and opening/end stills checked (P10-41/42) | Content | Claude |
+| CB46-09 | todo | Cover image (render.js) and `set_course_images --replace` | Content | Claude |
+| CB46-10 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb46-terraform-associate.md`, CHANGELOG | Quality | Claude |
+| CB46-11 | todo | Price ₹149 (over ~50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tool logos on the course page reported to the parent | Publishing | Claude |
+
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
 `terraform-for-beginners`, row 45 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 9,

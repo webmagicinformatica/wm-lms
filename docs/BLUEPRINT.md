@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 92** · 25 Dec 2026
+**Version 93** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -903,6 +903,40 @@ of brief `docs/briefs/cb45.md`; tracker "Course build: AI Builder (old course re
 - **Words:** no "dabeer.ai", "subscribe", "YouTube" or "free course" anywhere; Kokoro `am_fenrir`.
 - **Open point:** the importer refuses `--replace` on a Published course and never deletes a lesson with a video (a
   YouTube link counts), so replacing a Published old course needs a backend path; raised with the parent (OC3-04).
+
+### Course build: HashiCorp Terraform Associate (004) Exam Prep (`hashicorp-certified-terraform-associate`) · improved before building (v93)
+
+Owner (25 Dec, wave 10: "Take on new course", then "Yes" to rows 46–50): build row 46 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb46.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: HashiCorp Terraform Associate
+(004) Exam Prep" (CB46-xx). Audit item 3 (C7, owner 25 Dec): this slug is the one Terraform Associate course; the
+second page `terraform-associate-004-prep` is retired into it with `retire_course` (redirect PR to the parent).
+
+- **What was there** (`course_learner_records`, runs 51726421278 and 51726431743): the main slug was Coming soon at
+  ₹5,000 with 45 old 003-outline lessons (no video), 8 quizzes, 0 labs; 8 active enrolments (2 free from ₹0 orders,
+  6 manual), 1 Razorpay order created but never paid; no progress, notes, bookmarks, ratings, posts, quiz attempts or
+  lab progress. `terraform-associate-004-prep`: Coming soon, ₹0, 29 lessons, 1 free enrolment, no progress. Nothing
+  paid and no progress, so under the owner's rule ("Replace; tiny progress is fine") the old lessons are **replaced**
+  on the safe import path (backup first), everyone enrolled keeps access, and the second slug is retired.
+- **Exam checked (25 Dec, developer.hashicorp.com):** **004 is current**, no newer version announced; 1 hour, online
+  proctored, English; true/false, multiple choice and multiple answer; tests **Terraform 1.12** and includes HCP
+  Terraform; US$70.50, valid 2 years; **no question count or weights published**. 8 objectives, 37 sub-objectives;
+  004 added 4f, 4g, 4h and 8c over 003. Transcribed to wm-content `generator/inputs/exam-guides/<slug>.md`.
+- **Improved before building:** (1) **reuse first**: all 43 `tf-core.*` lessons from CB45, `core-iac.01`–`.03`,
+  `core-security.06` and six `core-exam.*` lessons keep their videos; only **6 new exam-only `tf-assoc.*` lessons**
+  (format and version scope, HCP Terraform extras, the CLI, true/false traps, final review), registered in
+  `tf-shared.md` (wm-content #151). (2) **Sections follow the eight objectives**, so the course page and the quizzes
+  map one to one onto the exam. (3) **Labs pin Terraform 1.12.2**, the version the exam tests, in the learner's own
+  Codespace repo `tf-assoc-lab` (Docker-in-Docker, no cloud account); labs are exam drills (variable precedence,
+  plan prediction, state CLI, locking and migration), different from CB45's project labs so learners who take both
+  don't repeat themselves. (4) **The existing mock pack is refreshed in place**: it claimed per-domain weights
+  HashiCorp doesn't publish; the refreshed pack spreads questions by sub-objective count and says so.
+- **Shape:** 12 sections, **59 lessons** (53 reused, 6 new), **16 labs** (two use a free HCP Terraform organization),
+  **12 quizzes** (120 questions). Price ₹149 (over ~50 lessons). Mock pack `hashicorp-terraform-associate`: two
+  practice exams, refreshed and independently reviewed.
+- **Quality:** every lab command run with Terraform 1.12.2 and Docker in the sandbox before it is written down (HCP
+  Terraform steps checked against the docs); validate, `check` and unit tests; two independent reviews split by
+  sections; reused lessons' jobs checked for `course_title: ""`.
 
 ### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
 
@@ -2929,6 +2963,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **Terraform Associate (004) (CB46): replace the old lessons and retire the second page (brief rule, audit C7, v93):** `course_learner_records` (runs 51726421278, 51726431743) showed 8 + 1 active enrolments, only ₹0 orders paid (one ₹5,000 order created, never paid) and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 45 old lessons are replaced on the safe import path with a backup first, everyone enrolled keeps access, and `terraform-associate-004-prep` is retired into the main slug. |
 | 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
