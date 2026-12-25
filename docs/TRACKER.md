@@ -444,6 +444,28 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-45 | done | `networking-for-cloud-and-devops`: 14 → 15 labs (+1) (wm-content #142) | Content | Claude |
 | LAB-46 | done | GH-300 Copilot UI wording sweep: agent picker, Allow Once/Skip and permissions picker, AI credits, Copilot cloud agent, Edit-mode fallback across the GH-300 labs (wm-content #148) | Content | Claude |
 
+## Course build: GitOps with Argo CD (owner, 25 Dec)
+
+`gitops-with-argo-cd`, row 48 of `curriculum-resume.md` (existing empty Coming-soon shell, content filled), wave 10,
+its own session (brief `docs/briefs/cb48.md`; plan BLUEPRINT v93). Written in the session, no API key. Not an exam
+course: no mock-test pack. Reuses the CAPA course's `gitops-argo.01`–`.21`; owns the new shared `gitops.*` lessons
+(registry wm-content `generator/inputs/gitops-shared.md`). Content lives in `wm-content`; this repo gets docs and the
+tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB48-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; reuse `gitops-argo.*` and `k8s-*`, new family `gitops.*`; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726323694): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace; no duplicate course (CAPA is the exam course and stays) | Decision | You |
+| CB48-01 | done | Research 25 Dec: Argo CD 3.6.7 current (3.7.0-rc1 out), upgrade notes 2.14→3.0 … 3.5→3.6, Argo Rollouts 1.11.0, Image Updater 1.5.1, Argo CD Agent pre-1.0; registry `gitops-shared.md` with `gitops.01`–`.26` (wm-content #154) | Planning | Claude |
+| CB48-02 | done | Plan (BLUEPRINT v93): 12 sections, 52 lessons (26 new shared `gitops.*`, 3 course-only, 23 reused), 24 labs in a Codespace with kind and Argo CD 3.6, 12 quizzes; outline script `generator/inputs/outlines/gitops-with-argo-cd.py` | Planning | Claude |
+| CB48-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (every command run against Argo CD 3.6.7) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB48-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding | Quality | Claude |
+| CB48-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB48-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB48-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB48-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB48-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb48-argocd.md`, CHANGELOG | Quality | Claude |
+| CB48-10 | todo | Price ₹149 (over 50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about any tool showing a letter instead of a logo | Publishing | Claude |
+
 ## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
 
 `ai-at-work-prompting-for-professionals`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec:

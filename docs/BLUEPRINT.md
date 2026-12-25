@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 92** · 25 Dec 2026
+**Version 93** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -903,6 +903,36 @@ of brief `docs/briefs/cb45.md`; tracker "Course build: AI Builder (old course re
 - **Words:** no "dabeer.ai", "subscribe", "YouTube" or "free course" anywhere; Kokoro `am_fenrir`.
 - **Open point:** the importer refuses `--replace` on a Published course and never deletes a lesson with a video (a
   YouTube link counts), so replacing a Published old course needs a backend path; raised with the parent (OC3-04).
+
+### Course build: GitOps with Argo CD (`gitops-with-argo-cd`) · improved before building (v93)
+
+Owner (25 Dec, wave 10: "Take on new course" → "Yes" to rows 46–50): build row 48 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb48.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: GitOps with Argo CD"
+(CB48-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726323694): an empty Coming-soon shell (₹0, no sections,
+  lessons, enrolments, orders or learner records), so the import fills it. No shorter duplicate course: the CAPA
+  course is the exam course and stays.
+- **Current state taught (read 25 Dec):** Argo CD **3.6.7** (15 Dec 2026; 3.5 and 3.4 still patched; 3.7.0-rc1 on
+  16 Dec). What changed since 2.x, from the official upgrading pages: 3.0 defaults (annotation tracking, fine-grained
+  RBAC, logs RBAC, repositories only as Secrets, default exclusions), OCI sources (3.1), server-side apply needed for
+  the ApplicationSet CRD (3.3), Helm 4 and Source Integrity (3.5), Server-Side Diff for ServerSideApply apps and a
+  separate rollback permission (3.6). Argo Rollouts 1.11.0, Argo CD Image Updater 1.5.1 (CRD-based since 1.0), Argo
+  CD Agent pre-1.0.
+- **Shape:** 12 sections, **52 lessons**: 23 reused (`gitops-argo.01`–`.21` from CAPA, `cloudnative.07`,
+  `k8s-security.26`), 26 new shared `gitops.*` lessons registered in wm-content `generator/inputs/gitops-shared.md`
+  (written course-neutral so CB50 Platform Engineering can reuse them), 3 course-only (start here, capstone,
+  production checklist). **24 labs** (at least one per section; the owner wants plenty) in a GitHub Codespace on the
+  learner's own public `gitops-lab` repository with a kind cluster and Argo CD 3.6: podinfo in three environments
+  promoted by pull request, GitHub Actions to GHCR, Image Updater, app of apps and ApplicationSets, Sealed Secrets and
+  External Secrets Operator, RBAC and sync windows, a second cluster, Rollouts canary and blue-green with analysis,
+  notifications, a Lua health check, troubleshooting, export/import, and a capstone that rebuilds the cluster from Git.
+  No cloud account or card. **12 quizzes** (120 questions). Price **₹149** (over 50 lessons).
+- **Quality:** kind can't start in this sandbox (nested runc), so lab commands run against Argo CD 3.6.7 on a k3s
+  cluster started in the sandbox (same manifests and CLI); GitHub-side steps (Codespaces, Actions, GHCR) are checked
+  against the docs. Two independent reviews split by sections; reused lessons' jobs checked for `course_title: ""`.
+- **Not doing.** No Argo Workflows or Argo Events lessons (that's the CAPA course); no Flux labs.
 
 ### Course build: Terraform: Zero to Pro (`terraform-for-beginners`) · improved before building (v83)
 
@@ -2929,6 +2959,7 @@ theme; logos that read well in both stay as they are.
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **GitOps with Argo CD (CB48): nothing to replace (brief rule, v93):** `course_learner_records` (run 51726323694) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire (CAPA is the exam course). Written in the session, no API key, English only, ₹149 by size. |
 | 24 Dec | **SEO choices** (owner, Y-40 and two more): weak courses **stay on Google but aren't promoted** (no homepage, menu or "Start here" places; they go on a fix list); **old Thane-centre searches are ignored**: the focus is India-wide online searches; the Google sign-in client secret that passed through chat **is left as it is** (a Desktop app secret isn't confidential). |
 | 24 Dec | **Lab coverage (LAB-00, v86):** every course gets at least 1 lab per 3.5 lessons and 2 labs per exam domain; the Professional Agentic Architect course every exam objective; 264 new labs written in-session, guides first, videos recorded later by the owner (`labs-to-record.md`). |
 | 24 Dec | **Claude picks the leader course for each topic** (owner: "You choose… I'll leave it to you"); Azure: Azure Foundation, on merit. **Search Console: full API access for Claude** through the owner's sign-in (OAuth), not the service account Google refuses. |
