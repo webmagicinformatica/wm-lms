@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 25 Dec 2026 (SEO for every topic, SEO-24 and SEO-25, PR #PRNUM)
+## 25 Dec 2026 (SEO for every topic, SEO-24 and SEO-25, PR #505)
 
 - **Every topic now has one main page for Google.** AWS Foundation, Google Cloud Foundation, Docker, Kubernetes,
   Linux, Terraform, AI for Beginners, DevSecOps, Cloud Computing, Python and Networking have search titles that
