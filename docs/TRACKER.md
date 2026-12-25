@@ -437,7 +437,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-43 | done | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5. 1 lab added (wm-content #133) | Content | Claude |
 | LAB-44 | done | `llmops-running-ai-in-production`: 13 → 14 labs (+1) (wm-content #141) | Content | Claude |
 | LAB-45 | done | `networking-for-cloud-and-devops`: 14 → 15 labs (+1) (wm-content #142) | Content | Claude |
-| LAB-46 | todo | GH-300 Copilot UI wording sweep: existing labs (e.g. 04-4) still say "mode picker", "Allow (or Continue)", "premium requests"; update to the Dec 2026 Copilot UI. Last LAB item, after the 264 labs (parent, 25 Dec) | Content | Claude |
+| LAB-46 | done | GH-300 Copilot UI wording sweep: agent picker, Allow Once/Skip and permissions picker, AI credits, Copilot cloud agent, Edit-mode fallback across the GH-300 labs (wm-content #148) | Content | Claude |
 
 ## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
 
