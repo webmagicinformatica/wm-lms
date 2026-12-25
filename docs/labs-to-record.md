@@ -137,3 +137,11 @@ When a video is attached, remove the row.
 | `google-cloud-associate-cloud-engineer.12-4` | Put a global external Application Load Balancer in front of a managed instance group | Google Cloud Associate Cloud Engineer Exam Prep | Google Cloud lab project, Cloud Shell (managed instance group, load balancer) | 25 Dec |
 | `google-cloud-associate-cloud-engineer.16-2` | Audit access: who can do what, who can impersonate whom, and which keys exist | Google Cloud Associate Cloud Engineer Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
 | `google-cloud-associate-cloud-engineer.16-3` | Control who can attach a service account to a VM, and find the service agents | Google Cloud Associate Cloud Engineer Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.04-1` | Measure data quality with SQL in the BigQuery sandbox | Google Cloud Digital Leader Exam Prep | BigQuery sandbox (no billing) | 25 Dec |
+| `google-cloud-digital-leader.07-1` | See an AI model use tools and safety settings in Google AI Studio | Google Cloud Digital Leader Exam Prep | Google AI Studio, personal Google account | 25 Dec |
+| `google-cloud-digital-leader.08-2` | Use pre-trained AI APIs for images and text | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.08-3` | Train, test and explain a model with SQL in BigQuery ML | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, BigQuery console | 25 Dec |
+| `google-cloud-digital-leader.10-1` | Use a Google API like a customer: keys, restrictions and metrics | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.11-1` | Secure your own Google account: 2-Step Verification, passkeys and Security Checkup | Google Cloud Digital Leader Exam Prep | Personal Google account and phone | 25 Dec |
+| `google-cloud-digital-leader.11-2` | Encrypt data with your own key and switch it off | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.12-2` | Find and mask personal data with Sensitive Data Protection | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
