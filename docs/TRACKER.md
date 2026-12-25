@@ -435,8 +435,8 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-41 | in_progress | `cks-exam-prep`: 17 → 18 labs (+1); gaps: SH | Content | Claude |
 | LAB-42 | done | `generative-ai-on-aws-bedrock`: 13 → 14 labs (+1); gaps: ratio only. wm-content #139 | Content | Claude |
 | LAB-43 | done | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5. 1 lab added (wm-content #133) | Content | Claude |
-| LAB-44 | in_progress | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
-| LAB-45 | in_progress | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
+| LAB-44 | done | `llmops-running-ai-in-production`: 13 → 14 labs (+1) (wm-content #141) | Content | Claude |
+| LAB-45 | done | `networking-for-cloud-and-devops`: 14 → 15 labs (+1) (wm-content #142) | Content | Claude |
 | LAB-46 | todo | GH-300 Copilot UI wording sweep: existing labs (e.g. 04-4) still say "mode picker", "Allow (or Continue)", "premium requests"; update to the Dec 2026 Copilot UI. Last LAB item, after the 264 labs (parent, 25 Dec) | Content | Claude |
 
 ## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
