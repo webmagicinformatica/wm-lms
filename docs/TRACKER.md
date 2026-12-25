@@ -464,6 +464,27 @@ lives in `wm-content`; this repo gets docs and the tracker.
 | CB50-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
 | CB50-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb50-platform-sre.md`, CHANGELOG | Quality | Claude |
 | CB50-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about tool logos that show a letter | Publishing | Claude |
+## Course build: GitOps with Argo CD (owner, 25 Dec)
+
+`gitops-with-argo-cd`, row 48 of `curriculum-resume.md` (existing empty Coming-soon shell, content filled), wave 10,
+its own session (brief `docs/briefs/cb48.md`; plan BLUEPRINT v95). Written in the session, no API key. Not an exam
+course: no mock-test pack. Reuses the CAPA course's `gitops-argo.01`–`.21`; owns the new shared `gitops.*` lessons
+(registry wm-content `generator/inputs/gitops-shared.md`). Content lives in `wm-content`; this repo gets docs and the
+tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB48-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; reuse `gitops-argo.*` and `k8s-*`, new family `gitops.*`; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726323694): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace; no duplicate course (CAPA is the exam course and stays) | Decision | You |
+| CB48-01 | done | Research 25 Dec: Argo CD 3.6.7 current (3.7.0-rc1 out), upgrade notes 2.14→3.0 … 3.5→3.6, Argo Rollouts 1.11.0, Image Updater 1.5.1, Argo CD Agent pre-1.0; registry `gitops-shared.md` with `gitops.01`–`.26` (wm-content #154) | Planning | Claude |
+| CB48-02 | done | Plan (BLUEPRINT v95): 12 sections, 52 lessons (26 new shared `gitops.*`, 3 course-only, 23 reused), 24 labs in a Codespace with kind and Argo CD 3.6, 12 quizzes; outline script `generator/inputs/outlines/gitops-with-argo-cd.py` | Planning | Claude |
+| CB48-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (every command run against Argo CD 3.6.7) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB48-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding | Quality | Claude |
+| CB48-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
+| CB48-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
+| CB48-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
+| CB48-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB48-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb48-argocd.md`, CHANGELOG | Quality | Claude |
+| CB48-10 | todo | Price ₹149 (over 50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about any tool showing a letter instead of a logo | Publishing | Claude |
 
 ## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
 
@@ -573,7 +594,7 @@ No "dabeer.ai", "subscribe", "YouTube", "link in the description" or "free cours
 ## Course build: HashiCorp Terraform Associate (004) Exam Prep (owner, 25 Dec)
 
 `hashicorp-certified-terraform-associate`, row 46 of `curriculum-resume.md` (existing Coming-soon course, renamed,
-content replaced), wave 10, its own session (brief `docs/briefs/cb46.md`; plan BLUEPRINT v93). Written in the session,
+content replaced), wave 10, its own session (brief `docs/briefs/cb46.md`; plan BLUEPRINT v95). Written in the session,
 no API key. Reuses CB45's `tf-core.*` lessons; exam-only lessons are `tf-assoc.*`. Replaces the 2 old Terraform
 Associate pages (audit C7). Content lives in `wm-content`; this repo gets docs, the tracker and the mock pack.
 
@@ -581,7 +602,7 @@ Associate pages (audit C7). Content lives in `wm-content`; this repo gets docs, 
 |---|---|---|---|---|
 | CB46-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key; English only; reuse `tf-core.*`; one Terraform Associate course, `terraform-associate-004-prep` retired into it (audit C7). Learners (runs 51726421278, 51726431743): 8 + 1 enrolments, only ₹0 orders paid, no progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
 | CB46-01 | done | Research 25 Dec: 004 is current (Terraform 1.12, 1 hour, three question types, no weights or count published, 37 sub-objectives); exam guide transcribed to wm-content `generator/inputs/exam-guides/`; `tf-assoc.*` registered in `tf-shared.md` (wm-content #151) | Planning | Claude |
-| CB46-02 | done | Plan (BLUEPRINT v93): 12 sections by objective, 59 lessons (53 reused, 6 new `tf-assoc.*`), 16 labs in a Codespace with Terraform 1.12.2 and Docker, 12 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
+| CB46-02 | done | Plan (BLUEPRINT v95): 12 sections by objective, 59 lessons (53 reused, 6 new `tf-assoc.*`), 16 labs in a Codespace with Terraform 1.12.2 and Docker, 12 quizzes; outline script `generator/inputs/outlines/<slug>.py` | Planning | Claude |
 | CB46-03 | in_progress | Write the 6 new lessons (`lesson.md`, `video.json`), 16 lab guides (every command run with Terraform 1.12.2) and 12 quizzes through `tools/ingest_answers.py` | Content | Claude |
 | CB46-04 | todo | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB46-05 | todo | Import: merge (Coming soon), replace dry run, replace import with the backup first; enrolments unchanged (`course_learner_records`) | Content | Claude |
