@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (Docker: Zero to Pro rebuilt, OC5)
+
+- **Docker: Zero to Pro now plays our own videos.** Its 39 YouTube lessons are replaced by 39 short animated
+  lessons, updated to Docker Engine 29 and Compose v5, in the same order: running and debugging containers,
+  Dockerfiles, registries, networking and volumes, Compose, configuration and secrets, smaller images, backups,
+  scanning and hardening, production habits, CI/CD and a capstone. The course has 17 written labs in a GitHub
+  Codespace and a 10-question quiz after every section. The shared "Docker in CI with GitHub Actions" lesson has its
+  new video in all four courses that use it. Same price (₹99); enrolled learners keep access. Test report:
+  `docs/testing/oc5-docker.md`.
 ## 25 Dec 2026 (AI for Beginners rebuilt, OC2)
 
 - **AI for Beginners now plays our own videos.** Its 38 YouTube lessons are replaced by 39 short animated lessons
