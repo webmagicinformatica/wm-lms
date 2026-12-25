@@ -420,13 +420,13 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-26 | done | `cka-exam-prep`: 15 → 22 labs (+7) (wm-content #113) | Content | Claude |
 | LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
-| LAB-29 | in_progress | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
+| LAB-29 | done | `cloud-computing-fundamentals`: 8 → 14 labs (+6) (wm-content #120) | Content | Claude |
 | LAB-30 | done | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1; 6 labs added (wm-content #124) | Content | Claude |
 | LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-32 | done | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1; 5 labs added (wm-content #125) | Content | Claude |
 | LAB-33 | in_progress | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
-| LAB-34 | todo | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only | Content | Claude |
-| LAB-35 | todo | `ckad-exam-prep`: 15 → 19 labs (+4); gaps: D5 | Content | Claude |
+| LAB-34 | in_progress | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only | Content | Claude |
+| LAB-35 | in_progress | `ckad-exam-prep`: 15 → 19 labs (+4); gaps: D5 | Content | Claude |
 | LAB-36 | todo | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4); gaps: D1, D3 | Content | Claude |
 | LAB-37 | todo | `hashicorp-vault-associate-exam-prep`: 20 → 24 labs (+4); gaps: D4, D8, D9 | Content | Claude |
 | LAB-38 | todo | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only | Content | Claude |
@@ -451,10 +451,10 @@ the description" or "free course" wording; Kokoro `am_fenrir`.
 |---|---|---|---|---|
 | OC1-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹59, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup). Learners (run 51695201833): PUBLISHED, 3 sections, 12 YouTube lessons, 3 quizzes, 4 labs; 5 enrolments, all from ₹0 orders; progress 2 rows / 1 learner; no bookmarks, notes, ratings, posts, quiz or lab records → replace, everyone keeps access; counts sent to the parent | Decision | You |
 | OC1-01 | done | Plan: outline script `generator/inputs/outlines/ai-at-work-prompting-for-professionals.py`: 3 sections in the old order (the method; six roles; your prompt kit), 18 course-only lessons (12 old topics plus start-here, your own material, thinking/research/agent modes, custom instructions and memory, projects and custom assistants, safe use split from the kit), 8 written labs, 3 quizzes; current assistant features described qualitatively (25 Dec 2026) | Planning | Claude |
-| OC1-02 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| OC1-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
-| OC1-04 | todo | Replace import with `rebuild_published` (wm-lms #453 deployed, wm-content #103) and `clear_progress`: dry run, then import from the branch, then merge; enrolments unchanged | Content | Claude |
-| OC1-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC1-02 | done | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py`: 18 lessons, 8 labs, 3 quizzes (wm-content #117) | Content | Claude |
+| OC1-03 | done | Validate 0/0, `check` 0 problems, unit tests OK; three independent reviews (labs and quizzes 15 findings, lessons 1–8 15, lessons 9–18 18), every finding fixed (wm-content #117) | Quality | Claude |
+| OC1-04 | done | Replace import with `rebuild_published` and `clear_progress`: dry run 51699311655, import run 51699997046 from the branch (backup first; 12 YouTube lessons, 3 quizzes, 4 labs, 3 sections and 2 progress rows removed; 18 lessons, 8 labs, 3 quizzes added; the import was run by the parent because this session's permission check stopped the destructive step), then wm-content #117 merged; enrolments still 5 (run 51700267388) | Content | Claude |
+| OC1-05 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video: renderer #132 (18 jobs, `kokoro:am_fenrir`), 18 lessons claimed (run 51700942237), daily run 51701091369 | Content | Claude |
 | OC1-06 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc1-prompting-for-professionals.md`, CHANGELOG | Quality | Claude |
 | OC1-07 | todo | Keep the current price (₹59) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
