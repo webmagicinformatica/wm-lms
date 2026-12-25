@@ -409,7 +409,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
 | LAB-15 | done | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only; 12 labs added (wm-content #112) | Content | Claude |
 | LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
-| LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
+| LAB-17 | done | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4. 12 labs added (wm-content #118) | Content | Claude |
 | LAB-18 | done | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3; 10 labs added (wm-content #116) | Content | Claude |
 | LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
@@ -515,11 +515,11 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-01 | done | Plan (wm-content #104): outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
 | OC4-02 | done | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` (wm-content #104) | Content | Claude |
 | OC4-03 | done | Validate (0/0), `check` (0 problems), unit tests (108 OK), three independent reviews (quizzes; labs 1–5; labs 6–13), every finding fixed (wm-content #104) | Quality | Claude |
-| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04). Proposed to the parent: Coming soon for a few minutes → replace from the branch → republish at ₹75. wm-content #104 is held unmerged until then (a merge would import in place next to the old lessons) | Content | Claude |
-| OC4-05 | todo | Videos: every lesson is reused with its published video, so no renderer jobs; confirm each lesson plays our video after import | Content | Claude |
-| OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
-| OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
-| OC4-08 | todo | Keep the current price (₹75) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| OC4-04 | done | Replace import with rebuild_published (#453, wm-content #103) after the owner's "Yes" (25 Dec): dry run 51698191222, import 51698668270, backup first; 39 YouTube lessons, 18 labs, 2 quizzes removed; status, price and enrolments kept | Content | Claude |
+| OC4-05 | done | Videos: all 56 lessons reused with their published videos (`{'S3': 56}`, run 51698840652); no renderer jobs | Content | Claude |
+| OC4-06 | done | Reused lessons' jobs checked: `course_title` "", no course or exam wording (aws-ops.02 and sysops.19 left out); stills were checked when their own courses shipped | Quality | Claude |
+| OC4-07 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; 0 youtube iframes on 75 pages), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
+| OC4-08 | done | Price kept: PUBLISHED at ₹75 throughout (rebuild_published keeps status and price; confirmed by learner records and the live page) | Publishing | Claude |
 
 ## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
 
