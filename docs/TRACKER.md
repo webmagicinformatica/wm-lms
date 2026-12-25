@@ -474,6 +474,29 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
 | OC4-08 | todo | Keep the current price (₹75) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
+## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
+
+`docker-zero-to-pro`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly
+as possible"; 25 Dec: "Yes to all" (start this rebuild; merge wm-lms #453 `rebuild_published`). Its own session
+(process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹99: stays PAID at its CURRENT price.
+Written fresh in `wm-content` (shared `docker.*` lessons plus reused `core-containers.*`), up to 3 subagents; this repo
+gets docs and the tracker. The shared lesson "Docker in CI with GitHub Actions…" (also in GH-200, DevSecOps and CI/CD)
+keeps its lesson id and gets its new video first. The old "Capstone Review" screen recording becomes a scripted lesson.
+No "dabeer.ai", "subscribe", "YouTube", "link in the description" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC5-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹99); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup). Learners (run 51695164302): PUBLISHED, 13 sections, 39 YouTube lessons, 12 quizzes, 24 labs; 619 enrolments (592 manual, 27 free), 27 orders all ₹0; progress 36 rows / 9 learners; quiz attempts 9 rows / 3 learners; no bookmarks, notes, ratings, posts or lab progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC5-01 | in_progress | Research (Dec 2026: Docker Engine 29.10, Compose v5.8, Desktop 4.96, buildx 0.39, Hub pull limits, Docker Hardened Images Community, build-push-action v7) and plan: outline script `generator/inputs/outlines/docker-zero-to-pro.py`, registry `docker-shared.md` | Planning | Claude |
+| OC5-02 | todo | Shared lesson "Docker in CI with GitHub Actions" (old dk11.1, used by 4 courses): new script and notes on the SAME lesson id; renderer job, `claim_youtube_lessons`, render; check GH-200, DevSecOps and CI/CD play the new video | Content | Claude |
+| OC5-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides, every command run on Docker 29.10; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC5-04 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC5-05 | todo | Replace import on the PUBLISHED course with `rebuild_published` (wm-lms #453 + wm-content #103) and `--clear-progress`, backup first; enrolments unchanged | Content | Claude |
+| OC5-06 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC5-07 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
+| OC5-08 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc5-docker.md`, CHANGELOG | Quality | Claude |
+| OC5-09 | todo | Keep the current price (₹99) and publish/confirm (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
 `terraform-for-beginners`, row 45 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 9,
