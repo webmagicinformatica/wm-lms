@@ -255,7 +255,7 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 11 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, Microsoft Copilot, SELinux, SeaweedFS, nftables, tcpdump): keep the neutral letter (owner decision 25 Dec), or the owner supplies files | Content | You |
 | TL-06 | done (#479, run 25 Dec) | 9 more tools with no logo, from course changes after the audit: Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Applied on live (set 9); AWS Foundation re-linked to CloudWatch after its rebuild dropped it | Publishing | Claude |
-| TL-07 | in_progress (PR below) | Google Colab (new on AI for Beginners, 25 Dec): Simple Icons logo; Microsoft Copilot has no official file in our sources (→ TL-05). Live screenshots of four course pages, both themes | Publishing | Claude |
+| TL-07 | in_progress (#499) | Google Colab (new on AI for Beginners, 25 Dec): Simple Icons logo; Microsoft Copilot has no official file in our sources (→ TL-05). Live screenshots of four course pages, both themes | Publishing | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
