@@ -2931,12 +2931,12 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      `~/.config/wmi/` on the dev VM. The API reads search data, inspects URLs and adds or removes sitemaps;
      requesting indexing, removals and "Validate fix" exist only in the Search Console website.
   9. **Free questions on the practice-test page** (SEO-27, v98): the pages that rank for "<exam> practice test"
-     show 20–50 free questions with answers and no login; ours showed 5 on the landing page and 21–42 more spread
-     over topic pages. The landing page now shows **25** (`landing_questions` in `services/mock_readiness.py`): the
+     show 20–50 free questions with answers and no login; ours showed 5 on the landing page and 16–45 more spread
+     over topic pages. The landing page now shows **up to 25** (21 on AI-901) (`landing_questions` in `services/mock_readiness.py`): the
      5 samples, then the topic pages' questions one per topic in turn. **Only questions that are already public**
      (owner, 25 Dec): nothing more of the paid exams is given away, the readiness check is untouched, and the
      topic pages stay (Google already knows them). The title carries the year and the count: "<exam code>
-     Practice Test <year>: 25 Free Questions" (from December the next year, since that is what people type);
+     Practice Test <year>: 25 Free Questions" (the count is dropped when the exam name is long; from December the next year, since that is what people type);
      the exam code already carries the version (SAA-C03, Terraform Associate (004)).
 
 ### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v34)

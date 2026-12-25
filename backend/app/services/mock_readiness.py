@@ -28,6 +28,9 @@ Main-page questions (SEO-27)
   taken one per topic in turn. Every one of them is already public on a
   topic page, so this gives nothing extra away (owner, 25 Dec); it puts the
   free questions on the page Google ranks for "<exam> practice test".
+  A pack under 35 questions keeps the samples in its readiness set (see
+  readiness_questions), so there the landing page can show readiness
+  questions too, as the samples always did; every published pack has 80+.
 
 Study plan (P2-39)
   Exam domains ranked weakest first, each linked to up to 3 lessons from our

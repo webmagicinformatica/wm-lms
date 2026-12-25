@@ -42,8 +42,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // P6-05: the landing page targets "<exam code> practice test"; SEO-27 adds the
   // year and the number of free questions on the page.
   const free = pack.samples.length;
+  // Long exam names drop the count, so the whole title fits in Google's ~60 characters with the site suffix.
+  const base = `${pack.exam_code} Practice Test ${examYear()}`;
   return pageMetadata({
-    title: free > 0 ? `${pack.exam_code} Practice Test ${examYear()}: ${free} Free Questions` : `${pack.exam_code} Practice Test ${examYear()}`,
+    title: free > 0 && base.length <= 37 ? `${base}: ${free} Free Questions` : base,
     description:
       free > 0
         ? `Free ${pack.exam_code} practice test: ${free} questions with answers and explanations, no login. Plus a 15-question readiness check and ${pack.exams.length} timed mock exams.`

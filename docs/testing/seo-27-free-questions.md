@@ -21,4 +21,10 @@ Screenshots: `docs/screenshots/seo-27/`.
 
 ## Independent review
 
-See below.
+A separate agent (Sonnet) reviewed the commit and ran the picker over every bundled pack: no landing question is in
+the readiness set, no duplicates; 25 on every pack except AI-901 (21). Nothing serious. Fixed: guide said topic
+pages have "more" questions (they now feed the main page); "25" → "up to 25" in CHANGELOG, HANDOFF, BLUEPRINT;
+BLUEPRINT range 16–45; long exam names (Terraform Associate (004), Professional Cloud Architect) drop the count so
+the title isn't cut off; docstring notes that a pack under 35 questions keeps samples in its readiness set (as
+before; every published pack has 80+). Left as is: the page is longer on phones (25 cards before the topic list),
+and the topic pages now overlap the main page; Search Console will show whether they drop out (SEO-14).
