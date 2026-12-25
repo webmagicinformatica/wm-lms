@@ -456,12 +456,12 @@ lives in `wm-content`; this repo gets docs and the tracker.
 | CB50-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; shared `pe-sre.*` lessons, reuse `core-obs`, `obs-prometheus`, `gitops-argo`, LLMOps; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726302095): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace; no older SRE or platform course to retire | Decision | You |
 | CB50-01 | done | Research 25 Dec (Backstage new frontend system default since v1.49, actions registry and MCP; 2025 DORA report; DORA rework rate; Sloth/Pyrra/OpenSLO; Google SRE workbook burn rates; ValidatingAdmissionPolicy GA; CNCF platform maturity model); registry `pe-sre-shared.md` with `pe-sre.01`–`.32` (wm-content #152) | Planning | Claude |
 | CB50-02 | done | Plan (BLUEPRINT v94): 12 sections, 46 lessons (32 new shared `pe-sre.*`, 2 course-only, 12 reused), 15 labs in a Codespace on kind, 12 quizzes; outline script `generator/inputs/outlines/platform-engineering-and-sre.py` | Planning | Claude |
-| CB50-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| CB50-04 | todo | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding | Quality | Claude |
+| CB50-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 34 new lessons, 12 quizzes, 15 lab guides on wm-content branch `claude/cb50-platform-sre`; lab commands checked against podinfo, Prometheus, Sloth and k6 in containers | Content | Claude |
+| CB50-04 | in_progress | Validate (0 errors), `check` (0 problems), unit tests (108 pass), two independent reviews (split by sections); fix every finding | Quality | Claude |
 | CB50-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
 | CB50-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
 | CB50-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB50-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB50-08 | in_progress | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo CD, Helm, GitHub tiles) and `set_course_images` | Content | Claude |
 | CB50-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb50-platform-sre.md`, CHANGELOG | Quality | Claude |
 | CB50-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about tool logos that show a letter | Publishing | Claude |
 ## Course build: GitOps with Argo CD (owner, 25 Dec)

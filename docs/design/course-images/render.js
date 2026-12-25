@@ -372,7 +372,7 @@ const COURSES = [
     slug: "platform-engineering-and-sre",
     glow: "#14b8a6", glow2: "#8b5cf6",
     centre: { bg: "linear-gradient(145deg,#34d3bf,#0f766e)", mark: W("backstage") },
-    tiles: [c("kubernetes", "#326CE5"), c("terraform", "#844FBA"), c("argo", "#EF7B4D"), c("prometheus", "#E6522C"), g("coins", "#D97706"), c("githubactions", "#2088FF")],
+    tiles: [c("kubernetes", "#326CE5"), c("prometheus", "#E6522C"), c("grafana", "#F46800"), c("argo", "#EF7B4D"), c("helm", "#0F1689"), c("github", "#181717")],
     accent: "#2dd4bf",
   },
   {
