@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 24 Dec 2026 (Tool logos readable in both themes, UI-01..05)
+
+- **Dark logos no longer vanish in the dark theme.** Black or near-black tool logos (GitHub, GitHub CLI, Copilot,
+  Desktop, Projects, Advanced Security, Codespaces, CodeQL, Anthropic, Trivy) turn light in the dark theme.
+- **Light logos change in the light theme.** The pale-yellow Linux penguin turns deep gold on white cards and on the
+  home page's white logo tiles.
+- **Logos that read on both themes are untouched** (Docker, Kubernetes, the Azure and Google Cloud icons and 50 more).
+- **Automatic for new logos.** The site measures each logo when it's added or changed (and checks every 10 minutes
+  for logos changed any other way), so nobody keeps a list. Official logo files only, nothing redrawn.
+- Test report: `docs/testing/ui-icon-themes.md`.
+
 ## 24 Dec 2026 (Rebuild an old published course in place, OC3, PR #453)
 
 - **The old YouTube courses can be rebuilt without taking them off sale.** A course import with `replace` can now

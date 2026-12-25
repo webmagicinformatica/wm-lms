@@ -12,6 +12,7 @@ from app.services.availability import generate_all_slots
 from app.services.db_backup import fail_orphaned_backups_on_startup, maybe_run_scheduled_backup
 from app.services.daily_report import maybe_send_daily_report
 from app.services.error_log import record_error
+from app.services.icon_tone import classify_pending_tools
 from app.services.razorpay_client import PAYMENT_SLOW_CODE, PAYMENT_SLOW_MESSAGE, RazorpayUnavailable
 from app.services.career_tools import maybe_send_weekly_alerts
 from app.services.course_studio.worker import course_studio_loop
@@ -62,6 +63,23 @@ async def _slot_generation_loop() -> None:
 
 
 NOTIFICATION_CHECK_INTERVAL_SECONDS = 3600
+ICON_TONE_CHECK_INTERVAL_SECONDS = 600
+
+
+async def _icon_tone_loop() -> None:
+    """UI-02: every 10 minutes, measure tool logos that are new or changed since
+    they were last measured (whoever changed them: admin page, scripts, SQL),
+    so dark logos flip in the dark theme and light ones in the light theme."""
+    from app.database import AsyncSessionLocal
+
+    while True:
+        try:
+            async with AsyncSessionLocal() as db:
+                await classify_pending_tools(db)
+        except Exception as exc:
+            logger.exception("icon tone sweep failed, will retry next cycle")
+            await record_error(exc, source="icon_tone_loop")
+        await asyncio.sleep(ICON_TONE_CHECK_INTERVAL_SECONDS)
 
 
 async def _inactivity_reminder_loop() -> None:
@@ -110,6 +128,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(course_studio_loop()),
         # PAY-01: settle recent orders Razorpay says were paid (lost verify/webhook).
         asyncio.create_task(payment_reconcile_loop()),
+        # UI-02: tool logos readable in both themes.
+        asyncio.create_task(_icon_tone_loop()),
     ]
     yield
     for task in tasks:

@@ -56,6 +56,19 @@ class Tool(Base):
     # Best-effort auto-matched (see app/services/icon_lookup.py) or filled in
     # manually by an admin via the Tools admin page. Null until resolved.
     icon_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    # UI-02: how the logo reads on the site's light and dark cards ("dark",
+    # "light" or "ok"), measured by app/services/icon_tone.py for the URL in
+    # icon_tone_url. A tone measured for another URL is stale and not served.
+    icon_tone: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    icon_tone_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+
+    @property
+    def current_icon_tone(self) -> str | None:
+        """The stored tone, only while it was measured for today's icon_url."""
+        if self.icon_url and self.icon_tone_url == self.icon_url:
+            return self.icon_tone
+        return None
+
     # CERT only, optional: shown on learning path certification cards.
     exam_code: Mapped[str | None] = mapped_column(String(50), nullable=True)
     level: Mapped[str | None] = mapped_column(String(50), nullable=True)

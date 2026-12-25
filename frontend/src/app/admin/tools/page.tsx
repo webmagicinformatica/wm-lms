@@ -104,7 +104,9 @@ export default async function AdminToolsPage({
           classroom from its own Companies tab instead, and are added or edited here directly.
           Adding any of the four kinds below auto-matches an icon from Simple Icons where
           possible -- fix up a name or upload/replace an icon by hand for anything that
-          didn&apos;t match.
+          didn&apos;t match. Upload the official logo as it is: the site measures each icon
+          when it&apos;s saved and flips black logos in the dark theme and white or pale ones in
+          the light theme by itself (logos that read on both are left alone).
         </p>
       </div>
 
