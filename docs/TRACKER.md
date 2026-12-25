@@ -407,15 +407,15 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-12 | done | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only; 18 labs added (wm-content #108) | Content | Claude |
 | LAB-13 | done | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only; 14 labs added (wm-content #107) | Content | Claude |
 | LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
-| LAB-15 | in_progress | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
+| LAB-15 | done | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only; 12 labs added (wm-content #112) | Content | Claude |
 | LAB-16 | done | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4; 13 labs added (wm-content #109) | Content | Claude |
-| LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
+| LAB-17 | done | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4. 12 labs added (wm-content #118) | Content | Claude |
 | LAB-18 | in_progress | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
 | LAB-19 | in_progress | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
-| LAB-23 | todo | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
+| LAB-23 | in_progress | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
 | LAB-24 | in_progress | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
 | LAB-25 | done | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8) (wm-content #110) | Content | Claude |
 | LAB-26 | done | `cka-exam-prep`: 15 → 22 labs (+7) (wm-content #113) | Content | Claude |
@@ -470,10 +470,10 @@ price (FP-00). Same topic, audience and roughly the same section and lesson orde
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| OC2-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the order; keep the current price (₹75, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup); labs get full written guides, no lab videos needed. Learners (run 51695156003): PUBLISHED, 38 YouTube lessons, 9 quizzes, 17 labs; 85 enrolments (84 from ₹0 orders, 1 paid ₹75); progress 116 rows / 25 learners, quiz attempts 32 rows / 13 learners; no posts, bookmarks, notes, ratings or lab progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
-| OC2-01 | in_progress | Plan: outline script `generator/inputs/outlines/ai-for-beginners.py` (9 sections in the old order, shared `core-ai*` lessons reused) | Planning | Claude |
-| OC2-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| OC2-03 | todo | Validate, `check`, unit tests, independent reviews; fix every finding | Quality | Claude |
+| OC2-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the order; keep the current price (₹75, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup); labs get full written guides, no lab videos needed. Learners (run 51695156003): PUBLISHED, 38 YouTube lessons, 9 quizzes, 17 labs; 85 enrolments (84 from ₹0 orders, 1 paid ₹75); progress 116 rows / 25 learners, quiz attempts 32 rows / 13 learners; no posts, bookmarks, notes, ratings or lab progress → counts sent to the parent; owner asked again (progress of 25 learners resets, 1 paid): **approved 25 Dec ("Yes")**, everyone keeps access | Decision | You |
+| OC2-01 | done | Plan: outline script `generator/inputs/outlines/ai-for-beginners.py`: 9 sections in the old order, 39 lessons (17 reused shared lessons with videos, 22 new), 19 labs, 9 quizzes | Planning | Claude |
+| OC2-02 | done | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC2-03 | in_progress | Validate, `check`, unit tests, independent reviews; fix every finding | Quality | Claude |
 | OC2-04 | todo | Replace import on the Published course with `rebuild_published` + `--clear-progress` (wm-lms #453, wm-content #103), backup first; enrolments unchanged | Content | Claude |
 | OC2-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
 | OC2-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
@@ -515,11 +515,11 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-01 | done | Plan (wm-content #104): outline script `generator/inputs/outlines/aws-foundation.py`, 13 sections in the old order, 56 reused shared lessons (all with published videos, no course or exam wording), 18 labs, 13 quizzes | Planning | Claude |
 | OC4-02 | done | Write lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` (wm-content #104) | Content | Claude |
 | OC4-03 | done | Validate (0/0), `check` (0 problems), unit tests (108 OK), three independent reviews (quizzes; labs 1–5; labs 6–13), every finding fixed (wm-content #104) | Quality | Claude |
-| OC4-04 | blocked | Replace import on a PUBLISHED course: the importer refuses `--replace` on Published courses (same as OC3-04). Proposed to the parent: Coming soon for a few minutes → replace from the branch → republish at ₹75. wm-content #104 is held unmerged until then (a merge would import in place next to the old lessons) | Content | Claude |
-| OC4-05 | todo | Videos: every lesson is reused with its published video, so no renderer jobs; confirm each lesson plays our video after import | Content | Claude |
-| OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
-| OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
-| OC4-08 | todo | Keep the current price (₹75) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| OC4-04 | done | Replace import with rebuild_published (#453, wm-content #103) after the owner's "Yes" (25 Dec): dry run 51698191222, import 51698668270, backup first; 39 YouTube lessons, 18 labs, 2 quizzes removed; status, price and enrolments kept | Content | Claude |
+| OC4-05 | done | Videos: all 56 lessons reused with their published videos (`{'S3': 56}`, run 51698840652); no renderer jobs | Content | Claude |
+| OC4-06 | done | Reused lessons' jobs checked: `course_title` "", no course or exam wording (aws-ops.02 and sysops.19 left out); stills were checked when their own courses shipped | Quality | Claude |
+| OC4-07 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; 0 youtube iframes on 75 pages), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
+| OC4-08 | done | Price kept: PUBLISHED at ₹75 throughout (rebuild_published keeps status and price; confirmed by learner records and the live page) | Publishing | Claude |
 
 ## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
 

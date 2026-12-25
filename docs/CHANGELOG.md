@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (AWS Foundation rebuilt, OC4)
+
+- **AWS Foundation now plays our own videos.** Its 39 YouTube lessons are replaced by 56 short animated lessons from
+  the AWS library, in the same order (account basics, IAM, VPC, EC2, S3 and CloudFront, databases, Route 53,
+  containers and serverless, messaging, monitoring, security, infrastructure as code, costs and resilience), with
+  19 written console labs and a 10-question quiz after every section. Same price (₹75); enrolled learners keep
+  access. Test report: `docs/testing/oc4-aws-foundation.md`.
+
 ## 25 Dec 2026 (Course audit fixes, AUD-04 and AUD-06, PR #440)
 
 - **The "Practice for" card on a course picks the right mock test.** A course on several certification paths now
