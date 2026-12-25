@@ -487,6 +487,96 @@ async def restore_youtube_lessons(db: AsyncSession, lesson_ids: list[uuid.UUID],
     return out
 
 
+async def _lab_tracks_note(db: AsyncSession, lab_id: uuid.UUID) -> str:
+    langs = list(await db.scalars(
+        select(LabVideoTrack.lang).where(LabVideoTrack.lab_id == lab_id, LabVideoTrack.video_url.is_not(None))
+        .order_by(LabVideoTrack.lang)
+    ))
+    return f"; its {', '.join(langs)} video left as is" if langs else ""
+
+
+async def clear_youtube_lab_videos(db: AsyncSession, lab_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
+    """Takes the old YouTube walkthroughs off labs (P8-40, owner 23 Dec: they carry the old dabeer.ai branding and
+    come off the site until they are re-made). A lab whose video is a YouTube link keeps its written guide and its
+    duration; its YouTube id is saved on its pipeline row (`restore_youtube_lab_videos` puts it back) and its video
+    is cleared, so the pipeline can fill it later like any lab with no video. Other-language tracks are only
+    reported. Nothing is deleted from YouTube. Commits only with `apply`."""
+    from app.models.lab import LabVideoProvider
+    from app.services.youtube import extract_youtube_video_id
+
+    now = datetime.now(timezone.utc)
+    out: list[tuple[uuid.UUID, str]] = []
+    for lab_id in lab_ids:
+        lab = await db.scalar(
+            select(Lab).where(Lab.id == lab_id).with_for_update().execution_options(populate_existing=True)
+        )
+        if lab is None:
+            out.append((lab_id, "skipped: no such lab"))
+            continue
+        if not (lab.video_url or "").strip():
+            out.append((lab_id, "skipped: no video"))
+            continue
+        yid = extract_youtube_video_id(lab.video_url or "")
+        if yid is None or not _YT_ID.fullmatch(yid) or lab.video_provider not in (LabVideoProvider.YOUTUBE, None):
+            out.append((lab_id, "skipped: its video isn't a YouTube link"))
+            continue
+        row = await db.scalar(
+            select(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab.id).with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if row is not None and row.youtube_id not in (None, yid):
+            # Never lose the YouTube id saved by an earlier clear.
+            out.append((lab_id, "skipped: another YouTube video is saved for it already; clear it by hand"))
+            continue
+        if row is None:
+            row = VideoPipelineLab(lab_id=lab.id)
+            db.add(row)
+        row.youtube_id = yid
+        row.updated_at = now
+        lab.video_url = None
+        lab.video_provider = None
+        note = await _lab_tracks_note(db, lab.id)
+        out.append((lab_id, ("cleared (YouTube id kept)" if apply else "would clear (dry run)") + note))
+    if apply:
+        await db.commit()
+    else:
+        await db.rollback()
+    return out
+
+
+async def restore_youtube_lab_videos(db: AsyncSession, lab_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
+    """The way back for `clear_youtube_lab_videos` (P8-40): a lab with a saved YouTube id and still no video plays
+    that YouTube video again. A lab that has a video now (a re-made one, or set by hand) is never overwritten. The id
+    stays on the row. Commits only with `apply`."""
+    from app.models.lab import LabVideoProvider
+
+    now = datetime.now(timezone.utc)
+    out: list[tuple[uuid.UUID, str]] = []
+    for lab_id in lab_ids:
+        lab = await db.scalar(
+            select(Lab).where(Lab.id == lab_id).with_for_update().execution_options(populate_existing=True)
+        )
+        row = await db.scalar(
+            select(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab_id).with_for_update()
+            .execution_options(populate_existing=True)
+        ) if lab is not None else None
+        if lab is None or row is None or not row.youtube_id:
+            out.append((lab_id, "skipped: nothing to restore"))
+            continue
+        if (lab.video_url or "").strip():
+            out.append((lab_id, "skipped: it has a video now; restore by hand"))
+            continue
+        lab.video_url = f"https://www.youtube.com/watch?v={row.youtube_id}"
+        lab.video_provider = LabVideoProvider.YOUTUBE
+        row.updated_at = now
+        out.append((lab_id, "YouTube video back" if apply else "would put the YouTube video back (dry run)"))
+    if apply:
+        await db.commit()
+    else:
+        await db.rollback()
+    return out
+
+
 async def remaining_by_course(db: AsyncSession, s: CourseStudioSettings) -> tuple[list[_Course], dict[uuid.UUID, int]]:
     """Lessons still waiting for a video (claimable now), per course."""
     now = datetime.now(timezone.utc)
