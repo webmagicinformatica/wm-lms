@@ -34,7 +34,31 @@ gets a narrower one and links to the leader.
 | `/courses/azure-ai-fundamentals-ai-901-exam-prep` | AI-901 course | good |
 | `/courses/azure-ai-apps-and-agents-developer-ai-103-exam-prep` | AI-103 course | good |
 
-## Next topics
+## All topics (decided 25 Dec, SEO-09)
 
-AWS, Google Cloud, DevOps, Docker, Kubernetes, Linux, Terraform, AI and Security follow the same table, with the
-leaders in BLUEPRINT (SEO-08). Search Console decides the order: the topics with the most impressions first.
+Leaders as in BLUEPRINT v92: the topic's beginner course owns "<topic> course"; exam courses own "<code> course";
+a path made mostly of exam courses owns "<topic> certification" (title "… Certification Path", SEO-25), the others
+"<topic> learning path". Course titles below are the search titles (wm-content `page.seo_title`, ≤ about 40
+characters so Google shows them whole after " | WebMagic Informatica").
+
+| Topic | Leader course → search phrase | Path page → search phrase | Exam courses |
+|---|---|---|---|
+| AWS | `aws-foundation` "AWS Course for Beginners with Labs" → AWS course, AWS training | `/learning-paths/aws` "AWS Certification Path" → AWS certification, AWS certification course (Google showed the homepage for these: 1,009 impressions, position 7) | each its code: CLF-C02, SAA-C03, DVA-C03, SOA-C03, SAP-C03, DOP-C02, AIF-C01, AIP-C01, SCS-C03 |
+| Azure | `azure-foundation` (above) | "Microsoft Azure Certification Path" → Azure certification path | as above |
+| Google Cloud | `google-cloud-foundation` "Google Cloud Course with Hands-On Labs" → Google Cloud course | "Google Cloud Certification Path" → Google Cloud certification | Digital Leader, ACE, PCA, DevOps Engineer, Generative AI Leader, Agentic Architect |
+| Kubernetes | `kubernetes-for-beginners` "Kubernetes Course with Hands-On Labs" → Kubernetes course | "Kubernetes and Containers Certification Path" → Kubernetes certification | KCNA, CKA, CKAD, CKS, CAPA |
+| Docker | `docker-zero-to-pro` "Docker Course with Hands-On Labs" → Docker course | (starts the Kubernetes path) | – |
+| DevOps | no single course: the **path** owns "DevOps course" | "DevOps Learning Path" → DevOps course online, DevOps learning path; the old "devops-training-online" classroom page (position 6 for "devops training online") now forwards here (SEO-24) | – |
+| Linux | `linux-for-beginners` "Linux Course for Beginners with Labs" → Linux course | (in the DevOps path) | LFCS |
+| Terraform | `terraform-for-beginners` "Terraform Course with Hands-On Labs" → Terraform course | (in the DevOps path) | Terraform Associate (mock test), Vault Associate |
+| AI | `ai-for-beginners` "AI Course for Beginners, No Coding Needed" → AI course for beginners | "Generative AI Learning Path" → generative AI learning path; the career path `generative-ai-engineer` keeps "AI engineer course" (position 10 today) | AWS AIF-C01, AI-901, AI-103, Google Generative AI Leader |
+| Security | `devsecops-secure-the-pipeline` "DevSecOps Course: Secure CI/CD" → DevSecOps course | – | SCS-C03, CKS, SC-500, GH-500 |
+| Cloud basics | `cloud-computing-fundamentals` "Cloud Computing Course for Beginners" → cloud computing course | – | – |
+| Python | `intro-to-python` "Python Course for Cloud, DevOps and AI" → Python for DevOps | – | – |
+| Networking | `networking-for-cloud-and-devops` "Networking Course for Cloud and DevOps" → networking for DevOps | – | – |
+| GitHub | `git-for-beginners` (text unchanged: the GitHub courses are not edited) | "GitHub Learning Path" | GH-900, GH-200, GH-300, GH-500, GH-100 |
+
+**The 60% line:** GitHub has 5 exam courses of 9 (56%), so it stays "GitHub Learning Path"; one more GitHub exam course would turn it into "GitHub Certification Path". Kubernetes' title (44 characters) is cut short in Google; acceptable.
+
+**Known overlap left as is:** "CI/CD with GitHub Actions | Course and GH-200 Prep" also claims GH-200, which the GH-200
+course owns. It is one of the GitHub courses, which are not edited (brief, 22 Dec); waiting on the owner (Y-51).

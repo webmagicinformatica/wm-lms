@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 91** · 25 Dec 2026
+**Version 92** · 25 Dec 2026
 
 ## 1. What we're building
 
@@ -2750,6 +2750,14 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      exam-code searches and link to it. Others: AWS Solutions Architect Associate (AWS Foundation is thin: 2
      quizzes, ~4 h), Google Cloud Foundation, DevOps CI/CD, Docker: Zero to Pro, Kubernetes for Beginners, Linux
      for Beginners, Terraform for Beginners, AI for Beginners, DevSecOps. Revisited when SEO-11 has data.
+     **v92 (25 Dec): leaders checked again on today's content.** AWS: **AWS Foundation** now (rebuilt: 17 h, 56
+     lessons, 19 labs, 13 quizzes; it starts the AWS path, so the "Start with" card and the search phrase agree);
+     Solutions Architect Associate keeps "SAA-C03 course". DevOps: the **DevOps path page** owns "DevOps course"
+     (DevOps is many tools; no single course is it). The rest unchanged. Leader search titles start with the
+     phrase and stay under ~40 characters (wm-content). Topic paths made mostly of exam courses are titled
+     "<topic> Certification Path" (SEO-25): Google showed the homepage for "aws certification" (1,009 impressions,
+     position 7) because no page claimed it. Old classroom pages forward to their topic's path, not the catalog
+     (SEO-24): "devops training online" ranked 6th on one.
   2. **Keyword map** (SEO-09): one search phrase per course page, in `docs/seo/keyword-map.md`; leaders get the
      broad phrase ("Azure course"), exam courses their code ("AZ-104 course"). SEO titles ≤ 40 characters,
      descriptions ≤ 160. Azure Foundation's description points to all the Azure exams, not AZ-104 alone.
