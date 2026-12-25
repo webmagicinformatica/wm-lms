@@ -43,15 +43,6 @@ const csp = {
     // Admin SEO settings > head scripts (GA4 / GTM snippets)
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
-    // Google AdSense (app/layout.tsx, lib/adsense.ts) and the ads it loads
-    "https://pagead2.googlesyndication.com",
-    "https://*.googlesyndication.com",
-    "https://partner.googleadservices.com",
-    "https://www.googletagservices.com",
-    "https://adservice.google.com",
-    "https://*.adtrafficquality.google",
-    "https://fundingchoicesmessages.google.com",
-    "https://www.google.com",
   ],
   "style-src": ["'self'", "'unsafe-inline'", "https://accounts.google.com/gsi/style"],
   // Course/blog/job descriptions are admin-authored HTML that may reference
@@ -71,14 +62,6 @@ const csp = {
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
     "https://www.googletagmanager.com",
-    // Google AdSense
-    "https://pagead2.googlesyndication.com",
-    "https://*.googlesyndication.com",
-    "https://*.doubleclick.net",
-    "https://*.adtrafficquality.google",
-    "https://fundingchoicesmessages.google.com",
-    "https://csi.gstatic.com",
-    "https://www.google.com",
   ],
   "frame-src": [
     "https://www.youtube.com", // lesson-viewer/video-embed.tsx
@@ -86,13 +69,6 @@ const csp = {
     "https://api.razorpay.com", // Razorpay checkout modal
     "https://checkout.razorpay.com",
     "https://accounts.google.com/gsi/", // Google sign-in button iframe
-    // Google AdSense ad frames and the consent message
-    "https://googleads.g.doubleclick.net",
-    "https://*.doubleclick.net",
-    "https://*.googlesyndication.com",
-    "https://*.adtrafficquality.google",
-    "https://fundingchoicesmessages.google.com",
-    "https://www.google.com",
   ],
   "worker-src": ["'self'", "blob:"],
   "object-src": ["'none'"],

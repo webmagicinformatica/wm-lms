@@ -22,6 +22,8 @@ import { effectivePrice, getSiteFeatures, requireCoursesVisible } from "@/lib/si
 import { ProgressRing } from "@/components/ui/progress-ring";
 import { ChevronRightIcon } from "@/components/ui/icons";
 import { SectionNav, SectionNavItem } from "@/components/learning-path/section-nav";
+import { PathJobsSection, getPathJobs, hasPathJobs } from "@/components/career/path-jobs";
+import { getPremiumStatus, shouldUpsell } from "@/lib/premium-status";
 import { FaqAccordion } from "@/components/learning-path/faq-accordion";
 import { NotifyMeButton } from "@/components/learning-path/notify-me-button";
 import { ReadinessCheck } from "@/components/certification/readiness-check";
@@ -132,7 +134,8 @@ export async function generateMetadata({
     title: certification.title,
     description: certification.description,
     path: `/certifications/${slug}`,
-    image: certification.thumbnail_url,
+    // Generated preview with the title on it (opengraph-image.tsx).
+    image: `/certifications/${slug}/opengraph-image`,
   });
 }
 
@@ -144,11 +147,19 @@ export default async function CertificationDetailPage({
   await requireCoursesVisible(); // P6-22
   const features = await getSiteFeatures();
   const { slug } = await params;
-  const [cert, session, mockPack] = await Promise.all([
+  const [cert, session, mockPack, certJobs] = await Promise.all([
     visitorFetchOrNotFound<CertificationCatalogDetail>(`/api/catalog/certifications/${slug}`),
     getOptionalSession(),
     apiFetch<MockPack>(`/api/mock-tests/${slug}`).catch(() => null),
+    getPathJobs("certifications", slug),
   ]);
+  // PATH-09: one Premium line under the matching jobs, for visitors and learners without Premium.
+  const jobsUpsell =
+    (certJobs?.job_count ?? 0) > 0 &&
+    (!session || session.role === "STUDENT") &&
+    shouldUpsell(await getPremiumStatus()) &&
+    // The mock-test card already says "Included in Premium": one upsell per page.
+    !mockPack?.premium_enabled;
   // Mock exams for this certification, when a pack is published (Premium, or
   // sold per pack while Premium is off).
   const mockCard = mockPack && (
@@ -331,6 +342,7 @@ export default async function CertificationDetailPage({
     { id: "plan", label: "Prep plan", show: hasPlan },
     { id: "domains", label: "What's covered", show: hasDomains },
     { id: "ready", label: "Am I ready?", show: hasReady },
+    { id: "jobs", label: "Jobs", show: hasPathJobs(certJobs) },
     { id: "faq", label: "FAQ", show: hasFaq },
   ];
   const navItems = navAll.filter((i) => i.show).map(({ id, label }) => ({ id, label }));
@@ -929,6 +941,14 @@ export default async function CertificationDetailPage({
           })}
 
           {mockCard && <div className="order-5 sm:hidden">{mockCard}</div>}
+
+          <PathJobsSection
+            data={certJobs}
+            heading="Jobs this certification helps you get"
+            noun="certification"
+            premiumNote={jobsUpsell}
+            className="order-5"
+          />
 
           {hasFaq && (
             <section id="faq" aria-labelledby="faq-h" className={`${SECTION} order-6 gap-2.5`}>

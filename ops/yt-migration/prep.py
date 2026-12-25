@@ -36,7 +36,35 @@ ENGINE = ["lib.js", "iso.js", "timeline.js", "render.js", "mix.js", "synth.py"]
 VOICE = "kokoro:am_fenrir"  # the renderer's voice (wm-course-renderer src/voice.py, speed 1.0), owner, 23 Dec
 RENDERER_VOICE = os.environ.get("RENDERER_VOICE", "/home/user/webmagicinformatica/wm-course-renderer/src/voice.py")
 TTS_PY = os.environ.get("TTS_PY", "/home/user/venv-tts/bin/python")
-KOKORO_SKIP = {"imagine"}  # respellings tuned for the cloned voice that Kokoro already says correctly
+KOKORO_SKIP = {"imagine"}
+
+# Lines every old YouTube lesson shares, rewritten for the site unless the lesson's spec rewrites the line itself
+# (owner, 23-24 Dec: no dabeer.ai, YouTube, "subscribe" or "free" wording; the courses are paid on the site).
+GENERIC_TEXT = [
+    (r"(?:The|And the) link is in the description\.", "It's on the course page, next to this lesson."),
+    (r"(?:You'll )?[Ff]ind it (?:through|in) the link in the description\.", "You'll find it on the course page."),
+    (r"comes from the link in the description", "is on the course page"),
+    (r"is linked in the description", "is on the course page"),
+    (r",? (?:in|through|from) the link in the description", " on the course page"),
+    (r"(?:,? and)? the same commands in the description", ", and the same commands in the lab guide"),
+    (r"[Ee]very command is in the description", "Every command is in the lab guide"),
+    (r"(?:start with )?the free (?:AI|A I) for Beginners course on this channel", "start with our AI for Beginners course"),
+    (r"start with start with", "start with"),
+    (r"the free beginner course on (?:this|the) channel", "our AI for Beginners course"),
+    (r"\bthis series\b", "this course"),
+]
+GENERIC_HTML = [
+    (r"Link in the description", "On the course page"),
+    (r"[Ll]inked in the description", "on the course page"),
+    (r"link in the description", "on the course page"),
+]
+
+
+def generic(text, rules):
+    import re
+    for pat, rep in rules:
+        text = re.sub(pat, rep, text)
+    return text  # respellings tuned for the cloned voice that Kokoro already says correctly
 
 
 def spoken(text):
@@ -113,6 +141,7 @@ def main():
     ap.add_argument("root")
     ap.add_argument("--spec")
     ap.add_argument("--words", action="store_true")
+    ap.add_argument("--no-voice", action="store_true", help="text and HTML only, for audit.py (no audio)")
     a = ap.parse_args()
 
     src_dir = os.path.join(a.src, a.lesson)
@@ -165,6 +194,10 @@ def main():
         changed = lid in spec.get("text", {})
         if changed:
             l["text"] = spec["text"][lid]
+        elif generic(l["text"], GENERIC_TEXT) != l["text"]:
+            l["text"] = generic(l["text"], GENERIC_TEXT)
+            changed = True
+        if changed:
             l.pop("cap", None)
             l.pop("say", None)
         wav = os.path.join(dst, "audio", f"{lid}.wav")
@@ -174,8 +207,13 @@ def main():
             todo.append({"id": lid, "spoken": spoken(l.get("say") or l["text"])})
     script["voice"] = VOICE
     script["brand"] = "webmagic"
+    if a.no_voice:
+        json.dump(script, open(os.path.join(dst, "script.json"), "w"), indent=1)
+        todo = []
     if todo:
         voice_lines(todo, os.path.join(a.root, ".voice", a.lesson), os.path.join(dst, "audio"), clips)
+    if a.no_voice:
+        spec["drop"] = []
     first = os.path.join(dst, "audio", f"{next(l['id'] for l in script['lines'] if not l.get('drop'))}.wav")
     for lid in spec.get("drop", []):
         silent(os.path.join(dst, "audio", f"{lid}.wav"), first)
@@ -189,6 +227,7 @@ def main():
         if n != 1:
             sys.exit(f"{a.lesson}: replace text found {n} times: {old[:60]!r}")
         head, body = head.replace(old, new), body.replace(old, new)
+    head, body = generic(head, GENERIC_HTML), generic(body, GENERIC_HTML)
     css = "".join(f"{sel}{{display:none !important}}" for sel in spec.get("hide", [])) + spec.get("css", "")
     if css:
         head = head.replace("</head>", f"<style>{css}</style>\n</head>", 1) if "</head>" in head else head + f"<style>{css}</style>\n"

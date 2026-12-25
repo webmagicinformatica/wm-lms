@@ -1,5 +1,6 @@
 {
   "certification_slug": "kubernetes-ckad",
+  "certification_fill_empty": true,
   "certification": {
     "title": "Certified Kubernetes Application Developer (CKAD)",
     "description": "Performance-based exam from The Linux Foundation and CNCF that tests designing, building, configuring and exposing cloud native applications on Kubernetes from the command line.",

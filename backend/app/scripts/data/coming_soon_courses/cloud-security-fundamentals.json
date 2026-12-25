@@ -1,0 +1,44 @@
+{
+  "slug": "cloud-security-fundamentals",
+  "title": "Cloud Security Fundamentals: IAM, Networks, Secrets and Compliance",
+  "price": 129,
+  "category": "security",
+  "description": "The security basics every cloud job expects, across AWS, Azure and Google Cloud: identity and least privilege, network controls, encryption and secrets, logging and threat detection, posture management, and how compliance frameworks map to real settings.",
+  "tools": [
+    "AWS IAM",
+    "Microsoft Entra ID",
+    "Google Cloud",
+    "Terraform",
+    "HashiCorp Vault",
+    "Linux"
+  ],
+  "highlights": [
+    "Short video lessons on one idea each, with written notes",
+    "A quiz with explained answers after every section",
+    "Hands-on labs on free tiers or your own laptop",
+    "The same control done on AWS, Azure and Google Cloud side by side",
+    "Find and fix misconfigurations with posture-management tools",
+    "A capstone: review and harden a deliberately insecure cloud setup"
+  ],
+  "who_this_is_for": [
+    "Cloud and DevOps engineers moving into security",
+    "Freshers aiming for cloud security analyst roles",
+    "Architects who must design secure systems"
+  ],
+  "prerequisites": [
+    "Basic Linux and networking",
+    "An AWS, Azure or Google Cloud free account",
+    "AWS or Azure Foundation helps"
+  ],
+  "learning_outcomes": [
+    "Apply least privilege with roles, policies and identity federation",
+    "Secure networks with segmentation, firewalls and private access",
+    "Encrypt data and manage keys and secrets",
+    "Turn on logging and detect suspicious activity",
+    "Find and fix misconfigurations with posture tools",
+    "Map CIS and ISO 27001 controls to cloud settings",
+    "Respond to a simple cloud security incident"
+  ],
+  "seo_title": "Cloud Security Course: AWS, Azure, GCP",
+  "seo_description": "Learn cloud security basics on AWS, Azure and Google Cloud: IAM, networks, encryption, secrets, logging and compliance."
+}

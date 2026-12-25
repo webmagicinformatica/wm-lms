@@ -1,0 +1,134 @@
+{
+  "slug": "platform-engineer-sre",
+  "outcomes": [
+    "Work confidently with Linux, networking, Git and Python",
+    "Run containers and Kubernetes in production, delivered with CI/CD and GitOps",
+    "Build infrastructure as code with Terraform",
+    "Monitor with Prometheus, Grafana and OpenTelemetry, and set SLOs and error budgets",
+    "Run incidents and build an internal developer platform",
+    "Prepare for CKA, Prometheus PCA, Argo CAPA or Google Cloud DevOps Engineer"
+  ],
+  "audience": "DevOps engineers moving into SRE or platform engineering.\nDevelopers and system administrators who want to run production systems.",
+  "prerequisites": "Comfortable with the command line.\nSome DevOps or development experience helps; the foundations stage covers the basics.",
+  "faqs": [
+    {
+      "question": "What is the difference between SRE and platform engineering?",
+      "answer": "Site Reliability Engineers keep production reliable: monitoring, SLOs, incidents and automation. Platform engineers build the internal platform developers ship on: Kubernetes, pipelines and self-service tools. The skills overlap a lot, so this track covers both."
+    },
+    {
+      "question": "Is this track for beginners?",
+      "answer": "Few SRE jobs are entry level; most ask for two to six years. Take the foundations and container stages first, and consider the DevOps Engineer track if you are new to the field."
+    },
+    {
+      "question": "Does this track include a certification?",
+      "answer": "Every available course gives you a certificate of completion. The certify stage prepares you for CKA, Prometheus Certified Associate, Certified Argo Project Associate and Google Cloud Professional Cloud DevOps Engineer, with mock tests under Mock tests."
+    },
+    {
+      "question": "Some courses say Coming soon. What does that mean?",
+      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+    },
+    {
+      "question": "Can I get the whole track with Premium?",
+      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+    }
+  ],
+  "courses": [
+    {
+      "slug": "linux-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "git-for-beginners",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "intro-to-python",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "networking-for-cloud-and-devops",
+      "stage": "Foundations"
+    },
+    {
+      "slug": "docker-zero-to-pro",
+      "stage": "Run containers"
+    },
+    {
+      "slug": "kubernetes-for-beginners",
+      "stage": "Run containers"
+    },
+    {
+      "slug": "terraform-for-beginners",
+      "stage": "Automate and deliver"
+    },
+    {
+      "slug": "devops-continuous-integration-and-deployment",
+      "stage": "Automate and deliver"
+    },
+    {
+      "slug": "gitops-with-argo-cd",
+      "stage": "Automate and deliver"
+    },
+    {
+      "slug": "observability-prometheus-grafana-opentelemetry",
+      "stage": "Reliability"
+    },
+    {
+      "slug": "devsecops-secure-the-pipeline",
+      "stage": "Reliability"
+    },
+    {
+      "slug": "platform-engineering-and-sre",
+      "stage": "Reliability"
+    },
+    {
+      "slug": "aiops-for-devops-and-cloud-engineers",
+      "stage": "Reliability"
+    },
+    {
+      "slug": "cka-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "prometheus-certified-associate-pca-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "capa-argo-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "google-cloud-professional-cloud-devops-engineer-exam-prep",
+      "stage": "Certify"
+    },
+    {
+      "slug": "cloud-devops-interview-prep",
+      "stage": "Get hired"
+    }
+  ],
+  "job_roles": [
+    {
+      "title": "Site Reliability Engineer",
+      "summary": "Keeps production up: monitoring, alerts, SLOs, incident response, root-cause analysis and automation.",
+      "experience": "2–6 years; few true entry posts"
+    },
+    {
+      "title": "Platform Engineer",
+      "summary": "Builds the internal platform: Kubernetes, IaC, CI/CD, observability and self-service tooling for developers.",
+      "experience": "3–6 years"
+    },
+    {
+      "title": "Production / Platform Reliability Engineer",
+      "summary": "Owns platform health during set hours, runs on-call and incident playbooks.",
+      "experience": "2–5 years"
+    }
+  ],
+  "job_keywords": [
+    "site reliability",
+    "sre",
+    "platform engineer",
+    "reliability engineer",
+    "production engineer",
+    "infrastructure engineer"
+  ]
+}

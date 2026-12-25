@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { getOptionalSession } from "@/lib/dal";
 import { publicFetch } from "@/lib/public-fetch";
@@ -34,9 +34,12 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
   }
 });
 
-/** For pages that belong entirely to a switchable area: 404 when it's off. */
+/** For the live-training pages (classrooms, events, talk to an advisor):
+ * when live training is off they send visitors, and search engines, on to the
+ * course catalog with a permanent redirect instead of a 404 (SEO-17). Old
+ * links to these pages are still in Google and on other sites. */
 export async function requireLiveTraining() {
-  if (!(await getSiteFeatures()).live_training_enabled) notFound();
+  if (!(await getSiteFeatures()).live_training_enabled) permanentRedirect("/courses");
 }
 
 /** P6-22: catalog pages (courses, paths, tracks, certifications) 404 while
@@ -73,7 +76,8 @@ export function effectivePrice(price: string | number, features: SiteFeatures): 
 
 /**
  * Site paths that belong to a switched-off area. Admin-managed menus and
- * footer links pointing at them are dropped rather than leading to a 404.
+ * footer links pointing at them are dropped rather than leading to a 404 (or,
+ * for live training, a redirect to /courses).
  */
 export function hiddenPathPrefixes(features: SiteFeatures): string[] {
   const prefixes: string[] = [];

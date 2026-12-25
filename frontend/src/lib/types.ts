@@ -678,7 +678,14 @@ export type LearningPath = {
   audience: string | null;
   prerequisites: string | null;
   faqs: LearningPathFaq[];
+  /** "Jobs this path prepares you for" (PATH-08): roles shown publicly. */
+  job_roles?: PathJobRole[];
+  /** Lowercase words matched against job titles on the board. */
+  job_keywords?: string[];
 };
+
+/** A job a path or certification leads to (title <= 80, summary <= 200, experience <= 40 chars). */
+export type PathJobRole = { title: string; summary: string; experience: string };
 
 export type LearningPathItem = {
   id: string;
@@ -771,6 +778,8 @@ export type CertificationPageContent = {
   /** Ticks needed for the "go straight to exam prep" line; null = 80% of the items. */
   readiness_threshold: number | null;
   faqs: LearningPathFaq[];
+  job_roles?: PathJobRole[];
+  job_keywords?: string[];
 };
 
 export type Certification = CertificationPageContent & {

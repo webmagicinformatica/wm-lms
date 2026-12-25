@@ -8,6 +8,8 @@ type RowField = {
   type?: "text" | "number" | "textarea" | "select";
   /** type "select" only; an empty-value option is always offered first. */
   options?: { value: string; label: string }[];
+  /** Character limit for text / textarea inputs. */
+  maxLength?: number;
 };
 
 /**
@@ -23,11 +25,14 @@ export function RepeatableRowField({
   label,
   fields,
   defaultValue,
+  maxRows,
 }: {
   name: string;
   label: string;
   fields: RowField[];
   defaultValue: Record<string, string>[];
+  /** Hides "+ Add row" once this many rows exist. */
+  maxRows?: number;
 }) {
   const [rows, setRows] = useState<Record<string, string>[]>(
     defaultValue.length > 0 ? defaultValue : [],
@@ -77,6 +82,7 @@ export function RepeatableRowField({
                     placeholder={f.label}
                     aria-label={f.label}
                     rows={2}
+                    maxLength={f.maxLength}
                     value={row[f.key] ?? ""}
                     onChange={(e) => updateRow(index, f.key, e.target.value)}
                     className="min-w-0 flex-[2_1_16rem] rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
@@ -87,6 +93,7 @@ export function RepeatableRowField({
                     type={f.type ?? "text"}
                     placeholder={f.label}
                     aria-label={f.label}
+                    maxLength={f.maxLength}
                     value={row[f.key] ?? ""}
                     onChange={(e) => updateRow(index, f.key, e.target.value)}
                     className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
@@ -104,13 +111,17 @@ export function RepeatableRowField({
           ))}
         </ul>
       )}
-      <button
-        type="button"
-        onClick={addRow}
-        className="self-start rounded-md border border-border px-2 py-1 text-xs hover:bg-background"
-      >
-        + Add row
-      </button>
+      {maxRows === undefined || rows.length < maxRows ? (
+        <button
+          type="button"
+          onClick={addRow}
+          className="self-start rounded-md border border-border px-2 py-1 text-xs hover:bg-background"
+        >
+          + Add row
+        </button>
+      ) : (
+        <p className="text-xs text-muted">That&apos;s the most allowed ({maxRows}).</p>
+      )}
     </div>
   );
 }

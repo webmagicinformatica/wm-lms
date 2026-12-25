@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-muted">Last updated: November 30, 2026</p>
+        <p className="mt-2 text-sm text-muted">Last updated: December 24, 2026</p>
 
         <article className="prose prose-sm dark:prose-invert mt-8 max-w-none">
           <p>
@@ -91,8 +91,7 @@ export default function PrivacyPolicyPage() {
               <strong>Razorpay</strong>, to process payments and recurring subscription billing.
             </li>
             <li>
-              <strong>Google</strong>, to authenticate you if you choose Google sign-in, and to
-              show advertising through Google AdSense (see &ldquo;Advertising&rdquo; below).
+              <strong>Google</strong>, to authenticate you if you choose Google sign-in.
             </li>
             <li>
               <strong>Instructors</strong> of a classroom or course you&apos;re enrolled in, to the
@@ -129,34 +128,7 @@ export default function PrivacyPolicyPage() {
           </ul>
 
           <h3>Advertising</h3>
-          <p>
-            We show ads on the Platform through Google AdSense, which helps keep our courses free.
-            Third-party vendors, including Google, use cookies to serve ads based on your prior
-            visits to this website or other websites. Google&apos;s use of advertising cookies
-            enables it and its partners to serve ads to you based on your visit to this site
-            and/or other sites on the Internet.
-          </p>
-          <p>
-            You may opt out of personalized advertising by visiting{" "}
-            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
-              Google Ads Settings
-            </a>
-            , or opt out of some third-party vendors&apos; use of cookies for personalized
-            advertising at{" "}
-            <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">
-              www.aboutads.info
-            </a>
-            . To learn more, see{" "}
-            <a
-              href="https://policies.google.com/technologies/partner-sites"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              how Google uses information from sites that use its services
-            </a>
-            . Where the law requires it (for example in the European Economic Area, the UK and
-            Switzerland), we ask for your consent before personalized ads are shown.
-          </p>
+          <p>We don&apos;t show ads on the Platform, and we don&apos;t use advertising cookies.</p>
 
           <h2>5. Data Security</h2>
           <p>

@@ -7,6 +7,94 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **New admin scripts `clear_youtube_lab_videos` and `restore_youtube_lab_videos`** (run-course-script): take the old lab walkthrough videos on YouTube (old dabeer.ai branding) off the site until they are re-made, by lab id, `--course <slug>` or `--all`. Each lab keeps its written guide; its YouTube id is saved so it can be put back. Nothing is deleted from YouTube, and the logs never show a video link.
 - Database: `video_pipeline_labs.youtube_id` (migration `e2a9c5f1b7d3`).
 
+## 24 Dec 2026 (No ads on the site, SR-03, PR #462)
+
+- **Google ads are gone from every page**, at the owner's request. Pages load about 250 KB less, and the privacy
+  policy now says we show no ads and use no advertising cookies.
+
+## 24 Dec 2026 ("Start here" on course pages, SEO-10, PR #460)
+
+- **Every course page shows where to start its topic.** An Azure exam course says "New to Microsoft Azure? Start
+  with Azure Foundation, the first course of the path", and Azure Foundation says "Start here".
+  Both link to the topic's learning path. This helps beginners who land on an exam course, and tells Google which
+  course leads each topic. It follows the order of each topic's learning path, so there is nothing to set up.
+
+## 24 Dec 2026 (Learning path pages in search, SEO-22, SEO-09, PR #458)
+
+- **Learning path pages tell Google what they are.** Search titles now read like "Microsoft Azure Learning
+  Path" or "Cloud Security Engineer Career Path" instead of just "Microsoft Azure". A short
+  description adds how many courses the path has and which one to start with. The page heading and the names on
+  cards don't change.
+- **Azure Foundation no longer competes with the AZ-104 course in search.** Its description now ends "The base for
+  every Azure certification." (wm-content #106). Keyword map: `docs/seo/keyword-map.md`.
+## 24 Dec 2026 (Share images for learning paths and certification pages)
+
+- Sharing a learning path or certification page on WhatsApp, LinkedIn, X or Slack now shows a **generated preview
+  card**, like courses already do: the brand, "Career path", "Learning path" or "Certification", the title, a few
+  facts (courses, labs, exam length) and the page's picture. A certification page uses its exam-prep course's
+  cover, and a path without its own picture uses its first course's cover.
+- New path pictures for AWS, Cloud Security Engineer and Platform Engineer / SRE (`ops/learning-path-images/`).
+
+## 24 Dec 2026 (Jobs section: only jobs with a matching title, PATH-11)
+
+- "Jobs this path prepares you for" now counts only open jobs whose **title** matches the page's roles (whole
+  words). Matching by two shared skills was too loose on large paths: the Forward Deployed Engineer page listed
+  security-architect and SRE jobs. A page with no role keywords still matches by skills.
+
+## 24 Dec 2026 (Every learning path and certification page complete, PATH-04/05/07/10)
+
+- **All 15 learning paths** now hold every course their role or topic needs, in order and grouped into stages
+  (Foundations → build → run → certify → get hired), with outcomes, who it's for, what you need before you start,
+  FAQs, and the jobs they lead to. Every one of our courses is now in at least one path. Technology paths start
+  with the topic's main course ("Start here").
+- **New GitHub path** with Git, CI/CD, Copilot, DevSecOps and all five GitHub exam preps.
+- **Five planned courses as Coming soon**, each backed by real job ads (`docs/research/path-jobs-2026-12.md`):
+  AI Agents in Practice; APIs and Integrations for AI Engineers; Cloud Security Fundamentals; Jenkins: Zero to Pro;
+  Cloud Architecture and System Design. Visitors can tap "Notify me"; lessons come in later course builds.
+- **New certification pages** for GitHub Foundations (GH-900), GitHub Actions (GH-200), GitHub Copilot (GH-300) and
+  GitHub Advanced Security (GH-500), with facts from the official exam pages.
+- Every path and certification page shows **"Jobs this path prepares you for"** with researched roles.
+
+## 24 Dec 2026 (Jobs on path and certification pages, PATH-08, PATH-09)
+
+- **"Jobs this path prepares you for"** on every learning path and career track page, and **"Jobs this
+  certification helps you get"** on every certification page, with a **Jobs** tab in the page menu:
+  - the roles the path leads to (title, what the job involves, typical experience), written by admins;
+  - how many open jobs on our job board match it (by job title keyword, or by at least two of the skills its
+    courses teach), up to three examples (title, company, city) and the companies hiring now;
+  - a **See matching jobs** button, and one line saying Premium shows match scores and how to apply.
+  No apply links on these pages. The section is hidden when there's nothing to show.
+- **Admin:** a **Jobs** tab in the path and certification editors for the roles (up to 6) and job title keywords
+  (up to 12).
+- New public endpoints `GET /api/catalog/learning-paths/{slug}/jobs` and `/api/catalog/certifications/{slug}/jobs`;
+  migration `e9b4c2d7a1f6` adds `job_roles` and `job_keywords`. No roles are filled in yet: they're added per
+  path in the editor (or by PATH-02's research). Test report: `docs/testing/path-08-09-jobs-section.md`.
+## 24 Dec 2026 (Path and certification scripts, PATH-03, PATH-06)
+
+- Admin scripts (run through "Run a course setup script", dry run first):
+  - **`update_learning_path`** now adds courses to a path, removes a course only when the data file names it under
+    `remove`, can create a new path, and sets job roles and keywords once the jobs section ships;
+  - **`update_certification_path`** sets a certification page's prep courses (in order, with stage labels), exam
+    facts, domains and FAQs, and can create a page;
+  - **`create_coming_soon_courses`** creates planned courses as Coming-soon pages ("Notify me", no lessons yet,
+    a price so the page never reads ₹0); it never touches a Published course or one that already has lessons.
+- Data for **all 39 certification pages**: each lists the courses to take before the exam course (for example
+  CKS now lists Kubernetes and the CKA course first; AZ-305 lists AZ-104).
+- A PR check validates every path, certification and Coming-soon data file.
+## 24 Dec 2026 (More labs: Google Cloud Professional Agentic Architect, LAB-10, wm-content #101)
+
+- **13 new guided labs** in Google Cloud Professional Agentic Architect Exam Prep (17 → 30). Each exam objective now has hands-on practice: CX Agent Studio flows, Workflow Builder, multimodal data, a sandboxed coding agent, model choice, Agents CLI, a custom MCP server with Agent Registry, RAG Engine reranking, Agent Runtime with Memory Bank, continuous evaluation, troubleshooting, OAuth tool calls with a Principal Access Boundary, and Sensitive Data Protection.
+- Each lab lists its cost and ends with a clean-up. No lab videos yet: they are on the owner's recording list (`docs/labs-to-record.md`).
+- Plan for the rest: 251 more labs in 35 courses (`docs/labs-plan.md`).
+
+## 24 Dec 2026 (One address, no dead old pages, SEO-17, SEO-18, PR #435)
+
+- **Old live-class pages lead somewhere.** `/classrooms`, `/events` and `/talk-to-advisor` (and the pages under
+  them) send visitors and Google to the course catalog instead of a "not found" page, while live training is off.
+  One of them was still listed in Google.
+- **One address for the site.** `www.webmagicinformatica.com` now sends visitors to `webmagicinformatica.com`
+  (same page), so Google no longer sees two copies of every page.
+
 ## 24 Dec 2026 (course quality audit, docs only)
 
 - **Read-only audit of every course** (`testing/course-audit-2026-12-24.md`): 7 critical, 13 major and 15 minor issues. Nothing on the site was changed. Follow-ups are tracker rows AUD-02..09; owner decisions are Y-50.

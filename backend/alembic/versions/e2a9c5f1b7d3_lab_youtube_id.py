@@ -5,7 +5,7 @@ lab's video, and `restore_youtube_lab_videos` puts it back from here. The downgr
 ids go with it).
 
 Revision ID: e2a9c5f1b7d3
-Revises: d7a3c9e1f5b2
+Revises: e9b4c2d7a1f6
 Create Date: 2026-12-24
 """
 
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "e2a9c5f1b7d3"
-down_revision = "d7a3c9e1f5b2"
+down_revision = "e9b4c2d7a1f6"
 branch_labels = None
 depends_on = None
 

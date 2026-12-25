@@ -1,0 +1,17 @@
+{
+ "text": {
+  "n1": "That's the end of the lessons. Thank you for learning with me.",
+  "n2": "Next, it's your turn. Start your capstone, and share what you build in your portfolio. I'd love to see it. See you there."
+ },
+ "replace": [
+  [
+   "for learning with me, and for every question in the comments</div>",
+   "for learning with me</div>"
+  ],
+  [
+   "Share what you build in the comments",
+   "Share what you build in your portfolio"
+  ]
+ ],
+ "note": "Owner, 23-24 Dec: no 'subscribe', YouTube or 'free course' wording in any video; the meaning of the lesson is kept."
+}
