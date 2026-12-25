@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (Course audit fixes, AUD-04 and AUD-06, PR #440)
+
+- **The "Practice for" card on a course picks the right mock test.** A course on several certification paths now
+  shows the pack for the exam it prepares for (the SAA-C03 course shows SAA-C03, not SAP-C03).
+- **Six duplicate certification pages merged.** The SC-500, AZ-400, AZ-305, AI-103, Gen AI Leader and AWS Developer
+  pages each had an older twin. The twins are now drafts, their followers moved to the main page, and their old
+  URLs redirect permanently to it. Admins can merge future duplicates with the `merge_certification` script
+  (see `docs/admin-scripts.md`).
+- **The old Docker practice page redirects to the "Docker: Zero to Pro" course**, and the admin test email uses
+  that course.
+- Audit report: `docs/testing/course-audit-2026-12-24.md`.
+
 ## 24 Dec 2026 (Tool logos readable in both themes, UI-01..05)
 
 - **Dark logos no longer vanish in the dark theme.** Black or near-black tool logos (GitHub, GitHub CLI, Copilot,
