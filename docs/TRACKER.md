@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 252 | 0 | 61 | 21 |
+| 253 | 0 | 61 | 20 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -84,7 +84,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
 | Y-18 | Cloudflare rate-limit rule blocks you in admin (error 1015): Cloudflare → Security → WAF → Rate limiting rules → exclude paths starting /admin, /_next, /api (or raise to ≥300 requests/minute) | Cloudflare dashboard |
-| Y-17 | Razorpay dashboard: make sure **Subscriptions** (and UPI AutoPay) are enabled, and the webhook to /api/subscriptions/webhook includes subscription.activated, charged, halted, pending, cancelled and completed | Razorpay dashboard |
 | Y-16 | Ask Azure for a higher email limit: steps and ready-to-paste text in [`azure-email-limit-request.md`](azure-email-limit-request.md) (portal only: the CLI/API refuse tickets on the free support plan, tried 30 Nov). Domain is verified (SPF, DKIM). Asking 100/min, 1,000/hour. Tell me when approved and I raise BULK_EMAILS_PER_HOUR | Azure portal |
 | Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
 | Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
@@ -306,6 +305,7 @@ Report `testing/pay-investigation.md`.
 | PAY-04 | done (#415) | Stable Server Action ids across deploys: owner added GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (25 Dec); checkout action ids checked unchanged across the next deploy | Deploy | Claude |
 | PAY-05 | done | Payment webhook on (owner, 25 Dec): the VM `.env` still had the placeholder `RAZORPAY_WEBHOOK_SECRET`; owner set a random one (`openssl rand -hex 32`), recreated the backend and added the Razorpay webhook `/api/payments/webhook` (`payment.captured`, `payment.failed`) with it. Endpoint live (bad signature → 400). Check after the next order: `payment_health_check` [B] shows webhook rows | Payments | You |
 | PAY-06 | todo | After the next real payment, run `payment_health_check` and confirm [B] lists webhook rows (secret matches); if not, the secrets differ | Ops | Claude |
+| PAY-07 | done | Premium auto-pay webhook on (owner, 25 Dec): Razorpay webhook `/api/subscriptions/webhook` with the six subscription events and the new secret; endpoint live (bad signature → 400). UPI AutoPay on Subscriptions is still Y-47 | Payments | You |
 
 ## Free previews and "free" wording (owner, 23 Dec)
 
