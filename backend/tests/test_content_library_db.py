@@ -265,6 +265,8 @@ def test_import_dry_run_real_run_ids_and_errors(env):
                     assert r.status_code == 422
                     r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "clear_progress": True})
                     assert r.status_code == 422  # clear_progress needs replace
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "rebuild_published": True})
+                    assert r.status_code == 422  # rebuild_published needs replace (OC3)
                     assert (await client.post(f"{BASE}/courses/Bad%20Slug/import", headers=tok, json={"bundle": {}})).status_code == 422
                     assert await _counts(db) == before
 
@@ -355,6 +357,12 @@ def test_import_replace_backs_up_and_refusals_are_409(env):
                     await db.commit()
                     r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "replace": True, "dry_run": False})
                     assert r.status_code == 409 and "PUBLISHED" in r.json()["detail"]["message"]
+                    assert [s.title for s in (await _structure(db, slug)).sections] == ["Start here"]
+                    assert len(env) == 1
+                    # OC3: with rebuild_published the same replace runs on the Published course (a dry run here)
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "replace": True,
+                                                                  "rebuild_published": True, "dry_run": True})
+                    assert r.status_code == 200, r.text
                     assert [s.title for s in (await _structure(db, slug)).sections] == ["Start here"]
                     assert len(env) == 1
 

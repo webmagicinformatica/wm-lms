@@ -34,6 +34,7 @@ A run may take up to 40 minutes; every script is safe to run again.
 | `create_coming_soon_courses` | PATH-04, 24 Dec: creates planned courses as **Coming soon** pages (public page with "Notify me", badge on paths, can't be bought, not in the catalog, no lessons yet) from `backend/app/scripts/data/coming_soon_courses/<slug>.json`: title, description, price (required, so the page never reads ₹0), category, tools, tags, highlights, who it's for, prerequisites, outcomes, SEO fields. Never touches a Published, Draft or Archived course; a Coming-soon course that already has sections (imported from wm-content) is left alone. A later course build imports the lessons into the same slug. Dry run unless `--apply` | course slugs, or `--all`, then `--apply` |
 | `set_course_status` | Changes a course's status, e.g. back to Coming soon while its videos aren't ready (public page with Notify me, no enrolment, not in the catalog) | course slugs, then the status, e.g. `docker-zero-to-pro COMING_SOON` |
 | `retire_course` | Retires a duplicate course in favour of the main one: archives it (hidden), moves its certification prep-plan and exam-domain links, learning-path steps and homepage featured slot to the main course, and enrols its active learners in the main course at no charge. Never deletes the old course, enrolments, orders or progress. Add the old slug to `RETIRED_COURSES` in `frontend/next.config.ts` for the permanent URL redirect | old slug, main slug, then `--apply` to save, e.g. `aws-cloud-practitioner-clf-c02-prep aws-certified-cloud-practitioner --apply` |
+| `merge_certification` | AUD-06 (course audit, 24 Dec): folds a duplicate certification page into the main one, the page with the mock-test pack. Refuses if the main page isn't published or the old page has a mock pack. Moves the old page's prep-plan steps (old page's order; steps only the main page had go just before the first shared step, so the exam-prep step stays last; a course both list keeps one step), its track followers, tags and tools; copies its "Prepares you for" badge only if the main page has none (`--skip-cert` to never copy it, e.g. a retired exam); fills the main page's empty fields; sets the old page to Draft. Deletes nothing. Run it right after the deploy that adds the redirects. Add the old slug to `RETIRED_CERTIFICATIONS` in `frontend/next.config.ts` for the permanent redirect (the six audit duplicates are already there) | old slug, main slug, optional `--skip-cert`, then `--apply`, e.g. `azure-devops-engineer-az-400 azure-devops-engineer-az-401 --skip-cert --apply` |
 | `set_course_images` | Uploads the cover images in `backend/app/scripts/data/course_images/<slug>.jpg` (house style, made with `docs/design/course-images/render.js`) and sets them on those courses; the share image follows automatically. A course that already has a cover is skipped unless `--replace` is given. `--missing` only lists courses without a cover (not archived), with their tools and sections, and changes nothing | optional course slugs (default: every image in the folder), optional `--replace`; or `--missing` |
 | *Apply course images* (workflow, not a script) | Uploads `ops/course-images/`, `ops/learning-path-images/`, `ops/certification-images/`, `ops/blog-images/` (`<slug>.jpg\|png`) and `ops/tool-icons/<tool-slug>.svg`, and sets each as that item's picture or tool icon; prints the old URL first; runs on push of those folders to a `claude/` branch, or by hand with an optional `only` folder | none |
 | `import_mock_tests` | Imports question banks from `backend/app/scripts/data/mock_tests/` (see docs/mock-tests.md); also possible from Admin → Mock Tests | none |
@@ -60,3 +61,20 @@ logs are public and some of these videos are unlisted.
   lapses.
 - `restore_youtube_lessons <lesson_id> --apply`: the way back. The lesson plays its saved YouTube video again, its
   Blob upload is deleted and the claim is released.
+
+## clear_youtube_lab_videos and restore_youtube_lab_videos (P8-40)
+
+The old lab walkthrough videos on YouTube carry the old dabeer.ai branding, so they come off the site until they are
+re-made (owner decision P8-39, 23 Dec 2026). The labs stay: learners still see each lab's written guide. Nothing is
+deleted from YouTube. Both take lab ids, `--course <slug>` (repeatable: the labs attached to that course) and/or
+`--all`, and are dry runs unless `--apply`. Like the lesson scripts they print lab ids, titles and a fingerprint of
+each YouTube id (`yt#` + first 10 hex digits of its sha256), plus counts, **never the video links**.
+
+- `clear_youtube_lab_videos --all --apply`: for every lab whose video is a YouTube link (in a course or not), saves
+  the YouTube id on the lab's pipeline row (`video_pipeline_labs.youtube_id`) and clears the lab's video. Its
+  duration and everything else stay. Other-language videos are left as is and named in the outcome. Labs with no
+  video or another kind of video are skipped; running it again changes nothing. The video pipeline can then fill
+  the lab like any lab with no video.
+- `restore_youtube_lab_videos <lab_id> --apply` (or `--course`, or `--all`: every lab with a saved id): the way
+  back. A lab that still has no video plays its saved YouTube video again; a lab with a video now ("it has a video
+  now; restore by hand") is never overwritten. The saved id stays.

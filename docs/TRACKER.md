@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 239 | 7 | 58 | 22 |
+| 240 | 6 | 58 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -390,23 +390,23 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
 | LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
-| LAB-11 | todo | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
+| LAB-11 | in_progress | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6 | Content | Claude |
 | LAB-12 | in_progress | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only | Content | Claude |
 | LAB-13 | in_progress | `designing-and-implementing-microsoft-devops-solutions`: 15 → 29 labs (+14); gaps: ratio only | Content | Claude |
-| LAB-14 | in_progress | `kcna-exam-prep`: 8 → 22 labs (+14); gaps: D3, D4 | Content | Claude |
+| LAB-14 | done | `kcna-exam-prep`: 8 → 23 labs (+15); gaps: D3, D4 (containerization, CRI, CRDs, StatefulSets, HPA, Gateway API, supply chain, debugging, CI, GitOps, rollouts, Knative, Prometheus, tracing, community) (wm-content #105) | Content | Claude |
 | LAB-15 | todo | `microsoft-azure-security-technologies`: 14 → 28 labs (+14); gaps: ratio only | Content | Claude |
 | LAB-16 | todo | `aws-devops-engineer-professional-exam-prep`: 15 → 28 labs (+13); gaps: D4 | Content | Claude |
-| LAB-17 | todo | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
+| LAB-17 | in_progress | `google-cloud-associate-cloud-engineer`: 14 → 26 labs (+12); gaps: S4 | Content | Claude |
 | LAB-18 | todo | `microsoft-azure-architect-design`: 9 → 20 labs (+11); gaps: D3 | Content | Claude |
 | LAB-19 | todo | `aws-certified-cloud-practitioner`: 13 → 23 labs (+10); gaps: D1, D4 | Content | Claude |
 | LAB-20 | todo | `aws-generative-ai-developer-professional-exam-prep`: 15 → 25 labs (+10); gaps: D5 | Content | Claude |
 | LAB-21 | todo | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
 | LAB-23 | todo | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
-| LAB-24 | todo | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
-| LAB-25 | todo | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8); gaps: D1 | Content | Claude |
+| LAB-24 | in_progress | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
+| LAB-25 | in_progress | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8); gaps: D1 | Content | Claude |
 | LAB-26 | todo | `cka-exam-prep`: 15 → 22 labs (+7); gaps: ST | Content | Claude |
-| LAB-27 | todo | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
+| LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
 | LAB-29 | todo | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
 | LAB-30 | todo | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
@@ -422,9 +422,50 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-40 | todo | `capa-argo-exam-prep`: 17 → 18 labs (+1); gaps: D4 | Content | Claude |
 | LAB-41 | todo | `cks-exam-prep`: 17 → 18 labs (+1); gaps: SH | Content | Claude |
 | LAB-42 | todo | `generative-ai-on-aws-bedrock`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
-| LAB-43 | todo | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5 | Content | Claude |
+| LAB-43 | in_progress | `google-cloud-professional-cloud-devops-engineer-exam-prep`: 18 → 19 labs (+1); gaps: D5 | Content | Claude |
 | LAB-44 | todo | `llmops-running-ai-in-production`: 13 → 14 labs (+1); gaps: ratio only | Content | Claude |
 | LAB-45 | todo | `networking-for-cloud-and-devops`: 14 → 15 labs (+1); gaps: ratio only | Content | Claude |
+
+## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
+
+`ai-at-work-prompting-for-professionals`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec:
+"Yeah, do it as quickly as possible"; 25 Dec: "Yes to all" (start this rebuild; merge wm-lms #453). Its own session
+(process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹59: stays PAID at its CURRENT price
+(FP-00). Written fresh in the session with up to 3 subagents (old course used only as read-only scope); content lives
+in `wm-content`, this repo gets docs and the tracker. No "dabeer.ai", "subscribe", "YouTube", "Instagram", "link in
+the description" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC1-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹59, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup). Learners (run 51695201833): PUBLISHED, 3 sections, 12 YouTube lessons, 3 quizzes, 4 labs; 5 enrolments, all from ₹0 orders; progress 2 rows / 1 learner; no bookmarks, notes, ratings, posts, quiz or lab records → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC1-01 | done | Plan: outline script `generator/inputs/outlines/ai-at-work-prompting-for-professionals.py`: 3 sections in the old order (the method; six roles; your prompt kit), 18 course-only lessons (12 old topics plus start-here, your own material, thinking/research/agent modes, custom instructions and memory, projects and custom assistants, safe use split from the kit), 8 written labs, 3 quizzes; current assistant features described qualitatively (25 Dec 2026) | Planning | Claude |
+| OC1-02 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC1-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC1-04 | todo | Replace import with `rebuild_published` (wm-lms #453 deployed, wm-content #103) and `clear_progress`: dry run, then import from the branch, then merge; enrolments unchanged | Content | Claude |
+| OC1-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC1-06 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc1-prompting-for-professionals.md`, CHANGELOG | Quality | Claude |
+| OC1-07 | todo | Keep the current price (₹59) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: AI for Beginners (old course rebuild) (owner, 24–25 Dec)
+
+`ai-for-beginners`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly as
+possible"; 25 Dec: "Yes to all" (start this rebuild; merge wm-lms #453, the `rebuild_published` import flag). Its own
+session (process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹75: stays PAID at its CURRENT
+price (FP-00). Same topic, audience and roughly the same section and lesson order, written fresh for Dec 2026 in
+`wm-content` (shared `core-ai*` lessons reused where they fit); this repo gets docs and the tracker. No "dabeer.ai",
+"subscribe", "YouTube", "Instagram", "link in the description" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC2-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the order; keep the current price (₹75, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup); labs get full written guides, no lab videos needed. Learners (run 51695156003): PUBLISHED, 38 YouTube lessons, 9 quizzes, 17 labs; 85 enrolments (84 from ₹0 orders, 1 paid ₹75); progress 116 rows / 25 learners, quiz attempts 32 rows / 13 learners; no posts, bookmarks, notes, ratings or lab progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC2-01 | in_progress | Plan: outline script `generator/inputs/outlines/ai-for-beginners.py` (9 sections in the old order, shared `core-ai*` lessons reused) | Planning | Claude |
+| OC2-02 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC2-03 | todo | Validate, `check`, unit tests, independent reviews; fix every finding | Quality | Claude |
+| OC2-04 | todo | Replace import on the Published course with `rebuild_published` + `--clear-progress` (wm-lms #453, wm-content #103), backup first; enrolments unchanged | Content | Claude |
+| OC2-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC2-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
+| OC2-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc2-ai-for-beginners.md`, CHANGELOG | Quality | Claude |
+| OC2-08 | todo | Keep the current price (₹75) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: AI Builder (old course rebuild) (owner, 24 Dec)
 
@@ -466,6 +507,29 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-06 | todo | Reused lessons' jobs checked (no course or exam name), opening and end stills | Quality | Claude |
 | OC4-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
 | OC4-08 | todo | Keep the current price (₹75) and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+
+## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
+
+`docker-zero-to-pro`, one of the 5 old courses that still play YouTube videos. Owner, 24 Dec: "Yeah, do it as quickly
+as possible"; 25 Dec: "Yes to all" (start this rebuild; merge wm-lms #453 `rebuild_published`). Its own session
+(process: brief `docs/briefs/cb45.md` with the old-course changes). Published, ₹99: stays PAID at its CURRENT price.
+Written fresh in `wm-content` (shared `docker.*` lessons plus reused `core-containers.*`), up to 3 subagents; this repo
+gets docs and the tracker. The shared lesson "Docker in CI with GitHub Actions…" (also in GH-200, DevSecOps and CI/CD)
+keeps its lesson id and gets its new video first. The old "Capstone Review" screen recording becomes a scripted lesson.
+No "dabeer.ai", "subscribe", "YouTube", "link in the description" or "free course" wording; Kokoro `am_fenrir`.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| OC5-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹99); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup). Learners (run 51695164302): PUBLISHED, 13 sections, 39 YouTube lessons, 12 quizzes, 24 labs; 619 enrolments (592 manual, 27 free), 27 orders all ₹0; progress 36 rows / 9 learners; quiz attempts 9 rows / 3 learners; no bookmarks, notes, ratings, posts or lab progress → replace, everyone keeps access; counts sent to the parent | Decision | You |
+| OC5-01 | in_progress | Research (Dec 2026: Docker Engine 29.10, Compose v5.8, Desktop 4.96, buildx 0.39, Hub pull limits, Docker Hardened Images Community, build-push-action v7) and plan: outline script `generator/inputs/outlines/docker-zero-to-pro.py`, registry `docker-shared.md` | Planning | Claude |
+| OC5-02 | todo | Shared lesson "Docker in CI with GitHub Actions" (old dk11.1, used by 4 courses): new script and notes on the SAME lesson id; renderer job, `claim_youtube_lessons`, render; check GH-200, DevSecOps and CI/CD play the new video | Content | Claude |
+| OC5-03 | todo | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides, every command run on Docker 29.10; lab videos later) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| OC5-04 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
+| OC5-05 | todo | Replace import on the PUBLISHED course with `rebuild_published` (wm-lms #453 + wm-content #103) and `--clear-progress`, backup first; enrolments unchanged | Content | Claude |
+| OC5-06 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC5-07 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
+| OC5-08 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc5-docker.md`, CHANGELOG | Quality | Claude |
+| OC5-09 | todo | Keep the current price (₹99) and publish/confirm (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
 ## Course build: Terraform: Zero to Pro (owner, 24 Dec)
 
@@ -1490,7 +1554,7 @@ API (plan: BLUEPRINT v30). Content lives in `wm-content`; this repo gets docs an
 | P8-37 | in_progress | Docker: Zero to Pro (39): narration made again with Kokoro, render, upload, switch | Content | Claude |
 | P8-38 | todo | Docs (HANDOFF, admin scripts, CHANGELOG), test report, independent review | Docs | Claude |
 | P8-39 | done | Decisions (owner, 23 Dec): no "dabeer.ai" or "subscribe" in any video (narration, screen, captions, chapters); Kokoro `am_fenrir` for every lesson, never the owner's voice; lab videos off the site until re-made | Decision | You |
-| P8-40 | in_progress | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back) | Backend | Claude |
+| P8-40 | done | Admin script to clear a course's YouTube lab videos when it switches (old link kept so it can be put back): `clear_youtube_lab_videos` / `restore_youtube_lab_videos` (lab ids, `--course`, `--all`), id kept in `video_pipeline_labs.youtube_id`. PR #430 | Backend | Claude |
 | P8-41 | todo | Re-make the ~50 lab videos as new screen recordings on the lab VM (P9-31 flow, Kokoro `am_fenrir`, WebMagic cards), after the lesson videos | Content | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 | P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
