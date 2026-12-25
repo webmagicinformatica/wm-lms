@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 247 | 2 | 57 | 23 |
+| 249 | 0 | 57 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -390,8 +390,8 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-21 | done | Duplicate certification pages (six pairs): done under AUD-06 (PR #440 plus the six `merge_certification` runs on 25 Dec); old URLs redirect permanently to the main pages | Full stack | Claude |
 | SEO-22 | done | Learning path pages: search title "<topic> Learning Path" / "<role> Career Path"; a short description gets the course count and the first (leader) course. Heading and card names unchanged (#458; live 24 Dec) | Frontend | Claude |
 | SEO-23 | todo | Certification page search titles: "<code> exam" first (today "Microsoft Certified: Azure Solutions Architect Expert" has no AZ-305; AZ-900 and AZ-104 lack "exam"). Page copy is PATH-06's data files: agree with that stream, then a search-title rule like the paths' | Frontend + content | Claude |
-| SEO-24 | in_progress | Old classroom pages forward to their topic's learning path, not the catalog ("devops training online" ranked 6th on `/classrooms/devops-training-online`; the agentic AI one had 94 impressions) | Frontend | Claude |
-| SEO-25 | in_progress | Every topic: leader rechecked (AWS → AWS Foundation; DevOps → the DevOps path page), leader search titles phrase-first and ≤ ~40 characters (wm-content; GitHub courses untouched), exam-heavy topic paths titled "<topic> Certification Path" ("aws certification": 1,009 impressions at position 7 went to the homepage); map in `docs/seo/keyword-map.md` | Frontend + content | Claude |
+| SEO-24 | done | Old classroom pages forward to their topic's learning path, not the catalog ("devops training online" ranked 6th on `/classrooms/devops-training-online`; the agentic AI one had 94 impressions) (#505; live 25 Dec: devops → /learning-paths/devops, AI → /learning-paths/ai) | Frontend | Claude |
+| SEO-25 | done | Every topic: leader rechecked (AWS → AWS Foundation; DevOps → the DevOps path page), leader search titles phrase-first and ≤ ~40 characters (wm-content; GitHub courses untouched), exam-heavy topic paths titled "<topic> Certification Path" ("aws certification": 1,009 impressions at position 7 went to the homepage); map in `docs/seo/keyword-map.md` (#505, wm-content #149; live 25 Dec) | Frontend + content | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 
