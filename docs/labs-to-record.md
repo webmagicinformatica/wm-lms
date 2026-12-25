@@ -67,6 +67,8 @@ When a video is attached, remove the row.
 | `hashicorp-vault-associate-exam-prep.07-3` | Issue short-lived TLS certificates with the PKI secrets engine | Vault Associate | Vault dev server in Docker + openssl | 25 Dec |
 | `hashicorp-vault-associate-exam-prep.09-2` | Build a three-node Raft cluster, then lose the leader and lose quorum | Vault Associate | Three Vault server containers in Docker | 25 Dec |
 | `hashicorp-vault-associate-exam-prep.10-2` | Run an app under Vault Agent's process supervisor, then use the agent as an API proxy | Vault Associate | Vault dev server in Docker + Vault Agent | 25 Dec |
+| `github-administration-gh-100-exam-prep.10-3` | Require SHA-pinned actions and block one action by name | GH-100 | Free GitHub organization + Codespace | 25 Dec |
+| `github-administration-gh-100-exam-prep.12-2` | Read a workflow's OIDC token claims and customise the subject for your organization | GH-100 | Free GitHub organization + Codespace | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.02-2` | Send Azure Boards and GitHub events to a Logic App with service hooks and webhooks, and get notified when a build fails | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps, GitHub, Azure subscription (Logic App) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.03-2` | Add CODEOWNERS, a licence and a changelog, and generate release notes from Git history | Agentic DevOps Engineer Expert (AZ-401) | GitHub repo, local clone with VS Code + Copilot | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.04-2` | Cut a release branch, fix it with a hotfix in a Git worktree, and carry the fix back to main | Agentic DevOps Engineer Expert (AZ-401) | Local clone, GitHub and Azure DevOps | 25 Dec |
