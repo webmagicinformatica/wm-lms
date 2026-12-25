@@ -495,10 +495,10 @@ docs and the tracker. No "dabeer.ai", "subscribe", "YouTube" or "free course" wo
 | OC3-02 | done | Wrote 57 lessons (`lesson.md`, `video.json`), 22 full written lab guides (lab videos later) and 12 quizzes (120 questions), three writers in parallel, saved through `tools/ingest_answers.py`; every lab run against local models (wm-content #147) | Content | Claude |
 | OC3-03 | done | Validate 0 errors, `check` 0 problems, unit tests OK; three independent reviews (sections 1–4, 5–8, 9–12), every finding fixed or noted (wm-content #147) | Quality | Claude |
 | OC3-04 | done | Replace import on the Published course from the branch with `replace` + `rebuild_published` + `clear_progress` (dry run, then import): 60 YouTube-only lessons, 46 old labs and 11 quizzes removed after the Blob backup, 12 progress rows cleared; still Published at ₹99 with all 24 enrolments (wm-lms #453, wm-content #103, #147) | Content | Claude |
-| OC3-05 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video. Renderer #135 merged, 57 lessons claimed, first daily run 25 Dec | Content | Claude |
-| OC3-06 | todo | Reused lessons' jobs checked (no course name), opening and end stills | Quality | Claude |
-| OC3-07 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
-| OC3-08 | todo | Keep the current price and publish (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
+| OC3-05 | done | Renderer #135 (57 jobs, `course_title: ""`, slug last in `jobs/order.txt`), `claim_video_lessons` 57, one `daily` run (51714588823): 60/60 lessons have their video | Content | Claude |
+| OC3-06 | done | Reused lessons' jobs have `course_title: ""`; their videos were published 22 Dec 19:40 UTC, after the renderer stopped drawing course titles (renderer #80), so none names a course | Quality | Claude |
+| OC3-07 | done | Live checks: 83 pages with no youtube.com iframe; course, lesson and lab on desktop 1440 and iPhone 13 with no horizontal scroll and 0 console errors; report `testing/oc3-ai-builder.md`, CHANGELOG | Quality | Claude |
+| OC3-08 | done | `set_course_price_and_publish ai-builder 99 publish` dry run then `--apply`: no change, Published at ₹99 | Publishing | Claude |
 
 ## Course build: AWS Foundation (old course rebuild) (owner, 24 Dec)
 

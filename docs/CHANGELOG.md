@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (AI Builder rebuilt, OC3)
+
+- **AI Builder: From AI Demo to Real Product now plays our own videos.** Its 60 YouTube lessons are replaced by 60
+  short animated lessons, updated to December 2026, in roughly the same order: reliable model calls, prompts and
+  structured output, RAG, evaluation, workflows and agents, MCP and Agent Skills, documents, shipping with FastAPI,
+  Docker and the cloud, security and the rules, open models and fine-tuning, and three capstones. The course has 22
+  written labs that build one support copilot in a GitHub Codespace with local models, and a quiz after every
+  section. Same price (₹99); enrolled learners keep access. Test report: `docs/testing/oc3-ai-builder.md`
+  (wm-content #147, renderer #135, wm-lms #453).
+
 ## 25 Dec 2026 (Docker: Zero to Pro rebuilt, OC5)
 
 - **Docker: Zero to Pro now plays our own videos.** Its 39 YouTube lessons are replaced by 39 short animated
