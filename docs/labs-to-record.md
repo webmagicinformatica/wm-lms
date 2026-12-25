@@ -49,6 +49,12 @@ When a video is attached, remove the row.
 | `cka-exam-prep.11-2` | Volumes inside a Pod: emptyDir, projected volumes and subPath | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
 | `cka-exam-prep.11-3` | Administer StorageClasses: binding mode, reclaim policy, the default class, expansion and access modes | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
 | `cka-exam-prep.13-2` | Troubleshoot Service traffic: endpoints, ports, kube-proxy and a NetworkPolicy | CKA | Multipass practice cluster (cp1, w1, w2) on your computer | 25 Dec |
+| `cloud-computing-fundamentals.01-1` | Look up DNS names and measure latency to cloud regions from your computer | Cloud Computing Fundamentals | Your own computer (terminal) | 25 Dec |
+| `cloud-computing-fundamentals.03-1` | Recover deleted and overwritten files with Amazon S3 versioning and a lifecycle rule | Cloud Computing Fundamentals | AWS account (Free plan), CloudShell | 25 Dec |
+| `cloud-computing-fundamentals.05-3` | Run a serverless function on AWS Lambda and call it from your browser | Cloud Computing Fundamentals | AWS account (Free plan), console | 25 Dec |
+| `cloud-computing-fundamentals.08-1` | Create a managed NoSQL table in Amazon DynamoDB, then write and query items | Cloud Computing Fundamentals | AWS account (Free plan), CloudShell | 25 Dec |
+| `cloud-computing-fundamentals.11-1` | Get an email when something breaks: a CloudWatch alarm on a Lambda function's errors | Cloud Computing Fundamentals | AWS account (Free plan), console + email | 25 Dec |
+| `cloud-computing-fundamentals.11-2` | Deploy, change and remove a storage account with infrastructure as code (Bicep) in Azure Cloud Shell | Cloud Computing Fundamentals | Azure account (free), Cloud Shell | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.02-2` | Send Azure Boards and GitHub events to a Logic App with service hooks and webhooks, and get notified when a build fails | Agentic DevOps Engineer Expert (AZ-401) | Azure DevOps, GitHub, Azure subscription (Logic App) | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.03-2` | Add CODEOWNERS, a licence and a changelog, and generate release notes from Git history | Agentic DevOps Engineer Expert (AZ-401) | GitHub repo, local clone with VS Code + Copilot | 25 Dec |
 | `designing-and-implementing-microsoft-devops-solutions.04-2` | Cut a release branch, fix it with a hotfix in a Git worktree, and carry the fix back to main | Agentic DevOps Engineer Expert (AZ-401) | Local clone, GitHub and Azure DevOps | 25 Dec |
@@ -147,6 +153,14 @@ When a video is attached, remove the row.
 | `microsoft-azure-architect-design.11-1` | Choose a compute service and watch Azure Container Apps scale out and back to zero | Azure Solutions Architect Expert (AZ-305) Exam Prep | Azure subscription (Container Apps) | 25 Dec |
 | `microsoft-azure-architect-design.13-1` | Assess servers for migration with Azure Catalyst (formerly Azure Migrate) using an imported inventory | Azure Solutions Architect Expert (AZ-305) Exam Prep | Azure subscription (Azure Catalyst / Azure Migrate project) | 25 Dec |
 | `microsoft-azure-architect-design.14-2` | Fail over between two regions with Azure Traffic Manager priority routing | Azure Solutions Architect Expert (AZ-305) Exam Prep | Azure subscription (two Free web apps, Traffic Manager) | 25 Dec |
+| `google-cloud-digital-leader.04-1` | Measure data quality with SQL in the BigQuery sandbox | Google Cloud Digital Leader Exam Prep | BigQuery sandbox (no billing) | 25 Dec |
+| `google-cloud-digital-leader.07-1` | See an AI model use tools and safety settings in Google AI Studio | Google Cloud Digital Leader Exam Prep | Google AI Studio, personal Google account | 25 Dec |
+| `google-cloud-digital-leader.08-2` | Use pre-trained AI APIs for images and text | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.08-3` | Train, test and explain a model with SQL in BigQuery ML | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, BigQuery console | 25 Dec |
+| `google-cloud-digital-leader.10-1` | Use a Google API like a customer: keys, restrictions and metrics | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.11-1` | Secure your own Google account: 2-Step Verification, passkeys and Security Checkup | Google Cloud Digital Leader Exam Prep | Personal Google account and phone | 25 Dec |
+| `google-cloud-digital-leader.11-2` | Encrypt data with your own key and switch it off | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
+| `google-cloud-digital-leader.12-2` | Find and mask personal data with Sensitive Data Protection | Google Cloud Digital Leader Exam Prep | Google Cloud lab project, Cloud Shell | 25 Dec |
 | `aws-certified-cloud-practitioner.02-2` | Explore Regions, Availability Zones and edge locations | AWS Certified Cloud Practitioner | AWS account, console and CloudShell (us-east-1) | 25 Dec |
 | `aws-certified-cloud-practitioner.04-2` | Keep credentials out of code with Secrets Manager and Parameter Store | AWS Certified Cloud Practitioner | AWS account, console and CloudShell (us-east-1) | 25 Dec |
 | `aws-certified-cloud-practitioner.06-2` | Sign users in to an app with an Amazon Cognito user pool | AWS Certified Cloud Practitioner | AWS account, console and CloudShell (us-east-1) | 25 Dec |

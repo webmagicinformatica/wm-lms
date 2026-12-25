@@ -65,8 +65,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-52 | **OK to merge PR #444: official logos for 138 tools that show only a letter** (TL-03). Adds the `set_tool_icons` script and the official logo files. After the merge Claude runs it (dry run, then `--apply`). Before/after screenshots in `testing/tool-logos-audit.md` | GitHub |
-| Y-51 | **OK to merge PR #433: tool logos readable in both themes** (UI-06). Black logos (GitHub, Anthropic…) turn light in the dark theme; the yellow Linux penguin turns gold in the light theme; the other 53 logos are untouched. Before/after screenshots in `testing/ui-icon-themes.md` | GitHub |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
@@ -253,9 +251,10 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 |---|---|---|---|---|
 | TL-01 | done (#444) | Audit: every tool and cert on the 58 live courses: 148 with no logo (138 fixed), 1 generic glyph (systemd), 1 course with no tools (AWS Foundation); existing logos checked for wrong marks and resolution | Quality | Claude |
 | TL-02 | done (#444) | `set_tool_icons` admin script (dry run, `--apply`, `--missing`) + `data/tool_icons/` manifest and official files (renderer logo library, Azure Public Service Icons, project repos, Simple Icons) | Admin script | Claude |
-| TL-03 | blocked | Run `set_tool_icons` on the live site after #444 merges (owner OK, Y-52): dry run, then `--apply` (Actions → Run a course setup script) | Publishing | Claude |
+| TL-03 | done (run 25 Dec) | Ran `set_tool_icons` on the live site after #444 merged (owner OK): dry run, then `--apply`: 138 logos set, systemd replaced, 1 course link added (8 already there); a second dry run changes nothing | Publishing | Claude |
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 10 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, SELinux, SeaweedFS, nftables, tcpdump): keep the letter, or the owner supplies files | Content | You |
+| TL-06 | in_progress (#479) | 9 more tools with no logo, from course changes after the audit (`--missing` on 25 Dec): Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Official logos added to the manifest; run `set_tool_icons --apply` after merge | Publishing | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
@@ -265,10 +264,10 @@ Owner: "in the dark theme, black or dark icons aren't visible … if there's a l
 |---|---|---|---|---|
 | UI-01 | done (#433) | Audit every tool logo on every surface, light and dark, desktop and phone; list the ones with poor contrast | Quality | Claude |
 | UI-02 | done (#433) | Classifier: each tool logo gets a tone (`dark`, `light`, `ok`) from its pixels against the light and dark card colours, computed once per logo URL on save and by a background sweep (new logos are automatic) | Backend | Claude |
-| UI-03 | done (#433, waits for UI-06) | Theme-aware logos: `dark` logos flip in the dark theme, `light` logos flip in the light theme (and on the always-white home rail tiles), `ok` logos untouched; official files only (P10-46) | Frontend | Claude |
+| UI-03 | done (#433) | Theme-aware logos: `dark` logos flip in the dark theme, `light` logos flip in the light theme (and on the always-white home rail tiles), `ok` logos untouched; official files only (P10-46) | Frontend | Claude |
 | UI-04 | done (#433) | Tests (classifier unit tests, typecheck, lint, migration), screenshots before/after, `testing/ui-icon-themes.md`, independent review | Quality | Claude |
 | UI-05 | done (#433) | CHANGELOG, HANDOFF (logo pipeline), admin help text | Docs | Claude |
-| UI-06 | blocked | Owner OK to merge #433 (site code; merging deploys). Report `testing/ui-icon-themes.md` | Decision | You |
+| UI-06 | done (#433 merged 25 Dec) | Owner OK to merge #433 (site code; merging deploys). Report `testing/ui-icon-themes.md` | Decision | You |
 
 ## Mock tests: buy one pack alongside Premium (owner, 22 Dec)
 
@@ -416,18 +415,18 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-21 | in_progress | `aws-certified-developer-associate`: 12 → 21 labs (+9); gaps: D4 | Content | Claude |
 | LAB-22 | todo | `aws-certified-solutions-architect-associate`: 13 → 22 labs (+9); gaps: ratio only | Content | Claude |
 | LAB-23 | in_progress | `azure-ai-apps-and-agents-developer-ai-103-exam-prep`: 17 → 25 labs (+8); gaps: ratio only | Content | Claude |
-| LAB-24 | in_progress | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5 | Content | Claude |
+| LAB-24 | done | `google-cloud-digital-leader`: 10 → 18 labs (+8); gaps: D3, D5. 8 labs added (wm-content #122) | Content | Claude |
 | LAB-25 | done | `prometheus-certified-associate-pca-exam-prep`: 10 → 18 labs (+8) (wm-content #110) | Content | Claude |
 | LAB-26 | done | `cka-exam-prep`: 15 → 22 labs (+7) (wm-content #113) | Content | Claude |
 | LAB-27 | in_progress | `google-cloud-generative-ai-leader-exam-prep`: 10 → 17 labs (+7); gaps: ratio only | Content | Claude |
 | LAB-28 | todo | `aws-certified-ai-practitioner-exam-prep`: 16 → 22 labs (+6); gaps: D4 | Content | Claude |
-| LAB-29 | in_progress | `cloud-computing-fundamentals`: 8 → 14 labs (+6); gaps: ratio only | Content | Claude |
+| LAB-29 | done | `cloud-computing-fundamentals`: 8 → 14 labs (+6) (wm-content #120) | Content | Claude |
 | LAB-30 | in_progress | `microsoft-azure-fundamentals`: 10 → 16 labs (+6); gaps: D1 | Content | Claude |
 | LAB-31 | todo | `aws-certified-sysops-administrator`: 17 → 22 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-32 | todo | `microsoft-certified-azure-administrator-associate`: 16 → 21 labs (+5); gaps: D1 | Content | Claude |
 | LAB-33 | todo | `microsoft-certified-azure-developer-associate`: 12 → 17 labs (+5); gaps: ratio only | Content | Claude |
 | LAB-34 | todo | `azure-ai-fundamentals-ai-901-exam-prep`: 13 → 17 labs (+4); gaps: ratio only | Content | Claude |
-| LAB-35 | todo | `ckad-exam-prep`: 15 → 19 labs (+4); gaps: D5 | Content | Claude |
+| LAB-35 | in_progress | `ckad-exam-prep`: 15 → 19 labs (+4); gaps: D5 | Content | Claude |
 | LAB-36 | todo | `github-copilot-gh-300-exam-prep`: 20 → 24 labs (+4); gaps: D1, D3 | Content | Claude |
 | LAB-37 | todo | `hashicorp-vault-associate-exam-prep`: 20 → 24 labs (+4); gaps: D4, D8, D9 | Content | Claude |
 | LAB-38 | todo | `aws-certified-security-specialty-exam-prep`: 22 → 25 labs (+3); gaps: ratio only | Content | Claude |
@@ -452,10 +451,10 @@ the description" or "free course" wording; Kokoro `am_fenrir`.
 |---|---|---|---|---|
 | OC1-00 | done | Decisions (owner, 24–25 Dec): rebuild the new way, keep topic, audience and roughly the section and lesson order; keep the current price (₹59, FP-00); replace in place with `rebuild_published` and `--clear-progress` (community posts deleted after backup). Learners (run 51695201833): PUBLISHED, 3 sections, 12 YouTube lessons, 3 quizzes, 4 labs; 5 enrolments, all from ₹0 orders; progress 2 rows / 1 learner; no bookmarks, notes, ratings, posts, quiz or lab records → replace, everyone keeps access; counts sent to the parent | Decision | You |
 | OC1-01 | done | Plan: outline script `generator/inputs/outlines/ai-at-work-prompting-for-professionals.py`: 3 sections in the old order (the method; six roles; your prompt kit), 18 course-only lessons (12 old topics plus start-here, your own material, thinking/research/agent modes, custom instructions and memory, projects and custom assistants, safe use split from the kit), 8 written labs, 3 quizzes; current assistant features described qualitatively (25 Dec 2026) | Planning | Claude |
-| OC1-02 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| OC1-03 | todo | Validate, `check`, unit tests, two independent reviews; fix every finding | Quality | Claude |
-| OC1-04 | todo | Replace import with `rebuild_published` (wm-lms #453 deployed, wm-content #103) and `clear_progress`: dry run, then import from the branch, then merge; enrolments unchanged | Content | Claude |
-| OC1-05 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
+| OC1-02 | done | Write lessons (`lesson.md`, `video.json`), lab guides (full written guides with made-up practice material; no lab videos) and quizzes, saved through `tools/ingest_answers.py`: 18 lessons, 8 labs, 3 quizzes (wm-content #117) | Content | Claude |
+| OC1-03 | done | Validate 0/0, `check` 0 problems, unit tests OK; three independent reviews (labs and quizzes 15 findings, lessons 1–8 15, lessons 9–18 18), every finding fixed (wm-content #117) | Quality | Claude |
+| OC1-04 | done | Replace import with `rebuild_published` and `clear_progress`: dry run 51699311655, import run 51699997046 from the branch (backup first; 12 YouTube lessons, 3 quizzes, 4 labs, 3 sections and 2 progress rows removed; 18 lessons, 8 labs, 3 quizzes added; the import was run by the parent because this session's permission check stopped the destructive step), then wm-content #117 merged; enrolments still 5 (run 51700267388) | Content | Claude |
+| OC1-05 | in_progress | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video: renderer #132 (18 jobs, `kokoro:am_fenrir`), 18 lessons claimed (run 51700942237), daily run 51701091369 | Content | Claude |
 | OC1-06 | todo | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; no youtube.com iframe on any lesson), report `testing/oc1-prompting-for-professionals.md`, CHANGELOG | Quality | Claude |
 | OC1-07 | todo | Keep the current price (₹59) and publish state (`set_course_price_and_publish`, dry run then `--apply`) | Publishing | Claude |
 
