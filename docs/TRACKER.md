@@ -544,7 +544,7 @@ the session, no API key. Not an exam course: no mock-test pack. Reuses the CB7 P
 | CB49-05 | todo | Import: merge (Coming soon), check the course page | Content | Claude |
 | CB49-06 | todo | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video | Content | Claude |
 | CB49-07 | todo | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42) | Quality | Claude |
-| CB49-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
+| CB49-08 | in_progress | Cover image (render.js) and `set_course_images` | Content | Claude |
 | CB49-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
 | CB49-10 | todo | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo | Publishing | Claude |
 

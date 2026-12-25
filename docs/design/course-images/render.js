@@ -365,7 +365,7 @@ const COURSES = [
     slug: "observability-prometheus-grafana-opentelemetry",
     glow: "#f46800", glow2: "#425cc7",
     centre: { bg: "linear-gradient(145deg,#ffa04d,#e05600)", mark: W("grafana") },
-    tiles: [c("prometheus", "#E6522C"), c("opentelemetry", "#425CC7"), c("jaeger", "#66CFE3"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), c("linux", "#111827")],
+    tiles: [c("prometheus", "#E6522C"), c("opentelemetry", "#425CC7"), c("kubernetes", "#326CE5"), c("docker", "#2496ED"), c("python", "#3776AB"), g("chart", "#16A34A")],
     accent: "#fb923c",
   },
   {
