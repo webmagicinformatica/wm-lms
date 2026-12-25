@@ -49,6 +49,14 @@ A run may take up to 40 minutes; every script is safe to run again.
 `claim_video_lessons <slug> [<slug> ...]`: claims every lesson of these courses that still needs a video (7-day
 claim), so the renderer's uploads are accepted. Needed after `tools.curriculum assign-ids`; re-run if a claim lapses.
 
+## set_lesson_key (OC5-05)
+
+`set_lesson_key <lesson_id> <key> [--apply]`: gives a keyless lesson its content-library key. The course importer
+never keys a keyless lesson that several courses share (its log says "it keeps no key (set one by hand)"), so that
+lesson's notes stay as they were. Once the key is set, the next import of a course whose bundle names it updates
+the lesson in place (same id, so every course that links it changes). Refuses a bad key, a missing lesson, a key
+another lesson holds, or a lesson that already has a different key. Dry run unless `--apply`.
+
 ## claim_youtube_lessons and restore_youtube_lessons (P8-27)
 
 Moving the old courses' lessons from YouTube to Blob after they are re-rendered from their own source (BLUEPRINT v48
