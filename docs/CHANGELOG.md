@@ -2,6 +2,37 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 25 Dec 2026 (25 free practice questions on every practice-test page, SEO-27)
+
+- Every practice-test page (for example the CKA or AZ-104 one) shows **up to 25 free questions with answers and
+  explanations**, no sign-up needed, instead of 5. They're the questions that were already free on the topic
+  pages, now also on the main page Google shows for "<exam> practice test"; the full exams are unchanged.
+- The page's Google title names the year and the count, for example "CKA Practice Test 2027: 25 Free Questions"
+  (long exam names keep just "<exam> Practice Test 2027" so the title isn't cut off).
+- The CI/CD with GitHub Actions course's Google title is now "CI/CD Course with GitHub Actions" (wm-content #161),
+  so searches for the GH-200 exam go to the GH-200 course.
+
+
+
+## 25 Dec 2026 (Payment webhook on, PAY-05)
+
+- Razorpay now tells the site directly when a payment succeeds or fails, so an order completes even if the buyer
+  closes the page or loses signal mid-payment. The webhook's secret was a placeholder and has been replaced.
+
+## 25 Dec 2026 (Checkout survives site updates, PAY-04, PR #415)
+
+- A course page left open while the site is updated can still start a payment: the buy and payment-check buttons
+  keep working across updates, instead of showing "Something went wrong" until the page is reloaded.
+
+## 25 Dec 2026 (search words people use, SEO-26, PR #523)
+
+- Course pages call the lesson list the **Course syllabus**, and the price is labelled a **course fee**: both are
+  how people in India search ("devops course syllabus", "aws course fees").
+- Certification pages show the exam fee **in rupees too**, for example "USD 150 (about ₹14,000)", for searches like
+  "cka exam cost in india".
+- The DevOps learning path has a description and two new questions: its syllabus and whether it is a roadmap.
+- A competitor review for 20 searches is in `docs/seo/2026-12-25-competitor-analysis.md`.
+
 ## 25 Dec 2026 (GitOps with Argo CD, CB48)
 
 - **GitOps with Argo CD is live (₹149).** 52 short animated lessons on Argo CD 3.6: the Application resource,
