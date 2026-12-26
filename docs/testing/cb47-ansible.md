@@ -56,4 +56,24 @@
 
 ![Course page, Coming soon, iPhone 13](screenshots/cb47-coming-soon-iphone13.jpg)
 
-**After publishing:** pending.
+**After publishing (26 Dec):**
+
+| Page | Desktop 1440×900 | iPhone 13 |
+|---|---|---|
+| Course page | 200, ₹129, no Coming soon badge, 21 labs, 12 quizzes (120 questions), 30 enrolled; scrollWidth 1440 = clientWidth; 0 console errors | 390 = 390; 0 errors |
+| Lesson 01 (free preview) | opens logged out, video player (4:50), "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| Lab 01-1 (free preview) | opens logged out, full guide, "Free preview"; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+| A paid lesson | redirects to `/login?next=…`; 1440 = 1440; 0 errors | 390 = 390; 0 errors |
+
+- **Tools shown as a letter, not a logo:** MariaDB, HAProxy, Ansible Galaxy and Jinja. These were reported to the parent session for `set_tool_icons`.
+- The public pages caught up within the 5-minute public-data cache.
+
+![Course page, iPhone 13](screenshots/cb47-course-iphone13.jpg)
+![Lesson 01, logged out, iPhone 13](screenshots/cb47-lesson-iphone13.jpg)
+![Lab 01-1, logged out, iPhone 13](screenshots/cb47-lab-iphone13.jpg)
+
+## Publishing
+
+- `set_course_price_and_publish`: dry run 51757681444, then `--apply` run 51964351504. ₹250 → ₹129 (44 lessons, the medium tier) and Coming soon → Published.
+- The script reported "0 launch announcement(s) sent". This is by design: the old placeholder course had already been announced (`new_course_notified_at` was set), and the script never announces a course twice.
+- `course_learner_records` (run 51964581447): Published, ₹129, 44 of 44 lessons with video, 30 enrolments.
