@@ -2,6 +2,17 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 26 Dec 2026 (Ansible: Zero to Pro launched, CB47)
+
+- **Ansible: Zero to Pro is live at ₹129.** It has 44 short animated lessons on ansible-core 2.22 and Ansible 15:
+  inventory and ad hoc commands, playbooks, variables, facts and templates, handlers and error handling, roles and
+  collections, Vault, dynamic inventory and zero-downtime rolling updates, execution environments with
+  ansible-navigator and ansible-builder, ansible-lint, Molecule and CI, AWX and Ansible Automation Platform, and
+  Event-Driven Ansible. 21 written labs grow one project in a GitHub Codespace that manages a fleet of Ubuntu and
+  Rocky Linux containers, ending with a full rebuild in one command. There is a quiz after every section. The 26 old
+  placeholder lessons were replaced; the 30 enrolled learners keep access. Test report: `docs/testing/cb47-ansible.md`
+  (wm-content #160, renderer #139, wm-lms #519).
+
 ## 25 Dec 2026 (25 free practice questions on every practice-test page, SEO-27)
 
 - Every practice-test page (for example the CKA or AZ-104 one) shows **up to 25 free questions with answers and
