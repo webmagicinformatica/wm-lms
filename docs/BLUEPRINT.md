@@ -2941,7 +2941,7 @@ is never opened. Fix the guides and the videos.
      alternative not chosen (e.g. Key Vault vs an app setting, a user-assigned vs system-assigned identity, Blob vs a
      database for this size, Container Apps vs App Service or a VM). The identity gets Reader on images and
      Contributor scoped to the `orders` container only (least privilege, explained).
-  3. **Part 2 builds and runs it:** the image built in the cloud from the guide's files (Y-56), deployed with the
+  3. **Part 2 builds and runs it:** the image pulled from a ready public image (Y-56: `az acr build` is blocked on free-credit and student subscriptions and Cloud Shell has no Docker; the guide still shows the app's code and Dockerfile so learners see exactly what runs), deployed with the
      identity, the secret reference and env vars; then the URL opened and the whole flow walked (browse → add to
      cart → checkout → receipt), `curl` on `/healthz`, `/api/products` and `POST /api/orders`, and evidence: the
      order blob in `orders`, the log stream lines for each request, the secret reference resolved by the identity,
