@@ -3104,9 +3104,10 @@ JavaScript, so the visit beacon counts them; bots that name themselves are throw
   a per-day bar chart with people and bots, top pages, landing pages and referrers for the filter. Phone-first.
 - **TR-04 Dashboard and morning email** show people (filter default) with "+N bots" beside them; the dashboard's
   Visitors tiles link to Website traffic. Premium funnel counts people only.
-- **TR-05 robots.txt** always also disallows `/login`, `/signup`, `/student`, `/cart`, `/checkout`,
-  `/complete-profile` (pages no search result needs; lesson pages redirect crawlers to `/login`), whatever the
-  admin's robots text says. It only stops crawlers that obey robots.txt; the filter handles the rest.
+- **TR-05 robots.txt** always also disallows `/login` and `/signup` in every `User-agent` group (lesson pages
+  redirect crawlers to `/login?next=…`), whatever the admin's robots text says. Learner pages (`/student`,
+  `/cart`, …) stay crawlable on purpose: they carry `noindex`, which crawlers can only read if they may fetch
+  the page (`models/seo_settings.py`; review finding). It only stops crawlers that obey robots.txt.
 - **TR-06 Tests, screenshots (desktop, phone, 320 px), review, docs** (admin guide, HANDOFF, CHANGELOG).
 
 Not doing: blocking bots at Cloudflare (Bot Fight Mode can challenge Razorpay's webhooks and API clients).

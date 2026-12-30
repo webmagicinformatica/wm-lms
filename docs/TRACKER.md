@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 262 | 0 | 61 | 15 |
+| 263 | 0 | 61 | 15 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -232,6 +232,7 @@ Plan: BLUEPRINT v99.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | TR-00 | done | Decision (owner, 30 Dec): "instead of leaving bots out of the report, add a filter"; also keep crawlers off /login | Decision | You |
+| TR-00b | done | Decision (Claude, from the review): robots.txt blocks only /login and /signup; learner pages keep their `noindex` (earlier SEO rule in `models/seo_settings.py`) | Decision | Claude |
 | TR-01 | done (#PR) | Record every visit labelled `person` / `bot` (migration on `site_visitors`, `site_page_views`) | Backend | Claude |
 | TR-02 | done (#PR) | "Likely bot" (one view of /login or /signup, no referrer) worked out when reading, old days included | Backend | Claude |
 | TR-03 | done (#PR) | Admin › Website traffic with a People / Bots / All filter | Full stack | Claude |

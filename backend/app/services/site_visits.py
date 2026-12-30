@@ -77,7 +77,11 @@ async def record_visit(
         .values(day=day, visitor_hash=visitor, first_path=path, referrer_host=ref_host, page_views=1, kind=kind)
         .on_conflict_do_update(
             index_elements=[SiteVisitor.day, SiteVisitor.visitor_hash],
-            set_={"page_views": SiteVisitor.page_views + 1},
+            # A visitor that shows itself as a bot later in the day counts as a bot for the day.
+            set_={
+                "page_views": SiteVisitor.page_views + 1,
+                **({"kind": "bot"} if kind == "bot" else {}),
+            },
         )
     )
     await db.execute(

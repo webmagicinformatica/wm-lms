@@ -49,15 +49,16 @@ export default async function AdminTrafficPage({
 }) {
   await requireRole("ADMIN");
   const params = await searchParams;
-  const range = (RANGES.includes(params.range as AnalyticsRangeKey) ? params.range : "7d") as AnalyticsRangeKey;
+  const isDay = (v?: string) => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+  let range = (RANGES.includes(params.range as AnalyticsRangeKey) ? params.range : "7d") as AnalyticsRangeKey;
+  // A custom range needs two real dates; anything else shows the last 7 days.
+  if (range === "custom" && !(isDay(params.start_date) && isDay(params.end_date))) range = "7d";
   const audience = (AUDIENCES.some((a) => a.key === params.audience) ? params.audience : "people") as Audience;
 
   const query = new URLSearchParams({ range, audience });
-  if (range === "custom" && params.start_date && params.end_date) {
-    query.set("start_date", params.start_date);
-    query.set("end_date", params.end_date);
-  } else if (range === "custom") {
-    query.set("range", "7d");
+  if (range === "custom") {
+    query.set("start_date", params.start_date!);
+    query.set("end_date", params.end_date!);
   }
   const data = await apiFetch<TrafficSummary>(`/api/admin/traffic?${query.toString()}`);
   const t = data.totals;

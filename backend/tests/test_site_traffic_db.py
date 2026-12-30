@@ -119,3 +119,22 @@ def test_daily_report_counts_people(monkeypatch):
             await _clean(db)
 
     run(go)
+
+
+def test_visitor_that_turns_automated_becomes_a_bot(monkeypatch):
+    async def go():
+        from sqlalchemy import select
+
+        from app.database import AsyncSessionLocal
+        from app.models.site_visit import SiteVisitor
+
+        async with AsyncSessionLocal() as db:
+            await _clean(db)
+            await _visit(db, monkeypatch, "6.6.6.6", CHROME, "/")
+            await _visit(db, monkeypatch, "6.6.6.6", CHROME, "/courses", automated=True)
+            await _visit(db, monkeypatch, "6.6.6.6", CHROME, "/blog")
+            row = await db.scalar(select(SiteVisitor).where(SiteVisitor.day == DAY))
+            assert (row.kind, row.page_views) == ("bot", 3)
+            await _clean(db)
+
+    run(go)

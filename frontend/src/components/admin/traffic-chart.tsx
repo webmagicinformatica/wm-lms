@@ -50,6 +50,7 @@ export function TrafficChart({ days, show }: { days: TrafficChartDay[]; show: "p
         </span>
       </div>
 
+      {/* The bars are a picture for pointer users; screen readers and keyboards get the table below. */}
       <div className="relative mt-2 h-48 sm:h-56" role="img" aria-label="Visitors per day; the table below lists each day">
         {/* Recessive grid: zero, half and top, labelled on the left. */}
         {[0, 0.5, 1].map((f) => (
@@ -65,17 +66,13 @@ export function TrafficChart({ days, show }: { days: TrafficChartDay[]; show: "p
             const people = show === "bots" ? 0 : d.people;
             const bots = show === "people" ? 0 : d.bots;
             return (
-              <button
+              <div
                 key={d.day}
-                type="button"
+                data-bar
                 onMouseEnter={() => setHover(i)}
                 onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(i)}
-                onBlur={() => setHover(null)}
-                className={`group flex h-full min-w-0 flex-1 flex-col justify-end rounded-sm focus-visible:outline-2 focus-visible:outline-accent ${
-                  hover === i ? "bg-foreground/5" : ""
-                }`}
-                aria-label={`${label(d.day)}: ${d.people} people, ${d.bots} bots`}
+                onTouchStart={() => setHover(i)}
+                className={`flex h-full min-w-0 flex-1 flex-col justify-end rounded-sm ${hover === i ? "bg-foreground/5" : ""}`}
               >
                 <span className="flex w-full flex-col justify-end gap-[2px] px-[12%]" style={{ height: `${((people + bots) / nice) * 100}%` }}>
                   {bots > 0 && (
@@ -91,7 +88,7 @@ export function TrafficChart({ days, show }: { days: TrafficChartDay[]; show: "p
                     />
                   )}
                 </span>
-              </button>
+              </div>
             );
           })}
         </div>

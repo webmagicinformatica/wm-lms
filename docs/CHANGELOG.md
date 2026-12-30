@@ -11,7 +11,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   page and nothing else).
 - The dashboard's Visitors tile and the morning report now count people, with the number of bots beside them.
   Before this, bots posing as browsers made 29 Dec look like a record day.
-- Search engines are told not to crawl the login, sign-up, learner, cart and checkout pages.
+- Search engines are told not to crawl the login and sign-up pages, which crawlers were loading thousands of times a day.
 
 ## 26 Dec 2026 (Ansible: Zero to Pro launched, CB47)
 

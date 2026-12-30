@@ -360,7 +360,7 @@ export default async function AdminDashboardPage({
                 badWhenUp={t.badWhenUp}
                 note={
                   t.key === "visitors" && dayReport.current.bot_visitors !== undefined
-                    ? `+${dayReport.current.bot_visitors.toLocaleString("en-IN")} bots`
+                    ? `${dayReport.current.bot_visitors.toLocaleString("en-IN")} bots not counted`
                     : undefined
                 }
               />

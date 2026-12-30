@@ -101,8 +101,8 @@ decides which ones are counted:
 - **All**: both together. The chart then stacks people (blue) and bots (orange) for each day.
 
 **Show as a table** under the chart lists every day's numbers. Staff pages (admin, instructor) are never counted,
-and no IP address is stored. Search engines are also told not to crawl the login, sign-up, learner, cart and
-checkout pages (robots.txt), whatever is in Settings → Website & SEO.
+and no IP address is stored. Search engines are also told not to crawl the login and sign-up pages (robots.txt),
+whatever is in Settings → Website & SEO. Learner pages are kept out of search results with a "noindex" tag instead.
 
 ## Analytics: the Premium funnel
 

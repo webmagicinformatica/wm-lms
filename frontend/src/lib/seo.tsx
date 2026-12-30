@@ -229,23 +229,37 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 
-/** Pages no search result needs, kept out of crawlers' way whatever the admin's
- * robots text says (TR-05). Lesson and lab pages send logged-out crawlers to
- * /login, so without this they load the login page thousands of times a day. */
-export const ALWAYS_DISALLOW = ["/login", "/signup", "/student", "/cart", "/checkout", "/complete-profile"];
+/** Crawl-waste pages kept out of crawlers' way whatever the admin's robots text
+ * says (TR-05). Lesson and lab pages send logged-out crawlers to
+ * /login?next=…, so without this they load the login page thousands of times
+ * a day. Only these two: learner pages (/student, /cart, …) stay crawlable so
+ * search engines can read their `noindex` (see models/seo_settings.py). */
+export const ALWAYS_DISALLOW = ["/login", "/signup"];
 
-/** Adds the ALWAYS_DISALLOW lines the text doesn't have yet to its
- * `User-agent: *` group (or a new one at the top). */
+/** Adds the ALWAYS_DISALLOW lines a group doesn't have yet to every
+ * `User-agent` group (a crawler with its own group ignores `*`), placed after
+ * the group's last `User-agent` line so shared groups stay whole. With no
+ * groups at all, a `User-agent: *` group is added at the top. */
 export function withPrivateDisallows(robotsTxt: string): string {
   const lines = robotsTxt.split("\n");
-  const has = (path: string) =>
-    lines.some((l) => new RegExp(`^\\s*disallow\\s*:\\s*${path.replace(/\//g, "\\/")}\\s*$`, "i").test(l));
-  const missing = ALWAYS_DISALLOW.filter((path) => !has(path)).map((path) => `Disallow: ${path}`);
-  if (missing.length === 0) return robotsTxt;
-  const star = lines.findIndex((l) => /^\s*user-agent\s*:\s*\*\s*$/i.test(l));
-  if (star === -1) return [`User-agent: *`, ...missing, "", ...lines].join("\n").trim();
-  lines.splice(star + 1, 0, ...missing);
-  return lines.join("\n");
+  const isAgent = (l: string) => /^\s*user-agent\s*:/i.test(l);
+  const disallowRe = (path: string) =>
+    new RegExp(`^\\s*disallow\\s*:\\s*${path.replace(/\//g, "\\/")}\\s*$`, "i");
+  const starts = lines.flatMap((l, i) => (isAgent(l) && (i === 0 || !isAgent(lines[i - 1])) ? [i] : []));
+  if (starts.length === 0) {
+    return [`User-agent: *`, ...ALWAYS_DISALLOW.map((p) => `Disallow: ${p}`), "", ...lines].join("\n").trim();
+  }
+  const out: string[] = [];
+  starts.forEach((start, g) => {
+    const end = g + 1 < starts.length ? starts[g + 1] : lines.length;
+    if (g === 0) out.push(...lines.slice(0, start));
+    let lastAgent = start;
+    while (lastAgent + 1 < end && isAgent(lines[lastAgent + 1])) lastAgent++;
+    const body = lines.slice(lastAgent + 1, end);
+    const missing = ALWAYS_DISALLOW.filter((p) => !body.some((l) => disallowRe(p).test(l))).map((p) => `Disallow: ${p}`);
+    out.push(...lines.slice(start, lastAgent + 1), ...missing, ...body);
+  });
+  return out.join("\n");
 }
 
 /** robots.txt from Admin → Website & SEO with the private pages added
