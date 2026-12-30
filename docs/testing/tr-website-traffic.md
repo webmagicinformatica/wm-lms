@@ -27,7 +27,7 @@ counted them as people. Bots that name themselves were dropped entirely.
 Playwright covered: page status 200, heading, the filter tab marked current, **no horizontal scroll**, 30 bars
 for 30 days, the 7/30/90-day links keep the filter, top pages listed, the hover readout on a bar
 ("… people · … bots"), the per-day table (7 rows for 7 days), the dashboard tile ("Visitors (people)" with
-"+N bots"), and no console errors.
+"N bots not counted"), and no console errors.
 
 Fixed after looking at the screenshots: the chart's top value touched the legend; the People filter showed the
 same number twice (Visitors and People); the shared date picker cut the dates off at 320 px (also on Analytics).
