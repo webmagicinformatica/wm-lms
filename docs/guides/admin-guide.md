@@ -401,6 +401,16 @@ To put a reviewed course on the site, merge that pull request: `wm-content` load
 you have published keeps its status, and lessons that already have videos keep them. Edit anything afterwards in
 the course editor as usual.
 
+### Lab pages: how a guide becomes a checklist
+
+The lab page reads the lab's **Instructions** and builds a summary card, a step checklist and a clean-up checklist
+from them; nothing new needs filling in. It looks for bold **Goal:**, **Where and cost:** and **Before you start:**
+at the top (time, where it runs and cost come from these words and the lab's duration), one **Heading 2** per step,
+then **Check your work**, **Troubleshooting** and **Clean up** (its list items become tick boxes). Labs from
+wm-content already follow this. A guide with fewer than two step headings is shown as written, without the checklist.
+Learners' ticks are saved per learner and are not course progress: only **Mark lab done** counts. Renaming a step
+heading clears learners' tick on that step only.
+
 ### Free previews
 
 The first lesson and the first lab of every course are free previews (owner, 23 Dec): anyone, signed in or not,

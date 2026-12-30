@@ -128,3 +128,33 @@ body {
   .wm-player-flash,
   .wm-player-ripple { animation: wm-player-fade 0.8s linear forwards; }
 }
+
+/* LU-09: a lab printed or saved as PDF: the guide only, on white, tick boxes as squares to tick by hand. */
+@media print {
+  @page { margin: 14mm 12mm; }
+  /* Print on white whatever the theme: the dark theme's colours swapped for the light ones. */
+  [data-theme="dark"] {
+    --background: #ffffff;
+    --surface: #ffffff;
+    --border-color: #cbd5e1;
+    --foreground: #0f172a;
+    --muted: #475569;
+    --accent: #b45309;
+    --accent-hover: #b45309;
+    --accent-foreground: #ffffff;
+    --danger: #b91c1c;
+    --success: #03694a;
+    --warning: #9a3f0b;
+    color-scheme: light;
+  }
+  html, body { background: #fff !important; color: #111 !important; }
+  /* A lab printout is the guide only: no site footer. */
+  body:has(.lab-print-root) footer { display: none !important; }
+  .lab-print-root .prose, .lab-print-root .prose :where(h1, h2, h3, h4, p, li, strong, em, a, code, blockquote, td, th) { color: #111 !important; }
+  .lab-print-root { color: #111; }
+  .lab-print-root .prose { max-width: none; color: #111; }
+  .lab-print-root section, .lab-print-root details, .lab-print-root pre, .lab-print-root [data-code-wrap] { break-inside: avoid-page; }
+  .lab-print-root details > summary { list-style: none; }
+  .lab-print-root a { color: inherit; text-decoration: underline; }
+  .lab-print-tick::before { content: "☐ "; font-size: 1.1em; }
+}

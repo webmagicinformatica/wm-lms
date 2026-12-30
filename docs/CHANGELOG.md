@@ -2,6 +2,20 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 30 Dec 2026 (A better lab page, LU-01..10, PR #542)
+
+- **Every lab page now starts with a summary card**: the goal, how long it takes, where it runs (your computer, a
+  GitHub Codespace, GitHub, AWS, Azure, Google Cloud or your browser), what it costs, what to set up first and the
+  lesson to watch first. It's read from each guide, so all ~1,195 labs have it without any content change.
+- **Tick steps as you go.** Each step has a **Mark done** box, saved to your account, with a progress bar. Marking
+  the lab done ticks every step; ticking the last step opens **Check your work**.
+- **Cost and clean-up.** Labs in your own cloud account warn you up front and turn **Clean up** into a checklist.
+  When you mark one done with clean-up left, the page reminds you before moving on.
+- **Check your work**, **Troubleshooting** and model answers fold away. Code blocks show their language and have a
+  Copy button (lessons too). On phones a bar at the bottom shows your step, with **Next step** and the step list; on
+  wide screens the step list sits beside the guide. **Print or save as PDF** prints the whole guide for offline use.
+- Labs without a video say so in the summary card instead of leaving a gap.
+
 ## 30 Dec 2026 (Website traffic: people and bots, TR-01..05)
 
 - New admin page **Overview → Website traffic**: visitors and page views per day, top pages, landing pages and

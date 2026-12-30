@@ -71,7 +71,7 @@ export function StudyBar({
   const showProgress = (role === "STUDENT" || role === "ADMIN") && progress.total > 0;
   const position = itemPosition(course, current.kind, current.id);
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface">
+    <header className="sticky top-0 z-30 border-b border-border bg-surface print:hidden">
       <div className="flex h-14 items-center gap-2.5 px-3 sm:gap-3.5 sm:px-4">
         <CourseContentToggle />
         <Link
@@ -164,7 +164,7 @@ export function ItemNav({
       )}
       <nav
         aria-label="Lesson navigation"
-        className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
+        className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 print:hidden"
       >
         {prev ? (
           <Link

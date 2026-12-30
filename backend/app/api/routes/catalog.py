@@ -31,6 +31,7 @@ from app.models.course import (
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
+from app.models.lab_checklist import LabChecklist
 from app.models.lab_progress import LabProgress
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
@@ -45,7 +46,7 @@ from app.schemas.course import (
     CourseCatalogListResponse,
     LessonPublicRead,
 )
-from app.schemas.lab import LabPublicRead
+from app.schemas.lab import LabChecklistRead, LabChecklistUpdate, LabPublicRead
 from app.schemas.lesson_bookmark import LessonBookmarkRead, LessonBookmarkUpdate
 from app.schemas.lesson_note import LessonNoteRead, LessonNoteUpdate
 from app.schemas.lesson_progress import LessonProgressRead, LessonProgressUpdate
@@ -283,9 +284,48 @@ async def get_lab_content(
     completed = user is not None and (
         await db.scalar(select(LabProgress.id).where(LabProgress.lab_id == lab_id, LabProgress.user_id == user.id))
     ) is not None
+    checklist = None
+    if user is not None:
+        row = await db.scalar(
+            select(LabChecklist).where(LabChecklist.lab_id == lab_id, LabChecklist.user_id == user.id)
+        )
+        checklist = LabChecklistRead(steps=row.steps or [], cleanup=row.cleanup or []) if row else LabChecklistRead()
     return LabPublicRead.from_lab(
-        lab, section_id=link.section_id if link else None, order=link.order if link else 0, completed=completed
+        lab,
+        section_id=link.section_id if link else None,
+        order=link.order if link else 0,
+        completed=completed,
+        checklist=checklist,
     )
+
+
+@router.put("/labs/{lab_id}/checklist", response_model=LabChecklistRead)
+async def set_lab_checklist(
+    lab_id: UUID,
+    payload: LabChecklistUpdate,
+    course_id: UUID | None = Query(default=None, description="Which course this lab is being done through"),
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> LabChecklistRead:
+    """LU-02: save the learner's ticked steps and clean-up items (the whole list each time). Same access gate as
+    the lab's content. Not progress: only PUT /labs/{id}/progress counts toward the course."""
+    lab = await db.get(Lab, lab_id)
+    if lab is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
+    await authorize_lab_access(db, lab, course_id, user)
+    steps = list(dict.fromkeys(payload.steps))
+    cleanup = list(dict.fromkeys(payload.cleanup))
+    # One row per (user, lab); two quick saves may race, so upsert.
+    await db.execute(
+        pg_insert(LabChecklist)
+        .values(id=uuid4(), user_id=user.id, lab_id=lab_id, steps=steps, cleanup=cleanup, updated_at=datetime.now(timezone.utc))
+        .on_conflict_do_update(
+            constraint="uq_lab_checklists_user_lab",
+            set_={"steps": steps, "cleanup": cleanup, "updated_at": datetime.now(timezone.utc)},
+        )
+    )
+    await db.commit()
+    return LabChecklistRead(steps=steps, cleanup=cleanup)
 
 
 @router.get("/lessons/{lesson_id}/rating", response_model=LessonRatingSummary)

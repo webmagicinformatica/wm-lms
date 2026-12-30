@@ -1,6 +1,7 @@
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from app.models.lab import CourseLabAttachment, Lab, LabVideoProvider
 from app.schemas.lab_resource import LabResourcePublicRead
@@ -116,6 +117,8 @@ class LabPublicRead(BaseModel):
     resources: list[LabResourcePublicRead] = []
     # P10-22: the caller marked this lab done (False when logged out or not computed).
     completed: bool = False
+    # LU-02: the caller's ticked steps and clean-up items (keys from the lab page's guide reader). None when logged out.
+    checklist: "LabChecklistRead | None" = None
 
     @classmethod
     def from_attachment(cls, attachment: CourseLabAttachment, completed: bool = False) -> "LabPublicRead":
@@ -134,7 +137,12 @@ class LabPublicRead(BaseModel):
 
     @classmethod
     def from_lab(
-        cls, lab: Lab, section_id: UUID | None = None, order: int = 0, completed: bool = False
+        cls,
+        lab: Lab,
+        section_id: UUID | None = None,
+        order: int = 0,
+        completed: bool = False,
+        checklist: "LabChecklistRead | None" = None,
     ) -> "LabPublicRead":
         """Used by get_lab_content, where the caller is already authorized to
         see the full body/resources. lab.resources must be eager-loaded.
@@ -145,6 +153,7 @@ class LabPublicRead(BaseModel):
         tracks = [t for t in lab.video_tracks if pipeline_lab_video_blob(t.video_url, lab.id)] if own else []
         return cls(
             completed=completed,
+            checklist=checklist,
             id=lab.id,
             section_id=section_id,
             order=order,
@@ -161,3 +170,21 @@ class LabPublicRead(BaseModel):
                 LabResourcePublicRead.from_resource(r) for r in sorted(lab.resources, key=lambda r: r.order)
             ],
         )
+
+
+# A key is short text made by the lab page ("s-create-the-bucket", "c-delete-the-bucket"); a guide has at most a
+# few dozen steps and clean-up items, so these caps only stop junk.
+ChecklistKey = Annotated[str, StringConstraints(min_length=1, max_length=80, pattern=r"^[a-z0-9-]+$")]
+
+
+class LabChecklistRead(BaseModel):
+    steps: list[str] = []
+    cleanup: list[str] = []
+
+
+class LabChecklistUpdate(BaseModel):
+    steps: list[ChecklistKey] = Field(default_factory=list, max_length=100)
+    cleanup: list[ChecklistKey] = Field(default_factory=list, max_length=100)
+
+
+LabPublicRead.model_rebuild()

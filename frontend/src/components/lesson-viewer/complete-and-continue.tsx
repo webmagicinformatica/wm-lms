@@ -32,6 +32,8 @@ export function CompleteAndContinue({
   initialCompleted,
   nextHref,
   reviewHref,
+  onCompletedChange,
+  shouldStay,
 }: {
   kind?: "lesson" | "lab";
   /** The lesson's or lab's id. */
@@ -41,6 +43,10 @@ export function CompleteAndContinue({
   nextHref: string | null;
   /** The course page's review form (P5-09), offered once the course is finished. */
   reviewHref?: string;
+  /** LU-04: told when the item is marked done or not (the lab page ticks every step and shows the clean-up). */
+  onCompletedChange?: (completed: boolean) => void;
+  /** LU-04: stay on the page after "Complete & continue" (a lab with clean-up still to do) instead of moving on. */
+  shouldStay?: () => boolean;
 }) {
   const router = useRouter();
   const [completed, setCompleted] = useState(initialCompleted);
@@ -58,6 +64,7 @@ export function CompleteAndContinue({
         kind === "lab"
           ? await setLabProgressAction(lessonId, courseId, next)
           : await setLessonProgressAction(lessonId, courseId, next);
+      onCompletedChange?.(next);
       setCertificates(result.certificates_issued);
       setMilestones(result.milestones_awarded);
       const celebrated = result.certificates_issued.length + result.milestones_awarded.length > 0;
@@ -74,7 +81,7 @@ export function CompleteAndContinue({
   async function completeAndContinue() {
     try {
       const celebrated = await save(true);
-      if (nextHref && !celebrated) router.push(nextHref);
+      if (nextHref && !celebrated && !shouldStay?.()) router.push(nextHref);
       else router.refresh();
     } catch {
       /* state already rolled back */

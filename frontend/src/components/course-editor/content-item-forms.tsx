@@ -116,6 +116,13 @@ export function LabDetailsForm({ lab, returnTo }: { lab: Lab; returnTo?: string 
       <div className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Instructions (optional)</span>
         <RichTextEditor name="description" defaultValue={lab.description} />
+        <span className="text-xs text-muted">
+          The lab page builds its summary card and checklist from these headings: start with bold{" "}
+          <strong>Goal:</strong>, <strong>Where and cost:</strong> and <strong>Before you start:</strong>, then one
+          Heading 2 per step (&quot;1. Create the bucket&quot;), then <strong>Check your work</strong>,{" "}
+          <strong>Troubleshooting</strong> (optional) and <strong>Clean up</strong> with a list of what to delete. Labs
+          from wm-content already follow this; a guide without step headings is shown as written.
+        </span>
       </div>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">
