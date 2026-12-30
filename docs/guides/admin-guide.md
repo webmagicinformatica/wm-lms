@@ -8,7 +8,7 @@ in [`../HANDOFF.md`](../HANDOFF.md); scripts you can run from GitHub Actions are
 
 The left menu has six groups:
 
-- **Overview**: Dashboard, Analytics.
+- **Overview**: Dashboard, Analytics, Website traffic.
 - **Learning**: Courses, Mock Tests, Paths & Certifications, Blog, Ratings & Reviews, Certificates &
   Records, Gamification.
 - **Learners**: Users, Enrollments (enrol someone by hand and see every enrolment), Community, Newsletter,
@@ -83,13 +83,34 @@ provides it, the country. The wording is the **Sign-in from a new device** trigg
 notifications → Email triggers**. The Security page lists the browsers your account signed in from. Several
 sign-ins from the same kind of browser within 10 minutes (e.g. private windows) send one email.
 
+## Website traffic: people and bots
+
+**Overview → Website traffic** shows who visited the site: visitors and page views per day, the most viewed
+pages, the pages people landed on, and the sites they came from. Pick **7 / 30 / 90 days** or your own dates.
+
+Use the **People / Bots / All** buttons to choose whose visits you see. Every visit is kept, and the filter
+decides which ones are counted:
+
+- **People**: ordinary visitors. This is what the dashboard's "Visitors (people)" tile and the morning
+  report email count.
+- **Bots**: programs, not people. **Named bots** say so (Googlebot, Bingbot, link previews, monitoring), or the
+  browser reports that it is automated. **Likely bots** pretend to be a normal browser, but their whole day was
+  one look at the login or sign-up page, coming from no other site. Search crawlers that follow links to lessons
+  end up there. A real person who only opened the login page and left is counted as a likely bot too, so the
+  People number can be slightly low.
+- **All**: both together. The chart then stacks people (blue) and bots (orange) for each day.
+
+**Show as a table** under the chart lists every day's numbers. Staff pages (admin, instructor) are never counted,
+and no IP address is stored. Search engines are also told not to crawl the login, sign-up, learner, cart and
+checkout pages (robots.txt), whatever is in Settings → Website & SEO.
+
 ## Analytics: the Premium funnel
 
 **Overview → Analytics**, top card **Premium funnel**, with its own **7 / 30 / 90 days** buttons (India days).
 
 | Step | What it counts |
 |---|---|
-| Visitors | Unique visitors per day, added up (the same counter as the daily report) |
+| Visitors | Unique visitors per day, added up: people only, bots left out (the same counter as the daily report and Website traffic) |
 | Sign-ups | New learner accounts |
 | Readiness checks started / finished | Of the new sign-ups, people who started a free readiness check, and how many of them submitted it |
 | Get Premium clicks | People who clicked any Get Premium / Upgrade link or the Premium page button, counted per day and added up, like visitors (the hint gives distinct people and total clicks) |

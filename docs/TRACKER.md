@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 256 | 6 | 61 | 15 |
+| 262 | 0 | 61 | 15 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -232,12 +232,12 @@ Plan: BLUEPRINT v99.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | TR-00 | done | Decision (owner, 30 Dec): "instead of leaving bots out of the report, add a filter"; also keep crawlers off /login | Decision | You |
-| TR-01 | in_progress | Record every visit labelled `person` / `bot` (migration on `site_visitors`, `site_page_views`) | Backend | Claude |
-| TR-02 | in_progress | "Likely bot" (one view of /login or /signup, no referrer) worked out when reading, old days included | Backend | Claude |
-| TR-03 | in_progress | Admin › Website traffic with a People / Bots / All filter | Full stack | Claude |
-| TR-04 | in_progress | Dashboard tiles and morning email: people, with the bots count beside them | Full stack | Claude |
-| TR-05 | in_progress | robots.txt always disallows /login, /signup and learner pages | Frontend | Claude |
-| TR-06 | in_progress | Tests, screenshots, review, docs | QA + Docs | Claude |
+| TR-01 | done (#PR) | Record every visit labelled `person` / `bot` (migration on `site_visitors`, `site_page_views`) | Backend | Claude |
+| TR-02 | done (#PR) | "Likely bot" (one view of /login or /signup, no referrer) worked out when reading, old days included | Backend | Claude |
+| TR-03 | done (#PR) | Admin › Website traffic with a People / Bots / All filter | Full stack | Claude |
+| TR-04 | done (#PR) | Dashboard tiles and morning email: people, with the bots count beside them | Full stack | Claude |
+| TR-05 | done (#PR) | robots.txt always disallows /login, /signup and learner pages | Frontend | Claude |
+| TR-06 | done (#PR) | Tests, screenshots, review, docs | QA + Docs | Claude |
 
 ## Website review fixes (owner, 23 Dec)
 
