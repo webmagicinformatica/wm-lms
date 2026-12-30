@@ -2905,8 +2905,10 @@ Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers 
     click path, fields and values, the success message); no vendor screenshots.
   - Scripts live next to the guide (`labs/<key>/video.json`, the lesson format) and reach the renderer through
     wm-content's Sync to renderer, which now also reads the course's lab ids (`/ids` → `labs`).
-  - **Gate:** a lab's script is written only once the lab test run (LT-xx) records it as `pass` or `fixed` in
-    `testing/lab-test-run/results/*.csv`, and from wm-content `main` after that fix has merged.
+  - **Gate:** a lab's script is written only once the shared per-lab status `testing/lab-test-results.json`
+    (kept by the lab test run, LT-xx; a lab moves there only after its wm-content fix merged) says `pass` or `fixed`,
+    and from wm-content `main`. A `"how": "static"` pass (console labs read, not run) is enough only for a script the
+    owner records; a generated video, which shows exact output, needs `"how": "run"`.
   - No course name anywhere in a lab video; the renderer refuses a `course_title` and the sync writes none.
   - Order: courses by active learners; batches of one course, merged, then the next daily run renders them (no
     pre-queued runs).
