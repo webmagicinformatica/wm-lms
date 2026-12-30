@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 270 | 11 | 98 | 17 |
+| 280 | 1 | 98 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -237,16 +237,16 @@ Plan: BLUEPRINT v104.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | LU-00 | done | Decisions (Claude, 30 Dec; owner can change): ticks saved to the account; marking done ticks every step, the last tick opens "Check your work"; summary read from the guide on the page; code labels in lessons too | Decision | Claude |
-| LU-01 | in_progress | Guide reader: split each lab's HTML into intro, steps, check, troubleshooting and clean-up, never dropping a block; checked on every wm-content guide | Frontend | Claude |
-| LU-02 | in_progress | Step and clean-up checklist saved per learner (`lab_checklists`, API), browser fallback on signed-out previews; synced with "Mark lab done" | Full stack | Claude |
-| LU-03 | in_progress | Lab header: progress bar and summary card (time, where it runs, cost, before you start, lesson to watch first) | Frontend | Claude |
-| LU-04 | in_progress | Cost and clean-up warning box; clean-up checklist, also shown when the lab is marked done | Frontend | Claude |
-| LU-05 | in_progress | Collapsible "Check your work", troubleshooting and model answers; previous/next in the course | Frontend | Claude |
-| LU-06 | in_progress | Code blocks: language label and Copy button (lessons too) | Frontend | Claude |
-| LU-07 | in_progress | Lab video when there is one; a tidy no-video line otherwise | Frontend | Claude |
-| LU-08 | in_progress | Phones: sticky step bar; wide screens: sticky step list | Frontend | Claude |
-| LU-09 | in_progress | Print / save as PDF view for following a lab offline | Frontend | Claude |
-| LU-10 | in_progress | Tests, screenshots (desktop + iPhone 13, light + dark, four lab kinds), report, review, docs | QA + Docs | Claude |
+| LU-01 | done (#542) | Guide reader: split each lab's HTML into intro, steps, check, troubleshooting and clean-up, never dropping a block; checked on every wm-content guide | Frontend | Claude |
+| LU-02 | done (#542) | Step and clean-up checklist saved per learner (`lab_checklists`, API), browser fallback on signed-out previews; synced with "Mark lab done" | Full stack | Claude |
+| LU-03 | done (#542) | Lab header: progress bar and summary card (time, where it runs, cost, before you start, lesson to watch first) | Frontend | Claude |
+| LU-04 | done (#542) | Cost and clean-up warning box; clean-up checklist, also shown when the lab is marked done | Frontend | Claude |
+| LU-05 | done (#542) | Collapsible "Check your work", troubleshooting and model answers; previous/next in the course | Frontend | Claude |
+| LU-06 | done (#542) | Code blocks: language label and Copy button (lessons too) | Frontend | Claude |
+| LU-07 | done (#542) | Lab video when there is one; a tidy no-video line otherwise | Frontend | Claude |
+| LU-08 | done (#542) | Phones: sticky step bar; wide screens: sticky step list | Frontend | Claude |
+| LU-09 | done (#542) | Print / save as PDF view for following a lab offline | Frontend | Claude |
+| LU-10 | done (#542) | Tests, screenshots (desktop + iPhone 13, light + dark, four lab kinds), report, review, docs | QA + Docs | Claude |
 
 ## TR · Website traffic: people and bots (owner, 30 Dec)
 

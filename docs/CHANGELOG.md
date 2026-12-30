@@ -2,7 +2,7 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-## 30 Dec 2026 (A better lab page, LU-01..10)
+## 30 Dec 2026 (A better lab page, LU-01..10, PR #542)
 
 - **Every lab page now starts with a summary card**: the goal, how long it takes, where it runs (your computer, a
   GitHub Codespace, GitHub, AWS, Azure, Google Cloud or your browser), what it costs, what to set up first and the
