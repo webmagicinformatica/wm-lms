@@ -5,14 +5,15 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 263 | 0 | 61 | 15 |
+| 264 | 0 | 88 | 16 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
 
 ## Resume here (for a new session)
 
-- **Lab test run (owner, 30 Dec):** rows LT-xx, plan BLUEPRINT v100, how-to `testing/lab-test-run/README.md`, results `testing/lab-test-run/results/`. Local labs run in the container first; cloud and GitHub-UI labs static-checked until Y-52 / Y-53.
+- **Lab test run (owner, 30 Dec):** rows LT-xx, plan BLUEPRINT v101, how-to `testing/lab-test-run/README.md`, results `testing/lab-test-run/results/`. Local labs run in the container first; cloud and GitHub-UI labs static-checked until Y-53 / Y-54.
+- **More labs (owner, 30 Dec):** rows LM-xx, BLUEPRINT v100, detail in `labs-plan.md` "More labs". Proposed 77 labs (31 thin spots, 9 capstones × 4, 10 timed exam sets); waiting on the owner's pick (LM-00, Y-52).
 - **Lab coverage (owner, 24 Dec):** rows LAB-xx. 264 new labs in 36 courses, guides first, videos later (`labs-plan.md`, `labs-to-record.md`). Agentic course first, then highest gap; one stream per cloud.
 - **Phase 10 (19 Dec): content library and safer content.**
   - Plan: BLUEPRINT v25, Phase 10. Review: `reviews/2026-12-19-lessons-and-labs.md`. Owner decisions are row P10-00.
@@ -67,8 +68,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-52 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
-| Y-53 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
+| Y-53 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
+| Y-54 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
+| Y-52 | **Pick the new labs** (LM-00, BLUEPRINT v100): (1) scope: all three parts, 77 labs (recommended) / exam sets and capstones only, 46 / thin spots only, 31; (2) where a capstone sits: labs at the end of the anchor course's last section (recommended) / a new final section with a short intro lesson / one new "Portfolio Projects" course; (3) capstone shape: 4 milestone labs (recommended) / one long lab; (4) capstone cost: up to about ₹100 each with clean-up (recommended) / free tier only | Reply to Claude |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
@@ -245,7 +247,7 @@ Plan: BLUEPRINT v99.
 
 ## LT · Lab test run: every lab guide run end to end (owner, 30 Dec)
 
-Plan: BLUEPRINT v100. Results: `testing/lab-test-run/results/`, report `testing/lab-test-run.md`. Fixes in wm-content.
+Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/lab-test-run.md`. Fixes in wm-content.
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
@@ -255,7 +257,7 @@ Plan: BLUEPRINT v100. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-11 | in_progress | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
 | LT-12 | in_progress | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
 | LT-13 | in_progress | Run: Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
-| LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-53) | Content QA | Claude |
+| LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-54) | Content QA | Claude |
 | LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
 | LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
 | LT-20 | in_progress | Static check: AWS labs (9 courses) | Content QA | Claude |
@@ -263,8 +265,8 @@ Plan: BLUEPRINT v100. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-22 | in_progress | Static check: Google Cloud labs (7 courses) | Content QA | Claude |
 | LT-23 | in_progress | Static check: GitHub-UI labs | Content QA | Claude |
 | LT-24 | in_progress | Static check: browser, AI chat and document labs | Content QA | Claude |
-| LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-52) | Content QA | Claude |
-| LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-53) | Content QA | Claude |
+| LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-53) | Content QA | Claude |
+| LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-54) | Content QA | Claude |
 | LT-40 | in_progress | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
 | LT-41 | todo | Report `testing/lab-test-run.md`, re-record list, CHANGELOG, HANDOFF | Docs | Claude |
 
@@ -436,6 +438,43 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-28 | todo | Articles that small sites rank with, each linking its hero page: DevOps roadmap 2027 (India), DevOps course syllabus, AWS certification path guide, AZ-104 30-day plan, CKA task-style questions, Terraform 004 changes | Content | Claude |
 | SEO-29 | todo | Honest backlinks: dev.to/Hashnode cross-posts, a free GitHub roadmap repo (no paid links). Owner 25 Dec: course-site listings (Class Central, Careers360, Shiksha) skipped for now, learner Google reviews not now | Research | Claude |
 | SEO-30 | done | Owner decision Y-51 (25 Dec): CI/CD with GitHub Actions search title → "CI/CD Course with GitHub Actions" (no GH-200 claim); only `page.seo_title`, course untouched. wm-content #161 | Decision | You |
+
+## LM · More labs: thin spots, capstones, timed exam sets (owner, 30 Dec)
+
+Owner: more labs on top of LAB-xx. Plan: BLUEPRINT v100; per-lab detail in [`labs-plan.md`](labs-plan.md) "More
+labs"; every new lab goes into [`labs-to-record.md`](labs-to-record.md) and is reported to the lab test-run session.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LM-00 | blocked | Decision: scope, capstone placement, capstone shape, capstone cost (Y-52) | Decision | You |
+| LM-01 | done | Gap analysis of the 17 "at target" courses (+ Docker, AI Builder, AWS Foundation), capstone and exam-set plan (BLUEPRINT v100) | Planning | Claude |
+| LM-02 | todo | Tell the lab test-run session every new key as each batch merges | Process | Claude |
+| LM-10 | todo | GH-200: +3 (JavaScript action, Docker container action, Actions Runner Controller) | Content | Claude |
+| LM-11 | todo | GH-500: +2 (custom patterns and validity checks; Copilot Autofix and a campaign) | Content | Claude |
+| LM-12 | todo | LFCS: +1 (sudoers, PAM password quality and lock-out) | Content | Claude |
+| LM-13 | todo | Kubernetes: Zero to Pro: +3 (own Helm chart, Pod hardening, monitoring) | Content | Claude |
+| LM-14 | todo | Terraform Associate: +5 (objectives 1, 2, 3, 5 and a real-cloud lab) | Content | Claude |
+| LM-15 | todo | Terraform: Zero to Pro: +3 (AWS, Azure, plan/apply in GitHub Actions with OIDC) | Content | Claude |
+| LM-16 | todo | Python: +2 (Lambda with S3, SQL and regex) | Content | Claude |
+| LM-17 | todo | AI Coding Assistants: +2 (MCP server with limited tools, prompt injection contained) | Content | Claude |
+| LM-18 | todo | Google Cloud Foundation: +3 (Pub/Sub, Cloud SQL, IAP) | Content | Claude |
+| LM-19 | todo | Docker: Zero to Pro: +2 (networks and volumes drill, buildx multi-platform) | Content | Claude |
+| LM-20 | todo | AI Builder: +2 (agent tracing and cost, checkpoint and resume) | Content | Claude |
+| LM-21 | todo | AWS Foundation: +3 (Session and Patch Manager, EventBridge and Step Functions, AWS Backup) | Content | Claude |
+| LM-30 | todo | Capstone, DevOps on AWS (DOP-C02): 4 milestone labs | Content | Claude |
+| LM-31 | todo | Capstone, DevOps on Azure (AZ-401): 4 milestone labs | Content | Claude |
+| LM-32 | todo | Capstone, secured Kubernetes platform (Platform Engineering): 4 milestone labs | Content | Claude |
+| LM-33 | todo | Capstone, secure AWS baseline (SCS-C03): 4 milestone labs | Content | Claude |
+| LM-34 | todo | Capstone, Azure operations (AZ-104): 4 milestone labs | Content | Claude |
+| LM-35 | todo | Capstone, Google Cloud architecture (Professional Cloud Architect): 4 milestone labs | Content | Claude |
+| LM-36 | todo | Capstone, GenAI app on Bedrock (AIP-C01): 4 milestone labs | Content | Claude |
+| LM-37 | todo | Capstone, multi-agent system on Google Cloud (Agentic Architect): 4 milestone labs | Content | Claude |
+| LM-38 | todo | Capstone, FDE customer pilot (FDE Playbook): 4 milestone labs | Content | Claude |
+| LM-50 | todo | CKA: 2 full timed sets (120 min, scored) | Content | Claude |
+| LM-51 | todo | CKAD: 2 full timed sets | Content | Claude |
+| LM-52 | todo | CKS: 2 full timed sets | Content | Claude |
+| LM-53 | todo | LFCS: 2 full timed sets | Content | Claude |
+| LM-54 | todo | Terraform Associate: 2 timed drills (exam is multiple choice) | Content | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 

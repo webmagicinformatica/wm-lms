@@ -1,6 +1,6 @@
 # Lab test run (`LT-xx`): how each lab is tested
 
-Plan: BLUEPRINT v100 "Lab test run". Tracker: section "LT". Report: [`../lab-test-run.md`](../lab-test-run.md).
+Plan: BLUEPRINT v101 "Lab test run". Tracker: section "LT". Report: [`../lab-test-run.md`](../lab-test-run.md).
 
 ## Results files
 
@@ -13,7 +13,7 @@ key,course,env,mode,result,notes,rerecord
 - `mode`: `run` (every command run here), `partial` (run as far as this container allows; notes say what wasn't),
   `static` (checked against the official docs as of 30 Dec 2026, not run).
 - `result`: `pass` (no change needed), `fixed` (guide or meta changed; notes say what), `blocked` (can't be
-  tested yet; notes say why, e.g. "needs AWS sandbox (Y-52)").
+  tested yet; notes say why, e.g. "needs AWS sandbox (Y-53)").
 - `rerecord`: `yes` only when the lab has a recorded video and the fix changes what it shows.
 - Notes: short, no commas inside unless the field is quoted.
 
