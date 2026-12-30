@@ -1,7 +1,7 @@
 # LU-01..10: A better lab page (30 Dec 2026)
 
 Owner request (30 Dec): improve the page learners use for a hands-on lab, for all ~1,195 labs. Plan: BLUEPRINT
-v100, section "Lab page: a guided, trackable lab". Branch `claude/lab-page-1798653001`, PR #542. Lab content, prices,
+v104, section "Lab page: a guided, trackable lab". Branch `claude/lab-page-1798653001`, PR #542. Lab content, prices,
 publish states, the guide renderer and `wm-content` were not touched.
 
 ## What was built
