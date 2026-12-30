@@ -233,12 +233,12 @@ Plan: BLUEPRINT v99.
 |---|---|---|---|---|
 | TR-00 | done | Decision (owner, 30 Dec): "instead of leaving bots out of the report, add a filter"; also keep crawlers off /login | Decision | You |
 | TR-00b | done | Decision (Claude, from the review): robots.txt blocks only /login and /signup; learner pages keep their `noindex` (earlier SEO rule in `models/seo_settings.py`) | Decision | Claude |
-| TR-01 | done (#PR) | Record every visit labelled `person` / `bot` (migration on `site_visitors`, `site_page_views`) | Backend | Claude |
-| TR-02 | done (#PR) | "Likely bot" (one view of /login or /signup, no referrer) worked out when reading, old days included | Backend | Claude |
-| TR-03 | done (#PR) | Admin › Website traffic with a People / Bots / All filter | Full stack | Claude |
-| TR-04 | done (#PR) | Dashboard tiles and morning email: people, with the bots count beside them | Full stack | Claude |
-| TR-05 | done (#PR) | robots.txt always disallows /login, /signup and learner pages | Frontend | Claude |
-| TR-06 | done (#PR) | Tests, screenshots, review, docs | QA + Docs | Claude |
+| TR-01 | done (#532) | Record every visit labelled `person` / `bot` (migration on `site_visitors`, `site_page_views`) | Backend | Claude |
+| TR-02 | done (#532) | "Likely bot" (one view of /login or /signup, no referrer) worked out when reading, old days included | Backend | Claude |
+| TR-03 | done (#532) | Admin › Website traffic with a People / Bots / All filter | Full stack | Claude |
+| TR-04 | done (#532) | Dashboard tiles and morning email: people, with the bots count beside them | Full stack | Claude |
+| TR-05 | done (#532) | robots.txt always disallows /login, /signup and learner pages | Frontend | Claude |
+| TR-06 | done (#532) | Tests, screenshots, review, docs | QA + Docs | Claude |
 
 ## Website review fixes (owner, 23 Dec)
 
