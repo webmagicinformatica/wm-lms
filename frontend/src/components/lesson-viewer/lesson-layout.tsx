@@ -86,13 +86,13 @@ export function LessonLayout({
     return () => window.removeEventListener(CURRICULUM_TOGGLE_EVENT, onToggle);
   }, [collapsed]);
 
-  const desktopColumn = "hidden shrink-0 border-r border-border bg-surface lg:sticky lg:top-14 lg:flex lg:h-[calc(100dvh-3.5rem)] lg:flex-col lg:overflow-y-auto lg:overscroll-contain";
+  const desktopColumn = "hidden print:hidden! shrink-0 border-r border-border bg-surface lg:sticky lg:top-14 lg:flex lg:h-[calc(100dvh-3.5rem)] lg:flex-col lg:overflow-y-auto lg:overscroll-contain";
 
   return (
     <TheatreContext.Provider value={{ theatre, setTheatre: (on) => writeFlag(THEATRE_KEY, on) }}>
       <div className="flex flex-1 flex-col lg:flex-row lg:items-start">
         {/* Phone: sticky "Course content" bar under the StudyBar. */}
-        <div className="sticky top-14 z-20 border-b border-border bg-background/95 px-4 py-2 backdrop-blur lg:hidden">
+        <div className="sticky top-14 z-20 border-b border-border bg-background/95 px-4 py-2 backdrop-blur lg:hidden print:hidden">
           <button
             type="button"
             onClick={() => setMobileCurriculumOpen((o) => !o)}

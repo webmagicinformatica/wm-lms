@@ -128,3 +128,15 @@ body {
   .wm-player-flash,
   .wm-player-ripple { animation: wm-player-fade 0.8s linear forwards; }
 }
+
+/* LU-09: a lab printed or saved as PDF: the guide only, on white, tick boxes as squares to tick by hand. */
+@media print {
+  @page { margin: 14mm 12mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .lab-print-root { color: #111; }
+  .lab-print-root .prose { max-width: none; color: #111; }
+  .lab-print-root section, .lab-print-root details, .lab-print-root pre, .lab-print-root [data-code-wrap] { break-inside: avoid-page; }
+  .lab-print-root details > summary { list-style: none; }
+  .lab-print-root a { color: inherit; text-decoration: underline; }
+  .lab-print-tick::before { content: "☐ "; font-size: 1.1em; }
+}

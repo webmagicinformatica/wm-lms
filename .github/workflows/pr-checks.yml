@@ -54,6 +54,10 @@ jobs:
       - name: Lint
         run: npx eslint src
 
+      # LU-01: the lab guide reader (src/lib/lab-guide.ts) never drops a block of a guide.
+      - name: Unit tests (node --test)
+        run: node --test scripts/*.test.mjs
+
       # The deploy image is built with no backend to talk to. A page that
       # fetches the API while being prerendered fails here instead of in the
       # deploy (what broke #124). API_URL points at a closed port on purpose.

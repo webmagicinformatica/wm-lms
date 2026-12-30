@@ -557,7 +557,11 @@ export type LabPublic = {
   resources: LabResourcePublic[];
   /** Marked done by the current learner (P10-22). */
   completed?: boolean;
+  /** LU-02: the learner's ticked steps and clean-up items (null when signed out). */
+  checklist?: LabChecklist | null;
 };
+
+export type LabChecklist = { steps: string[]; cleanup: string[] };
 
 export type ReferenceDocumentPublic = {
   id: string;
