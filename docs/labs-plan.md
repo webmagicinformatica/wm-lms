@@ -114,3 +114,56 @@ Boundary, Agent Gateway, Sensitive Data Protection.
 Exact names and steps are checked against the official docs when each lab is written (Agents CLI:
 `uvx google-agents-cli`, `agents-cli scaffold | eval run | deploy`; CX Agent Studio builds on the flow, page,
 route and state-handler model).
+
+## More labs (`LM-xx`, 30 Dec): proposed, waiting on the owner's pick
+
+Plan: BLUEPRINT v100 "More labs". Owner decision: LM-00 / Y-52. Keys are the next free `K` in the named section;
+titles are working titles, checked against the official docs when each lab is written.
+
+### Part 1: thin spots, 31 labs in 12 courses
+
+| ID | Course | Now (lessons / labs) | New | Gap and planned labs |
+|---|---|---|---:|---|
+| LM-10 | `github-actions-gh-200-exam-prep` | 72 / 27 | 3 | D3: a JavaScript action with the toolkit and tests; a Docker container action. D4: ephemeral, autoscaling self-hosted runners with Actions Runner Controller on kind |
+| LM-11 | `github-advanced-security-gh-500-exam-prep` | 43 / 20 | 2 | D2: custom patterns, validity checks and alert triage through the API. D4/D7: Copilot Autofix on a code scanning alert and a security campaign (dropped if not free on a public repository) |
+| LM-12 | `lfcs-exam-prep` | 66 / 25 | 1 | UG: sudoers drop-ins, PAM password quality and account lock-out |
+| LM-13 | `kubernetes-for-beginners` | 45 / 18 | 3 | Write your own Helm chart, upgrade and roll back; harden a Pod (securityContext, Pod Security restricted, Secrets as files); watch the app with metrics-server, Prometheus and logs |
+| LM-14 | `hashicorp-certified-terraform-associate` | 59 / 16 | 5 | Objectives 1, 2, 3 and 5 have one lab each: provider installation and mirrors; init/upgrade/reconfigure and backends; module sources, versions and scope; IaC patterns across providers. Plus one lab on a real cloud (AWS free tier: S3, IAM, destroy) |
+| LM-15 | `terraform-for-beginners` | 50 / 16 | 3 | A VPC and a web server on AWS (free tier); a resource group, storage and an App Service (F1) on Azure; plan on pull request and apply on merge with GitHub Actions and OIDC |
+| LM-16 | `intro-to-python` | 39 / 13 | 2 | A Python function on AWS Lambda triggered by S3; SQL from Python (SQLite) and regex log parsing |
+| LM-17 | `ai-coding-assistants-for-engineers` | 35 / 11 | 2 | Connect an MCP server and limit its tools; a prompt injection hidden in a repository file: spot it and contain it with permissions and a sandbox |
+| LM-18 | `google-cloud-foundation` | 47 / 17 | 3 | Pub/Sub push to Cloud Run; Cloud SQL (smallest, deleted the same hour) from Cloud Run; protect an app with Identity-Aware Proxy |
+| LM-19 | `docker-zero-to-pro` | 39 / 17 | 2 | Networks and volumes troubleshooting drill; multi-platform images with buildx and a registry cache |
+| LM-20 | `ai-builder` | 60 / 22 | 2 | Trace an agent's steps, tokens and cost with OpenTelemetry; a long-running agent that checkpoints and resumes |
+| LM-21 | `aws-foundation` | 56 / 19 | 3 | Manage servers without SSH (Session Manager, Patch Manager); a scheduled EventBridge rule driving Step Functions; an AWS Backup plan and a restore |
+
+No new labs (every section has hands-on practice, 1 lab per 1–2.9 lessons): Git, GH-900, Linux, n8n, DevSecOps,
+CI/CD, Interview Prep, FDE Playbook, Azure Foundation.
+
+### Part 2: capstone projects, 9 × 4 milestone labs = 36
+
+Each capstone: part 1 holds the brief (story, architecture diagram, acceptance checklist) and the first milestone;
+parts 2–4 are milestones with acceptance checks; part 4 adds the stretch goal, evidence for the portfolio (README,
+diagram, screenshots) and full clean-up. Cost stated up front, target under ₹100 if finished in one sitting.
+
+| ID | Career path | Anchor course | Project |
+|---|---|---|---|
+| LM-30 | DevOps Engineer | `aws-devops-engineer-professional-exam-prep` | 3-tier app on AWS: Terraform (VPC, ALB, ECS Fargate, RDS free tier, remote state), GitHub Actions with OIDC (plan on PR, apply on merge), CloudWatch dashboard and alarm. Stretch: canary deploy |
+| LM-31 | DevOps Engineer (Azure) | `designing-and-implementing-microsoft-devops-solutions` | Multi-stage pipeline with Bicep, App Service and Azure SQL (free offer), approvals, Application Insights. Stretch: slot swap with an automatic rollback |
+| LM-32 | Platform Engineer / SRE | `platform-engineering-and-sre` | Secured Kubernetes platform on kind: Argo CD app-of-apps, Kyverno policies, cert-manager, an SLO with a burn-rate alert, a golden-path template. Stretch: same on GKE Autopilot |
+| LM-33 | Cloud Security Engineer | `aws-certified-security-specialty-exam-prep` | Secure AWS baseline: Organizations and SCPs, IAM Identity Center, organization trail, Config rules, GuardDuty and Security Hub (trials), auto-remediation with EventBridge and Lambda, a findings report |
+| LM-34 | Cloud Administrator | `microsoft-certified-azure-administrator-associate` | Run an Azure estate: hub-spoke VNets, a VM scale set behind a load balancer, Azure Monitor alerts, Backup and a restore, Policy and RBAC, a budget, a runbook |
+| LM-35 | Cloud Solutions Architect | `google-cloud-professional-cloud-architect` | Design and build: design doc, Cloud Run, Firestore, Pub/Sub, global load balancer with Cloud Armor, load test, a region failover drill, cost estimate |
+| LM-36 | Generative AI Engineer | `aws-generative-ai-developer-professional-exam-prep` | RAG and agent API on Amazon Bedrock: knowledge base, guardrails, evals in CI, tracing, a cost cap |
+| LM-37 | AI Solutions Architect | `google-cloud-professional-agentic-architect-exam-prep` | Multi-agent system with ADK and A2A on Google Cloud, Model Armor, an evalset gate in Cloud Build, traces |
+| LM-38 | Forward Deployed Engineer | `working-with-customers-fde-playbook` | Customer pilot build: messy ticket data and an API to a deployed assistant (Cloud Run free tier) with a golden-set evaluation, a demo script and a readout |
+
+### Part 3: timed exam sets, 10 labs
+
+| ID | Course | Labs |
+|---|---|---|
+| LM-50 | `cka-exam-prep` | 2 full sets: 120 minutes, 15–17 weighted tasks across contexts, setup script, scoring script |
+| LM-51 | `ckad-exam-prep` | 2 full sets, as above |
+| LM-52 | `cks-exam-prep` | 2 full sets, as above |
+| LM-53 | `lfcs-exam-prep` | 2 full sets on node1 and node2, as above |
+| LM-54 | `hashicorp-certified-terraform-associate` | 2 timed 30-minute drills (the exam is multiple choice): predict the plan, fix the configuration |

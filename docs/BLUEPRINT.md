@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 95** · 25 Dec 2026
+**Version 102** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -859,6 +859,35 @@ time to complete." Widens 10g's "Mark lab done". Tracker: P10-22, P10-25, P10-26
 - **Not changing:** activity analytics (lessons completed per day) stay lesson-based; quiz scores and attempts are
   unchanged; already-issued certificates are untouched.
 
+### Course build: Ansible: Zero to Pro (`ansible-for-beginners`) · improved before building (v97)
+
+Owner (25 Dec, wave 10: "Take on new course", then "Yes" to the next 5): build row 47 of `docs/curriculum-resume.md`
+end to end in its own session (brief `docs/briefs/cb47.md`), **written in the session, no API key**, rendered by
+hand-dispatched runs under the queue rule and published by size. Tracker: "Course build: Ansible: Zero to Pro"
+(CB47-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726374682): Coming soon, ₹250, 6 sections, 26 placeholder
+  lessons (no video), 1 quiz, 0 labs; 30 active enrolments (29 manual, 1 free from a ₹0 order); no money taken; no
+  learner records. Under the owner's rule the old lessons are **replaced** on the safe import path (backup first);
+  everyone enrolled keeps access and the enrolment count is checked afterwards. No shorter Ansible duplicate exists.
+- **Current state taught (read 25 Dec):** ansible-core **2.22.1** (Python 3.13+ on the control node) and the
+  Ansible community package **15.1.0**. Recent changes taught as current practice: the 2.19 templating overhaul
+  (boolean conditionals), `ansible_facts[...]` instead of injected fact variables (deprecated in 2.20, default flips
+  in 2.24), register projections (2.21), automatic secret masking and `no_log` in argument specs (2.22), paramiko
+  removed and `apt_key`/`apt_repository` deprecated (2.21). Tools: ansible-navigator 26.11 with execution
+  environments, ansible-builder 3.2 (EE format v3), ansible-lint 26.11, Molecule 26.12 (Ansible-native create and
+  destroy), ansible-creator, ansible-rulebook 1.3. AWX releases are paused (last 24.6.1, Jul 2024); Red Hat Ansible
+  Automation Platform 2.7 is GA (Jun 2026).
+- **Shape:** 12 sections, **44 lessons**: 39 new shared `ansible.*` lessons (registry wm-content
+  `generator/inputs/ansible-shared.md`, written course-neutral), 2 course-only (start here; production checklist),
+  3 reused (`core-iac.02`, `core-linux.10`, `core-security.06`). **21 labs** (at least one per section, two in most)
+  in a GitHub Codespace: the Codespace is the control node (Python 3.13, ansible-dev-tools, Docker-in-Docker) and a
+  Docker Compose fleet is the managed nodes (web1 and web2 on Ubuntu 24.04, db1 on Rocky Linux 10, later an HAProxy
+  node), each running systemd and SSH so services, packages and users behave like real servers. No cloud account or
+  card. **12 quizzes** (120 questions). Price ₹129 (35–50 lessons).
+- **Quality:** every lab command is run with ansible-core 2.22.1 and the pinned tools on the same fleet in this
+  sandbox before it is written down; two independent reviews split by sections; reused lessons' jobs checked for
+  `course_title: ""` and their opening and end stills.
 ### Course build: Platform Engineering and SRE (`platform-engineering-and-sre`) · improved before building (v94)
 
 Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 50 of `docs/curriculum-resume.md` end to end in its
@@ -890,6 +919,35 @@ Engineering and SRE" (CB50-xx).
 - **Price:** ₹129 (35–50 lessons), once every lesson has its video.
 - **Overlap with wave 10:** CB49 (Observability) is asked to reuse `pe-sre.06`/`.07` for SLO tooling; CB50 writes no
   Prometheus, Grafana, OpenTelemetry or Argo CD lessons.
+### Course build: Observability: Prometheus, Grafana and OpenTelemetry (`observability-prometheus-grafana-opentelemetry`) · improved before building (v96)
+
+Owner (25 Dec, wave 10: "Take on new course" → "Yes"): build row 49 of `docs/curriculum-resume.md` end to end in its
+own session (brief `docs/briefs/cb49.md`), **written in the session, no API key**, rendered by hand-dispatched runs
+under the queue rule and published by size. Tracker: "Course build: Observability: Prometheus, Grafana and
+OpenTelemetry" (CB49-xx). Not an exam course (no mock pack).
+
+- **What was there** (`course_learner_records`, run 51726335214): an empty Coming-soon shell (₹0, no sections,
+  lessons, enrolments, orders or learner records). The import fills it; nothing to replace, no shorter duplicate to
+  retire.
+- **Current state taught (read 25 Dec):** Prometheus **3.17** (native histograms stable since 3.8 with opt-in
+  scraping, OTLP receiver, UTF-8 names), Alertmanager 0.35; Grafana **13.4** (dynamic dashboards and the v2 schema on
+  by default, Git Sync GA, "Filters" for ad hoc filters); OpenTelemetry: traces, metrics and logs stable, **profiles
+  in public alpha** (since March 2026), **OBI 1.0** (eBPF instrumentation, from the Grafana Beyla donation), Collector
+  0.167 (core and contrib), Python SDK 1.46, Operator 0.165, semantic conventions 1.46; Loki 3.7, **Promtail end of
+  life on 2 Mar 2026** (Grafana Alloy 1.23 replaces it; Grafana Agent already retired); **Tempo 3** (Kafka-based
+  write path in microservices mode, TraceQL metrics GA, monolithic mode unchanged for small setups); Jaeger v2 (built
+  on the Collector); Thanos 0.42, Grafana Mimir; kube-prometheus-stack chart 96; kind 0.33.
+- **Shape:** 16 sections, **~58 lessons**: **23 new shared `obs.*` lessons** (registry wm-content
+  `generator/inputs/obs-shared.md`, written course-neutral), 3 course-only lessons (the lab, the capstone, where
+  next), and **~32 reused** as written (`core-obs.01`–`.07`, 22 `obs-prometheus.*`, `obs-grafana.01`–`.02`,
+  `cloudnative.10`). **~22 labs** with full written guides in one folder `obs-lab/` built up lab by lab: Docker
+  Compose in a GitHub Codespace or on the learner's computer (Prometheus, Alertmanager, Grafana, the Collector, Loki,
+  Tempo, Alloy, Pyroscope, a small two-service Python shop app), and two labs in a local kind cluster
+  (kube-prometheus-stack, the OpenTelemetry Operator). No cloud account or card. **16 quizzes** (160 questions). Price
+  ₹149 (over 50 lessons).
+- **Quality:** every lab command run in this sandbox on the pinned images before it is written down; validate and
+  `check` with 0 problems; two independent reviews split by sections; every reused lesson's job checked for
+  `course_title: ""` and its opening and end stills checked.
 
 ### Old-course rebuild: Prompting for Professionals (`ai-at-work-prompting-for-professionals`) · improved before building (v91)
 
@@ -2825,6 +2883,36 @@ hands-on practice they need. Write the guides and labs now; the owner records th
   lab goes into [`labs-to-record.md`](labs-to-record.md) (lab, course, environment).
 - **Not touched:** lesson videos, renders, prices; no site code needed.
 
+### Lab videos for every course (`LV-xx`) · improved before building (v102)
+
+Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers and costs:
+[`lab-videos-plan.md`](lab-videos-plan.md).
+
+- **Found on 30 Dec:** 1,380 labs; only Azure Foundation's 42 have a video (recorded on the lab VM, P9-31). The
+  158 old YouTube lab videos are off the site (P8-40). The daily pipeline renders lessons only and its queue is
+  empty. 770 labs are terminal-first, 610 mostly clicking in a web console. The Azure Foundation lab cards say
+  "Azure Foundation · Hands-on lab", against the 22 Dec rule.
+- **Owner decides the approach (Y-55, LV-00):** (a) generated narrated videos for every lab (₹0, no owner time,
+  console steps shown as click paths); (b) owner records every lab (~700–800 hours); (c) generated for terminal
+  labs, recorded for the 610 UI labs (~300 hours); (d, recommended) generated for every lab now, recordings later
+  replace the most-watched UI labs. Also: English first or with Hindi.
+- **Improved before building** (applies to (a), (c) and (d)):
+  - Lab jobs in the renderer's daily pipeline (`jobs/labs/<course>/<nnn>-<lab_id>.json`, `kind: "lab"`), uploaded
+    to the P9-30 lab endpoints; published state per lab id in `state/published.json` like lessons, so
+    `only`, re-render and reconcile work unchanged. Takes over P10-21's generated cards (title and end card from
+    lab data; no `cards.js`).
+  - New scenes `terminal` (typed command, the guide's expected output, step counter) and `clicks` (breadcrumb
+    click path, fields and values, the success message); no vendor screenshots.
+  - Scripts live next to the guide (`labs/<key>/video.json`, the lesson format) and reach the renderer through
+    wm-content's Sync to renderer, which now also reads the course's lab ids (`/ids` → `labs`).
+  - **Gate:** a lab's script is written only once the lab test run (LT-xx) records it as `pass` or `fixed` in
+    `testing/lab-test-run/results/*.csv`, and from wm-content `main` after that fix has merged.
+  - No course name anywhere in a lab video; the renderer refuses a `course_title` and the sync writes none.
+  - Order: courses by active learners; batches of one course, merged, then the next daily run renders them (no
+    pre-queued runs).
+  - Done means stills from the start, middle and end of every video and a test report in `docs/testing/`.
+- **Not changing:** the lab recording VM; the renderer's history (no force-push).
+
 ### SEO strategy: promote the best course in each topic (`SEO-08..15`) · improved before building (v84)
 
 Owner (24 Dec): many courses, more being published; good courses should be promoted more than weak ones;
@@ -2872,6 +2960,14 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      `webmasters`), set up once with `ops/search-console/connect.py`; the refresh token stays in
      `~/.config/wmi/` on the dev VM. The API reads search data, inspects URLs and adds or removes sitemaps;
      requesting indexing, removals and "Validate fix" exist only in the Search Console website.
+  9. **Free questions on the practice-test page** (SEO-27, v98): the pages that rank for "<exam> practice test"
+     show 20–50 free questions with answers and no login; ours showed 5 on the landing page and 16–45 more spread
+     over topic pages. The landing page now shows **up to 25** (21 on AI-901) (`landing_questions` in `services/mock_readiness.py`): the
+     5 samples, then the topic pages' questions one per topic in turn. **Only questions that are already public**
+     (owner, 25 Dec): nothing more of the paid exams is given away, the readiness check is untouched, and the
+     topic pages stay (Google already knows them). The title carries the year and the count: "<exam code>
+     Practice Test <year>: 25 Free Questions" (the count is dropped when the exam name is long; from December the next year, since that is what people type);
+     the exam code already carries the version (SAA-C03, Terraform Associate (004)).
 
 ### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v34)
 
@@ -3020,10 +3116,117 @@ theme; logos that read well in both stay as they are.
 - **Not doing.** No per-brand variant files to maintain; no client-side canvas sampling (cross-origin images and
   work on every page view).
 
+### Website traffic: people and bots (`TR-xx`) · improved before building (v99)
+
+Owner (30 Dec): look at yesterday's traffic; then "instead of leaving bots out of the report, add a filter". On
+29 Dec the site counted a record 1,459 visitors, but Cloudflare shows `/login` alone got 7,489 page loads, almost
+all from US and Singapore data centres posing as desktop Chrome (only 2 failed logins: not an attack). These run
+JavaScript, so the visit beacon counts them; bots that name themselves are thrown away.
+
+- **TR-01 Record everything, labelled.** `site_visitors.kind` and `site_page_views.kind` (`person` or `bot`).
+  A bot that names itself (the existing user-agent pattern) is now stored as `bot` instead of skipped. Staff pages
+  stay skipped. Existing rows are `person`.
+- **TR-02 "Likely bot" at query time**, so it also works on old days: a `person` visitor whose whole day was one
+  view of `/login` or `/signup` with no referrer. Real people who log in go on to other pages; someone arriving
+  from the homepage has `/` as first page. People's page views for a path = person views minus those visitors.
+- **TR-03 Admin › Website traffic** (`/admin/traffic`, Overview group): range picker (7/30/90 days, custom),
+  **People / Bots / All** filter (default People; Bots = named + likely), tiles (visitors, page views, bot share),
+  a per-day bar chart with people and bots, top pages, landing pages and referrers for the filter. Phone-first.
+- **TR-04 Dashboard and morning email** show people (filter default) with "+N bots" beside them; the dashboard's
+  Visitors tiles link to Website traffic. Premium funnel counts people only.
+- **TR-05 robots.txt** always also disallows `/login` and `/signup` in every `User-agent` group (lesson pages
+  redirect crawlers to `/login?next=…`), whatever the admin's robots text says. Learner pages (`/student`,
+  `/cart`, …) stay crawlable on purpose: they carry `noindex`, which crawlers can only read if they may fetch
+  the page (`models/seo_settings.py`; review finding). It only stops crawlers that obey robots.txt.
+- **TR-06 Tests, screenshots (desktop, phone, 320 px), review, docs** (admin guide, HANDOFF, CHANGELOG).
+
+Not doing: blocking bots at Cloudflare (Bot Fight Mode can challenge Razorpay's webhooks and API clients).
+
+### Lab test run: every lab guide run end to end (`LT-xx`) · improved before building (v101)
+
+Owner (30 Dec): "test-run the lab guides for every live course, then fix whatever is wrong." 63 live courses,
+1,314 labs on the site (1,195 counted by the lab coverage plan plus the courses outside it); none had been run
+end to end. Guides live in wm-content (`labs/<key>/guide.md`, `meta.json`).
+
+- **Inventory (30 Dec, catalog API + wm-content):** by `env`: Codespaces 369, AWS console 293, local 173,
+  GitHub UI 160, Azure/GCP Cloud Shell 107, Google Cloud 104, Azure portal 67, Azure Foundation (HTML) 42,
+  browser/AI chat 41, documents 19, other 5. About **540 can run here at no cost** (Linux, Git, Docker, kind,
+  Terraform with local providers, Ansible, Prometheus/Grafana, Python, n8n, Argo, Vault dev mode).
+- **Order:** courses by `enrollment_count` (Docker 620, SAA-C03 507, AZ-104 389 … then the exam-prep courses
+  with no learners yet).
+- **LT-10..LT-16 Run locally.** Parallel streams (one per tool family), each in its own wm-content worktree and
+  branch. Every command is run in this container (Docker 29.10 daemon; Ubuntu 24.04 containers stand in for
+  Codespaces and for Multipass VMs, kind for clusters); expected output, "Check your work" and clean-up are
+  checked; wrong commands, versions, flags and outputs are fixed in the guide (and `meta.json` when its steps,
+  `done_when` or `cleanup` change). Steps that need something this container doesn't have (a real VM kernel,
+  a GitHub account, a paid key) are run as far as possible and marked.
+- **LT-20..LT-24 Static check** for cloud, GitHub-UI and browser labs until sandbox accounts exist: service
+  and console names, CLI flags, retired models and APIs, regions, free-tier claims and clean-up completeness,
+  against the official docs as of 30 Dec 2026.
+- **LT-30 Cloud runs** only after the owner sets up a separate lab account per cloud with a budget alert (Y-53);
+  credentials only through the session's credential form or GitHub secrets. Every clean-up step is run and the
+  account checked for leftovers.
+- **Results** per lab: `docs/testing/lab-test-run/results/<stream>.csv` (`key, course, env, mode, result,
+  notes, rerecord`; result `pass` / `fixed` / `blocked`), report `docs/testing/lab-test-run.md`.
+- **Fixes ship as wm-content PRs** (validator and unit tests green, the "Import to the site" dry run on the PR,
+  then merge = import). A different agent reviews each batch before merge. Lab keys, lesson keys, prices and
+  publish states don't change; no new labs, lab videos or lab page UI (other sessions). A fix that changes what a
+  recorded lab video shows goes on the re-record list in the report. The lab recording VM is not touched.
+### More labs: thin spots, capstone projects and timed exam sets (`LM-xx`) · improved before building (v100)
+
+Owner (30 Dec): more labs, on top of the 264 added on 24–29 Dec (LAB-xx). Three parts, proposed with numbers;
+the owner picks (LM-00, Y-52). Per-lab detail: [`labs-plan.md`](labs-plan.md), "More labs (LM-xx)".
+
+- **Found on 30 Dec** (wm-content `courses/*.yaml`, counted section by section):
+  - The 24 Dec count skipped courses "at target". Most really are well covered (Git 42 labs / 60 lessons, Linux
+    26/38, DevSecOps 44/77, CI/CD 37/62, n8n 22/47, GH-900 27/59, Interview Prep, FDE, Azure Foundation: every
+    section has a lab). **Thin spots remain in 12 courses**: GH-200 has only composite actions (the exam also
+    asks JavaScript and Docker container actions) and no autoscaling runners; Kubernetes: Zero to Pro has one lab
+    for security and one for packaging; **Terraform Associate has 16 labs for 59 lessons and objectives 1, 2, 3
+    and 5 have one lab each** (its course file has no exam block, so the 24 Dec domain rule never ran on it);
+    **none of the 32 Terraform labs (both courses) creates anything on a real cloud** (Docker and local providers in a Codespace; HCP Terraform for remote runs); Google Cloud Foundation has no
+    Pub/Sub, Cloud SQL or IAP lab; AWS Foundation has one lab each for messaging, operations and security;
+    Docker, Python, AI Builder, AI Coding Assistants, GH-500 and LFCS (users and PAM) have one section each with
+    one lab for 4–8 lessons.
+  - **Capstones:** 10 courses end with a capstone, all inside one tool (Git, Docker, Terraform, Kubernetes,
+    CI/CD, DevSecOps, n8n, AI Builder, Linux, Platform). **None of the 9 career paths has a cross-tool,
+    portfolio-sized project** (for example Terraform + CI/CD + monitoring on a real cloud).
+  - **Exam sets:** CKA, CKAD, CKS and LFCS each have **one** mini mock (40–60 minutes, about 8 tasks); the real
+    exams are 2 hours with 15–20 tasks. Terraform Associate (004) is **multiple choice, 1 hour** (HashiCorp's
+    certification page, checked 30 Dec), so it gets timed drills, not a performance set.
+- **Proposal: 77 new labs.**
+  1. **Thin spots: 31 labs in 12 courses** (GH-200 3, GH-500 2, LFCS 1, Kubernetes 3, Terraform Associate 5,
+     Terraform: Zero to Pro 3, Python 2, AI Coding Assistants 2, Google Cloud Foundation 3, Docker 2, AI Builder 2,
+     AWS Foundation 3). Nothing for the 9 courses that are covered.
+  2. **Capstone projects: 9, one per career path, 4 milestone labs each (36 labs)**, placed in the path's anchor
+     course: DevOps on AWS (Terraform 3-tier app + GitHub Actions OIDC + CloudWatch, DOP-C02), DevOps on Azure
+     (Bicep + pipeline + Application Insights, AZ-401), a secured Kubernetes platform (Argo CD, Kyverno,
+     cert-manager, SLO alerts, Platform Engineering), a secure AWS baseline (SCPs, org trail, GuardDuty, Security
+     Hub, auto-remediation, SCS-C03), Azure operations (hub-spoke, scale set, backup and restore, policy,
+     AZ-104), a reviewed Google Cloud architecture (Cloud Run, Firestore, Pub/Sub, load balancer, Cloud Armor, a DR
+     drill, Professional Cloud Architect), a GenAI app on Bedrock (RAG, guardrails, evals in CI, AIP-C01), a
+     multi-agent system on Google Cloud (ADK, A2A, Model Armor, Agentic Architect), and an FDE customer pilot
+     (messy data to a deployed, evaluated assistant, FDE Playbook). Each: a brief (the story and the architecture),
+     milestones, acceptance checks per milestone, a stretch goal, the cost and clean-up. The AI-Powered
+     Professional path gets none (n8n's capstone already fits it).
+  3. **Timed exam sets: 10 labs.** Two full-length sets each for CKA, CKAD, CKS and LFCS (120 minutes, 15–17
+     weighted tasks, a setup script that seeds the scenario and a check script that scores it), and two 30-minute
+     Terraform Associate drills (predict the plan, fix the configuration).
+- **Rules (as LAB-xx):** `guide.md` + `meta.json`, next free key in the section, existing keys never change;
+  free tier or a few rupees (a capstone states its cost; target under ₹100 if finished in one sitting);
+  clean-up steps; product names and UI checked against the official docs on the day; each lab added to
+  `labs-to-record.md`; wm-content "Library checks" and an "Import to the site" dry run pass; a different agent
+  reviews each batch for technical accuracy before merge; the test-run session is told every new key. Written in
+  session (no API key, 22 Dec rule). No lab page or renderer changes, no site code.
+- **Order (proposed):** exam sets (part 3) → thin spots (part 1) → capstones (part 2); one PR per course or capstone.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **SEO owner answers (Y-51 and SEO-27/29):** the CI/CD with GitHub Actions course's search title becomes "CI/CD Course with GitHub Actions" (only the title; the course is untouched), so GH-200 searches go to the GH-200 course; practice-test pages show **25 free questions, using only questions already public** on the topic pages (not new ones, which would make about half of small packs like CKA free); **learner Google reviews: not now**; **listings on course sites: skip for now**. |
+| 25 Dec | **Ansible: Zero to Pro (CB47): replace the old lessons (brief rule, v97):** `course_learner_records` (run 51726374682) showed 30 active enrolments (29 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 26 old placeholder lessons are replaced on the safe import path (backup first); everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, ₹129 by size. |
+| 25 Dec | **Observability (CB49): nothing to replace (brief rule, v96):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |
 | 25 Dec | **Platform Engineering and SRE (CB50): nothing to replace (brief rule, v94):** `course_learner_records` (run 51726302095) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no older SRE or platform course to retire. Written in the session, no API key, English only, ₹129 by size. |
 | 25 Dec | **Terraform Associate (004) (CB46): replace the old lessons and retire the second page (brief rule, audit C7, v93):** `course_learner_records` (runs 51726421278, 51726431743) showed 8 + 1 active enrolments, only ₹0 orders paid (one ₹5,000 order created, never paid) and no progress, quiz attempts, lab progress, notes, bookmarks, ratings or posts, so the 45 old lessons are replaced on the safe import path with a backup first, everyone enrolled keeps access, and `terraform-associate-004-prep` is retired into the main slug. |
 | 25 Dec | **GitOps with Argo CD (CB48): nothing to replace (brief rule, v95):** `course_learner_records` (run 51726323694) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire (CAPA is the exam course). Written in the session, no API key, English only, ₹149 by size. |

@@ -405,7 +405,7 @@ export default async function CourseDetailPage({
               {isFree ? "Free" : formatMoney(course.price, course.currency)}
             </p>
             <p className="text-xs text-muted">
-              {isFree ? "Enroll at no cost · lifetime access" : "One-time purchase · yours forever"}
+              {isFree ? "Enroll at no cost · lifetime access" : "One-time course fee · yours forever"}
             </p>
             {!session ? (
               <Link
@@ -739,7 +739,7 @@ export default async function CourseDetailPage({
 
             {comingSoon && course.sections.length === 0 ? (
               <section className="flex flex-col gap-2 rounded-xl border border-dashed border-border bg-surface p-5">
-                <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
+                <h2 className="text-lg font-semibold text-foreground">Course syllabus</h2>
                 <p className="text-sm text-muted">
                   This course is still being built. Join the waitlist and we&apos;ll let you know as soon as it
                   launches.
@@ -748,7 +748,7 @@ export default async function CourseDetailPage({
             ) : (
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
+                <h2 className="text-lg font-semibold text-foreground">Course syllabus</h2>
                 {course.sections.length > 1 && <ExpandAllButton />}
               </div>
               {comingSoon && (

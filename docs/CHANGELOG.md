@@ -2,6 +2,27 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 30 Dec 2026 (Website traffic: people and bots, TR-01..05)
+
+- New admin page **Overview → Website traffic**: visitors and page views per day, top pages, landing pages and
+  where visitors came from, with a **People / Bots / All** filter. Bots are kept and labelled instead of being
+  thrown away: named bots (Googlebot and others, or automated browsers) and likely bots (one look at the login
+  page and nothing else).
+- The dashboard's Visitors tile and the morning report now count people, with the number of bots beside them.
+  Before this, bots posing as browsers made 29 Dec look like a record day.
+- Search engines are told not to crawl the login and sign-up pages, which crawlers were loading thousands of times a day.
+
+## 26 Dec 2026 (Ansible: Zero to Pro launched, CB47)
+
+- **Ansible: Zero to Pro is live at ₹129.** It has 44 short animated lessons on ansible-core 2.22 and Ansible 15:
+  inventory and ad hoc commands, playbooks, variables, facts and templates, handlers and error handling, roles and
+  collections, Vault, dynamic inventory and zero-downtime rolling updates, execution environments with
+  ansible-navigator and ansible-builder, ansible-lint, Molecule and CI, AWX and Ansible Automation Platform, and
+  Event-Driven Ansible. 21 written labs grow one project in a GitHub Codespace that manages a fleet of Ubuntu and
+  Rocky Linux containers, ending with a full rebuild in one command. There is a quiz after every section. The 26 old
+  placeholder lessons were replaced; the 30 enrolled learners keep access. Test report: `docs/testing/cb47-ansible.md`
+  (wm-content #160, renderer #139, wm-lms #519).
+
 ## 25 Dec 2026 (Terraform Associate (004) Exam Prep, CB46)
 
 - **HashiCorp Terraform Associate (004) Exam Prep is live at ₹149.** 59 short video lessons in 12 sections, one per
@@ -12,6 +33,68 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **Terraform Associate practice exams refreshed:** two 57-question exams weighted by the 004 objectives, with the new
   004 topics (ephemeral values and write-only arguments, Vault, custom conditions, HCP Terraform projects, health
   assessments). Test report: `docs/testing/cb46-terraform-associate.md` (wm-content #155, renderer #136, wm-lms #515).
+
+## 25 Dec 2026 (25 free practice questions on every practice-test page, SEO-27)
+
+- Every practice-test page (for example the CKA or AZ-104 one) shows **up to 25 free questions with answers and
+  explanations**, no sign-up needed, instead of 5. They're the questions that were already free on the topic
+  pages, now also on the main page Google shows for "<exam> practice test"; the full exams are unchanged.
+- The page's Google title names the year and the count, for example "CKA Practice Test 2027: 25 Free Questions"
+  (long exam names keep just "<exam> Practice Test 2027" so the title isn't cut off).
+- The CI/CD with GitHub Actions course's Google title is now "CI/CD Course with GitHub Actions" (wm-content #161),
+  so searches for the GH-200 exam go to the GH-200 course.
+
+
+
+## 25 Dec 2026 (Payment webhook on, PAY-05)
+
+- Razorpay now tells the site directly when a payment succeeds or fails, so an order completes even if the buyer
+  closes the page or loses signal mid-payment. The webhook's secret was a placeholder and has been replaced.
+
+## 25 Dec 2026 (Checkout survives site updates, PAY-04, PR #415)
+
+- A course page left open while the site is updated can still start a payment: the buy and payment-check buttons
+  keep working across updates, instead of showing "Something went wrong" until the page is reloaded.
+
+## 25 Dec 2026 (search words people use, SEO-26, PR #523)
+
+- Course pages call the lesson list the **Course syllabus**, and the price is labelled a **course fee**: both are
+  how people in India search ("devops course syllabus", "aws course fees").
+- Certification pages show the exam fee **in rupees too**, for example "USD 150 (about ₹14,000)", for searches like
+  "cka exam cost in india".
+- The DevOps learning path has a description and two new questions: its syllabus and whether it is a roadmap.
+- A competitor review for 20 searches is in `docs/seo/2026-12-25-competitor-analysis.md`.
+
+## 25 Dec 2026 (GitOps with Argo CD, CB48)
+
+- **GitOps with Argo CD is live (₹149).** 52 short animated lessons on Argo CD 3.6: the Application resource,
+  sync policies, waves and hooks, Helm, Kustomize and OCI sources, repository layouts and promotion by pull request,
+  CI with Argo CD Image Updater, app of apps and ApplicationSets, Sealed Secrets and External Secrets Operator,
+  projects, SSO and RBAC, many clusters, progressive delivery with Argo Rollouts, and day-2 operations. It has 24
+  written labs on a kind cluster in a GitHub Codespace and a quiz after every section. Test report:
+  `docs/testing/cb48-argocd.md` (wm-content #154 and #158, renderer #138).
+
+## 25 Dec 2026 (Observability course launched, CB49)
+
+- **New course: Observability: Prometheus, Grafana and OpenTelemetry (₹149).**
+  - **What it is:** 16 sections and 58 short animated lessons (4 hr 27 min), updated to December 2026, with 24
+    written hands-on labs and a quiz after every section.
+  - **What learners do:** instrument a small two-service shop with OpenTelemetry, then store and explore its
+    metrics, logs, traces and profiles. The tools are Prometheus 3, Alertmanager, Grafana 13, the OpenTelemetry
+    Collector, Tempo, Loki with Alloy, Pyroscope and Mimir.
+  - **Kubernetes:** the same app runs in kind with kube-prometheus-stack and the OpenTelemetry Operator.
+  - **The ending:** SLOs with burn-rate alerts, a planted-fault investigation, and a capstone published to GitHub.
+  - **Labs:** they run free in a GitHub Codespace or with Docker on the learner's computer.
+  - Test report: `docs/testing/cb49-observability.md` (wm-content #159, renderer #138, wm-lms #518).
+## 25 Dec 2026 (Platform Engineering and SRE, CB50)
+
+- **New course: Platform Engineering and SRE (₹129).** 46 short animated lessons on the two disciplines as they are
+  practised today: SLIs, SLOs and error budgets, burn-rate alerting, toil and capacity, incident response, blameless
+  postmortems and chaos engineering, then platform as a product, Backstage developer portals and golden paths,
+  self-service infrastructure with Kyverno guardrails and Argo CD, DORA metrics, developer experience and FinOps, AI
+  in reliability and platforms, and a capstone review. 15 written labs run in your own GitHub Codespace on a kind
+  cluster, with no cloud account, plus a quiz after every section. Test report: `docs/testing/cb50-platform-sre.md`
+  (wm-content #156, renderer #137, wm-lms #516).
 
 ## 25 Dec 2026 (AI Builder rebuilt, OC3)
 

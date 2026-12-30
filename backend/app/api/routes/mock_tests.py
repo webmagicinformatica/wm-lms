@@ -1,8 +1,8 @@
 """Mock exams (see app/models/mock_test.py).
 
 Public:   GET  /api/mock-tests                     published packs
-          GET  /api/mock-tests/{cert_slug}          one pack: overview, domains, 5 sample questions with
-                                                    answers, FAQ, related courses (+ access, attempts and
+          GET  /api/mock-tests/{cert_slug}          one pack: overview, domains, up to 25 public questions
+                                                    with answers (the samples + topic-page ones, SEO-27), FAQ, related courses (+ access, attempts and
                                                     readiness check status when signed in)
           GET  /api/mock-tests/{cert_slug}/practice/{domain_slug}
                                                     public practice questions for one exam domain,
@@ -55,10 +55,10 @@ from app.services.mock_readiness import (
     PRACTICE_SITEMAP_CACHE,
     READINESS_MINUTES,
     READINESS_QUESTIONS,
+    landing_questions,
     next_check_at,
     practice_sets,
     readiness_label,
-    sample_questions,
 )
 from app.services.referrals import referral_stats
 from app.services.site_features import ensure_store_open_or_member, get_site_features
@@ -545,7 +545,7 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None, *,
             if v
         }
         out.faqs = [f for f in cert.faqs or [] if isinstance(f, dict) and f.get("question") and f.get("answer")]
-        out.samples = [_sample(q) for q in sample_questions(pack)]
+        out.samples = [_sample(q) for q in landing_questions(pack)]
         out.practice_domains = _practice_domains(pack)
         rows = (
             await db.execute(

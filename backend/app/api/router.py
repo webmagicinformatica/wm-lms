@@ -19,6 +19,7 @@ from app.api.routes import (
     admin_subscriptions,
     admin_users,
     advisor,
+    admin_traffic,
     analytics,
     auth,
     blog,
@@ -97,6 +98,7 @@ api_router.include_router(enrollments.router)
 api_router.include_router(payments.router)
 api_router.include_router(admin_payments.router)
 api_router.include_router(analytics.router)
+api_router.include_router(admin_traffic.router)
 api_router.include_router(admin_subscriptions.router)
 api_router.include_router(admin_subscription_plans.router)
 api_router.include_router(subscription_plans.router)

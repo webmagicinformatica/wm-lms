@@ -5,13 +5,15 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 249 | 0 | 57 | 23 |
+| 265 | 0 | 96 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
 
 ## Resume here (for a new session)
 
+- **Lab test run (owner, 30 Dec):** rows LT-xx, plan BLUEPRINT v101, how-to `testing/lab-test-run/README.md`, results `testing/lab-test-run/results/`. Local labs run in the container first; cloud and GitHub-UI labs static-checked until Y-53 / Y-54.
+- **More labs (owner, 30 Dec):** rows LM-xx, BLUEPRINT v100, detail in `labs-plan.md` "More labs". Proposed 77 labs (31 thin spots, 9 capstones × 4, 10 timed exam sets); waiting on the owner's pick (LM-00, Y-52).
 - **Lab coverage (owner, 24 Dec):** rows LAB-xx. 264 new labs in 36 courses, guides first, videos later (`labs-plan.md`, `labs-to-record.md`). Agentic course first, then highest gap; one stream per cloud.
 - **Phase 10 (19 Dec): content library and safer content.**
   - Plan: BLUEPRINT v25, Phase 10. Review: `reviews/2026-12-19-lessons-and-labs.md`. Owner decisions are row P10-00.
@@ -66,32 +68,27 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-55 | **Choose how the 1,338 labs without a video get one** (LV-00): (a) generated narrated videos for every lab, ₹0 and no time from you; (b) you record every lab, about 700–800 hours; (c) generated for terminal labs, you record the 610 console labs, about 300 hours; (d, recommended) generated now, your recordings later replace the most-watched console labs. Also: English first, or English and Hindi together. Costs and numbers: [`lab-videos-plan.md`](lab-videos-plan.md) | – |
+| Y-53 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
+| Y-54 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
+| Y-52 | **Pick the new labs** (LM-00, BLUEPRINT v100): (1) scope: all three parts, 77 labs (recommended) / exam sets and capstones only, 46 / thin spots only, 31; (2) where a capstone sits: labs at the end of the anchor course's last section (recommended) / a new final section with a short intro lesson / one new "Portfolio Projects" course; (3) capstone shape: 4 milestone labs (recommended) / one long lab; (4) capstone cost: up to about ₹100 each with clean-up (recommended) / free tier only | Reply to Claude |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
-| Y-48 | **Razorpay: set up the payment webhook** (PAY-01: it has never completed an order): Settings → Webhooks → URL `https://api.webmagicinformatica.com/api/payments/webhook`, events `payment.captured` and `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET` on the server. Its delivery log also shows whether it was ever called | Razorpay dashboard |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
-| Y-49 | **Decide the payment fixes**: PR #416 (payment code: no double fulfilment, recovers lost payments, buttons survive deploys) and PR #415 (stable Server Action ids; add GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` from `openssl rand -base64 32` first). Report `testing/pay-investigation.md` | GitHub |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
-| Y-45 | **AZ-305 course: replace the old lessons?** (CB27-03a) `microsoft-azure-architect-design` has 317 enrolments, 1 ₹0 order (no money taken), 1 lesson-progress row and 1 quiz attempt from one learner. Options: (a) replace, everyone keeps access (old progress lost); (b) wait. Asked through the parent | Chat |
-| Y-51 | **CI/CD course title also claims GH-200** (SEO-25): "CI/CD with GitHub Actions \| Course and GH-200 Prep" competes with the GH-200 exam course. It's a GitHub course, which I don't edit. Options: (a) let me change it to "CI/CD Course with GitHub Actions" (recommended); (b) leave it | Reply in chat |
-| Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. Top three: the old `/pricing` page (Trial/Standard ₹800), one Premium wording, removing AdSense. Also say whether Docker: Zero to Pro should be free (its Google title says "Free", the price is ₹99) | Chat |
+| Y-43 | **Tick what to build from the website review** (P9-05): `docs/reviews/2026-12-22-site-review.md`. The top three are done (pricing page #260, Premium wording #260, ads removed #462) and the Docker course no longer says "Free" in its search title (it is ₹99); the other items wait on your ticks | Chat |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
-| Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
-| Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
-| Y-26 | **Not needed any more** (23 Dec): course lessons are re-rendered from their source and the lab videos will be recorded again (P8-41), so no Takeout export is needed | — |
 | Y-27 | Optional: remove the `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` secrets from `wm-course-renderer` and rotate the Google client secret (it was pasted in chat) once the 9 videos are deleted | GitHub, Google Cloud |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
-| Y-18 | Cloudflare rate-limit rule blocks you in admin (error 1015): Cloudflare → Security → WAF → Rate limiting rules → exclude paths starting /admin, /_next, /api (or raise to ≥300 requests/minute) | Cloudflare dashboard |
-| Y-17 | Razorpay dashboard: make sure **Subscriptions** (and UPI AutoPay) are enabled, and the webhook to /api/subscriptions/webhook includes subscription.activated, charged, halted, pending, cancelled and completed | Razorpay dashboard |
 | Y-16 | Ask Azure for a higher email limit: steps and ready-to-paste text in [`azure-email-limit-request.md`](azure-email-limit-request.md) (portal only: the CLI/API refuse tickets on the free support plan, tried 30 Nov). Domain is verified (SPF, DKIM). Asking 100/min, 1,000/hour. Tell me when approved and I raise BULK_EMAILS_PER_HOUR | Azure portal |
 | Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
 | Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
 | Y-14 | After P6-07 ships: set up two-step sign-in on your admin account (authenticator app) and keep the backup codes safe | Profile → Security |
-| Y-11 | Confirm the homepage claims "2,000+ Certified Students" and "8+ Years Teaching" and the footer's "Learners from 50+ Countries" (kept as they are; editable in Settings → Website & SEO → Homepage / Footer) | Admin |
+| Y-11 | Confirm the homepage claims as they read now (25 Dec): "from 230+ Google reviews · 10K+ learners" and the footer's "Learners from 50+ Countries" (the old "2,000+ Certified Students" / "8+ Years Teaching" are gone). Editable in Settings → Website & SEO | Admin |
 | Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
@@ -234,6 +231,46 @@ Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
 | MV-03 | done (#359) | Handed over: files and suggested captions in `docs/marketing/whatsapp-status/README.md` | Marketing | Claude |
 | MV-04 | todo | **Post it as your WhatsApp Status** (Claude posts nothing); re-check the numbers before re-posting later | Marketing | You |
 
+## TR · Website traffic: people and bots (owner, 30 Dec)
+
+Plan: BLUEPRINT v99.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| TR-00 | done | Decision (owner, 30 Dec): "instead of leaving bots out of the report, add a filter"; also keep crawlers off /login | Decision | You |
+| TR-00b | done | Decision (Claude, from the review): robots.txt blocks only /login and /signup; learner pages keep their `noindex` (earlier SEO rule in `models/seo_settings.py`) | Decision | Claude |
+| TR-01 | done (#532) | Record every visit labelled `person` / `bot` (migration on `site_visitors`, `site_page_views`) | Backend | Claude |
+| TR-02 | done (#532) | "Likely bot" (one view of /login or /signup, no referrer) worked out when reading, old days included | Backend | Claude |
+| TR-03 | done (#532) | Admin › Website traffic with a People / Bots / All filter | Full stack | Claude |
+| TR-04 | done (#532) | Dashboard tiles and morning email: people, with the bots count beside them | Full stack | Claude |
+| TR-05 | done (#532) | robots.txt always disallows /login, /signup and learner pages | Frontend | Claude |
+| TR-06 | done (#532) | Tests, screenshots, review, docs | QA + Docs | Claude |
+
+## LT · Lab test run: every lab guide run end to end (owner, 30 Dec)
+
+Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/lab-test-run.md`. Fixes in wm-content.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LT-00 | done | Decision (owner, 30 Dec): test-run every live course's labs, local first at no cost, cloud after sandbox accounts with budget alerts; order by enrolment, then exam prep | Decision | You |
+| LT-01 | in_progress | Inventory (1,314 labs by env) and order by enrolment; results format; plan (this section) | Planning | Claude |
+| LT-10 | in_progress | Run: Docker, Linux, LFCS | Content QA | Claude |
+| LT-11 | in_progress | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
+| LT-12 | in_progress | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
+| LT-13 | in_progress | Run: Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
+| LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-54) | Content QA | Claude |
+| LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
+| LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
+| LT-20 | in_progress | Static check: AWS labs (9 courses) | Content QA | Claude |
+| LT-21 | in_progress | Static check: Azure labs (10 courses incl. Azure Foundation) | Content QA | Claude |
+| LT-22 | in_progress | Static check: Google Cloud labs (7 courses) | Content QA | Claude |
+| LT-23 | in_progress | Static check: GitHub-UI labs | Content QA | Claude |
+| LT-24 | in_progress | Static check: browser, AI chat and document labs | Content QA | Claude |
+| LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-53) | Content QA | Claude |
+| LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-54) | Content QA | Claude |
+| LT-40 | in_progress | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
+| LT-41 | todo | Report `testing/lab-test-run.md`, re-record list, CHANGELOG, HANDOFF | Docs | Claude |
+
 ## Website review fixes (owner, 23 Dec)
 
 Plan: BLUEPRINT v58 · Review: `reviews/2026-12-22-site-review.md`.
@@ -257,7 +294,9 @@ Owner: "a lot of tools don't have proper images fixed for different courses." Of
 | TL-04 | done (#444) | Before/after screenshots desktop and phone, DB test, independent review; report | Quality | Claude |
 | TL-05 | todo | 11 tools with no official logo file found (AppArmor, Calico, Google Workspace, Grok Build, LVM, LinkedIn, Microsoft Copilot, SELinux, SeaweedFS, nftables, tcpdump): keep the neutral letter (owner decision 25 Dec), or the owner supplies files | Content | You |
 | TL-06 | done (#479, run 25 Dec) | 9 more tools with no logo, from course changes after the audit: Terraform Associate (cert), Amazon ECS, FastAPI, HCL, LangGraph, Maven, Model Context Protocol, Postman, SonarQube. Applied on live (set 9); AWS Foundation re-linked to CloudWatch after its rebuild dropped it | Publishing | Claude |
-| TL-07 | in_progress (#499) | Google Colab (new on AI for Beginners, 25 Dec): Simple Icons logo; Microsoft Copilot has no official file in our sources (→ TL-05). Live screenshots of four course pages, both themes | Publishing | Claude |
+| TL-07 | done (#499, run 25 Dec) | Google Colab logo set on live (`--apply`: set 1). Microsoft Copilot has no official file (→ TL-05). 16 live screenshots in `testing/tool-logos-audit/` | Publishing | Claude |
+| TL-08 | todo | 4 tools from the Docker: Zero to Pro and AI Builder rebuilds have no logo yet (`--missing`, 25 Dec): BuildKit, Docker Scout, GitHub Container Registry, Google Cloud Run. Add official files to `backend/app/scripts/data/tool_icons/manifest.json` and run `set_tool_icons`, or set them on Admin → Tools | Publishing | Claude |
+| TL-09 | todo | AWS Foundation's tool list is replaced on each course re-import (OC4), which drops Amazon CloudWatch; `set_tool_icons` re-linked it twice. Put CloudWatch in the course's own tool list in wm-content, then remove the `aws-foundation` entry from the manifest's `course_tools` | Content | Claude |
 
 ## UI · Tool logos readable in both themes (owner, 24 Dec)
 
@@ -304,8 +343,12 @@ Report `testing/pay-investigation.md`.
 |---|---|---|---|---|
 | PAY-01 | done (#413, run 51520221345) | Investigation: report `testing/pay-investigation.md`. Causes: UPI AutoPay not enabled for Subscriptions on the Razorpay account (code sets no limits); every deploy changes Server Action ids, breaking Buy/verify on open pages (131 deploys in 14 days; old id → 409 live); the payment webhook never completes orders (0 ever); a lost verify left the button spinning; verify + webhook could fulfil twice | Payments | Claude |
 | PAY-02 | done (#413) | Read-only `payment_health_check` admin script (counts only) | Ops | Claude |
-| PAY-03 | blocked (PR #416, owner decides) | Payment code: one atomic "mark paid", 10-minute reconcile loop for orders Razorpay captured in the last 48 h, buy buttons that survive a deploy | Payments | You |
-| PAY-04 | blocked (PR #415, owner decides) | Stable Server Action ids across deploys (needs GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) | Deploy | You |
+| PAY-03 | done (#416) | Payment code: one atomic "mark paid", 10-minute reconcile loop for orders Razorpay captured in the last 48 h, buy buttons that survive a deploy | Payments | Claude |
+| PAY-04 | done (#415) | Stable Server Action ids across deploys: owner added GitHub secret `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (25 Dec); checkout action ids checked unchanged across the next deploy | Deploy | Claude |
+| PAY-05 | done | Payment webhook on (owner, 25 Dec): the VM `.env` still had the placeholder `RAZORPAY_WEBHOOK_SECRET`; owner set a random one (`openssl rand -hex 32`), recreated the backend and added the Razorpay webhook `/api/payments/webhook` (`payment.captured`, `payment.failed`) with it. Endpoint live (bad signature → 400). Check after the next order: `payment_health_check` [B] shows webhook rows | Payments | You |
+| PAY-06 | todo | After the next real payment, run `payment_health_check` and confirm [B] lists webhook rows (secret matches); if not, the secrets differ | Ops | Claude |
+| PAY-07 | done | Premium auto-pay webhook on (owner, 25 Dec): Razorpay webhook `/api/subscriptions/webhook` with the six subscription events and the new secret; endpoint live (bad signature → 400). UPI AutoPay on Subscriptions is still Y-47 | Payments | You |
+| REC-01 | done | Owner-box recheck (25 Dec, live checks): Y-18 done (Cloudflare rate limit now skips `/_next/`, 100 per 10 s); Y-45 decided 23 Dec (CB27-03a, replaced, live as AZ-305 Exam Prep); Y-26 not needed (said so 23 Dec); Y-24/Y-25 not needed (AI course studio is being retired, P10-30); PAY-03 merged 24 Dec (#416). Still open after checking: Y-46 (AI-200 page still says AZ-204), Y-47 (no recurring UPI on the account), Y-51 (CI/CD search title still says GH-200), Y-13 (no Search Console tag on the homepage), Y-15 (main has no required checks) | Docs | Claude |
 
 ## Free previews and "free" wording (owner, 23 Dec)
 
@@ -393,6 +436,67 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-23 | todo | Certification page search titles: "<code> exam" first (today "Microsoft Certified: Azure Solutions Architect Expert" has no AZ-305; AZ-900 and AZ-104 lack "exam"). Page copy is PATH-06's data files: agree with that stream, then a search-title rule like the paths' | Frontend + content | Claude |
 | SEO-24 | done | Old classroom pages forward to their topic's learning path, not the catalog ("devops training online" ranked 6th on `/classrooms/devops-training-online`; the agentic AI one had 94 impressions) (#505; live 25 Dec: devops → /learning-paths/devops, AI → /learning-paths/ai) | Frontend | Claude |
 | SEO-25 | done | Every topic: leader rechecked (AWS → AWS Foundation; DevOps → the DevOps path page), leader search titles phrase-first and ≤ ~40 characters (wm-content; GitHub courses untouched), exam-heavy topic paths titled "<topic> Certification Path" ("aws certification": 1,009 impressions at position 7 went to the homepage); map in `docs/seo/keyword-map.md` (#505, wm-content #149; live 25 Dec) | Frontend + content | Claude |
+| SEO-26 | done | Words people search (Google suggestions, India, 25 Dec): "Course syllabus" heading on course pages, "course fee" by the price, exam fees with a rupee figure ("USD 150 (about ₹14,000)"), DevOps path description and FAQs for "devops course syllabus" / "devops roadmap" (#523; live 25 Dec, DevOps path text applied with update_learning_path) | Frontend + data | Claude |
+| SEO-27 | done | Mock-test pages show up to 25 free questions with explanations, no login (winners for "<exam> practice test" show 20–50; ours showed 5), using only questions already public on the topic pages (owner, 25 Dec); year in the title (live 25 Dec, #529). From `docs/seo/2026-12-25-competitor-analysis.md` | Full stack | Claude |
+| SEO-28 | todo | Articles that small sites rank with, each linking its hero page: DevOps roadmap 2027 (India), DevOps course syllabus, AWS certification path guide, AZ-104 30-day plan, CKA task-style questions, Terraform 004 changes | Content | Claude |
+| SEO-29 | todo | Honest backlinks: dev.to/Hashnode cross-posts, a free GitHub roadmap repo (no paid links). Owner 25 Dec: course-site listings (Class Central, Careers360, Shiksha) skipped for now, learner Google reviews not now | Research | Claude |
+| SEO-30 | done | Owner decision Y-51 (25 Dec): CI/CD with GitHub Actions search title → "CI/CD Course with GitHub Actions" (no GH-200 claim); only `page.seo_title`, course untouched. wm-content #161 | Decision | You |
+
+## Lab videos (LV, owner, 30 Dec)
+
+Owner: lab videos for the labs on all 63 live courses. Plan: BLUEPRINT v102 "Lab videos for every course", detail
+and costs [`lab-videos-plan.md`](lab-videos-plan.md). A lab's video is made only after the guide-testing session
+marks its guide pass or fixed. Never touch the lab recording VM; never force-push the renderer.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LV-00 | blocked | Decision: how labs without a video get one, (a) generated / (b) owner-recorded / (c) mix / (d) generated now, recordings later; English first or with Hindi (Y-55) | Decision | You |
+| LV-01 | done | Survey: 1,380 labs, 42 with a video (Azure Foundation, lab VM), YouTube lab videos off since P8-40, daily pipeline lessons-only and idle; labs split 770 terminal / 610 UI; learners per course (site_stats run 52805631579); options and costs (`lab-videos-plan.md`, BLUEPRINT v102) | Planning | Claude |
+| LV-02 | todo | Renderer: lab jobs in the daily pipeline (`jobs/labs/…`, `kind: "lab"`, lab upload/attach endpoints, published state by lab id), generated title and end cards from lab data (takes over P10-21's cards), no course name | Renderer | Claude |
+| LV-03 | todo | Renderer: `terminal` and `clicks` scenes, script-guide section, validate-jobs rules, sample renders with stills | Renderer | Claude |
+| LV-04 | todo | wm-content: `labs/<key>/video.json` format, validator, Sync to renderer writes lab jobs from the course's lab ids | Content tools | Claude |
+| LV-05 | todo | Gate: only labs whose row in `testing/lab-test-run/results/*.csv` (LT-xx) says `pass` or `fixed` get a script, written from wm-content `main` | Process | Claude |
+| LV-06 | todo | Write lab scripts by course, most learners first (Docker, SAA-C03, AZ-104, AZ-305, AI-200, AZ-900, SC-500, CI/CD, …), batches merged one course at a time | Content | Claude |
+| LV-07 | todo | Render through the daily pipeline; check stills from the start, middle and end of each video; test report `docs/testing/lv-lab-videos.md` | Video | Claude |
+| LV-08 | todo | Docs: HANDOFF (lab videos), renderer script guide, wm-content README, CHANGELOG, `labs-to-record.md` rows removed as videos attach; independent review | Docs | Claude |
+| LV-09 | todo | Azure Foundation lab cards name the course ("Azure Foundation · Hands-on lab"): neutral cards and default label, then `lab-render` again from the proxies in Blob (no VM), after the guide gate | Renderer | Claude |
+
+## LM · More labs: thin spots, capstones, timed exam sets (owner, 30 Dec)
+
+Owner: more labs on top of LAB-xx. Plan: BLUEPRINT v100; per-lab detail in [`labs-plan.md`](labs-plan.md) "More
+labs"; every new lab goes into [`labs-to-record.md`](labs-to-record.md) and is reported to the lab test-run session.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LM-00 | blocked | Decision: scope, capstone placement, capstone shape, capstone cost (Y-52) | Decision | You |
+| LM-01 | done | Gap analysis of the 17 "at target" courses (+ Docker, AI Builder, AWS Foundation), capstone and exam-set plan (BLUEPRINT v100) | Planning | Claude |
+| LM-02 | todo | Tell the lab test-run session every new key as each batch merges | Process | Claude |
+| LM-10 | todo | GH-200: +3 (JavaScript action, Docker container action, Actions Runner Controller) | Content | Claude |
+| LM-11 | todo | GH-500: +2 (custom patterns and validity checks; Copilot Autofix and a campaign) | Content | Claude |
+| LM-12 | todo | LFCS: +1 (sudoers, PAM password quality and lock-out) | Content | Claude |
+| LM-13 | todo | Kubernetes: Zero to Pro: +3 (own Helm chart, Pod hardening, monitoring) | Content | Claude |
+| LM-14 | todo | Terraform Associate: +5 (objectives 1, 2, 3, 5 and a real-cloud lab) | Content | Claude |
+| LM-15 | todo | Terraform: Zero to Pro: +3 (AWS, Azure, plan/apply in GitHub Actions with OIDC) | Content | Claude |
+| LM-16 | todo | Python: +2 (Lambda with S3, SQL and regex) | Content | Claude |
+| LM-17 | todo | AI Coding Assistants: +2 (MCP server with limited tools, prompt injection contained) | Content | Claude |
+| LM-18 | todo | Google Cloud Foundation: +3 (Pub/Sub, Cloud SQL, IAP) | Content | Claude |
+| LM-19 | todo | Docker: Zero to Pro: +2 (networks and volumes drill, buildx multi-platform) | Content | Claude |
+| LM-20 | todo | AI Builder: +2 (agent tracing and cost, checkpoint and resume) | Content | Claude |
+| LM-21 | todo | AWS Foundation: +3 (Session and Patch Manager, EventBridge and Step Functions, AWS Backup) | Content | Claude |
+| LM-30 | todo | Capstone, DevOps on AWS (DOP-C02): 4 milestone labs | Content | Claude |
+| LM-31 | todo | Capstone, DevOps on Azure (AZ-401): 4 milestone labs | Content | Claude |
+| LM-32 | todo | Capstone, secured Kubernetes platform (Platform Engineering): 4 milestone labs | Content | Claude |
+| LM-33 | todo | Capstone, secure AWS baseline (SCS-C03): 4 milestone labs | Content | Claude |
+| LM-34 | todo | Capstone, Azure operations (AZ-104): 4 milestone labs | Content | Claude |
+| LM-35 | todo | Capstone, Google Cloud architecture (Professional Cloud Architect): 4 milestone labs | Content | Claude |
+| LM-36 | todo | Capstone, GenAI app on Bedrock (AIP-C01): 4 milestone labs | Content | Claude |
+| LM-37 | todo | Capstone, multi-agent system on Google Cloud (Agentic Architect): 4 milestone labs | Content | Claude |
+| LM-38 | todo | Capstone, FDE customer pilot (FDE Playbook): 4 milestone labs | Content | Claude |
+| LM-50 | todo | CKA: 2 full timed sets (120 min, scored) | Content | Claude |
+| LM-51 | todo | CKAD: 2 full timed sets | Content | Claude |
+| LM-52 | todo | CKS: 2 full timed sets | Content | Claude |
+| LM-53 | todo | LFCS: 2 full timed sets | Content | Claude |
+| LM-54 | todo | Terraform Associate: 2 timed drills (exam is multiple choice) | Content | Claude |
 
 ## Lab coverage: more hands-on labs (owner, 24 Dec)
 
@@ -405,7 +509,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-00 | done | Decision (owner brief, 24 Dec): target 1 lab per 3.5 lessons and 2 per exam domain (Agentic: every objective); guides now, videos later; no site code, no prices, no re-renders | Decision | You |
 | LAB-01 | done | Gap analysis of 53 courses (931 labs) and plan: 264 new labs in 36 courses (BLUEPRINT v86, `labs-plan.md`) | Planning | Claude |
 | LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
-| LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
+| LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`). 30 Dec: folded into LV (lab videos for every course; approach is Y-52) | Content | You |
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
 | LAB-11 | done | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6; 19 labs added (wm-content #111) | Content | Claude |
 | LAB-12 | done | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only; 18 labs added (wm-content #108) | Content | Claude |
@@ -459,11 +563,11 @@ lives in `wm-content`; this repo gets docs and the tracker.
 | CB50-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides and quizzes, saved through `tools/ingest_answers.py`: 34 new lessons, 12 quizzes, 15 lab guides on wm-content branch `claude/cb50-platform-sre`; lab commands checked against podinfo, Prometheus, Sloth and k6 in containers | Content | Claude |
 | CB50-04 | done | Validate (0 errors), `check` (0 problems), unit tests (108 pass), two independent reviews (sections 1-6: 18 findings; 7-12: 12 findings), every finding fixed and re-checked (wm-content #156) | Quality | Claude |
 | CB50-05 | done | Import: wm-content #156 dry run (34 new lessons, 12 shared, 15 labs, 12 quizzes), merged; import run 51735351524 created the course content as Coming soon | Content | Claude |
-| CB50-06 | in_progress | Renderer #137 merged (34 English jobs, all `course_title: ""`, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 34 (run 51736290088); `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB50-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB50-08 | in_progress | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo CD, Helm, GitHub tiles) and `set_course_images` | Content | Claude |
-| CB50-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb50-platform-sre.md`, CHANGELOG | Quality | Claude |
-| CB50-10 | todo | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about tool logos that show a letter | Publishing | Claude |
+| CB50-06 | done | Renderer #137 merged (34 English jobs, all `course_title: ""`, slug last in `jobs/order.txt`); `claim_video_lessons` claimed 34 (run 51736290088); `daily` 51738251960 dispatched by hand when nothing was running or waiting: all 34 succeeded; 46 of 46 lessons with video (run 51750968644) | Content | Claude |
+| CB50-07 | done | Every video names no course (P10-41/42): new jobs `course_title: ""`; the 12 reused videos rendered to opening and end stills with the current renderer: no course named (`testing/screenshots/cb50-reused-stills-1..2.jpg`; two LLMOps end cards say "Next: …", noted) | Quality | Claude |
+| CB50-08 | done | Cover image (render.js: Backstage centre; Kubernetes, Prometheus, Grafana, Argo, Helm, GitHub tiles, #516) and `set_course_images --replace` (run 51738016920); `/opengraph-image` checked | Content | Claude |
+| CB50-09 | done | Live checks desktop 1440 and iPhone 13 (course page, free lesson with video, free lab, paid lesson → login): no horizontal scroll, 0 console errors; report `testing/cb50-platform-sre.md`; CHANGELOG | Quality | Claude |
+| CB50-10 | done | Published at ₹129 (46 lessons): `set_course_price_and_publish` dry run 51751215297, `--apply` 51751499578 (1 launch announcement). Sloth, k6, Chaos Mesh and Backstage show a letter in "Tools you'll learn": told the parent | Publishing | Claude |
 ## Course build: GitOps with Argo CD (owner, 25 Dec)
 
 `gitops-with-argo-cd`, row 48 of `curriculum-resume.md` (existing empty Coming-soon shell, content filled), wave 10,
@@ -477,14 +581,14 @@ tracker.
 | CB48-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; reuse `gitops-argo.*` and `k8s-*`, new family `gitops.*`; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726323694): Coming soon, ₹0, 0 sections/lessons, 0 enrolments, 0 orders, 0 progress; sent to the parent. Nothing to replace; no duplicate course (CAPA is the exam course and stays) | Decision | You |
 | CB48-01 | done | Research 25 Dec: Argo CD 3.6.7 current (3.7.0-rc1 out), upgrade notes 2.14→3.0 … 3.5→3.6, Argo Rollouts 1.11.0, Image Updater 1.5.1, Argo CD Agent pre-1.0; registry `gitops-shared.md` with `gitops.01`–`.26` (wm-content #154) | Planning | Claude |
 | CB48-02 | done | Plan (BLUEPRINT v95): 12 sections, 52 lessons (26 new shared `gitops.*`, 3 course-only, 23 reused), 24 labs in a Codespace with kind and Argo CD 3.6, 12 quizzes; outline script `generator/inputs/outlines/gitops-with-argo-cd.py` | Planning | Claude |
-| CB48-03 | in_progress | Write lessons (`lesson.md`, `video.json`), lab guides (every command run against Argo CD 3.6.7) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
-| CB48-04 | todo | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding | Quality | Claude |
-| CB48-05 | todo | Import: wm-content PR dry run, merge (Coming soon) | Content | Claude |
-| CB48-06 | todo | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video | Content | Claude |
-| CB48-07 | todo | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos | Quality | Claude |
-| CB48-08 | todo | Cover image (render.js) and `set_course_images` | Content | Claude |
-| CB48-09 | todo | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb48-argocd.md`, CHANGELOG | Quality | Claude |
-| CB48-10 | todo | Price ₹149 (over 50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent about any tool showing a letter instead of a logo | Publishing | Claude |
+| CB48-03 | done | Written 25 Dec: 29 new lessons (`lesson.md`, `video.json`), 24 lab guides (run against Argo CD 3.6.7 in a test cluster, apart from the full namespace restore in 11-4 and the cluster rebuild and GitHub promotion in 12-1, written from tested parts), 12 quizzes; saved through `tools/ingest_answers.py` (wm-content #158) | Content | Claude |
+| CB48-04 | done | Validate 0 errors, `check` 0 problems, unit tests OK; two independent reviews. Sections 1–6: 3 must-fix (Image Updater override needed `manifestTargets.kustomize.name`, retested live; pushes rejected after CI commits; lesson title named the course), 6 should-fix fixed. Sections 7–12: 2 must-fix (restart lost the sealing key and hand-set state; capstone narration named an exam), 6 should-fix fixed. Also fixed: the ApplicationSet finalizer before deleting `argocd` in 11-4 (wm-content #158) | Quality | Claude |
+| CB48-05 | done | Import: wm-content #158 dry run, merge (Coming soon); Import to the site run 51745599972: 12 sections, 29 new lessons, 23 shared, 24 labs, 12 quizzes, 120 questions, 2 free previews | Content | Claude |
+| CB48-06 | done | Renderer #138: 29 English jobs, `course_title: ""`, slug last in `jobs/order.txt`; `claim_video_lessons` (51746989054) claimed 29; a `daily` run was already running and one pending, so none dispatched by hand; daily runs 51749571082 and 51751089026 published all 29 | Content | Claude |
+| CB48-07 | done | 23 reused jobs: `course_title` "", no exam or course named; opening and end stills of all 23 viewed, no course name (`testing/screenshots/cb48-reused-stills-*.jpg`) | Quality | Claude |
+| CB48-08 | done | Cover already existed (Argo mark with Kubernetes, Git, GitHub, Helm, Actions tiles); kept, no `set_course_images` needed | Content | Claude |
+| CB48-09 | done | Live checks before and after publishing, desktop 1440 and iPhone 13: course page, free lesson 01, free lab 01-1, a paid lesson; no horizontal scroll, 0 console errors; report `testing/cb48-argocd.md`, CHANGELOG (this PR) | Quality | Claude |
+| CB48-10 | done | Published at ₹149: dry run 51757035672, `--apply` 51757103575 (1 launch announcement). Sealed Secrets and External Secrets Operator show a letter instead of a logo; told the parent | Publishing | Claude |
 
 ## Course build: Prompting for Professionals (old course rebuild) (owner, 24–25 Dec)
 
@@ -567,6 +671,49 @@ CURRENT price. Built from the shared AWS library (every lesson reused, each alre
 | OC4-06 | done | Reused lessons' jobs checked: `course_title` "", no course or exam wording (aws-ops.02 and sysops.19 left out); stills were checked when their own courses shipped | Quality | Claude |
 | OC4-07 | done | Live checks desktop 1440 and iPhone 13 (course, lesson, lab; 0 youtube iframes on 75 pages), report `testing/oc4-aws-foundation.md`, CHANGELOG | Quality | Claude |
 | OC4-08 | done | Price kept: PUBLISHED at ₹75 throughout (rebuild_published keeps status and price; confirmed by learner records and the live page) | Publishing | Claude |
+
+## Course build: Ansible: Zero to Pro (owner, 25 Dec)
+
+`ansible-for-beginners`, row 47 of `curriculum-resume.md` (existing Coming-soon course, content replaced), wave 10,
+its own session (brief `docs/briefs/cb47.md`; plan BLUEPRINT "Course build: Ansible: Zero to Pro"). Written in the
+session, no API key. Not an exam course: no mock-test pack. Owns the shared `ansible.*` lessons (registry wm-content
+`generator/inputs/ansible-shared.md`). Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB47-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key; English only; shared `ansible.*` lessons; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726374682): Coming soon, ₹250, 26 old lessons (no videos), 1 quiz, 0 labs; 30 enrolments (29 manual, 1 free), one ₹0 order, no progress or other learner records → replace, everyone keeps access; counts sent to the parent. No shorter duplicate Ansible course to retire | Decision | You |
+| CB47-01 | done (wm-content #153) | Research 25 Dec: ansible-core 2.22.1, Ansible 15.1.0, the 2.19–2.22 changes, navigator/builder/lint/Molecule 26.x, AWX paused, AAP 2.7; registry `ansible-shared.md` with `ansible.01`–`.39` (wm-content #153) | Planning | Claude |
+| CB47-02 | done (wm-content #153) | Plan: 12 sections, 44 lessons (39 new shared, 2 course-only, 3 reused), 21 labs in a Codespace managing a Docker fleet (Ubuntu 24.04 and Rocky Linux 10 with SSH and systemd), 12 quizzes; outline script `generator/inputs/outlines/ansible-for-beginners.py` | Planning | Claude |
+| CB47-03 | done (wm-content #160) | Write lessons (`lesson.md`, `video.json`), lab guides (every command run with ansible-core 2.22) and quizzes, saved through `tools/ingest_answers.py` | Content | Claude |
+| CB47-04 | done (wm-content #160) | Validate, `check`, unit tests, two independent reviews (sections 1–6, 7–12); fix every finding (validate 0/0, check 0, unit tests OK; review 2: 1 high, 5 medium, 5 low, all fixed) | Quality | Claude |
+| CB47-05 | done (wm-content #160) | Import: merge (Coming soon), replace dry run, replace import with backup first; enrolments unchanged (`course_learner_records`) (push import ok; replace run 51747558107, backup `course-backups/` first; 26 old lessons, 1 quiz, 6 sections removed; enrolments still 30, run 51747650629) | Content | Claude |
+| CB47-06 | done (renderer #139) | Renderer sync (English only, `course_title: ""`), slug in `jobs/order.txt`; `claim_video_lessons`; `daily` runs by hand under the queue rule until every lesson has its video (renderer #139: 41 jobs, all `course_title: ""`, slug last in `order.txt`; claim run 51748148585: 41 lessons; no `daily` dispatched by hand: one was always pending (queue rule); all 41 published, 44/44 with video, run 51757590066) | Content | Claude |
+| CB47-07 | done | Every video names no course (P10-41/42): reused lessons' jobs checked; opening and end stills of reused videos (the 3 reused videos were published after the 22 Dec re-render cutoff; stills rendered with the current renderer show only the brand, lesson title and subtitle; narration search found no course name; `testing/screenshots/cb47-reused-stills.jpg`) | Quality | Claude |
+| CB47-08 | done (#519; run 51749499573) | Cover image (render.js) and `set_course_images --replace` | Content | Claude |
+| CB47-09 | done (`testing/cb47-ansible.md`) | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb47-ansible.md`, CHANGELOG | Quality | Claude |
+| CB47-10 | done (₹129; runs 51757681444, 51964351504) | Price ₹129 (35–50 lessons) and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent any tool showing a letter instead of a logo | Publishing | Claude |
+
+## Course build: Observability: Prometheus, Grafana and OpenTelemetry (owner, 25 Dec)
+
+`observability-prometheus-grafana-opentelemetry`, row 49 of `curriculum-resume.md` (existing Coming-soon course,
+content replaced), wave 10, its own session (brief `docs/briefs/cb49.md`; plan BLUEPRINT "Course build: Observability"). Written in
+the session, no API key. Not an exam course: no mock-test pack. Reuses the CB7 Prometheus lessons (`obs-prometheus.*`,
+`obs-grafana.*`, `core-obs.*`) and owns the new shared `obs.*` family (registry wm-content
+`generator/inputs/obs-shared.md`). Content lives in `wm-content`; this repo gets docs and the tracker.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB49-00 | done | Decisions (owner, 22–25 Dec, brief): one session end to end; written in the session (at most 1 subagent at a time), no API key, no paid Curriculum run; English only; reuse CB7 and `k8s-*` lessons, own `obs.*`; render by hand under the queue rule; publish by size once every lesson has its video. Learners (run 51726335214): Coming soon, ₹0, 0 sections, 0 lessons, 0 enrolments, 0 orders, no learner records → nothing to replace, the import fills it; no shorter duplicate course to retire; counts sent to the parent | Decision | You |
+| CB49-01 | done | Research 25 Dec (Prometheus 3.17, Alertmanager 0.35, Grafana 13.4 with dynamic dashboards and Git Sync GA, Collector 0.167, OTel Python 1.46, OBI 1.0, profiles signal alpha, Loki 3.7, Promtail EOL 2 Mar 2026, Alloy 1.23, Tempo 3.x new architecture, Jaeger 2.23, kube-prometheus-stack 96) and registry `obs-shared.md` with `obs.01`–`.23` (wm-content #150) | Planning | Claude |
+| CB49-02 | done | Plan: 16 sections, ~58 lessons (23 new shared `obs.*`, 3 course-only, ~32 reused), ~22 labs (Docker Compose in a Codespace; two in a kind cluster), 16 quizzes; outline script `generator/inputs/outlines/observability-prometheus-grafana-opentelemetry.py` | Planning | Claude |
+| CB49-03 | done | Write lessons (`lesson.md`, `video.json`), lab guides (every command run in this sandbox on the pinned images) and quizzes, saved through `tools/ingest_answers.py`. 58 lessons, 24 labs, 16 quizzes; Kubernetes labs run end to end on a GitHub runner (kind can't run in the sandbox) | Content | Claude |
+| CB49-04 | done | Validate, `check`, unit tests, two independent reviews (split by sections); fix every finding. Done 25 Dec: sections 1–8 (5 must-fix, 10 should-fix, nits) and 9–16 (2 must-fix, 11 should-fix, nits), all fixed or answered; quiz option lengths balanced (wm-content #159) | Quality | Claude |
+| CB49-05 | done | Import: merge (Coming soon), check the course page. wm-content #159, Import run 51745536042: 16 sections, 26 new lessons, 32 shared, 24 labs, 16 quizzes; live page Coming soon | Content | Claude |
+| CB49-06 | done | Renderer sync (`course_title: ""`), slug in `jobs/order.txt`, `claim_video_lessons`, `daily` runs under the queue rule until every lesson has its video. Done 25 Dec: renderer #138 (26 jobs, `course_title` ""), `order.txt`, claimed 26 (run 51746859176), daily run 51749571082 published 26 of 26; 58 of 58 lessons have videos | Content | Claude |
+| CB49-07 | done | Reused lessons' jobs checked (no course name), opening and end stills of reused videos (P10-42). Done 25 Dec: 32 reused jobs `course_title` "", stills of all 32 (wm-lms #518) and 2 new videos show no course name | Quality | Claude |
+| CB49-08 | done | Cover image (render.js) and `set_course_images`. Done 25 Dec: new cover (wm-lms #518), `set_course_images --replace` run 51748472527 | Content | Claude |
+| CB49-09 | done | Live checks desktop 1440 and iPhone 13 (course page, a lesson, a lab), report `testing/cb49-observability.md`, CHANGELOG. Done 25 Dec: course, lesson 1 and lab 1 at 1440 and iPhone 13, no horizontal scroll, 0 console errors; report `docs/testing/cb49-observability.md`, CHANGELOG | Quality | Claude |
+| CB49-10 | done | Price by size and publish (`set_course_price_and_publish`, dry run then `--apply`); tell the parent which tools show a letter instead of a logo. Done 25 Dec: published at ₹149 (dry run 51752629167, `--apply` 51752816148, one launch announcement); Grafana Loki, Tempo and Alloy show a letter, told the parent | Publishing | Claude |
 
 ## Course build: Docker: Zero to Pro (old course rebuild) (owner, 24 Dec)
 

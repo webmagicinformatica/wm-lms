@@ -16,18 +16,25 @@ export function AnalyticsRangePicker({
   range,
   startDate,
   endDate,
+  basePath = "/admin/analytics",
+  keep = {},
 }: {
   range: AnalyticsRangeKey;
   startDate?: string;
   endDate?: string;
+  /** Page the presets link to (Website traffic reuses this picker, TR-03). */
+  basePath?: string;
+  /** Other query params to carry over, e.g. the traffic page's audience filter. */
+  keep?: Record<string, string>;
 }) {
+  const keepQuery = new URLSearchParams(keep).toString();
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="flex gap-1 rounded-md border border-border p-1">
         {PRESETS.map((preset) => (
           <Link
             key={preset.key}
-            href={`/admin/analytics?range=${preset.key}`}
+            href={`${basePath}?range=${preset.key}${keepQuery ? `&${keepQuery}` : ""}`}
             className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
               range === preset.key
                 ? "bg-accent text-accent-foreground"
@@ -41,12 +48,15 @@ export function AnalyticsRangePicker({
 
       <form method="get" className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
         <input type="hidden" name="range" value="custom" />
+        {Object.entries(keep).map(([name, value]) => (
+          <input key={name} type="hidden" name={name} value={value} />
+        ))}
         <input
           type="date"
           name="start_date"
           defaultValue={startDate}
           required
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-2 py-1.5 text-sm sm:flex-none"
+          className="min-w-[8.5rem] flex-1 basis-[8.5rem] rounded-md border border-border bg-surface px-2 py-1.5 text-sm sm:flex-none sm:basis-auto"
         />
         <span className="text-sm text-muted">to</span>
         <input
@@ -54,7 +64,7 @@ export function AnalyticsRangePicker({
           name="end_date"
           defaultValue={endDate}
           required
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-2 py-1.5 text-sm sm:flex-none"
+          className="min-w-[8.5rem] flex-1 basis-[8.5rem] rounded-md border border-border bg-surface px-2 py-1.5 text-sm sm:flex-none sm:basis-auto"
         />
         <button
           type="submit"

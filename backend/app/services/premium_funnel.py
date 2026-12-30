@@ -42,6 +42,7 @@ from app.models.mock_test import MockReadinessAttempt
 from app.models.order import Order, OrderStatus
 from app.models.premium_click import PremiumClick
 from app.models.site_visit import SiteVisitor
+from app.services.site_visits import is_person
 from app.models.user import Role, User
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -167,7 +168,10 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
     days = days if days in RANGES else 30
     start_day, end_day, start_dt = window(days)
 
-    visitors = await db.scalar(select(func.count()).select_from(SiteVisitor).where(SiteVisitor.day >= start_day)) or 0
+    # People only (TR-04): bots that name themselves or only open the login page aren't visitors.
+    visitors = await db.scalar(
+        select(func.count()).select_from(SiteVisitor).where(SiteVisitor.day >= start_day, is_person())
+    ) or 0
     signups = await db.scalar(
         select(func.count(User.id)).where(User.created_at >= start_dt, User.role == Role.STUDENT)
     ) or 0
