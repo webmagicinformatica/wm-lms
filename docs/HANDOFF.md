@@ -795,8 +795,9 @@ takes a bundle file).
     on and commits: the caller must re-check (`/ids`), not assume nothing happened. A dry run's `mapping` holds ids
     that were rolled back: never store it.
   - `GET /api/content-library/courses/{slug}/ids` → `{slug, status, lessons: {key: lesson_id}, labs: {key: lab_id},
-    videos: {key: {video, pipeline, hi, claimed}}}` (keyed rows linked to that course; lab keys in their global form
-    `<slug>.lab-<key>`) for the renderer sync (P10-13, section "Renderer sync" above). 404 for an unknown course.
+    videos: {key: {video, pipeline, hi, claimed}}, lab_videos: {lab key: {video, pipeline, hi}}}` (keyed rows linked
+    to that course; lab keys in their global form `<slug>.lab-<key>`) for the renderer sync (P10-13, section "Renderer
+    sync" above; `lab_videos` since LV-04, for lab walkthrough jobs). 404 for an unknown course.
   - `GET /api/content-library/courses` → `[{slug, title, status, sections, lessons, keyed_lessons, labs}]` for
     courses that have at least one keyed lesson.
 - **How wm-content calls it**: its workflow builds the bundle from `courses/<slug>.yaml`, posts it with

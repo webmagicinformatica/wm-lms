@@ -49,12 +49,21 @@ class LessonVideoState(BaseModel):
     claimed: bool = Field(description="the lesson has a live video pipeline claim (uploads need one until P10-20)")
 
 
+class LabVideoState(BaseModel):
+    """What a keyed lab already has, for the renderer sync's lab jobs (LV-04)."""
+
+    video: bool = Field(description="the lab has a walkthrough video (any source)")
+    pipeline: bool = Field(description="that video is the pipeline's own Blob upload")
+    hi: bool = Field(description="the lab has an attached Hindi track")
+
+
 class CourseIds(BaseModel):
     slug: str
     status: str
     lessons: dict[str, UUID]
     labs: dict[str, UUID]
     videos: dict[str, LessonVideoState] = Field(description="lesson key -> what the lesson already has")
+    lab_videos: dict[str, LabVideoState] = Field(default_factory=dict, description="lab key -> what the lab already has (LV-04)")
 
 
 class LibraryCourse(BaseModel):
