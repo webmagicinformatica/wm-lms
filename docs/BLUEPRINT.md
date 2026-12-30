@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 99** · 30 Dec 2026
+**Version 100** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -3111,6 +3111,54 @@ JavaScript, so the visit beacon counts them; bots that name themselves are throw
 - **TR-06 Tests, screenshots (desktop, phone, 320 px), review, docs** (admin guide, HANDOFF, CHANGELOG).
 
 Not doing: blocking bots at Cloudflare (Bot Fight Mode can challenge Razorpay's webhooks and API clients).
+
+### More labs: thin spots, capstone projects and timed exam sets (`LM-xx`) · improved before building (v100)
+
+Owner (30 Dec): more labs, on top of the 264 added on 24–29 Dec (LAB-xx). Three parts, proposed with numbers;
+the owner picks (LM-00, Y-52). Per-lab detail: [`labs-plan.md`](labs-plan.md), "More labs (LM-xx)".
+
+- **Found on 30 Dec** (wm-content `courses/*.yaml`, counted section by section):
+  - The 24 Dec count skipped courses "at target". Most really are well covered (Git 42 labs / 60 lessons, Linux
+    26/38, DevSecOps 44/77, CI/CD 37/62, n8n 22/47, GH-900 27/59, Interview Prep, FDE, Azure Foundation: every
+    section has a lab). **Thin spots remain in 12 courses**: GH-200 has only composite actions (the exam also
+    asks JavaScript and Docker container actions) and no autoscaling runners; Kubernetes: Zero to Pro has one lab
+    for security and one for packaging; **Terraform Associate has 16 labs for 59 lessons and objectives 1, 2, 3
+    and 5 have one lab each** (its course file has no exam block, so the 24 Dec domain rule never ran on it);
+    **none of the 32 Terraform labs (both courses) creates anything on a real cloud** (Docker and local providers in a Codespace; HCP Terraform for remote runs); Google Cloud Foundation has no
+    Pub/Sub, Cloud SQL or IAP lab; AWS Foundation has one lab each for messaging, operations and security;
+    Docker, Python, AI Builder, AI Coding Assistants, GH-500 and LFCS (users and PAM) have one section each with
+    one lab for 4–8 lessons.
+  - **Capstones:** 10 courses end with a capstone, all inside one tool (Git, Docker, Terraform, Kubernetes,
+    CI/CD, DevSecOps, n8n, AI Builder, Linux, Platform). **None of the 9 career paths has a cross-tool,
+    portfolio-sized project** (for example Terraform + CI/CD + monitoring on a real cloud).
+  - **Exam sets:** CKA, CKAD, CKS and LFCS each have **one** mini mock (40–60 minutes, about 8 tasks); the real
+    exams are 2 hours with 15–20 tasks. Terraform Associate (004) is **multiple choice, 1 hour** (HashiCorp's
+    certification page, checked 30 Dec), so it gets timed drills, not a performance set.
+- **Proposal: 77 new labs.**
+  1. **Thin spots: 31 labs in 12 courses** (GH-200 3, GH-500 2, LFCS 1, Kubernetes 3, Terraform Associate 5,
+     Terraform: Zero to Pro 3, Python 2, AI Coding Assistants 2, Google Cloud Foundation 3, Docker 2, AI Builder 2,
+     AWS Foundation 3). Nothing for the 9 courses that are covered.
+  2. **Capstone projects: 9, one per career path, 4 milestone labs each (36 labs)**, placed in the path's anchor
+     course: DevOps on AWS (Terraform 3-tier app + GitHub Actions OIDC + CloudWatch, DOP-C02), DevOps on Azure
+     (Bicep + pipeline + Application Insights, AZ-401), a secured Kubernetes platform (Argo CD, Kyverno,
+     cert-manager, SLO alerts, Platform Engineering), a secure AWS baseline (SCPs, org trail, GuardDuty, Security
+     Hub, auto-remediation, SCS-C03), Azure operations (hub-spoke, scale set, backup and restore, policy,
+     AZ-104), a reviewed Google Cloud architecture (Cloud Run, Firestore, Pub/Sub, load balancer, Cloud Armor, a DR
+     drill, Professional Cloud Architect), a GenAI app on Bedrock (RAG, guardrails, evals in CI, AIP-C01), a
+     multi-agent system on Google Cloud (ADK, A2A, Model Armor, Agentic Architect), and an FDE customer pilot
+     (messy data to a deployed, evaluated assistant, FDE Playbook). Each: a brief (the story and the architecture),
+     milestones, acceptance checks per milestone, a stretch goal, the cost and clean-up. The AI-Powered
+     Professional path gets none (n8n's capstone already fits it).
+  3. **Timed exam sets: 10 labs.** Two full-length sets each for CKA, CKAD, CKS and LFCS (120 minutes, 15–17
+     weighted tasks, a setup script that seeds the scenario and a check script that scores it), and two 30-minute
+     Terraform Associate drills (predict the plan, fix the configuration).
+- **Rules (as LAB-xx):** `guide.md` + `meta.json`, next free key in the section, existing keys never change;
+  free tier or a few rupees (a capstone states its cost; target under ₹100 if finished in one sitting);
+  clean-up steps; product names and UI checked against the official docs on the day; each lab added to
+  `labs-to-record.md`; wm-content "Library checks" and an "Import to the site" dry run pass; a different agent
+  reviews each batch for technical accuracy before merge; the test-run session is told every new key. Written in
+  session (no API key, 22 Dec rule). No lab page or renderer changes, no site code.
+- **Order (proposed):** exam sets (part 3) → thin spots (part 1) → capstones (part 2); one PR per course or capstone.
 
 ## 3. Decisions agreed
 
