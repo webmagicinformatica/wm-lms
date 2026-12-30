@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 265 | 0 | 96 | 17 |
+| 267 | 1 | 93 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -450,10 +450,10 @@ marks its guide pass or fixed. Never touch the lab recording VM; never force-pus
 |---|---|---|---|---|
 | LV-00 | blocked | Decision: how labs without a video get one, (a) generated / (b) owner-recorded / (c) mix / (d) generated now, recordings later; English first or with Hindi (Y-55) | Decision | You |
 | LV-01 | done | Survey: 1,380 labs, 42 with a video (Azure Foundation, lab VM), YouTube lab videos off since P8-40, daily pipeline lessons-only and idle; labs split 770 terminal / 610 UI; learners per course (site_stats run 52805631579); options and costs (`lab-videos-plan.md`, BLUEPRINT v102) | Planning | Claude |
-| LV-02 | todo | Renderer: lab jobs in the daily pipeline (`jobs/labs/…`, `kind: "lab"`, lab upload/attach endpoints, published state by lab id), generated title and end cards from lab data (takes over P10-21's cards), no course name | Renderer | Claude |
-| LV-03 | todo | Renderer: `terminal` and `clicks` scenes, script-guide section, validate-jobs rules, sample renders with stills | Renderer | Claude |
-| LV-04 | todo | wm-content: `labs/<key>/video.json` format, validator, Sync to renderer writes lab jobs from the course's lab ids | Content tools | Claude |
-| LV-05 | todo | Gate: only labs whose row in `testing/lab-test-run/results/*.csv` (LT-xx) says `pass` or `fixed` get a script, written from wm-content `main` | Process | Claude |
+| LV-02 | done (renderer #140) | Renderer: lab jobs in the daily pipeline (`jobs/<slug>/lab-<nn>-<lab_id>.json`, `kind: "lab"`, lab upload/attach endpoints, published state by lab id), generated title and end cards from lab data (takes over P10-21's cards), no course name | Renderer | Claude |
+| LV-03 | done (renderer #140) | Renderer: `terminal` and `clicks` scenes, script-guide section, validate-jobs rules, sample renders with stills | Renderer | Claude |
+| LV-04 | in_progress (wm-lms #537, wm-content #163) | wm-content: `labs/<key>/video.json` format, validator, Sync to renderer writes lab jobs from the course's lab ids | Content tools | Claude |
+| LV-05 | todo | Gate: only labs whose entry in `testing/lab-test-results.json` (LT-xx) says `pass` or `fixed` get a script, written from wm-content `main`; generated videos need `how: run` (a static pass suits owner recordings only) | Process | Claude |
 | LV-06 | todo | Write lab scripts by course, most learners first (Docker, SAA-C03, AZ-104, AZ-305, AI-200, AZ-900, SC-500, CI/CD, …), batches merged one course at a time | Content | Claude |
 | LV-07 | todo | Render through the daily pipeline; check stills from the start, middle and end of each video; test report `docs/testing/lv-lab-videos.md` | Video | Claude |
 | LV-08 | todo | Docs: HANDOFF (lab videos), renderer script guide, wm-content README, CHANGELOG, `labs-to-record.md` rows removed as videos attach; independent review | Docs | Claude |
