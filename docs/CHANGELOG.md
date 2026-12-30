@@ -2,7 +2,6 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
-
 ## 30 Dec 2026 (Website traffic: people and bots, TR-01..05)
 
 - New admin page **Overview → Website traffic**: visitors and page views per day, top pages, landing pages and
@@ -23,6 +22,17 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   Rocky Linux containers, ending with a full rebuild in one command. There is a quiz after every section. The 26 old
   placeholder lessons were replaced; the 30 enrolled learners keep access. Test report: `docs/testing/cb47-ansible.md`
   (wm-content #160, renderer #139, wm-lms #519).
+
+## 25 Dec 2026 (Terraform Associate (004) Exam Prep, CB46)
+
+- **HashiCorp Terraform Associate (004) Exam Prep is live at ₹149.** 59 short video lessons in 12 sections, one per
+  exam objective plus a start and a final review: Terraform 1.12 and HCP Terraform, what changed from 003, the CLI
+  commands and flags, the common traps and a last-week plan. 16 written labs run in your own GitHub Codespace with
+  Terraform 1.12 and Docker (no cloud account), two more use the free HCP Terraform plan, and every section ends with a
+  quiz. The older "Terraform Associate 004 prep" page now leads here, and its learner keeps access.
+- **Terraform Associate practice exams refreshed:** two 57-question exams weighted by the 004 objectives, with the new
+  004 topics (ephemeral values and write-only arguments, Vault, custom conditions, HCP Terraform projects, health
+  assessments). Test report: `docs/testing/cb46-terraform-associate.md` (wm-content #155, renderer #136, wm-lms #515).
 
 ## 25 Dec 2026 (25 free practice questions on every practice-test page, SEO-27)
 
