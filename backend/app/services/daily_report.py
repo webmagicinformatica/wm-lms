@@ -1,7 +1,8 @@
 """Daily report email to the admin notification address: yesterday's numbers
 (India time) compared with the day before, sent each morning.
 
-Visitors, page views, top pages and referrers (app.services.site_visits),
+Visitors, page views, top pages and referrers (app.services.site_visits;
+people only, with the number of bot visits beside them, TR-04),
 new sign-ups, enrollments and top courses, active learners, lessons
 completed, certificates issued, quiz attempts and pass rate, new push
 subscribers, contact messages, "Notify me" sign-ups, new lesson ratings with
@@ -29,13 +30,13 @@ from app.models.error_log import AppErrorLog
 from app.models.lesson_progress import LessonProgress
 from app.models.notifications import NotificationDelivery, PushSubscription
 from app.models.quiz_attempt import QuizAttempt
-from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.youtube_click import YouTubeClick
 from app.models.user import Role, User
 from app.services.email_layout import AMBER, FONT, INK, LINE, MUTED, TEXT, button
 from app.services.premium_autopay import autopay_counts_between
 from app.services.premium_notifications import new_members_between
 from app.services.ratings import ReviewRow, reviews_between
+from app.services import site_visits
 from app.services.site_visits import IST, today_ist
 
 logger = logging.getLogger(__name__)
@@ -73,6 +74,8 @@ class DayStats:
     reminders_sent: int
     reminders_worked: int
     youtube_clicks: int = 0
+    # Named + likely bots (TR-04); visitors/page_views above are people.
+    bot_visitors: int = 0
 
 
 async def collect(db: AsyncSession, day: date) -> DayStats:
@@ -81,11 +84,8 @@ async def collect(db: AsyncSession, day: date) -> DayStats:
     def between(col):
         return (col >= start, col < end)
 
-    visitors, page_views = (
-        await db.execute(
-            select(func.count(), func.coalesce(func.sum(SiteVisitor.page_views), 0)).where(SiteVisitor.day == day)
-        )
-    ).one()
+    traffic = await site_visits.visitor_counts(db, day, day)
+    visitors, page_views = traffic["people"], traffic["people_page_views"]
     quiz_attempts, quiz_passed = (
         await db.execute(
             select(func.count(QuizAttempt.id), func.count(QuizAttempt.id).filter(QuizAttempt.passed)).where(
@@ -104,6 +104,7 @@ async def collect(db: AsyncSession, day: date) -> DayStats:
     return DayStats(
         visitors=int(visitors),
         page_views=int(page_views),
+        bot_visitors=int(traffic["bots"]),
         signups=await _count(
             db, select(func.count(User.id)).where(User.role == Role.STUDENT, *between(User.created_at))
         ),
@@ -258,23 +259,8 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
             .limit(5)
         )
     ).all()
-    top_pages = (
-        await db.execute(
-            select(SitePageView.path, SitePageView.views)
-            .where(SitePageView.day == day)
-            .order_by(SitePageView.views.desc())
-            .limit(8)
-        )
-    ).all()
-    referrers = (
-        await db.execute(
-            select(SiteVisitor.referrer_host, func.count())
-            .where(SiteVisitor.day == day, SiteVisitor.referrer_host != "")
-            .group_by(SiteVisitor.referrer_host)
-            .order_by(func.count().desc())
-            .limit(5)
-        )
-    ).all()
+    top_pages = await site_visits.top_pages(db, day, day, "people", limit=8)
+    referrers = await site_visits.referrers(db, day, day, "people", limit=5)
     totals = (
         await db.execute(
             select(
@@ -294,6 +280,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
     pretty = day.strftime("%A, %-d %B %Y")
     pass_rate = f"{round(now.quiz_passed / now.quiz_attempts * 100)}% passed" if now.quiz_attempts else ""
     pages_per_visitor = f"{now.page_views / now.visitors:.1f} pages per visitor" if now.visitors else ""
+    bots_note = f"{now.bot_visitors:,} bot visit{'s' if now.bot_visitors != 1 else ''} not counted (Admin › Website traffic)"
 
     attention = []
     if now.emails_failed:
@@ -319,6 +306,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
 {attention_html}
 <h2>Traffic</h2>
 {_tiles([("Visitors", now.visitors, before.visitors, pages_per_visitor), ("Page views", now.page_views, before.page_views)])}
+<p class="small">People only: {bots_note}.</p>
 <h2>Growth</h2>
 {_tiles([("New sign-ups", now.signups, before.signups), ("Enrollments", now.enrollments, before.enrollments),
          ("Notification subscribers", now.push_subscribers, before.push_subscribers), ("“Notify me” sign-ups", now.waitlist_signups, before.waitlist_signups)])}

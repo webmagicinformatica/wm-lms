@@ -19,16 +19,21 @@ class SiteVisitor(Base):
     first_path: Mapped[str] = mapped_column(String(200), default="/")
     referrer_host: Mapped[str] = mapped_column(String(120), default="")
     page_views: Mapped[int] = mapped_column(Integer, default=1)
+    # "person" or "bot" (a browser that names itself a bot, TR-01). "Likely
+    # bot" is worked out when reading (services/site_visits.py, TR-02).
+    kind: Mapped[str] = mapped_column(String(10), default="person", server_default="person")
     first_seen_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
 
 
 class SitePageView(Base):
-    """Page views per page per day (India time), for "top pages"."""
+    """Page views per page per day (India time) and kind ("person" or "bot"),
+    for "top pages"."""
 
     __tablename__ = "site_page_views"
 
     day: Mapped[date] = mapped_column(Date, primary_key=True)
     path: Mapped[str] = mapped_column(String(200), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10), primary_key=True, default="person", server_default="person")
     views: Mapped[int] = mapped_column(Integer, default=0)

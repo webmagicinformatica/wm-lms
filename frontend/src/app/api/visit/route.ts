@@ -9,7 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
  */
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json().catch(() => ({}))) as { path?: unknown; referrer?: unknown };
+    const body = (await request.json().catch(() => ({}))) as { path?: unknown; referrer?: unknown; automated?: unknown };
     const ip =
       request.headers.get("cf-connecting-ip") ??
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
@@ -25,6 +25,7 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         path: typeof body.path === "string" ? body.path.slice(0, 500) : "/",
         referrer: typeof body.referrer === "string" ? body.referrer.slice(0, 500) : "",
+        automated: body.automated === true,
       }),
       signal: AbortSignal.timeout(3000),
     });

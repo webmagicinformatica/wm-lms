@@ -229,10 +229,30 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 
-/** robots.txt from Admin → Website & SEO, plus the sitemap's address when the
- * admin text doesn't list one (SEO-01), so crawlers always find sitemap.xml. */
+/** Pages no search result needs, kept out of crawlers' way whatever the admin's
+ * robots text says (TR-05). Lesson and lab pages send logged-out crawlers to
+ * /login, so without this they load the login page thousands of times a day. */
+export const ALWAYS_DISALLOW = ["/login", "/signup", "/student", "/cart", "/checkout", "/complete-profile"];
+
+/** Adds the ALWAYS_DISALLOW lines the text doesn't have yet to its
+ * `User-agent: *` group (or a new one at the top). */
+export function withPrivateDisallows(robotsTxt: string): string {
+  const lines = robotsTxt.split("\n");
+  const has = (path: string) =>
+    lines.some((l) => new RegExp(`^\\s*disallow\\s*:\\s*${path.replace(/\//g, "\\/")}\\s*$`, "i").test(l));
+  const missing = ALWAYS_DISALLOW.filter((path) => !has(path)).map((path) => `Disallow: ${path}`);
+  if (missing.length === 0) return robotsTxt;
+  const star = lines.findIndex((l) => /^\s*user-agent\s*:\s*\*\s*$/i.test(l));
+  if (star === -1) return [`User-agent: *`, ...missing, "", ...lines].join("\n").trim();
+  lines.splice(star + 1, 0, ...missing);
+  return lines.join("\n");
+}
+
+/** robots.txt from Admin → Website & SEO with the private pages added
+ * (TR-05), plus the sitemap's address when the admin text doesn't list one
+ * (SEO-01), so crawlers always find sitemap.xml. */
 export function robotsWithSitemap(robotsTxt: string, siteUrl: string): string {
-  const text = robotsTxt.trim();
+  const text = withPrivateDisallows(robotsTxt.trim()).trim();
   if (/^\s*sitemap\s*:/im.test(text)) return `${text}\n`;
   const line = `Sitemap: ${siteUrl}/sitemap.xml\n`;
   return text ? `${text}\n\n${line}` : line;
