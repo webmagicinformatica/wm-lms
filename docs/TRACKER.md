@@ -12,6 +12,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 ## Resume here (for a new session)
 
+- **Lab test run (owner, 30 Dec):** rows LT-xx, plan BLUEPRINT v100, how-to `testing/lab-test-run/README.md`, results `testing/lab-test-run/results/`. Local labs run in the container first; cloud and GitHub-UI labs static-checked until Y-52 / Y-53.
 - **Lab coverage (owner, 24 Dec):** rows LAB-xx. 264 new labs in 36 courses, guides first, videos later (`labs-plan.md`, `labs-to-record.md`). Agentic course first, then highest gap; one stream per cloud.
 - **Phase 10 (19 Dec): content library and safer content.**
   - Plan: BLUEPRINT v25, Phase 10. Review: `reviews/2026-12-19-lessons-and-labs.md`. Owner decisions are row P10-00.
@@ -66,6 +67,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-52 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
+| Y-53 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
@@ -239,6 +242,31 @@ Plan: BLUEPRINT v99.
 | TR-04 | done (#532) | Dashboard tiles and morning email: people, with the bots count beside them | Full stack | Claude |
 | TR-05 | done (#532) | robots.txt always disallows /login, /signup and learner pages | Frontend | Claude |
 | TR-06 | done (#532) | Tests, screenshots, review, docs | QA + Docs | Claude |
+
+## LT · Lab test run: every lab guide run end to end (owner, 30 Dec)
+
+Plan: BLUEPRINT v100. Results: `testing/lab-test-run/results/`, report `testing/lab-test-run.md`. Fixes in wm-content.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LT-00 | done | Decision (owner, 30 Dec): test-run every live course's labs, local first at no cost, cloud after sandbox accounts with budget alerts; order by enrolment, then exam prep | Decision | You |
+| LT-01 | in_progress | Inventory (1,314 labs by env) and order by enrolment; results format; plan (this section) | Planning | Claude |
+| LT-10 | todo | Run: Docker, Linux, LFCS | Content QA | Claude |
+| LT-11 | todo | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
+| LT-12 | todo | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
+| LT-13 | todo | Run: Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
+| LT-14 | todo | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-53) | Content QA | Claude |
+| LT-15 | todo | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
+| LT-16 | todo | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
+| LT-20 | todo | Static check: AWS labs (9 courses) | Content QA | Claude |
+| LT-21 | todo | Static check: Azure labs (10 courses incl. Azure Foundation) | Content QA | Claude |
+| LT-22 | todo | Static check: Google Cloud labs (7 courses) | Content QA | Claude |
+| LT-23 | todo | Static check: GitHub-UI labs | Content QA | Claude |
+| LT-24 | todo | Static check: browser, AI chat and document labs | Content QA | Claude |
+| LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-52) | Content QA | Claude |
+| LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-53) | Content QA | Claude |
+| LT-40 | todo | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
+| LT-41 | todo | Report `testing/lab-test-run.md`, re-record list, CHANGELOG, HANDOFF | Docs | Claude |
 
 ## Website review fixes (owner, 23 Dec)
 
