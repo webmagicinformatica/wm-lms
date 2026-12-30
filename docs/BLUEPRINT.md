@@ -3175,7 +3175,7 @@ end to end. Guides live in wm-content (`labs/<key>/guide.md`, `meta.json`).
 ### More labs: thin spots, capstone projects and timed exam sets (`LM-xx`) · improved before building (v100)
 
 Owner (30 Dec): more labs, on top of the 264 added on 24–29 Dec (LAB-xx). Three parts, proposed with numbers;
-the owner picks (LM-00, Y-52). Per-lab detail: [`labs-plan.md`](labs-plan.md), "More labs (LM-xx)".
+the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail: [`labs-plan.md`](labs-plan.md), "More labs (LM-xx)".
 
 - **Found on 30 Dec** (wm-content `courses/*.yaml`, counted section by section):
   - The 24 Dec count skipped courses "at target". Most really are well covered (Git 42 labs / 60 lessons, Linux
@@ -3224,6 +3224,7 @@ the owner picks (LM-00, Y-52). Per-lab detail: [`labs-plan.md`](labs-plan.md), "
 
 | Date | Decision |
 |---|---|
+| 30 Dec | **More labs (LM-00, v101):** owner "go with recommended": all three parts (77 labs: 31 thin spots, 9 capstones × 4 milestone labs, 10 timed exam sets); a capstone's labs sit at the end of its anchor course's last section (no site code); up to about ₹100 per capstone, stated up front, with clean-up. Order: exam sets, thin spots, capstones. |
 | 25 Dec | **SEO owner answers (Y-51 and SEO-27/29):** the CI/CD with GitHub Actions course's search title becomes "CI/CD Course with GitHub Actions" (only the title; the course is untouched), so GH-200 searches go to the GH-200 course; practice-test pages show **25 free questions, using only questions already public** on the topic pages (not new ones, which would make about half of small packs like CKA free); **learner Google reviews: not now**; **listings on course sites: skip for now**. |
 | 25 Dec | **Ansible: Zero to Pro (CB47): replace the old lessons (brief rule, v97):** `course_learner_records` (run 51726374682) showed 30 active enrolments (29 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 26 old placeholder lessons are replaced on the safe import path (backup first); everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, ₹129 by size. |
 | 25 Dec | **Observability (CB49): nothing to replace (brief rule, v96):** `course_learner_records` (run 51726335214) showed an empty Coming-soon shell (no lessons, enrolments, orders or learner records), so the import fills it; no shorter duplicate course to retire. Written in the session, no API key, English only, ₹149 by size. |

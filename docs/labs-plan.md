@@ -115,7 +115,7 @@ Exact names and steps are checked against the official docs when each lab is wri
 `uvx google-agents-cli`, `agents-cli scaffold | eval run | deploy`; CX Agent Studio builds on the flow, page,
 route and state-handler model).
 
-## More labs (`LM-xx`, 30 Dec): proposed, waiting on the owner's pick
+## More labs (`LM-xx`, 30 Dec): owner chose the recommended options (LM-00)
 
 Plan: BLUEPRINT v100 "More labs". Owner decision: LM-00 / Y-52. Keys are the next free `K` in the named section;
 titles are working titles, checked against the official docs when each lab is written.
