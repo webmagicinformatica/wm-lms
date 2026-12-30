@@ -36,3 +36,10 @@ key,course,env,mode,result,notes,rerecord
 - Each stream works in its own wm-content worktree and branch (`lt/<stream>`), runs
   `python3 tools/validate.py --renderer .renderer` and the unit tests before its PR, and a different agent reviews
   the fixes before merge.
+
+## Shared status file for other sessions
+
+`docs/testing/lab-test-results.json` (on main) holds every live course's lab, keyed by lab key:
+`{ "status": "pass" | "fixed" | "blocked" | "untested", "checked", "how": "run" | "static", "note", "pr" }`.
+A lab moves out of `untested` only once its batch's wm-content PR is merged. The lab-videos session records a
+lab only when it is `pass` or `fixed`. Rebuilt from the CSVs with `build-json.py` (lead's scratch tooling).
