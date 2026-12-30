@@ -12,6 +12,8 @@ router = APIRouter(prefix="/api", tags=["site-visits"])
 class VisitIn(BaseModel):
     path: str = Field(default="/", max_length=500)
     referrer: str | None = Field(default="", max_length=500)
+    # navigator.webdriver: the browser says it is driven by automation (TR-01).
+    automated: bool = False
 
 
 @router.post(
@@ -30,4 +32,5 @@ async def post_visit(payload: VisitIn, request: Request, db: AsyncSession = Depe
         user_agent=request.headers.get("user-agent", ""),
         path=payload.path,
         referrer=payload.referrer or "",
+        automated=payload.automated,
     )

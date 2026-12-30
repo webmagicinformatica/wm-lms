@@ -117,6 +117,8 @@ const cardLinkClass =
 type DayNumbers = {
   visitors: number;
   page_views: number;
+  /** Named + likely bots, not in `visitors` (TR-04). Missing on an older backend. */
+  bot_visitors?: number;
   signups: number;
   enrollments: number;
   active_learners: number;
@@ -133,9 +135,9 @@ type DayNumbers = {
 };
 type DailyReport = { day: string; current: DayNumbers; previous: DayNumbers };
 
-const DAY_TILES: { key: keyof DayNumbers; label: string; href?: string; badWhenUp?: boolean }[] = [
-  { key: "visitors", label: "Visitors", href: "/admin/analytics" },
-  { key: "page_views", label: "Page views", href: "/admin/analytics" },
+const DAY_TILES: { key: Exclude<keyof DayNumbers, "bot_visitors">; label: string; href?: string; badWhenUp?: boolean }[] = [
+  { key: "visitors", label: "Visitors (people)", href: "/admin/traffic" },
+  { key: "page_views", label: "Page views", href: "/admin/traffic" },
   { key: "signups", label: "New sign-ups", href: "/admin/users" },
   { key: "enrollments", label: "Enrollments", href: "/admin/enrollments" },
   { key: "active_learners", label: "Active learners", href: "/admin/analytics" },
@@ -150,7 +152,7 @@ const DAY_TILES: { key: keyof DayNumbers; label: string; href?: string; badWhenU
   { key: "errors", label: "Site errors", href: "/admin/errors", badWhenUp: true },
 ];
 
-function DayTile({ label, now, before, href, badWhenUp }: { label: string; now: number; before: number; href?: string; badWhenUp?: boolean }) {
+function DayTile({ label, now, before, href, badWhenUp, note }: { label: string; now: number; before: number; href?: string; badWhenUp?: boolean; note?: string }) {
   const diff = now - before;
   const good = badWhenUp ? diff < 0 : diff > 0;
   const body = (
@@ -160,6 +162,7 @@ function DayTile({ label, now, before, href, badWhenUp }: { label: string; now: 
       <span className={`text-xs ${diff === 0 ? "text-muted" : good ? "text-success" : "text-danger"}`}>
         {diff === 0 ? "same as day before" : `${diff > 0 ? "▲" : "▼"} ${Math.abs(diff).toLocaleString("en-IN")} vs day before`}
       </span>
+      {note && <span className="text-xs text-muted">{note}</span>}
     </>
   );
   const cls = "flex flex-col gap-0.5 rounded-lg border border-border bg-background p-3";
@@ -355,6 +358,11 @@ export default async function AdminDashboardPage({
                 before={dayReport.previous[t.key]}
                 href={t.href}
                 badWhenUp={t.badWhenUp}
+                note={
+                  t.key === "visitors" && dayReport.current.bot_visitors !== undefined
+                    ? `${dayReport.current.bot_visitors.toLocaleString("en-IN")} bots not counted`
+                    : undefined
+                }
               />
             ))}
           </div>

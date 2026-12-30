@@ -17,8 +17,9 @@ from app.models.enrollment import Enrollment, EnrollmentStatus
 from app.models.lesson_progress import LessonProgress
 from app.models.newsletter import NewsletterSubscriber
 from app.models.notifications import PushSubscription
-from app.models.site_visit import SitePageView, SiteVisitor
+from app.models.site_visit import SiteVisitor
 from app.models.user import Role, User
+from app.services import site_visits
 
 
 async def main() -> None:
@@ -36,27 +37,23 @@ async def main() -> None:
         print(f"push devices: {await db.scalar(select(func.count(PushSubscription.id)))} (signed in: {await db.scalar(select(func.count(PushSubscription.id)).where(PushSubscription.user_id.is_not(None)))})")
         print(f"notify-me entries: {await db.scalar(select(func.count(CourseWaitlistEntry.id)))}")
 
-        print("=== TRAFFIC (per day, India time)")
-        rows = (await db.execute(
-            select(SiteVisitor.day, func.count(), func.sum(SiteVisitor.page_views)).group_by(SiteVisitor.day).order_by(SiteVisitor.day)
-        )).all()
-        for day, visitors, views in rows:
-            print(f"{day}: visitors={visitors} page_views={views}")
-        print("=== TOP PAGES (all days)")
-        for path, views in (await db.execute(
-            select(SitePageView.path, func.sum(SitePageView.views)).group_by(SitePageView.path).order_by(func.sum(SitePageView.views).desc()).limit(25)
-        )).all():
-            print(f"{views:6d}  {path}")
-        print("=== REFERRERS (all days)")
-        for host, n in (await db.execute(
-            select(SiteVisitor.referrer_host, func.count()).where(SiteVisitor.referrer_host != "").group_by(SiteVisitor.referrer_host).order_by(func.count().desc()).limit(15)
-        )).all():
-            print(f"{n:6d}  {host}")
-        print("=== LANDING PAGES (first page of the day)")
-        for path, n in (await db.execute(
-            select(SiteVisitor.first_path, func.count()).group_by(SiteVisitor.first_path).order_by(func.count().desc()).limit(15)
-        )).all():
-            print(f"{n:6d}  {path}")
+        # People only, with bots counted beside them (TR-04: the same split as Admin › Website traffic).
+        print("=== TRAFFIC (per day, India time; people, then bots)")
+        first = await db.scalar(select(func.min(SiteVisitor.day)))
+        if first:
+            for d in await site_visits.daily_counts(db, first, site_visits.today_ist()):
+                if d["people"] or d["bots"]:
+                    print(f"{d['day']}: visitors={d['people']} page_views={d['people_page_views']} bots={d['bots']}")
+            end = site_visits.today_ist()
+            print("=== TOP PAGES (all days, people)")
+            for path, views in await site_visits.top_pages(db, first, end, "people", limit=25):
+                print(f"{views:6d}  {path}")
+            print("=== REFERRERS (all days, people)")
+            for host, n in await site_visits.referrers(db, first, end, "people", limit=15):
+                print(f"{n:6d}  {host}")
+            print("=== LANDING PAGES (first page of the day, people)")
+            for path, n in await site_visits.landing_pages(db, first, end, "people", limit=15):
+                print(f"{n:6d}  {path}")
 
         print("=== COURSES (status | price | active enrollments | enrolled last 30d | notify-me)")
         courses = (await db.execute(select(Course.slug, Course.status, Course.price, Course.id).order_by(Course.title))).all()

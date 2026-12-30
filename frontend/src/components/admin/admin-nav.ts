@@ -52,6 +52,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { label: "Dashboard", href: "/admin", exact: true },
       { label: "Analytics", href: "/admin/analytics" },
+      { label: "Website traffic", href: "/admin/traffic" },
     ],
   },
   {

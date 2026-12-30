@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 98** · 25 Dec 2026
+**Version 99** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -3085,6 +3085,32 @@ theme; logos that read well in both stay as they are.
   ones it flips lightness and keeps the hue. `ok` logos are never touched. No drawn or generated logos (P10-46).
 - **Not doing.** No per-brand variant files to maintain; no client-side canvas sampling (cross-origin images and
   work on every page view).
+
+### Website traffic: people and bots (`TR-xx`) · improved before building (v99)
+
+Owner (30 Dec): look at yesterday's traffic; then "instead of leaving bots out of the report, add a filter". On
+29 Dec the site counted a record 1,459 visitors, but Cloudflare shows `/login` alone got 7,489 page loads, almost
+all from US and Singapore data centres posing as desktop Chrome (only 2 failed logins: not an attack). These run
+JavaScript, so the visit beacon counts them; bots that name themselves are thrown away.
+
+- **TR-01 Record everything, labelled.** `site_visitors.kind` and `site_page_views.kind` (`person` or `bot`).
+  A bot that names itself (the existing user-agent pattern) is now stored as `bot` instead of skipped. Staff pages
+  stay skipped. Existing rows are `person`.
+- **TR-02 "Likely bot" at query time**, so it also works on old days: a `person` visitor whose whole day was one
+  view of `/login` or `/signup` with no referrer. Real people who log in go on to other pages; someone arriving
+  from the homepage has `/` as first page. People's page views for a path = person views minus those visitors.
+- **TR-03 Admin › Website traffic** (`/admin/traffic`, Overview group): range picker (7/30/90 days, custom),
+  **People / Bots / All** filter (default People; Bots = named + likely), tiles (visitors, page views, bot share),
+  a per-day bar chart with people and bots, top pages, landing pages and referrers for the filter. Phone-first.
+- **TR-04 Dashboard and morning email** show people (filter default) with "+N bots" beside them; the dashboard's
+  Visitors tiles link to Website traffic. Premium funnel counts people only.
+- **TR-05 robots.txt** always also disallows `/login` and `/signup` in every `User-agent` group (lesson pages
+  redirect crawlers to `/login?next=…`), whatever the admin's robots text says. Learner pages (`/student`,
+  `/cart`, …) stay crawlable on purpose: they carry `noindex`, which crawlers can only read if they may fetch
+  the page (`models/seo_settings.py`; review finding). It only stops crawlers that obey robots.txt.
+- **TR-06 Tests, screenshots (desktop, phone, 320 px), review, docs** (admin guide, HANDOFF, CHANGELOG).
+
+Not doing: blocking bots at Cloudflare (Bot Fight Mode can challenge Razorpay's webhooks and API clients).
 
 ## 3. Decisions agreed
 
