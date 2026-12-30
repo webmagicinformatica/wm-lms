@@ -118,12 +118,25 @@ recording replaces the generated video. Nothing waits on recording.
   Hindi script doubles the writing; rendering is free).
 - **Order:** courses by active learners (table above). Azure Foundation keeps its recordings (only the cards change, LV-09).
 
+## Owner's answer (Y-55, 30 Dec)
+
+**Every lab gets a generated video, one course at a time; the owner names the course and when.** English first. Until
+a course is named, only the shared renderer support (LV-02..LV-04) and one sample are built. LV-09 (neutral cards
+for the Azure Foundation videos) waits for its own yes. The exception asked for by name: the ShopKart capstone
+(LV-10..LV-15, BLUEPRINT v103).
+
 ## 4. Rules every option follows
 
+- **Big picture, why, running result (owner, 30 Dec):** every lab video opens with what is being built (the
+  architecture diagram, how one request flows, which lab builds which part), says for each component what it is,
+  why it is needed, what breaks without it and the alternative not chosen, and ends with the result running: the
+  URL opened, the whole user flow, a `curl` check, evidence in each component (logs, stored data, the secret read
+  through the identity), then clean-up shown. Browser views are our own app's pages from a real run, never vendor
+  screenshots; output on screen is from a real run (`"how": "run"`).
 - **No video names a course** (owner, 22 Dec): no course title in narration, cards, captions or chapters. A lab
   video says "this lab", and the end card says "Next: <next lab's topic>".
 - **Only labs whose guide passed.** A separate session test-runs and fixes the lab guides; a lab's video is made
-  only after that session marks its guide **pass** or **fixed**, so no video shows a wrong step. The script is
+  only after that session marks its guide **pass** or **fixed** in `testing/lab-test-results.json`, so no video shows a wrong step. The script is
   written from the fixed guide.
 - **Never touch the lab recording VM; never force-push the renderer.**
 - **No queued daily runs ahead of time** (a queued run reads stale state): merge a batch, then let the next daily
