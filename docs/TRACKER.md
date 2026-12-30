@@ -251,21 +251,21 @@ Plan: BLUEPRINT v100. Results: `testing/lab-test-run/results/`, report `testing/
 |---|---|---|---|---|
 | LT-00 | done | Decision (owner, 30 Dec): test-run every live course's labs, local first at no cost, cloud after sandbox accounts with budget alerts; order by enrolment, then exam prep | Decision | You |
 | LT-01 | in_progress | Inventory (1,314 labs by env) and order by enrolment; results format; plan (this section) | Planning | Claude |
-| LT-10 | todo | Run: Docker, Linux, LFCS | Content QA | Claude |
-| LT-11 | todo | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
-| LT-12 | todo | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
-| LT-13 | todo | Run: Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
-| LT-14 | todo | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-53) | Content QA | Claude |
-| LT-15 | todo | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
-| LT-16 | todo | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
-| LT-20 | todo | Static check: AWS labs (9 courses) | Content QA | Claude |
-| LT-21 | todo | Static check: Azure labs (10 courses incl. Azure Foundation) | Content QA | Claude |
-| LT-22 | todo | Static check: Google Cloud labs (7 courses) | Content QA | Claude |
-| LT-23 | todo | Static check: GitHub-UI labs | Content QA | Claude |
-| LT-24 | todo | Static check: browser, AI chat and document labs | Content QA | Claude |
+| LT-10 | in_progress | Run: Docker, Linux, LFCS | Content QA | Claude |
+| LT-11 | in_progress | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
+| LT-12 | in_progress | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
+| LT-13 | in_progress | Run: Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
+| LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-53) | Content QA | Claude |
+| LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
+| LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
+| LT-20 | in_progress | Static check: AWS labs (9 courses) | Content QA | Claude |
+| LT-21 | in_progress | Static check: Azure labs (10 courses incl. Azure Foundation) | Content QA | Claude |
+| LT-22 | in_progress | Static check: Google Cloud labs (7 courses) | Content QA | Claude |
+| LT-23 | in_progress | Static check: GitHub-UI labs | Content QA | Claude |
+| LT-24 | in_progress | Static check: browser, AI chat and document labs | Content QA | Claude |
 | LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-52) | Content QA | Claude |
 | LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-53) | Content QA | Claude |
-| LT-40 | todo | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
+| LT-40 | in_progress | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
 | LT-41 | todo | Report `testing/lab-test-run.md`, re-record list, CHANGELOG, HANDOFF | Docs | Claude |
 
 ## Website review fixes (owner, 23 Dec)
