@@ -37,8 +37,8 @@ from app.core.rate_limit import rate_limit
 from app.database import get_db
 from app.models.course import Course, Lesson, LessonVideoTrack, Section, SectionLesson
 from app.models.course_studio import VideoPipelineLesson
-from app.models.lab import CourseLabAttachment, Lab
-from app.schemas.content_library import CourseIds, ImportIn, ImportOut, LessonVideoState, LibraryCourse
+from app.models.lab import CourseLabAttachment, Lab, LabVideoTrack
+from app.schemas.content_library import CourseIds, ImportIn, ImportOut, LabVideoState, LessonVideoState, LibraryCourse
 from app.scripts import import_course_outline as importer
 from app.scripts import update_azure_foundation as azure
 from app.services import storage
@@ -171,7 +171,7 @@ async def course_ids(slug: str = Slug, db: AsyncSession = Depends(get_db)) -> Co
         )
     ).all()
     labs = await db.execute(
-        select(Lab.key, Lab.id)
+        select(Lab.key, Lab.id, Lab.video_url)
         .join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
         .where(CourseLabAttachment.course_id == course_id, Lab.key.is_not(None))
         .order_by(CourseLabAttachment.order)
@@ -204,12 +204,32 @@ async def course_ids(slug: str = Slug, db: AsyncSession = Depends(get_db)) -> Co
         )
         for row in lessons
     }
+    lab_rows = labs.all()
+    lab_hindi: set = set()
+    if lab_rows:
+        lab_hindi = set(
+            await db.scalars(
+                select(LabVideoTrack.lab_id).where(
+                    LabVideoTrack.lab_id.in_([row.id for row in lab_rows]),
+                    LabVideoTrack.lang == "hi",
+                    func.trim(func.coalesce(LabVideoTrack.video_url, "")) != "",
+                )
+            )
+        )
     return CourseIds(
         slug=slug,
         status=course.status.value,
         lessons={row.key: row.id for row in lessons},
-        labs=dict(labs.all()),
+        labs={row.key: row.id for row in lab_rows},
         videos=videos,
+        lab_videos={
+            row.key: LabVideoState(
+                video=bool((row.video_url or "").strip()),
+                pipeline=storage.pipeline_lab_video_blob(row.video_url, row.id) is not None,
+                hi=row.id in lab_hindi,
+            )
+            for row in lab_rows
+        },
     )
 
 

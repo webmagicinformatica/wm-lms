@@ -184,6 +184,42 @@ def test_token_admin_create_rotate_revoke_and_401s(env):
     run(go)
 
 
+async def _lab_video_flags(db, slug, lab_id, client, tok):
+    """/ids tells the sync which labs already have a video (LV-04)."""
+    from datetime import datetime, timezone
+
+    from sqlalchemy import delete
+
+    from app.config import get_settings
+    from app.models.lab import Lab, LabVideoTrack
+    from app.services import storage
+    from tests.test_course_studio_db import FAKE_CONN
+
+    settings = get_settings()
+    old_conn = settings.azure_storage_connection_string
+    settings.azure_storage_connection_string = FAKE_CONN
+    key = f"{slug}.lab-01-1"
+    try:
+        lab = await db.get(Lab, lab_id)
+        lab.video_url = "https://www.youtube.com/watch?v=abcdefghijk"
+        await db.commit()
+        r = await client.get(f"{BASE}/courses/{slug}/ids", headers=tok)
+        assert r.json()["lab_videos"][key] == {"video": True, "pipeline": False, "hi": False}
+        lab = await db.get(Lab, lab_id)
+        lab.video_url = storage.blob_public_url(f"video-pipeline/labs/{lab_id}/{uuid.uuid4()}.mp4")
+        db.add(LabVideoTrack(lab_id=lab_id, lang="hi", video_url="https://x/hi.mp4", attached_at=datetime.now(timezone.utc)))
+        await db.commit()
+        r = await client.get(f"{BASE}/courses/{slug}/ids", headers=tok)
+        assert r.json()["lab_videos"][key] == {"video": True, "pipeline": True, "hi": True}
+    finally:
+        settings.azure_storage_connection_string = old_conn
+        await db.rollback()
+        await db.execute(delete(LabVideoTrack).where(LabVideoTrack.lab_id == lab_id))
+        lab = await db.get(Lab, lab_id)
+        lab.video_url = None
+        await db.commit()
+
+
 async def _video_flags(db, slug, mapping, client, tok):
     """/ids tells the renderer sync which lessons already have an English video (and whether it is the
     pipeline's own upload), a Hindi track, or a live claim."""
@@ -301,6 +337,9 @@ def test_import_dry_run_real_run_ids_and_errors(env):
                     assert ids["lessons"] == out["mapping"]
                     lab = c.lab_attachments[0].lab
                     assert ids["labs"] == {f"{slug}.lab-01-1": str(lab.id)}
+                    # LV-04: what each lab already has (nothing yet), then its own pipeline video and a Hindi track
+                    assert ids["lab_videos"] == {f"{slug}.lab-01-1": {"video": False, "pipeline": False, "hi": False}}
+                    await _lab_video_flags(db, slug, lab.id, client, tok)
                     # P10-13: status and what each lesson already has (nothing yet)
                     assert ids["status"] == "COMING_SOON"
                     nothing = {"video": False, "pipeline": False, "hi": False, "claimed": False}
