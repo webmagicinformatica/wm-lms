@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 101** · 30 Dec 2026
+**Version 102** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -2883,7 +2883,7 @@ hands-on practice they need. Write the guides and labs now; the owner records th
   lab goes into [`labs-to-record.md`](labs-to-record.md) (lab, course, environment).
 - **Not touched:** lesson videos, renders, prices; no site code needed.
 
-### Lab videos for every course (`LV-xx`) · improved before building (v101)
+### Lab videos for every course (`LV-xx`) · improved before building (v102)
 
 Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers and costs:
 [`lab-videos-plan.md`](lab-videos-plan.md).
@@ -2892,7 +2892,7 @@ Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers 
   158 old YouTube lab videos are off the site (P8-40). The daily pipeline renders lessons only and its queue is
   empty. 770 labs are terminal-first, 610 mostly clicking in a web console. The Azure Foundation lab cards say
   "Azure Foundation · Hands-on lab", against the 22 Dec rule.
-- **Owner decides the approach (Y-53, LV-00):** (a) generated narrated videos for every lab (₹0, no owner time,
+- **Owner decides the approach (Y-55, LV-00):** (a) generated narrated videos for every lab (₹0, no owner time,
   console steps shown as click paths); (b) owner records every lab (~700–800 hours); (c) generated for terminal
   labs, recorded for the 610 UI labs (~300 hours); (d, recommended) generated for every lab now, recordings later
   replace the most-watched UI labs. Also: English first or with Hindi.
@@ -2905,7 +2905,8 @@ Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers 
     click path, fields and values, the success message); no vendor screenshots.
   - Scripts live next to the guide (`labs/<key>/video.json`, the lesson format) and reach the renderer through
     wm-content's Sync to renderer, which now also reads the course's lab ids (`/ids` → `labs`).
-  - **Gate:** a lab's script is written only once the guide-testing session marks its guide pass or fixed.
+  - **Gate:** a lab's script is written only once the lab test run (LT-xx) records it as `pass` or `fixed` in
+    `testing/lab-test-run/results/*.csv`, and from wm-content `main` after that fix has merged.
   - No course name anywhere in a lab video; the renderer refuses a `course_title` and the sync writes none.
   - Order: courses by active learners; batches of one course, merged, then the next daily run renders them (no
     pre-queued runs).
@@ -3141,6 +3142,36 @@ JavaScript, so the visit beacon counts them; bots that name themselves are throw
 
 Not doing: blocking bots at Cloudflare (Bot Fight Mode can challenge Razorpay's webhooks and API clients).
 
+### Lab test run: every lab guide run end to end (`LT-xx`) · improved before building (v101)
+
+Owner (30 Dec): "test-run the lab guides for every live course, then fix whatever is wrong." 63 live courses,
+1,314 labs on the site (1,195 counted by the lab coverage plan plus the courses outside it); none had been run
+end to end. Guides live in wm-content (`labs/<key>/guide.md`, `meta.json`).
+
+- **Inventory (30 Dec, catalog API + wm-content):** by `env`: Codespaces 369, AWS console 293, local 173,
+  GitHub UI 160, Azure/GCP Cloud Shell 107, Google Cloud 104, Azure portal 67, Azure Foundation (HTML) 42,
+  browser/AI chat 41, documents 19, other 5. About **540 can run here at no cost** (Linux, Git, Docker, kind,
+  Terraform with local providers, Ansible, Prometheus/Grafana, Python, n8n, Argo, Vault dev mode).
+- **Order:** courses by `enrollment_count` (Docker 620, SAA-C03 507, AZ-104 389 … then the exam-prep courses
+  with no learners yet).
+- **LT-10..LT-16 Run locally.** Parallel streams (one per tool family), each in its own wm-content worktree and
+  branch. Every command is run in this container (Docker 29.10 daemon; Ubuntu 24.04 containers stand in for
+  Codespaces and for Multipass VMs, kind for clusters); expected output, "Check your work" and clean-up are
+  checked; wrong commands, versions, flags and outputs are fixed in the guide (and `meta.json` when its steps,
+  `done_when` or `cleanup` change). Steps that need something this container doesn't have (a real VM kernel,
+  a GitHub account, a paid key) are run as far as possible and marked.
+- **LT-20..LT-24 Static check** for cloud, GitHub-UI and browser labs until sandbox accounts exist: service
+  and console names, CLI flags, retired models and APIs, regions, free-tier claims and clean-up completeness,
+  against the official docs as of 30 Dec 2026.
+- **LT-30 Cloud runs** only after the owner sets up a separate lab account per cloud with a budget alert (Y-53);
+  credentials only through the session's credential form or GitHub secrets. Every clean-up step is run and the
+  account checked for leftovers.
+- **Results** per lab: `docs/testing/lab-test-run/results/<stream>.csv` (`key, course, env, mode, result,
+  notes, rerecord`; result `pass` / `fixed` / `blocked`), report `docs/testing/lab-test-run.md`.
+- **Fixes ship as wm-content PRs** (validator and unit tests green, the "Import to the site" dry run on the PR,
+  then merge = import). A different agent reviews each batch before merge. Lab keys, lesson keys, prices and
+  publish states don't change; no new labs, lab videos or lab page UI (other sessions). A fix that changes what a
+  recorded lab video shows goes on the re-record list in the report. The lab recording VM is not touched.
 ### More labs: thin spots, capstone projects and timed exam sets (`LM-xx`) · improved before building (v100)
 
 Owner (30 Dec): more labs, on top of the 264 added on 24–29 Dec (LAB-xx). Three parts, proposed with numbers;
