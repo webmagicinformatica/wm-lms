@@ -1,7 +1,7 @@
 # Lab videos for every live course (`LV-xx`)
 
 Owner request, 30 Dec 2026: lab videos for the labs on all 63 live courses. Plan: BLUEPRINT "Lab videos for every
-course (`LV-xx`)" (v100). Tracker: section "Lab videos (LV)". The owner's choice is Y-52 (LV-00).
+course (`LV-xx`)" (v101). Tracker: section "Lab videos (LV)". The owner's choice is Y-53 (LV-00).
 
 ## 1. What exists today (found 30 Dec)
 
@@ -58,7 +58,7 @@ Courses by active learners (site_stats, run 52805631579, 30 Dec), with their spl
 | linux-for-beginners | 145 | 26 | 26 | 0 |
 | then 50 more courses with 0–106 learners | | 1,102 | | |
 
-## 3. Options (owner decides: Y-52)
+## 3. Options (owner decides: Y-53)
 
 Costs below count money first, then the owner's time. Kokoro (the voice in every lesson) is free and runs in the
 public renderer repo, where GitHub Actions minutes are free. Scripts are written in Claude Code sessions like the
