@@ -47,7 +47,11 @@ function jump(anchor: string) {
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   // Move focus to the section so keyboard and screen-reader users land there too.
   const heading = el.querySelector<HTMLElement>("h2, h3, summary") ?? el;
-  heading.setAttribute("tabindex", "-1");
+  // A <summary> can take focus already; a heading gets a temporary tabindex, removed once focus moves on.
+  if (heading.tabIndex < 0 && !heading.hasAttribute("tabindex")) {
+    heading.setAttribute("tabindex", "-1");
+    heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+  }
   heading.focus({ preventScroll: true });
   history.replaceState(null, "", `#${anchor}`);
 }

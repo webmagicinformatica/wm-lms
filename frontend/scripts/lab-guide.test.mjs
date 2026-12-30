@@ -36,8 +36,10 @@ test("splits a typical guide into summary parts, steps, checks and clean-up", ()
   assert.deepEqual(g.sections.map((s) => s.kind), ["step", "step", "step", "troubleshoot", "check", "cleanup"]);
   assert.equal(g.structured, true);
   assert.deepEqual(g.cleanupItems.map((i) => i.key), ["c-delete-the-role", "c-delete-the-bucket-demo"]);
-  assert.match(g.cleanupBeforeHtml, /Run these/);
-  assert.match(g.cleanupAfterHtml, /Then check/);
+  assert.deepEqual(g.cleanupParts.map((p) => p.kind), ["html", "list", "html"]);
+  assert.match(g.cleanupParts[0].html, /Run these/);
+  assert.equal(g.cleanupParts[1].ordered, true);
+  assert.match(g.cleanupParts[2].html, /Then check/);
   assert.equal(g.nothingToCleanUp, false);
 });
 
@@ -101,4 +103,36 @@ test("where it runs and what it costs, from the guide's own words", () => {
   assert.equal(labCost("About 15 minutes. Nothing to pay."), "free");
   assert.equal(labCost("The VM costs about $0.02 an hour; delete it at the end."), "small");
   assert.equal(labCost("About 15 minutes."), null);
+});
+
+test("clean-up keeps its order: text, list, code, list stay where they were", () => {
+  const g = parseLabGuide(`<h2>1. A</h2><p>a</p><h2>2. B</h2><p>b</p><h2>Clean up</h2>
+<ul><li>Stop the VM.</li></ul><pre><code>az group delete -n rg</code></pre><ol start="3"><li>Delete the key.</li><li>Delete the key.</li></ol>`);
+  assert.deepEqual(g.cleanupParts.map((p) => p.kind), ["list", "html", "list"]);
+  assert.match(g.cleanupParts[1].html, /az group delete/);
+  assert.equal(g.cleanupParts[2].start, 3);
+  assert.deepEqual(g.cleanupItems.map((i) => i.key), ["c-stop-the-vm", "c-delete-the-key", "c-delete-the-key-2"]);
+});
+
+test("only the first clean-up section is the checklist; a second one stays as written", () => {
+  const g = parseLabGuide(`<h2>1. A</h2><p>a</p><h2>2. B</h2><p>b</p><h2>Clean up</h2><ul><li>Delete it.</li></ul>
+<h2>Clean up (optional)</h2><p>Also remove the extra disk.</p>`);
+  const cleanups = g.sections.filter((s) => s.kind === "cleanup");
+  assert.equal(cleanups.length, 2);
+  assert.equal(g.cleanup, cleanups[0]);
+  assert.notEqual(cleanups[0].key, cleanups[1].key);
+  assert.match(cleanups[1].html, /extra disk/);
+  assert.deepEqual(g.cleanupItems.map((i) => i.key), ["c-delete-it"]);
+});
+
+test("an h1 or an Introduction heading is not a step", () => {
+  const g = parseLabGuide(`<h1>My lab</h1><p>Hello.</p><h2>Introduction</h2><p>Why.</p><h2>1. A</h2><p>a</p><h2>2. B</h2><p>b</p>`);
+  assert.deepEqual(g.steps.map((s) => s.label), ["A", "B"]);
+  assert.match(g.introHtml + g.sections.map((s) => s.html).join(""), /My lab/);
+  assert.equal(g.sections.find((s) => s.title === "Introduction")?.kind, "other");
+});
+
+test("nothing to clean up only when nothing at all is asked", () => {
+  assert.equal(cleanupChecklist("<p>Nothing to clean up in the cloud, but stop your Codespace.</p>").nothing, false);
+  assert.equal(cleanupChecklist("<p>Nothing to clean up.</p>").nothing, true);
 });

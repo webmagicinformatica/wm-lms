@@ -48,6 +48,7 @@ export type GuideSection = {
 };
 
 export type CleanupItem = { key: string; html: string };
+export type CleanupPart = { kind: "html"; html: string } | { kind: "list"; ordered: boolean; start: number; items: CleanupItem[] };
 
 export type LabGuide = {
   /** Blocks before the first recognised section that aren't the goal / where / before. */
@@ -62,9 +63,8 @@ export type LabGuide = {
   cleanup: GuideSection | null;
   /** The clean-up list as tick boxes (each `<li>` of its lists; one "done it" box when it has no list). */
   cleanupItems: CleanupItem[];
-  /** Clean-up text before and after its lists (shown around the tick boxes). */
-  cleanupBeforeHtml: string;
-  cleanupAfterHtml: string;
+  /** The clean-up section in order: its text as HTML, each list as tick boxes (in place, numbered lists kept). */
+  cleanupParts: CleanupPart[];
   /** The guide says there is nothing to clean up. */
   nothingToCleanUp: boolean;
   /** Enough structure (two or more steps) for the checklist view; otherwise the page shows the guide as before. */
@@ -93,8 +93,8 @@ export function classifyTitle(raw: string): GuideSectionKind {
   if (/^clean ?-?up( \(.*\))?$|^tidy up$|^clean up (everything|afterwards|after(wards)?)$/.test(t)) return "cleanup";
   if (/^troubleshoot(ing)?$|^if something goes wrong$|^if (it|something) (fails|breaks)$|^if you (get|got) stuck$|^common (problems|mistakes|issues|errors)$|^stuck$/.test(t))
     return "troubleshoot";
-  if (/^(model|sample|example|suggested) answers?( \(.*\))?$|^answer key$|^solutions?$|^model answer.*$/.test(t)) return "answer";
-  if (/^(summary|recap|what you (built|learned|did)|next steps?|going further|further reading|wrap[ -]?up|review)$/.test(t))
+  if (/^(model|sample|example|suggested) answers?( \(.*\))?$|^answer key$|^solutions?$|^(reference|sample|model|example|worked) solutions?\b.*$|^model answer.*$/.test(t)) return "answer";
+  if (/^(summary|recap|what you (built|learned|did)|next steps?|going further|further reading|wrap[ -]?up|review|introduction|overview|background|context|(the )?scenario|about this lab)$/.test(t))
     return "other";
   return "step";
 }
@@ -156,10 +156,16 @@ export function parseLabGuide(html: string | null | undefined): LabGuide {
   const drafts: Draft[] = [];
   let current: Draft | null = null;
 
-  for (const node of doc.children) {
-    if (isBlank(node)) continue;
+  const nodes = doc.children.filter((n) => !isBlank(n));
+  // Index of the last "##" step heading: a bold "Check your work" / "Clean up" label before it is part of a step.
+  let lastStepHeading = -1;
+  nodes.forEach((n, i) => {
+    if (isElement(n) && n.name === "h2" && classifyTitle(htmlText(getOuterHTML(n, { decodeEntities: false }))) === "step") lastStepHeading = i;
+  });
+
+  for (const [i, node] of nodes.entries()) {
     const out = getOuterHTML(node, { decodeEntities: false });
-    if (isElement(node) && (node.name === "h2" || node.name === "h1")) {
+    if (isElement(node) && node.name === "h2") {
       const title = htmlText(getOuterHTML(node, { decodeEntities: false }));
       current = { kind: classifyTitle(title), title, source: "heading", parts: [] };
       drafts.push(current);
@@ -168,7 +174,8 @@ export function parseLabGuide(html: string | null | undefined): LabGuide {
     const label = labelParagraph(node);
     // A bold label starts a section only before the steps (goal / where / before) or for the closing parts
     // (check / clean-up / troubleshooting): "**Goal:**" in the middle of a step's text isn't a new section.
-    if (label && (label.kind === "goal" || label.kind === "where" || label.kind === "before" ? !drafts.some((d) => d.kind === "step") : true)) {
+    const opening = label && (label.kind === "goal" || label.kind === "where" || label.kind === "before");
+    if (label && (opening ? !drafts.some((d) => d.kind === "step") : i > lastStepHeading)) {
       current = { kind: label.kind, title: label.title, source: "label", parts: label.restHtml ? [label.restHtml] : [] };
       drafts.push(current);
       continue;
@@ -199,12 +206,8 @@ export function parseLabGuide(html: string | null | undefined): LabGuide {
   }
 
   let stepNo = 0;
-  const seen = new Map<string, number>();
-  const uniqueKey = (base: string) => {
-    const n = seen.get(base) ?? 0;
-    seen.set(base, n + 1);
-    return n === 0 ? base : `${base}-${n + 1}`;
-  };
+  const used = new Set<string>();
+  const uniqueKey = (base: string) => uniqueIn(used, base);
 
   const toSection = (d: Draft, i: number): GuideSection => {
     const isStep = d.kind === "step";
@@ -242,8 +245,7 @@ export function parseLabGuide(html: string | null | undefined): LabGuide {
     meta[k] ? { ...toSection(meta[k]!, -1), anchor: `lab-${k}`, key: k } : null;
   const where = metaSection("where");
 
-  const { items, nothing } = cleanupChecklist(cleanup?.html ?? "");
-  const around = cleanupAround(cleanup?.html ?? "");
+  const { items, nothing, parts } = cleanupChecklist(cleanup?.html ?? "");
 
   return {
     introHtml: intro.join("\n"),
@@ -255,12 +257,19 @@ export function parseLabGuide(html: string | null | undefined): LabGuide {
     check,
     cleanup,
     cleanupItems: cleanup ? items : [],
-    cleanupBeforeHtml: around.before,
-    cleanupAfterHtml: around.after,
+    cleanupParts: cleanup ? parts : [],
     nothingToCleanUp: cleanup ? nothing : false,
     structured: steps.length >= 2,
     whereText: where ? htmlText(where.html) : "",
   };
+}
+
+/** `base`, or `base-2`, `base-3`… whichever isn't taken yet (titles "A", "A 2", "A" never share a key). */
+function uniqueIn(used: Set<string>, base: string): string {
+  let key = base;
+  for (let n = 2; used.has(key); n += 1) key = `${base}-${n}`;
+  used.add(key);
+  return key;
 }
 
 /** "Before you start:" owns its first block plus the lists right after it (its checklist). */
@@ -271,51 +280,48 @@ function keepBeforeParts(parts: string[]): number {
   return n;
 }
 
-/** The clean-up section's blocks before its first list and after its last one. */
-function cleanupAround(html: string): { before: string; after: string } {
-  const doc = parseDocument(html, { decodeEntities: false });
-  const nodes = doc.children.filter((n) => !isBlank(n));
-  const isList = (n: ChildNode) => isElement(n) && (n.name === "ol" || n.name === "ul");
-  const first = nodes.findIndex(isList);
-  if (first < 0) return { before: html, after: "" };
-  let last = first;
-  nodes.forEach((n, i) => {
-    if (isList(n)) last = i;
-  });
-  const out = (list: ChildNode[]) => list.map((n) => getOuterHTML(n, { decodeEntities: false })).join("\n");
-  // Anything between two lists stays with the "after" text, so nothing is lost.
-  const between = nodes.slice(first, last + 1).filter((n) => !isList(n));
-  return { before: out(nodes.slice(0, first)), after: out([...between, ...nodes.slice(last + 1)]) };
-}
-
 export function htmlText(html: string): string {
   return textContent(parseDocument(html, { decodeEntities: true })).replace(/\s+/g, " ").trim();
 }
 
-/** The clean-up section's list items as tick boxes; one box for a clean-up written as prose. */
-export function cleanupChecklist(html: string): { items: CleanupItem[]; nothing: boolean } {
+/** The clean-up section's list items as tick boxes, in place; one box for a clean-up written as prose. */
+export function cleanupChecklist(html: string): { items: CleanupItem[]; nothing: boolean; parts: CleanupPart[] } {
   const text = htmlText(html);
-  if (!text) return { items: [], nothing: true };
+  if (!text) return { items: [], nothing: true, parts: [] };
+  // "Nothing to clean up" only when the section asks for nothing at all: "nothing in the cloud, but stop your
+  // Codespace" still has something to do.
   const nothing =
     /^(none|nothing)\b|nothing to (clean|delete|remove|tidy)|no clean ?-?up|nothing was created|there is nothing to/i.test(text) &&
-    !/\b(delete|remove|destroy|terminate|stop|shut down)\b.*\b(bucket|instance|group|cluster|vm|resource|project|stack|function|table|role|key|repo)/i.test(text);
-  if (nothing) return { items: [], nothing: true };
+    !/\b(delete|remove|destroy|terminate|stop|shut down|tear down|revoke|uninstall|disable|empty)\b/i.test(text);
+  if (nothing) return { items: [], nothing: true, parts: [{ kind: "html", html }] };
   const doc = parseDocument(html, { decodeEntities: false });
   const items: CleanupItem[] = [];
-  const seen = new Map<string, number>();
+  const parts: CleanupPart[] = [];
+  const used = new Set<string>();
   for (const node of doc.children) {
-    if (!isElement(node) || (node.name !== "ol" && node.name !== "ul")) continue;
-    for (const li of node.children) {
-      if (!isElement(li) || li.name !== "li") continue;
-      const inner = li.children.map((c) => getOuterHTML(c, { decodeEntities: false })).join("").trim();
-      const base = `c-${slug(textContent(li).slice(0, 60))}`;
-      const n = seen.get(base) ?? 0;
-      seen.set(base, n + 1);
-      items.push({ key: n ? `${base}-${n + 1}` : base, html: inner });
+    if (isBlank(node)) continue;
+    if (isElement(node) && (node.name === "ol" || node.name === "ul")) {
+      const listItems: CleanupItem[] = [];
+      for (const li of node.children) {
+        if (!isElement(li) || li.name !== "li") continue;
+        const inner = li.children.map((c) => getOuterHTML(c, { decodeEntities: false })).join("").trim();
+        listItems.push({ key: uniqueIn(used, `c-${slug(textContent(li).slice(0, 60))}`), html: inner });
+      }
+      items.push(...listItems);
+      parts.push({ kind: "list", ordered: node.name === "ol", start: Number(node.attribs.start) || 1, items: listItems });
+    } else {
+      const out = getOuterHTML(node, { decodeEntities: false });
+      const last = parts[parts.length - 1];
+      if (last?.kind === "html") last.html += `\n${out}`;
+      else parts.push({ kind: "html", html: out });
     }
   }
-  if (items.length === 0) items.push({ key: "c-all", html: "I've done the clean-up above." });
-  return { items, nothing: false };
+  if (items.length === 0) {
+    const all = { key: "c-all", html: "I've done the clean-up above." };
+    items.push(all);
+    parts.push({ kind: "list", ordered: false, start: 1, items: [all] });
+  }
+  return { items, nothing: false, parts };
 }
 
 export type LabPlatform = {

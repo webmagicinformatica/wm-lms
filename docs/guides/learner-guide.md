@@ -53,7 +53,7 @@ The dashboard itself, top to bottom (the same order on a phone):
   - A **lesson** counts once you press **Complete & continue** (or its video plays to the end, or you press M).
   - A **lab** counts once you press **Complete & continue** in the **Finished this lab?** box at the end of the
     lab guide (or press M). Watching the lab's walkthrough video doesn't tick it off: doing the lab does. You
-    can undo it with **Completed — undo**.
+    can undo it with **Completed — undo**. Ticking steps (below) doesn't count on its own either.
   - A **quiz** counts once you pass it in exam mode. Practice runs don't count, since they can show you the
     answers.
   - The **certificate** is issued when every lesson, lab and quiz of the course is done. Certificates you already
@@ -70,6 +70,21 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 - Every course is taught by the **WebMagic Informatica team**. Its profile (a short bio and a link to our free
   YouTube videos) is on the course page and under the course content in every lesson.
+- **Doing a lab.** Every lab page starts with a card that says what you'll do (the goal), how long it takes, where it
+  runs (your computer, a GitHub Codespace, GitHub, AWS, Azure, Google Cloud or your browser), what it costs, what to
+  set up first and which lesson to watch first. Then:
+  - **Tick each step as you go** (**Mark done** next to the step). Your ticks are saved to your account, so you can
+    stop and carry on later, on another device too. A bar shows how many steps are done. On a free preview lab
+    without signing in, ticks are kept in this browser only.
+  - **Code blocks** show their language and have a **Copy** button.
+  - **Check your work** and **Troubleshooting** fold away; Check your work opens by itself when you tick the last step.
+  - **Clean up** is a checklist too. Labs in your own AWS, Azure or Google Cloud account show a warning at the top:
+    some resources cost money while they run, so always do the clean-up, even if you stop halfway. When you mark the
+    lab done and something is still unticked, the page reminds you before you move on.
+  - Marking the lab done ticks every step. **Completed — undo** keeps your ticks.
+  - **On a phone** a bar at the bottom shows the step you're on: tap it for the list of steps, or **Next step**.
+  - **Print or save as PDF** (on a computer) prints the whole guide with every section open and boxes to tick by
+    hand, for working on paper or offline.
 - **Review a course you finished.** Once every lesson, lab and quiz is done, the course page asks how it was: pick 1 to 5
   stars and, if you like, write a few words. (The certificate message after your last lesson has a **Rate this
   course** link too.) We check each review before it appears on the course page, shown with your first name and

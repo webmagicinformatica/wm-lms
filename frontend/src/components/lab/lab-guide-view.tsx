@@ -226,45 +226,49 @@ export function GuidePart({ section, guide, checklist }: { section: GuideSection
     case "answer":
       return <CollapsibleSection section={section} title={section.title || "Model answer"} hint="Try it yourself first, then compare" tone="answer" />;
     case "cleanup":
+      // Only the main clean-up section becomes the checklist; any other one shows as written.
+      if (section !== guide.cleanup) return <DefaultPart section={section} />;
       return (
-        <section
-          id={section === guide.cleanup ? "lab-cleanup" : section.anchor}
-          aria-labelledby={`${section.anchor}-h`} className="scroll-mt-32 flex flex-col gap-3 rounded-[16px] border border-border bg-surface p-4 sm:p-5">
+        <section id="lab-cleanup" aria-labelledby={`${section.anchor}-h`} className="scroll-mt-32 flex flex-col gap-3 rounded-[16px] border border-border bg-surface p-4 sm:p-5">
           <SectionHeading id={`${section.anchor}-h`}>{section.title || "Clean up"}</SectionHeading>
           {guide.nothingToCleanUp ? (
             <TextLesson html={section.html} className="[&_p]:my-1" />
           ) : (
-            <>
-              {guide.cleanupBeforeHtml && <TextLesson html={guide.cleanupBeforeHtml} className="[&_p]:my-1" />}
-              {guide.cleanupItems.length > 0 && !(guide.cleanupItems.length === 1 && guide.cleanupItems[0].key === "c-all") ? (
-                <div className="print:hidden">
-                  <CleanupChecklist items={guide.cleanupItems} />
+            guide.cleanupParts.map((part, i) =>
+              part.kind === "html" ? (
+                <TextLesson key={i} html={part.html} className="[&_p]:my-1" />
+              ) : (
+                <div key={i}>
+                  <div className="print:hidden">
+                    <CleanupChecklist items={part.items} ordered={part.ordered} start={part.start} />
+                  </div>
+                  {/* Print: the list as written, with boxes to tick by hand. */}
+                  {part.items[0]?.key !== "c-all" && (
+                    <ol className="hidden list-none pl-0 print:block">
+                      {part.items.map((item, n) => (
+                        <li key={item.key} className="lab-print-tick my-1">
+                          {part.ordered && `${part.start + n}. `}
+                          <span dangerouslySetInnerHTML={{ __html: item.html }} />
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </div>
-              ) : null}
-              {/* Print: the list as written, with boxes to tick by hand. */}
-              {guide.cleanupItems.length > 0 && guide.cleanupItems[0].key !== "c-all" && (
-                <ol className="hidden list-none pl-0 print:block">
-                  {guide.cleanupItems.map((i) => (
-                    <li key={i.key} className="lab-print-tick my-1" dangerouslySetInnerHTML={{ __html: i.html }} />
-                  ))}
-                </ol>
-              )}
-              {guide.cleanupAfterHtml && <TextLesson html={guide.cleanupAfterHtml} className="[&_p]:my-1" />}
-              {guide.cleanupItems.length === 1 && guide.cleanupItems[0].key === "c-all" && (
-                <div className="print:hidden">
-                  <CleanupChecklist items={guide.cleanupItems} />
-                </div>
-              )}
-            </>
+              ),
+            )
           )}
         </section>
       );
     default:
-      return (
-        <section id={section.anchor} className="scroll-mt-32 flex flex-col gap-3 border-t border-border pt-6 first:border-t-0 first:pt-0">
-          {section.title && <SectionHeading id={`${section.anchor}-h`}>{section.title}</SectionHeading>}
-          <TextLesson html={section.html} />
-        </section>
-      );
+      return <DefaultPart section={section} />;
   }
+}
+
+function DefaultPart({ section }: { section: GuideSection }) {
+  return (
+    <section id={section.anchor} className="scroll-mt-32 flex flex-col gap-3 border-t border-border pt-6 first:border-t-0 first:pt-0">
+      {section.title && <SectionHeading id={`${section.anchor}-h`}>{section.title}</SectionHeading>}
+      <TextLesson html={section.html} />
+    </section>
+  );
 }

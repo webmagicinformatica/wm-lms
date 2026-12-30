@@ -90,12 +90,12 @@ export function LabFinish({
       </div>
 
       {completed && cleanupItems.length > 0 && (justDone || cleanupLeft > 0) && (
-        <div className="flex flex-col gap-3 rounded-[12px] border border-warning/35 bg-warning/5 p-3.5" role={justDone ? "status" : undefined}>
+        <div className="flex flex-col gap-3 rounded-[12px] border border-warning/35 bg-warning/5 p-3.5">
           <div className="flex flex-col gap-0.5">
             <h3 className="text-[15px] font-semibold text-foreground">
               {cleanupLeft > 0 ? "Before you go: clean up" : "All cleaned up"}
             </h3>
-            <p className="text-[13px] text-muted">
+            <p className="text-[13px] text-muted" role="status">
               {cleanupLeft > 0
                 ? cloud
                   ? `Delete what this lab created so nothing keeps running in your ${cloud} account. ${cleanupLeft} left.`
@@ -103,7 +103,9 @@ export function LabFinish({
                 : "Nothing is left running from this lab."}
             </p>
           </div>
-          <CleanupChecklist items={cleanupItems} />
+          <GuideCodeBlocks>
+            <CleanupChecklist items={cleanupItems} />
+          </GuideCodeBlocks>
           <div className="flex flex-wrap items-center gap-3">
             {nextHref && (
               <Link
