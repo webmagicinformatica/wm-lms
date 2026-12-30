@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 264 | 0 | 88 | 16 |
+| 265 | 0 | 96 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -68,6 +68,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-55 | **Choose how the 1,338 labs without a video get one** (LV-00): (a) generated narrated videos for every lab, ₹0 and no time from you; (b) you record every lab, about 700–800 hours; (c) generated for terminal labs, you record the 610 console labs, about 300 hours; (d, recommended) generated now, your recordings later replace the most-watched console labs. Also: English first, or English and Hindi together. Costs and numbers: [`lab-videos-plan.md`](lab-videos-plan.md) | – |
 | Y-53 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
 | Y-54 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
 | Y-52 | **Pick the new labs** (LM-00, BLUEPRINT v100): (1) scope: all three parts, 77 labs (recommended) / exam sets and capstones only, 46 / thin spots only, 31; (2) where a capstone sits: labs at the end of the anchor course's last section (recommended) / a new final section with a short intro lesson / one new "Portfolio Projects" course; (3) capstone shape: 4 milestone labs (recommended) / one long lab; (4) capstone cost: up to about ₹100 each with clean-up (recommended) / free tier only | Reply to Claude |
@@ -439,6 +440,25 @@ Rank higher on Google, starting with `/courses/azure-foundation` (plan: BLUEPRIN
 | SEO-29 | todo | Honest backlinks: dev.to/Hashnode cross-posts, a free GitHub roadmap repo (no paid links). Owner 25 Dec: course-site listings (Class Central, Careers360, Shiksha) skipped for now, learner Google reviews not now | Research | Claude |
 | SEO-30 | done | Owner decision Y-51 (25 Dec): CI/CD with GitHub Actions search title → "CI/CD Course with GitHub Actions" (no GH-200 claim); only `page.seo_title`, course untouched. wm-content #161 | Decision | You |
 
+## Lab videos (LV, owner, 30 Dec)
+
+Owner: lab videos for the labs on all 63 live courses. Plan: BLUEPRINT v102 "Lab videos for every course", detail
+and costs [`lab-videos-plan.md`](lab-videos-plan.md). A lab's video is made only after the guide-testing session
+marks its guide pass or fixed. Never touch the lab recording VM; never force-push the renderer.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| LV-00 | blocked | Decision: how labs without a video get one, (a) generated / (b) owner-recorded / (c) mix / (d) generated now, recordings later; English first or with Hindi (Y-55) | Decision | You |
+| LV-01 | done | Survey: 1,380 labs, 42 with a video (Azure Foundation, lab VM), YouTube lab videos off since P8-40, daily pipeline lessons-only and idle; labs split 770 terminal / 610 UI; learners per course (site_stats run 52805631579); options and costs (`lab-videos-plan.md`, BLUEPRINT v102) | Planning | Claude |
+| LV-02 | todo | Renderer: lab jobs in the daily pipeline (`jobs/labs/…`, `kind: "lab"`, lab upload/attach endpoints, published state by lab id), generated title and end cards from lab data (takes over P10-21's cards), no course name | Renderer | Claude |
+| LV-03 | todo | Renderer: `terminal` and `clicks` scenes, script-guide section, validate-jobs rules, sample renders with stills | Renderer | Claude |
+| LV-04 | todo | wm-content: `labs/<key>/video.json` format, validator, Sync to renderer writes lab jobs from the course's lab ids | Content tools | Claude |
+| LV-05 | todo | Gate: only labs whose row in `testing/lab-test-run/results/*.csv` (LT-xx) says `pass` or `fixed` get a script, written from wm-content `main` | Process | Claude |
+| LV-06 | todo | Write lab scripts by course, most learners first (Docker, SAA-C03, AZ-104, AZ-305, AI-200, AZ-900, SC-500, CI/CD, …), batches merged one course at a time | Content | Claude |
+| LV-07 | todo | Render through the daily pipeline; check stills from the start, middle and end of each video; test report `docs/testing/lv-lab-videos.md` | Video | Claude |
+| LV-08 | todo | Docs: HANDOFF (lab videos), renderer script guide, wm-content README, CHANGELOG, `labs-to-record.md` rows removed as videos attach; independent review | Docs | Claude |
+| LV-09 | todo | Azure Foundation lab cards name the course ("Azure Foundation · Hands-on lab"): neutral cards and default label, then `lab-render` again from the proxies in Blob (no VM), after the guide gate | Renderer | Claude |
+
 ## LM · More labs: thin spots, capstones, timed exam sets (owner, 30 Dec)
 
 Owner: more labs on top of LAB-xx. Plan: BLUEPRINT v100; per-lab detail in [`labs-plan.md`](labs-plan.md) "More
@@ -487,7 +507,7 @@ labs later, but the guide and the lab should be sorted." Plan: BLUEPRINT v86, pe
 | LAB-00 | done | Decision (owner brief, 24 Dec): target 1 lab per 3.5 lessons and 2 per exam domain (Agentic: every objective); guides now, videos later; no site code, no prices, no re-renders | Decision | You |
 | LAB-01 | done | Gap analysis of 53 courses (931 labs) and plan: 264 new labs in 36 courses (BLUEPRINT v86, `labs-plan.md`) | Planning | Claude |
 | LAB-02 | done | Recording list `labs-to-record.md` (filled as labs ship) | Docs | Claude |
-| LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`) | Content | You |
+| LAB-03 | todo | Owner records the new labs (list in `labs-to-record.md`). 30 Dec: folded into LV (lab videos for every course; approach is Y-52) | Content | You |
 | LAB-10 | done | `google-cloud-professional-agentic-architect-exam-prep`: 17 → 30 labs (+13); gaps: 1.1 state-based flows, 1.2 multimodal, 2.1 sandbox, 2.2 Agents CLI/subagents, 3.1 model choice, 5.1 OAuth/PAB/Gateway; 13 labs added (wm-content #101) | Content | Claude |
 | LAB-11 | done | `google-cloud-professional-cloud-architect`: 10 → 29 labs (+19); gaps: S1, S4, S5, S6; 19 labs added (wm-content #111) | Content | Claude |
 | LAB-12 | done | `aws-solutions-architect-professional-exam-prep`: 12 → 30 labs (+18); gaps: ratio only; 18 labs added (wm-content #108) | Content | Claude |

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 101** · 30 Dec 2026
+**Version 102** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -2882,6 +2882,36 @@ hands-on practice they need. Write the guides and labs now; the owner records th
 - **Videos:** none now. A lab without a video already shows just its guide, so no new marker is needed; every new
   lab goes into [`labs-to-record.md`](labs-to-record.md) (lab, course, environment).
 - **Not touched:** lesson videos, renders, prices; no site code needed.
+
+### Lab videos for every course (`LV-xx`) · improved before building (v102)
+
+Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers and costs:
+[`lab-videos-plan.md`](lab-videos-plan.md).
+
+- **Found on 30 Dec:** 1,380 labs; only Azure Foundation's 42 have a video (recorded on the lab VM, P9-31). The
+  158 old YouTube lab videos are off the site (P8-40). The daily pipeline renders lessons only and its queue is
+  empty. 770 labs are terminal-first, 610 mostly clicking in a web console. The Azure Foundation lab cards say
+  "Azure Foundation · Hands-on lab", against the 22 Dec rule.
+- **Owner decides the approach (Y-55, LV-00):** (a) generated narrated videos for every lab (₹0, no owner time,
+  console steps shown as click paths); (b) owner records every lab (~700–800 hours); (c) generated for terminal
+  labs, recorded for the 610 UI labs (~300 hours); (d, recommended) generated for every lab now, recordings later
+  replace the most-watched UI labs. Also: English first or with Hindi.
+- **Improved before building** (applies to (a), (c) and (d)):
+  - Lab jobs in the renderer's daily pipeline (`jobs/labs/<course>/<nnn>-<lab_id>.json`, `kind: "lab"`), uploaded
+    to the P9-30 lab endpoints; published state per lab id in `state/published.json` like lessons, so
+    `only`, re-render and reconcile work unchanged. Takes over P10-21's generated cards (title and end card from
+    lab data; no `cards.js`).
+  - New scenes `terminal` (typed command, the guide's expected output, step counter) and `clicks` (breadcrumb
+    click path, fields and values, the success message); no vendor screenshots.
+  - Scripts live next to the guide (`labs/<key>/video.json`, the lesson format) and reach the renderer through
+    wm-content's Sync to renderer, which now also reads the course's lab ids (`/ids` → `labs`).
+  - **Gate:** a lab's script is written only once the lab test run (LT-xx) records it as `pass` or `fixed` in
+    `testing/lab-test-run/results/*.csv`, and from wm-content `main` after that fix has merged.
+  - No course name anywhere in a lab video; the renderer refuses a `course_title` and the sync writes none.
+  - Order: courses by active learners; batches of one course, merged, then the next daily run renders them (no
+    pre-queued runs).
+  - Done means stills from the start, middle and end of every video and a test report in `docs/testing/`.
+- **Not changing:** the lab recording VM; the renderer's history (no force-push).
 
 ### SEO strategy: promote the best course in each topic (`SEO-08..15`) · improved before building (v84)
 
