@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 103** · 30 Dec 2026
+**Version 104** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -3266,10 +3266,63 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
   session (no API key, 22 Dec rule). No lab page or renderer changes, no site code.
 - **Order (proposed):** exam sets (part 3) → thin spots (part 1) → capstones (part 2); one PR per course or capstone.
 
+### Lab page: a guided, trackable lab (`LU-xx`) · improved before building (v104)
+
+Owner (30 Dec): improve the lab page learners use for every hands-on lab (about 1,195 on the site). Today it shows
+the guide as one long article in an "Overview" tab, then "Finished this lab?". Nothing tells a learner how long it
+takes, where it runs, what it costs or what to clean up until they've read the whole guide.
+
+**What the guides look like** (surveyed all 1,338 `guide.md` and 42 `guide.html` in wm-content): a bold **Goal**,
+**Where and cost** and **Before you start** paragraph (or `##` heading), then the work as `##` sections (453
+numbered "1. …", 318 "Step 1: …", the rest named, e.g. "Deploy the service"), then **Check your work** and
+**Clean up** (1,047 each as `##`, 290 as a bold paragraph), and in 274 a **Troubleshooting** section. The site only
+stores the rendered HTML (`labs.description`); `meta.json` (env, where, steps, cleanup) is not imported.
+
+Improved before building:
+
+- **Read the structure from the guide HTML on the page (LU-01)**, not from new import fields: wm-content and the
+  renderer are being used by other sessions right now and must not change, and this works for every lab already on
+  the site, old ones included. `lib/lab-guide.ts` splits the cleaned HTML into intro, steps, check, troubleshooting,
+  clean-up and other sections. **Nothing is ever dropped**: a block the reader doesn't recognise stays where it was,
+  and a guide with no recognisable steps is shown exactly as today. Checked against every guide in wm-content.
+- **Step checklist saved to the learner's account (LU-02)**: a tick box on every step and every clean-up item,
+  stored in a new `lab_checklists` table (one row per learner and lab, step ids derived from the step titles so a
+  later wording change only clears that step). Signed-out visitors on a free preview lab keep ticks in the browser.
+  Ticks are not progress: only "Mark lab done" counts toward the course, as now. **Sync:** marking the lab done
+  ticks every step; ticking the last step opens "Check your work" and points to the done button, but doesn't mark
+  the lab done by itself (done means checked and cleaned up, not only clicked through).
+- **Lab header (LU-03)**: title, kind, a progress bar ("3 of 6 steps"), and a summary card: time, where it runs
+  (Your computer, GitHub Codespaces, GitHub, AWS, Azure, Google Cloud, In your browser; worked out from the guide's
+  own "Where and cost" words and the course), cost (the guide's own words, with a short "No cost" or "Small cloud
+  cost" label only when the guide is clear about it), what to do before you start, and **the lesson to watch first**
+  (the lesson just before the lab in the course, which is the lesson it practises).
+- **Cost and clean-up (LU-04)**: labs in a cloud account that leave something to delete get a warning box near the
+  top ("this lab creates resources in your AWS account that can cost money; finish with the clean-up") linking to
+  the clean-up checklist. When the lab is marked done and clean-up items are still unticked, the page stays and
+  shows the clean-up checklist with a Continue button, instead of jumping to the next item.
+- **Collapsible sections and navigation (LU-05)**: "Check your work", "Troubleshooting" and model answers are
+  collapsible (native `details`, keyboard and screen-reader friendly); previous/next stays at the bottom, and the
+  done box names the next item.
+- **Code blocks (LU-06)**: every code block gets a header with its language ("Bash", "YAML", "Python"…) and a Copy
+  button that announces "Copied" to screen readers. Lessons use the same component, so they get it too.
+- **Video (LU-07)**: the walkthrough plays at the top when there is one (as now); otherwise a small, tidy "No video
+  for this lab yet: every step is written below" line instead of nothing.
+- **Phones (LU-08)**: a sticky bar at the bottom with the current step, progress and next-step button, opening a
+  step list to jump around; on wide screens the step list sticks beside the guide.
+- **Print and offline (LU-09)**: a "Print or save as PDF" button; the print view drops the site chrome, opens every
+  collapsed section and prints tick boxes, so a lab can be followed on paper or offline.
+- **LU-10**: tests (parser over every wm-content guide, backend API and migration), Playwright screenshots on
+  desktop and iPhone 13 in light and dark for a local CLI lab, a cloud console lab, a practice lab and a lab with a
+  video, a report in `docs/testing/`, an independent review, docs (learner guide, admin guide, HANDOFF, CHANGELOG).
+
+Not doing: changing lab content, prices or publish states; touching wm-content or the renderer; counting ticks as
+course progress.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
 |---|---|
+| 30 Dec | **Lab page (LU-00, v104), Claude's choices while working on its own (owner can change any):** (1) where ticks are saved: **the learner's account** (options: account, this browser only); (2) sync with "Mark lab done": **marking done ticks every step; the last tick opens "Check your work" but doesn't mark done** (options: that, auto-done on the last tick, no link); (3) where the summary comes from: **read from the guide on the page** (options: that, new import fields from wm-content, which other sessions are using and mustn't change now); (4) code-block labels and copy: **lessons too** (one shared component). |
 | 30 Dec | **Lab videos (Y-55, LV-00):** every lab gets a generated narrated video, **one course at a time, the owner names the course and when**; Claude finishes the shared renderer support and one sample, then waits; English first (no Hindi asked). LV-09 (neutral cards for the 42 Azure Foundation videos) is not approved yet: ask again when Azure Foundation comes up. |
 | 30 Dec | **Big picture, why, running result (owner, 30 Dec, standing rule for every lab and lab video):** (1) open with what is being built and what the learner has at the end: an architecture diagram of every component, how one request flows through them, and which lab builds which part; (2) for every component as it is added: what it is, why this app needs it, what breaks without it, and the alternative not chosen and why; (3) end with the result running: get its URL, open it and walk the whole user flow, a `curl` check of the endpoints, and evidence that the request reached each component (logs or metrics, the stored data, the secret read through the identity); "Check your work" is against the live URL; (4) then clean up, and show it. Applies to the Azure Foundation ShopKart capstone first (guides and videos, LV-10..LV-15), then every capstone and multi-lab build (LV-16). |
 | 30 Dec | **More labs (LM-00, v101):** owner "go with recommended": all three parts (77 labs: 31 thin spots, 9 capstones × 4 milestone labs, 10 timed exam sets); a capstone's labs sit at the end of its anchor course's last section (no site code); up to about ₹100 per capstone, stated up front, with clean-up. Order: exam sets, thin spots, capstones. |
