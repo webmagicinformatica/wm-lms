@@ -69,8 +69,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | What's needed | Where |
 |---|---|---|
 | Y-56 | **ShopKart image (LV-12):** (a, recommended) a ready public image `ghcr.io/webmagicinformatica/shopkart:1`, built by a workflow from a small repo `webmagicinformatica/shopkart-sample`: you create the repo as **public** (or let me create it private and you set the package to public, one click in its package settings); ₹0 for learners and works on free-credit subscriptions; (b) learners build it with `az acr build`, which Azure blocks on free-trial and student subscriptions (`TasksOperationsNotAllowed`) and adds a registry (about ₹15 a day) | – |
-| Y-53 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
-| Y-54 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
+| Y-53 | **Lab test run: cloud sandboxes** (LT-30): owner, 30 Dec: "decide later". Cloud labs stay on static checks until then. When ready: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert and least access; estimate for one full pass AWS ~US$75, Azure ₹4,000–8,000, GCP US$40–80 | Later |
+| Y-54 | **Lab test run: GitHub test org** (LT-31; owner said yes, 30 Dec): (1) create a free organization used only for tests, e.g. `wm-labs-sandbox`; (2) Settings → Billing: Actions, Packages and Codespaces spending limits US$0; (3) install the Claude GitHub App on that org with "All repositories" (github.com/apps/claude/installations/select_target); (4) tell Claude the org name. No token needed | GitHub |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
 | Y-50 | **Decide the course-audit items** (`testing/course-audit-2026-12-24.md`): (1) Terraform Associate plan: the two Coming-soon pages (one stored at ₹5,000, old 003 outline) (C7); (2) practice exams: reword "includes two practice exams" or give the pack with each exam-prep course (M1); (3) "Prepares you for" badges on every exam-prep course, or none (M2); (4) GitHub GH-900/200/300/500 mock packs: build? (M4); (5) 11 prices off the size rule (M5); (6) empty Coming-soon pages: fill or move to Draft (M8); (7) hide the YouTube lesson-1 previews on the 5 old courses until P8-27 lands? (C1) | Chat |
 | Y-46 | **AI-200 course: rename its old certification badge** (CB37-12). The "Prepares you for" badge on `/courses/microsoft-certified-azure-developer-associate` still reads "Microsoft Certified Azure Developer Associate" (AZ-204, retired). It is a Tool of kind *cert* attached to the course, which the content import doesn't manage. Rename it to "Microsoft Certified: Azure AI Cloud Developer Associate", or remove it from the course (other Azure courses show no badge) | Admin → Tools (or Admin → Courses → this course) |
@@ -252,7 +252,8 @@ Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | LT-00 | done | Decision (owner, 30 Dec): test-run every live course's labs, local first at no cost, cloud after sandbox accounts with budget alerts; order by enrolment, then exam prep | Decision | You |
-| LT-01 | in_progress | Inventory (1,314 labs by env) and order by enrolment; results format; plan (this section) | Planning | Claude |
+| LT-00b | done | Decision (owner, 30 Dec): Y-53 cloud sandboxes later (static checks only for now); Y-54 yes to a throwaway GitHub org for test runs | Decision | You |
+| LT-01 | done | Inventory (1,314 labs by env) and order by enrolment; results format; plan (this section) | Planning | Claude |
 | LT-10 | in_progress | Run: Docker, Linux, LFCS | Content QA | Claude |
 | LT-11 | in_progress | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
 | LT-12 | in_progress | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
@@ -260,11 +261,11 @@ Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-54) | Content QA | Claude |
 | LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
 | LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
-| LT-20 | in_progress | Static check: AWS labs (9 courses) | Content QA | Claude |
-| LT-21 | in_progress | Static check: Azure labs (10 courses incl. Azure Foundation) | Content QA | Claude |
-| LT-22 | in_progress | Static check: Google Cloud labs (7 courses) | Content QA | Claude |
-| LT-23 | in_progress | Static check: GitHub-UI labs | Content QA | Claude |
-| LT-24 | in_progress | Static check: browser, AI chat and document labs | Content QA | Claude |
+| LT-20 | done | Static check: AWS labs (263: 246 pass, 17 fixed; wm-content #165) | Content QA | Claude |
+| LT-21 | in_progress | Static check: Azure labs (210: 183 pass, 27 fixed; wm-content #166, #167 reviewed, merging) | Content QA | Claude |
+| LT-22 | done | Static check: Google Cloud labs (139: 127 pass, 12 fixed; wm-content #164) | Content QA | Claude |
+| LT-23 | in_progress | Static check: GitHub-UI labs (160: 93 pass, 67 fixed; CI/CD and Git merged in wm-content #162, the rest in a second PR) | Content QA | Claude |
+| LT-24 | in_progress | Static check: browser, AI chat and document labs (62: 47 pass, 15 fixed; committed, push blocked by auto mode, waiting on the user's go-ahead) | Content QA | Claude |
 | LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-53) | Content QA | Claude |
 | LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-54) | Content QA | Claude |
 | LT-40 | in_progress | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
