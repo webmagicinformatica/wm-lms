@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 267 | 1 | 93 | 17 |
+| 269 | 1 | 98 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -68,7 +68,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-55 | **Choose how the 1,338 labs without a video get one** (LV-00): (a) generated narrated videos for every lab, ₹0 and no time from you; (b) you record every lab, about 700–800 hours; (c) generated for terminal labs, you record the 610 console labs, about 300 hours; (d, recommended) generated now, your recordings later replace the most-watched console labs. Also: English first, or English and Hindi together. Costs and numbers: [`lab-videos-plan.md`](lab-videos-plan.md) | – |
+| Y-56 | **ShopKart image (LV-12):** (a, recommended) a ready public image `ghcr.io/webmagicinformatica/shopkart:1`, built by a workflow from a small repo `webmagicinformatica/shopkart-sample`: you create the repo as **public** (or let me create it private and you set the package to public, one click in its package settings); ₹0 for learners and works on free-credit subscriptions; (b) learners build it with `az acr build`, which Azure blocks on free-trial and student subscriptions (`TasksOperationsNotAllowed`) and adds a registry (about ₹15 a day) | – |
 | Y-53 | **Lab test run: cloud sandboxes** (LT-30). To run the AWS, Azure and Google Cloud labs for real: answer the question in chat (sandbox per cloud, static check only, or one cloud first). If yes: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert, and least access (see LT-30). Claude asks for the keys through the secure credential form, never chat | Chat, cloud consoles |
 | Y-54 | **Lab test run: GitHub test account** (LT-31): a throwaway GitHub account or org for running the 160 GitHub-UI labs (repos, Actions, settings); answer in chat | Chat |
 | Y-47 | **Razorpay: turn on UPI AutoPay for Subscriptions** (PAY-01, why the ₹499 auto-pay shows only Cards and EMandate): Dashboard → Subscriptions → Settings → UPI on (and recurring debit cards if offered); if there's no toggle, ask Razorpay support to enable UPI AutoPay on Subscriptions. No code change needed | Razorpay dashboard / support |
@@ -449,7 +449,7 @@ marks its guide pass or fixed. Never touch the lab recording VM; never force-pus
 
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
-| LV-00 | blocked | Decision: how labs without a video get one, (a) generated / (b) owner-recorded / (c) mix / (d) generated now, recordings later; English first or with Hindi (Y-55) | Decision | You |
+| LV-00 | done | Decision (Y-55, 30 Dec): generated videos for every lab, **one course at a time, the owner names the course and when**; English first. Until then: shared support and one sample (BLUEPRINT v103) | Decision | You |
 | LV-01 | done | Survey: 1,380 labs, 42 with a video (Azure Foundation, lab VM), YouTube lab videos off since P8-40, daily pipeline lessons-only and idle; labs split 770 terminal / 610 UI; learners per course (site_stats run 52805631579); options and costs (`lab-videos-plan.md`, BLUEPRINT v102) | Planning | Claude |
 | LV-02 | done (renderer #140) | Renderer: lab jobs in the daily pipeline (`jobs/<slug>/lab-<nn>-<lab_id>.json`, `kind: "lab"`, lab upload/attach endpoints, published state by lab id), generated title and end cards from lab data (takes over P10-21's cards), no course name | Renderer | Claude |
 | LV-03 | done (renderer #140) | Renderer: `terminal` and `clicks` scenes, script-guide section, validate-jobs rules, sample renders with stills | Renderer | Claude |
@@ -458,7 +458,14 @@ marks its guide pass or fixed. Never touch the lab recording VM; never force-pus
 | LV-06 | todo | Write lab scripts by course, most learners first (Docker, SAA-C03, AZ-104, AZ-305, AI-200, AZ-900, SC-500, CI/CD, …), batches merged one course at a time | Content | Claude |
 | LV-07 | todo | Render through the daily pipeline; check stills from the start, middle and end of each video; test report `docs/testing/lv-lab-videos.md` | Video | Claude |
 | LV-08 | todo | Docs: HANDOFF (lab videos), renderer script guide, wm-content README, CHANGELOG, `labs-to-record.md` rows removed as videos attach; independent review | Docs | Claude |
-| LV-09 | todo | Azure Foundation lab cards name the course ("Azure Foundation · Hands-on lab"): neutral cards and default label, then `lab-render` again from the proxies in Blob (no VM), after the guide gate | Renderer | Claude |
+| LV-09 | blocked | (not approved yet: ask the owner when Azure Foundation comes up) Azure Foundation lab cards name the course ("Azure Foundation · Hands-on lab"): neutral cards and default label, then `lab-render` again from the proxies in Blob (no VM), after the guide gate | Renderer | Claude |
+| LV-10 | done | Standing rule (owner, 30 Dec): big picture first, why for every component, the running result at the end (URL, the whole flow, `curl`, evidence in each component), clean-up shown. In `labs-plan.md`, `lab-videos-plan.md`, BLUEPRINT v103 decisions | Process | Claude |
+| LV-11 | todo | ShopKart app: small Python app (products and images from private Blob via the identity, cart, checkout writes `orders`, receipt signed with the Key Vault secret, `/healthz`), tested locally | Content | Claude |
+| LV-12 | todo | ShopKart guides 1-3 and lesson 42 rewritten: big picture and diagram, what / why / alternative per component, build and run, walk the flow, `curl`, evidence, live "Check your work", clean-up shown | Content | Claude |
+| LV-13 | todo | Renderer `browser` scene (URL bar and a screenshot of our own app), validate-jobs rules, sample | Renderer | Claude |
+| LV-14 | todo | Real Azure run of the new ShopKart guides by the lab test run (cost about ₹30-50, cleaned up the same day): output and app screenshots for the videos | Testing | Claude |
+| LV-15 | todo | ShopKart lab videos generated (3 labs) and lesson 42 re-rendered; lab "replace" path in the LMS for labs whose video is over 3 days old; stills and report | Video | Claude |
+| LV-16 | todo | The rule applied to the other capstones and multi-lab builds (audit list first, then fixes per course) | Content | Claude |
 
 ## LM · More labs: thin spots, capstones, timed exam sets (owner, 30 Dec)
 

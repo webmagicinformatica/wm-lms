@@ -25,6 +25,7 @@ Plan: BLUEPRINT v86 "Lab coverage". Work items: TRACKER "Lab coverage". Recordin
 
 ## Rules for each new lab
 
+- **Big picture, why, running result (owner, 30 Dec, standing rule for every lab and lab video):** (1) open with what is being built and what the learner has at the end: an architecture diagram of every component, how one request flows through them, and which lab builds which part; (2) for every component as it is added: what it is, why this app needs it, what breaks without it, and the alternative not chosen and why; (3) end with the result running: get its URL, open it and walk the whole user flow, a `curl` check of the endpoints, and evidence that the request reached each component (logs or metrics, the stored data, the secret read through the identity); "Check your work" is against the live URL; (4) then clean up, and show it. A capstone or multi-lab build states the whole picture in its first lab and shows the running result in its last.
 - Same format as today's labs: `labs/<slug>.<NN-K>/guide.md` + `meta.json` (`title`, `env`, `where`,
   `ui_share`, `minutes`, `steps`, `done_when`, `cleanup`), listed under its section's `labs` with `after_lesson`.
   New keys take the next free `K` in their section; existing keys never change.

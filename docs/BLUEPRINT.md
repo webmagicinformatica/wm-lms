@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 102** · 30 Dec 2026
+**Version 103** · 30 Dec 2026
 
 ## 1. What we're building
 
@@ -2914,6 +2914,50 @@ Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers 
     pre-queued runs).
   - Done means stills from the start, middle and end of every video and a test report in `docs/testing/`.
 - **Not changing:** the lab recording VM; the renderer's history (no force-push).
+- **Owner answer (Y-55, v103):** generated videos for every lab, one course at a time, the course named by the owner;
+  English first. Until a course is named: shared support and one sample only.
+- **Standing rule (owner, 30 Dec, v103):** big picture first, the why of every component, the result running at the
+  end (URL, the whole flow, `curl`, evidence in each component), then clean-up shown. In `labs-plan.md` ("Rules for
+  each new lab") and `lab-videos-plan.md`; every generated lab video follows it.
+
+### ShopKart capstone: big picture, why, running app (`LV-10..LV-16`) · improved before building (v103)
+
+Owner (30 Dec) on Azure Foundation's capstone (`azure-foundation.capstone-shopkart-1/2/3`, lesson
+`azure-foundation.42`): "What are we exactly building?", the why of each component is missing, and the deployed app
+is never opened. Fix the guides and the videos.
+
+- **Found on 30 Dec:** there is no ShopKart app. Part 2 deploys Microsoft's quickstart image (a placeholder page),
+  so nothing reads the images or the secret; the identity's roles are never exercised; part 3 is a query and a
+  written review. The four `shopkart-network-*` labs are a separate multi-lab build (LV-16).
+- **Improved before building:**
+  1. **A real ShopKart** (small, ours): a Python web app with a product page (products and images read from the
+     private `product-images` container with the managed identity), a cart, and checkout that writes the order to
+     an `orders` container and returns an order receipt signed with the Key Vault secret (renamed
+     `order-signing-key`, read through the identity by the Container Apps Key Vault reference). `/healthz` says
+     which identity read storage and that the secret loaded (never its value). About 150 lines, in the guide.
+  2. **Part 1 opens with the big picture:** what ShopKart is, the architecture diagram (shopper → Container Apps
+     ingress → ShopKart → Blob `product-images` / `orders`, Key Vault, managed identity, Log Analytics), how one
+     checkout flows, and which part builds what. Each component gets what / why / what breaks without it / the
+     alternative not chosen (e.g. Key Vault vs an app setting, a user-assigned vs system-assigned identity, Blob vs a
+     database for this size, Container Apps vs App Service or a VM). The identity gets Reader on images and
+     Contributor scoped to the `orders` container only (least privilege, explained).
+  3. **Part 2 builds and runs it:** the image pulled from a ready public image (Y-56: `az acr build` is blocked on free-credit and student subscriptions and Cloud Shell has no Docker; the guide still shows the app's code and Dockerfile so learners see exactly what runs), deployed with the
+     identity, the secret reference and env vars; then the URL opened and the whole flow walked (browse → add to
+     cart → checkout → receipt), `curl` on `/healthz`, `/api/products` and `POST /api/orders`, and evidence: the
+     order blob in `orders`, the log stream lines for each request, the secret reference resolved by the identity,
+     and an anonymous image URL still refused. "Check your work" runs against the live URL.
+  4. **Part 3** keeps the fleet query and the design review, adds a last live check, then clean-up shown step by
+     step (group, purged vault, the empty list). Lesson 42 opens with the same big picture and the diagram.
+  5. **Videos:** generated (Y-55), not the lab VM. Scenes: the architecture `diagram`, `clicks` for portal steps,
+     `terminal` for commands with output from a real run, and a new renderer `browser` scene: a browser frame with
+     the URL bar and a screenshot of our own ShopKart pages (no vendor screenshots) captured from that real run.
+     Output is copied from the test run's real deploy (LT session, Azure test subscription, about ₹30-50 per run
+     with clean-up the same day); without a real run there is no generated video and the owner gets a short
+     recording script instead.
+  6. **Replacing the three published lab videos:** the site refuses a new pipeline video on a lab whose video is
+     older than 3 days (409). A lab "replace" path for the pipeline (admin-approved per lab, like lesson
+     re-renders) is added with the videos; the old proxies stay in Blob.
+- **Not changing:** the lab recording VM; other Azure Foundation lab videos and their cards (LV-09, not approved).
 
 ### SEO strategy: promote the best course in each topic (`SEO-08..15`) · improved before building (v84)
 
@@ -3226,6 +3270,8 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 
 | Date | Decision |
 |---|---|
+| 30 Dec | **Lab videos (Y-55, LV-00):** every lab gets a generated narrated video, **one course at a time, the owner names the course and when**; Claude finishes the shared renderer support and one sample, then waits; English first (no Hindi asked). LV-09 (neutral cards for the 42 Azure Foundation videos) is not approved yet: ask again when Azure Foundation comes up. |
+| 30 Dec | **Big picture, why, running result (owner, 30 Dec, standing rule for every lab and lab video):** (1) open with what is being built and what the learner has at the end: an architecture diagram of every component, how one request flows through them, and which lab builds which part; (2) for every component as it is added: what it is, why this app needs it, what breaks without it, and the alternative not chosen and why; (3) end with the result running: get its URL, open it and walk the whole user flow, a `curl` check of the endpoints, and evidence that the request reached each component (logs or metrics, the stored data, the secret read through the identity); "Check your work" is against the live URL; (4) then clean up, and show it. Applies to the Azure Foundation ShopKart capstone first (guides and videos, LV-10..LV-15), then every capstone and multi-lab build (LV-16). |
 | 30 Dec | **More labs (LM-00, v101):** owner "go with recommended": all three parts (77 labs: 31 thin spots, 9 capstones × 4 milestone labs, 10 timed exam sets); a capstone's labs sit at the end of its anchor course's last section (no site code); up to about ₹100 per capstone, stated up front, with clean-up. Order: exam sets, thin spots, capstones. |
 | 25 Dec | **SEO owner answers (Y-51 and SEO-27/29):** the CI/CD with GitHub Actions course's search title becomes "CI/CD Course with GitHub Actions" (only the title; the course is untouched), so GH-200 searches go to the GH-200 course; practice-test pages show **25 free questions, using only questions already public** on the topic pages (not new ones, which would make about half of small packs like CKA free); **learner Google reviews: not now**; **listings on course sites: skip for now**. |
 | 25 Dec | **Ansible: Zero to Pro (CB47): replace the old lessons (brief rule, v97):** `course_learner_records` (run 51726374682) showed 30 active enrolments (29 manual, 1 free from a ₹0 order), no money taken and no learner records, so the 26 old placeholder lessons are replaced on the safe import path (backup first); everyone enrolled keeps access and the count is checked after the import. Written in the session, no API key, English only, ₹129 by size. |
