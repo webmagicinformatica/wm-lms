@@ -1,0 +1,140 @@
+key,course,env,mode,result,notes,rerecord
+google-cloud-associate-cloud-engineer.01-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.02-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.03-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.04-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.05-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.05-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.06-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.06-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.07-1,google-cloud-associate-cloud-engineer,gcp,static,fixed,"HPA CPU target 50% to 20% and four load Pods: one loop could not trigger scaling of the light sample app; static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.08-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.08-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.09-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.10-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.10-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.11-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.11-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.12-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.12-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.12-3,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.12-4,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.13-1,google-cloud-associate-cloud-engineer,gcp,static,fixed,"Gemini CLI step no longer relies on the free personal sign-in (ended June 2026); console Gemini panel first; static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.14-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.15-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.16-2,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.16-3,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-associate-cloud-engineer.16-1,google-cloud-associate-cloud-engineer,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.01-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.02-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.02-2,google-cloud-professional-cloud-architect,gcp,static,fixed,"global forwarding rule now sets --load-balancing-scheme=EXTERNAL_MANAGED to match the global external ALB; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.02-3,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.03-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.03-3,google-cloud-professional-cloud-architect,gcp,static,fixed,"HPA CPU target 50% to 20% and three load pods so scaling happens; clean-up deletes the load Deployment; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.03-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.04-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.04-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.04-3,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.05-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.05-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.06-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.07-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.07-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.08-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.08-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.09-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.10-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.10-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.10-3,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.10-4,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.11-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.12-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.12-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.12-3,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.13-1,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.13-3,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-architect.13-2,google-cloud-professional-cloud-architect,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.04-1,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.05-1,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.06-1,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.08-2,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.08-3,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.09-2,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.10-1,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.11-2,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.12-1,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.12-2,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-digital-leader.13-1,google-cloud-digital-leader,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.01-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.02-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.03-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.04-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,fixed,"Gemini CLI no longer takes the free personal Google sign-in (ended 18 June 2026); now set to use Agent Platform in the lab project; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.05-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.05-2,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.06-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.06-2,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.07-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.07-2,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.08-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.09-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.10-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.11-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.11-2,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.12-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.13-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.13-2,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,fixed,"model alias gemini-flash-latest is not in Agent Platform model docs; now gemini-3.8-flash; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-cloud-devops-engineer-exam-prep.14-1,google-cloud-professional-cloud-devops-engineer-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.01-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.02-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.02-4,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.02-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.02-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.02-5,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.03-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,fixed,"Gemini CLI no longer takes the free personal Google sign-in (ended 18 June 2026); now set to use Agent Platform in the lab project; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.03-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,fixed,"Gemini CLI no longer takes the free personal Google sign-in (ended 18 June 2026); now set to use Agent Platform in the lab project; workstation runs as a new ws-agent service account with only Vertex AI User and clean-up deletes it; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.03-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,fixed,"Gemini CLI no longer takes the free personal Google sign-in (ended 18 June 2026); now set to use Agent Platform in the lab project; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.04-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.04-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.04-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.04-4,google-cloud-professional-agentic-architect-exam-prep,gcp,static,fixed,"Gemini CLI no longer takes the free personal Google sign-in (ended 18 June 2026); now set to use Agent Platform in the lab project; static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.05-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.05-4,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.05-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.05-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.06-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.06-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.06-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.07-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.07-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.07-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.08-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.08-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.08-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.09-1,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.09-2,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.09-3,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-professional-agentic-architect-exam-prep.09-4,google-cloud-professional-agentic-architect-exam-prep,gcp,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.01-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.02-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.03-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.03-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.04-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.04-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.05-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.05-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.06-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.06-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.07-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.07-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.08-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.09-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.09-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.10-1,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-foundation.10-2,google-cloud-foundation,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+cloud-computing-fundamentals.05-2,cloud-computing-fundamentals,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+networking-for-cloud-and-devops.11-1,networking-for-cloud-and-devops,cloudshell,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-generative-ai-leader-exam-prep.08-1,google-cloud-generative-ai-leader-exam-prep,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-generative-ai-leader-exam-prep.08-3,google-cloud-generative-ai-leader-exam-prep,console,static,fixed,"Agent Engine renamed Agent Runtime; static; needs GCP lab project (Y-53)",no
+google-cloud-generative-ai-leader-exam-prep.08-4,google-cloud-generative-ai-leader-exam-prep,console,static,fixed,"added the current product name Gemini Enterprise for Customer Experience beside Customer Engagement Suite; static; needs GCP lab project (Y-53)",no
+google-cloud-generative-ai-leader-exam-prep.12-2,google-cloud-generative-ai-leader-exam-prep,console,static,pass,"static; needs GCP lab project (Y-53)",no
+google-cloud-generative-ai-leader-exam-prep.13-2,google-cloud-generative-ai-leader-exam-prep,console,static,pass,"static; needs GCP lab project (Y-53)",no

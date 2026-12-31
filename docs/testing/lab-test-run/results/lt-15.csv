@@ -1,0 +1,22 @@
+key,course,env,mode,result,notes,rerecord
+prometheus-certified-associate-pca-exam-prep.01-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,Compose stack; targets UP; reload verified,no
+prometheus-certified-associate-pca-exam-prep.02-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,Jaeger 2.23.0 traces and trace ID lookup verified,no
+prometheus-certified-associate-pca-exam-prep.02-2,prometheus-certified-associate-pca-exam-prep,codespaces,run,fixed,Scale-down takes about 30s not 20s (staleness waits two scrape intervals),no
+prometheus-certified-associate-pca-exam-prep.03-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,promtool check metrics output as described,no
+prometheus-certified-associate-pca-exam-prep.04-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,file_sd and relabeling verified,no
+prometheus-certified-associate-pca-exam-prep.04-2,prometheus-certified-associate-pca-exam-prep,codespaces,run,fixed,federate grep also matched node_load15; anchored,no
+prometheus-certified-associate-pca-exam-prep.05-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,PromQL verified,no
+prometheus-certified-associate-pca-exam-prep.05-2,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,staleness and range API verified,no
+prometheus-certified-associate-pca-exam-prep.06-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,PromQL verified,no
+prometheus-certified-associate-pca-exam-prep.06-2,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,all eleven queries verified,no
+prometheus-certified-associate-pca-exam-prep.07-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,recording rules and promtool verified,no
+prometheus-certified-associate-pca-exam-prep.08-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,python app scraped; queries as described,no
+prometheus-certified-associate-pca-exam-prep.08-2,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,blackbox probes and pushgateway verified,no
+prometheus-certified-associate-pca-exam-prep.08-3,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,textfile collector and promtool lint verified,no
+prometheus-certified-associate-pca-exam-prep.09-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,alerts routed; silenced; amtool verified,no
+prometheus-certified-associate-pca-exam-prep.09-2,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,inhibition and silences verified,no
+prometheus-certified-associate-pca-exam-prep.10-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,Grafana 13.0.16 UI flows and SLO rules verified,no
+prometheus-certified-associate-pca-exam-prep.11-1,prometheus-certified-associate-pca-exam-prep,codespaces,run,pass,native histograms; OTLP; UTF-8 selector verified,no
+observability-prometheus-grafana-opentelemetry.01-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,stack up; 4 targets; logs as described,no
+observability-prometheus-grafana-opentelemetry.02-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,metrics and logs as described,no
+observability-prometheus-grafana-opentelemetry.03-1,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,TSDB status shows 54 shop bucket series (27 live plus 27 pre-relabel) near the top not further down,no
