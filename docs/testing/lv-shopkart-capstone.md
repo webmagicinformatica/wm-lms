@@ -29,6 +29,23 @@ LV-14 (the lab VM, Y-57).
 | Lesson 42 claim: `rerender_video_lessons` dry run "would claim", then `--apply` "claimed for 7 days" | pass |
 | Lesson 42 re-rendered: daily run with `only` (English "blob: attached", then Hindi "hi: attached", both published) | pass |
 
+## App Service switch (31 Dec, later)
+
+Registry builds are paused on free-credit, trial and student subscriptions, so part 2 now zips the code in Cloud Shell
+and deploys it to App Service (wm-content #173, renderer #143). Checks:
+
+| Check | Result |
+|---|---|
+| Every command checked against Microsoft Learn (agent research, Nov-Dec 2026 docs); B1 Linux Central India ₹1.67/h | pass |
+| The guide's zip (`python3 -m zipfile`) extracted and run with the guide's exact gunicorn start command against Azurite: `/healthz` ok with the instance, order 201, the log line | pass |
+| An unresolved Key Vault reference: `/healthz` 500 with "Key Vault reference not resolved" | pass |
+| `bash -n` on every shell block of the three guides; `test_lab_apps`; `validate.py --renderer` | pass |
+| The `.bashrc` clean-up line removes only the saved URL | pass |
+| Cards (arch, concept, recap) and lesson 42's new diagram: rendered stills checked | pass |
+| Second independent review of #173 (6 findings: clean-up kept part 1, names after a restart, renamed app, quota fallback, instance loop, minutes) | fixed |
+| Lesson 42 re-rendered again with the App Service narration (claim, English attached, Hindi attached) | pass |
+| Test-run session's static check of #169: findings 1 (registry), 2 (purge after either route), 3 (URL saved before delete), 4 (retry the secret), 5 (workspace, now moot) | fixed |
+
 ## Independent review
 
 A separate agent reviewed the replace path and the guides. Fixed: an upload left unattached no longer blocks a
