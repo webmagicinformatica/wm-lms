@@ -242,6 +242,51 @@ def in_work_courses(statuses: set[CourseStatus]) -> bool:
     return bool(statuses) and statuses <= set(WORK_STATUSES)
 
 
+def lab_rerender_claim(row: VideoPipelineLab | None, now: datetime) -> bool:
+    """An admin-approved lab re-render window (LV-15, `rerender_video_labs`): the pipeline may replace the lab's own
+    Blob video until `rerender_until`. The next attach clears it."""
+    return row is not None and row.rerender_until is not None and row.rerender_until > now
+
+
+async def claim_labs_for_rerender(db: AsyncSession, lab_ids: list[uuid.UUID], *, apply: bool) -> list[tuple[uuid.UUID, str]]:
+    """Lets the pipeline replace labs' own videos at any age (LV-15), e.g. a lab re-recorded after its guide changed.
+
+    A lab qualifies only when its current video is its own pipeline Blob upload, it is used only in courses the
+    pipeline works on, and no other upload is under way. It gets `rerender_until` 7 days ahead and its upload id is
+    cleared; the live video stays until the new one is attached (the attach deletes the old files and clears the
+    window). A video someone else set is never touched. Commits only with `apply`."""
+    now = datetime.now(timezone.utc)
+    out: list[tuple[uuid.UUID, str]] = []
+    for lab_id in lab_ids:
+        lab = await db.scalar(select(Lab).where(Lab.id == lab_id).with_for_update().execution_options(populate_existing=True))
+        if lab is None:
+            out.append((lab_id, "skipped: no such lab"))
+            continue
+        own = storage.pipeline_lab_video_blob(lab.video_url, lab.id)
+        row = await db.scalar(
+            select(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab.id).with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if own is None or row is None or row.attached_at is None:
+            out.append((lab_id, "skipped: its video isn't the pipeline's own attached Blob video"))
+            continue
+        if not in_work_courses(await lab_course_statuses(db, lab.id)):
+            out.append((lab_id, "skipped: also used outside coming-soon, draft or published courses"))
+            continue
+        if row.upload_id is not None and storage.pipeline_lab_blob_names(lab.id, row.upload_id)[0] != own:
+            out.append((lab_id, "skipped: another upload is under way; try again once it is attached"))
+            continue
+        row.rerender_until = now + CLAIM_HOLD
+        row.upload_id = None
+        row.updated_at = now
+        out.append((lab_id, "claimed for 7 days" if apply else "would claim (dry run)"))
+    if apply:
+        await db.commit()
+    else:
+        await db.rollback()
+    return out
+
+
 def live_claim(row: VideoPipelineLesson | None, now: datetime) -> bool:
     return row is not None and row.status == "claimed" and row.claimed_at >= now - CLAIM_HOLD
 

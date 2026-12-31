@@ -1377,3 +1377,84 @@ def test_youtube_lab_videos_clear_and_restore(pipe):
                 await _finish(db, admin)
 
     run(scenario)
+
+
+def test_lab_rerender_claim_replaces_own_old_lab_video(pipe):
+    """LV-15: claim_labs_for_rerender lets the pipeline replace a lab's own Blob video after the 3-day window; the
+    live video stays until the new one is attached; someone else's video, and dry runs, change nothing."""
+
+    async def scenario():
+        from sqlalchemy import update
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus
+        from app.models.lab import Lab, LabVideoProvider, VideoPipelineLab
+        from app.services import storage
+        from app.services import video_pipeline as vp
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                course, _ = await _course(db, admin, CourseStatus.PUBLISHED)
+                lab = await _lab(db, admin, [course.id])
+                manual = await _lab(
+                    db, admin, [course.id], video="https://www.youtube.com/watch?v=zzzzzzzzzzz",
+                    provider=LabVideoProvider.YOUTUBE,
+                )
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    base = f"{BASE}/labs/{lab}"
+                    up = (await client.post(f"{base}/upload", headers=tok)).json()["upload_id"]
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": up})
+                    assert r.status_code == 200, r.text
+                    first_url = r.json()["video_url"]
+                    first_blob = storage.pipeline_lab_blob_names(lab, uuid.UUID(up))[0]
+                    await db.execute(
+                        update(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab)
+                        .values(attached_at=datetime.now(UTC) - timedelta(days=10))
+                    )
+                    await db.commit()
+                    r = await client.post(f"{base}/upload", headers=tok)
+                    assert r.status_code == 409 and "rerender_video_labs" in r.json()["detail"]
+
+                    res = dict(await vp.claim_labs_for_rerender(db, [lab, manual, uuid.uuid4()], apply=False))
+                    assert res[lab].startswith("would claim")
+                    assert "pipeline's own attached Blob video" in res[manual]
+                    assert any(v == "skipped: no such lab" for v in res.values())
+                    assert (await client.post(f"{base}/upload", headers=tok)).status_code == 409
+
+                    res = dict(await vp.claim_labs_for_rerender(db, [lab, manual], apply=True))
+                    assert res[lab] == "claimed for 7 days" and res[manual].startswith("skipped")
+                    row = await db.get(VideoPipelineLab, lab)
+                    await db.refresh(row)
+                    assert row.upload_id is None and vp.lab_rerender_claim(row, datetime.now(UTC))
+                    # A lapsed claim locks it again.
+                    await db.execute(
+                        update(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab)
+                        .values(rerender_until=datetime.now(UTC) - timedelta(minutes=1))
+                    )
+                    await db.commit()
+                    assert (await client.post(f"{base}/upload", headers=tok)).status_code == 409
+                    assert dict(await vp.claim_labs_for_rerender(db, [lab], apply=True))[lab] == "claimed for 7 days"
+                    # The new upload keeps the live video until it is attached.
+                    r = await client.post(f"{base}/upload", headers=tok)
+                    assert r.status_code == 200, r.text
+                    new_up = r.json()["upload_id"]
+                    assert first_blob not in pipe.deleted
+                    assert "under way" in dict(await vp.claim_labs_for_rerender(db, [lab], apply=True))[lab]
+                    row_lab = await db.get(Lab, lab)
+                    await db.refresh(row_lab)
+                    assert row_lab.video_url == first_url
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": new_up})
+                    assert r.status_code == 200, r.text
+                    await db.refresh(row_lab)
+                    assert new_up in row_lab.video_url and first_blob in pipe.deleted
+                    await db.refresh(row)
+                    assert row.rerender_until is None and not vp.lab_rerender_claim(row, datetime.now(UTC))
+                    other = await db.get(Lab, manual)
+                    await db.refresh(other)
+                    assert other.video_url == "https://www.youtube.com/watch?v=zzzzzzzzzzz"
+            finally:
+                await _finish(db, admin)
+
+    run(scenario)

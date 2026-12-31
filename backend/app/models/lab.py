@@ -172,4 +172,7 @@ class VideoPipelineLab(Base):
     # (old dabeer.ai branding), kept so `restore_youtube_lab_videos` can put
     # it back. Never printed: some of those videos are unlisted.
     youtube_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    # LV-15: an admin-approved window (`rerender_video_labs`) in which the pipeline may replace this lab's own Blob
+    # video after the 3-day window; the next attach clears it.
+    rerender_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
