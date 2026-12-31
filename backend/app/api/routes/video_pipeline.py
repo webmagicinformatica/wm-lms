@@ -474,8 +474,11 @@ async def lab_attach(lab_id: uuid.UUID, payload: LabAttachIn = Body(...), db: As
     video_blob, _ = storage.pipeline_lab_blob_names(lab.id, payload.upload_id)
     video_url = _public_url(video_blob)
     await _check_uploaded(video_blob)
-    # A first recording (the lab had no video): tracks of an earlier one go.
-    stale = await vp.drop_lab_tracks(db, lab) if own is None else []
+    # A first recording (the lab had no video), or a replacement an admin allowed with rerender_video_labs (a lab
+    # re-recorded after its guide changed): tracks made for the earlier video go. A new track in the same lab-render
+    # run attaches after the English video, so it is kept (LV-15).
+    fresh = own is None or vp.lab_rerender_claim(row, now)
+    stale = await vp.drop_lab_tracks(db, lab) if fresh else []
     lab.video_provider = LabVideoProvider.S3
     lab.video_url = video_url
     if payload.duration_seconds is not None:

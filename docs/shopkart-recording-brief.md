@@ -57,7 +57,7 @@ name anywhere (say "this lab", "the next lab").
    first as a dry run, then with `--apply`.
 2. Upload the blurred proxies and scripts to `lab-recordings/azure-foundation/capstone-shopkart-{1,2,3}/` as before,
    then run **lab-render** with `lab` = `azure-foundation/capstone-shopkart-N`, `langs` = `en` and the lab's id.
-   The attach replaces the old video and deletes its files. Hindi is paused (owner, 31 Dec): the old Hindi track would
-   stay on the lab and describe the old capstone, so remove it when the new video goes live.
+   The attach replaces the old video and deletes its files. Hindi is paused (owner, 31 Dec): the attach of a
+   replacement allowed by `rerender_video_labs` also removes the old Hindi track (it describes the old capstone).
 3. Checks before calling it done: stills from the start, middle and end of each video (no identity, no course name,
    the shop visible in part 2), the lab page plays the new English video and offers no old Hindi track, and a report in `docs/testing/lv-shopkart-recording.md`.
