@@ -83,6 +83,18 @@ provides it, the country. The wording is the **Sign-in from a new device** trigg
 notifications → Email triggers**. The Security page lists the browsers your account signed in from. Several
 sign-ins from the same kind of browser within 10 minutes (e.g. private windows) send one email.
 
+## Contact form spam protection
+
+The **Contact us** form has two guards against fake and bot messages:
+
+- A **CAPTCHA** (Cloudflare Turnstile). Most visitors only see a small box with a tick. Now and then someone gets a
+  quick check to click. A message without a passed check isn't accepted, and the visitor is asked to try again.
+- A **hidden trap field** that people never see. Bots that fill in every box fill it in too. They are shown the
+  usual "thanks", but the message is not saved and you get no email.
+
+Nothing to set up in the admin. The CAPTCHA keys live in Cloudflare and GitHub, see HANDOFF. If a real visitor
+says they can't send, ask them to switch off a strict ad blocker for the site, or to email or WhatsApp instead.
+
 ## Website traffic: people and bots
 
 **Overview → Website traffic** shows who visited the site: visitors and page views per day, the most viewed

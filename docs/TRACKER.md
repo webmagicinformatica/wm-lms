@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 272 | 1 | 94 | 17 |
+| 273 | 4 | 94 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -68,6 +68,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-58 | **Turn on the contact-form CAPTCHA** (CF-04): Cloudflare → Turnstile → Add widget (name "Contact form", hostnames `webmagicinformatica.com` and `www.webmagicinformatica.com`, mode Managed). Add its two keys as GitHub repository secrets: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key) and `TURNSTILE_SECRET_KEY` (secret key). Then re-run the "Build and deploy" workflow. Until then only the hidden trap field is on | Cloudflare dashboard, GitHub → Settings → Secrets |
 | Y-57 | **Record the ShopKart capstone on the lab VM** (LV-14, your answer of 31 Dec): this session can't reach the lab VM's recording session. Start it (or tell it) to record the three ShopKart labs from [`shopkart-recording-brief.md`](shopkart-recording-brief.md) (guides live from wm-content #173 and #178); everything else (cards, replace path) is ready. **31 Dec: you chose the lab VM's own session** over attaching your computer or a Cloudflare tunnel; the Azure Foundation chat checks the stills and publishes after | Lab VM |
 | Y-53 | **Lab test run: cloud sandboxes** (LT-30): owner, 30 Dec: "decide later". Cloud labs stay on static checks until then. When ready: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert and least access; estimate for one full pass AWS ~US$75, Azure ₹4,000–8,000, GCP US$40–80 | Later |
 | Y-54 | **Lab test run: GitHub test org** (LT-31; owner said yes, 30 Dec): (1) create a free organization used only for tests, e.g. `wm-labs-sandbox`; (2) Settings → Billing: Actions, Packages and Codespaces spending limits US$0; (3) install the Claude GitHub App on that org with "All repositories" (github.com/apps/claude/installations/select_target); (4) tell Claude the org name. No token needed | GitHub |
@@ -229,6 +230,18 @@ Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
 | MV-02 | done (#359) | 30 s video, 15 s cut and poster rendered in the brand with a Kokoro Fenrir voice-over; stills of every scene checked, independent review fixed (`testing/mv-whatsapp-status-video.md`) | Marketing | Claude |
 | MV-03 | done (#359) | Handed over: files and suggested captions in `docs/marketing/whatsapp-status/README.md` | Marketing | Claude |
 | MV-04 | todo | **Post it as your WhatsApp Status** (Claude posts nothing); re-check the numbers before re-posting later | Marketing | You |
+
+## CF · Contact form CAPTCHA (owner, 31 Dec)
+
+Plan: BLUEPRINT v104.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CF-00 | done | Decision (owner, 31 Dec): "I want captcha" on the contact form; Claude picked Cloudflare Turnstile (site already on Cloudflare, free, usually no puzzle) | Decision | You |
+| CF-01 | in_progress | Turnstile on the contact form, checked by the backend; off until both keys are set | Contact | Claude |
+| CF-02 | in_progress | Hidden trap field: bots that fill it get "thanks", nothing saved or emailed | Contact | Claude |
+| CF-03 | in_progress | Rollout: keys through deploy, CSP, compact widget on small phones; tests, screenshots, review | Contact | Claude |
+| CF-04 | blocked | Create the Turnstile widget and add the two GitHub secrets (Y-58) | Contact | You |
 
 ## TR · Website traffic: people and bots (owner, 30 Dec)
 

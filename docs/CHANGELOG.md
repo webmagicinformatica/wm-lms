@@ -2,6 +2,13 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+
+## 31 Dec 2026 (Contact form CAPTCHA, CF-01..03)
+
+- The Contact us form now has a CAPTCHA (Cloudflare Turnstile): most people see just a tick, and messages without
+  a passed check aren't accepted. It switches on once its keys are added.
+- A hidden trap field catches bots straight away: they see "thanks", but nothing is saved or emailed.
+
 ## 31 Dec 2026 (Lab videos: lab jobs, replacing a lab's video, LV-02..LV-15)
 
 - The video pipeline can now make lab walkthrough videos as well as lesson videos (the renderer's daily run,
