@@ -23,3 +23,11 @@ observability-prometheus-grafana-opentelemetry.03-1,observability-prometheus-gra
 observability-prometheus-grafana-opentelemetry.04-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,PromQL drill verified,no
 observability-prometheus-grafana-opentelemetry.04-2,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,recording rules and promtool test verified,no
 observability-prometheus-grafana-opentelemetry.05-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,custom metrics verified,no
+observability-prometheus-grafana-opentelemetry.05-2,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,probe and up behaviour verified,no
+observability-prometheus-grafana-opentelemetry.06-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,alert lifecycle; webhook; silence verified,no
+observability-prometheus-grafana-opentelemetry.07-1,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,Grafana 13.4 export menu is Export as code; provisioned save dialog offers JSON copy or file,no
+observability-prometheus-grafana-opentelemetry.07-2,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,Grafana 13.4 menus: Notification configuration tabs; Add route; Advanced options for policy routing,no
+observability-prometheus-grafana-opentelemetry.08-1,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,Collector log check with head -n 20 showed only one service; now counts names and shared trace ids,no
+observability-prometheus-grafana-opentelemetry.08-2,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,span grep -A12 hid Trace ID / ID / Parent ID; now -B3,no
+observability-prometheus-grafana-opentelemetry.09-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,collector 0.167.0 pipeline and metrics verified,no
+observability-prometheus-grafana-opentelemetry.09-2,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,OTLP receiver and tail sampling verified,no

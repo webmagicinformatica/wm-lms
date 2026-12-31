@@ -28,3 +28,11 @@ kcna-exam-prep.05-2,kcna-exam-prep,codespaces,run,pass,"metrics-server and HPA s
 kcna-exam-prep.06-1,kcna-exam-prep,codespaces,partial,pass,"Services DNS and policy objects work; NetworkPolicy blocking not observable on this host kernel",no
 kcna-exam-prep.06-2,kcna-exam-prep,codespaces,run,fixed,"Envoy Service not there yet when queried: added until-loop",no
 kcna-exam-prep.07-1,kcna-exam-prep,codespaces,run,pass,"RBAC token and Pod Security Admission match",no
+kcna-exam-prep.07-2,kcna-exam-prep,codespaces,run,fixed,"SBOM list shows other package names than the text named",no
+kcna-exam-prep.08-1,kcna-exam-prep,codespaces,run,pass,"PVC PV writer reader and reclaim match",no
+kcna-exam-prep.09-1,kcna-exam-prep,codespaces,run,fixed,"kubectl logs --previous can print unable to retrieve container logs: note added",no
+kcna-exam-prep.09-2,kcna-exam-prep,codespaces,partial,fixed,"NetworkPolicy not enforced on this host so the lockdown failure was not reproduced; note on busybox nslookup output",no
+kcna-exam-prep.10-1,kcna-exam-prep,codespaces,run,pass,"Helm install upgrade rollback and Kustomize match",no
+kcna-exam-prep.10-4,kcna-exam-prep,codespaces,run,fixed,"kubectl run -i sampler lost the first lines of output: added sleep 3",no
+kcna-exam-prep.11-1,kcna-exam-prep,codespaces,run,fixed,"Clean up printed many NotFound errors: added --ignore-not-found. Tag resolution needed a skip setting on this host only (controller has no proxy)",no
+kcna-exam-prep.10-3,kcna-exam-prep,codespaces,run,pass,"Argo CD sync self-heal and history match (repo-server needed proxy and CA on this host only)",no
