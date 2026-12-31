@@ -47,7 +47,7 @@ instances (two instance ids from `/healthz`, one order in the browser, back to o
 answer for two), then the clean-up shown in full: delete the group, purge the vault, and the proof (`echo $URL`,
 curl fails, both lists empty).
 
-Narration as before: calm, second person, Kokoro `am_fenrir`, Hindi script with English technical terms. No course
+Narration as before: calm, second person, Kokoro `am_fenrir`. **English only: Hindi is paused (owner, 31 Dec)**, so no Hindi script. No course
 name anywhere (say "this lab", "the next lab").
 
 ## Publishing (replaces the old videos)
@@ -56,8 +56,8 @@ name anywhere (say "this lab", "the next lab").
    `rerender_video_labs` with `--key azure-foundation.lab-capstone-shopkart-1 --key azure-foundation.lab-capstone-shopkart-2 --key azure-foundation.lab-capstone-shopkart-3`,
    first as a dry run, then with `--apply`.
 2. Upload the blurred proxies and scripts to `lab-recordings/azure-foundation/capstone-shopkart-{1,2,3}/` as before,
-   then run **lab-render** with `lab` = `azure-foundation/capstone-shopkart-N`, `langs` = `en hi` and the lab's id.
-   The attach replaces the old video and deletes its files. Keep `hi` in `langs`: the old Hindi track stays on the
-   lab until a new one replaces it, so it must be re-made in the same run.
+   then run **lab-render** with `lab` = `azure-foundation/capstone-shopkart-N`, `langs` = `en` and the lab's id.
+   The attach replaces the old video and deletes its files. Hindi is paused (owner, 31 Dec): the old Hindi track would
+   stay on the lab and describe the old capstone, so remove it when the new video goes live.
 3. Checks before calling it done: stills from the start, middle and end of each video (no identity, no course name,
-   the shop visible in part 2), the lab page plays EN and हि, and a report in `docs/testing/lv-shopkart-recording.md`.
+   the shop visible in part 2), the lab page plays the new English video and offers no old Hindi track, and a report in `docs/testing/lv-shopkart-recording.md`.
