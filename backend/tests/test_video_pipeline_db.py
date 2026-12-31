@@ -1384,11 +1384,11 @@ def test_lab_rerender_claim_replaces_own_old_lab_video(pipe):
     live video stays until the new one is attached; someone else's video, and dry runs, change nothing."""
 
     async def scenario():
-        from sqlalchemy import update
+        from sqlalchemy import select, update
 
         from app.database import AsyncSessionLocal
         from app.models.course import CourseStatus
-        from app.models.lab import Lab, LabVideoProvider, VideoPipelineLab
+        from app.models.lab import Lab, LabVideoProvider, LabVideoTrack, VideoPipelineLab
         from app.services import storage
         from app.services import video_pipeline as vp
 
@@ -1445,10 +1445,25 @@ def test_lab_rerender_claim_replaces_own_old_lab_video(pipe):
                     row_lab = await db.get(Lab, lab)
                     await db.refresh(row_lab)
                     assert row_lab.video_url == first_url
+                    # A Hindi track made for the old video goes with it (a re-recording; LV-15), and no new track
+                    # may go live next to the old video while the replacement is open.
+                    old_hi = uuid.uuid4()
+                    old_hi_blob = f"video-pipeline/labs/{lab}/{old_hi}.mp4"
+                    db.add(LabVideoTrack(lab_id=lab, lang="hi", video_url=storage.blob_public_url(old_hi_blob)))
+                    await db.commit()
+                    r = await client.post(f"{base}/tracks/hi/upload", headers=tok)
+                    assert r.status_code == 409 and "being replaced" in r.text, r.text
                     r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": new_up})
                     assert r.status_code == 200, r.text
                     await db.refresh(row_lab)
                     assert new_up in row_lab.video_url and first_blob in pipe.deleted
+                    assert not list(await db.scalars(select(LabVideoTrack).where(LabVideoTrack.lab_id == lab).execution_options(populate_existing=True)))
+                    assert old_hi_blob in pipe.deleted
+                    # A track attached after the new English video stays.
+                    h = (await client.post(f"{base}/tracks/hi/upload", headers=tok)).json()
+                    r = await client.post(f"{base}/tracks/hi/attach", headers=tok, json={"upload_id": h["upload_id"]})
+                    assert r.status_code == 200, r.text
+                    assert len(list(await db.scalars(select(LabVideoTrack).where(LabVideoTrack.lab_id == lab).execution_options(populate_existing=True)))) == 1
                     await db.refresh(row)
                     assert row.rerender_until is None and not vp.lab_rerender_claim(row, datetime.now(UTC))
                     # An upload that was never attached and whose links expired doesn't block a claim for ever.
