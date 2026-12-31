@@ -27,3 +27,21 @@ ansible-for-beginners.06-1,ansible-for-beginners,codespaces,run,pass,"All runs, 
 ansible-for-beginners.06-2,ansible-for-beginners,codespaces,run,pass,Rescue; tags; imports and includes all match,no
 ansible-for-beginners.07-1,ansible-for-beginners,codespaces,run,pass,Role refactor ran with changed=0 and arg spec errors match,no
 ansible-for-beginners.07-2,ansible-for-beginners,codespaces,run,fixed,Collection list text was wrong: -p lists everything and order is not precedence,no
+hashicorp-certified-terraform-associate.01-1,hashicorp-certified-terraform-associate,codespaces,partial,pass,Commands run locally with Terraform 1.12.2; GitHub repo and Codespace steps checked statically,no
+hashicorp-certified-terraform-associate.02-1,hashicorp-certified-terraform-associate,codespaces,run,pass,All outputs match,no
+hashicorp-certified-terraform-associate.03-1,hashicorp-certified-terraform-associate,codespaces,run,pass,Lock file; upgrade; aliases and platform checksums match,no
+hashicorp-certified-terraform-associate.04-1,hashicorp-certified-terraform-associate,codespaces,run,pass,fmt; validate; saved plan; replace and stale plan match,no
+hashicorp-certified-terraform-associate.05-1,hashicorp-certified-terraform-associate,codespaces,run,pass,Precedence; validation; outputs and console results match,no
+hashicorp-certified-terraform-associate.06-1,hashicorp-certified-terraform-associate,codespaces,run,pass,Console results; count vs for_each plan match,no
+hashicorp-certified-terraform-associate.06-2,hashicorp-certified-terraform-associate,codespaces,run,pass,Check block; preconditions; lifecycle and prevent_destroy match,no
+hashicorp-certified-terraform-associate.07-1,hashicorp-certified-terraform-associate,codespaces,run,pass,Vault 2.2.3; sensitive; ephemeral and write-only results match,no
+hashicorp-certified-terraform-associate.08-1,hashicorp-certified-terraform-associate,codespaces,run,pass,Local; registry and Git modules match,no
+hashicorp-certified-terraform-associate.09-1,hashicorp-certified-terraform-associate,codespaces,run,pass,s3 migration on SeaweedFS and lock test match,no
+hashicorp-certified-terraform-associate.09-2,hashicorp-certified-terraform-associate,codespaces,run,pass,Drift; refresh-only and workspace results match,no
+hashicorp-certified-terraform-associate.10-1,hashicorp-certified-terraform-associate,codespaces,run,pass,Import blocks; generated config and terraform import match,no
+hashicorp-certified-terraform-associate.10-2,hashicorp-certified-terraform-associate,codespaces,run,pass,moved; state mv; removed and TF_LOG results match,no
+hashicorp-certified-terraform-associate.11-1,hashicorp-certified-terraform-associate,mixed,partial,pass,Config validates; HCP Terraform web and remote steps checked statically only (no account),no
+hashicorp-certified-terraform-associate.11-2,hashicorp-certified-terraform-associate,mixed,partial,pass,Configs validate with tfe 0.84.0; GitHub and HCP Terraform steps checked statically only,no
+hashicorp-certified-terraform-associate.12-1,hashicorp-certified-terraform-associate,codespaces,run,pass,All ten predictions in the answer key match the plans,no
+ansible-for-beginners.08-1,ansible-for-beginners,codespaces,run,pass,Vault; vault IDs; masking and become_user results match,no
+ansible-for-beginners.09-1,ansible-for-beginners,codespaces,run,pass,Docker and constructed inventory results match,no

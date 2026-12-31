@@ -574,95 +574,95 @@
   "pr": null
  },
  "ansible-for-beginners.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Fleet and all commands run; GitHub repo and Codespace UI checked statically",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "git rm of the edited inventory.ini failed: now git rm -qf with a note",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands and expected output match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands and expected output match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands and expected output match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands and expected output match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands and expected output match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands and expected output match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All runs, handler order and recaps match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Rescue; tags; imports and includes all match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Role refactor ran with changed=0 and arg spec errors match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Collection list text was wrong: -p lists everything and order is not precedence",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Vault; vault IDs; masking and become_user results match",
+  "pr": "wm-content#174"
  },
  "ansible-for-beginners.09-1": {
   "status": "untested",
@@ -7133,116 +7133,116 @@
   "pr": "wm-content#164"
  },
  "hashicorp-certified-terraform-associate.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Commands run locally with Terraform 1.12.2; GitHub repo and Codespace steps checked statically",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All outputs match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Lock file; upgrade; aliases and platform checksums match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "fmt; validate; saved plan; replace and stale plan match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Precedence; validation; outputs and console results match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Console results; count vs for_each plan match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Check block; preconditions; lifecycle and prevent_destroy match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Vault 2.2.3; sensitive; ephemeral and write-only results match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Local; registry and Git modules match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "s3 migration on SeaweedFS and lock test match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Drift; refresh-only and workspace results match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Import blocks; generated config and terraform import match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "moved; state mv; removed and TF_LOG results match",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Config validates; HCP Terraform web and remote steps checked statically only (no account)",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Configs validate with tfe 0.84.0; GitHub and HCP Terraform steps checked statically only",
+  "pr": "wm-content#174"
  },
  "hashicorp-certified-terraform-associate.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All ten predictions in the answer key match the plans",
+  "pr": "wm-content#174"
  },
  "hashicorp-vault-associate-exam-prep.01-1": {
   "status": "untested",
@@ -7665,130 +7665,130 @@
   "pr": null
  },
  "kubernetes-for-beginners.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Ran in a container stand-in (no GitHub account or Codespace); all commands and kind cluster worked",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "head -40 and head -20 cut off the fields and short names the text points to; now head -80 and head -30",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Outputs match",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Outputs match",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Step 5 could pick an old Terminating Pod; added a check",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Outputs match including drain --force case",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "DaemonSet logs failed during rolling update; added rollout status",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "curl right after breaking the selector still returned 200; added sleep 3",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Envoy Gateway v1.10.1 and 90/10 split worked",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.05-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Host kernel lacks the nftables features kindnet needs so enforcement was not observed; manifests apply and were reviewed",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Secret head -8 hid type: Opaque; POD lookup picked a Terminating Pod",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "kubectl wait after deleting postgres-0 could run before the new Pod existed; added sleep 3",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Added waits for anti-affinity event and extended resource; filler Pods now terminate quickly so urgent is Running after sleep 10",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "HPA scaled 3 to 8 and back; drain with PDB showed no FAIL",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "delete pvc prompted (kuberc) instead of showing Forbidden; added --interactive=false",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Helm 4.3.3 install upgrade rollback and Kustomize overlays matched",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: describe -l with several Pods shows no Events in kubectl 1.38; now describes one Pod. NetworkPolicy timeout not observed on this host kernel",
+  "pr": "wm-content#172"
  },
  "kubernetes-for-beginners.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Production chart install; smoke test and upgrade/rollback under load with no FAIL",
+  "pr": "wm-content#172"
  },
  "lfcs-exam-prep.01-1": {
   "status": "untested",
