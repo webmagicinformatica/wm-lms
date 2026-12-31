@@ -1,0 +1,17 @@
+key,course,env,mode,result,notes,rerecord
+docker-zero-to-pro.01-1,docker-zero-to-pro,codespaces,partial,pass,"Run in a Docker-in-Docker stand-in (Engine 29.10, Compose 5.8). GitHub repo/Codespace/Ports tab steps checked by reading only",no
+docker-zero-to-pro.02-1,docker-zero-to-pro,codespaces,partial,fixed,"Added sleep before curl after recreating broken2 (printed 000). Codespace itself not available",no
+docker-zero-to-pro.03-1,docker-zero-to-pro,codespaces,partial,fixed,"Added sleep before docker logs (empty log when pasted). Browser/Ports tab not run",no
+docker-zero-to-pro.03-2,docker-zero-to-pro,codespaces,partial,pass,"All commands and timings match. Codespace itself not available",no
+docker-zero-to-pro.04-1,docker-zero-to-pro,codespaces,partial,pass,"Local registry run; GHCR part simulated with a second local registry (no GitHub account, Y-54)",no
+docker-zero-to-pro.05-1,docker-zero-to-pro,codespaces,partial,fixed,"Container names a and b are rejected by Docker (needs 2+ characters): renamed box-a and box-b",no
+docker-zero-to-pro.06-1,docker-zero-to-pro,codespaces,partial,fixed,"Added sleep before compose ps/logs (log was empty). Browser steps not run",no
+docker-zero-to-pro.06-2,docker-zero-to-pro,codespaces,partial,fixed,"git add committed __pycache__ written by the bind mount: ignore it first. Adminer browser login not run",no
+docker-zero-to-pro.07-1,docker-zero-to-pro,codespaces,partial,pass,"All commands run in stand-in",no
+docker-zero-to-pro.08-1,docker-zero-to-pro,codespaces,partial,pass,"Sizes match. DHI optional step needs a Docker account",no
+docker-zero-to-pro.09-1,docker-zero-to-pro,codespaces,partial,pass,"Backup and both restores and migration run in stand-in",no
+docker-zero-to-pro.10-1,docker-zero-to-pro,codespaces,partial,pass,"Trivy 0.77.0 scan, gate and SBOM run in stand-in; counts move daily",no
+docker-zero-to-pro.10-2,docker-zero-to-pro,codespaces,partial,fixed,"curl right after recreating api returned nothing: added sleep 2. All hardening checks match",no
+docker-zero-to-pro.11-1,docker-zero-to-pro,codespaces,partial,fixed,"API at 0.25 CPU needs 3+ s to start so sleep 2 then curl failed: now waits for /health. OOM event and docker stats not readable on this cgroup-v1 host",no
+docker-zero-to-pro.12-1,docker-zero-to-pro,codespaces,partial,pass,"Local build/test/scan run; action tags exist. Workflow run and GHCR not run (no GitHub account Y-54)",no
+docker-zero-to-pro.12-2,docker-zero-to-pro,codespaces,partial,pass,"Deploy/rollout/rollback run against dind with images loaded instead of GHCR pull",no

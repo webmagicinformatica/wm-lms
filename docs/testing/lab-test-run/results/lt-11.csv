@@ -1,0 +1,16 @@
+key,course,env,mode,result,notes,rerecord
+kubernetes-for-beginners.01-1,kubernetes-for-beginners,codespaces,partial,pass,"Ran in a container stand-in (no GitHub account or Codespace); all commands and kind cluster worked",no
+kubernetes-for-beginners.02-1,kubernetes-for-beginners,codespaces,run,fixed,"head -40 and head -20 cut off the fields and short names the text points to; now head -80 and head -30",no
+kubernetes-for-beginners.02-2,kubernetes-for-beginners,codespaces,run,pass,"Outputs match",no
+kubernetes-for-beginners.03-1,kubernetes-for-beginners,codespaces,run,pass,"Outputs match",no
+kubernetes-for-beginners.03-2,kubernetes-for-beginners,codespaces,run,fixed,"Step 5 could pick an old Terminating Pod; added a check",no
+kubernetes-for-beginners.04-1,kubernetes-for-beginners,codespaces,run,pass,"Outputs match including drain --force case",no
+kubernetes-for-beginners.04-2,kubernetes-for-beginners,codespaces,run,fixed,"DaemonSet logs failed during rolling update; added rollout status",no
+kubernetes-for-beginners.05-1,kubernetes-for-beginners,codespaces,run,fixed,"curl right after breaking the selector still returned 200; added sleep 3",no
+kubernetes-for-beginners.05-2,kubernetes-for-beginners,codespaces,run,pass,"Envoy Gateway v1.10.1 and 90/10 split worked",no
+kubernetes-for-beginners.05-3,kubernetes-for-beginners,codespaces,partial,pass,"Host kernel lacks the nftables features kindnet needs so enforcement was not observed; manifests apply and were reviewed",no
+kubernetes-for-beginners.06-1,kubernetes-for-beginners,codespaces,run,fixed,"Secret head -8 hid type: Opaque; POD lookup picked a Terminating Pod",no
+kubernetes-for-beginners.06-2,kubernetes-for-beginners,codespaces,run,fixed,"kubectl wait after deleting postgres-0 could run before the new Pod existed; added sleep 3",no
+kubernetes-for-beginners.07-1,kubernetes-for-beginners,codespaces,run,fixed,"Added waits for anti-affinity event and extended resource; filler Pods now terminate quickly so urgent is Running after sleep 10",no
+kubernetes-for-beginners.07-2,kubernetes-for-beginners,codespaces,run,pass,"HPA scaled 3 to 8 and back; drain with PDB showed no FAIL",no
+kubernetes-for-beginners.08-1,kubernetes-for-beginners,codespaces,run,fixed,"delete pvc prompted (kuberc) instead of showing Forbidden; added --interactive=false",no
