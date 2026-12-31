@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 31 Dec 2026 (Lab videos: lab jobs, replacing a lab's video, LV-02..LV-15)
+
+- The video pipeline can now make lab walkthrough videos as well as lesson videos (the renderer's daily run,
+  `kind: "lab"` jobs). Lab videos never go to YouTube and never name a course.
+- An admin can let the pipeline replace a lab's own video after the 3-day window (`rerender_video_labs`), so labs
+  can be re-recorded when their guide changes. The first ones are the Azure Foundation ShopKart capstone labs,
+  re-recorded on a real deployment.
+
 ## 30 Dec 2026 (Website traffic: people and bots, TR-01..05)
 
 - New admin page **Overview → Website traffic**: visitors and page views per day, top pages, landing pages and

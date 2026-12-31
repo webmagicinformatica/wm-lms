@@ -379,7 +379,10 @@ LAB_HAS_VIDEO = "This lab already has a video."
 LAB_NOT_ELIGIBLE = (
     "This lab isn't attached only to coming-soon, draft or published courses, so the pipeline can't change it."
 )
-LAB_LOCKED_IN = "This lab's pipeline video was attached more than 3 days ago, so the pipeline can't replace it now."
+LAB_LOCKED_IN = (
+    "This lab's pipeline video was attached more than 3 days ago, so the pipeline can't replace it now "
+    "(an admin can allow it for 7 days with rerender_video_labs)."
+)
 LAB_NO_ENGLISH = "This lab's own video isn't a pipeline Blob video yet; the English video comes first."
 LAB_STALE_UPLOAD = "That upload_id isn't this lab's latest upload. Ask for a new upload link."
 
@@ -428,7 +431,7 @@ async def _check_lab_rules(db: AsyncSession, lab: Lab, row: VideoPipelineLab | N
         own = storage.pipeline_lab_video_blob(lab.video_url, lab.id)
         if own is None:
             raise _conflict(LAB_HAS_VIDEO)
-        if not vp.recently_attached_lab(row, now):
+        if not (vp.recently_attached_lab(row, now) or vp.lab_rerender_claim(row, now)):
             raise _conflict(LAB_LOCKED_IN)
     if not vp.in_work_courses(await vp.lab_course_statuses(db, lab.id)):
         raise _conflict(LAB_NOT_ELIGIBLE)
@@ -478,6 +481,7 @@ async def lab_attach(lab_id: uuid.UUID, payload: LabAttachIn = Body(...), db: As
     if payload.duration_seconds is not None:
         lab.duration_seconds = payload.duration_seconds
     row.attached_at = now
+    row.rerender_until = None
     row.updated_at = now
     await db.commit()
     if own and own != video_blob:  # the earlier upload this one replaces
