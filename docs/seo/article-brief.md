@@ -11,7 +11,8 @@ answering the searcher's question better than anyone, and send readers to our pa
 Append one object to `backend/app/scripts/data/seo_blog_posts.json` (a JSON list; keep the file valid):
 {"title": "...", "slug": "...", "excerpt": "...", "category": "...", "tags": ["..."], "publish_on": "YYYY-MM-DD",
  "content": "<p>...</p>...", "sources": [{"fact": "...", "url": "...", "checked": "<date>"}]}
-- publish_on: the day after the latest publish_on already in the file (one article a day). The "Publish the
+- publish_on: the day after the latest publish_on already in the file, or tomorrow if that is later (one
+  article a day). The "Publish the
   day's article" workflow publishes due articles at 9:00 IST.
 - category: an existing one where it fits: "DevOps", "Cloud Certifications", "Kubernetes", "Agentic AI";
   a new one only for a new topic area.
@@ -42,9 +43,9 @@ Append one object to `backend/app/scripts/data/seo_blog_posts.json` (a JSON list
 
 ## What our site offers (facts you may use)
 - Courses are self-paced with hands-on labs, quizzes and a certificate of completion. Some are paid
-  (small one-time course fees). Don't state prices.
+  (small one-time course fees), with free preview lessons. Don't state prices.
 - Mock tests: each exam has a page at /mock-tests/<slug> with 25 free practice questions with answers and
-  explanations (no login), a free 15-question readiness check (free account), and full-length timed mock exams.
+  explanations (no login), a free 15-question readiness check (free account), and full-length timed mock exams (included in Premium).
 - Certification pages: /certifications/<slug> explain the exam.
 
 ## Our pages

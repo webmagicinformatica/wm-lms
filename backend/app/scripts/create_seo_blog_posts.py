@@ -5,7 +5,8 @@ posts whose date has come and that aren't on the site yet: into their category
 (matched by slug, created if missing), with their tags, as PUBLISHED, by the
 first admin, dated now. The "Publish the day's article" workflow runs it every
 morning at 9:00 IST, so queued articles go out one a day; a missed morning
-catches up the next. A post whose slug already exists is left untouched; with
+catches up the next. A post whose slug already exists is left untouched (so a
+post deleted in admin comes back: remove it from the data file too); with
 --update its title, excerpt, content, category and tags are replaced (publish
 date kept), to ship a correction. Without --apply nothing is saved (a dry run).
 
@@ -56,8 +57,8 @@ def validate(posts: object) -> list[str]:
         seen.add(post["slug"])
         if len(post["title"]) > 60:
             problems.append(f"{where}: title is {len(post['title'])} characters (max 60)")
-        if not 80 <= len(post["excerpt"]) <= 160:
-            problems.append(f"{where}: excerpt is {len(post['excerpt'])} characters (80-160)")
+        if not 120 <= len(post["excerpt"]) <= 160:
+            problems.append(f"{where}: excerpt is {len(post['excerpt'])} characters (120-160)")
         if not isinstance(post["tags"], list) or not all(isinstance(t, str) and t for t in post["tags"]):
             problems.append(f"{where}: tags must be a list of words")
         try:
@@ -96,15 +97,19 @@ async def main(update: bool, apply: bool) -> None:
         if author is None:
             raise SystemExit("No admin user to use as the author")
         categories: dict[str, Category] = {}
-        for name in dict.fromkeys(p["category"] for p in posts):
-            slug = category_slug(name)
-            cat = await db.scalar(select(Category).where(Category.slug == slug))
-            if cat is None:
-                cat = Category(name=name, slug=slug)
-                db.add(cat)
-                await db.flush()
-                print(f"NEW CATEGORY {name}")
-            categories[name] = cat
+
+        async def category(name: str) -> Category:
+            # Looked up (or created) only when a due post needs it.
+            if name not in categories:
+                slug = category_slug(name)
+                cat = await db.scalar(select(Category).where(Category.slug == slug))
+                if cat is None:
+                    cat = Category(name=name, slug=slug)
+                    db.add(cat)
+                    await db.flush()
+                    print(f"NEW CATEGORY {name}")
+                categories[name] = cat
+            return categories[name]
 
         now = datetime.now(timezone.utc)
         added = updated = 0
@@ -112,17 +117,17 @@ async def main(update: bool, apply: bool) -> None:
             existing = await db.scalar(
                 select(BlogPost).where(BlogPost.slug == post["slug"]).options(selectinload(BlogPost.tags))
             )
+            if existing is None and post["slug"] in waiting:
+                continue
+            if existing is not None and not update:
+                print(f"EXISTS  {post['slug']}")
+                continue
             tags = await get_or_create_tags(db, post["tags"])
             if existing is not None:
-                if not update:
-                    print(f"EXISTS  {post['slug']}")
-                    continue
                 existing.title, existing.excerpt, existing.content = post["title"], post["excerpt"], post["content"]
-                existing.category_id, existing.tags = categories[post["category"]].id, tags
+                existing.category_id, existing.tags = (await category(post["category"])).id, tags
                 updated += 1
                 print(f"UPDATE  {post['slug']}")
-                continue
-            if post["slug"] in waiting:
                 continue
             db.add(
                 BlogPost(
@@ -131,7 +136,7 @@ async def main(update: bool, apply: bool) -> None:
                     excerpt=post["excerpt"],
                     content=post["content"],
                     status=BlogPostStatus.PUBLISHED,
-                    category_id=categories[post["category"]].id,
+                    category_id=(await category(post["category"])).id,
                     author_id=author.id,
                     tags=tags,
                     created_at=now,

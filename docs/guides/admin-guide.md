@@ -467,7 +467,8 @@ day's article** publishes the ones whose date has come (a missed morning catches
 Claude task, **Daily SEO article**, writes the next one each day from the topic list in
 `docs/seo/article-queue.md` and the rules in `docs/seo/article-brief.md`. Once live, an article is an ordinary
 blog post: edit or unpublish it in **Blog** like any other (the daily run never overwrites a post that's
-already on the site). To stop the daily articles, pause the scheduled task at claude.ai/code/routines and
+already on the site). Don't delete one: the next morning's run would put it back; to remove one for good, also
+delete it from the data file. To stop the daily articles, pause the scheduled task at claude.ai/code/routines and
 disable the workflow in GitHub → Actions.
 
 ### Videos in lessons and blog posts
