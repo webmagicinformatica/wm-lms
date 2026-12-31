@@ -1,5 +1,5 @@
 key,course,env,mode,result,notes,rerecord
-kubernetes-for-beginners.01-1,kubernetes-for-beginners,codespaces,partial,pass,"Ran in a container stand-in (no GitHub account or Codespace); all commands and kind cluster worked",no
+kubernetes-for-beginners.01-1,kubernetes-for-beginners,codespaces,partial,fixed,"Ran in a container stand-in (no GitHub account or Codespace); all commands and kind cluster worked",no
 kubernetes-for-beginners.02-1,kubernetes-for-beginners,codespaces,run,fixed,"head -40 and head -20 cut off the fields and short names the text points to; now head -80 and head -30",no
 kubernetes-for-beginners.02-2,kubernetes-for-beginners,codespaces,run,pass,"Outputs match",no
 kubernetes-for-beginners.03-1,kubernetes-for-beginners,codespaces,run,pass,"Outputs match",no
@@ -36,3 +36,8 @@ kcna-exam-prep.10-1,kcna-exam-prep,codespaces,run,pass,"Helm install upgrade rol
 kcna-exam-prep.10-4,kcna-exam-prep,codespaces,run,fixed,"kubectl run -i sampler lost the first lines of output: added sleep 3",no
 kcna-exam-prep.11-1,kcna-exam-prep,codespaces,run,fixed,"Clean up printed many NotFound errors: added --ignore-not-found. Tag resolution needed a skip setting on this host only (controller has no proxy)",no
 kcna-exam-prep.10-3,kcna-exam-prep,codespaces,run,pass,"Argo CD sync self-heal and history match (repo-server needed proxy and CA on this host only)",no
+kcna-exam-prep.12-1,kcna-exam-prep,codespaces,run,fixed,"Clean up hung: monitoring namespace stuck Terminating on operator finalizers; delete Prometheus and Alertmanager first",no
+kcna-exam-prep.12-2,kcna-exam-prep,codespaces,partial,pass,"HotROD and Jaeger deploy and dispatch works; Jaeger UI steps need a browser; cluster clean up works",no
+ckad-exam-prep.01-1,ckad-exam-prep,local,run,pass,"kind cluster and exam shell setup match (brew install line not used on this host)",no
+ckad-exam-prep.02-1,ckad-exam-prep,local,run,pass,"Imperative Pods labels replace --force match (vim edit done with sed)",no
+ckad-exam-prep.02-2,ckad-exam-prep,local,run,pass,"apply diff server-side apply conflicts match",no
