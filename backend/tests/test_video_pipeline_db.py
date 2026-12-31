@@ -1451,6 +1451,16 @@ def test_lab_rerender_claim_replaces_own_old_lab_video(pipe):
                     assert new_up in row_lab.video_url and first_blob in pipe.deleted
                     await db.refresh(row)
                     assert row.rerender_until is None and not vp.lab_rerender_claim(row, datetime.now(UTC))
+                    # An upload that was never attached and whose links expired doesn't block a claim for ever.
+                    assert dict(await vp.claim_labs_for_rerender(db, [lab], apply=True))[lab] == "claimed for 7 days"
+                    stale_up = (await client.post(f"{base}/upload", headers=tok)).json()["upload_id"]
+                    await db.refresh(row)
+                    row.updated_at = datetime.now(UTC) - timedelta(hours=3)
+                    await db.commit()
+                    assert dict(await vp.claim_labs_for_rerender(db, [lab], apply=True))[lab] == "claimed for 7 days"
+                    assert any(stale_up in name for name in pipe.deleted)
+                    await db.refresh(row_lab)
+                    assert new_up in row_lab.video_url
                     other = await db.get(Lab, manual)
                     await db.refresh(other)
                     assert other.video_url == "https://www.youtube.com/watch?v=zzzzzzzzzzz"

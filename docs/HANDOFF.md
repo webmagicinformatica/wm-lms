@@ -648,7 +648,9 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
   (Actions → run-course-script; dry run, then add `--apply`) sets `video_pipeline_labs.rerender_until` 7 days ahead
   for labs whose video is the pipeline's own attached Blob upload, with no other upload under way, used only in
   coming-soon, draft or published courses. The live video stays until `lab-render` (or `lab-publish`) attaches the new
-  one; the attach deletes the old files and clears the window. Brief for the ShopKart re-recording:
+  one; the attach deletes the old files and clears the window. The Hindi track is not dropped: render `hi` in the same
+  `lab-render` run so it matches the new video. An upload left unattached for over 2 hours no longer blocks the claim
+  (its files are deleted with `--apply`). Brief for the ShopKart re-recording:
   [`shopkart-recording-brief.md`](shopkart-recording-brief.md).
 - **Re-rendering a lesson that has its video (P10-41):** edit its job file in the renderer, then run
   `rerender_video_lessons <lesson_id> …` (Actions → run-course-script; dry run, then add `--apply`). It takes only

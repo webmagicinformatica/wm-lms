@@ -257,6 +257,7 @@ async def claim_labs_for_rerender(db: AsyncSession, lab_ids: list[uuid.UUID], *,
     window). A video someone else set is never touched. Commits only with `apply`."""
     now = datetime.now(timezone.utc)
     out: list[tuple[uuid.UUID, str]] = []
+    abandoned: list[str] = []
     for lab_id in lab_ids:
         lab = await db.scalar(select(Lab).where(Lab.id == lab_id).with_for_update().execution_options(populate_existing=True))
         if lab is None:
@@ -270,18 +271,29 @@ async def claim_labs_for_rerender(db: AsyncSession, lab_ids: list[uuid.UUID], *,
         if own is None or row is None or row.attached_at is None:
             out.append((lab_id, "skipped: its video isn't the pipeline's own attached Blob video"))
             continue
-        if not in_work_courses(await lab_course_statuses(db, lab.id)):
+        statuses = await lab_course_statuses(db, lab.id)
+        if not statuses:
+            out.append((lab_id, "skipped: not attached to any course"))
+            continue
+        if not in_work_courses(statuses):
             out.append((lab_id, "skipped: also used outside coming-soon, draft or published courses"))
             continue
-        if row.upload_id is not None and storage.pipeline_lab_blob_names(lab.id, row.upload_id)[0] != own:
-            out.append((lab_id, "skipped: another upload is under way; try again once it is attached"))
-            continue
+        pending = storage.pipeline_lab_blob_names(lab.id, row.upload_id)[0] if row.upload_id is not None else None
+        if pending is not None and pending != own:
+            # An upload whose links have expired (UPLOAD_TTL) and was never attached is abandoned: it could never be
+            # attached after the 3-day window, so it would block the claim for ever. Its files go with the claim.
+            if row.updated_at is not None and row.updated_at >= now - UPLOAD_TTL:
+                out.append((lab_id, "skipped: another upload is under way; try again once it is attached"))
+                continue
+            abandoned += storage.companion_blobs(pending)
         row.rerender_until = now + CLAIM_HOLD
         row.upload_id = None
         row.updated_at = now
         out.append((lab_id, "claimed for 7 days" if apply else "would claim (dry run)"))
     if apply:
         await db.commit()
+        if abandoned:
+            await delete_unused_blobs(db, abandoned)
     else:
         await db.rollback()
     return out

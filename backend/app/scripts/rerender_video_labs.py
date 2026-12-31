@@ -29,7 +29,10 @@ async def main(argv: list[str]) -> int:
     raw: list[str] = []
     i = 0
     while i < len(args):
-        if args[i] == "--key" and i + 1 < len(args):
+        if args[i] == "--key":
+            if i + 1 >= len(args) or args[i + 1].startswith("--"):
+                print(__doc__)
+                return 1
             keys.append(args[i + 1])
             i += 2
             continue
