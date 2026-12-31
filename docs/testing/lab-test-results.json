@@ -2387,585 +2387,585 @@
   "pr": "wm-content#165"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.07-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.07-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.09-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.12-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Content Understanding step no longer suggests gpt-4.1-mini, which new subscriptions cannot deploy",
+  "pr": "wm-content#167"
  },
  "azure-ai-apps-and-agents-developer-ai-103-exam-prep.12-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). gpt-4.1-mini is closed to new subscriptions; the temperature step now uses Mistral-Large-3",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Role Azure AI User is now Foundry User",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.10-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-ai-fundamentals-ai-901-exam-prep.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.acr-containerapps-functions-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.acr-containerapps-functions-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.app-service-slots-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.app-service-slots-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.bicep-terraform-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.bicep-terraform-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.capstone-shopkart-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.capstone-shopkart-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.capstone-shopkart-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.cost-tags-backup-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.cost-tags-backup-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.cost-tags-backup-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.dns-alias-traffic-manager-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.dns-alias-traffic-manager-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.entra-rbac-identity-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.entra-rbac-identity-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.entra-rbac-identity-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.keyvault-waf-defender-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.keyvault-waf-defender-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.keyvault-waf-defender-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.monitor-policy-graph-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.monitor-policy-graph-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.monitor-policy-graph-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.queues-topics-events-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.queues-topics-events-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.queues-topics-events-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.regions-groups-arm-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.regions-groups-arm-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.setup": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.setup-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.shopkart-network-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.shopkart-network-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.shopkart-network-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.shopkart-network-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.sql-serverless-cosmos-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.sql-serverless-cosmos-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.storage-tiers-security-web-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.storage-tiers-security-web-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.storage-tiers-security-web-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.vm-cloudinit-disks-lb-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.vm-cloudinit-disks-lb-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "azure-foundation.vm-cloudinit-disks-lb-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "capa-argo-exam-prep.01-1": {
   "status": "untested",
@@ -3570,18 +3570,18 @@
   "pr": "wm-content#165"
  },
  "cloud-computing-fundamentals.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "cloud-computing-fundamentals.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "cloud-computing-fundamentals.08-1": {
   "status": "pass",
@@ -3612,11 +3612,11 @@
   "pr": "wm-content#165"
  },
  "cloud-computing-fundamentals.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "cloud-devops-interview-prep.01-1": {
   "status": "untested",
@@ -3745,25 +3745,25 @@
   "pr": null
  },
  "designing-and-implementing-microsoft-devops-solutions.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). New Azure DevOps organizations need an Azure subscription, and the free hosted job now comes from linking billing, not a request form",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.03-1": {
   "status": "untested",
@@ -3780,11 +3780,11 @@
   "pr": null
  },
  "designing-and-implementing-microsoft-devops-solutions.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.04-2": {
   "status": "untested",
@@ -3801,18 +3801,18 @@
   "pr": null
  },
  "designing-and-implementing-microsoft-devops-solutions.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.07-1": {
   "status": "untested",
@@ -3829,18 +3829,18 @@
   "pr": null
  },
  "designing-and-implementing-microsoft-devops-solutions.07-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.08-2": {
   "status": "untested",
@@ -3850,102 +3850,102 @@
   "pr": null
  },
  "designing-and-implementing-microsoft-devops-solutions.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.09-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Repositories created after 15 July 2026 use OIDC subjects with numeric IDs; added the Other issuer credential path",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.13-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Removed the Resource mode field, which Application Insights no longer shows",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.14-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.14-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "designing-and-implementing-microsoft-devops-solutions.15-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "devops-continuous-integration-and-deployment.01-1": {
   "status": "fixed",
@@ -4088,25 +4088,25 @@
   "pr": null
  },
  "devops-continuous-integration-and-deployment.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Forks made after 15 July 2026 get an immutable OIDC subject with @IDs, so the portal credential would never match",
+  "pr": "wm-content#167"
  },
  "devops-continuous-integration-and-deployment.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Sign-in error code and fix updated for the immutable OIDC subject",
+  "pr": "wm-content#167"
  },
  "devops-continuous-integration-and-deployment.08-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "devops-continuous-integration-and-deployment.09-1": {
   "status": "fixed",
@@ -8253,690 +8253,690 @@
   "pr": null
  },
  "microsoft-azure-architect-design.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Table retention setting is now called Analytics retention",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Soft delete can no longer be disabled; clean-up rewritten",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Soft delete can no longer be disabled; setup and clean-up rewritten",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.12-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). CSV headers and Ubuntu OS name; new assessment flow in Azure Catalyst",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-architect-design.14-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). az vm list-skus --zone shows no rows (not an empty Zones column) when there are no zones",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). az role assignment create has no --resource-group; now uses --scope",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). 1-year reservations are no longer sold for B2s (July 2026); compare with savings plan only",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-fundamentals.12-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-azure-security-technologies.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Blob index tags on hierarchical-namespace accounts need a preview opt-in",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). gpt-4.1-mini is deprecated and closed to new subscriptions; use gpt-5.4-mini",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). gpt-4.1-mini closed to new subscriptions (now gpt-5.4-mini); reasoning models need max_completion_tokens",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.13-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.15-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.16-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.17-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.18-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.18-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-azure-security-technologies.19-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "microsoft-certified-azure-administrator-associate.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Zones column was dropped from table output; join() added (guide and meta)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Licences are assigned in Microsoft 365 admin center not Entra admin center",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Storage networking portal steps updated (Manage / Enabled from selected networks)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). az storage account management-policy takes --account-name not -n",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Detach route table with null",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Detach NSG with null",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.15-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.15-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.16-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.16-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.17-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Backup soft delete can no longer be turned off; clean-up text fixed",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-administrator-associate.17-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). azure-mgmt-resource 26 moved ResourceManagementClient to azure.mgmt.resource.resources",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53). Point reads asked for p10 in partition helmets (p10 is in lights) so they failed; now p9",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "microsoft-certified-azure-developer-associate.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#166"
  },
  "networking-for-cloud-and-devops.01-1": {
   "status": "untested",
@@ -9009,11 +9009,11 @@
   "pr": "wm-content#165"
  },
  "networking-for-cloud-and-devops.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs Azure lab subscription (Y-53)",
+  "pr": "wm-content#167"
  },
  "networking-for-cloud-and-devops.11-1": {
   "status": "pass",

@@ -262,7 +262,7 @@ Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
 | LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
 | LT-20 | done | Static check: AWS labs (263: 246 pass, 17 fixed; wm-content #165) | Content QA | Claude |
-| LT-21 | in_progress | Static check: Azure labs (210: 183 pass, 27 fixed; wm-content #166, #167 reviewed, merging) | Content QA | Claude |
+| LT-21 | done | Static check: Azure labs (210: 183 pass, 27 fixed; wm-content #166, #167) | Content QA | Claude |
 | LT-22 | done | Static check: Google Cloud labs (139: 127 pass, 12 fixed; wm-content #164) | Content QA | Claude |
 | LT-23 | in_progress | Static check: GitHub-UI labs (160: 93 pass, 67 fixed; CI/CD and Git merged in wm-content #162, the rest in a second PR) | Content QA | Claude |
 | LT-24 | in_progress | Static check: browser, AI chat and document labs (62: 47 pass, 15 fixed; committed, push blocked by auto mode, waiting on the user's go-ahead) | Content QA | Claude |
