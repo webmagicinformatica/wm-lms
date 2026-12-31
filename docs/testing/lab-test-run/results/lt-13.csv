@@ -45,3 +45,19 @@ hashicorp-certified-terraform-associate.11-2,hashicorp-certified-terraform-assoc
 hashicorp-certified-terraform-associate.12-1,hashicorp-certified-terraform-associate,codespaces,run,pass,All ten predictions in the answer key match the plans,no
 ansible-for-beginners.08-1,ansible-for-beginners,codespaces,run,pass,Vault; vault IDs; masking and become_user results match,no
 ansible-for-beginners.09-1,ansible-for-beginners,codespaces,run,pass,Docker and constructed inventory results match,no
+ansible-for-beginners.09-2,ansible-for-beginners,codespaces,run,pass,HAProxy rolling update: 250/250 OK; failure stops after web1,no
+ansible-for-beginners.11-1,ansible-for-beginners,codespaces,run,pass,ansible-lint production; yamllint and pre-commit results match,no
+ansible-for-beginners.11-2,ansible-for-beginners,codespaces,run,partial,Molecule scenario runs as written; GitHub Actions and pull request steps checked statically,no
+ansible-for-beginners.12-2,ansible-for-beginners,codespaces,run,partial,Full rebuild from scratch matches; CI run on GitHub checked statically,no
+ansible-for-beginners.12-1,ansible-for-beginners,codespaces,run,pass,ansible-rulebook 1.3.2 restarts nginx on the down alert,no
+ansible-for-beginners.10-1,ansible-for-beginners,codespaces,partial,pass,Navigator settings and artifacts run with --ee false; community image (about 2 GB) not pulled for disk space,no
+ansible-for-beginners.10-2,ansible-for-beginners,codespaces,partial,pass,ansible-builder create runs; image build and EE runs not done for disk space; checked statically,no
+hashicorp-vault-associate-exam-prep.01-1,hashicorp-vault-associate-exam-prep,local,partial,pass,CLI and API results match with Vault 2.2.3; apt install and web UI not run,no
+hashicorp-vault-associate-exam-prep.02-1,hashicorp-vault-associate-exam-prep,local,run,pass,Init; unseal and restart results match,no
+hashicorp-vault-associate-exam-prep.02-2,hashicorp-vault-associate-exam-prep,local,run,pass,Env variables; token helper; seal and unseal match,no
+hashicorp-vault-associate-exam-prep.03-1,hashicorp-vault-associate-exam-prep,local,partial,pass,CLI and API results match; web UI sign-in not run,no
+hashicorp-vault-associate-exam-prep.03-2,hashicorp-vault-associate-exam-prep,local,run,pass,AppRole; secret ID reuse and wrapping results match,no
+hashicorp-vault-associate-exam-prep.03-3,hashicorp-vault-associate-exam-prep,local,partial,pass,CLI entity and group results match; web UI steps not run,no
+hashicorp-vault-associate-exam-prep.04-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Policy and denial results match; web UI steps not run,no
+hashicorp-vault-associate-exam-prep.04-2,hashicorp-vault-associate-exam-prep,local,run,pass,Capabilities and deny results match,no
+hashicorp-vault-associate-exam-prep.04-3,hashicorp-vault-associate-exam-prep,local,run,pass,Templated and wildcard policy results match,no

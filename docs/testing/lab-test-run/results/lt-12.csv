@@ -1,0 +1,20 @@
+key,course,env,mode,result,notes,rerecord
+capa-argo-exam-prep.01-1,capa-argo-exam-prep,local,partial,pass,"cluster and CLIs run; GitHub fork replaced by a local Gitea copy; Docker Desktop UI not run",no
+capa-argo-exam-prep.02-1,capa-argo-exam-prep,local,partial,pass,"Argo CD 3.6.7 install and CLI login run; browser UI not clicked",no
+capa-argo-exam-prep.02-2,capa-argo-exam-prep,local,partial,pass,"run against Gitea; UI not clicked",no
+capa-argo-exam-prep.03-1,capa-argo-exam-prep,local,partial,fixed,"self-heal is a partial sync and is not in app history; UI wording corrected",no
+capa-argo-exam-prep.03-2,capa-argo-exam-prep,local,partial,fixed,"kubectl get -w prints nothing (not 'No resources found')",no
+capa-argo-exam-prep.04-1,capa-argo-exam-prep,local,partial,pass,"run against Gitea; New App form not clicked",no
+capa-argo-exam-prep.05-1,capa-argo-exam-prep,local,partial,fixed,"enabling prune syncs within about 3 minutes, not a few seconds; added sync --prune hint",no
+capa-argo-exam-prep.05-2,capa-argo-exam-prep,local,partial,pass,"ApplicationSet run against Gitea",no
+capa-argo-exam-prep.05-3,capa-argo-exam-prep,local,partial,pass,"RBAC and project refusals run; browser login not run",no
+capa-argo-exam-prep.06-1,capa-argo-exam-prep,local,partial,fixed,"Argo 4.1 logs include INFO lines; delete prints '@latest'; UI not clicked",no
+capa-argo-exam-prep.06-2,capa-argo-exam-prep,local,partial,fixed,"script result is only recorded when referenced, so 'result:' never appeared; second step now uses it",no
+capa-argo-exam-prep.07-1,capa-argo-exam-prep,local,partial,fixed,"omitted task not shown in CLI tree; grep no longer matches managedFields noise; UI not clicked",no
+capa-argo-exam-prep.07-2,capa-argo-exam-prep,local,partial,fixed,"timing claims corrected (about 10s per pod); grep noise removed",no
+capa-argo-exam-prep.08-1,capa-argo-exam-prep,local,partial,pass,"artifacts and GC run; console checked via its API not the browser",no
+capa-argo-exam-prep.08-2,capa-argo-exam-prep,local,partial,pass,"word count with retry and exit handler run",no
+capa-argo-exam-prep.09-1,capa-argo-exam-prep,local,partial,fixed,"Rollouts install fails without --server-side (CRDs too large); dashboard not opened",no
+capa-argo-exam-prep.09-2,capa-argo-exam-prep,local,partial,pass,"blue-green and failing analysis run",no
+capa-argo-exam-prep.10-1,capa-argo-exam-prep,local,partial,fixed,"quick start's test artifact default breaks workflows in argo-events; added a controller ConfigMap patch",no
+capa-argo-exam-prep.10-2,capa-argo-exam-prep,local,run,pass,"filters and conditions run",no

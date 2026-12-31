@@ -20,3 +20,6 @@ prometheus-certified-associate-pca-exam-prep.11-1,prometheus-certified-associate
 observability-prometheus-grafana-opentelemetry.01-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,stack up; 4 targets; logs as described,no
 observability-prometheus-grafana-opentelemetry.02-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,metrics and logs as described,no
 observability-prometheus-grafana-opentelemetry.03-1,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,TSDB status shows 54 shop bucket series (27 live plus 27 pre-relabel) near the top not further down,no
+observability-prometheus-grafana-opentelemetry.04-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,PromQL drill verified,no
+observability-prometheus-grafana-opentelemetry.04-2,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,recording rules and promtool test verified,no
+observability-prometheus-grafana-opentelemetry.05-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,custom metrics verified,no

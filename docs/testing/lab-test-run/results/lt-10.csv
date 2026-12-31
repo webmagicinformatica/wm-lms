@@ -38,3 +38,32 @@ linux-for-beginners.07-3,linux-for-beginners,local,partial,pass,"web01 and clien
 linux-for-beginners.08-1,linux-for-beginners,local,partial,pass,"Scripts and systemd units run as written in a systemd container standing in for web01; editor steps done by writing the files",no
 linux-for-beginners.08-2,linux-for-beginners,local,partial,pass,"Scripts and systemd units run as written in a systemd container standing in for web01; editor steps done by writing the files",no
 linux-for-beginners.08-3,linux-for-beginners,local,partial,pass,"Scripts and systemd units run as written in a systemd container standing in for web01; editor steps done by writing the files",no
+linux-for-beginners.09-1,linux-for-beginners,local,partial,pass,"Run in a systemd container standing in for web01; reboot step not run",no
+linux-for-beginners.09-2,linux-for-beginners,local,partial,pass,"Run in a systemd container standing in for web01; reboot step not run",no
+linux-for-beginners.10-1,linux-for-beginners,local,partial,pass,"Full rebuild on a second container (web02) with a client container; all acceptance checks passed",no
+linux-for-beginners.10-2,linux-for-beginners,local,partial,pass,"All three faults and fixes reproduced; disk fill file capped at 300M to protect the shared host",no
+lfcs-exam-prep.01-1,lfcs-exam-prep,local,partial,pass,"node1/node2 as two systemd containers; ssh routine and checks match; Multipass install/launch not run",no
+lfcs-exam-prep.02-1,lfcs-exam-prep,local,partial,pass,"All three tasks give the described results in the container stand-in",no
+lfcs-exam-prep.02-2,lfcs-exam-prep,local,partial,pass,"Search commands run; man page facts checked by reading (container images lack full man pages)",no
+lfcs-exam-prep.03-1,lfcs-exam-prep,local,partial,pass,"Users, ageing, lock, setgid and ACL output match on node1 stand-in",no
+lfcs-exam-prep.03-2,lfcs-exam-prep,local,partial,pass,"Profile variable, alias and limits all verified with new logins on node1 stand-in",no
+lfcs-exam-prep.04-1,lfcs-exam-prep,local,partial,pass,"Service fails, is fixed and drop-in applies exactly as described (systemd container)",no
+lfcs-exam-prep.04-2,lfcs-exam-prep,local,partial,pass,"cron, at and sysctl verified, including after a container restart standing in for the reboot",no
+lfcs-exam-prep.05-1,lfcs-exam-prep,local,partial,pass,"apt questions, hold and apt-file search for dig match on node1 stand-in; optional rocky1 part checked by reading",no
+lfcs-exam-prep.05-2,lfcs-exam-prep,local,partial,pass,"Podman run and Quadlet unit work and survive a restart in the privileged container stand-in",no
+lfcs-exam-prep.05-3,lfcs-exam-prep,local,partial,pass,"Static check only: libvirt VM needs more disk and nested virtualisation than the shared host has; commands and output read through",no
+lfcs-exam-prep.06-1,lfcs-exam-prep,local,partial,pass,"Static check only: needs a Rocky Linux VM with SELinux enforcing, which a container cannot provide",no
+lfcs-exam-prep.06-2,lfcs-exam-prep,local,partial,fixed,"Guide promised a '0 errors' summary but a clean findmnt --verify prints 'Success, no errors or warnings detected'; reboot and rocky1 parts not run",no
+lfcs-exam-prep.07-1,lfcs-exam-prep,local,partial,pass,"Netplan file merge validated with netplan generate (addresses added, DHCP kept); netplan try, pings and reboot checked by reading",no
+lfcs-exam-prep.07-2,lfcs-exam-prep,local,partial,pass,"Static check only: hostnamectl, chrony, netplan route and reboot need real VMs with NTP; commands read through",no
+lfcs-exam-prep.08-1,lfcs-exam-prep,local,partial,pass,"Drop-in, ssh.socket restart, Host lab2 and AllowGroups refusal all verified between two containers",no
+lfcs-exam-prep.08-2,lfcs-exam-prep,local,partial,pass,"Rules, fixed container IP, port 80 DNAT, blocked port and persistence over a container restart all verified",no
+lfcs-exam-prep.08-3,lfcs-exam-prep,local,partial,pass,"Round robin, failover and error log match exactly between two containers (IPv6 listen lines removed: host has no IPv6)",no
+lfcs-exam-prep.09-1,lfcs-exam-prep,local,partial,pass,"Loop disks, GPT, XFS, service and fstab verified on node1 stand-in (partition node created by hand); reboot not run",no
+lfcs-exam-prep.09-2,lfcs-exam-prep,local,partial,pass,"Static check only: LVM and swap would act on the shared host kernel; commands and sizes read through",no
+lfcs-exam-prep.10-1,lfcs-exam-prep,local,partial,pass,"Static check only: NFS server and autofs need kernel nfsd, not safe on the shared host",no
+lfcs-exam-prep.10-2,lfcs-exam-prep,local,partial,pass,"Static check only: NBD needs a kernel module loaded on the host; commands and config options read through",no
+lfcs-exam-prep.11-1,lfcs-exam-prep,local,partial,fixed,"Guide said the first commit is on main; over SSH from an empty bare repo Git uses master, so the expected output now says so",no
+lfcs-exam-prep.11-2,lfcs-exam-prep,local,partial,fixed,"top shortens sha256sum to sha256s+ in an 80-column terminal, so the verify grep found nothing; now greps sha256",no
+lfcs-exam-prep.11-3,lfcs-exam-prep,local,partial,pass,"Certificate, nginx HTTPS and verification from node2 match exactly",no
+lfcs-exam-prep.12-1,lfcs-exam-prep,local,partial,pass,"Tasks 1, 2, 3 and 8 model answers and checks run; netplan, nftables, LVM and NFS tasks checked by reading (run in earlier labs)",no
