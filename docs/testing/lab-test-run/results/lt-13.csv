@@ -47,8 +47,8 @@ ansible-for-beginners.08-1,ansible-for-beginners,codespaces,run,pass,Vault; vaul
 ansible-for-beginners.09-1,ansible-for-beginners,codespaces,run,pass,Docker and constructed inventory results match,no
 ansible-for-beginners.09-2,ansible-for-beginners,codespaces,run,pass,HAProxy rolling update: 250/250 OK; failure stops after web1,no
 ansible-for-beginners.11-1,ansible-for-beginners,codespaces,run,pass,ansible-lint production; yamllint and pre-commit results match,no
-ansible-for-beginners.11-2,ansible-for-beginners,codespaces,run,partial,Molecule scenario runs as written; GitHub Actions and pull request steps checked statically,no
-ansible-for-beginners.12-2,ansible-for-beginners,codespaces,run,partial,Full rebuild from scratch matches; CI run on GitHub checked statically,no
+ansible-for-beginners.11-2,ansible-for-beginners,codespaces,partial,fixed,Molecule scenario runs as written; GitHub Actions and pull request steps checked statically; action majors updated in sweep wm-content#179,no
+ansible-for-beginners.12-2,ansible-for-beginners,codespaces,partial,pass,Full rebuild from scratch matches; CI run on GitHub checked statically,no
 ansible-for-beginners.12-1,ansible-for-beginners,codespaces,run,pass,ansible-rulebook 1.3.2 restarts nginx on the down alert,no
 ansible-for-beginners.10-1,ansible-for-beginners,codespaces,partial,pass,Navigator settings and artifacts run with --ee false; community image (about 2 GB) not pulled for disk space,no
 ansible-for-beginners.10-2,ansible-for-beginners,codespaces,partial,pass,ansible-builder create runs; image build and EE runs not done for disk space; checked statically,no
@@ -61,3 +61,18 @@ hashicorp-vault-associate-exam-prep.03-3,hashicorp-vault-associate-exam-prep,loc
 hashicorp-vault-associate-exam-prep.04-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Policy and denial results match; web UI steps not run,no
 hashicorp-vault-associate-exam-prep.04-2,hashicorp-vault-associate-exam-prep,local,run,pass,Capabilities and deny results match,no
 hashicorp-vault-associate-exam-prep.04-3,hashicorp-vault-associate-exam-prep,local,run,pass,Templated and wildcard policy results match,no
+hashicorp-vault-associate-exam-prep.05-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Token type and use-limit results match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.05-2,hashicorp-vault-associate-exam-prep,local,run,fixed,Periodic token expired while waiting for the first one; accessor section moved before the wait,no
+hashicorp-vault-associate-exam-prep.05-3,hashicorp-vault-associate-exam-prep,local,partial,pass,Orphan and token role results match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.06-1,hashicorp-vault-associate-exam-prep,local,partial,pass,CLI and API results match; web UI enable run via the CLI fallback,no
+hashicorp-vault-associate-exam-prep.06-2,hashicorp-vault-associate-exam-prep,local,partial,pass,Versioning; delete and destroy results match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.06-3,hashicorp-vault-associate-exam-prep,local,run,pass,Wrapping and cubbyhole results match,no
+hashicorp-vault-associate-exam-prep.07-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Database credentials and permissions match on postgres 16; web UI step not run,no
+hashicorp-vault-associate-exam-prep.07-2,hashicorp-vault-associate-exam-prep,local,partial,pass,Lease renew; revoke and prefix revoke match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.07-3,hashicorp-vault-associate-exam-prep,local,run,pass,PKI root; role limits and CRL results match,no
+hashicorp-vault-associate-exam-prep.08-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Transit encrypt; decrypt and policy results match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.08-2,hashicorp-vault-associate-exam-prep,local,partial,pass,Rotate; rewrap and minimum version results match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.09-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Raft snapshot and restore match; web UI step not run,no
+hashicorp-vault-associate-exam-prep.09-2,hashicorp-vault-associate-exam-prep,local,run,fixed,Unseal of nodes 2 and 3 failed when run straight after init; added a short wait,no
+hashicorp-vault-associate-exam-prep.10-1,hashicorp-vault-associate-exam-prep,local,partial,pass,Agent auto-auth and template re-render match; web UI alternative not run,no
+hashicorp-vault-associate-exam-prep.10-2,hashicorp-vault-associate-exam-prep,local,run,pass,Process supervisor restart and API proxy results match,no

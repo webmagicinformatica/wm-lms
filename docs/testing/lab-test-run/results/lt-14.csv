@@ -22,7 +22,7 @@ git-for-beginners.08-3,git-for-beginners,codespaces,partial,fixed,Aliases tag an
 git-for-beginners.11-1,git-for-beginners,codespaces,run,fixed,Fresh clone keeps local main as a loose ref not in packed-refs,no
 git-for-beginners.11-2,git-for-beginners,codespaces,run,pass,Output matched,no
 git-for-beginners.11-3,git-for-beginners,codespaces,run,pass,Output matched,no
-git-for-beginners.11-4,git-for-beginners,codespaces,run,fixed,LFS and partial clone run; full clone .git is about 2.7x larger not many times; sparse root keeps an empty submodule folder,no
+git-for-beginners.11-4,git-for-beginners,codespaces,run,fixed,LFS and partial clone run; full clone .git is about 2.7x larger not many times; sparse root keeps an empty submodule folder; action majors or GitHub UI names updated in sweep wm-content#179,no
 devops-continuous-integration-and-deployment.03-1,devops-continuous-integration-and-deployment,codespaces,partial,pass,Workflow validated with actionlint; runs in GitHub UI checked statically (Y-54),no
 devops-continuous-integration-and-deployment.03-3,devops-continuous-integration-and-deployment,codespaces,partial,pass,Workflow validated with actionlint; runs in GitHub UI checked statically (Y-54),no
 devops-continuous-integration-and-deployment.03-2,devops-continuous-integration-and-deployment,codespaces,partial,fixed,Step numbers jumped from 6 to 31; workflow validated with actionlint,no
@@ -37,7 +37,7 @@ designing-and-implementing-microsoft-devops-solutions.07-1,designing-and-impleme
 designing-and-implementing-microsoft-devops-solutions.07-2,designing-and-implementing-microsoft-devops-solutions,local,static,pass,Workflow validated with actionlint; agent and runner need accounts,no
 designing-and-implementing-microsoft-devops-solutions.08-2,designing-and-implementing-microsoft-devops-solutions,local,static,pass,Workflow validated; gh flags checked; GitHub Packages needs an account,no
 devsecops-secure-the-pipeline.02-1,devsecops-secure-the-pipeline,codespaces,partial,fixed,gitleaks-action v2 to v3 (Node 24); hook blocked the fake key as written; CI run needs GitHub test account (Y-54),no
-devsecops-secure-the-pipeline.02-2,devsecops-secure-the-pipeline,codespaces,static,pass,Push protection and token steps checked; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.02-2,devsecops-secure-the-pipeline,codespaces,static,fixed,Push protection and token steps checked; needs GitHub test account (Y-54); action majors or GitHub UI names updated in sweep wm-content#179,no
 devsecops-secure-the-pipeline.04-1,devsecops-secure-the-pipeline,codespaces,partial,fixed,upload/download-artifact and github-script moved to Node 24 majors; zizmor and pin script run,no
 devsecops-secure-the-pipeline.04-3,devsecops-secure-the-pipeline,codespaces,partial,fixed,upload/download-artifact and github-script moved to Node 24 majors; zizmor and pin script run,no
 devsecops-secure-the-pipeline.04-2,devsecops-secure-the-pipeline,codespaces,partial,pass,zizmor and actionlint run on the hardened files; code scanning UI needs GitHub test account (Y-54),no
@@ -72,7 +72,7 @@ github-advanced-security-gh-500-exam-prep.06-1,github-advanced-security-gh-500-e
 github-advanced-security-gh-500-exam-prep.06-2,github-advanced-security-gh-500-exam-prep,codespaces,partial,pass,security-extended analysis and custom query run with CodeQL 2.27.7 on a stand-in service; Security and quality tab name,no
 github-advanced-security-gh-500-exam-prep.06-3,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Security and quality tab name; needs GitHub test account (Y-54),no
 github-advanced-security-gh-500-exam-prep.07-1,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Security and quality tab name; needs GitHub test account (Y-54),no
-github-advanced-security-gh-500-exam-prep.07-2,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Docs list security overview only for paid plans so a Free org may not show it; said so; tab name; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.07-2,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Docs list security overview only for paid plans so a Free org may not show it; said so; tab name; needs GitHub test account (Y-54); action majors or GitHub UI names updated in sweep wm-content#179,no
 github-copilot-gh-300-exam-prep.01-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no
 github-copilot-gh-300-exam-prep.01-2,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no
 github-copilot-gh-300-exam-prep.02-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no

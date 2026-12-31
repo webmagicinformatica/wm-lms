@@ -17,3 +17,25 @@ cloud-computing-fundamentals.01-1,cloud-computing-fundamentals,local,run,pass,"c
 working-with-customers-fde-playbook.05-1,working-with-customers-fde-playbook,python-local,run,pass,"All scripts and queries run; every number matches the model answer",no
 cloud-computing-fundamentals.04-1,cloud-computing-fundamentals,portal,static,fixed,"AWS Tag Editor moved into Resource Explorer on 3 Nov 2026; step updated",no
 cloud-computing-fundamentals.04-2,cloud-computing-fundamentals,cloudshell,static,fixed,"az account show table output omits the subscription id; added a --query",no
+ai-automation-with-n8n.01-1,ai-automation-with-n8n,local,run,pass,"Workflow run in n8n 3.7.8 (Docker)",no
+ai-automation-with-n8n.02-1,ai-automation-with-n8n,local,run,fixed,"Form field labels updated (Label, Custom Field Name, Text Input)",no
+ai-automation-with-n8n.02-2,ai-automation-with-n8n,local,partial,pass,"Workflow logic run; model extraction needs a provider key",no
+ai-automation-with-n8n.02-3,ai-automation-with-n8n,local,partial,pass,"Switch routing and published production runs checked; classifier needs a provider key",no
+ai-automation-with-n8n.03-1,ai-automation-with-n8n,local,run,pass,"Data table insert and Get rows run",no
+ai-automation-with-n8n.03-2,ai-automation-with-n8n,local,partial,pass,"Data table and schedule parts checked; Gmail/Telegram send needs accounts",no
+ai-automation-with-n8n.03-3,ai-automation-with-n8n,local,run,pass,"Nager.Date calls run",no
+ai-automation-with-n8n.04-1,ai-automation-with-n8n,local,partial,fixed,"Field is now Source for Prompt (User Message); model node needs a provider key",no
+ai-automation-with-n8n.04-2,ai-automation-with-n8n,local,partial,pass,"UI labels checked statically; needs a provider key",no
+ai-automation-with-n8n.05-1,ai-automation-with-n8n,local,partial,fixed,"Field is now Text to Classify; needs a provider key",no
+ai-automation-with-n8n.05-2,ai-automation-with-n8n,local,partial,pass,"Schedule, filter and aggregate run; model and send steps need accounts",no
+ai-automation-with-n8n.06-1,ai-automation-with-n8n,local,partial,fixed,"Field label updated; agent run with a local Ollama model",no
+ai-automation-with-n8n.06-2,ai-automation-with-n8n,local,partial,fixed,"Chat approval failed without Response Mode 'Using Response Nodes'; added that, a Chat reply node, Decline button",no
+ai-automation-with-n8n.07-1,ai-automation-with-n8n,local,partial,fixed,"Vector store has no Name field now; rename the node instead. Load run with Ollama embeddings",no
+ai-automation-with-n8n.07-2,ai-automation-with-n8n,local,partial,pass,"MCP server published and called with a bearer token",no
+ai-automation-with-n8n.08-1,ai-automation-with-n8n,local,partial,pass,"Labels checked statically; needs Gmail/Telegram and a provider key",no
+ai-automation-with-n8n.08-2,ai-automation-with-n8n,local,partial,pass,"Error workflow run with a failing test workflow",no
+ai-automation-with-n8n.08-3,ai-automation-with-n8n,local,partial,pass,"Evaluation node options checked; metric evaluations need a licence",no
+ai-automation-with-n8n.09-1,ai-automation-with-n8n,local,partial,fixed,"Built-in PII missed the test phone number; added Custom Regex (run and verified)",no
+ai-automation-with-n8n.09-2,ai-automation-with-n8n,local,partial,pass,"CLI export checked; editor export/import is UI",no
+ai-automation-with-n8n.10-1,ai-automation-with-n8n,local,partial,pass,"Key, export and version commands run; image upgrade not repeated",no
+ai-automation-with-n8n.10-2,ai-automation-with-n8n,local,partial,pass,"Capstone: parts checked in earlier labs; needs accounts and keys",no
