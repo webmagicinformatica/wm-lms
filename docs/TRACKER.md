@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 273 | 4 | 94 | 19 |
+| 276 | 1 | 94 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -238,9 +238,9 @@ Plan: BLUEPRINT v104.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | CF-00 | done | Decision (owner, 31 Dec): "I want captcha" on the contact form; Claude picked Cloudflare Turnstile (site already on Cloudflare, free, usually no puzzle) | Decision | You |
-| CF-01 | in_progress | Turnstile on the contact form, checked by the backend; off until both keys are set | Contact | Claude |
-| CF-02 | in_progress | Hidden trap field: bots that fill it get "thanks", nothing saved or emailed | Contact | Claude |
-| CF-03 | in_progress | Rollout: keys through deploy, CSP, compact widget on small phones; tests, screenshots, review | Contact | Claude |
+| CF-01 | done (#PR) | Turnstile on the contact form, checked by the backend; off until both keys are set | Contact | Claude |
+| CF-02 | done (#PR) | Hidden trap field: bots that fill it get "thanks", nothing saved or emailed | Contact | Claude |
+| CF-03 | done (#PR) | Rollout: keys through deploy, CSP, compact widget on small phones; tests, screenshots, review | Contact | Claude |
 | CF-04 | blocked | Create the Turnstile widget and add the two GitHub secrets (Y-58) | Contact | You |
 
 ## TR · Website traffic: people and bots (owner, 30 Dec)

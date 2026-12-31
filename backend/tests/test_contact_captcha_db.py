@@ -36,8 +36,8 @@ def _go(monkeypatch, *, secret, website=None, token=None, verify=None):
 
     monkeypatch.setattr(get_settings(), "turnstile_secret_key", secret)
     calls = {"siteverify": [], "emails": 0}
-    def fake(sec, tok, ip):
-        calls["siteverify"].append((sec, tok, ip))
+    def fake(sec, tok, ip, action=None):
+        calls["siteverify"].append((sec, tok, ip, action))
         return verify  # None = Cloudflare couldn't be reached
 
     monkeypatch.setattr(captcha, "_siteverify", fake)
@@ -52,7 +52,7 @@ def _go(monkeypatch, *, secret, website=None, token=None, verify=None):
     monkeypatch.setattr(contact, "get_notify_email", notify)
     monkeypatch.setattr(contact, "trigger_email", mail)
     email = f"cf01-{uuid4().hex[:10]}@example.com"
-    payload = ContactMessageCreate(name="Test", email=email, message="hi", captcha_token=token, website=website)
+    payload = ContactMessageCreate(name="Test", email=email, message="hi", captcha_token=token, leave_blank=website)
 
     async def run():
         try:
@@ -91,7 +91,7 @@ def test_missing_token_refused_when_on(monkeypatch):
 def test_bad_token_refused(monkeypatch):
     code, saved, calls = _go(monkeypatch, secret="s3cret", token="bad", verify=False)
     assert (code, saved) == (400, 0)
-    assert calls["siteverify"] == [("s3cret", "bad", "203.0.113.9")]
+    assert calls["siteverify"] == [("s3cret", "bad", "203.0.113.9", "contact")]
 
 
 def test_good_token_saved(monkeypatch):
@@ -114,3 +114,29 @@ def test_siteverify_unreachable_returns_none(monkeypatch):
 
     monkeypatch.setattr(captcha.requests, "post", boom)
     assert captcha._siteverify("s", "t", None) is None
+
+
+def _reply(monkeypatch, body):
+    from app.services import captcha
+
+    class R:
+        def json(self):
+            return body
+
+    monkeypatch.setattr(captcha.requests, "post", lambda *a, **k: R())
+    return captcha._siteverify("s", "t", None, "contact")
+
+
+def test_token_from_our_site_and_form_passes(monkeypatch):
+    assert _reply(monkeypatch, {"success": True, "hostname": "www.webmagicinformatica.com", "action": "contact"}) is True
+
+
+def test_token_from_another_host_or_form_refused(monkeypatch):
+    assert _reply(monkeypatch, {"success": True, "hostname": "evil.example", "action": "contact"}) is False
+    assert _reply(monkeypatch, {"success": True, "hostname": "webmagicinformatica.com", "action": "signup"}) is False
+    assert _reply(monkeypatch, {"success": True, "hostname": "notwebmagicinformatica.com", "action": "contact"}) is False
+
+
+def test_cloudflare_test_keys_skip_host_check(monkeypatch):
+    body = {"success": True, "hostname": "example.com", "action": "", "metadata": {"result_with_testing_key": True}}
+    assert _reply(monkeypatch, body) is True

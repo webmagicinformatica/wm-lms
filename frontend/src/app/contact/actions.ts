@@ -21,7 +21,7 @@ export async function submitContactAction(
   const message = String(formData.get("message") ?? "").trim();
   // CF-01 spam guard: the Turnstile token and the hidden trap field; the backend decides.
   const captchaToken = String(formData.get("captcha_token") ?? "") || null;
-  const website = String(formData.get("website") ?? "") || null;
+  const leaveBlank = String(formData.get("leave_blank") ?? "") || null;
 
   if (!name || !email || !subject || !message) {
     return { success: false, error: "Name, email, subject, and message are required." };
@@ -35,7 +35,7 @@ export async function submitContactAction(
         email,
         message: `[${subject}] ${message}`,
         captcha_token: captchaToken,
-        website,
+        leave_blank: leaveBlank,
       }),
     });
   } catch (err) {

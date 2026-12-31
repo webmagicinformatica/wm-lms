@@ -114,8 +114,8 @@ export function ContactForm() {
 
       {/* Spam trap (CF-01): hidden from people and screen readers; bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor="contact-website">Leave this empty</label>
-        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="contact-leave-blank">Leave this empty</label>
+        <input id="contact-leave-blank" name="leave_blank" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       {/* A new token after each failed send: Turnstile tokens work once. */}

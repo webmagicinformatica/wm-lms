@@ -3177,8 +3177,9 @@ the Netherlands that failed.
   "thanks" and nothing is saved or emailed.
 - **CF-03 rollout**: keys passed through `deploy.yml` (secret only written when set), CSP allows
   `challenges.cloudflare.com`, compact widget on screens under 300 px.
-- Not doing: CAPTCHA on sign-up or the other forms, which haven't been reported. The same component can be added
-  there if they start getting spam.
+- Not doing: CAPTCHA on sign-up or the other public forms (lead forms, course waitlist, newsletter), which
+  haven't been reported. They feed the same Google Contacts sync, so if bots move there, reuse `verify_turnstile`,
+  `<Turnstile>` and the trap field (review finding).
 
 ### Website traffic: people and bots (`TR-xx`) · improved before building (v99)
 

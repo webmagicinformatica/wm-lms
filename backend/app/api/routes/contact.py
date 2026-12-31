@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -11,6 +12,8 @@ from app.schemas.contact_message import ContactMessageCreate, ContactMessageRead
 from app.services.captcha import verify_turnstile
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import get_notify_email, trigger_email
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api", tags=["contact"])
 
@@ -26,11 +29,12 @@ async def submit_contact_message(
 ) -> ContactMessage | ContactMessageRead:
     """Public. No auth required -- anyone can reach us from the marketing site.
 
-    CF-01 spam guard: a filled hidden "website" field gets a normal-looking reply but
+    CF-01 spam guard: a filled hidden trap field gets a normal-looking reply but
     nothing is saved or emailed (so the bot doesn't learn to skip it), and when
     Turnstile is configured a missing or bad CAPTCHA token is refused.
     """
-    if payload.website and payload.website.strip():
+    if payload.leave_blank and payload.leave_blank.strip():
+        log.info("Contact form trap field filled; dropped message from %s (%s)", payload.email, client_ip(request))
         return ContactMessageRead(
             id=uuid4(),
             name=payload.name,
@@ -38,7 +42,7 @@ async def submit_contact_message(
             message=payload.message,
             created_at=datetime.now(timezone.utc),
         )
-    if not await verify_turnstile(payload.captcha_token, client_ip(request)):
+    if not await verify_turnstile(payload.captcha_token, client_ip(request), action="contact"):
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST,
             "Please complete the \"I'm not a robot\" check and send again.",

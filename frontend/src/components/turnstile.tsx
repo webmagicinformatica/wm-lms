@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Cloudflare Turnstile ("I'm not a robot") widget for public forms (CF-01).
  *
@@ -45,14 +45,25 @@ function loadScript(): Promise<void> {
 export function Turnstile({ resetKey, action }: { resetKey?: unknown; action?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [dark, setDark] = useState<boolean | null>(null);
+
+  // Follow the site's light/dark switch: the widget is drawn again in the new theme.
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setDark(root.dataset.theme === "dark");
+    read();
+    const obs = new MutationObserver(read);
+    obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return;
+    if (!TURNSTILE_SITE_KEY || dark === null) return;
     let cancelled = false;
     loadScript()
       .then(() => {
         if (cancelled || !box.current || !window.turnstile || widgetId.current) return;
-        const dark = document.documentElement.dataset.theme === "dark";
         widgetId.current = window.turnstile.render(box.current, {
           sitekey: TURNSTILE_SITE_KEY,
           action,
@@ -60,22 +71,38 @@ export function Turnstile({ resetKey, action }: { resetKey?: unknown; action?: s
           // "flexible" needs at least 300px; very small phones get the square compact widget.
           size: box.current.clientWidth < 300 ? "compact" : "flexible",
           "response-field-name": "captcha_token",
+          "error-callback": () => setFailed(true),
+          callback: () => setFailed(false),
         });
       })
       .catch(() => {
-        /* blocked or offline: the server's message explains what to do */
+        if (!cancelled) setFailed(true);
       });
     return () => {
       cancelled = true;
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
-  }, [action]);
+  }, [action, dark]);
 
   useEffect(() => {
     if (resetKey !== undefined && widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
   }, [resetKey]);
 
   if (!TURNSTILE_SITE_KEY) return null;
-  return <div ref={box} className="min-h-[65px] w-full max-w-sm" />;
+  return (
+    <div className="flex flex-col gap-2">
+      <div ref={box} className="min-h-[65px] w-full max-w-sm" />
+      {failed && (
+        <p className="text-sm text-muted">
+          The &quot;not a robot&quot; check couldn&apos;t load. Turn off ad or tracker blockers for this site and reload,
+          or email us at{" "}
+          <a href="mailto:info@webmagicinformatica.com" className="text-accent underline">
+            info@webmagicinformatica.com
+          </a>
+          .
+        </p>
+      )}
+    </div>
+  );
 }
