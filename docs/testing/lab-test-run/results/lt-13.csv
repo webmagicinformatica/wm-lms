@@ -15,3 +15,15 @@ terraform-for-beginners.08-2,terraform-for-beginners,codespaces,run,pass,All ter
 terraform-for-beginners.09-1,terraform-for-beginners,codespaces,run,pass,Vault 2.2.3 dev container; outputs match,no
 terraform-for-beginners.10-1,terraform-for-beginners,codespaces,partial,pass,HCP Terraform account needed: configuration validated locally; UI names and free-plan limit checked against docs,no
 terraform-for-beginners.10-2,terraform-for-beginners,codespaces,partial,pass,Module and tests run locally; HCP Terraform and GitHub UI steps checked statically,no
+ansible-for-beginners.01-1,ansible-for-beginners,codespaces,partial,pass,Fleet and all commands run; GitHub repo and Codespace UI checked statically,no
+ansible-for-beginners.02-1,ansible-for-beginners,codespaces,run,fixed,git rm of the edited inventory.ini failed: now git rm -qf with a note,no
+ansible-for-beginners.02-2,ansible-for-beginners,codespaces,run,pass,All commands and expected output match,no
+ansible-for-beginners.03-1,ansible-for-beginners,codespaces,run,pass,All commands and expected output match,no
+ansible-for-beginners.04-1,ansible-for-beginners,codespaces,run,pass,All commands and expected output match,no
+ansible-for-beginners.04-2,ansible-for-beginners,codespaces,run,pass,All commands and expected output match,no
+ansible-for-beginners.05-1,ansible-for-beginners,codespaces,run,pass,All commands and expected output match,no
+ansible-for-beginners.05-2,ansible-for-beginners,codespaces,run,pass,All commands and expected output match,no
+ansible-for-beginners.06-1,ansible-for-beginners,codespaces,run,pass,"All runs, handler order and recaps match",no
+ansible-for-beginners.06-2,ansible-for-beginners,codespaces,run,pass,Rescue; tags; imports and includes all match,no
+ansible-for-beginners.07-1,ansible-for-beginners,codespaces,run,pass,Role refactor ran with changed=0 and arg spec errors match,no
+ansible-for-beginners.07-2,ansible-for-beginners,codespaces,run,fixed,Collection list text was wrong: -p lists everything and order is not precedence,no

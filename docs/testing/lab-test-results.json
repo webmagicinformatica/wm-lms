@@ -3619,53 +3619,53 @@
   "pr": "wm-content#167"
  },
  "cloud-devops-interview-prep.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.05-1": {
   "status": "untested",
@@ -3703,11 +3703,11 @@
   "pr": null
  },
  "cloud-devops-interview-prep.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.08-1": {
   "status": "untested",
@@ -3724,25 +3724,25 @@
   "pr": null
  },
  "cloud-devops-interview-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "cloud-devops-interview-prep.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "CLI fallback: gh project link with --owner @me needs the repo name only; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "designing-and-implementing-microsoft-devops-solutions.01-1": {
   "status": "fixed",
@@ -4207,18 +4207,18 @@
   "pr": "wm-content#162"
  },
  "devsecops-secure-the-pipeline.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Repo settings page is Advanced Security; Security tab now Security and quality; checkout v6; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.01-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Scorecard action v2.6.0; checkout v6; tab rename; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.02-1": {
   "status": "untested",
@@ -4298,53 +4298,53 @@
   "pr": null
  },
  "devsecops-secure-the-pipeline.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Settings path and Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Settings path; checkout v6; tab rename; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.05-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Actions on Node 24 majors; tab rename; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.05-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Advanced Security page name; tab rename; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "checkout v6 and dependency-review-action v5; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.06-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Forks need Dependabot version updates enabled; tab rename; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.07-1": {
   "status": "untested",
@@ -4375,32 +4375,32 @@
   "pr": null
  },
  "devsecops-secure-the-pipeline.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Actions on Node 24 majors; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.08-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "attest-sbom deprecated: actions/attest v4; Node 24 majors; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.08-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.09-1": {
   "status": "untested",
@@ -4452,67 +4452,67 @@
   "pr": null
  },
  "devsecops-secure-the-pipeline.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "checkout v6 and upload-artifact v7; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.11-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Transferred repo sends the new OIDC subject format; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.11-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.12-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "checkout v6 and tab rename; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.12-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "checkout v6 and dependency-review-action v5; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.12-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "actions/attest for SBOM; Node 24 majors; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "devsecops-secure-the-pipeline.12-5": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "docker-zero-to-pro.01-1": {
   "status": "untested",
@@ -5026,25 +5026,25 @@
   "pr": "wm-content#162"
  },
  "github-actions-gh-200-exam-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.02-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "small text fix; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.03-1": {
   "status": "untested",
@@ -5068,46 +5068,46 @@
   "pr": null
  },
  "github-actions-gh-200-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.04-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.05-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.06-1": {
   "status": "untested",
@@ -5131,109 +5131,109 @@
   "pr": null
  },
  "github-actions-gh-200-exam-prep.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Note said v5 still works; now says v6; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.08-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.08-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "small text fix; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "small text fix; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.09-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.09-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Forks need Dependabot version updates enabled in settings; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-actions-gh-200-exam-prep.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.03-2": {
   "status": "untested",
@@ -5243,81 +5243,81 @@
   "pr": null
  },
  "github-administration-gh-100-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.10-2": {
   "status": "untested",
@@ -5341,18 +5341,18 @@
   "pr": null
  },
  "github-administration-gh-100-exam-prep.11-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.12-2": {
   "status": "untested",
@@ -5362,18 +5362,18 @@
   "pr": null
  },
  "github-administration-gh-100-exam-prep.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-administration-gh-100-exam-prep.14-2": {
   "status": "untested",
@@ -5383,88 +5383,88 @@
   "pr": null
  },
  "github-advanced-security-gh-500-exam-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.02-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.04-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.04-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.05-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.06-1": {
   "status": "untested",
@@ -5502,25 +5502,25 @@
   "pr": null
  },
  "github-advanced-security-gh-500-exam-prep.07-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-advanced-security-gh-500-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.01-1": {
   "status": "untested",
@@ -5586,25 +5586,25 @@
   "pr": null
  },
  "github-copilot-gh-300-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.05-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.06-1": {
   "status": "untested",
@@ -5656,32 +5656,32 @@
   "pr": null
  },
  "github-copilot-gh-300-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Policy is now Copilot in the cloud (also controls web chat); Business trial may not be offered to Free orgs; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.08-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.08-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-copilot-gh-300-exam-prep.08-5": {
   "status": "untested",
@@ -5719,81 +5719,81 @@
   "pr": null
  },
  "github-foundations-gh-900-exam-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.04-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.05-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.06-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.07-1": {
   "status": "untested",
@@ -5824,60 +5824,60 @@
   "pr": null
  },
  "github-foundations-gh-900-exam-prep.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.09-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.09-4": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Security and quality tab name; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "github-foundations-gh-900-exam-prep.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "gitops-with-argo-cd.01-1": {
   "status": "untested",
@@ -7616,11 +7616,11 @@
   "pr": null
  },
  "kcna-exam-prep.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "action major versions updated; static; needs GitHub test account (Y-54)",
+  "pr": "wm-content#171"
  },
  "kcna-exam-prep.10-3": {
   "status": "untested",
@@ -9443,116 +9443,116 @@
   "pr": null
  },
  "terraform-for-beginners.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Terraform commands all run with 1.17.3; GitHub repo and Codespace UI steps checked statically (no GitHub account)",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All commands run with real containers; git push to a local bare repo",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Module Git source stood in with a local file:// repository; all other commands run",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "curl straight after docker run or apply could print nothing: added sleep 2 before it",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "All terraform test and check.sh results match",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "Vault 2.2.3 dev container; outputs match",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: HCP Terraform account needed: configuration validated locally; UI names and free-plan limit checked against docs",
+  "pr": "wm-content#170"
  },
  "terraform-for-beginners.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "run",
+  "note": "partial run: Module and tests run locally; HCP Terraform and GitHub UI steps checked statically",
+  "pr": "wm-content#170"
  },
  "working-with-customers-fde-playbook.01-1": {
   "status": "untested",

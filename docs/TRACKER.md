@@ -257,14 +257,14 @@ Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-10 | in_progress | Run: Docker, Linux, LFCS | Content QA | Claude |
 | LT-11 | in_progress | Run: Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
 | LT-12 | in_progress | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
-| LT-13 | in_progress | Run: Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
+| LT-13 | in_progress | Run (Terraform: Zero to Pro done, wm-content #170): Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
 | LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-54) | Content QA | Claude |
 | LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
 | LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
 | LT-20 | done | Static check: AWS labs (263: 246 pass, 17 fixed; wm-content #165) | Content QA | Claude |
 | LT-21 | done | Static check: Azure labs (210: 183 pass, 27 fixed; wm-content #166, #167) | Content QA | Claude |
 | LT-22 | done | Static check: Google Cloud labs (139: 127 pass, 12 fixed; wm-content #164) | Content QA | Claude |
-| LT-23 | in_progress | Static check: GitHub-UI labs (160: 93 pass, 67 fixed; CI/CD and Git merged in wm-content #162, the rest in a second PR) | Content QA | Claude |
+| LT-23 | done | Static check: GitHub-UI labs (160: 93 pass, 67 fixed; wm-content #162, #171) | Content QA | Claude |
 | LT-24 | in_progress | Static check: browser, AI chat and document labs (62: 47 pass, 15 fixed; committed, push blocked by auto mode, waiting on the user's go-ahead) | Content QA | Claude |
 | LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-53) | Content QA | Claude |
 | LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-54) | Content QA | Claude |
