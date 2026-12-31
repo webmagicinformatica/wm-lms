@@ -238,9 +238,9 @@ Plan: BLUEPRINT v104.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | CF-00 | done | Decision (owner, 31 Dec): "I want captcha" on the contact form; Claude picked Cloudflare Turnstile (site already on Cloudflare, free, usually no puzzle) | Decision | You |
-| CF-01 | done (#PR) | Turnstile on the contact form, checked by the backend; off until both keys are set | Contact | Claude |
-| CF-02 | done (#PR) | Hidden trap field: bots that fill it get "thanks", nothing saved or emailed | Contact | Claude |
-| CF-03 | done (#PR) | Rollout: keys through deploy, CSP, compact widget on small phones; tests, screenshots, review | Contact | Claude |
+| CF-01 | done (#553) | Turnstile on the contact form, checked by the backend; off until both keys are set | Contact | Claude |
+| CF-02 | done (#553) | Hidden trap field: bots that fill it get "thanks", nothing saved or emailed | Contact | Claude |
+| CF-03 | done (#553) | Rollout: keys through deploy, CSP, compact widget on small phones; tests, screenshots, review | Contact | Claude |
 | CF-04 | blocked | Create the Turnstile widget and add the two GitHub secrets (Y-58) | Contact | You |
 
 ## TR · Website traffic: people and bots (owner, 30 Dec)
