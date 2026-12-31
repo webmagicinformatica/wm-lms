@@ -1,0 +1,37 @@
+name: Publish the day's article
+
+# SEO-28: every morning at 9:00 India time, publishes the search articles in
+# backend/app/scripts/data/seo_blog_posts.json whose publish_on date has come
+# (normally one a day). Articles already on the site are left alone, so a
+# missed morning simply catches up the next day. The articles are written into
+# that file ahead of time (docs/seo/article-queue.md).
+
+on:
+  schedule:
+    - cron: "30 3 * * *" # 03:30 UTC = 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Publish due articles in the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 10m
+          script: |
+            set -e
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec "$CID" python -m app.scripts.create_seo_blog_posts --apply

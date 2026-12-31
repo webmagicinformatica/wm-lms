@@ -459,6 +459,18 @@ website deploy. It uses its own token: **Settings → Integrations → Content i
   questions: the 5 samples, then the topic pages' questions one per topic in turn (SEO-27). They're all public
   already, so nothing more of the full exams is shown.
 
+### Daily search articles (SEO-28)
+
+One article a day goes live on the blog at **9:00 India time**, by itself. The articles wait in
+`backend/app/scripts/data/seo_blog_posts.json`, each with a `publish_on` date; the GitHub workflow **Publish the
+day's article** publishes the ones whose date has come (a missed morning catches up the next day). A cloud
+Claude task, **Daily SEO article**, writes the next one each day from the topic list in
+`docs/seo/article-queue.md` and the rules in `docs/seo/article-brief.md`. Once live, an article is an ordinary
+blog post: edit or unpublish it in **Blog** like any other (the daily run never overwrites a post that's
+already on the site). Don't delete one: the next morning's run would put it back; to remove one for good, also
+delete it from the data file. To stop the daily articles, pause the scheduled task at claude.ai/code/routines and
+disable the workflow in GitHub → Actions.
+
 ### Videos in lessons and blog posts
 
 A lesson (content editor, under **Text / notes**) and a blog post (Blog editor, under **Organization**) have a
