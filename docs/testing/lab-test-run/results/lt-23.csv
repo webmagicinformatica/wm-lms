@@ -1,0 +1,161 @@
+key,course,env,mode,result,notes,rerecord
+devops-continuous-integration-and-deployment.01-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,Starter template now differs (18/20/22 and @v4): replace file with guide YAML; actions v6; static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.01-2,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.02-1,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.02-2,devops-continuous-integration-and-deployment,github-ui,static,fixed,Actions v6; cron timezone; 60-day disable is public repos; forks have schedules off; static (Y-54),no
+devops-continuous-integration-and-deployment.02-3,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.04-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,Actions on Node 24 majors (checkout/setup-node v6); static (Y-54),no
+devops-continuous-integration-and-deployment.04-2,devops-continuous-integration-and-deployment,github-ui,static,fixed,"cache v6, upload-artifact v7, setup-node v6 (old majors run on removed Node 20); static (Y-54)",no
+devops-continuous-integration-and-deployment.04-3,devops-continuous-integration-and-deployment,github-ui,static,fixed,Actions on Node 24 majors; static (Y-54),no
+devops-continuous-integration-and-deployment.05-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,checkout/setup-node v6; static (Y-54),no
+devops-continuous-integration-and-deployment.05-2,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.05-3,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.06-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,"checkout/setup-node v6, upload-artifact v7; static (Y-54)",no
+devops-continuous-integration-and-deployment.06-2,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.06-3,devops-continuous-integration-and-deployment,github-ui,static,fixed,SHA pinning text and gh api tags updated to v6/v7; static (Y-54),no
+devops-continuous-integration-and-deployment.09-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,checkout v6 and docker actions on Node 24 majors; static (Y-54),no
+devops-continuous-integration-and-deployment.09-2,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.09-3,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.10-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,"Workflow did not parse (colon in one-line run); now a block, so only the planted fault shows; actions v6; static (Y-54)",no
+devops-continuous-integration-and-deployment.10-2,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.10-3,devops-continuous-integration-and-deployment,github-ui,static,fixed,Same one-line run YAML error in fix and reference; cache v6; static (Y-54),no
+devops-continuous-integration-and-deployment.11-1,devops-continuous-integration-and-deployment,github-ui,static,fixed,Buildx/checkout majors in text and YAML; static (Y-54),no
+devops-continuous-integration-and-deployment.11-2,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.11-3,devops-continuous-integration-and-deployment,github-ui,static,fixed,Buildx v4 in check text; static (Y-54),no
+devops-continuous-integration-and-deployment.12-1,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devops-continuous-integration-and-deployment.12-2,devops-continuous-integration-and-deployment,github-ui,static,fixed,OIDC: new repos send immutable subject (owner@id/repo@id); portal and CLI now use it; static (Y-54),no
+devops-continuous-integration-and-deployment.12-3,devops-continuous-integration-and-deployment,github-ui,static,fixed,"Actions on Node 24 majors (docker, terraform, azure/login, attest, artifacts); static (Y-54)",no
+devops-continuous-integration-and-deployment.12-4,devops-continuous-integration-and-deployment,github-ui,static,fixed,Troubleshooting for the new OIDC subject format; static (Y-54),no
+devops-continuous-integration-and-deployment.12-5,devops-continuous-integration-and-deployment,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.05-1,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.05-2,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.05-3,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.05-4,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.07-1,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.07-2,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.07-3,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.09-1,git-for-beginners,github-ui,static,fixed,checkout and setup-node v6 (v5 was fine; current major); static (Y-54),no
+git-for-beginners.09-2,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.09-3,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.10-1,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.10-2,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.10-3,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.12-1,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.12-2,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.12-3,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.12-4,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+git-for-beginners.12-5,git-for-beginners,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.01-1,devsecops-secure-the-pipeline,github-ui,static,fixed,Repo settings page is Advanced Security; Security tab now Security and quality; checkout v6; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.01-2,devsecops-secure-the-pipeline,github-ui,static,fixed,Scorecard action v2.6.0; checkout v6; tab rename; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.05-1,devsecops-secure-the-pipeline,github-ui,static,fixed,Settings path and Security and quality tab name; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.05-2,devsecops-secure-the-pipeline,github-ui,static,fixed,Settings path; checkout v6; tab rename; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.05-3,devsecops-secure-the-pipeline,github-ui,static,fixed,Actions on Node 24 majors; tab rename; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.05-4,devsecops-secure-the-pipeline,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.06-1,devsecops-secure-the-pipeline,github-ui,static,fixed,Advanced Security page name; tab rename; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.06-2,devsecops-secure-the-pipeline,github-ui,static,fixed,checkout v6 and dependency-review-action v5; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.06-3,devsecops-secure-the-pipeline,github-ui,static,fixed,Forks need Dependabot version updates enabled; tab rename; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.08-1,devsecops-secure-the-pipeline,github-ui,static,fixed,Actions on Node 24 majors; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.08-2,devsecops-secure-the-pipeline,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.08-3,devsecops-secure-the-pipeline,github-ui,static,fixed,attest-sbom deprecated: actions/attest v4; Node 24 majors; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.08-4,devsecops-secure-the-pipeline,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.11-1,devsecops-secure-the-pipeline,github-ui,static,fixed,checkout v6 and upload-artifact v7; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.11-2,devsecops-secure-the-pipeline,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.11-3,devsecops-secure-the-pipeline,github-ui,static,fixed,Transferred repo sends the new OIDC subject format; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.11-4,devsecops-secure-the-pipeline,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.12-1,devsecops-secure-the-pipeline,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.12-2,devsecops-secure-the-pipeline,github-ui,static,fixed,checkout v6 and tab rename; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.12-3,devsecops-secure-the-pipeline,github-ui,static,fixed,checkout v6 and dependency-review-action v5; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.12-4,devsecops-secure-the-pipeline,github-ui,static,fixed,actions/attest for SBOM; Node 24 majors; static; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.12-5,devsecops-secure-the-pipeline,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.05-1,github-copilot-gh-300-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.05-2,github-copilot-gh-300-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.05-3,github-copilot-gh-300-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.08-1,github-copilot-gh-300-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.08-2,github-copilot-gh-300-exam-prep,github-ui,static,fixed,Policy is now Copilot in the cloud (also controls web chat); Business trial may not be offered to Free orgs; static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.08-3,github-copilot-gh-300-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.08-4,github-copilot-gh-300-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.02-1,github-advanced-security-gh-500-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.02-2,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.02-3,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.03-1,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.03-2,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.04-1,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.04-2,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.04-3,github-advanced-security-gh-500-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.04-4,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.05-1,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.05-2,github-advanced-security-gh-500-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.05-3,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,action major versions updated; Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.07-3,github-advanced-security-gh-500-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.08-1,github-advanced-security-gh-500-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.08-2,github-advanced-security-gh-500-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.02-1,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.02-2,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.02-3,github-actions-gh-200-exam-prep,github-ui,static,fixed,small text fix; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.04-1,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.04-2,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.04-3,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.05-1,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.05-2,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.05-3,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.07-1,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.07-2,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.08-1,github-actions-gh-200-exam-prep,github-ui,static,fixed,Note said v5 still works; now says v6; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.08-2,github-actions-gh-200-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.08-3,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.08-4,github-actions-gh-200-exam-prep,github-ui,static,fixed,small text fix; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.09-1,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.09-2,github-actions-gh-200-exam-prep,github-ui,static,fixed,small text fix; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.09-3,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.09-4,github-actions-gh-200-exam-prep,github-ui,static,fixed,Forks need Dependabot version updates enabled in settings; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.10-1,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.10-2,github-actions-gh-200-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.03-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.03-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.04-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.04-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.04-3,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.05-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.05-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.05-3,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.06-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.06-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.06-3,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.08-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.08-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.09-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.09-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.09-3,github-foundations-gh-900-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.09-4,github-foundations-gh-900-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.10-1,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.10-2,github-foundations-gh-900-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.01-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.02-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.02-2,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.03-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.03-2,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.04-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.04-2,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.07-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.09-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.10-1,cloud-devops-interview-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.10-2,cloud-devops-interview-prep,github-ui,static,fixed,CLI fallback: gh project link with --owner @me needs the repo name only; static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.01-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.02-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.03-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.04-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.04-2,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.05-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.05-2,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.06-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.07-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.07-2,github-administration-gh-100-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.08-1,github-administration-gh-100-exam-prep,github-ui,static,fixed,Security and quality tab name; static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.09-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.09-2,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.10-1,github-administration-gh-100-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.11-2,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.12-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.13-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.14-1,github-administration-gh-100-exam-prep,github-ui,static,pass,static; needs GitHub test account (Y-54),no
+kcna-exam-prep.10-2,kcna-exam-prep,github-ui,static,fixed,action major versions updated; static; needs GitHub test account (Y-54),no

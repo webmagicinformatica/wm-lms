@@ -1,0 +1,92 @@
+key,course,env,mode,result,notes,rerecord
+git-for-beginners.01-1,git-for-beginners,codespaces,static,pass,GitHub settings steps checked; no GitHub account (Y-54),no
+git-for-beginners.01-2,git-for-beginners,codespaces,partial,pass,git config steps run; Codespaces and VS Code UI not run,no
+git-for-beginners.01-3,git-for-beginners,codespaces,run,pass,Run with real git; Codespaces itself not available,no
+git-for-beginners.02-1,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
+git-for-beginners.02-2,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
+git-for-beginners.02-3,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
+git-for-beginners.03-1,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
+git-for-beginners.03-2,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
+git-for-beginners.03-3,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
+git-for-beginners.04-1,git-for-beginners,codespaces,static,pass,SSH key and account settings need GitHub (Y-54),no
+git-for-beginners.04-2,git-for-beginners,codespaces,partial,pass,Clone push fetch run against local bare origin; no SSH to GitHub,no
+git-for-beginners.04-3,git-for-beginners,codespaces,partial,fixed,Teammate page renamed faq.html to team.html: faq.html on main stopped the 06-1 setup script,no
+git-for-beginners.06-1,git-for-beginners,codespaces,run,fixed,Setup script stopped on faq.html left by 04-3; added a removal step for learners who have it,no
+git-for-beginners.06-2,git-for-beginners,codespaces,run,pass,Rebase conflict cherry-pick and bisect matched the guide (local bare origin),no
+git-for-beginners.06-3,git-for-beginners,codespaces,run,pass,Rebase conflict cherry-pick and bisect matched the guide (local bare origin),no
+git-for-beginners.06-4,git-for-beginners,codespaces,run,pass,Rebase conflict cherry-pick and bisect matched the guide (local bare origin),no
+git-for-beginners.06-5,git-for-beginners,codespaces,run,pass,Rebase conflict cherry-pick and bisect matched the guide (local bare origin),no
+git-for-beginners.08-1,git-for-beginners,codespaces,static,pass,gh CLI and dev container checked against docs; needs GitHub (Y-54),no
+git-for-beginners.08-2,git-for-beginners,codespaces,static,pass,gh CLI and dev container checked against docs; needs GitHub (Y-54),no
+git-for-beginners.08-3,git-for-beginners,codespaces,partial,fixed,Aliases tag and zip run; first release notes list all merged PRs not only two,no
+git-for-beginners.11-1,git-for-beginners,codespaces,run,fixed,Fresh clone keeps local main as a loose ref not in packed-refs,no
+git-for-beginners.11-2,git-for-beginners,codespaces,run,pass,Output matched,no
+git-for-beginners.11-3,git-for-beginners,codespaces,run,pass,Output matched,no
+git-for-beginners.11-4,git-for-beginners,codespaces,run,fixed,LFS and partial clone run; full clone .git is about 2.7x larger not many times; sparse root keeps an empty submodule folder,no
+devops-continuous-integration-and-deployment.03-1,devops-continuous-integration-and-deployment,codespaces,partial,pass,Workflow validated with actionlint; runs in GitHub UI checked statically (Y-54),no
+devops-continuous-integration-and-deployment.03-3,devops-continuous-integration-and-deployment,codespaces,partial,pass,Workflow validated with actionlint; runs in GitHub UI checked statically (Y-54),no
+devops-continuous-integration-and-deployment.03-2,devops-continuous-integration-and-deployment,codespaces,partial,fixed,Step numbers jumped from 6 to 31; workflow validated with actionlint,no
+devops-continuous-integration-and-deployment.07-1,devops-continuous-integration-and-deployment,codespaces,partial,fixed,checkout and setup-node v4 (Node 20 removed from runners) to v5; composite count step run locally,no
+devops-continuous-integration-and-deployment.07-2,devops-continuous-integration-and-deployment,codespaces,partial,fixed,checkout v4 to v5 (Node 20 removed); workflow validated with actionlint,no
+devops-continuous-integration-and-deployment.07-3,devops-continuous-integration-and-deployment,codespaces,partial,fixed,checkout v4 to v5 (Node 20 removed); workflow validated with actionlint,no
+designing-and-implementing-microsoft-devops-solutions.03-1,designing-and-implementing-microsoft-devops-solutions,local,static,pass,Azure DevOps and Copilot UI checked against docs; needs accounts (Y-53 Y-54),no
+designing-and-implementing-microsoft-devops-solutions.03-2,designing-and-implementing-microsoft-devops-solutions,local,static,pass,Azure DevOps and Copilot UI checked against docs; needs accounts (Y-53 Y-54),no
+designing-and-implementing-microsoft-devops-solutions.04-2,designing-and-implementing-microsoft-devops-solutions,local,partial,fixed,Git steps run with local bare origin; clean-up deleted the checked-out branch and failed,no
+designing-and-implementing-microsoft-devops-solutions.05-1,designing-and-implementing-microsoft-devops-solutions,local,partial,fixed,Hook matched its own script and blocked committing it (and every later commit); git steps run,no
+designing-and-implementing-microsoft-devops-solutions.07-1,designing-and-implementing-microsoft-devops-solutions,local,partial,fixed,gh aw compile run; added COPILOT_GITHUB_TOKEN step and .gitattributes; checkout v4 to v5,no
+designing-and-implementing-microsoft-devops-solutions.07-2,designing-and-implementing-microsoft-devops-solutions,local,static,pass,Workflow validated with actionlint; agent and runner need accounts,no
+designing-and-implementing-microsoft-devops-solutions.08-2,designing-and-implementing-microsoft-devops-solutions,local,static,pass,Workflow validated; gh flags checked; GitHub Packages needs an account,no
+devsecops-secure-the-pipeline.02-1,devsecops-secure-the-pipeline,codespaces,partial,fixed,gitleaks-action v2 to v3 (Node 24); hook blocked the fake key as written; CI run needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.02-2,devsecops-secure-the-pipeline,codespaces,static,pass,Push protection and token steps checked; needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.04-1,devsecops-secure-the-pipeline,codespaces,partial,fixed,upload/download-artifact and github-script moved to Node 24 majors; zizmor and pin script run,no
+devsecops-secure-the-pipeline.04-3,devsecops-secure-the-pipeline,codespaces,partial,fixed,upload/download-artifact and github-script moved to Node 24 majors; zizmor and pin script run,no
+devsecops-secure-the-pipeline.04-2,devsecops-secure-the-pipeline,codespaces,partial,pass,zizmor and actionlint run on the hardened files; code scanning UI needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.04-4,devsecops-secure-the-pipeline,codespaces,partial,pass,zizmor and actionlint run on the hardened files; code scanning UI needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.04-5,devsecops-secure-the-pipeline,codespaces,partial,pass,zizmor and actionlint run on the hardened files; code scanning UI needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.07-1,devsecops-secure-the-pipeline,codespaces,partial,fixed,Newer Docker shows DISK USAGE not SIZE; Trivy scans run on a stand-in app,no
+devsecops-secure-the-pipeline.07-2,devsecops-secure-the-pipeline,codespaces,run,fixed,hadolint now also reports DL3066 so USER node no longer gave empty output; distroless images moved to Debian 13,no
+devsecops-secure-the-pipeline.07-3,devsecops-secure-the-pipeline,codespaces,partial,pass,Image built run and scanned; workflow and Dependabot checked statically,no
+devsecops-secure-the-pipeline.07-4,devsecops-secure-the-pipeline,codespaces,partial,pass,Image built run and scanned; workflow and Dependabot checked statically,no
+devsecops-secure-the-pipeline.09-1,devsecops-secure-the-pipeline,codespaces,run,pass,Checkov 3.4 gate and opa test matched,no
+devsecops-secure-the-pipeline.09-2,devsecops-secure-the-pipeline,codespaces,run,pass,Checkov 3.4 gate and opa test matched,no
+devsecops-secure-the-pipeline.09-3,devsecops-secure-the-pipeline,codespaces,partial,pass,Conftest and Checkov SARIF run; workflow validated; pull request steps needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.09-4,devsecops-secure-the-pipeline,codespaces,partial,pass,Conftest and Checkov SARIF run; workflow validated; pull request steps needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.10-1,devsecops-secure-the-pipeline,codespaces,partial,pass,kind and Pod Security run; GHCR package and signing steps needs GitHub test account (Y-54),no
+devsecops-secure-the-pipeline.10-2,devsecops-secure-the-pipeline,codespaces,partial,fixed,Kyverno 1.20 rejects ClusterPolicy; moved to ImageValidatingPolicy and tested signed admit and unsigned deny in kind,no
+devsecops-secure-the-pipeline.10-3,devsecops-secure-the-pipeline,codespaces,run,pass,RBAC answers matched,no
+github-actions-gh-200-exam-prep.03-1,github-actions-gh-200-exam-prep,codespaces,partial,pass,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.03-2,github-actions-gh-200-exam-prep,codespaces,partial,pass,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.03-3,github-actions-gh-200-exam-prep,codespaces,partial,pass,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.06-1,github-actions-gh-200-exam-prep,codespaces,partial,pass,Test script and composite action run steps run locally with Node 22; runs needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.06-2,github-actions-gh-200-exam-prep,codespaces,partial,pass,Test script and composite action run steps run locally with Node 22; runs needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.06-3,github-actions-gh-200-exam-prep,codespaces,static,pass,Tag and release steps checked; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.02-1,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.02-2,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.02-3,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.02-4,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.07-1,github-foundations-gh-900-exam-prep,codespaces,static,fixed,Starter template still pins checkout v4 so the older-version advice now says use v5; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.07-2,github-foundations-gh-900-exam-prep,codespaces,static,pass,Editor and Codespaces steps checked; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.07-3,github-foundations-gh-900-exam-prep,codespaces,static,pass,Editor and Codespaces steps checked; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.07-4,github-foundations-gh-900-exam-prep,codespaces,static,pass,Editor and Codespaces steps checked; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.06-1,github-advanced-security-gh-500-exam-prep,codespaces,partial,fixed,codeql database create fails without the codeql-dbs folder (CLI 2.27.7); added mkdir; run on a stand-in Python service,no
+github-advanced-security-gh-500-exam-prep.06-2,github-advanced-security-gh-500-exam-prep,codespaces,partial,pass,security-extended analysis and custom query run with CodeQL 2.27.7 on a stand-in service; Security and quality tab name,no
+github-advanced-security-gh-500-exam-prep.06-3,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Security and quality tab name; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.07-1,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Security and quality tab name; needs GitHub test account (Y-54),no
+github-advanced-security-gh-500-exam-prep.07-2,github-advanced-security-gh-500-exam-prep,codespaces,static,fixed,Docs list security overview only for paid plans so a Free org may not show it; said so; tab name; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.01-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.01-2,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.02-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.03-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Plan and UI names checked against docs; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.04-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Modes and permissions names checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.04-2,github-copilot-gh-300-exam-prep,codespaces,static,pass,Modes and permissions names checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.04-3,github-copilot-gh-300-exam-prep,codespaces,static,pass,Modes and permissions names checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.04-4,github-copilot-gh-300-exam-prep,codespaces,static,pass,Modes and permissions names checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.04-5,github-copilot-gh-300-exam-prep,codespaces,static,pass,Modes and permissions names checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.06-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Chat steps checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.06-2,github-copilot-gh-300-exam-prep,codespaces,static,pass,Chat steps checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.06-3,github-copilot-gh-300-exam-prep,codespaces,static,pass,Chat steps checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.06-4,github-copilot-gh-300-exam-prep,codespaces,static,fixed,Prompt files run only in VS Code Local sessions which are being removed by February 2027; added how to select Local and a fallback; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.07-1,github-copilot-gh-300-exam-prep,codespaces,static,pass,Steps and SQL demo checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.07-2,github-copilot-gh-300-exam-prep,codespaces,static,pass,Steps and SQL demo checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.07-3,github-copilot-gh-300-exam-prep,codespaces,static,pass,Steps and SQL demo checked; needs GitHub test account (Y-54),no
+github-copilot-gh-300-exam-prep.08-5,github-copilot-gh-300-exam-prep,codespaces,partial,pass,Copilot _ping returns 200 from here; editor steps needs GitHub test account (Y-54),no

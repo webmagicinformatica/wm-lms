@@ -1,0 +1,17 @@
+key,course,env,mode,result,notes,rerecord
+terraform-for-beginners.01-1,terraform-for-beginners,codespaces,partial,pass,Terraform commands all run with 1.17.3; GitHub repo and Codespace UI steps checked statically (no GitHub account),no
+terraform-for-beginners.02-1,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.03-1,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.04-1,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.04-2,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.05-1,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.05-2,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.06-1,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.06-2,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.07-1,terraform-for-beginners,codespaces,run,pass,All commands run with real containers; git push to a local bare repo,no
+terraform-for-beginners.07-2,terraform-for-beginners,codespaces,partial,pass,Module Git source stood in with a local file:// repository; all other commands run,no
+terraform-for-beginners.08-1,terraform-for-beginners,codespaces,run,fixed,curl straight after docker run or apply could print nothing: added sleep 2 before it,no
+terraform-for-beginners.08-2,terraform-for-beginners,codespaces,run,pass,All terraform test and check.sh results match,no
+terraform-for-beginners.09-1,terraform-for-beginners,codespaces,run,pass,Vault 2.2.3 dev container; outputs match,no
+terraform-for-beginners.10-1,terraform-for-beginners,codespaces,partial,pass,HCP Terraform account needed: configuration validated locally; UI names and free-plan limit checked against docs,no
+terraform-for-beginners.10-2,terraform-for-beginners,codespaces,partial,pass,Module and tests run locally; HCP Terraform and GitHub UI steps checked statically,no

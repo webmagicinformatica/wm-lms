@@ -1,0 +1,63 @@
+key,course,env,mode,result,notes,rerecord
+microsoft-azure-architect-design.01-1,microsoft-azure-architect-design,browser,static,fixed,"Advisor step pointed at Workbooks as an assessment page; now points to Advisor > Assessments.",no
+ai-for-beginners.01-1,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.02-1,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.02-2,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.03-1,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.03-2,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.04-1,ai-for-beginners,browser,static,fixed,"Example WHO report updated to World health statistics 2026.",no
+ai-for-beginners.04-2,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.04-3,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.05-1,ai-for-beginners,browser,static,fixed,"Custom GPTs retired and Gems replaced by Gemini skills; builder options and Gemini Notebook name updated.",no
+ai-for-beginners.05-2,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.06-1,ai-for-beginners,browser,static,fixed,"Removed fixed key length 39 (belongs to old-format keys).",no
+ai-for-beginners.06-2,ai-for-beginners,browser,static,fixed,"gemini-3.8-flash ignores temperature; comparison cell now uses gemini-3.1-flash-lite (shuts down 7 May 2027: revisit).",no
+ai-for-beginners.06-3,ai-for-beginners,browser,static,fixed,"Removed temperature=0 (deprecated; future models may reject it).",no
+ai-for-beginners.07-1,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.07-2,ai-for-beginners,browser,static,fixed,"Removed temperature=0 (deprecated; future models may reject it).",no
+ai-for-beginners.08-1,ai-for-beginners,browser,static,pass,"Static check of guide; no change needed.",no
+ai-for-beginners.09-1,ai-for-beginners,browser,static,fixed,"Gemini Gems path replaced by a Gemini skill.",no
+ai-for-beginners.09-2,ai-for-beginners,browser,static,fixed,"Secret search now covers AQ. keys (prefix from secondary sources); GPT/Gem sharing step replaced.",no
+google-cloud-digital-leader.01-1,google-cloud-digital-leader,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-digital-leader.03-1,google-cloud-digital-leader,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-digital-leader.07-1,google-cloud-digital-leader,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-digital-leader.08-1,google-cloud-digital-leader,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-digital-leader.09-1,google-cloud-digital-leader,documents,static,pass,"Static check: practice material complete and consistent.",no
+google-cloud-digital-leader.11-1,google-cloud-digital-leader,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-digital-leader.14-1,google-cloud-digital-leader,documents,static,pass,"Static check: practice material complete and consistent.",no
+ai-at-work-prompting-for-professionals.01-1,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+ai-at-work-prompting-for-professionals.01-2,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+ai-at-work-prompting-for-professionals.01-3,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+ai-at-work-prompting-for-professionals.02-1,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+ai-at-work-prompting-for-professionals.02-2,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+ai-at-work-prompting-for-professionals.02-3,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+ai-at-work-prompting-for-professionals.03-1,ai-at-work-prompting-for-professionals,browser,static,fixed,"Custom GPTs and Gems retired; names updated.",no
+ai-at-work-prompting-for-professionals.03-2,ai-at-work-prompting-for-professionals,browser,static,pass,"Static check of guide; no change needed.",no
+aws-foundation.13-1,aws-foundation,web,static,pass,"Static check of guide; no change needed.",no
+kcna-exam-prep.13-1,kcna-exam-prep,browser,static,pass,"Static check of guide; no change needed.",no
+cloud-computing-fundamentals.10-1,cloud-computing-fundamentals,browser-sim,static,pass,"Static check of guide; no change needed.",no
+google-cloud-generative-ai-leader-exam-prep.01-1,google-cloud-generative-ai-leader-exam-prep,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-generative-ai-leader-exam-prep.02-1,google-cloud-generative-ai-leader-exam-prep,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-generative-ai-leader-exam-prep.03-1,google-cloud-generative-ai-leader-exam-prep,documents,static,pass,"Static check: practice material complete and consistent.",no
+google-cloud-generative-ai-leader-exam-prep.04-1,google-cloud-generative-ai-leader-exam-prep,browser,static,fixed,"Says to pick a free larger model; some need a paid plan.",no
+google-cloud-generative-ai-leader-exam-prep.06-1,google-cloud-generative-ai-leader-exam-prep,browser,static,fixed,"Gem part rewritten for Gemini skills; title and meta.json updated (key unchanged).",no
+google-cloud-generative-ai-leader-exam-prep.08-2,google-cloud-generative-ai-leader-exam-prep,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-generative-ai-leader-exam-prep.09-1,google-cloud-generative-ai-leader-exam-prep,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-generative-ai-leader-exam-prep.10-1,google-cloud-generative-ai-leader-exam-prep,browser,static,fixed,"Temperature is ignored by newer models; use Gemini 3.1 Flash-Lite for that part.",no
+google-cloud-generative-ai-leader-exam-prep.11-1,google-cloud-generative-ai-leader-exam-prep,documents,static,pass,"Static check: practice material complete and consistent.",no
+google-cloud-generative-ai-leader-exam-prep.12-1,google-cloud-generative-ai-leader-exam-prep,browser,static,pass,"Static check of guide; no change needed.",no
+google-cloud-generative-ai-leader-exam-prep.13-1,google-cloud-generative-ai-leader-exam-prep,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.01-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.02-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.02-2,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.03-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.04-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.05-2,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.06-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.07-1,working-with-customers-fde-playbook,documents,static,fixed,"Removed duplicated sentence in the model postmortem.",no
+working-with-customers-fde-playbook.08-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.08-2,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.09-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.09-2,working-with-customers-fde-playbook,documents,static,fixed,"Polling fallback now 15 minutes, matching lab 05-2.",no
+working-with-customers-fde-playbook.10-1,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no
+working-with-customers-fde-playbook.10-2,working-with-customers-fde-playbook,documents,static,pass,"Static check: practice material complete and consistent.",no

@@ -1,0 +1,19 @@
+key,course,env,mode,result,notes,rerecord
+intro-to-python.01-1,intro-to-python,codespaces,partial,pass,"All commands run (Python 3.15.3 and uv 0.14); GitHub and Codespaces UI steps checked statically",no
+intro-to-python.02-1,intro-to-python,codespaces,partial,pass,"All commands run (Python 3.15.3 and uv 0.14); GitHub and Codespaces UI steps checked statically",no
+intro-to-python.03-1,intro-to-python,codespaces,partial,pass,"All commands run (Python 3.15.3 and uv 0.14); GitHub and Codespaces UI steps checked statically",no
+intro-to-python.04-1,intro-to-python,codespaces,partial,pass,"All commands run (Python 3.15.3 and uv 0.14); GitHub and Codespaces UI steps checked statically",no
+intro-to-python.05-1,intro-to-python,codespaces,partial,pass,"All commands run (Python 3.15.3 and uv 0.14); GitHub and Codespaces UI steps checked statically",no
+intro-to-python.06-1,intro-to-python,codespaces,partial,pass,"All commands run (Python 3.15.3 and uv 0.14); GitHub and Codespaces UI steps checked statically",no
+intro-to-python.07-1,intro-to-python,codespaces,partial,pass,"Retry demo and Pydantic check run; api.github.com refused by test host so repos command not run live",no
+intro-to-python.07-2,intro-to-python,codespaces,partial,pass,"All commands run with local servers and moto; GitHub UI checked statically",no
+intro-to-python.08-1,intro-to-python,codespaces,partial,pass,"All commands run with local servers and moto; GitHub UI checked statically",no
+intro-to-python.08-2,intro-to-python,codespaces,partial,pass,"All commands run with local servers and moto; GitHub UI checked statically",no
+intro-to-python.09-1,intro-to-python,codespaces,partial,pass,"All commands run with local servers and moto; GitHub UI checked statically",no
+intro-to-python.09-2,intro-to-python,codespaces,partial,pass,"Wheel and Docker image built and run; action versions exist; GitHub Actions run not executed",no
+intro-to-python.10-1,intro-to-python,codespaces,partial,fixed,"Fake mode and 32 tests pass; no paid key; clarified a garbled clean-up sentence",no
+ai-for-beginners.08-2,ai-for-beginners,codespaces,partial,pass,"MCP server and Inspector CLI/web run with mcp 2.4.1 and Inspector 2.21; browser UI and push not run",no
+cloud-computing-fundamentals.01-1,cloud-computing-fundamentals,local,run,pass,"curl nslookup and latency commands run; latency values from test host not meaningful",no
+working-with-customers-fde-playbook.05-1,working-with-customers-fde-playbook,python-local,run,pass,"All scripts and queries run; every number matches the model answer",no
+cloud-computing-fundamentals.04-1,cloud-computing-fundamentals,portal,static,fixed,"AWS Tag Editor moved into Resource Explorer on 3 Nov 2026; step updated",no
+cloud-computing-fundamentals.04-2,cloud-computing-fundamentals,cloudshell,static,fixed,"az account show table output omits the subscription id; added a --query",no
