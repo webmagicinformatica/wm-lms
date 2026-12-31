@@ -1,10 +1,14 @@
-from fastapi import APIRouter, Depends, status
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.rate_limit import rate_limit
+from app.core.rate_limit import client_ip, rate_limit
 from app.database import get_db
 from app.models.contact_message import ContactMessage
 from app.schemas.contact_message import ContactMessageCreate, ContactMessageRead
+from app.services.captcha import verify_turnstile
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import get_notify_email, trigger_email
 
@@ -18,9 +22,27 @@ router = APIRouter(prefix="/api", tags=["contact"])
     dependencies=[Depends(rate_limit("contact", 10, 3600))],
 )
 async def submit_contact_message(
-    payload: ContactMessageCreate, db: AsyncSession = Depends(get_db)
-) -> ContactMessage:
-    """Public. No auth required -- anyone can reach us from the marketing site."""
+    payload: ContactMessageCreate, request: Request, db: AsyncSession = Depends(get_db)
+) -> ContactMessage | ContactMessageRead:
+    """Public. No auth required -- anyone can reach us from the marketing site.
+
+    CF-01 spam guard: a filled hidden "website" field gets a normal-looking reply but
+    nothing is saved or emailed (so the bot doesn't learn to skip it), and when
+    Turnstile is configured a missing or bad CAPTCHA token is refused.
+    """
+    if payload.website and payload.website.strip():
+        return ContactMessageRead(
+            id=uuid4(),
+            name=payload.name,
+            email=payload.email,
+            message=payload.message,
+            created_at=datetime.now(timezone.utc),
+        )
+    if not await verify_turnstile(payload.captcha_token, client_ip(request)):
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            "Please complete the \"I'm not a robot\" check and send again.",
+        )
     message = ContactMessage(name=payload.name, email=payload.email, message=payload.message)
     db.add(message)
     await db.commit()

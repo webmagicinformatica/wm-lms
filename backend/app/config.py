@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     ai_assistant_model: str = "claude-haiku-5-5"
     ai_assistant_daily_limit: int = 20
     razorpay_webhook_secret: str = ""
+    # Cloudflare Turnstile (CAPTCHA) on the contact form (CF-01). Blank secret = CAPTCHA off;
+    # the hidden trap field still works. Site key is public and goes to the frontend.
+    turnstile_secret_key: str = ""
 
     azure_storage_connection_string: str = ""
     azure_storage_container: str = "lms-files"

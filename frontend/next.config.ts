@@ -55,6 +55,7 @@ const csp = {
     // Admin SEO settings > head scripts (GA4 / GTM snippets)
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
+    "https://challenges.cloudflare.com", // components/turnstile.tsx (contact form CAPTCHA)
   ],
   "style-src": ["'self'", "'unsafe-inline'", "https://accounts.google.com/gsi/style"],
   // Course/blog/job descriptions are admin-authored HTML that may reference
@@ -81,6 +82,7 @@ const csp = {
     "https://api.razorpay.com", // Razorpay checkout modal
     "https://checkout.razorpay.com",
     "https://accounts.google.com/gsi/", // Google sign-in button iframe
+    "https://challenges.cloudflare.com", // Turnstile CAPTCHA iframe
   ],
   "worker-src": ["'self'", "blob:"],
   "object-src": ["'none'"],
