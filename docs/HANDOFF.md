@@ -649,7 +649,8 @@ Report: `docs/testing/p10-13-renderer-sync.md`.
   for labs whose video is the pipeline's own attached Blob upload, with no other upload under way, used only in
   coming-soon, draft or published courses. The live video stays until `lab-render` (or `lab-publish`) attaches the new
   one; the attach deletes the old files and clears the window. The attach also drops the lab's other-language tracks
-  (made for the old video); a new `hi` in the same `lab-render` run attaches after the English one and stays. An upload left unattached for over 2 hours no longer blocks the claim
+  (made for the old video); a new `hi` in the same `lab-render` run attaches after the English one and stays. While the window is open, track uploads answer 409
+  (the English video comes first), so a Hindi-only run can't go live next to the old video and then be lost. An upload left unattached for over 2 hours no longer blocks the claim
   (its files are deleted with `--apply`). Brief for the ShopKart re-recording:
   [`shopkart-recording-brief.md`](shopkart-recording-brief.md).
 - **Re-rendering a lesson that has its video (P10-41):** edit its job file in the renderer, then run
