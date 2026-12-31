@@ -173,9 +173,6 @@ azure-foundation.app-service-slots-1,azure-foundation,html,static,pass,static; n
 azure-foundation.app-service-slots-2,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.bicep-terraform-1,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.bicep-terraform-2,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
-azure-foundation.capstone-shopkart-1,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
-azure-foundation.capstone-shopkart-2,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
-azure-foundation.capstone-shopkart-3,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.cost-tags-backup-1,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.cost-tags-backup-2,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.cost-tags-backup-3,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
@@ -209,3 +206,6 @@ azure-foundation.storage-tiers-security-web-3,azure-foundation,html,static,pass,
 azure-foundation.vm-cloudinit-disks-lb-1,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.vm-cloudinit-disks-lb-2,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
 azure-foundation.vm-cloudinit-disks-lb-3,azure-foundation,html,static,pass,static; needs Azure lab subscription (Y-53),no
+azure-foundation.capstone-shopkart-1,azure-foundation,html,static,fixed,"Static check of the App Service version against Learn and az CLI 2.94.1 (no subscription, Y-53); findings fixed by the lab-videos session in wm-content #178",no
+azure-foundation.capstone-shopkart-2,azure-foundation,html,static,fixed,"Static check of the App Service version against Learn and az CLI 2.94.1 (no subscription, Y-53); findings fixed by the lab-videos session in wm-content #178",no
+azure-foundation.capstone-shopkart-3,azure-foundation,html,static,fixed,"Static check of the App Service version against Learn and az CLI 2.94.1 (no subscription, Y-53); findings fixed by the lab-videos session in wm-content #178",no

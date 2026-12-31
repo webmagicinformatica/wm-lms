@@ -23,3 +23,8 @@ kcna-exam-prep.03-2,kcna-exam-prep,codespaces,run,pass,"crictl and RuntimeClass 
 kcna-exam-prep.03-3,kcna-exam-prep,codespaces,run,fixed,"explain failed right after CRD create: added sleep; deprecated API metric text",no
 kcna-exam-prep.04-1,kcna-exam-prep,codespaces,run,pass,"Rollout undo Job CronJob DaemonSet match",no
 kcna-exam-prep.04-2,kcna-exam-prep,codespaces,run,fixed,"busybox nslookup db-0.db returns NXDOMAIN: use full names",no
+kcna-exam-prep.05-1,kcna-exam-prep,codespaces,run,pass,"ConfigMap Secret QoS probes taints match",no
+kcna-exam-prep.05-2,kcna-exam-prep,codespaces,run,pass,"metrics-server and HPA scaled up",no
+kcna-exam-prep.06-1,kcna-exam-prep,codespaces,partial,pass,"Services DNS and policy objects work; NetworkPolicy blocking not observable on this host kernel",no
+kcna-exam-prep.06-2,kcna-exam-prep,codespaces,run,fixed,"Envoy Service not there yet when queried: added until-loop",no
+kcna-exam-prep.07-1,kcna-exam-prep,codespaces,run,pass,"RBAC token and Pod Security Admission match",no

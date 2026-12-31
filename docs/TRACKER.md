@@ -254,11 +254,11 @@ Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-00 | done | Decision (owner, 30 Dec): test-run every live course's labs, local first at no cost, cloud after sandbox accounts with budget alerts; order by enrolment, then exam prep | Decision | You |
 | LT-00b | done | Decision (owner, 30 Dec): Y-53 cloud sandboxes later (static checks only for now); Y-54 yes to a throwaway GitHub org for test runs | Decision | You |
 | LT-01 | done | Inventory (1,314 labs by env) and order by enrolment; results format; plan (this section) | Planning | Claude |
-| LT-10 | in_progress | Run: Docker, Linux, LFCS | Content QA | Claude |
+| LT-10 | in_progress | Run done (56 pass, 12 fixed); PRs wm-content #175, #177 in review: Docker, Linux, LFCS | Content QA | Claude |
 | LT-11 | in_progress | Run (Kubernetes: Zero to Pro done, wm-content #172): Kubernetes, KCNA, CKAD, CKA | Content QA | Claude |
 | LT-12 | in_progress | Run: CKS, CAPA, GitOps with Argo CD, Platform Engineering and SRE | Content QA | Claude |
 | LT-13 | in_progress | Run (Terraform: Zero to Pro done #170; Terraform Associate and Ansible done #174): Terraform, Terraform Associate, Ansible, Vault | Content QA | Claude |
-| LT-14 | in_progress | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-54) | Content QA | Claude |
+| LT-14 | done (wm-content #168, #176; 72 pass, 32 fixed) | Run: Git, CI/CD, DevSecOps, GitHub exam preps, Interview Prep, AZ-401 local labs (local parts; GitHub-UI parts static until Y-54) | Content QA | Claude |
 | LT-15 | in_progress | Run: PCA, Observability, Networking (local parts) | Content QA | Claude |
 | LT-16 | in_progress | Run: Python, LLMOps, n8n, AI Builder, AI Coding Assistants, FDE Playbook | Content QA | Claude |
 | LT-20 | done | Static check: AWS labs (263: 246 pass, 17 fixed; wm-content #165) | Content QA | Claude |
