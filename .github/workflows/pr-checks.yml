@@ -123,7 +123,7 @@ jobs:
           alembic downgrade -1
           alembic upgrade head
 
-      - name: Validate path, certification and Coming-soon data files
+      - name: Validate path, certification, Coming-soon and article data files
         run: |
           python - <<'EOF'
           from app.scripts import create_coming_soon_courses as cs, update_certification_path as cp, update_learning_path as lp
@@ -133,6 +133,9 @@ jobs:
               for f in sorted(mod.DATA_DIR.glob("*.json")):
                   mod.load(f.stem)  # exits with a message on a bad file
                   n += 1
+          from app.scripts import create_seo_blog_posts as seo
+
+          n += bool(seo.load())  # search articles (SEO-28)
           print(f"{n} data files OK")
           EOF
 

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 103** · 30 Dec 2026
+**Version 104** · 31 Dec 2026
 
 ## 1. What we're building
 
@@ -3014,6 +3014,21 @@ Owner (24 Dec): many courses, more being published; good courses should be promo
      topic pages stay (Google already knows them). The title carries the year and the count: "<exam code>
      Practice Test <year>: 25 Free Questions" (the count is dropped when the exam name is long; from December the next year, since that is what people type);
      the exam code already carries the version (SAA-C03, Terraform Associate (004)).
+  10. **Articles that rank** (SEO-28, v99): six blog posts for searches small sites win, each answering the
+     question fully on the page and linking its topic's main page and the matching practice test: DevOps
+     roadmap 2027 (India) → DevOps path; DevOps course syllabus → DevOps path; AWS certification path →
+     AWS path and AWS Foundation; AZ-104 30-day study plan → AZ-104 course and practice test; CKA exam
+     questions (task-style) → CKA course and practice test; Terraform Associate 004 (what changed from 003) →
+     Terraform courses and practice test. Exam facts are checked against the official exam pages (dated), never
+     guessed; prices in USD with a rupee estimate only where the price is in USD. Published by a re-runnable
+     script (`create_seo_blog_posts`, like the AI series: an existing slug is left alone), one category per
+     topic. Search title = post title (≤ 60 characters with the phrase first); excerpt ≤ 160 characters.
+     **v104 (31 Dec): one a day** (owner, 25 Dec: "a schedule to post one article every day"; answers: 9:00 IST,
+     a daily writer plus automatic publishing, Sonnet). Each post has a `publish_on` date; the workflow
+     "Publish the day's article" runs the script at 9:00 IST and publishes what is due, so a missed writer day
+     doesn't skip a post while the queue has articles. A cloud scheduled task writes the next topic from
+     `docs/seo/article-queue.md` by `docs/seo/article-brief.md` each day and merges its PR when checks pass.
+     The first six go out 1–5 Jan (the roadmap and syllabus link each other, so they share 1 Jan).
 
 ### Mock tests: Google Cloud Professional Agentic Architect · improved before building (v34)
 
@@ -3270,6 +3285,7 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 
 | Date | Decision |
 |---|---|
+| 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |
 | 31 Dec | **Hindi paused (owner):** new videos are English only; no new Hindi tracks or Hindi scripts until the owner says otherwise. The ShopKart capstone videos are recorded and rendered in English only, and the old Hindi track on those three labs is removed when the new video replaces it (it would describe the old capstone). |
 | 31 Dec | **Where the ShopKart videos are recorded (owner):** Claude records them, never the owner. The owner signs in once to the Azure portal in a browser this chat runs, shared through a Cloudflare tunnel locked to the owner's email (owner approved). The lab VM is not used. The lab-videos chat swaps the published videos. |
 | 31 Dec | **ShopKart capstone videos (owner, answering Y-56):** "re-record those videos with proper application deployment, and then showing them how to access the application": the three ShopKart labs are **recorded** on a real Azure deployment the way the other Azure Foundation lab videos were (lab VM, `lab-render`), not generated; learners deploy the app's code from Cloud Shell straight to App Service (a zip deploy: no registry or image, so it works on free-credit, trial and student subscriptions, where registry builds are paused; parent, 31 Dec); the old videos are replaced through the admin-approved `rerender_video_labs`. Don't ask the owner implementation questions; pick the sound default. |
