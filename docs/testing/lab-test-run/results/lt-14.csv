@@ -9,8 +9,8 @@ git-for-beginners.03-1,git-for-beginners,codespaces,partial,pass,All git command
 git-for-beginners.03-2,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
 git-for-beginners.03-3,git-for-beginners,codespaces,partial,pass,All git commands run against a local bare origin; VS Code UI steps checked statically,no
 git-for-beginners.04-1,git-for-beginners,codespaces,static,pass,SSH key and account settings need GitHub (Y-54),no
-git-for-beginners.04-2,git-for-beginners,codespaces,partial,pass,Clone push fetch run against local bare origin; no SSH to GitHub,no
-git-for-beginners.04-3,git-for-beginners,codespaces,partial,fixed,Teammate page renamed faq.html to team.html: faq.html on main stopped the 06-1 setup script,no
+git-for-beginners.04-2,git-for-beginners,codespaces,partial,fixed,Run against local bare origin; added DOCTYPE so the 09-1 HTML check passes; no SSH to GitHub,no
+git-for-beginners.04-3,git-for-beginners,codespaces,partial,fixed,Teammate page renamed to careers.html (faq.html stopped the 06-1 script; team.html is 09-2 broken link); DOCTYPE added,no
 git-for-beginners.06-1,git-for-beginners,codespaces,run,fixed,Setup script stopped on faq.html left by 04-3; added a removal step for learners who have it,no
 git-for-beginners.06-2,git-for-beginners,codespaces,run,pass,Rebase conflict cherry-pick and bisect matched the guide (local bare origin),no
 git-for-beginners.06-3,git-for-beginners,codespaces,run,pass,Rebase conflict cherry-pick and bisect matched the guide (local bare origin),no
@@ -54,17 +54,17 @@ devsecops-secure-the-pipeline.09-4,devsecops-secure-the-pipeline,codespaces,part
 devsecops-secure-the-pipeline.10-1,devsecops-secure-the-pipeline,codespaces,partial,pass,kind and Pod Security run; GHCR package and signing steps needs GitHub test account (Y-54),no
 devsecops-secure-the-pipeline.10-2,devsecops-secure-the-pipeline,codespaces,partial,fixed,Kyverno 1.20 rejects ClusterPolicy; moved to ImageValidatingPolicy and tested signed admit and unsigned deny in kind,no
 devsecops-secure-the-pipeline.10-3,devsecops-secure-the-pipeline,codespaces,run,pass,RBAC answers matched,no
-github-actions-gh-200-exam-prep.03-1,github-actions-gh-200-exam-prep,codespaces,partial,pass,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54),no
-github-actions-gh-200-exam-prep.03-2,github-actions-gh-200-exam-prep,codespaces,partial,pass,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54),no
-github-actions-gh-200-exam-prep.03-3,github-actions-gh-200-exam-prep,codespaces,partial,pass,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54),no
-github-actions-gh-200-exam-prep.06-1,github-actions-gh-200-exam-prep,codespaces,partial,pass,Test script and composite action run steps run locally with Node 22; runs needs GitHub test account (Y-54),no
-github-actions-gh-200-exam-prep.06-2,github-actions-gh-200-exam-prep,codespaces,partial,pass,Test script and composite action run steps run locally with Node 22; runs needs GitHub test account (Y-54),no
+github-actions-gh-200-exam-prep.03-1,github-actions-gh-200-exam-prep,codespaces,partial,fixed,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54); action majors moved to v7,no
+github-actions-gh-200-exam-prep.03-2,github-actions-gh-200-exam-prep,codespaces,partial,fixed,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54); action majors moved to v7,no
+github-actions-gh-200-exam-prep.03-3,github-actions-gh-200-exam-prep,codespaces,partial,fixed,actionlint OK; Postgres service health check and query run locally; runs and job graph needs GitHub test account (Y-54); action majors moved to v7,no
+github-actions-gh-200-exam-prep.06-1,github-actions-gh-200-exam-prep,codespaces,partial,fixed,Test script and composite action run steps run locally with Node 22; runs needs GitHub test account (Y-54); action majors moved to v7,no
+github-actions-gh-200-exam-prep.06-2,github-actions-gh-200-exam-prep,codespaces,partial,fixed,Test script and composite action run steps run locally with Node 22; runs needs GitHub test account (Y-54); action majors moved to v7,no
 github-actions-gh-200-exam-prep.06-3,github-actions-gh-200-exam-prep,codespaces,static,pass,Tag and release steps checked; needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.02-1,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.02-2,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.02-3,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.02-4,github-foundations-gh-900-exam-prep,codespaces,partial,pass,All git commands run with a local bare origin; web UI and Codespace steps needs GitHub test account (Y-54),no
-github-foundations-gh-900-exam-prep.07-1,github-foundations-gh-900-exam-prep,codespaces,static,fixed,Starter template still pins checkout v4 so the older-version advice now says use v5; needs GitHub test account (Y-54),no
+github-foundations-gh-900-exam-prep.07-1,github-foundations-gh-900-exam-prep,codespaces,static,fixed,Starter template may pin an old checkout; advice now says use v7; needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.07-2,github-foundations-gh-900-exam-prep,codespaces,static,pass,Editor and Codespaces steps checked; needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.07-3,github-foundations-gh-900-exam-prep,codespaces,static,pass,Editor and Codespaces steps checked; needs GitHub test account (Y-54),no
 github-foundations-gh-900-exam-prep.07-4,github-foundations-gh-900-exam-prep,codespaces,static,pass,Editor and Codespaces steps checked; needs GitHub test account (Y-54),no
@@ -90,3 +90,16 @@ github-copilot-gh-300-exam-prep.07-1,github-copilot-gh-300-exam-prep,codespaces,
 github-copilot-gh-300-exam-prep.07-2,github-copilot-gh-300-exam-prep,codespaces,static,pass,Steps and SQL demo checked; needs GitHub test account (Y-54),no
 github-copilot-gh-300-exam-prep.07-3,github-copilot-gh-300-exam-prep,codespaces,static,pass,Steps and SQL demo checked; needs GitHub test account (Y-54),no
 github-copilot-gh-300-exam-prep.08-5,github-copilot-gh-300-exam-prep,codespaces,partial,pass,Copilot _ping returns 200 from here; editor steps needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.05-1,cloud-devops-interview-prep,codespaces,run,pass,pytest and image build run health check healthy (build on host needed the proxy CA),no
+cloud-devops-interview-prep.05-2,cloud-devops-interview-prep,codespaces,static,pass,Workflow passes actionlint; action majors current; package and release steps needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.05-3,cloud-devops-interview-prep,codespaces,static,pass,Workflow passes actionlint; action majors current; package and release steps needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.06-1,cloud-devops-interview-prep,codespaces,partial,pass,Compose stack run: metrics scraped Grafana healthy target goes DOWN on stop; UI dashboard steps checked statically; git push needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.06-2,cloud-devops-interview-prep,codespaces,partial,pass,Compose stack run: metrics scraped Grafana healthy target goes DOWN on stop; UI dashboard steps checked statically; git push needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.08-1,cloud-devops-interview-prep,codespaces,partial,pass,Every command run in containers and matched; git push needs GitHub test account (Y-54),no
+cloud-devops-interview-prep.08-2,cloud-devops-interview-prep,codespaces,partial,pass,Every command run in containers and matched; git push needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.03-2,github-administration-gh-100-exam-prep,codespaces,static,pass,Workflow YAML and bash syntax checked; org settings runner and API steps needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.11-1,github-administration-gh-100-exam-prep,codespaces,static,pass,Workflow YAML and bash syntax checked; org settings runner and API steps needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.14-2,github-administration-gh-100-exam-prep,codespaces,static,pass,Workflow YAML and bash syntax checked; org settings runner and API steps needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.12-2,github-administration-gh-100-exam-prep,codespaces,partial,pass,Workflow actionlint OK; claim decode pipeline run with a sample token; OIDC and API steps needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.10-2,github-administration-gh-100-exam-prep,codespaces,static,fixed,actions/checkout v7 and docker/login-action v4; actionlint OK; needs GitHub test account (Y-54),no
+github-administration-gh-100-exam-prep.10-3,github-administration-gh-100-exam-prep,codespaces,static,fixed,actions/checkout v7 and docker/login-action v4; actionlint OK; needs GitHub test account (Y-54),no

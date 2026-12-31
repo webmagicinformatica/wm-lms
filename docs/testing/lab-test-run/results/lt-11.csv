@@ -14,3 +14,12 @@ kubernetes-for-beginners.06-2,kubernetes-for-beginners,codespaces,run,fixed,"kub
 kubernetes-for-beginners.07-1,kubernetes-for-beginners,codespaces,run,fixed,"Added waits for anti-affinity event and extended resource; filler Pods now terminate quickly so urgent is Running after sleep 10",no
 kubernetes-for-beginners.07-2,kubernetes-for-beginners,codespaces,run,pass,"HPA scaled 3 to 8 and back; drain with PDB showed no FAIL",no
 kubernetes-for-beginners.08-1,kubernetes-for-beginners,codespaces,run,fixed,"delete pvc prompted (kuberc) instead of showing Forbidden; added --interactive=false",no
+kubernetes-for-beginners.09-1,kubernetes-for-beginners,codespaces,run,pass,"Helm 4.3.3 install upgrade rollback and Kustomize overlays matched",no
+kubernetes-for-beginners.10-1,kubernetes-for-beginners,codespaces,partial,fixed,"describe -l with several Pods shows no Events in kubectl 1.38; now describes one Pod. NetworkPolicy timeout not observed on this host kernel",no
+kubernetes-for-beginners.10-2,kubernetes-for-beginners,codespaces,run,pass,"Production chart install; smoke test and upgrade/rollback under load with no FAIL",no
+kcna-exam-prep.02-1,kcna-exam-prep,codespaces,partial,fixed,"digest step failed (BuildKit keeps no local base image): added docker pull; imagetools output; sleep before curl. cgroup files differ on this cgroup v1 host",no
+kcna-exam-prep.03-1,kcna-exam-prep,codespaces,run,fixed,"Workers were NotReady right after create: added kubectl wait",no
+kcna-exam-prep.03-2,kcna-exam-prep,codespaces,run,pass,"crictl and RuntimeClass outputs match",no
+kcna-exam-prep.03-3,kcna-exam-prep,codespaces,run,fixed,"explain failed right after CRD create: added sleep; deprecated API metric text",no
+kcna-exam-prep.04-1,kcna-exam-prep,codespaces,run,pass,"Rollout undo Job CronJob DaemonSet match",no
+kcna-exam-prep.04-2,kcna-exam-prep,codespaces,run,fixed,"busybox nslookup db-0.db returns NXDOMAIN: use full names",no
