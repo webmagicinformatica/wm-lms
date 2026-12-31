@@ -265,11 +265,12 @@ Plan: BLUEPRINT v101. Results: `testing/lab-test-run/results/`, report `testing/
 | LT-21 | done | Static check: Azure labs (210: 183 pass, 27 fixed; wm-content #166, #167) | Content QA | Claude |
 | LT-22 | done | Static check: Google Cloud labs (139: 127 pass, 12 fixed; wm-content #164) | Content QA | Claude |
 | LT-23 | done | Static check: GitHub-UI labs (160: 93 pass, 67 fixed; wm-content #162, #171) | Content QA | Claude |
-| LT-24 | in_progress | Static check: browser, AI chat and document labs (62: 47 pass, 15 fixed; committed, push blocked by auto mode, waiting on the user's go-ahead) | Content QA | Claude |
+| LT-24 | done (wm-content #181; 47 pass, 15 fixed) | Static check: browser, AI chat and document labs (62) | Content QA | Claude |
 | LT-30 | blocked | Run the cloud labs in the owner's sandbox accounts, every clean-up confirmed (waits on Y-53) | Content QA | Claude |
-| LT-31 | blocked | Run the GitHub-UI labs in a test account (waits on Y-54) | Content QA | Claude |
+| LT-31 | blocked | Run the GitHub-UI labs in a test account (Y-54 deferred by the owner 31 Dec: "whenever we need it, I'll let you know"; static checks stand) | Content QA | Claude |
 | LT-40 | in_progress | Independent review of each batch of fixes; merge wm-content PRs (dry-run import first) | QA | Claude |
 | LT-41 | todo | Report `testing/lab-test-run.md`, re-record list, CHANGELOG, HANDOFF | Docs | Claude |
+| LT-42 | todo | Lessons (not labs) found out of date during the lab run, for the lesson owners: `ai-for-beginners.12`, `.13`, `.15`, `.22` and `ai-at-work-prompting-for-professionals.16` still present custom GPTs (retired 11 Dec 2026), Gems (now Gemini skills) and NotebookLM (now Gemini Notebook) as current; `docker.12` uses `--name a`/`--name b`, which Docker rejects. Videos may show these | Content | Claude |
 
 ## Website review fixes (owner, 23 Dec)
 

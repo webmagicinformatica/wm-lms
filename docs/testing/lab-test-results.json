@@ -1,59 +1,59 @@
 {
  "ai-at-work-prompting-for-professionals.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.01-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.01-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.02-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Custom GPTs and Gems retired; names updated.",
+  "pr": "wm-content#181"
  },
  "ai-at-work-prompting-for-professionals.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-automation-with-n8n.01-1": {
   "status": "untested",
@@ -441,116 +441,116 @@
   "pr": null
  },
  "ai-for-beginners.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.03-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Example WHO report updated to World health statistics 2026.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.04-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.04-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.05-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Custom GPTs retired and Gems replaced by Gemini skills; builder options and Gemini Notebook name updated.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Removed fixed key length 39 (belongs to old-format keys).",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.06-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "gemini-3.8-flash ignores temperature; comparison cell now uses gemini-3.1-flash-lite (shuts down 7 May 2027: revisit).",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.06-3": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Removed temperature=0 (deprecated; future models may reject it).",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.07-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Removed temperature=0 (deprecated; future models may reject it).",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.08-2": {
   "status": "untested",
@@ -560,18 +560,18 @@
   "pr": null
  },
  "ai-for-beginners.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Gemini Gems path replaced by a Gemini skill.",
+  "pr": "wm-content#181"
  },
  "ai-for-beginners.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Secret search now covers AQ. keys (prefix from secondary sources); GPT/Gem sharing step replaced.",
+  "pr": "wm-content#181"
  },
  "ansible-for-beginners.01-1": {
   "status": "pass",
@@ -1995,11 +1995,11 @@
   "pr": "wm-content#165"
  },
  "aws-foundation.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "aws-generative-ai-developer-professional-exam-prep.01-1": {
   "status": "pass",
@@ -3598,11 +3598,11 @@
   "pr": "wm-content#165"
  },
  "cloud-computing-fundamentals.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "cloud-computing-fundamentals.11-1": {
   "status": "pass",
@@ -6230,18 +6230,18 @@
   "pr": "wm-content#164"
  },
  "google-cloud-digital-leader.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-digital-leader.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-digital-leader.04-1": {
   "status": "pass",
@@ -6265,18 +6265,18 @@
   "pr": "wm-content#164"
  },
  "google-cloud-digital-leader.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-digital-leader.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-digital-leader.08-2": {
   "status": "pass",
@@ -6293,11 +6293,11 @@
   "pr": "wm-content#164"
  },
  "google-cloud-digital-leader.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "google-cloud-digital-leader.09-2": {
   "status": "pass",
@@ -6314,11 +6314,11 @@
   "pr": "wm-content#164"
  },
  "google-cloud-digital-leader.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-digital-leader.11-2": {
   "status": "pass",
@@ -6349,11 +6349,11 @@
   "pr": "wm-content#164"
  },
  "google-cloud-digital-leader.14-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "google-cloud-foundation.01-1": {
   "status": "pass",
@@ -6475,39 +6475,39 @@
   "pr": "wm-content#164"
  },
  "google-cloud-generative-ai-leader-exam-prep.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Says to pick a free larger model; some need a paid plan.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Gem part rewritten for Gemini skills; title and meta.json updated (key unchanged).",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.08-1": {
   "status": "pass",
@@ -6517,11 +6517,11 @@
   "pr": "wm-content#164"
  },
  "google-cloud-generative-ai-leader-exam-prep.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.08-3": {
   "status": "fixed",
@@ -6538,32 +6538,32 @@
   "pr": "wm-content#164"
  },
  "google-cloud-generative-ai-leader-exam-prep.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Temperature is ignored by newer models; use Gemini 3.1 Flash-Lite for that part.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.11-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.12-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.12-2": {
   "status": "pass",
@@ -6573,11 +6573,11 @@
   "pr": "wm-content#164"
  },
  "google-cloud-generative-ai-leader-exam-prep.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "google-cloud-generative-ai-leader-exam-prep.13-2": {
   "status": "pass",
@@ -7658,14 +7658,14 @@
   "pr": null
  },
  "kcna-exam-prep.13-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check of guide; no change needed.",
+  "pr": "wm-content#181"
  },
  "kubernetes-for-beginners.01-1": {
-  "status": "pass",
+  "status": "fixed",
   "checked": "2026-12-30",
   "how": "run",
   "note": "partial run: Ran in a container stand-in (no GitHub account or Codespace); all commands and kind cluster worked",
@@ -8246,11 +8246,11 @@
   "pr": null
  },
  "microsoft-azure-architect-design.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Advisor step pointed at Workbooks as an assessment page; now points to Advisor > Assessments.",
+  "pr": "wm-content#181"
  },
  "microsoft-azure-architect-design.02-1": {
   "status": "pass",
@@ -9555,39 +9555,39 @@
   "pr": "wm-content#170"
  },
  "working-with-customers-fde-playbook.01-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.02-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.02-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.03-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.04-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.05-1": {
   "status": "untested",
@@ -9597,66 +9597,66 @@
   "pr": null
  },
  "working-with-customers-fde-playbook.05-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.06-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.07-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Removed duplicated sentence in the model postmortem.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.08-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.08-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.09-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.09-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "fixed",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Polling fallback now 15 minutes, matching lab 05-2.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.10-1": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  },
  "working-with-customers-fde-playbook.10-2": {
-  "status": "untested",
-  "checked": null,
-  "how": null,
-  "note": "",
-  "pr": null
+  "status": "pass",
+  "checked": "2026-12-30",
+  "how": "static",
+  "note": "Static check: practice material complete and consistent.",
+  "pr": "wm-content#181"
  }
 }

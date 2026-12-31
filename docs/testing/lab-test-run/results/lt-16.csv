@@ -39,3 +39,20 @@ ai-automation-with-n8n.09-1,ai-automation-with-n8n,local,partial,fixed,"Built-in
 ai-automation-with-n8n.09-2,ai-automation-with-n8n,local,partial,pass,"CLI export checked; editor export/import is UI",no
 ai-automation-with-n8n.10-1,ai-automation-with-n8n,local,partial,pass,"Key, export and version commands run; image upgrade not repeated",no
 ai-automation-with-n8n.10-2,ai-automation-with-n8n,local,partial,pass,"Capstone: parts checked in earlier labs; needs accounts and keys",no
+ai-builder.01-1,ai-builder,codespaces,run,fixed,"uv init needs --no-package with current uv; run with a smaller local model",no
+ai-builder.02-1,ai-builder,codespaces,run,pass,"Run with qwen2.5:0.5b",no
+ai-builder.02-2,ai-builder,codespaces,run,pass,"Run with qwen2.5:0.5b; 12 tests pass",no
+ai-builder.03-1,ai-builder,codespaces,run,pass,"Run with qwen2.5:0.5b; 23 tests pass",no
+ai-builder.04-1,ai-builder,codespaces,run,pass,"39 chunks indexed; 28 tests pass",no
+ai-builder.04-2,ai-builder,codespaces,run,pass,"40 tests pass; retrieval table as described",no
+ai-coding-assistants-for-engineers.01-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Package block and baseline (1 failed, 4 passed) run; GitHub and Copilot steps need an account",no
+ai-coding-assistants-for-engineers.02-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Instruction files created and tests run; Copilot chat steps need an account",no
+ai-coding-assistants-for-engineers.03-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Reference solution run (1 failed, 6 passed); Copilot steps need an account",no
+ai-coding-assistants-for-engineers.04-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Rounding fix run; agent mode needs an account",no
+ai-coding-assistants-for-engineers.04-2,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Change and tests run; Copilot CLI install command and Node 22 requirement checked in docs",no
+ai-coding-assistants-for-engineers.05-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Example tests run (all pass); skill use needs an account",no
+ai-coding-assistants-for-engineers.06-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Planted draft, pyflakes and reference fix run",no
+ai-coding-assistants-for-engineers.07-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Red, green and break-it steps run",no
+ai-coding-assistants-for-engineers.07-2,ai-coding-assistants-for-engineers,codespaces,partial,pass,"EU CSV crash, hypothesis checks, test and fix run",no
+ai-coding-assistants-for-engineers.08-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"bandit, detect-secrets and pip-audit run; findings as described",no
+ai-coding-assistants-for-engineers.09-1,ai-coding-assistants-for-engineers,codespaces,partial,pass,"Capstone tests and reference solution run; pull request needs GitHub",no
