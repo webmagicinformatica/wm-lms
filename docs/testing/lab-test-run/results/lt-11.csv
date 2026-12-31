@@ -25,13 +25,13 @@ kcna-exam-prep.04-1,kcna-exam-prep,codespaces,run,pass,"Rollout undo Job CronJob
 kcna-exam-prep.04-2,kcna-exam-prep,codespaces,run,fixed,"busybox nslookup db-0.db returns NXDOMAIN: use full names",no
 kcna-exam-prep.05-1,kcna-exam-prep,codespaces,run,pass,"ConfigMap Secret QoS probes taints match",no
 kcna-exam-prep.05-2,kcna-exam-prep,codespaces,run,pass,"metrics-server and HPA scaled up",no
-kcna-exam-prep.06-1,kcna-exam-prep,codespaces,partial,pass,"Services DNS and policy objects work; NetworkPolicy blocking not observable on this host kernel",no
+kcna-exam-prep.06-1,kcna-exam-prep,codespaces,run,pass,"Services DNS match; NetworkPolicy blocking verified on a Calico kind cluster",no
 kcna-exam-prep.06-2,kcna-exam-prep,codespaces,run,fixed,"Envoy Service not there yet when queried: added until-loop",no
 kcna-exam-prep.07-1,kcna-exam-prep,codespaces,run,pass,"RBAC token and Pod Security Admission match",no
 kcna-exam-prep.07-2,kcna-exam-prep,codespaces,run,fixed,"SBOM list shows other package names than the text named",no
 kcna-exam-prep.08-1,kcna-exam-prep,codespaces,run,pass,"PVC PV writer reader and reclaim match",no
 kcna-exam-prep.09-1,kcna-exam-prep,codespaces,run,fixed,"kubectl logs --previous can print unable to retrieve container logs: note added",no
-kcna-exam-prep.09-2,kcna-exam-prep,codespaces,partial,fixed,"NetworkPolicy not enforced on this host so the lockdown failure was not reproduced; note on busybox nslookup output",no
+kcna-exam-prep.09-2,kcna-exam-prep,codespaces,run,fixed,"Egress lockdown and DNS fix verified with Calico; note on busybox nslookup output",no
 kcna-exam-prep.10-1,kcna-exam-prep,codespaces,run,pass,"Helm install upgrade rollback and Kustomize match",no
 kcna-exam-prep.10-4,kcna-exam-prep,codespaces,run,fixed,"kubectl run -i sampler lost the first lines of output: added sleep 3",no
 kcna-exam-prep.11-1,kcna-exam-prep,codespaces,run,fixed,"Clean up printed many NotFound errors: added --ignore-not-found. Tag resolution needed a skip setting on this host only (controller has no proxy)",no
@@ -41,3 +41,41 @@ kcna-exam-prep.12-2,kcna-exam-prep,codespaces,partial,pass,"HotROD and Jaeger de
 ckad-exam-prep.01-1,ckad-exam-prep,local,run,pass,"kind cluster and exam shell setup match (brew install line not used on this host)",no
 ckad-exam-prep.02-1,ckad-exam-prep,local,run,pass,"Imperative Pods labels replace --force match (vim edit done with sed)",no
 ckad-exam-prep.02-2,ckad-exam-prep,local,run,pass,"apply diff server-side apply conflicts match",no
+ckad-exam-prep.03-1,ckad-exam-prep,local,run,pass,"Build save load multi-stage and port-forward match",no
+ckad-exam-prep.04-1,ckad-exam-prep,local,run,pass,"DaemonSet indexed Job CronJob match",no
+ckad-exam-prep.04-2,ckad-exam-prep,local,run,pass,"Job failure policies deadline CronJob suspend match",no
+ckad-exam-prep.05-1,ckad-exam-prep,local,run,fixed,"Third access.log line missing right after curl (tail polls): added sleep 2",no
+ckad-exam-prep.05-2,ckad-exam-prep,local,run,fixed,"Apache default page markup changed: text now says It works!",no
+ckad-exam-prep.06-1,ckad-exam-prep,local,run,pass,"Rollout undo blue/green canary match (strategy edit is manual)",no
+ckad-exam-prep.07-1,ckad-exam-prep,local,run,fixed,"Port-forward after helm upgrade hit a pending Pod: added rollout status",no
+ckad-exam-prep.08-1,ckad-exam-prep,local,run,pass,"Probes events metrics match",no
+ckad-exam-prep.09-1,ckad-exam-prep,local,run,fixed,"logs --previous can fail just after a restart: note added",no
+ckad-exam-prep.10-1,ckad-exam-prep,local,run,pass,"ConfigMap Secret env and volume update behaviour match",no
+ckad-exam-prep.12-1,ckad-exam-prep,local,run,fixed,"notoken exec ran before the Pod started: added wait (cluster DNS download needed a proxy on this host only)",no
+ckad-exam-prep.13-1,ckad-exam-prep,local,run,fixed,"wget right after targetPort patch was refused: added sleep 3; NetworkPolicies verified enforced with Calico",no
+ckad-exam-prep.11-1,ckad-exam-prep,local,run,fixed,"explain failed right after CRD create: added sleep",no
+ckad-exam-prep.14-1,ckad-exam-prep,local,run,fixed,"Traefik chart 43 rejects service.type: use service.spec.type and pin chart 43.4.0; wait before curl",no
+ckad-exam-prep.14-2,ckad-exam-prep,local,run,fixed,"Curl right after route apply returned 404: added sleeps; chart version pinned",no
+ckad-exam-prep.15-1,ckad-exam-prep,local,run,pass,"All eight mock tasks verify with the worked solutions",no
+cka-exam-prep.03-1,cka-exam-prep,local,partial,fixed,"Calico operator chart install failed (CRDs no longer in chart): apply CRD chart first and pin v3.33.1; verified on kind with package repos in an Ubuntu container; no VMs so kubeadm init and join not run",no
+cka-exam-prep.01-1,cka-exam-prep,local,partial,pass,"No Multipass on this host; kind speed-kit commands verified on a kind cluster",no
+cka-exam-prep.03-2,cka-exam-prep,local,partial,fixed,"Static Pod image change took about 45s not 20s; run on a kind node instead of w1",no
+cka-exam-prep.04-2,cka-exam-prep,local,partial,pass,"etcd snapshot and restore verified on a kind control plane (etcd 3.7.0); no VMs",no
+cka-exam-prep.04-3,cka-exam-prep,local,partial,pass,"Certificate renew and static Pod restart verified on a kind control plane; no VMs",no
+cka-exam-prep.04-4,cka-exam-prep,local,partial,pass,"Drain uncordon and PDB behaviour verified on kind nodes",no
+cka-exam-prep.05-1,cka-exam-prep,local,partial,pass,"CSR user kubeconfig RBAC and Pod Security verified on a kind control plane",no
+cka-exam-prep.06-1,cka-exam-prep,local,partial,pass,"Helm metrics-server Kustomize cert-manager verified on kind",no
+cka-exam-prep.07-1,cka-exam-prep,local,partial,pass,"Rollout rollback config DaemonSet verified on kind (no VMs)",no
+cka-exam-prep.08-1,cka-exam-prep,local,partial,pass,"Quota HPA affinity spread and taints verified on kind (no VMs)",no
+cka-exam-prep.08-2,cka-exam-prep,local,partial,pass,"Preemption verified on kind with requests scaled for 4-CPU nodes (guide assumes 2-CPU VMs)",no
+cka-exam-prep.09-1,cka-exam-prep,local,partial,pass,"Services EndpointSlices DNS NodePort verified on kind",no
+cka-exam-prep.09-2,cka-exam-prep,local,partial,pass,"CoreDNS rewrite and forward verified on kind (vi edit not automated)",no
+cka-exam-prep.10-1,cka-exam-prep,local,partial,fixed,"ingress2gateway printed No resources found: added --namespace shop; Gateway and NetworkPolicy verified on kind with Calico",no
+cka-exam-prep.11-2,cka-exam-prep,local,partial,pass,"emptyDir projected and subPath volumes verified on kind",no
+cka-exam-prep.11-1,cka-exam-prep,local,partial,pass,"PV PVC and local-path provisioning verified on kind nodes",no
+cka-exam-prep.11-3,cka-exam-prep,local,partial,pass,"StorageClasses reclaim binding RWOP verified on kind; resize refusal as written",no
+cka-exam-prep.12-1,cka-exam-prep,local,partial,fixed,"logs --previous can fail right after a crash: added note; node log steps verified on kind node",no
+cka-exam-prep.13-1,cka-exam-prep,local,partial,fixed,"DNS lookup right after coredns rollout timed out: added sleep 10; apiserver log wording; all five breaks verified on kind",no
+cka-exam-prep.13-2,cka-exam-prep,local,partial,pass,"All four Service faults reproduced and fixed on kind",no
+cka-exam-prep.14-1,cka-exam-prep,local,partial,pass,"Mock tasks 2-5 7 8 solved and scored on kind; etcd and Gateway tasks covered by their own labs",no
+cka-exam-prep.04-1,cka-exam-prep,local,partial,fixed,"Upgrade to 1.37.1 verified on kind from pkgs.k8s.io; told learners to use the version they picked",no

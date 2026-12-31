@@ -18,3 +18,37 @@ capa-argo-exam-prep.09-1,capa-argo-exam-prep,local,partial,fixed,"Rollouts insta
 capa-argo-exam-prep.09-2,capa-argo-exam-prep,local,partial,pass,"blue-green and failing analysis run",no
 capa-argo-exam-prep.10-1,capa-argo-exam-prep,local,partial,fixed,"quick start's test artifact default breaks workflows in argo-events; added a controller ConfigMap patch",no
 capa-argo-exam-prep.10-2,capa-argo-exam-prep,local,run,pass,"filters and conditions run",no
+cks-exam-prep.01-1,cks-exam-prep,local,partial,pass,"containerd, kubeadm packages and Cilium install matched; Multipass VMs and kubeadm init/join not possible on this host (kind used)",no
+cks-exam-prep.02-1,cks-exam-prep,local,partial,pass,"NetworkPolicy and L7 results matched on kind with Cilium",no
+cks-exam-prep.03-1,cks-exam-prep,local,partial,pass,"kube-bench findings and fixes matched on kind nodes",no
+cks-exam-prep.03-2,cks-exam-prep,local,partial,fixed,"Cilium 1.20 ingress needs kubeProxyReplacement=true; nodePort.enabled no longer exists",no
+cks-exam-prep.04-1,cks-exam-prep,local,partial,pass,"RBAC answers matched on kind",no
+cks-exam-prep.05-1,cks-exam-prep,local,partial,pass,"CSR user and API access checks matched on kind",no
+cks-exam-prep.05-2,cks-exam-prep,local,partial,pass,"apt repo switch and package installs checked in containers; kubeadm upgrade and drain not run",no
+cks-exam-prep.06-1,cks-exam-prep,local,partial,pass,"seccomp run; AppArmor not available on host, checked against docs",no
+cks-exam-prep.06-2,cks-exam-prep,local,partial,fixed,"account, sudo and ufw commands run; corrected NodePort and ufw note",no
+cks-exam-prep.07-1,cks-exam-prep,local,partial,pass,"Pod Security Admission results matched on kind",no
+cks-exam-prep.07-2,cks-exam-prep,local,partial,pass,"admission policy results matched on kind",no
+cks-exam-prep.08-1,cks-exam-prep,local,partial,fixed,"etcd check cut the value off (head -c 300 too short)",no
+cks-exam-prep.08-2,cks-exam-prep,local,partial,pass,"runsc install and RuntimeClass worked; sandboxed pod cannot start on this host",no
+cks-exam-prep.08-3,cks-exam-prep,local,partial,pass,"plaintext capture run; WireGuard not supported by host kernel",no
+cks-exam-prep.09-1,cks-exam-prep,local,partial,pass,"Trivy, SBOM, kubesec, KubeLinter and deploy matched",no
+cks-exam-prep.09-2,cks-exam-prep,local,partial,fixed,"refusal message is 'The pods ... is invalid', not 'forbidden'",no
+cks-exam-prep.10-1,cks-exam-prep,local,partial,pass,"audit logging and jq investigation matched on kind",no
+cks-exam-prep.10-2,cks-exam-prep,local,partial,pass,"rules validated, investigation and immutability matched; live eBPF alerts cannot run on this host",no
+cks-exam-prep.11-1,cks-exam-prep,local,partial,pass,"setup, model solutions and check script run (tasks 1-4, 6, 8, 10 pass); AppArmor, gVisor and live Falco not possible on host",no
+platform-engineering-and-sre.01-1,platform-engineering-and-sre,codespaces,partial,pass,"files, cluster and podinfo run on kind; Codespace creation and rebuild not run",no
+platform-engineering-and-sre.02-1,platform-engineering-and-sre,codespaces,run,pass,"budget calculator output matched",no
+platform-engineering-and-sre.03-1,platform-engineering-and-sre,codespaces,partial,pass,"Prometheus, k6 and both SLIs matched",no
+platform-engineering-and-sre.03-2,platform-engineering-and-sre,codespaces,partial,fixed,"SLI returned no data when no 5xx series existed and NaN when idle (spoiled the error budget); spec queries corrected",no
+platform-engineering-and-sre.04-1,platform-engineering-and-sre,codespaces,partial,fixed,"p95 never passed 250 ms with a 100m limit; limit now 20m",no
+platform-engineering-and-sre.05-1,platform-engineering-and-sre,codespaces,partial,pass,"game day run; needs the 03-2 query fix to show 1 after rollback",no
+platform-engineering-and-sre.06-1,platform-engineering-and-sre,codespaces,static,pass,"writing lab; budget numbers checked",no
+platform-engineering-and-sre.06-2,platform-engineering-and-sre,codespaces,partial,pass,"pod kill run; host kernel has no netem so latency injection could not run",no
+platform-engineering-and-sre.07-1,platform-engineering-and-sre,codespaces,static,pass,"writing lab",no
+platform-engineering-and-sre.08-1,platform-engineering-and-sre,codespaces,partial,pass,"new Backstage app, catalog, TechDocs and broken descriptor run; Codespace forwarding not run",no
+platform-engineering-and-sre.08-2,platform-engineering-and-sre,codespaces,partial,pass,"template run and dry run through the API",no
+platform-engineering-and-sre.09-1,platform-engineering-and-sre,codespaces,partial,fixed,"Kyverno 1.20 rejects ClusterPolicy; rewritten as ValidatingPolicy and GeneratingPolicy",no
+platform-engineering-and-sre.09-2,platform-engineering-and-sre,codespaces,partial,pass,"ApplicationSet flow run against a local Git server; GitHub token and pull request UI not run",no
+platform-engineering-and-sre.10-1,platform-engineering-and-sre,codespaces,run,pass,"metrics output matched",no
+platform-engineering-and-sre.12-1,platform-engineering-and-sre,codespaces,partial,fixed,"review script now lists the new Kyverno policy kinds",no

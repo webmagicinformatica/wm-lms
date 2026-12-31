@@ -31,3 +31,25 @@ observability-prometheus-grafana-opentelemetry.08-1,observability-prometheus-gra
 observability-prometheus-grafana-opentelemetry.08-2,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,span grep -A12 hid Trace ID / ID / Parent ID; now -B3,no
 observability-prometheus-grafana-opentelemetry.09-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,collector 0.167.0 pipeline and metrics verified,no
 observability-prometheus-grafana-opentelemetry.09-2,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,OTLP receiver and tail sampling verified,no
+observability-prometheus-grafana-opentelemetry.10-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,Tempo 3.1.2 TraceQL search and metrics verified,no
+observability-prometheus-grafana-opentelemetry.11-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,Loki 3.7.11 and Alloy 1.23.0 LogQL verified,no
+observability-prometheus-grafana-opentelemetry.12-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,exemplar to trace to logs links verified,no
+observability-prometheus-grafana-opentelemetry.12-2,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,Pyroscope 2.5.1 apply_discounts found (84% CPU),no
+observability-prometheus-grafana-opentelemetry.13-1,observability-prometheus-grafana-opentelemetry,codespaces,run,pass,kind + kps 96.9.5 (helm 4.3.3); targets and rules verified,no
+observability-prometheus-grafana-opentelemetry.13-2,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,tail=200 showed only one service's spans; now --since=30s with uniq -c,no
+observability-prometheus-grafana-opentelemetry.14-1,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,TSDB status lists __name__ above request_id; reworded,no
+observability-prometheus-grafana-opentelemetry.15-2,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,TraceQL search also matched old outage traces; guide now says to set the time range,no
+observability-prometheus-grafana-opentelemetry.16-1,observability-prometheus-grafana-opentelemetry,codespaces,partial,fixed,check.sh failed on a fresh stack (no 5xx series yet): SLO rules use or vector(0); GitHub publish not run,no
+observability-prometheus-grafana-opentelemetry.15-1,observability-prometheus-grafana-opentelemetry,codespaces,run,fixed,burn alerts verified; SLI rules now use or vector(0),no
+networking-for-cloud-and-devops.01-1,networking-for-cloud-and-devops,codespaces,partial,pass,run in privileged devcontainers base:ubuntu; GitHub repo/Codespace creation not run,no
+networking-for-cloud-and-devops.02-1,networking-for-cloud-and-devops,codespaces,run,pass,all commands matched (emulated Codespace),no
+networking-for-cloud-and-devops.03-1,networking-for-cloud-and-devops,codespaces,run,pass,"routing, masquerade, DNAT all matched (emulated Codespace)",no
+networking-for-cloud-and-devops.04-1,networking-for-cloud-and-devops,codespaces,run,pass,"handshake, states, refused/timeout, UDP, DNS matched (emulated Codespace)",no
+networking-for-cloud-and-devops.05-1,networking-for-cloud-and-devops,codespaces,partial,pass,"CoreDNS zone, split horizon, NXDOMAIN/NODATA matched; public +trace and non-A lookups blocked by sandbox DNS",no
+networking-for-cloud-and-devops.06-1,networking-for-cloud-and-devops,codespaces,run,fixed,curl 8.18 (Ubuntu 26.04) error wording differs; phrases updated. Real-site chain seen via sandbox TLS gateway,no
+networking-for-cloud-and-devops.06-2,networking-for-cloud-and-devops,codespaces,run,pass,"round robin, passive checks, 504/502, host routing matched (emulated Codespace)",no
+networking-for-cloud-and-devops.06-3,networking-for-cloud-and-devops,codespaces,run,pass,"MISS/HIT/EXPIRED/STALE, cache key fix matched (emulated Codespace)",no
+networking-for-cloud-and-devops.07-1,networking-for-cloud-and-devops,codespaces,partial,fixed,ping 'Message too long' wording; tunnel tested with wireguard-go (no kernel module here),no
+networking-for-cloud-and-devops.12-1,networking-for-cloud-and-devops,codespaces,partial,fixed,"nslookup prints NXDOMAIN lines and exit 1 (noted); NetworkPolicy not enforced on this host kernel, checked statically",no
+networking-for-cloud-and-devops.13-1,networking-for-cloud-and-devops,codespaces,run,pass,all five faults and symptoms matched (emulated Codespace),no
+networking-for-cloud-and-devops.13-2,networking-for-cloud-and-devops,codespaces,partial,pass,20/20 checks; WireGuard via wireguard-go (no kernel module here),no
