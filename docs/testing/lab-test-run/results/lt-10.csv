@@ -14,4 +14,27 @@ docker-zero-to-pro.10-1,docker-zero-to-pro,codespaces,partial,pass,"Trivy 0.77.0
 docker-zero-to-pro.10-2,docker-zero-to-pro,codespaces,partial,fixed,"curl right after recreating api returned nothing: added sleep 2. All hardening checks match",no
 docker-zero-to-pro.11-1,docker-zero-to-pro,codespaces,partial,fixed,"API at 0.25 CPU needs 3+ s to start so sleep 2 then curl failed: now waits for /health. OOM event and docker stats not readable on this cgroup-v1 host",no
 docker-zero-to-pro.12-1,docker-zero-to-pro,codespaces,partial,pass,"Local build/test/scan run; action tags exist. Workflow run and GHCR not run (no GitHub account Y-54)",no
-docker-zero-to-pro.12-2,docker-zero-to-pro,codespaces,partial,pass,"Deploy/rollout/rollback run against dind with images loaded instead of GHCR pull",no
+docker-zero-to-pro.12-2,docker-zero-to-pro,codespaces,partial,fixed,"Wait for ca.pem not key.pem before copying dind certs (race). Deploy/rollout/rollback run with images loaded instead of GHCR pull",no
+docker-zero-to-pro.13-1,docker-zero-to-pro,codespaces,partial,fixed,"Waited on key.pem before docker cp of dind certs (race: empty files; now ca.pem). Noted expected remote-engine secret warning. All services deploy rollout rollback backup run; CI and GHCR not run",no
+linux-for-beginners.01-1,linux-for-beginners,codespaces,partial,pass,"Commands run in an Ubuntu 24.04 stand-in of the Blank Codespace; Codespace UI not run",no
+linux-for-beginners.01-2,linux-for-beginners,codespaces,partial,pass,"Ran in Ubuntu 24.04 stand-in (universal image unminimizes man); Tab/Ctrl+R not run",no
+linux-for-beginners.02-1,linux-for-beginners,codespaces,partial,pass,"Commands run in an Ubuntu 24.04 stand-in of the Blank Codespace; Codespace UI not run",no
+linux-for-beginners.02-2,linux-for-beginners,codespaces,partial,pass,"nano/vim key presses checked by reading; rest run in an Ubuntu 24.04 stand-in",no
+linux-for-beginners.02-3,linux-for-beginners,codespaces,partial,pass,"Commands run in an Ubuntu 24.04 stand-in of the Blank Codespace; Codespace UI not run",no
+linux-for-beginners.03-1,linux-for-beginners,codespaces,partial,pass,"Commands run in an Ubuntu 24.04 stand-in of the Blank Codespace; Codespace UI not run",no
+linux-for-beginners.03-2,linux-for-beginners,codespaces,partial,pass,"Commands run in an Ubuntu 24.04 stand-in of the Blank Codespace; Codespace UI not run",no
+linux-for-beginners.03-3,linux-for-beginners,codespaces,partial,pass,"Commands run in an Ubuntu 24.04 stand-in of the Blank Codespace; Codespace UI not run",no
+linux-for-beginners.04-1,linux-for-beginners,codespaces,partial,pass,"Users/permissions run in Ubuntu 24.04 stand-in with a root-only sudo rule; output matches",no
+linux-for-beginners.04-2,linux-for-beginners,codespaces,partial,pass,"Users/permissions run in Ubuntu 24.04 stand-in with a root-only sudo rule; output matches",no
+linux-for-beginners.04-3,linux-for-beginners,codespaces,partial,pass,"Users/permissions run in Ubuntu 24.04 stand-in with a root-only sudo rule; output matches",no
+linux-for-beginners.05-1,linux-for-beginners,codespaces,partial,pass,"apt commands run in an Ubuntu 24.04 stand-in; htop UI not run",no
+linux-for-beginners.05-2,linux-for-beginners,codespaces,partial,pass,"apt commands run in an Ubuntu 24.04 stand-in; htop UI not run",no
+linux-for-beginners.06-1,linux-for-beginners,local,partial,pass,"Run in a systemd Ubuntu 24.04 container standing in for Multipass web01; Multipass install and VM reboot not run",no
+linux-for-beginners.06-2,linux-for-beginners,local,partial,pass,"Run in a systemd Ubuntu 24.04 container standing in for Multipass web01; Multipass install and VM reboot not run",no
+linux-for-beginners.06-3,linux-for-beginners,local,partial,pass,"All checks run in a systemd container standing in for web01; disk names and sizes differ on a real VM (host quirk)",no
+linux-for-beginners.07-1,linux-for-beginners,local,partial,pass,"web01 and client as two containers; multipass info and Windows PowerShell checked by reading",no
+linux-for-beginners.07-2,linux-for-beginners,local,partial,pass,"web01 and client as two containers; Windows PowerShell commands checked by reading",no
+linux-for-beginners.07-3,linux-for-beginners,local,partial,pass,"web01 and client as two containers; Windows PowerShell commands checked by reading",no
+linux-for-beginners.08-1,linux-for-beginners,local,partial,pass,"Scripts and systemd units run as written in a systemd container standing in for web01; editor steps done by writing the files",no
+linux-for-beginners.08-2,linux-for-beginners,local,partial,pass,"Scripts and systemd units run as written in a systemd container standing in for web01; editor steps done by writing the files",no
+linux-for-beginners.08-3,linux-for-beginners,local,partial,pass,"Scripts and systemd units run as written in a systemd container standing in for web01; editor steps done by writing the files",no
