@@ -1,0 +1,31 @@
+<!doctype html><style>body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry as R} from 'a/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'a/environments/RoomEnvironment.js';
+const W=1300,H=1000,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.82;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;document.body.append(r.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;s.environmentIntensity=.75;
+const c=new T.PerspectiveCamera(26,W/H,.1,100);c.position.set(0,.35,13);c.lookAt(0,.1,0);
+const k=new T.DirectionalLight(0xffffff,2.6);k.position.set(-4,6,7);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.radius=6;k.shadow.bias=-.0005;k.shadow.normalBias=.03;s.add(k);
+const rim=new T.DirectionalLight(0xffa020,3);rim.position.set(6,2,-3);s.add(rim);
+const M=(o)=>new T.MeshPhysicalMaterial(o);
+const white=M({color:0xf4f6fb,roughness:.28,clearcoat:1,clearcoatRoughness:.12}),dark=M({color:0x0a1020,roughness:.12,clearcoat:1,clearcoatRoughness:.05}),joint=M({color:0x27324b,roughness:.45,metalness:.5}),org=M({color:0x1b2a52,roughness:.3,clearcoat:1}),glow=new T.MeshBasicMaterial({color:0x5ff2ff,toneMapped:false});
+const add=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const head=new T.Group();head.position.set(0,.65,0);head.rotation.set(.06,-.2,-.07);s.add(head);
+add(head,new R(3.5,2.5,2.3,10,.85),white);
+add(head,new R(2.95,1.75,.5,10,.25),dark,0,-.03,1.02);
+for(const x of[-.68,.68]){const e=add(head,new T.TorusGeometry(.27,.085,20,48,Math.PI),glow,x,.02,1.3);e.castShadow=false}
+const m=add(head,new T.TorusGeometry(.2,.055,16,40,Math.PI),glow,0,-.33,1.3,0,0,Math.PI);m.castShadow=false;
+for(const x of[-1,1]){add(head,new T.CylinderGeometry(.5,.5,.34,48),org,x*1.86,0,0,0,0,Math.PI/2);add(head,new T.CylinderGeometry(.3,.3,.2,48),white,x*2.06,0,0,0,0,Math.PI/2)}
+add(head,new T.CylinderGeometry(.07,.09,.55,24),joint,0,1.45,0);add(head,new T.SphereGeometry(.23,40,40),glow,0,1.83,0);
+add(s,new T.CylinderGeometry(.55,.65,.6,40),joint,0,-.85,0);
+add(s,new R(3,2.6,1.8,10,.7),white,0,-2.3,0);
+// hands resting over the ledge (drawn above the panel edge in the poster)
+for(const x of[-1,1]){const h=new T.Group();h.position.set(x*2.3,-1.55,1.3);h.rotation.z=x*-.05;s.add(h);
+ add(h,new T.CapsuleGeometry(.36,1.3,12,32),white,x*-.15,-.75,-1,0,0,x*.22);
+ for(let i=-1;i<=1;i++)add(h,new T.CapsuleGeometry(.2,.52,12,28),white,i*.43,-.05,.15,.15)}
+const F=new URLSearchParams(location.search).has('f')||location.hash=='#f';
+s.traverse(o=>{if(o.isMesh){const g=o.geometry.parameters||{};o.visible=(o.geometry.type=='CapsuleGeometry'&&g.radius==.2)===F}});r.render(s,c);window.done=1;
+</script>
