@@ -230,6 +230,8 @@ Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
 | MV-02 | done (#359) | 30 s video, 15 s cut and poster rendered in the brand with a Kokoro Fenrir voice-over; stills of every scene checked, independent review fixed (`testing/mv-whatsapp-status-video.md`) | Marketing | Claude |
 | MV-03 | done (#359) | Handed over: files and suggested captions in `docs/marketing/whatsapp-status/README.md` | Marketing | Claude |
 | MV-04 | todo | **Post it as your WhatsApp Status** (Claude posts nothing); re-check the numbers before re-posting later | Marketing | You |
+| MV-05 | done (#559) | **WhatsApp Status flyer for AI Builder** (owner, 1 Jan: "create a flyer for the AI Builder course"): 1080×1920 image in the brand, every claim checked live, with a caption that carries the link (`docs/marketing/ai-builder-flyer/`) | Marketing | Claude |
+| MV-06 | todo | **Post the AI Builder flyer as your WhatsApp Status** with the caption (Claude posts nothing) | Marketing | You |
 
 ## CF · Contact form CAPTCHA (owner, 31 Dec)
 
