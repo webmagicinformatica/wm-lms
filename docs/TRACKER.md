@@ -68,6 +68,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-59 | **Connect the marketing repo to Azure** (MK-02): run the four commands in the `wm-marketing` README ("One-time Azure setup") in Azure Cloud Shell, and save the last line as that repository's Actions secret `MARKETING_BLOB_SAS_URL` (never in chat). Then tell Claude. | Azure Cloud Shell, GitHub |
 | Y-58 | **Turn on the contact-form CAPTCHA** (CF-04): Cloudflare → Turnstile → Add widget (name "Contact form", hostnames `webmagicinformatica.com` and `www.webmagicinformatica.com`, mode Managed). Add its two keys as GitHub repository secrets: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key) and `TURNSTILE_SECRET_KEY` (secret key). Then re-run the "Build and deploy" workflow. Until then only the hidden trap field is on | Cloudflare dashboard, GitHub → Settings → Secrets |
 | Y-53 | **Lab test run: cloud sandboxes** (LT-30): owner, 30 Dec: "decide later". Cloud labs stay on static checks until then. When ready: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert and least access; estimate for one full pass AWS ~US$75, Azure ₹4,000–8,000, GCP US$40–80 | Later |
 | Y-54 | **Lab test run: GitHub test org** (LT-31; owner said yes, 30 Dec): (1) create a free organization used only for tests, e.g. `wm-labs-sandbox`; (2) Settings → Billing: Actions, Packages and Codespaces spending limits US$0; (3) install the Claude GitHub App on that org with "All repositories" (github.com/apps/claude/installations/select_target); (4) tell Claude the org name. No token needed | GitHub |
@@ -231,6 +232,10 @@ Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
 | MV-04 | todo | **Post it as your WhatsApp Status** (Claude posts nothing); re-check the numbers before re-posting later | Marketing | You |
 | MV-05 | done (#559) | **WhatsApp Status flyer for AI Builder** (owner, 1 Jan: "create a flyer for the AI Builder course"): 1080×1920 image in the brand, every claim checked live, with a caption that carries the link (`docs/marketing/ai-builder-flyer/`). Redesigned the same day after owner feedback; bottom kept clear for the caption | Marketing | Claude |
 | MV-06 | todo | **Post the AI Builder flyer as your WhatsApp Status** with the caption (Claude posts nothing) | Marketing | You |
+| MK-00 | done | Decision (owner, 1 Jan): a **private** repository `webmagicinformatica/wm-marketing` holds the marketing rules, captions and image sources; finished images go to Azure Blob Storage | Decision | You |
+| MK-01 | done | Repository created: rules, AI Builder flyer source, render with a caption-overlap check, upload script tested against a local stand-in; CI green | Marketing | Claude |
+| MK-02 | blocked | First real upload to Azure (container `marketing`); waits on Y-59 | Marketing | Claude |
+| MK-03 | todo | After MK-02: move `docs/marketing/` (AI Builder flyer, Premium video) out of wm-lms, so marketing lives in one place | Marketing | Claude |
 
 ## CF · Contact form CAPTCHA (owner, 31 Dec)
 
