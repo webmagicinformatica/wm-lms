@@ -3,6 +3,15 @@
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 
+## 1 Jan 2027 (one search article a day, SEO-28)
+
+- Six new guides start appearing on the blog, one a day at 9:00 India time from 1 January: DevOps roadmap 2027,
+  DevOps course syllabus (both on day one), AWS certification path, CKA exam questions (12 practice tasks
+  with solutions), AZ-104 30-day study plan, Terraform Associate 004. Exam facts are checked against the
+  official exam pages; each guide links its topic's main course and free practice test.
+- After those, a new article is written and published every day from a list of 29 more topics.
+- Wide tables and code in blog posts now scroll inside the article on phones instead of widening the page.
+
 ## 31 Dec 2026 (Contact form CAPTCHA, CF-01..03)
 
 - The Contact us form now has a CAPTCHA (Cloudflare Turnstile): most people see just a tick, and messages without

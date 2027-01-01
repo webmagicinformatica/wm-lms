@@ -1,7 +1,7 @@
 # CF-01..03: Contact form CAPTCHA (31 Dec 2026)
 
 Owner request (31 Dec): the Contact us page gets fake, bot and marketing leads; "I want captcha". Plan: BLUEPRINT
-v104. Branch `claude/contact-captcha`.
+v105. Branch `claude/contact-captcha`.
 
 ## Evidence before the change
 

@@ -384,6 +384,7 @@ LAB_LOCKED_IN = (
     "(an admin can allow it for 7 days with rerender_video_labs)."
 )
 LAB_NO_ENGLISH = "This lab's own video isn't a pipeline Blob video yet; the English video comes first."
+LAB_REPLACING = "This lab's English video is being replaced (rerender_video_labs); attach the new English video first."
 LAB_STALE_UPLOAD = "That upload_id isn't this lab's latest upload. Ask for a new upload link."
 
 
@@ -474,8 +475,11 @@ async def lab_attach(lab_id: uuid.UUID, payload: LabAttachIn = Body(...), db: As
     video_blob, _ = storage.pipeline_lab_blob_names(lab.id, payload.upload_id)
     video_url = _public_url(video_blob)
     await _check_uploaded(video_blob)
-    # A first recording (the lab had no video): tracks of an earlier one go.
-    stale = await vp.drop_lab_tracks(db, lab) if own is None else []
+    # A first recording (the lab had no video), or a replacement an admin allowed with rerender_video_labs (a lab
+    # re-recorded after its guide changed): tracks made for the earlier video go. A new track in the same lab-render
+    # run attaches after the English video, so it is kept (LV-15).
+    fresh = own is None or vp.lab_rerender_claim(row, now)
+    stale = await vp.drop_lab_tracks(db, lab) if fresh else []
     lab.video_provider = LabVideoProvider.S3
     lab.video_url = video_url
     if payload.duration_seconds is not None:
@@ -496,6 +500,13 @@ async def _check_lab_track_rules(db: AsyncSession, lab: Lab) -> None:
     courses the pipeline works on; replaceable at any time."""
     if storage.pipeline_lab_video_blob(lab.video_url, lab.id) is None:
         raise _conflict(LAB_NO_ENGLISH)
+    # While a replacement is allowed, a track would go live next to the old English video and then be dropped by the
+    # new one's attach (LV-15): the English video comes first.
+    row = await db.scalar(
+        select(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab.id).execution_options(populate_existing=True)
+    )
+    if vp.lab_rerender_claim(row, datetime.now(timezone.utc)):
+        raise _conflict(LAB_REPLACING)
     if not vp.in_work_courses(await vp.lab_course_statuses(db, lab.id)):
         raise _conflict(LAB_NOT_ELIGIBLE)
 
