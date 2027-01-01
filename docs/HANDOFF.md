@@ -1025,6 +1025,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 | `docs/guides/learner-guide.md`, `docs/guides/admin-guide.md` | User guides |
 | `docs/testing/` | Test reports per phase; screenshots in `docs/screenshots/` |
 | `docs/marketing/whatsapp-status/` | Premium WhatsApp Status video (30 s, 15 s, poster), suggested captions and the source to re-render it (Playwright frames + ffmpeg, Kokoro `am_fenrir` voice); see its README |
+| `docs/marketing/ai-builder-flyer/` | AI Builder WhatsApp Status flyer (PNG), caption and the HTML source to re-render it; see its README |
 
 ## 9. Known gotchas
 
