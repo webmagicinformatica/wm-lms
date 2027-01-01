@@ -17,7 +17,7 @@ it's gone or Coming soon, use the topic's path page). Add rows at the end; reord
 | 4 | cka-exam-questions | cka exam questions | /courses/cka-exam-prep, /mock-tests/kubernetes-cka | 2027-01-03 |
 | 5 | az-104-study-plan | az-104 study plan | /courses/microsoft-certified-azure-administrator-associate, /mock-tests/azure-administrator-az-104 | 2027-01-04 |
 | 6 | terraform-associate-004 | terraform associate 004 | /courses/hashicorp-certified-terraform-associate, /mock-tests/hashicorp-terraform-associate | 2027-01-05 |
-| 7 | how-to-become-devops-engineer-india | how to become a devops engineer in india | /learning-paths/devops | todo |
+| 7 | how-to-become-devops-engineer-india | how to become a devops engineer in india | /learning-paths/devops | 2027-01-06 |
 | 8 | aws-cloud-practitioner-exam-guide | aws cloud practitioner exam (CLF-C02) | /courses/aws-certified-cloud-practitioner, /mock-tests/aws-certified-cloud-practitioner | todo |
 | 9 | docker-interview-questions | docker interview questions | /courses/docker-zero-to-pro | todo |
 | 10 | az-900-study-plan | az-900 study plan | /courses/microsoft-azure-fundamentals, /mock-tests/azure-fundamentals-az-900 | todo |
