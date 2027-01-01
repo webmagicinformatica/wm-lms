@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 105** · 1 Jan 2027
+**Version 106** · 1 Jan 2027
 
 ## 1. What we're building
 
@@ -3136,6 +3136,13 @@ Premium, next to Premium (not instead of it). Price (owner): **₹199 per pack, 
   screenshots of the pack page, the course card and admin on desktop and phone; report
   `docs/testing/mt-pack-purchase.md`; independent review.
 
+### Marketing repository (`MK-xx`) · improved before building (v106)
+
+Owner (1 Jan): a new repository for the marketing rules, with the images in Azure Blob Storage; private.
+Improved before building: images are rendered from source in CI, so git holds no image files; the render fails if text
+falls under the WhatsApp caption; blob names carry a content hash, so a posted link never changes; the upload secret
+can write only to the `marketing` container, not to the course files. Blob links are public to anyone who has them.
+
 ### Marketing: WhatsApp Status video for Premium (`MV-xx`) · improved before building (v69)
 
 Owner (23 Dec): a WhatsApp Status video that sells Premium. Improved before building:
@@ -3304,6 +3311,7 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 
 | Date | Decision |
 |---|---|
+| 1 Jan | **Marketing repository (MK-00, v106):** private `webmagicinformatica/wm-marketing` for marketing rules, captions and image sources; its CI renders the images and uploads them to their own Azure Blob container `marketing` with a secret limited to that container. Finished images are not kept in git. |
 | 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |
 | 31 Dec | **Hindi paused (owner):** new videos are English only; no new Hindi tracks or Hindi scripts until the owner says otherwise. The ShopKart capstone videos are recorded and rendered in English only, and the old Hindi track on those three labs is removed when the new video replaces it (it would describe the old capstone). |
 | 31 Dec | **Where the ShopKart videos are recorded (owner):** Claude records them, never the owner. The owner signs in once to the Azure portal in a browser this chat runs, shared through a Cloudflare tunnel locked to the owner's email (owner approved). The lab VM is not used. The lab-videos chat swaps the published videos. |
