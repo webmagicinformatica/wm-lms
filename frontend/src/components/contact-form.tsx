@@ -4,6 +4,7 @@ import { useState, useActionState } from "react";
 
 import { submitContactAction, ContactFormState } from "@/app/contact/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Turnstile } from "@/components/turnstile";
 import { CheckCircleIcon, MailIcon, SendIcon, UserIcon } from "@/components/ui/icons";
 
 const initialState: ContactFormState = { success: false, error: null };
@@ -39,7 +40,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={formAction} className="flex flex-col gap-5 rounded-xl border border-border bg-surface p-6 shadow-sm">
+    <form action={formAction} className="relative flex flex-col gap-5 rounded-xl border border-border bg-surface p-6 shadow-sm">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-name" className="text-sm font-medium text-foreground">
@@ -111,7 +112,20 @@ export function ContactForm() {
         </span>
       </div>
 
-      {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+      {/* Spam trap (CF-01): hidden from people and screen readers; bots fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="contact-leave-blank">Leave this empty</label>
+        <input id="contact-leave-blank" name="leave_blank" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {/* A new token after each failed send: Turnstile tokens work once. */}
+      <Turnstile action="contact" resetKey={state} />
+
+      {state.error && (
+        <p role="alert" className="text-sm text-red-600">
+          {state.error}
+        </p>
+      )}
 
       <SubmitButton
         className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"

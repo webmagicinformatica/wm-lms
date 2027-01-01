@@ -64,6 +64,7 @@ jobs:
           push: true
           build-args: |
             NEXT_PUBLIC_GOOGLE_CLIENT_ID=${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           # Stable Server Action ids across deploys (PAY-01); empty = a random key per build.
           secrets: |
             next_actions_key=${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}
@@ -98,7 +99,7 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          envs: GHCR_ACTOR,GHCR_TOKEN,GOOGLE_CONTACTS_CLIENT_ID,GOOGLE_CONTACTS_CLIENT_SECRET,GOOGLE_CALENDAR_CLIENT_ID,GOOGLE_CALENDAR_CLIENT_SECRET,GOOGLE_GMAIL_CLIENT_ID,GOOGLE_GMAIL_CLIENT_SECRET,ANTHROPIC_API_KEY
+          envs: GHCR_ACTOR,GHCR_TOKEN,GOOGLE_CONTACTS_CLIENT_ID,GOOGLE_CONTACTS_CLIENT_SECRET,GOOGLE_CALENDAR_CLIENT_ID,GOOGLE_CALENDAR_CLIENT_SECRET,GOOGLE_GMAIL_CLIENT_ID,GOOGLE_GMAIL_CLIENT_SECRET,ANTHROPIC_API_KEY,TURNSTILE_SECRET_KEY
           script: |
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
             cd /opt/wm-lms
@@ -122,6 +123,8 @@ jobs:
             # AI course assistant key: only written when the secret is set,
             # so a missing secret never wipes a key added by hand.
             if [ -n "$ANTHROPIC_API_KEY" ]; then upsert ANTHROPIC_API_KEY "$ANTHROPIC_API_KEY"; fi
+            # Contact-form CAPTCHA secret (CF-01): same rule, only when set.
+            if [ -n "$TURNSTILE_SECRET_KEY" ]; then upsert TURNSTILE_SECRET_KEY "$TURNSTILE_SECRET_KEY"; fi
 
             # Make sure the VM has a 2 GB swap file (idempotent). Without swap a
             # traffic spike freezes the whole 1.9 GB VM instead of slowing it
@@ -183,3 +186,4 @@ jobs:
           GOOGLE_GMAIL_CLIENT_ID: ${{ secrets.GOOGLE_GMAIL_CLIENT_ID }}
           GOOGLE_GMAIL_CLIENT_SECRET: ${{ secrets.GOOGLE_GMAIL_CLIENT_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}

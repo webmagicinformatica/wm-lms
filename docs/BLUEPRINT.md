@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 104** · 31 Dec 2026
+**Version 105** · 1 Jan 2027
 
 ## 1. What we're building
 
@@ -3176,6 +3176,25 @@ theme; logos that read well in both stay as they are.
   ones it flips lightness and keeps the hue. `ok` logos are never touched. No drawn or generated logos (P10-46).
 - **Not doing.** No per-brand variant files to maintain; no client-side canvas sampling (cross-origin images and
   work on every page view).
+
+### Contact form CAPTCHA (`CF-xx`) · improved before building (v105)
+
+Owner, 31 Dec: the Contact us page gets fake, bot and marketing leads; "I want captcha". Cloudflare showed about a
+dozen messages got through in two weeks, mostly from US data centres, and another ~110 attempts from Russia and
+the Netherlands that failed.
+
+- **CF-01 Turnstile (Cloudflare's CAPTCHA)** on the contact form. Chosen because the site is already on Cloudflare,
+  it is free, and most real visitors only see a tick, with no picture puzzles. The backend checks the token
+  (`services/captcha.py`), so calling `/api/contact` directly doesn't get around it. Off until both keys are set
+  (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` build arg, `TURNSTILE_SECRET_KEY` on the server). If Cloudflare can't be
+  reached, the message goes through: losing a real enquiry is worse.
+- **CF-02 hidden trap field** ("website"), live straight away, keys or not. Bots fill it in; they get a normal
+  "thanks" and nothing is saved or emailed.
+- **CF-03 rollout**: keys passed through `deploy.yml` (secret only written when set), CSP allows
+  `challenges.cloudflare.com`, compact widget on screens under 300 px.
+- Not doing: CAPTCHA on sign-up or the other public forms (lead forms, course waitlist, newsletter), which
+  haven't been reported. They feed the same Google Contacts sync, so if bots move there, reuse `verify_turnstile`,
+  `<Turnstile>` and the trap field (review finding).
 
 ### Website traffic: people and bots (`TR-xx`) · improved before building (v99)
 
