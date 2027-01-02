@@ -265,7 +265,8 @@ A career path can be sold as one payment, next to single courses and Premium.
   If the payment had taken money off a career path, that path order is undone too when it cost ₹0, and gets a note
   when it was partly paid. Deleting an order is different: it only removes the record, and the courses stay.
 - **Orders that need a check**: a yellow line on Orders appears when a payment doesn't add up, for example someone paid
-  twice from two tabs. The note on the order says what to do; press **Done** when you have handled it.
+  twice from two tabs. The note on the order says what to do; press **Done** when you have handled it. A partial
+  refund isn't recorded on the site: revenue keeps showing the full amount.
 
 ## Homepage, trust claims and the instructor profile
 

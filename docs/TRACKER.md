@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 277 | 5 | 96 | 19 |
+| 277 | 5 | 97 | 20 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -68,6 +68,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-60 | **Approve merging the career path checkout** (CP-01..04, PR #PRNUM): payment code, so Claude doesn't merge it without your OK. Merging deploys it; Forward Deployed Engineer then goes on sale at ₹799 (CP-05), the other eight after the live check | GitHub |
 | Y-59 | **Connect the marketing repo to Azure** (MK-02): run the four commands in the `wm-marketing` README ("One-time Azure setup") in Azure Cloud Shell, and save the last line as that repository's Actions secret `MARKETING_BLOB_SAS_URL` (never in chat). Then tell Claude. | Azure Cloud Shell, GitHub |
 | Y-58 | **Turn on the contact-form CAPTCHA** (CF-04): Cloudflare → Turnstile → Add widget (name "Contact form", hostnames `webmagicinformatica.com` and `www.webmagicinformatica.com`, mode Managed). Add its two keys as GitHub repository secrets: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key) and `TURNSTILE_SECRET_KEY` (secret key). Then re-run the "Build and deploy" workflow. Until then only the hidden trap field is on | Cloudflare dashboard, GitHub → Settings → Secrets |
 | Y-53 | **Lab test run: cloud sandboxes** (LT-30): owner, 30 Dec: "decide later". Cloud labs stay on static checks until then. When ready: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert and least access; estimate for one full pass AWS ~US$75, Azure ₹4,000–8,000, GCP US$40–80 | Later |
@@ -252,6 +253,7 @@ Plan: BLUEPRINT v108. Request relayed by the marketing chat.
 | CP-04 | in_progress | Tests, screenshots, report `testing/cp-path-purchase.md`, independent review, docs | QA + Docs | Claude |
 | CP-05 | todo | Launch Forward Deployed Engineer at ₹799 (data file, script run, live check); then tell the marketing chat | Ops | Claude |
 | CP-06 | todo | Switch on the other eight | Ops | Claude |
+| CP-07 | todo | Record partial refunds on an order, so revenue and path credit use what was really kept (review, 2 Jan) | Payments | Claude |
 
 ## CF · Contact form CAPTCHA (owner, 31 Dec)
 
