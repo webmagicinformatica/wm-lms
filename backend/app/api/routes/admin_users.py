@@ -568,7 +568,7 @@ async def get_user_detail(
     orders = list(
         await db.scalars(
             select(Order)
-            .options(selectinload(Order.course), selectinload(Order.classroom))
+            .options(selectinload(Order.course), selectinload(Order.classroom), selectinload(Order.learning_path))
             .where(Order.user_id == user_id)
             .order_by(Order.created_at.desc())
         )
@@ -578,6 +578,7 @@ async def get_user_detail(
             id=o.id,
             course_id=o.course_id,
             course_title=o.course.title if o.course else None,
+            learning_path_title=o.learning_path.title if o.learning_path else None,
             classroom_id=o.classroom_id,
             classroom_title=o.classroom.title if o.classroom else None,
             amount=o.amount,

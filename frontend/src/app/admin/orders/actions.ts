@@ -9,6 +9,17 @@ export async function deleteOrderAction(orderId: string) {
   revalidatePath("/admin/orders");
 }
 
+/** After a refund in Razorpay: cancels a career path order and takes its courses back (CP-03). */
+export async function cancelPathOrderAction(orderId: string): Promise<string> {
+  try {
+    const r = await apiFetch<{ removed: number; kept: number }>(`/api/admin/orders/${orderId}/cancel-path`, { method: "POST" });
+    revalidatePath("/admin/orders");
+    return `Order cancelled. ${r.removed} course${r.removed === 1 ? "" : "s"} removed${r.kept ? `, ${r.kept} kept (covered by another order or Premium)` : ""}.`;
+  } catch {
+    return "Couldn't cancel this order. Reload the page and check its status.";
+  }
+}
+
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
   const results = await Promise.allSettled(ids.map(fn));
   const failed = results.filter((r) => r.status === "rejected").length;

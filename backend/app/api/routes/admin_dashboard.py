@@ -403,10 +403,11 @@ async def _weekly(db: AsyncSession, now: datetime) -> list[WeeklyPoint]:
 async def _latest_orders(db: AsyncSession) -> list[DashboardOrder]:
     rows = (
         await db.execute(
-            select(Order, User.name, User.email, Course.title, Classroom.title)
+            select(Order, User.name, User.email, Course.title, Classroom.title, LearningPath.title)
             .join(User, User.id == Order.user_id)
             .outerjoin(Course, Course.id == Order.course_id)
             .outerjoin(Classroom, Classroom.id == Order.classroom_id)
+            .outerjoin(LearningPath, LearningPath.id == Order.learning_path_id)
             .order_by(Order.created_at.desc())
             .limit(5)
         )
@@ -417,13 +418,13 @@ async def _latest_orders(db: AsyncSession) -> list[DashboardOrder]:
             user_id=order.user_id,
             customer_name=name,
             customer_email=email,
-            item_title=course_title or classroom_title or "—",
+            item_title=course_title or classroom_title or path_title or "—",
             amount=order.amount,
             currency=order.currency,
             status=order.status.value,
             created_at=order.created_at,
         )
-        for order, name, email, course_title, classroom_title in rows
+        for order, name, email, course_title, classroom_title, path_title in rows
     ]
 
 
@@ -520,10 +521,11 @@ async def admin_search(
 
     order_rows = (
         await db.execute(
-            select(Order, User.name, User.email, Course.title, Classroom.title)
+            select(Order, User.name, User.email, Course.title, Classroom.title, LearningPath.title)
             .join(User, User.id == Order.user_id)
             .outerjoin(Course, Course.id == Order.course_id)
             .outerjoin(Classroom, Classroom.id == Order.classroom_id)
+            .outerjoin(LearningPath, LearningPath.id == Order.learning_path_id)
             .where(
                 or_(
                     cast(Order.id, String).ilike(prefix_pattern(term), escape=LIKE_ESCAPE),
@@ -531,14 +533,15 @@ async def admin_search(
                     User.name.ilike(pattern, escape=LIKE_ESCAPE),
                     Course.title.ilike(pattern, escape=LIKE_ESCAPE),
                     Classroom.title.ilike(pattern, escape=LIKE_ESCAPE),
+                    LearningPath.title.ilike(pattern, escape=LIKE_ESCAPE),
                 )
             )
             .order_by(Order.created_at.desc())
             .limit(SEARCH_LIMIT_PER_KIND)
         )
     ).all()
-    for order, name, email, course_title, classroom_title in order_rows:
-        item = course_title or classroom_title or "Order"
+    for order, name, email, course_title, classroom_title, path_title in order_rows:
+        item = course_title or classroom_title or path_title or "Order"
         results.append(
             AdminSearchResult(
                 kind="order",

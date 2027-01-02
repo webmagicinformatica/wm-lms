@@ -16,6 +16,7 @@ from app.database import get_db
 from app.models.course import Course
 from app.models.enrollment import Enrollment, EnrollmentSource
 from app.models.manual_payment import ManualPayment
+from app.models.learning_path import LearningPath
 from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment
 from app.models.classroom import Classroom
@@ -27,11 +28,14 @@ from app.schemas.order import (
     AdminOrderRead,
     OrderByClassroom,
     OrderByCourse,
+    OrderByLearningPath,
     OrderByMonth,
+    CancelPathOrderResult,
     OrderRead,
     OrderSummary,
 )
 from app.services.enrollment import enroll_user
+from app.services.path_purchase import cancel_path_order
 
 router = APIRouter(prefix="/api/admin", tags=["admin-payments"])
 
@@ -44,6 +48,7 @@ def _item_title_expr():
     return func.coalesce(
         Course.title,
         Classroom.title,
+        LearningPath.title + " career path",
         MockTestPack.exam_code + " mock tests",
         case((Order.premium_days.is_not(None), "Premium pass"), else_=None),
     )
@@ -66,6 +71,7 @@ def _orders_query(
         .outerjoin(Course, Course.id == Order.course_id)
         .outerjoin(Classroom, Classroom.id == Order.classroom_id)
         .outerjoin(MockTestPack, MockTestPack.id == Order.mock_test_pack_id)
+        .outerjoin(LearningPath, LearningPath.id == Order.learning_path_id)
     )
     if order_status is not None:
         query = query.where(Order.status == order_status)
@@ -91,6 +97,7 @@ def _orders_query(
             | cast(Order.id, String).ilike(term, escape=LIKE_ESCAPE)
             | Course.title.ilike(term, escape=LIKE_ESCAPE)
             | Classroom.title.ilike(term, escape=LIKE_ESCAPE)
+            | LearningPath.title.ilike(term, escape=LIKE_ESCAPE)
         )
     return query
 
@@ -201,6 +208,22 @@ async def delete_order(
     await db.commit()
 
 
+@router.post("/orders/{order_id}/cancel-path", response_model=CancelPathOrderResult)
+async def cancel_path_purchase(
+    order_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> CancelPathOrderResult:
+    """Undoes a career path purchase after the money was refunded in Razorpay
+    (no money moves here): see services/path_purchase.cancel_path_order."""
+    order = await db.get(Order, order_id)
+    if order is None or order.learning_path_id is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Career path order not found")
+    if order.status != OrderStatus.PAID:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Only a paid order can be cancelled")
+    return CancelPathOrderResult(**await cancel_path_order(db, order))
+
+
 @router.get("/orders/summary", response_model=OrderSummary)
 async def orders_summary(
     _admin: User = Depends(require_role(Role.ADMIN)),
@@ -245,6 +268,16 @@ async def orders_summary(
         )
     ).all()
 
+    by_path_rows = (
+        await db.execute(
+            select(Order.learning_path_id, LearningPath.title, func.sum(Order.amount), func.count(Order.id))
+            .join(LearningPath, LearningPath.id == Order.learning_path_id)
+            .where(paid)
+            .group_by(Order.learning_path_id, LearningPath.title)
+            .order_by(func.sum(Order.amount).desc())
+        )
+    ).all()
+
     month_expr = func.to_char(Order.paid_at, "YYYY-MM").label("month")
     by_month_rows = (
         await db.execute(
@@ -265,6 +298,12 @@ async def orders_summary(
         by_classroom=[
             OrderByClassroom(classroom_id=row[0], classroom_title=row[1], total_revenue=row[2], order_count=row[3])
             for row in by_classroom_rows
+        ],
+        by_learning_path=[
+            OrderByLearningPath(
+                learning_path_id=row[0], learning_path_title=row[1], total_revenue=row[2], order_count=row[3]
+            )
+            for row in by_path_rows
         ],
         by_month=[
             OrderByMonth(month=row[0], total_revenue=row[1], order_count=row[2])

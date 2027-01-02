@@ -7,6 +7,7 @@ import { DownloadIcon } from "@/components/ui/icons";
 import { StatTile } from "@/components/admin/stat-tile";
 import { RevenueByMonthChart } from "@/components/admin/revenue-by-month-chart";
 import { RevenueByCourseChart } from "@/components/admin/revenue-by-course-chart";
+import { RevenueByPathChart } from "@/components/admin/revenue-by-path-chart";
 import { RevenueByClassroomChart } from "@/components/admin/revenue-by-classroom-chart";
 import { AdminOrdersTable } from "@/components/admin/admin-orders-table";
 import { AdminOrdersFilters } from "@/components/admin/admin-orders-filters";
@@ -163,6 +164,11 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <section className="rounded-2xl border border-border bg-surface p-4">
             <h3 className="mb-4 font-semibold">Revenue by course</h3>
             <RevenueByCourseChart data={summary.by_course} />
+          </section>
+
+          <section className="rounded-2xl border border-border bg-surface p-4">
+            <h3 className="mb-4 font-semibold">Revenue by career path</h3>
+            <RevenueByPathChart data={summary.by_learning_path ?? []} />
           </section>
 
           <section className="rounded-2xl border border-border bg-surface p-4">

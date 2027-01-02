@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.course import Course
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
+from app.models.learning_path import LearningPath
 from app.models.order import Order
 from app.models.classroom import Classroom, ClassroomCourse
 from app.models.user import User
@@ -34,6 +35,9 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
 
         pack = await db.get(MockTestPack, order.mock_test_pack_id)
         item_title = f"{pack.exam_code} mock tests" if pack else "your mock tests"
+    elif order.learning_path_id is not None:
+        path = await db.get(LearningPath, order.learning_path_id)
+        item_title = f"{path.title} career path" if path else "your career path"
     elif order.classroom_id is not None:
         classroom = await db.get(Classroom, order.classroom_id)
         item_title = classroom.title if classroom else "your purchase"
@@ -74,27 +78,17 @@ async def award_rewards_after_enrollment(db: AsyncSession, user_id: UUID) -> boo
         return False
 
 
-async def enroll_user(
+async def grant_enrollment(
     db: AsyncSession,
     user_id: UUID,
     course_id: UUID,
     source: EnrollmentSource,
     order_id: UUID | None = None,
     classroom_batch_id: UUID | None = None,
-    *,
-    award_rewards: bool = True,
-) -> Enrollment:
-    """Idempotent: returns the existing owned ACTIVE enrollment if one exists.
-    A PREMIUM row (a course started on Premium) or a REVOKED row is turned
-    into this owned enrollment in place (same row, so progress is kept and the
-    unique user+course constraint is never hit); it then gets the same side
-    effects as a fresh enrollment. If a PREMIUM row is inserted concurrently
-    (a lesson view during payment verification), the insert's conflict is
-    caught and the row is upgraded instead, so a paid order never fails here.
-
-    ``award_rewards=False`` skips the post-enrollment milestone sweep; callers
-    enrolling into several courses at once (classrooms, carts) pass it and run
-    one sweep after the loop via award_rewards_after_enrollment."""
+) -> tuple[Enrollment, bool]:
+    """The enrollment row of enroll_user below, without its commit or side
+    effects, so several courses can be granted in one transaction (a career
+    path). Returns (enrollment, whether it was added or upgraded)."""
 
     async def _current() -> Enrollment | None:
         return await db.scalar(
@@ -117,7 +111,7 @@ async def enroll_user(
 
     enrollment = await _current()
     if enrollment is not None and _owned(enrollment):
-        return enrollment
+        return enrollment, False
     if enrollment is not None:
         _upgrade(enrollment)
     else:
@@ -136,8 +130,38 @@ async def enroll_user(
             if enrollment is None:
                 raise
             if _owned(enrollment):
-                return enrollment
+                return enrollment, False
             _upgrade(enrollment)
+    return enrollment, True
+
+
+async def enroll_user(
+    db: AsyncSession,
+    user_id: UUID,
+    course_id: UUID,
+    source: EnrollmentSource,
+    order_id: UUID | None = None,
+    classroom_batch_id: UUID | None = None,
+    *,
+    award_rewards: bool = True,
+) -> Enrollment:
+    """Idempotent: returns the existing owned ACTIVE enrollment if one exists.
+    A PREMIUM row (a course started on Premium) or a REVOKED row is turned
+    into this owned enrollment in place (same row, so progress is kept and the
+    unique user+course constraint is never hit); it then gets the same side
+    effects as a fresh enrollment. If a PREMIUM row is inserted concurrently
+    (a lesson view during payment verification), the insert's conflict is
+    caught and the row is upgraded instead, so a paid order never fails here.
+
+    ``award_rewards=False`` skips the post-enrollment milestone sweep; callers
+    enrolling into several courses at once (classrooms, carts) pass it and run
+    one sweep after the loop via award_rewards_after_enrollment."""
+
+    enrollment, changed = await grant_enrollment(
+        db, user_id, course_id, source, order_id=order_id, classroom_batch_id=classroom_batch_id
+    )
+    if not changed:
+        return enrollment
     # Enrolled students also get our email updates (new courses etc.).
     student = await db.get(User, user_id)
     if student is not None and student.email:
@@ -212,6 +236,12 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
     elif order.mock_test_pack_id is not None:
         # Nothing to enroll: a PAID order with the pack id is the access grant.
         pass
+    elif order.learning_path_id is not None:
+        from app.services.path_purchase import grant_path_order
+
+        await grant_path_order(db, order)
+        if not await award_rewards_after_enrollment(db, order.user_id):
+            await db.refresh(order)  # the rollback expired every loaded object
     elif order.classroom_id is not None:
         classroom = await db.get(Classroom, order.classroom_id, options=(CLASSROOM_ITEMS_OPTION,))
         await enroll_user_in_classroom(

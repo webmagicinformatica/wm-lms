@@ -279,7 +279,7 @@ export function OrdersCard({ user }: { user: AdminUserDetail }) {
               {user.orders.map((o) => (
                 <tr key={o.id} className="border-b border-border last:border-0">
                   <td className="py-2 pr-3">
-                    {o.course_title ?? o.classroom_title ?? "—"}
+                    {o.course_title ?? o.classroom_title ?? (o.learning_path_title ? `${o.learning_path_title} career path` : "—")}
                     {o.classroom_title && <span className="ml-1 text-xs text-muted">(classroom)</span>}
                   </td>
                   <td className="py-2 pr-3">{formatMoney(o.amount, o.currency)}</td>

@@ -12,6 +12,7 @@ from app.database import Base
 if TYPE_CHECKING:
     from app.models.course import Course
     from app.models.classroom import Classroom
+    from app.models.learning_path import LearningPath
 
 
 class OrderStatus(str, enum.Enum):
@@ -42,6 +43,10 @@ class Order(Base):
     mock_test_pack_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("mock_test_packs.id"), nullable=True, index=True
     )
+    # A whole career path in one payment (CP-01); what it gives is in OrderCourse.
+    learning_path_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("learning_paths.id"), nullable=True, index=True
+    )
     # Premium pass: days of Premium this order buys (30 or 365).
     premium_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # A mock-test pack unlocked with a referral reward credit (free order).
@@ -67,3 +72,17 @@ class Order(Base):
 
     course: Mapped["Course | None"] = relationship()
     classroom: Mapped["Classroom | None"] = relationship()
+    learning_path: Mapped["LearningPath | None"] = relationship()
+
+
+class OrderCourse(Base):
+    """A course a path order gives, and the part of the payment it stands for
+    (₹0 for courses already owned or not open yet). Written when checkout
+    starts; the amounts add up to the order's amount."""
+
+    __tablename__ = "order_courses"
+
+    order_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"), primary_key=True)
+    course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id"), primary_key=True, index=True)
+    position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    amount: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0, server_default="0")

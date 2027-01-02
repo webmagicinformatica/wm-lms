@@ -207,6 +207,21 @@ export async function moveLearningPathItemAction(
   redirect(editPath(id));
 }
 
+/** "Price" tab (CP-03): the whole career track in one payment; empty stops selling it. */
+export async function updateLearningPathPriceAction(id: string, formData: FormData) {
+  const price = String(formData.get("price") ?? "").trim();
+  try {
+    await apiFetch<LearningPath>(`/api/admin/learning-paths/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ price: price || null }),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  revalidatePath("/learning-paths", "layout");
+  redirect(`${editPath(id)}?tab=price`);
+}
+
 /** "Jobs" tab (PATH-08/09): roles shown on the public page and job title keywords. */
 export async function updateLearningPathJobsAction(id: string, formData: FormData) {
   try {

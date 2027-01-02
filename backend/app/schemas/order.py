@@ -41,6 +41,7 @@ class OrderRead(BaseModel):
     course_id: UUID | None
     classroom_id: UUID | None
     classroom_batch_id: UUID | None
+    learning_path_id: UUID | None = None
     cart_checkout_id: UUID | None
     amount: Decimal
     currency: str
@@ -82,6 +83,18 @@ class OrderByClassroom(BaseModel):
     order_count: int
 
 
+class OrderByLearningPath(BaseModel):
+    learning_path_id: UUID
+    learning_path_title: str
+    total_revenue: Decimal
+    order_count: int
+
+
+class CancelPathOrderResult(BaseModel):
+    removed: int
+    kept: int
+
+
 class OrderByMonth(BaseModel):
     month: str  # "YYYY-MM"
     total_revenue: Decimal
@@ -93,4 +106,5 @@ class OrderSummary(BaseModel):
     total_orders: int
     by_course: list[OrderByCourse]
     by_classroom: list[OrderByClassroom]
+    by_learning_path: list[OrderByLearningPath] = []
     by_month: list[OrderByMonth]

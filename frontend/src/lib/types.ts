@@ -688,6 +688,8 @@ export type LearningPath = {
   job_roles?: PathJobRole[];
   /** Lowercase words matched against job titles on the board. */
   job_keywords?: string[];
+  /** The whole path in one payment, INR (CP-01); null = not sold as a whole. */
+  price?: string | null;
 };
 
 /** A job a path or certification leads to (title <= 80, summary <= 200, experience <= 40 chars). */
@@ -715,6 +717,8 @@ export type LearningPathCatalogItem = {
   thumbnail_url: string | null;
   kind: LearningPathKind;
   course_count: number;
+  /** Price of the whole path while it is sold in one payment. */
+  price?: string | null;
   category: Category | null;
   tools: Tool[];
   certs: Tool[];
@@ -740,6 +744,23 @@ export type LearningPathMilestonePublic = {
   points: number;
 };
 
+/** The whole career path in one payment, for whoever is asking (CP-01). */
+export type PathOffer = {
+  /** "claim": nothing left to pay, courses still to add. "owned": every open course is theirs. */
+  state: "buy" | "claim" | "owned";
+  price: string;
+  /** Already paid for courses on this path; comes off the price. */
+  credit: string;
+  payable: string;
+  currency: string;
+  /** The open courses bought one at a time: all of them / the ones not owned yet. */
+  courses_total: string;
+  remaining_total: string;
+  open_count: number;
+  coming_soon_count: number;
+  owned_count: number;
+};
+
 export type LearningPathCatalogDetail = {
   /** Distinct students enrolled in any of its courses. */
   learner_count?: number;
@@ -759,6 +780,7 @@ export type LearningPathCatalogDetail = {
   prerequisites: string | null;
   faqs: LearningPathFaq[];
   milestones: LearningPathMilestonePublic[];
+  offer?: PathOffer | null;
 };
 
 /** One exam section from the official guide (admin-entered). */
@@ -1367,6 +1389,13 @@ export type OrderByClassroom = {
   order_count: number;
 };
 
+export type OrderByLearningPath = {
+  learning_path_id: string;
+  learning_path_title: string;
+  total_revenue: string;
+  order_count: number;
+};
+
 export type OrderByMonth = {
   month: string;
   total_revenue: string;
@@ -1378,6 +1407,7 @@ export type OrderSummary = {
   total_orders: number;
   by_course: OrderByCourse[];
   by_classroom: OrderByClassroom[];
+  by_learning_path?: OrderByLearningPath[];
   by_month: OrderByMonth[];
 };
 
@@ -1735,6 +1765,7 @@ export type AdminCartItemDetail = {
 
 export type AdminOrderDetail = {
   id: string;
+  learning_path_title?: string | null;
   course_id: string | null;
   course_title: string | null;
   classroom_id: string | null;
@@ -2134,6 +2165,8 @@ export type StudentEnrollmentSummary = {
   course_id: string;
   /** In My Learning through Premium (Phase 9a). */
   via_premium?: boolean;
+  /** Owned (with a career path) but not open yet. */
+  coming_soon?: boolean;
   slug: string;
   title: string;
   thumbnail_url: string | null;
@@ -2329,6 +2362,8 @@ export type AdminOrder = Order & {
   user_name: string;
   user_email: string;
   item_title: string | null;
+  /** Set for a whole career path (CP-03). */
+  learning_path_id?: string | null;
 };
 
 export type AdminOrderListResponse = Paginated<AdminOrder>;

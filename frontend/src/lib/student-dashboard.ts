@@ -129,7 +129,7 @@ export async function loadDashboard(): Promise<DashboardData> {
   const summaries = settled(summariesResult);
   // Summaries come most-recently-studied first, so the first unfinished one
   // is "where you left off".
-  const resume = summaries?.find((s) => s.status === "ACTIVE" && s.percent < 100);
+  const resume = summaries?.find((s) => s.status === "ACTIVE" && !s.coming_soon && s.percent < 100);
   const upNext = resume
     ? await apiFetch<UpNextLesson[]>(`/api/student/courses/${resume.course_id}/up-next?limit=3`).catch(() => null)
     : null;

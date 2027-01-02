@@ -28,7 +28,9 @@ export function MyCourseCard({
   const titleId = `my-course-${enrollment.enrollment_id}`;
 
   let status: string;
-  if (completed) {
+  if (enrollment.coming_soon) {
+    status = "Coming soon · yours when it opens";
+  } else if (completed) {
     status = certificate ? "Completed · certificate ready" : "Completed";
   } else if (enrollment.last_activity_at) {
     status = `Last lesson completed ${formatRelativeDate(enrollment.last_activity_at).toLowerCase()}`;
@@ -126,7 +128,7 @@ export function MyCourseCard({
           )
         ) : (
           <Link href={courseHref} className={`${ctaBase} border border-border hover:bg-background`}>
-            {enrollment.completed_count > 0 ? "Resume" : "Start course"}
+            {enrollment.coming_soon ? "See what's planned" : enrollment.completed_count > 0 ? "Resume" : "Start course"}
             <span className="sr-only">: {enrollment.title}</span>
           </Link>
         )}

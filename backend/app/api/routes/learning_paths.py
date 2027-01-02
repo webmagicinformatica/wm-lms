@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -6,14 +7,17 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.config import get_settings
 from app.core.deps import get_current_user_optional, require_role
 from app.core.slugify import slugify
 from app.database import get_db
-from app.services.site_features import require_feature
+from app.services.site_features import ensure_enrolment_open, get_site_features, require_feature
 from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.milestone import Milestone, MilestoneTriggerType
+from app.models.order import Order, OrderStatus, PaymentMethod
+from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.course import ReorderItem
 from app.schemas.learning_path import (
@@ -28,10 +32,16 @@ from app.schemas.learning_path import (
     LearningPathMilestonePublic,
     LearningPathRead,
     LearningPathUpdate,
+    PathOfferRead,
+    PathOrderCreate,
 )
+from app.schemas.order import OrderCreateResponse
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
 from app.services.catalog_course_items import path_course_item
 from app.services.course_progress import ItemCounts, completed_counts
+from app.services.enrollment import fulfill_order
+from app.services.path_purchase import order_lines, path_offer, reusable_order
+from app.services.razorpay_client import create_order_async as create_razorpay_order
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 from app.services.enrollment_stats import learning_path_learner_counts
 from app.services.topic_path import topic_path_for_course
@@ -156,6 +166,11 @@ async def update_learning_path(
             updates.pop(field)  # non-nullable columns: null means "leave as is"
     for field, value in updates.items():
         setattr(path, field, value)
+    if path.price is not None and path.kind != LearningPathKind.CAREER_TRACK:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Only career tracks can be sold as a whole. Clear the price first.",
+        )
     if tag_names is not None:
         path.tags = await get_or_create_tags(db, tag_names)
     merged_tools = await update_mixed_tools(db, path.tools, tool_names, cert_names)
@@ -173,6 +188,11 @@ async def delete_learning_path(
     db: AsyncSession = Depends(get_db),
 ) -> None:
     path = await _get_or_404(db, path_id)
+    if await db.scalar(select(Order.id).where(Order.learning_path_id == path.id).limit(1)) is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Cannot delete: people have bought (or started to buy) this path. Unpublish it instead.",
+        )
     await db.delete(path)
     await db.commit()
 
@@ -286,6 +306,7 @@ async def list_learning_paths_catalog(
         query = query.where(LearningPath.kind == kind)
     rows = (await db.execute(query)).all()
     learners = await learning_path_learner_counts(db, [path.id for path, _ in rows])
+    all_free = (await get_site_features(db)).all_courses_free
     return [
         LearningPathCatalogItem(
             id=path.id,
@@ -295,6 +316,7 @@ async def list_learning_paths_catalog(
             thumbnail_url=path.thumbnail_url,
             kind=path.kind,
             course_count=count,
+            price=path.price if path.kind == LearningPathKind.CAREER_TRACK and count and not all_free else None,
             learner_count=learners.get(path.id, 0),
             category=CategoryRead.model_validate(path.category) if path.category else None,
             tools=[ToolRead.model_validate(t) for t in path.tool_items],
@@ -346,6 +368,7 @@ async def get_learning_path_catalog(
             .order_by(Milestone.points, Milestone.created_at)
         )
     )
+    offer = await path_offer(db, path, user)
     return LearningPathCatalogDetail(
         id=path.id,
         title=path.title,
@@ -364,6 +387,95 @@ async def get_learning_path_catalog(
         faqs=path.faqs or [],
         milestones=[LearningPathMilestonePublic.model_validate(m, from_attributes=True) for m in milestones],
         learner_count=(await learning_path_learner_counts(db, [path.id])).get(path.id, 0),
+        offer=PathOfferRead(
+            state=offer.state,
+            price=offer.price,
+            credit=offer.credit,
+            payable=offer.payable,
+            currency=offer.currency,
+            courses_total=offer.courses_total,
+            remaining_total=offer.remaining_total,
+            open_count=len(offer.open_courses),
+            coming_soon_count=len(offer.courses) - len(offer.open_courses),
+            owned_count=len(offer.owned_ids),
+        )
+        if offer
+        else None,
+    )
+
+
+@router.post("/learning-paths/{path_id}/order", response_model=OrderCreateResponse, status_code=status.HTTP_201_CREATED)
+async def order_learning_path(
+    path_id: UUID,
+    payload: PathOrderCreate,
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> OrderCreateResponse:
+    """Starts buying a whole career path (CP-01), or adds its remaining courses
+    at once when the learner has nothing left to pay. Paying is confirmed by
+    the same verify call, webhook and reconcile loop as any other order."""
+    await ensure_enrolment_open(db, user)
+    path = await db.get(LearningPath, path_id)
+    if path is None or path.status != LearningPathStatus.PUBLISHED:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Learning path not found")
+    # One at a time per learner, so a double click can't make two ₹0 orders.
+    await db.execute(select(func.pg_advisory_xact_lock(func.hashtext(f"path-order:{user.id}"))))
+    offer = await path_offer(db, path, user)
+    if offer is None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This path isn't sold as a whole right now.")
+    if offer.state == "owned":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Already owned")
+    if payload.expected_amount != offer.payable:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Price changed")
+
+    if offer.state == "claim":
+        order = Order(
+            user_id=user.id, learning_path_id=path.id, amount=0, currency=offer.currency,
+            status=OrderStatus.PAID, payment_method=PaymentMethod.FREE, paid_at=datetime.now(timezone.utc),
+        )
+        db.add(order)
+        await db.flush()
+        for line in order_lines(offer):
+            line.order_id = order.id
+            db.add(line)
+        await db.flush()
+        await fulfill_order(db, order)
+        return OrderCreateResponse(status="free", order_id=order.id, amount=order.amount, currency=order.currency)
+
+    key_id = get_settings().razorpay_key_id
+    pending = await reusable_order(db, user.id, path.id, offer)
+    if pending is not None:
+        razorpay_id = await db.scalar(
+            select(RazorpayPayment.razorpay_order_id).where(RazorpayPayment.order_id == pending.id)
+        )
+        if razorpay_id is not None:
+            return OrderCreateResponse(
+                status="pending", order_id=pending.id, amount=pending.amount, currency=pending.currency,
+                razorpay_order_id=razorpay_id, razorpay_key_id=key_id,
+            )
+
+    order = Order(
+        user_id=user.id, learning_path_id=path.id, amount=offer.payable, currency=offer.currency,
+        status=OrderStatus.CREATED, payment_method=PaymentMethod.RAZORPAY,
+    )
+    db.add(order)
+    await db.flush()
+    for line in order_lines(offer):
+        line.order_id = order.id
+        db.add(line)
+    razorpay_order = await create_razorpay_order(int(offer.payable * 100), offer.currency, receipt=str(order.id))
+    db.add(
+        RazorpayPayment(
+            order_id=order.id,
+            razorpay_order_id=razorpay_order["id"],
+            status=RazorpayPaymentStatus.CREATED,
+            raw_payload=razorpay_order,
+        )
+    )
+    await db.commit()
+    return OrderCreateResponse(
+        status="pending", order_id=order.id, amount=order.amount, currency=order.currency,
+        razorpay_order_id=razorpay_order["id"], razorpay_key_id=key_id,
     )
 
 

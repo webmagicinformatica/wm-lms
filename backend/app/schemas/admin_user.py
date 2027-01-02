@@ -137,6 +137,7 @@ class AdminCartItemDetail(BaseModel):
 
 class AdminOrderDetail(BaseModel):
     id: UUID
+    learning_path_title: str | None = None
     course_id: UUID | None
     course_title: str | None
     classroom_id: UUID | None

@@ -89,6 +89,7 @@ export default async function LearningPathsPage({
                   tools={path.tools}
                   certs={path.certs}
                   courseCount={path.course_count}
+                  price={path.price ? { currency: "INR", price: path.price } : undefined}
                   cornerBadge={path.kind === "CAREER_TRACK" ? "Career Track" : "By Technology"}
                   ctaLabel={path.kind === "CAREER_TRACK" ? "View Track" : "View Path"}
                 />
