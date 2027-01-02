@@ -84,18 +84,20 @@ class World:
     async def own(self, course_id, paid=None, source="PAID"):
         """An enrolment; with `paid`, from a PAID order of that amount."""
         from app.models.enrollment import Enrollment, EnrollmentSource
-        from app.models.order import Order, OrderStatus, PaymentMethod
 
-        order_id = None
-        if paid is not None:
-            o = Order(user_id=self.uid, course_id=course_id, amount=D(paid), currency="INR",
-                      status=OrderStatus.PAID, payment_method=PaymentMethod.RAZORPAY, paid_at=datetime.now(timezone.utc))
-            self.db.add(o)
-            await self.db.flush()
-            order_id = o.id
+        order_id = await self.paid_order(course_id, paid) if paid is not None else None
         self.db.add(Enrollment(user_id=self.uid, course_id=course_id, source=EnrollmentSource(source), order_id=order_id))
         await self.db.commit()
         return order_id
+
+    async def paid_order(self, course_id, amount):
+        from app.models.order import Order, OrderStatus, PaymentMethod
+
+        o = Order(user_id=self.uid, course_id=course_id, amount=D(amount), currency="INR",
+                  status=OrderStatus.PAID, payment_method=PaymentMethod.RAZORPAY, paid_at=datetime.now(timezone.utc))
+        self.db.add(o)
+        await self.db.commit()
+        return o.id
 
     async def second_path(self, price, course_ids):
         """A second career track; offer() and order() use it from now on."""
@@ -450,6 +452,39 @@ def test_undo_a_single_course_that_paid_for_a_path(scenario):
 
 
 @needs_db
+def test_undo_keeps_a_claim_another_payment_still_covers(scenario):
+    async def t(w):
+        from sqlalchemy import select
+
+        from app.models.order import OrderCredit
+
+        first = await w.own(w.c, paid=300)
+        again = await w.paid_order(w.c, 300)  # paid twice for the same course
+        claim = uuid.UUID((await w.order(0)).json()["order_id"])
+        assert await w.undo(first) == {"removed": 0, "kept": 1, "also_undone": 0, "flagged": 0}
+        assert len(await w.enrolled()) == 4
+        assert await w.db.scalar(select(OrderCredit.source_order_id).where(OrderCredit.order_id == claim)) == again
+        assert await w.undo(again) == {"removed": 4, "kept": 0, "also_undone": 1, "flagged": 0}
+
+    scenario(t)
+
+
+@needs_db
+def test_paying_for_a_granted_course_counts(scenario):
+    async def t(w):
+        from app.models.enrollment import EnrollmentSource
+        from app.services.enrollment import enroll_user
+
+        await w.own(w.a, source="MANUAL")
+        oid = await w.paid_order(w.a, 100)
+        assert D((await w.offer())["credit"]) == 0
+        await enroll_user(w.db, w.uid, w.a, EnrollmentSource.PAID, order_id=oid)
+        assert D((await w.offer())["credit"]) == 100
+
+    scenario(t)
+
+
+@needs_db
 def test_a_refunded_course_bought_again_counts_once(scenario):
     async def t(w):
         from sqlalchemy import delete
@@ -512,7 +547,47 @@ def test_payments_that_no_longer_add_up_get_a_note(scenario):
         await w.verify(one)
         await w.verify(two)
         assert await w.note(one["order_id"]) is None
-        assert "Gave nothing new" in await w.note(two["order_id"])
+        assert "Paid ₹300.00 too much" in await w.note(two["order_id"])  # it did add a coming-soon course
+
+    async def same_thing_twice(w):
+        from sqlalchemy import update
+
+        from app.models.order import Order
+
+        one = (await w.order(300)).json()
+        await w.db.execute(update(Order).where(Order.id == uuid.UUID(one["order_id"]))
+                           .values(created_at=datetime.now(timezone.utc) - timedelta(hours=25)))
+        await w.db.commit()
+        two = (await w.order(300)).json()
+        assert one["order_id"] != two["order_id"]
+        await w.verify(two)
+        await w.verify(one)
+        assert "Gave nothing new" in await w.note(one["order_id"])
+        assert (await w.undo(one["order_id"]))["removed"] == 0
+        assert len(await w.enrolled()) == 4
+
+    async def last_course_bought_meanwhile(w):
+        await w.own(w.a, paid=100)
+        await w.own(w.b, source="FREE")
+        body = (await w.order(200)).json()
+        await w.own(w.c, paid=150)
+        await w.verify(body)
+        assert "Paid ₹150.00 too much" in await w.note(body["order_id"])
+        assert w.soon in await w.enrolled()
+
+    async def single_paid_after_the_path(w):
+        from app.models.course import Course
+        from app.models.order import Order, OrderStatus, PaymentMethod
+        from app.services.enrollment import fulfill_order
+
+        single = Order(user_id=w.uid, course_id=w.a, amount=D(100), currency="INR", status=OrderStatus.PAID,
+                       payment_method=PaymentMethod.RAZORPAY, paid_at=datetime.now(timezone.utc))
+        await w.buy(300)
+        w.db.add(single)
+        await w.db.commit()
+        await fulfill_order(w.db, single)
+        assert "Gave nothing new" in await w.note(single.id)
+        assert await w.db.get(Course, w.a) is not None
 
     async def bought_meanwhile(w):
         body = (await w.order(300)).json()
@@ -535,7 +610,7 @@ def test_payments_that_no_longer_add_up_get_a_note(scenario):
         await w.verify(body)
         assert await w.note(body["order_id"]) is None  # they paid what the page showed
 
-    for case in (t, bought_meanwhile, refunded_meanwhile, price_changed_meanwhile):
+    for case in (t, same_thing_twice, last_course_bought_meanwhile, single_paid_after_the_path, bought_meanwhile, refunded_meanwhile, price_changed_meanwhile):
         scenario(case)
 
 

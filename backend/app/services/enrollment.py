@@ -161,6 +161,10 @@ async def enroll_user(
         db, user_id, course_id, source, order_id=order_id, classroom_batch_id=classroom_batch_id
     )
     if not changed:
+        if order_id is not None and source != EnrollmentSource.FREE and enrollment.order_id is None:
+            # Granted before, paid for now: the payment belongs to this enrolment.
+            enrollment.order_id = order_id
+            await db.commit()
         return enrollment
     # Enrolled students also get our email updates (new courses etc.).
     student = await db.get(User, user_id)
@@ -253,13 +257,19 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
             classroom_batch_id=order.classroom_batch_id,
         )
     else:
-        await enroll_user(
+        enrollment = await enroll_user(
             db,
             order.user_id,
             order.course_id,
             EnrollmentSource.PAID,
             order_id=order.id,
         )
+        if order.amount > 0 and enrollment.order_id != order.id:
+            # Already theirs from another purchase, e.g. its career path paid in another tab.
+            from app.services.path_purchase import nothing_new_note
+
+            order.note = nothing_new_note(order)
+            await db.commit()
 
     await send_purchase_confirmation(db, order)
 

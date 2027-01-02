@@ -18,7 +18,7 @@ Usage: python -m app.scripts.retire_course <old-slug> <main-slug> [--apply]
 import asyncio
 import sys
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.database import AsyncSessionLocal
 from app.models.certification import Certification, CertificationCourse
@@ -26,6 +26,7 @@ from app.models.course import Course, CourseStatus
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
 from app.models.homepage import FeaturedCourse
 from app.models.learning_path import LearningPathCourse
+from app.models.order import OrderCourse
 
 
 async def _move_links(
@@ -83,6 +84,18 @@ async def run(old_slug: str, new_slug: str, apply: bool) -> None:
                 log.append(
                     f"MOVE exam-domain links of certification {cert.slug} -> {new.slug}"
                 )
+
+        # Career path purchases that listed it now list the main course, so their
+        # share of the payment still counts (services/path_purchase).
+        has_new = select(OrderCourse.order_id).where(OrderCourse.course_id == new.id)
+        moved = await db.execute(
+            update(OrderCourse)
+            .where(OrderCourse.course_id == old.id, OrderCourse.order_id.not_in(has_new))
+            .values(course_id=new.id)
+            .execution_options(synchronize_session=False)
+        )
+        if moved.rowcount:
+            log.append(f"MOVE {moved.rowcount} career path purchase line(s) -> {new.slug}")
 
         enrolled = (
             await db.scalars(

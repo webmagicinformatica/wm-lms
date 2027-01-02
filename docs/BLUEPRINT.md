@@ -3265,9 +3265,12 @@ Improved before building:
 - **Everything open already owned:** "You own this path", no buy button.
 - **The price on the page is the price charged:** the button sends the amount it showed; if it changed, checkout
   refuses and the page reloads.
-- **Refunds:** the money goes back in Razorpay, as today. Admin → Orders gets **Undo** on a
-  path order: the order becomes Cancelled (out of revenue, no credit) and the courses it gave are removed, except
-  ones another paid order covers or Premium opens.
+- **Refunds:** the money goes back in Razorpay, as today. Admin → Orders gets **Undo** on
+  course and path orders: the order becomes Cancelled (out of revenue, no credit) and the courses it gave are removed,
+  except ones another paid order covers or Premium opens. `order_credits` records which payments a path's discount came
+  from, so undoing one also undoes the ₹0 path orders it covered and puts a note on partly paid ones (found in review).
+- **Payments that no longer add up** (paid twice from two tabs, a course bought while the window was open): the
+  learner always gets the courses, and the order gets a note for the admin.
 - **Reports:** a path order counts once, under "Career path"; it is not spread into the per-course revenue table.
 - **Premium's extras stay in Premium** (mock tests, jobs, CV builder, mock interviews), and the page says so.
 - **Launch:** price and FAQ wording sit together in the path's data file, so `update_learning_path` switches on both

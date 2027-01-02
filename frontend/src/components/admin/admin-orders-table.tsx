@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 
 import { bulkDeleteOrdersAction, clearOrderNoteAction, undoOrderAction } from "@/app/admin/orders/actions";
 import { AdminOrder, OrderStatus } from "@/lib/types";
@@ -180,55 +180,101 @@ export function AdminOrdersTable({
               {orders.map((order) => {
                 const selected = selection.isSelected(order.id);
                 return (
-                  <tr
-                    key={order.id}
-                    className={`border-b border-border last:border-0 ${selected ? "bg-accent/5" : "hover:bg-background/60"}`}
-                  >
-                    <td className="py-3 pl-4">
-                      <RowCheckbox
-                        checked={selected}
-                        onChange={() => selection.toggle(order.id)}
-                        label={`Select order ${shortId(order.id)}`}
-                      />
-                    </td>
-                    <td className="px-4 py-3 font-mono text-xs text-muted" title={order.id}>
-                      #{shortId(order.id)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs font-semibold"
-                        >
-                          {initials(order.user_name)}
-                        </span>
-                        <span className="flex min-w-0 flex-col">
-                          <Link
-                            href={`/admin/users/${order.user_id}`}
-                            className="truncate font-medium hover:underline focus-visible:outline-2 focus-visible:outline-accent"
+                  <Fragment key={order.id}>
+                    <tr
+                      className={`${order.note ? "" : "border-b border-border last:border-0"} ${selected ? "bg-accent/5" : "hover:bg-background/60"}`}
+                    >
+                      <td className="py-3 pl-4">
+                        <RowCheckbox
+                          checked={selected}
+                          onChange={() => selection.toggle(order.id)}
+                          label={`Select order ${shortId(order.id)}`}
+                        />
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs text-muted" title={order.id}>
+                        #{shortId(order.id)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs font-semibold"
                           >
-                            {order.user_name}
-                          </Link>
-                          <span className="truncate text-xs text-muted">{order.user_email}</span>
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-col gap-1">
-                        <span>{order.item_title ?? "—"}</span>
-                        <span className="flex flex-wrap gap-1.5 text-xs text-muted">
-                          {order.learning_path_id ? "Career path" : order.classroom_id ? "Classroom" : "Course"}
-                          {order.cart_checkout_id && (
-                            <span
-                              className="rounded-full border border-border px-1.5"
-                              title={`Cart checkout ${order.cart_checkout_id}`}
+                            {initials(order.user_name)}
+                          </span>
+                          <span className="flex min-w-0 flex-col">
+                            <Link
+                              href={`/admin/users/${order.user_id}`}
+                              className="truncate font-medium hover:underline focus-visible:outline-2 focus-visible:outline-accent"
                             >
-                              Cart #{order.cart_checkout_id.slice(0, 8)}
-                            </span>
-                          )}
+                              {order.user_name}
+                            </Link>
+                            <span className="truncate text-xs text-muted">{order.user_email}</span>
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-col gap-1">
+                          <span>{order.item_title ?? "—"}</span>
+                          <span className="flex flex-wrap gap-1.5 text-xs text-muted">
+                            {order.learning_path_id ? "Career path" : order.classroom_id ? "Classroom" : "Course"}
+                            {order.cart_checkout_id && (
+                              <span
+                                className="rounded-full border border-border px-1.5"
+                                title={`Cart checkout ${order.cart_checkout_id}`}
+                              >
+                                Cart #{order.cart_checkout_id.slice(0, 8)}
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 font-semibold whitespace-nowrap">
+                        {formatMoney(order.amount, order.currency)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[order.status]}`}>
+                          {STATUS_LABELS[order.status]}
                         </span>
-                        {order.note && (
-                          <div className="flex max-w-xs flex-col items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-xs leading-normal">
+                      </td>
+                      <td className="px-4 py-3 text-muted">{METHOD_LABELS[order.payment_method] ?? order.payment_method}</td>
+                      <td className="px-4 py-3 text-xs whitespace-nowrap text-muted">
+                        <div>{formatDate(order.created_at)}</div>
+                        {order.paid_at && order.status === "PAID" && (
+                          <div title="Paid at">Paid {formatDate(order.paid_at)}</div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center justify-end gap-2">
+                          {(order.learning_path_id || order.course_id) && order.status === "PAID" && (
+                            <button
+                              type="button"
+                              disabled={isPending}
+                              onClick={() => setCancelId(order.id)}
+                              aria-label={`Undo purchase ${shortId(order.id)}`}
+                              title="After a refund: cancel the order and take its courses back"
+                              className="min-h-9 rounded-lg border border-border px-2.5 text-xs font-medium whitespace-nowrap text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
+                            >
+                              Undo…
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            aria-label={`Delete order ${shortId(order.id)}`}
+                            disabled={isPending}
+                            onClick={() => setConfirmIds([order.id])}
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted hover:bg-danger/10 hover:text-danger focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
+                          >
+                            <TrashIcon className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    {order.note && (
+                      <tr className="border-b border-border last:border-0">
+                        <td />
+                        <td colSpan={8} className="px-4 pb-4">
+                          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm">
                             <span>
                               <strong className="text-warning">Check: </strong>
                               {order.note}
@@ -238,55 +284,15 @@ export function AdminOrdersTable({
                               disabled={isPending}
                               aria-label={`Mark the note on order ${shortId(order.id)} as done`}
                               onClick={() => startTransition(async () => setMessage(await clearOrderNoteAction(order.id)))}
-                              className="min-h-8 rounded-md border border-border bg-surface px-2.5 font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
+                              className="min-h-9 rounded-lg border border-border bg-surface px-3 text-xs font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
                             >
                               Done
                             </button>
                           </div>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 font-semibold whitespace-nowrap">
-                      {formatMoney(order.amount, order.currency)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[order.status]}`}>
-                        {STATUS_LABELS[order.status]}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-muted">{METHOD_LABELS[order.payment_method] ?? order.payment_method}</td>
-                    <td className="px-4 py-3 text-xs whitespace-nowrap text-muted">
-                      <div>{formatDate(order.created_at)}</div>
-                      {order.paid_at && order.status === "PAID" && (
-                        <div title="Paid at">Paid {formatDate(order.paid_at)}</div>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-2">
-                        {(order.learning_path_id || order.course_id) && order.status === "PAID" && (
-                          <button
-                            type="button"
-                            disabled={isPending}
-                            onClick={() => setCancelId(order.id)}
-                            aria-label={`Undo purchase ${shortId(order.id)}`}
-                            title="After a refund: cancel the order and take its courses back"
-                            className="min-h-9 rounded-lg border border-border px-2.5 text-xs font-medium whitespace-nowrap text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
-                          >
-                            Undo…
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          aria-label={`Delete order ${shortId(order.id)}`}
-                          disabled={isPending}
-                          onClick={() => setConfirmIds([order.id])}
-                          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted hover:bg-danger/10 hover:text-danger focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
-                        >
-                          <TrashIcon className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 );
               })}
             </tbody>

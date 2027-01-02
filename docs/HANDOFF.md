@@ -1040,6 +1040,15 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   again.", code: "payment_provider_slow"}`, logs it (source `razorpay`), and the checkout buttons show that text
   (`frontend/src/lib/payment-errors.ts`). The SDK's own retry stays off (it retries POSTs blindly). Read-only check
   for paid-but-not-fulfilled: admin script `payment_reconcile_check`.
+- **Whole career paths (CP-xx, 2 Jan 2027).** `services/path_purchase.py`. A path purchase is one `Order` with
+  `learning_path_id`, settled by `settle_order` like the rest. Written at checkout: `order_courses` (the courses it
+  gives, with each one's share of the payment) and `order_credits` (which earlier orders its discount came from).
+  `path_offer` works out price, credit and state (`buy`, `claim` at ₹0, `owned`); `credit_sources` counts an order only
+  while the enrolment it gave is active. `grant_path_order` enrols in every course, coming soon included, in one
+  commit with the PAID mark, and writes `orders.note` when the payment no longer adds up (paid twice, bought a course
+  meanwhile). `undo_order` (`POST /api/admin/orders/{id}/undo`, single course or path) cancels after a refund and
+  follows `order_credits`. Checkout, settlement and undo share one advisory lock per learner. Prices live in
+  `learning_paths.price`, set by `update_learning_path` or the path's Price tab. Tests: `test_path_purchase_db.py`.
 - **Payments settle once, from three places (PAY-01, 24 Dec; owner-approved before merge).** A one-time order
   (course, Premium pass, mock-test pack) becomes PAID through `services/payment_settlement.settle_order`: one
   conditional UPDATE (status CREATED or FAILED only, so CANCELLED never flips), so the browser's verify call, the `payment.captured` webhook and the

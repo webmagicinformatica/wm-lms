@@ -58,6 +58,7 @@ export default async function MyCoursesPage({
   const completed = active.filter(isCompleted);
   // A course that hasn't opened yet is listed under "All" only.
   const inProgress = active.filter((e) => !isCompleted(e) && !e.coming_soon);
+  const comingSoonCount = active.filter((e) => e.coming_soon && !isCompleted(e)).length;
   const counts = { progress: inProgress.length, completed: completed.length, all: active.length };
   const byTab = tab === "progress" ? inProgress : tab === "completed" ? completed : active;
   const needle = q.toLowerCase();
@@ -148,7 +149,9 @@ export default async function MyCoursesPage({
                   title="Nothing in progress"
                   action={{ href: "/courses", label: "Find your next course" }}
                 >
-                  You&apos;ve completed every course you&apos;re enrolled in. Nice work.
+                  {comingSoonCount > 0
+                    ? "You've finished every course that's open. Nice work."
+                    : "You've completed every course you're enrolled in. Nice work."}
                 </EmptyState>
               )
             ) : (
@@ -168,6 +171,14 @@ export default async function MyCoursesPage({
                   ))}
                 </ul>
               </>
+            )}
+            {tab === "progress" && !q && comingSoonCount > 0 && (
+              <p className="mt-4 rounded-xl border border-border bg-surface px-4 py-3 text-sm text-muted">
+                {comingSoonCount === 1 ? "1 more course is yours when it opens." : `${comingSoonCount} more courses are yours when they open.`}{" "}
+                <Link href="/student/my-courses?tab=all" className="font-medium text-accent underline hover:text-accent-hover">
+                  See all your courses
+                </Link>
+              </p>
             )}
           </section>
         </>

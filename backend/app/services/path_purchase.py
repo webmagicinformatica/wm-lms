@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import ROUND_DOWN, Decimal
 from uuid import UUID, uuid4
 
-from sqlalchemy import and_, exists, func, or_, select, true, update
+from sqlalchemy import and_, delete, exists, func, or_, select, true, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -249,6 +249,30 @@ async def reusable_order(db: AsyncSession, user_id: UUID, path_id: UUID, offer: 
     return order if same else None
 
 
+def nothing_new_note(order: Order) -> str:
+    return (
+        "Gave nothing new: the learner already owned everything in it, probably from paying twice. "
+        f"Refund ₹{order.amount} in Razorpay, then undo this purchase."
+    )
+
+
+async def _due_now(db: AsyncSession, order: Order) -> tuple[Decimal, list[tuple[UUID, Decimal]]]:
+    """What a path order should have cost, at the path price of its checkout,
+    given the other payments that stand now; and where that discount comes from."""
+    course_ids = set(await db.scalars(select(OrderCourse.course_id).where(OrderCourse.order_id == order.id)))
+    then = await db.scalar(
+        select(func.coalesce(func.sum(OrderCredit.amount), 0)).where(OrderCredit.order_id == order.id)
+    )
+    due, used = order.amount + then, []
+    for source_id, amount in await credit_sources(
+        db, order.user_id, course_ids, order.learning_path_id, exclude=order.id
+    ):
+        if min(amount, due) > 0:
+            used.append((source_id, min(amount, due)))
+            due -= min(amount, due)
+    return due, used
+
+
 async def _settlement_note(db: AsyncSession, order: Order) -> str | None:
     """Compares a just-paid order with what the learner would owe now: they may
     have bought a course, or had one refunded, while the payment window was
@@ -260,24 +284,14 @@ async def _settlement_note(db: AsyncSession, order: Order) -> str | None:
             select(OrderCourse.course_id, OrderCourse.amount).where(OrderCourse.order_id == order.id)
         )
     ).all()
-    charged_for = {cid for cid, amount in lines if amount > 0}
-    if charged_for and charged_for <= await owned_course_ids(db, order.user_id, charged_for):
-        return (
-            f"Gave nothing new: the learner already owned these courses, probably from paying twice. "
-            f"Refund ₹{order.amount} in Razorpay, then undo this purchase."
-        )
-    then = await db.scalar(
-        select(func.coalesce(func.sum(OrderCredit.amount), 0)).where(OrderCredit.order_id == order.id)
-    )
-    price = order.amount + then
-    sources = await credit_sources(
-        db, order.user_id, {cid for cid, _ in lines}, order.learning_path_id, exclude=order.id
-    )
-    due = max(price - sum((amount for _, amount in sources), ZERO), ZERO)
+    given = {cid for cid, _ in lines}
+    if given <= await owned_course_ids(db, order.user_id, given):
+        return nothing_new_note(order)
+    due, _ = await _due_now(db, order)
     if due < order.amount:
         return (
-            f"Paid ₹{order.amount - due} too much: the learner bought a course of this path while this payment "
-            "was open. Refund the difference in Razorpay."
+            f"Paid ₹{order.amount - due} too much: the learner bought courses of this path while this payment was "
+            f"open. Refund ₹{order.amount - due} in Razorpay and keep the purchase."
         )
     if due > order.amount:
         return f"Paid ₹{due - order.amount} too little: an earlier purchase was undone while this payment was open."
@@ -318,74 +332,36 @@ async def grant_path_order(db: AsyncSession, order: Order) -> None:
     await db.commit()
 
 
-async def undo_order(db: AsyncSession, order: Order) -> dict[str, int]:
-    """After a refund in Razorpay of a single course or a career path: the order
-    becomes CANCELLED (out of revenue, no credit) and the courses it gave are
-    taken back. Progress is kept.
-
-    Path orders whose discount came from it are followed up: one that cost
-    nothing is undone too (the learner can add those courses again at the right
-    price); one that was partly paid stays, with a note for the admin.
-
-    A course stays when another standing order covers it (it moves to that
-    order) or a live Premium pass opens it (it becomes a Premium course)."""
-    from app.services.premium import has_premium
-
-    await lock_path_orders(db, order.user_id)
-    undone: dict[UUID, datetime | None] = {}
-    flagged: set[UUID] = set()
-    queue = [order.id]
-    while queue:
-        order_id = queue.pop()
-        row = (
-            await db.execute(
-                update(Order)
-                .where(Order.id == order_id, Order.status == OrderStatus.PAID)
-                .values(status=OrderStatus.CANCELLED, note=None)
-                .returning(Order.id, Order.paid_at)
-            )
-        ).first()
-        if row is None:
-            continue
-        undone[row.id] = row.paid_at
-        dependents = (
-            await db.execute(
-                select(Order, OrderCredit.amount)
-                .join(OrderCredit, OrderCredit.order_id == Order.id)
-                .where(OrderCredit.source_order_id == order_id, Order.status == OrderStatus.PAID)
-            )
-        ).all()
-        for dependent, credit in dependents:
-            if dependent.amount <= 0:
-                queue.append(dependent.id)
-                continue
-            text = f"₹{credit} of its discount came from order #{str(order_id)[:8].upper()}, which was undone."
-            dependent.note = f"{dependent.note} {text}" if dependent.note else text
-            flagged.add(dependent.id)
-    await db.flush()
-    if not undone:
-        return {"removed": 0, "kept": 0, "also_undone": 0, "flagged": 0}
-
-    buyer = await db.get(User, order.user_id)
-    premium = buyer is not None and await has_premium(db, buyer)
+async def _cancel_and_take_back(db: AsyncSession, order: Order, premium: bool) -> set[UUID] | None:
+    """Cancels one PAID order and takes back the courses it gave; returns the
+    enrolments it touched, or None if the order wasn't PAID. A course stays
+    when another standing order covers it (it moves to that order) or a live
+    Premium pass opens it (it becomes a Premium course)."""
+    won = await db.scalar(
+        update(Order)
+        .where(Order.id == order.id, Order.status == OrderStatus.PAID)
+        .values(status=OrderStatus.CANCELLED, note=None)
+        .returning(Order.id)
+    )
+    if won is None:
+        return None
     rows = (
         await db.execute(
             select(Enrollment, Course.included_in_subscription)
             .join(Course, Course.id == Enrollment.course_id)
-            .where(Enrollment.order_id.in_(undone), Enrollment.status == EnrollmentStatus.ACTIVE)
+            .where(Enrollment.order_id == order.id, Enrollment.status == EnrollmentStatus.ACTIVE)
         )
     ).all()
-    removed = kept = 0
     for enrollment, in_premium in rows:
         gives_it = exists().where(OrderCourse.order_id == Order.id, OrderCourse.course_id == enrollment.course_id)
-        # Only orders paid after the undone one: the course wasn't theirs when
-        # that one gave it, so an older order for it was refunded before.
+        # Only orders paid after this one: the course wasn't theirs when this
+        # one gave it, so an older order for it was refunded before.
         other = await db.scalar(
             select(Order.id)
             .where(
                 Order.user_id == order.user_id,
                 Order.status == OrderStatus.PAID,
-                Order.paid_at > undone[enrollment.order_id],
+                Order.paid_at > order.paid_at,
                 or_(Order.course_id == enrollment.course_id, gives_it),
             )
             .order_by(Order.paid_at)
@@ -393,12 +369,65 @@ async def undo_order(db: AsyncSession, order: Order) -> dict[str, int]:
         )
         if other is not None:
             enrollment.order_id = other
-            kept += 1
         elif premium and in_premium:
             enrollment.source, enrollment.order_id = EnrollmentSource.PREMIUM, None
-            kept += 1
         else:
             enrollment.status = EnrollmentStatus.REVOKED
-            removed += 1
+    await db.flush()
+    return {enrollment.id for enrollment, _ in rows}
+
+
+async def undo_order(db: AsyncSession, order: Order) -> dict[str, int]:
+    """After a refund in Razorpay of a single course or a career path: the order
+    becomes CANCELLED (out of revenue, no credit) and the courses it gave are
+    taken back. Progress is kept.
+
+    Path orders whose discount came from it are worked out again with the
+    payments that are left. If they no longer add up, one that cost nothing is
+    undone too (the learner can add those courses again at the right price) and
+    one that was partly paid stays, with a note for the admin."""
+    from app.services.premium import has_premium
+
+    await lock_path_orders(db, order.user_id)
+    await db.refresh(order)
+    buyer = await db.get(User, order.user_id)
+    premium = buyer is not None and await has_premium(db, buyer)
+    touched = await _cancel_and_take_back(db, order, premium)
+    if touched is None:
+        return {"removed": 0, "kept": 0, "also_undone": 0, "flagged": 0}
+
+    dependents = (
+        await db.scalars(
+            select(Order)
+            .join(OrderCredit, OrderCredit.order_id == Order.id)
+            .where(OrderCredit.source_order_id == order.id, Order.status == OrderStatus.PAID)
+            .order_by(Order.paid_at)
+        )
+    ).all()
+    also_undone = flagged = 0
+    for dependent in dependents:
+        due, sources = await _due_now(db, dependent)
+        short = due - dependent.amount
+        if short >= MIN_CHARGE and dependent.amount <= 0:
+            touched |= await _cancel_and_take_back(db, dependent, premium) or set()
+            also_undone += 1
+            continue
+        if short >= MIN_CHARGE:
+            text = f"₹{short} of its discount came from order #{str(order.id)[:8].upper()}, which was undone."
+            dependent.note = f"{dependent.note} {text}" if dependent.note else text
+            flagged += 1
+            continue
+        # Other payments cover it: its discount comes from those now.
+        await db.execute(delete(OrderCredit).where(OrderCredit.order_id == dependent.id))
+        db.add_all(OrderCredit(order_id=dependent.id, source_order_id=sid, amount=a) for sid, a in sources)
+        await db.flush()
+    removed = (
+        await db.scalar(
+            select(func.count(Enrollment.id)).where(
+                Enrollment.id.in_(touched), Enrollment.status == EnrollmentStatus.REVOKED
+            )
+        )
+        or 0
+    )
     await db.commit()
-    return {"removed": removed, "kept": kept, "also_undone": len(undone) - 1, "flagged": len(flagged)}
+    return {"removed": removed, "kept": len(touched) - removed, "also_undone": also_undone, "flagged": flagged}
