@@ -115,7 +115,7 @@ export function PathBuyCard({
       ) : (
         canBuy && (
           <BuyPathButton
-            key={`${offer.state}:${offer.payable}`}
+            key={offer.state}
             pathId={path.id}
             pathTitle={path.title}
             payable={offer.payable}

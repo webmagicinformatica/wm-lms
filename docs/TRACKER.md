@@ -248,7 +248,7 @@ Plan: BLUEPRINT v108. Request relayed by the marketing chat.
 | CP-00 | done | Decision (owner, 2 Jan, marketing chat): 9 career tracks sold once at ₹499 / ₹799 / ₹1,299; rules in BLUEPRINT v108 | Decision | You |
 | CP-01 | in_progress | Backend: path price, `order_courses`, offer with credit, order endpoint, one-step grant, cancel a path order | Backend | Claude |
 | CP-02 | in_progress | Path page: buy card (desktop and phone), owned and ₹0 states; My Learning "Coming soon"; price on the paths list; pricing page FAQ | Frontend | Claude |
-| CP-03 | in_progress | Admin: Price tab on a path, path orders and revenue, "Cancel and remove access" | Full stack | Claude |
+| CP-03 | in_progress | Admin: Price tab on a path, path orders and revenue, "Undo purchase" | Full stack | Claude |
 | CP-04 | in_progress | Tests, screenshots, report `testing/cp-path-purchase.md`, independent review, docs | QA + Docs | Claude |
 | CP-05 | todo | Launch Forward Deployed Engineer at ₹799 (data file, script run, live check); then tell the marketing chat | Ops | Claude |
 | CP-06 | todo | Switch on the other eight | Ops | Claude |

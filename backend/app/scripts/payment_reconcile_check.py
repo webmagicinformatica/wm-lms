@@ -25,7 +25,7 @@ from sqlalchemy import exists, func, select
 from app.database import AsyncSessionLocal
 from app.models.cart_checkout import CartCheckout
 from app.models.enrollment import Enrollment
-from app.models.order import Order, OrderStatus, PaymentMethod
+from app.models.order import Order, OrderCourse, OrderStatus, PaymentMethod
 from app.models.premium_autopay import PremiumAutopayCharge
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.services import razorpay_client
@@ -119,6 +119,16 @@ async def main(days: int) -> None:
         print(f"[2] Paid course orders with no enrolment: {len(no_enrol)}")
         for day, n in sorted(Counter(_day(d) for d in no_enrol if d).items()):
             print(f"      {day}: {n}")
+        no_path_enrol = await db.scalar(
+            select(func.count(func.distinct(Order.id)))
+            .join(OrderCourse, OrderCourse.order_id == Order.id)
+            .where(
+                Order.status == OrderStatus.PAID,
+                Order.created_at >= since,
+                ~exists().where(Enrollment.user_id == Order.user_id, Enrollment.course_id == OrderCourse.course_id),
+            )
+        )
+        print(f"    Paid career path orders missing a course: {no_path_enrol}")
         captured_not_paid = await db.scalar(
             select(func.count(RazorpayPayment.id))
             .join(Order, Order.id == RazorpayPayment.order_id)

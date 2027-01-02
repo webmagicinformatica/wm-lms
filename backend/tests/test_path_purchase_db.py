@@ -95,6 +95,32 @@ class World:
             order_id = o.id
         self.db.add(Enrollment(user_id=self.uid, course_id=course_id, source=EnrollmentSource(source), order_id=order_id))
         await self.db.commit()
+        return order_id
+
+    async def second_path(self, price, course_ids):
+        """A second career track; offer() and order() use it from now on."""
+        from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
+
+        p = LearningPath(title="Second", slug=f"p-{uuid.uuid4().hex[:10]}", price=D(price),
+                         kind=LearningPathKind.CAREER_TRACK, status=LearningPathStatus.PUBLISHED)
+        self.db.add(p)
+        await self.db.flush()
+        for i, cid in enumerate(course_ids):
+            self.db.add(LearningPathCourse(learning_path_id=p.id, course_id=cid, order=i))
+        await self.db.commit()
+        self.path_id, self.slug = p.id, p.slug
+
+    async def undo(self, order_id):
+        r = await self.client.post(f"/api/admin/orders/{order_id}/undo", headers=self.admin_h)
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    async def note(self, order_id):
+        from sqlalchemy import select
+
+        from app.models.order import Order
+
+        return await self.db.scalar(select(Order.note).where(Order.id == uuid.UUID(str(order_id))))
 
     async def offer(self, headers=None):
         r = await self.client.get(f"/api/catalog/learning-paths/{self.slug}", headers=self.h if headers is None else headers)
@@ -354,10 +380,10 @@ def test_cancel_after_refund(scenario):
     async def t(w):
         await w.own(w.a, paid=100)
         oid = await w.buy(200)
-        url = f"/api/admin/orders/{oid}/cancel-path"
+        url = f"/api/admin/orders/{oid}/undo"
         assert (await w.client.post(url, headers=w.h)).status_code == 403
         r = await w.client.post(url, headers=w.admin_h)
-        assert r.json() == {"removed": 3, "kept": 0}
+        assert r.json() == {"removed": 3, "kept": 0, "also_undone": 0, "flagged": 0}
         assert set(await w.enrolled()) == {w.a}  # bought before, on its own
         assert (await w.client.post(url, headers=w.admin_h)).status_code == 409
         o = await w.offer()
@@ -369,27 +395,165 @@ def test_cancel_after_refund(scenario):
 
 
 @needs_db
-def test_cancel_keeps_a_course_another_order_covers(scenario):
+def test_undo_keeps_a_covered_course_and_flags_the_lost_discount(scenario):
     async def t(w):
-        from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
-
         first = await w.buy(300)
         d = await w.course(500)
-        p2 = LearningPath(title="Second", slug=f"p-{uuid.uuid4().hex[:10]}", price=D(400),
-                          kind=LearningPathKind.CAREER_TRACK, status=LearningPathStatus.PUBLISHED)
-        w.db.add(p2)
-        await w.db.flush()
-        for i, cid in enumerate((w.a, d)):
-            w.db.add(LearningPathCourse(learning_path_id=p2.id, course_id=cid, order=i))
-        await w.db.commit()
-        p1, w.path_id, w.slug = w.path_id, p2.id, p2.slug
-        o = await w.offer()
-        assert D(o["credit"]) == 60  # course a's share of the first path
-        await w.buy(340)
-        r = await w.client.post(f"/api/admin/orders/{first}/cancel-path", headers=w.admin_h)
-        assert r.json() == {"removed": 3, "kept": 1}
+        await w.second_path(400, [w.a, d])
+        assert D((await w.offer())["credit"]) == 60  # course a's share of the first path
+        second = await w.buy(340)
+        r = await w.undo(first)
+        assert r == {"removed": 3, "kept": 1, "also_undone": 0, "flagged": 1}
         assert set(await w.enrolled()) == {w.a, d}
-        assert p1 != w.path_id
+        rows = (await w.client.get("/api/admin/orders?needs_check=true&page_size=100", headers=w.admin_h)).json()
+        mine = [o for o in rows["items"] if o["user_id"] == str(w.uid)]
+        assert [o["id"] for o in mine] == [str(second)] and "60.00 of its discount" in mine[0]["note"]
+        assert rows["needs_check"] >= 1
+        url = f"/api/admin/orders/{second}/note"
+        assert (await w.client.delete(url, headers=w.h)).status_code == 403
+        assert (await w.client.delete(url, headers=w.admin_h)).status_code == 204
+        assert await w.note(second) is None
+        assert await w.undo(second) == {"removed": 2, "kept": 0, "also_undone": 0, "flagged": 0}
+        assert await w.enrolled() == {}
+
+    scenario(t)
+
+
+@needs_db
+def test_undo_takes_back_free_claims_the_payment_covered(scenario):
+    async def t(w):
+        # A later course claimed for nothing, and a second path the credit covers.
+        first = await w.buy(300)
+        late = await w.course(120)
+        await w.add_to_path(late, 9)
+        assert (await w.order(0)).json()["status"] == "free"
+        d = await w.course(500)
+        await w.second_path(60, [w.a, d])
+        assert (await w.order(0)).json()["status"] == "free"
+        assert set(await w.enrolled()) == {w.a, w.b, w.c, w.soon, late, d}
+        assert await w.undo(first) == {"removed": 6, "kept": 0, "also_undone": 2, "flagged": 0}
+        assert await w.enrolled() == {}
+        assert D((await w.offer())["credit"]) == 0
+
+    scenario(t)
+
+
+@needs_db
+def test_undo_a_single_course_that_paid_for_a_path(scenario):
+    async def t(w):
+        single = await w.own(w.c, paid=400)
+        assert (await w.order(0)).json()["status"] == "free"
+        assert await w.undo(single) == {"removed": 4, "kept": 0, "also_undone": 1, "flagged": 0}
+        assert await w.enrolled() == {}
+
+    scenario(t)
+
+
+@needs_db
+def test_a_refunded_course_bought_again_counts_once(scenario):
+    async def t(w):
+        from sqlalchemy import delete
+
+        from app.models.enrollment import Enrollment
+
+        await w.own(w.b, paid=150)
+        # Refunded the old way: the order stays PAID, the access is replaced by the new purchase.
+        await w.db.execute(delete(Enrollment).where(Enrollment.user_id == w.uid))
+        await w.db.commit()
+        await w.own(w.b, paid=150)
+        assert D((await w.offer())["credit"]) == 150
+
+    scenario(t)
+
+
+@needs_db
+def test_undo_ignores_an_older_refunded_single_purchase(scenario):
+    async def t(w):
+        from sqlalchemy import update
+
+        from app.models.enrollment import Enrollment, EnrollmentStatus
+
+        await w.own(w.a, paid=100)
+        await w.db.execute(update(Enrollment).where(Enrollment.user_id == w.uid).values(status=EnrollmentStatus.REVOKED))
+        await w.db.commit()
+        oid = await w.buy(300)
+        assert (await w.undo(oid))["removed"] == 4
+        assert await w.enrolled() == {}
+
+    scenario(t)
+
+
+@needs_db
+def test_retry_after_a_failed_payment_uses_the_same_order(scenario):
+    async def t(w):
+        from sqlalchemy import update
+
+        from app.models.order import Order, OrderStatus
+
+        first = (await w.order(300)).json()
+        await w.db.execute(update(Order).where(Order.id == uuid.UUID(first["order_id"])).values(status=OrderStatus.FAILED))
+        await w.db.commit()
+        second = (await w.order(300)).json()
+        assert second["razorpay_order_id"] == first["razorpay_order_id"]
+        assert (await w.verify(second)).json()["status"] == "paid"
+        assert len(await w.enrolled()) == 4
+
+    scenario(t)
+
+
+@needs_db
+def test_payments_that_no_longer_add_up_get_a_note(scenario):
+    async def t(w):
+        # Two checkouts for different versions of the path, both paid.
+        one = (await w.order(300)).json()
+        await w.add_to_path(await w.course(0, "COMING_SOON"), 9)
+        two = (await w.order(300)).json()
+        assert one["order_id"] != two["order_id"]
+        await w.verify(one)
+        await w.verify(two)
+        assert await w.note(one["order_id"]) is None
+        assert "Gave nothing new" in await w.note(two["order_id"])
+
+    async def bought_meanwhile(w):
+        body = (await w.order(300)).json()
+        await w.own(w.a, paid=100)
+        await w.verify(body)
+        assert "Paid ₹100.00 too much" in await w.note(body["order_id"])
+        assert len(await w.enrolled()) == 4
+
+    async def refunded_meanwhile(w):
+        single = await w.own(w.a, paid=100)
+        body = (await w.order(200)).json()
+        await w.undo(single)
+        await w.verify(body)
+        assert "Paid ₹100.00 too little" in await w.note(body["order_id"])
+        assert len(await w.enrolled()) == 4
+
+    async def price_changed_meanwhile(w):
+        body = (await w.order(300)).json()
+        await w.client.patch(f"/api/admin/learning-paths/{w.path_id}", json={"price": "350"}, headers=w.admin_h)
+        await w.verify(body)
+        assert await w.note(body["order_id"]) is None  # they paid what the page showed
+
+    for case in (t, bought_meanwhile, refunded_meanwhile, price_changed_meanwhile):
+        scenario(case)
+
+
+@needs_db
+def test_owners_hear_when_a_coming_soon_course_opens(scenario, monkeypatch):
+    async def t(w):
+        from sqlalchemy import update
+
+        from app.models.course import Course, CourseStatus
+        from app.services import notifications
+
+        sent = []
+        monkeypatch.setattr(notifications, "trigger_email", lambda key, to, ctx: sent.append((key, ctx["course_title"])))
+        await w.buy(300)
+        await w.db.execute(update(Course).where(Course.id == w.soon).values(status=CourseStatus.PUBLISHED))
+        await w.db.commit()
+        await notifications.announce_new_course(w.soon)
+        assert [k for k, _ in sent] == ["owned_course_opened"]
 
     scenario(t)
 

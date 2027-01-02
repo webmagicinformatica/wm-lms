@@ -56,7 +56,8 @@ export default async function MyCoursesPage({
   const isCompleted = (e: StudentEnrollmentSummary) => e.percent >= 100 || certificateByCourse.has(e.course_id);
 
   const completed = active.filter(isCompleted);
-  const inProgress = active.filter((e) => !isCompleted(e));
+  // A course that hasn't opened yet is listed under "All" only.
+  const inProgress = active.filter((e) => !isCompleted(e) && !e.coming_soon);
   const counts = { progress: inProgress.length, completed: completed.length, all: active.length };
   const byTab = tab === "progress" ? inProgress : tab === "completed" ? completed : active;
   const needle = q.toLowerCase();

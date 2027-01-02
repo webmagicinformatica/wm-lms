@@ -105,6 +105,7 @@ async def run(old_slug: str, new_slug: str, apply: bool) -> None:
                         user_id=e.user_id,
                         course_id=new.id,
                         source=EnrollmentSource.MANUAL,
+                        order_id=e.order_id,  # what they paid still counts, and an undo reaches it
                         status=EnrollmentStatus.ACTIVE,
                     )
                 )

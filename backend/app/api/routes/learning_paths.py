@@ -40,7 +40,7 @@ from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
 from app.services.catalog_course_items import path_course_item
 from app.services.course_progress import ItemCounts, completed_counts
 from app.services.enrollment import fulfill_order
-from app.services.path_purchase import order_lines, path_offer, reusable_order
+from app.services.path_purchase import add_order_details, lock_path_orders, path_offer, reusable_order
 from app.services.razorpay_client import create_order_async as create_razorpay_order
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 from app.services.enrollment_stats import learning_path_learner_counts
@@ -419,7 +419,7 @@ async def order_learning_path(
     if path is None or path.status != LearningPathStatus.PUBLISHED:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Learning path not found")
     # One at a time per learner, so a double click can't make two ₹0 orders.
-    await db.execute(select(func.pg_advisory_xact_lock(func.hashtext(f"path-order:{user.id}"))))
+    await lock_path_orders(db, user.id)
     offer = await path_offer(db, path, user)
     if offer is None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This path isn't sold as a whole right now.")
@@ -435,9 +435,7 @@ async def order_learning_path(
         )
         db.add(order)
         await db.flush()
-        for line in order_lines(offer):
-            line.order_id = order.id
-            db.add(line)
+        add_order_details(db, order, offer)
         await db.flush()
         await fulfill_order(db, order)
         return OrderCreateResponse(status="free", order_id=order.id, amount=order.amount, currency=order.currency)
@@ -460,9 +458,7 @@ async def order_learning_path(
     )
     db.add(order)
     await db.flush()
-    for line in order_lines(offer):
-        line.order_id = order.id
-        db.add(line)
+    add_order_details(db, order, offer)
     razorpay_order = await create_razorpay_order(int(offer.payable * 100), offer.currency, receipt=str(order.id))
     db.add(
         RazorpayPayment(

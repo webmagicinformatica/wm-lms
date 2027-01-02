@@ -347,13 +347,25 @@ export default async function CourseDetailPage({
           <p className="text-[11px] font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
             Coming soon
           </p>
-          <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
-          <NotifyMeForm
-            slug={slug}
-            loggedIn={!!session}
-            title={course.title}
-            shareUrl={`${getSiteUrl()}/courses/${slug}`}
-          />
+          {isEnrolled && !viaPremium ? (
+            <p className="text-sm text-foreground">
+              This course is already yours. We&apos;ll email you when it opens, and you&apos;ll find it in{" "}
+              <Link href="/student/my-courses" className="text-accent underline hover:text-accent-hover">
+                My Learning
+              </Link>
+              .
+            </p>
+          ) : (
+            <>
+              <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
+              <NotifyMeForm
+                slug={slug}
+                loggedIn={!!session}
+                title={course.title}
+                shareUrl={`${getSiteUrl()}/courses/${slug}`}
+              />
+            </>
+          )}
         </div>
       ) : isEnrolled ? (
         <>
@@ -929,7 +941,9 @@ export default async function CourseDetailPage({
             <p className="truncate text-xs text-muted">{course.title}</p>
             <p className="text-lg font-bold leading-tight text-foreground">
               {comingSoon
-                ? "Coming soon"
+                ? isEnrolled && !viaPremium
+                  ? "Yours when it opens"
+                  : "Coming soon"
                 : isEnrolled || unlockedBySubscription
                 ? "You have access"
                 : isFree
@@ -938,7 +952,14 @@ export default async function CourseDetailPage({
             </p>
           </div>
           <div className="w-44 shrink-0">
-            {comingSoon ? (
+            {comingSoon && isEnrolled && !viaPremium ? (
+              <Link
+                href="/student/my-courses"
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                My Learning
+              </Link>
+            ) : comingSoon ? (
               <a
                 href="#enroll"
                 className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"

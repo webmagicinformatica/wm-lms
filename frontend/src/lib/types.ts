@@ -2364,9 +2364,14 @@ export type AdminOrder = Order & {
   item_title: string | null;
   /** Set for a whole career path (CP-03). */
   learning_path_id?: string | null;
+  /** Something about the purchase to check, e.g. a double payment. */
+  note?: string | null;
 };
 
-export type AdminOrderListResponse = Paginated<AdminOrder>;
+export type AdminOrderListResponse = Paginated<AdminOrder> & {
+  /** Orders with a note, whatever the filters. */
+  needs_check?: number;
+};
 
 export type QuizAttemptAdminSummary = {
   total_attempts: number;

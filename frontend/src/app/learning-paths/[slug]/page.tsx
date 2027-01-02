@@ -696,7 +696,9 @@ export default async function LearningPathDetailPage({
                       ? "to start"
                       : priceHeadline !== "Free" && firstAvailable && path.courses.length > 1
                         ? offer
-                          ? "whole path"
+                          ? offer.state === "owned" && offer.owned_count < offer.open_count + offer.coming_soon_count
+                            ? "open courses"
+                            : "whole path"
                           : `course ${firstNumber}`
                         : "price"}
                   </span>

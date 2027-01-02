@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 
-import { bulkDeleteOrdersAction, cancelPathOrderAction } from "@/app/admin/orders/actions";
+import { bulkDeleteOrdersAction, clearOrderNoteAction, undoOrderAction } from "@/app/admin/orders/actions";
 import { AdminOrder, OrderStatus } from "@/lib/types";
 import type { SortDirection } from "@/lib/admin-list-params";
 import { formatMoney } from "@/lib/format-money";
@@ -73,13 +73,13 @@ export function AdminOrdersTable({
   // Ids awaiting the typed confirmation: the bulk selection, or one row.
   const [confirmIds, setConfirmIds] = useState<string[] | null>(null);
 
-  // A paid career path order awaiting "Cancel and remove access".
+  // A paid course or career path order awaiting "Undo purchase".
   const [cancelId, setCancelId] = useState<string | null>(null);
 
   function handleConfirmCancel() {
     if (!cancelId) return;
     startTransition(async () => {
-      setMessage(await cancelPathOrderAction(cancelId));
+      setMessage(await undoOrderAction(cancelId));
       setCancelId(null);
     });
   }
@@ -227,6 +227,23 @@ export function AdminOrdersTable({
                             </span>
                           )}
                         </span>
+                        {order.note && (
+                          <div className="flex max-w-xs flex-col items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-xs leading-normal">
+                            <span>
+                              <strong className="text-warning">Check: </strong>
+                              {order.note}
+                            </span>
+                            <button
+                              type="button"
+                              disabled={isPending}
+                              aria-label={`Mark the note on order ${shortId(order.id)} as done`}
+                              onClick={() => startTransition(async () => setMessage(await clearOrderNoteAction(order.id)))}
+                              className="min-h-8 rounded-md border border-border bg-surface px-2.5 font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
+                            >
+                              Done
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </td>
                     <td className="px-4 py-3 font-semibold whitespace-nowrap">
@@ -246,16 +263,16 @@ export function AdminOrdersTable({
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-2">
-                        {order.learning_path_id && order.status === "PAID" && (
+                        {(order.learning_path_id || order.course_id) && order.status === "PAID" && (
                           <button
                             type="button"
                             disabled={isPending}
                             onClick={() => setCancelId(order.id)}
-                            aria-label={`Cancel order ${shortId(order.id)} and remove access`}
+                            aria-label={`Undo purchase ${shortId(order.id)}`}
                             title="After a refund: cancel the order and take its courses back"
                             className="min-h-9 rounded-lg border border-border px-2.5 text-xs font-medium whitespace-nowrap text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
                           >
-                            Cancel…
+                            Undo…
                           </button>
                         )}
                         <button
@@ -297,14 +314,18 @@ export function AdminOrdersTable({
 
       <TypedConfirmDialog
         open={cancelId !== null}
-        title="Cancel this career path order?"
+        title="Undo this purchase?"
         description={
           <p>
             No money moves here: refund the payment in Razorpay first. The order becomes Cancelled, leaves revenue, and
             the courses it gave are taken back. Courses the learner also bought another way stay, and progress is kept.
+            If this payment took money off a career path, that order is undone too when it cost nothing, or gets a note
+            when it was partly paid.
           </p>
         }
-        confirmLabel="Cancel order"
+        confirmLabel="Undo purchase"
+        confirmWord="UNDO"
+        pendingLabel="Undoing…"
         pending={isPending}
         onConfirm={handleConfirmCancel}
         onCancel={() => setCancelId(null)}

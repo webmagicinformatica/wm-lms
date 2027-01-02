@@ -30,12 +30,12 @@ from app.schemas.order import (
     OrderByCourse,
     OrderByLearningPath,
     OrderByMonth,
-    CancelPathOrderResult,
     OrderRead,
     OrderSummary,
+    UndoOrderResult,
 )
 from app.services.enrollment import enroll_user
-from app.services.path_purchase import cancel_path_order
+from app.services.path_purchase import undo_order
 
 router = APIRouter(prefix="/api/admin", tags=["admin-payments"])
 
@@ -108,6 +108,7 @@ def _to_admin_order(order: Order, user: User, item_title: str | None) -> AdminOr
         user_name=user.name,
         user_email=user.email,
         item_title=item_title,
+        note=order.note,
     )
 
 
@@ -119,6 +120,7 @@ async def list_orders(
     q: str | None = Query(default=None, description="Search buyer name/email, order ID, or item title"),
     date_from: date | None = Query(default=None, description="Created on/after this day (UTC)"),
     date_to: date | None = Query(default=None, description="Created on/before this day (UTC)"),
+    needs_check: bool = Query(default=False, description="Only orders with a note for the admin"),
     sort: Literal["date", "amount"] = Query(default="date"),
     direction: Literal["asc", "desc"] = Query(default="desc", alias="dir"),
     page: int = Query(default=1, ge=1),
@@ -127,6 +129,8 @@ async def list_orders(
     db: AsyncSession = Depends(get_db),
 ) -> AdminOrderListResponse:
     query = _orders_query(order_status, course_id, classroom_id, q, date_from, date_to)
+    if needs_check:
+        query = query.where(Order.note.is_not(None))
     total = await count_rows(db, query)
 
     column = ORDER_SORT_COLUMNS[sort]
@@ -139,6 +143,7 @@ async def list_orders(
     return AdminOrderListResponse(
         items=[_to_admin_order(order, user, title) for order, user, title in rows],
         total=total,
+        needs_check=await db.scalar(select(func.count(Order.id)).where(Order.note.is_not(None))) or 0,
         page=page,
         page_size=page_size,
     )
@@ -208,20 +213,31 @@ async def delete_order(
     await db.commit()
 
 
-@router.post("/orders/{order_id}/cancel-path", response_model=CancelPathOrderResult)
-async def cancel_path_purchase(
+@router.post("/orders/{order_id}/undo", response_model=UndoOrderResult)
+async def undo_purchase(
     order_id: UUID,
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> CancelPathOrderResult:
-    """Undoes a career path purchase after the money was refunded in Razorpay
-    (no money moves here): see services/path_purchase.cancel_path_order."""
+) -> UndoOrderResult:
+    """Undoes a course or career path purchase after the money was refunded in
+    Razorpay (no money moves here): see services/path_purchase.undo_order."""
     order = await db.get(Order, order_id)
-    if order is None or order.learning_path_id is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Career path order not found")
+    if order is None or (order.learning_path_id is None and order.course_id is None):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course or career path order not found")
     if order.status != OrderStatus.PAID:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Only a paid order can be cancelled")
-    return CancelPathOrderResult(**await cancel_path_order(db, order))
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Only a paid order can be undone")
+    return UndoOrderResult(**await undo_order(db, order))
+
+
+@router.delete("/orders/{order_id}/note", status_code=status.HTTP_204_NO_CONTENT)
+async def clear_order_note(
+    order_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    """The admin dealt with what the note says."""
+    await db.execute(update(Order).where(Order.id == order_id).values(note=None))
+    await db.commit()
 
 
 @router.get("/orders/summary", response_model=OrderSummary)

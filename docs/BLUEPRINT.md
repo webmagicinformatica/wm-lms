@@ -3265,7 +3265,7 @@ Improved before building:
 - **Everything open already owned:** "You own this path", no buy button.
 - **The price on the page is the price charged:** the button sends the amount it showed; if it changed, checkout
   refuses and the page reloads.
-- **Refunds:** the money goes back in Razorpay, as today. Admin → Orders gets "Cancel and remove access" on a
+- **Refunds:** the money goes back in Razorpay, as today. Admin → Orders gets **Undo** on a
   path order: the order becomes Cancelled (out of revenue, no credit) and the courses it gave are removed, except
   ones another paid order covers or Premium opens.
 - **Reports:** a path order counts once, under "Career path"; it is not spread into the per-course revenue table.

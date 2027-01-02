@@ -60,11 +60,13 @@ class AdminOrderRead(OrderRead):
     user_name: str
     user_email: str
     item_title: str | None
+    note: str | None = None
 
 
 class AdminOrderListResponse(BaseModel):
     items: list[AdminOrderRead]
     total: int
+    needs_check: int = 0  # every order with a note, whatever the filters
     page: int
     page_size: int
 
@@ -90,9 +92,11 @@ class OrderByLearningPath(BaseModel):
     order_count: int
 
 
-class CancelPathOrderResult(BaseModel):
+class UndoOrderResult(BaseModel):
     removed: int
     kept: int
+    also_undone: int  # ₹0 path orders that only this payment had paid for
+    flagged: int  # other path orders that got a discount from it, now with a note
 
 
 class OrderByMonth(BaseModel):
