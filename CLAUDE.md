@@ -26,4 +26,6 @@ and how we work) and `docs/TRACKER.md` (every work item and what's waiting on th
 10. **Only build what is sold now**: self-paced courses, mock tests and Premium Career. Live classes,
     classrooms, events and the old monthly plans are switched off; don't add features or admin surface
     for them unless asked.
-11. Never put secrets in code, commits, chat or plain-text env files.
+11. **Every lab and lab video follows `docs/lab-rules.md`** (owner, 2 Jan 2027), in every course: teach a complete
+    beginner, do it for real on a real machine, open the result in a real browser, explain each command before running it.
+12. Never put secrets in code, commits, chat or plain-text env files.
