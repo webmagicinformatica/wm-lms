@@ -2,7 +2,7 @@
 
 Plan: BLUEPRINT v108. Branch `claude/path-purchase`. Everything ran on a local copy (Postgres 16, the nine career
 paths as the public catalog shows them, made-up learners). Razorpay's order creation was faked; **no real payment was
-made, and nothing has been checked on the live site yet** (CP-05).
+made.** The live check is at the end.
 
 | Check | Result |
 |---|---|
@@ -28,3 +28,12 @@ rerun passed all 34.
   full amount. It needs a learner to buy a course in one tab while paying for its path in another.
 
 Screenshots: [`cp-path-purchase/`](cp-path-purchase/).
+
+## Live check (2 Jan 2027, CP-05 and CP-06)
+
+- Forward Deployed Engineer went on sale first (₹799) and was checked alone; then the other eight.
+- All nine pages on webmagicinformatica.com, desktop and phone: right price, buy button, no horizontal scroll. A visitor
+  who presses Buy goes to sign in and comes back to the path. The 7 technology paths have no price. No server errors.
+- Two of the 18 page checks first hit Cloudflare's rate limit (error 1015) because the test loaded pages back to back;
+  both passed when repeated at a normal pace.
+- **Not tested: a real payment.** The owner chose to launch without one. Check the first real path order in Admin → Orders.
