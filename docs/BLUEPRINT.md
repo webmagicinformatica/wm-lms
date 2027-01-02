@@ -2937,7 +2937,9 @@ Owner (2 Jan): start on this course's lab videos. 17 labs, all terminal-first, a
 Owner (2 Jan), after the 17 generated videos went live: they replay commands in a drawn terminal and never open the
 container. They will be replaced by real screen recordings.
 
-- **Where:** a Linux desktop on a temporary runner. Not the site's VM and not the lab recording VM.
+- **Where:** a Linux desktop on a new Azure machine, used only for this, where each lab is done end to end (owner,
+  2 Jan). SSH only from our server, shut down every night, deleted after the last lab. Not the site's VM and not the
+  lab recording VM.
 - **What is on screen:** VS Code attached to the lab's own dev container, which looks like the Codespace learners
   use, including the Ports tab; commands typed and run live; every web container opened in a real browser.
 - **The guides stay on Codespaces** (owner's choice). Steps on github.com need an account (Y-54 is deferred), so they
