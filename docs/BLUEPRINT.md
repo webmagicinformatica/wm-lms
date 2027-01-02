@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 106** · 1 Jan 2027
+**Version 107** · 2 Jan 2027
 
 ## 1. What we're building
 
@@ -2920,6 +2920,18 @@ Owner (30 Dec): lab videos for the labs on all 63 live courses. Detail, numbers 
   end (URL, the whole flow, `curl`, evidence in each component), then clean-up shown. In `labs-plan.md` ("Rules for
   each new lab") and `lab-videos-plan.md`; every generated lab video follows it.
 
+### Docker: Zero to Pro lab videos (`LV-17..LV-19`) · improved before building (v107)
+
+Owner (2 Jan): start on this course's lab videos. 17 labs, all terminal-first, all `pass` or `fixed` with `how: run`.
+
+- **Generated, English, one video per lab** (Y-55). 01-1 to 13-1, in course order.
+- **Output from a fresh real run**, not typed from the guide: every guide runs in the labs' own dev container on a
+  temporary GitHub runner job. The site's VM is not used (it serves production and is short of disk).
+- **What a run without a GitHub account can't show** (GHCR login and push, Actions runs, package pages) is drawn as
+  click paths with the guide's own wording, never as invented output.
+- **Each video:** what is being built and how a request flows (a diagram), why each part is there, the steps, the
+  result running, "done when", clean-up. No course name.
+
 ### ShopKart capstone: big picture, why, running app (`LV-10..LV-16`) · improved before building (v103)
 
 Owner (30 Dec) on Azure Foundation's capstone (`azure-foundation.capstone-shopkart-1/2/3`, lesson
@@ -3311,6 +3323,7 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 
 | Date | Decision |
 |---|---|
+| 2 Jan | **Lab videos: Docker: Zero to Pro is the first course (owner, LV-17..LV-19, v107):** generated English videos for its 17 labs. |
 | 1 Jan | **Marketing repository (MK-00, v106):** private `webmagicinformatica/wm-marketing` for marketing rules, captions and image sources; its CI renders the images and uploads them to their own Azure Blob container `marketing` with a secret limited to that container. Finished images are not kept in git. |
 | 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |
 | 31 Dec | **Hindi paused (owner):** new videos are English only; no new Hindi tracks or Hindi scripts until the owner says otherwise. The ShopKart capstone videos are recorded and rendered in English only, and the old Hindi track on those three labs is removed when the new video replaces it (it would describe the old capstone). |
