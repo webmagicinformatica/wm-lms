@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 276 | 1 | 94 | 19 |
+| 277 | 5 | 96 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -238,6 +238,20 @@ Plan: BLUEPRINT v69 "Marketing: WhatsApp Status video".
 | MK-01 | done | Repository created: rules, AI Builder flyer source, render with a caption-overlap check, upload script tested against a local stand-in; CI green | Marketing | Claude |
 | MK-02 | blocked | First real upload to Azure (container `marketing`); waits on Y-59 | Marketing | Claude |
 | MK-03 | todo | After MK-02: move `docs/marketing/` (AI Builder flyer, Premium video) out of wm-lms, so marketing lives in one place | Marketing | Claude |
+
+## CP · Buy a whole career path once (owner, 2 Jan)
+
+Plan: BLUEPRINT v108. Request relayed by the marketing chat.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CP-00 | done | Decision (owner, 2 Jan, marketing chat): 9 career tracks sold once at ₹499 / ₹799 / ₹1,299; rules in BLUEPRINT v108 | Decision | You |
+| CP-01 | in_progress | Backend: path price, `order_courses`, offer with credit, order endpoint, one-step grant, cancel a path order | Backend | Claude |
+| CP-02 | in_progress | Path page: buy card (desktop and phone), owned and ₹0 states; My Learning "Coming soon"; price on the paths list; pricing page FAQ | Frontend | Claude |
+| CP-03 | in_progress | Admin: Price tab on a path, path orders and revenue, "Cancel and remove access" | Full stack | Claude |
+| CP-04 | in_progress | Tests, screenshots, report `testing/cp-path-purchase.md`, independent review, docs | QA + Docs | Claude |
+| CP-05 | todo | Launch Forward Deployed Engineer at ₹799 (data file, script run, live check); then tell the marketing chat | Ops | Claude |
+| CP-06 | todo | Switch on the other eight | Ops | Claude |
 
 ## CF · Contact form CAPTCHA (owner, 31 Dec)
 
