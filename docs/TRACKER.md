@@ -512,6 +512,7 @@ marks its guide pass or fixed. Never touch the lab recording VM; never force-pus
 | LV-21 | in_progress | Desktop recorder in wm-course-renderer: a Linux desktop on the new Azure machine (waits on the owner creating it), VS Code attached to the lab's own dev container (same screen as a Codespace, with the Ports tab), a real browser, real typing and clicks, timed to the narration | Video | Claude |
 | LV-22 | in_progress | Sample: lab 01-1 as a real recording, sent to the owner for approval. The live videos stay until their replacements are approved | Video | Claude |
 | LV-23 | todo | After the owner approves the sample: the other 16 labs recorded the same way, checked, and replaced on the site | Video | Claude |
+| LV-24 | todo | **Owner, 2 Jan: say where the lab runs.** Every Docker lab video says it runs on a Linux machine on Azure, and that any other cloud provider or your own laptop with Docker Desktop works too. The 17 guides get the same choices (Codespaces stays as one of them), with what differs for each: installing Docker and how to open the container in the browser. Lab 01-1 first, with the sample | Content | Claude |
 
 ## LM · More labs: thin spots, capstones, timed exam sets (owner, 30 Dec)
 

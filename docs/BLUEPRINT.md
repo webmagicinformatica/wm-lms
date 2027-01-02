@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 108** · 2 Jan 2027
+**Version 109** · 2 Jan 2027
 
 ## 1. What we're building
 
@@ -2942,7 +2942,9 @@ container. They will be replaced by real screen recordings.
   lab recording VM.
 - **What is on screen:** VS Code attached to the lab's own dev container, which looks like the Codespace learners
   use, including the Ports tab; commands typed and run live; every web container opened in a real browser.
-- **The guides stay on Codespaces** (owner's choice). Steps on github.com need an account (Y-54 is deferred), so they
+- **Say where it runs** (owner, later on 2 Jan): the video names the Azure machine, and says any other cloud or your
+  own laptop with Docker Desktop works too. The guides offer the same choices; Codespaces stays as one of them
+  (this widens the earlier "guides stay on Codespaces" answer). Steps on github.com need an account (Y-54 is deferred), so they
   stay as click cards until the owner gives one.
 - **Kept:** the reviewed narration, the big-picture diagram, recap and captions. Long waits are cut or sped up.
 - **One sample first (01-1)**; the other 16 start after the owner approves it. Live videos stay until replaced.
