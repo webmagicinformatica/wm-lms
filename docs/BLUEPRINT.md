@@ -2932,6 +2932,19 @@ Owner (2 Jan): start on this course's lab videos. 17 labs, all terminal-first, a
 - **Each video:** what is being built and how a request flows (a diagram), why each part is there, the steps, the
   result running, "done when", clean-up. No course name.
 
+### Docker lab videos as real screen recordings (`LV-20..LV-23`) · improved before building (v108)
+
+Owner (2 Jan), after the 17 generated videos went live: they replay commands in a drawn terminal and never open the
+container. They will be replaced by real screen recordings.
+
+- **Where:** a Linux desktop on a temporary runner. Not the site's VM and not the lab recording VM.
+- **What is on screen:** VS Code attached to the lab's own dev container, which looks like the Codespace learners
+  use, including the Ports tab; commands typed and run live; every web container opened in a real browser.
+- **The guides stay on Codespaces** (owner's choice). Steps on github.com need an account (Y-54 is deferred), so they
+  stay as click cards until the owner gives one.
+- **Kept:** the reviewed narration, the big-picture diagram, recap and captions. Long waits are cut or sped up.
+- **One sample first (01-1)**; the other 16 start after the owner approves it. Live videos stay until replaced.
+
 ### ShopKart capstone: big picture, why, running app (`LV-10..LV-16`) · improved before building (v103)
 
 Owner (30 Dec) on Azure Foundation's capstone (`azure-foundation.capstone-shopkart-1/2/3`, lesson
@@ -3361,6 +3374,7 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 | 2 Jan | **Buy a whole career path once (owner, CP-00, v108):** the 9 career tracks at ₹499 / ₹799 / ₹1,299, once, for good; no Premium extras; coming-soon courses included; what was paid for the path's courses comes off; Forward Deployed Engineer first. |
 | 2 Jan | **Career path launch (owner, CP-00b):** merge and launch; no live payment test before the other eight; refund policy page unchanged, path refunds case by case. |
 | 2 Jan | **Lab videos: Docker: Zero to Pro is the first course (owner, LV-17..LV-19, v107):** generated English videos for its 17 labs. |
+| 2 Jan | **Docker lab videos become real screen recordings (owner, LV-20..LV-23, v108):** recorded on a separate Linux desktop with the container opened in a browser; guides stay on Codespaces; one sample first. |
 | 1 Jan | **Marketing repository (MK-00, v106):** private `webmagicinformatica/wm-marketing` for marketing rules, captions and image sources; its CI renders the images and uploads them to their own Azure Blob container `marketing` with a secret limited to that container. Finished images are not kept in git. |
 | 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |
 | 31 Dec | **Hindi paused (owner):** new videos are English only; no new Hindi tracks or Hindi scripts until the owner says otherwise. The ShopKart capstone videos are recorded and rendered in English only, and the old Hindi track on those three labs is removed when the new video replaces it (it would describe the old capstone). |
