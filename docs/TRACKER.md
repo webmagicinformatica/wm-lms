@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 277 | 5 | 97 | 20 |
+| 282 | 2 | 96 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -68,7 +68,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-60 | **Approve merging the career path checkout** (CP-01..04, PR #568): payment code, so Claude doesn't merge it without your OK. Merging deploys it; Forward Deployed Engineer then goes on sale at ₹799 (CP-05), the other eight after the live check | GitHub |
 | Y-59 | **Connect the marketing repo to Azure** (MK-02): run the four commands in the `wm-marketing` README ("One-time Azure setup") in Azure Cloud Shell, and save the last line as that repository's Actions secret `MARKETING_BLOB_SAS_URL` (never in chat). Then tell Claude. | Azure Cloud Shell, GitHub |
 | Y-58 | **Turn on the contact-form CAPTCHA** (CF-04): Cloudflare → Turnstile → Add widget (name "Contact form", hostnames `webmagicinformatica.com` and `www.webmagicinformatica.com`, mode Managed). Add its two keys as GitHub repository secrets: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key) and `TURNSTILE_SECRET_KEY` (secret key). Then re-run the "Build and deploy" workflow. Until then only the hidden trap field is on | Cloudflare dashboard, GitHub → Settings → Secrets |
 | Y-53 | **Lab test run: cloud sandboxes** (LT-30): owner, 30 Dec: "decide later". Cloud labs stay on static checks until then. When ready: a separate AWS account, Azure subscription and Google Cloud project used only for labs, each with a budget alert and least access; estimate for one full pass AWS ~US$75, Azure ₹4,000–8,000, GCP US$40–80 | Later |
@@ -247,11 +246,12 @@ Plan: BLUEPRINT v108. Request relayed by the marketing chat.
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | CP-00 | done | Decision (owner, 2 Jan, marketing chat): 9 career tracks sold once at ₹499 / ₹799 / ₹1,299; rules in BLUEPRINT v108 | Decision | You |
-| CP-01 | in_progress | Backend: path price, `order_courses`, offer with credit, order endpoint, one-step grant, cancel a path order | Backend | Claude |
-| CP-02 | in_progress | Path page: buy card (desktop and phone), owned and ₹0 states; My Learning "Coming soon"; price on the paths list; pricing page FAQ | Frontend | Claude |
-| CP-03 | in_progress | Admin: Price tab on a path, path orders and revenue, "Undo purchase" | Full stack | Claude |
-| CP-04 | in_progress | Tests, screenshots, report `testing/cp-path-purchase.md`, independent review, docs | QA + Docs | Claude |
-| CP-05 | todo | Launch Forward Deployed Engineer at ₹799 (data file, script run, live check); then tell the marketing chat | Ops | Claude |
+| CP-01 | done (#568) | Backend: path price, `order_courses`, offer with credit, order endpoint, one-step grant, cancel a path order | Backend | Claude |
+| CP-02 | done (#568) | Path page: buy card (desktop and phone), owned and ₹0 states; My Learning "Coming soon"; price on the paths list; pricing page FAQ | Frontend | Claude |
+| CP-03 | done (#568) | Admin: Price tab on a path, path orders and revenue, "Undo purchase" | Full stack | Claude |
+| CP-04 | done (#568) | Tests, screenshots, report `testing/cp-path-purchase.md`, independent review, docs | QA + Docs | Claude |
+| CP-05 | in_progress | Launch Forward Deployed Engineer at ₹799 (data file, script run, live check); then tell the marketing chat | Ops | Claude |
+| CP-00b | done | Decisions (owner, 2 Jan): merge and launch #568; no live payment test before the other eight; refund policy page stays as it is, path refunds case by case | Decision | You |
 | CP-06 | todo | Switch on the other eight | Ops | Claude |
 | CP-07 | todo | Record partial refunds on an order, so revenue and path credit use what was really kept (review, 2 Jan) | Payments | Claude |
 
@@ -505,9 +505,9 @@ marks its guide pass or fixed. Never touch the lab recording VM; never force-pus
 | LV-14 | done | **Owner, 31 Dec: re-record the ShopKart labs on a real deploy** (the lab VM's flow, `lab-render`), following [`shopkart-recording-brief.md`](shopkart-recording-brief.md). **1 Jan: recorded** by the Azure Foundation chat on the lab VM (no owner sign-in needed): all three parts on one real deployment in Central India (B1, no quota fallback), English narration scripts written, blurred proxies and `script.json` uploaded to `lab-recordings/azure-foundation/capstone-shopkart-{1,2,3}/`, everything deleted and the vault purged on camera; guide fixes from the real portal in wm-content #189. Report: [`testing/lv-shopkart-recording.md`](testing/lv-shopkart-recording.md). Next: the lab-videos chat renders (`lab-render`, en) and swaps the videos **1 Jan: rendered and live** (lab-render runs 53166357923, 53166362083, 53166366063; English only, 6:39, 6:08, 5:03); old Hindi tracks dropped on attach. | Video | Claude |
 | LV-15 | in_progress | Replacing the published ShopKart videos: `rerender_video_labs` (LMS, admin-approved, 7 days) then `lab-render` with the lab id; stills and report `docs/testing/lv-shopkart-recording.md`; the replacement's attach drops the old Hindi track (Hindi paused for ShopKart, owner 31 Dec) | Video | Claude |
 | LV-16 | todo | The rule applied to the other capstones and multi-lab builds (audit list first, then fixes per course) | Content | Claude |
-| LV-17 | in_progress | **Owner, 2 Jan: make the lab videos for Docker: Zero to Pro** (17 labs, first course named under Y-55). Run all 17 guides end to end in the labs' own dev container on a temporary GitHub runner job (never on the site's VM) and keep the real output | Content | Claude |
-| LV-18 | todo | Docker: Zero to Pro: 17 English scripts (`labs/docker-zero-to-pro.*/video.json`) from the guides and that output: big picture, why, running result, clean-up; validated; reviewed by a different agent | Content | Claude |
-| LV-19 | todo | Docker: Zero to Pro: sync to the renderer, render, check stills (start, middle, end) of every video, attached on the site; report `docs/testing/lv-docker-lab-videos.md`, CHANGELOG, `labs-to-record.md` | Video | Claude |
+| LV-17 | done | **Owner, 2 Jan: make the lab videos for Docker: Zero to Pro** (17 labs, first course named under Y-55). Run all 17 guides end to end in the labs' own dev container on a temporary GitHub runner job (never on the site's VM) and keep the real output. **Done 2 Jan:** all 17 run; three guide fixes (wm-content #190), the main one the capstone's web health check | Content | Claude |
+| LV-18 | done | Docker: Zero to Pro: 17 English scripts (`labs/docker-zero-to-pro.*/video.json`) from the guides and that output: big picture, why, running result, clean-up; validated; reviewed by a different agent. **Done 2 Jan** (wm-content #190) | Content | Claude |
+| LV-19 | done | Docker: Zero to Pro: sync to the renderer, render, check stills (start, middle, end) of every video, attached on the site; report `docs/testing/lv-docker-lab-videos.md`, CHANGELOG, `labs-to-record.md`. **Done 2 Jan:** 17 of 17 rendered, checked and attached (wm-course-renderer #145, #146). Report: [`testing/lv-docker-lab-videos.md`](testing/lv-docker-lab-videos.md) | Video | Claude |
 
 ## LM · More labs: thin spots, capstones, timed exam sets (owner, 30 Dec)
 

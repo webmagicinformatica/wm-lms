@@ -3359,6 +3359,7 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 | Date | Decision |
 |---|---|
 | 2 Jan | **Buy a whole career path once (owner, CP-00, v108):** the 9 career tracks at ₹499 / ₹799 / ₹1,299, once, for good; no Premium extras; coming-soon courses included; what was paid for the path's courses comes off; Forward Deployed Engineer first. |
+| 2 Jan | **Career path launch (owner, CP-00b):** merge and launch; no live payment test before the other eight; refund policy page unchanged, path refunds case by case. |
 | 2 Jan | **Lab videos: Docker: Zero to Pro is the first course (owner, LV-17..LV-19, v107):** generated English videos for its 17 labs. |
 | 1 Jan | **Marketing repository (MK-00, v106):** private `webmagicinformatica/wm-marketing` for marketing rules, captions and image sources; its CI renders the images and uploads them to their own Azure Blob container `marketing` with a secret limited to that container. Finished images are not kept in git. |
 | 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |

@@ -11,6 +11,13 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - Admin: a **Price** tab on career paths, career path revenue, **Undo…** on course and path orders after a refund, and
   a note on orders whose payment doesn't add up.
 
+## 2 Jan 2027 (Docker: Zero to Pro lab videos, LV-17..LV-19)
+
+- All 17 labs in Docker: Zero to Pro now have a narrated walkthrough video with captions (wm-content #190,
+  wm-course-renderer #145, #146): the big picture, each step with real output, the result running, then clean-up.
+- Fixes in three lab guides, found by running them. The main one: the capstone's web health check failed with
+  `localhost`, so the last deploy step could not finish; it now uses `127.0.0.1`.
+
 ## 1 Jan 2027 (one search article a day, SEO-28)
 
 - Six new guides start appearing on the blog, one a day at 9:00 India time from 1 January: DevOps roadmap 2027,
