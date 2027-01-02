@@ -127,6 +127,9 @@ for the Azure Foundation videos) waits for its own yes. The exception asked for 
 
 ## 4. Rules every option follows
 
+**Changed by the owner, 2 Jan 2027:** new lab videos are real recordings that teach a beginner, following
+[`lab-rules.md`](lab-rules.md), not generated ones. Where the two differ, `lab-rules.md` wins.
+
 - **Big picture, why, running result (owner, 30 Dec):** every lab video opens with what is being built (the
   architecture diagram, how one request flows, which lab builds which part), says for each component what it is,
   why it is needed, what breaks without it and the alternative not chosen, and ends with the result running: the

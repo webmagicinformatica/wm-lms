@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 109** · 2 Jan 2027
+**Version 110** · 2 Jan 2027
 
 ## 1. What we're building
 
@@ -3379,6 +3379,7 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 | 2 Jan | **Career path launch (owner, CP-00b):** merge and launch; no live payment test before the other eight; refund policy page unchanged, path refunds case by case. |
 | 2 Jan | **Lab videos: Docker: Zero to Pro is the first course (owner, LV-17..LV-19, v107):** generated English videos for its 17 labs. |
 | 2 Jan | **Docker lab videos become real screen recordings (owner, LV-20..LV-23, v108):** recorded on a separate Linux desktop with the container opened in a browser; guides stay on Codespaces; one sample first. |
+| 2 Jan | **Rules for every lab in every course (owner, LV-25, v110):** [`lab-rules.md`](lab-rules.md), from the approved Docker lab 1 sample: teach a complete beginner, real machine, real browser, explain before running. Real recordings replace generated lab videos (Y-55) for new work. |
 | 1 Jan | **Marketing repository (MK-00, v106):** private `webmagicinformatica/wm-marketing` for marketing rules, captions and image sources; its CI renders the images and uploads them to their own Azure Blob container `marketing` with a secret limited to that container. Finished images are not kept in git. |
 | 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |
 | 31 Dec | **Hindi paused (owner):** new videos are English only; no new Hindi tracks or Hindi scripts until the owner says otherwise. The ShopKart capstone videos are recorded and rendered in English only, and the old Hindi track on those three labs is removed when the new video replaces it (it would describe the old capstone). |
