@@ -1,5 +1,6 @@
 {
   "slug": "generative-ai-engineer",
+  "price": 799,
   "outcomes": [
     "Write clean Python and use Git and AI coding assistants every day",
     "Build LLM apps with RAG, tool calling and structured output, and measure them with evaluations",
@@ -29,11 +30,15 @@
     },
     {
       "question": "Some courses say Coming soon. What does that mean?",
-      "answer": "They are planned and being written. You can open their page and tap Notify me to get an email when they open. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
+      "answer": "They are planned and being written. If you buy the whole path, they are included and open for you as soon as they are ready. Otherwise, open their page and tap Notify me to get an email. You don't need to wait for them: start with the available courses in order and add the new ones when they arrive."
     },
     {
-      "question": "Can I get the whole track with Premium?",
-      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+      "question": "Can I buy the whole path at once?",
+      "answer": "Yes. Pay once, at the price shown on this page, and every course on the path is yours for good, including the ones marked Coming soon when they open. If you already bought some of these courses, what you paid for them comes off the price. You can also buy the courses one at a time."
+    },
+    {
+      "question": "Should I buy the path or get Premium?",
+      "answer": "Buy the path if you want these courses for good with a single payment. Choose Premium if you also want every other course, every certification mock test, jobs matched to your skills, a CV builder and interview practice: those come only with Premium, and they stay open while your Premium is active."
     }
   ],
   "courses": [

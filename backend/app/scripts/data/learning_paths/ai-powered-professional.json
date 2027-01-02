@@ -1,5 +1,6 @@
 {
   "slug": "ai-powered-professional",
+  "price": 499,
   "outcomes": [
     "Use ChatGPT, Claude and Gemini well for writing, research, analysis and planning",
     "Write prompts that give reliable, checkable results",
@@ -23,8 +24,12 @@
       "answer": "Every available course gives you a certificate of completion. The last stage prepares you for the Google Cloud Generative AI Leader and AWS Certified AI Practitioner exams, both aimed at non-engineers. Each has a mock test under Mock tests."
     },
     {
-      "question": "Can I get the whole track with Premium?",
-      "answer": "Yes. Premium includes every available course in this track and every certification mock test, plus jobs matched to your skills, a CV builder and interview practice. You can also buy the courses one at a time."
+      "question": "Can I buy the whole path at once?",
+      "answer": "Yes. Pay once, at the price shown on this page, and every course on the path is yours for good. If you already bought some of these courses, what you paid for them comes off the price. You can also buy the courses one at a time."
+    },
+    {
+      "question": "Should I buy the path or get Premium?",
+      "answer": "Buy the path if you want these courses for good with a single payment. Choose Premium if you also want every other course, every certification mock test, jobs matched to your skills, a CV builder and interview practice: those come only with Premium, and they stay open while your Premium is active."
     }
   ],
   "courses": [
