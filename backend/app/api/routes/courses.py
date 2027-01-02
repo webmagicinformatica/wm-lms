@@ -30,7 +30,7 @@ from app.models.event import Event
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.learning_path import LearningPath, LearningPathCourse
 from app.models.lesson_progress import LessonProgress
-from app.models.order import Order
+from app.models.order import Order, OrderCourse
 from app.models.classroom import Classroom, ClassroomCourse
 from app.models.community import CommunityPost
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
@@ -430,7 +430,11 @@ async def _ensure_course_deletable(db: AsyncSession, course_id: UUID) -> None:
     if enrollment_count:
         blockers.append(f"{enrollment_count} enrollment(s)")
 
-    order_count = await db.scalar(select(func.count(Order.id)).where(Order.course_id == course_id))
+    order_count = await db.scalar(select(func.count(Order.id)).where(Order.course_id == course_id)) or 0
+    # Career path orders that include this course (CP-01).
+    order_count += await db.scalar(
+        select(func.count()).select_from(OrderCourse).where(OrderCourse.course_id == course_id)
+    ) or 0
     if order_count:
         blockers.append(f"{order_count} order(s)")
 

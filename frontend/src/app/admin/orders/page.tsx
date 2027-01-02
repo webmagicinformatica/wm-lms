@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { AdminOrderListResponse, OrderSummary } from "@/lib/types";
@@ -7,6 +9,7 @@ import { DownloadIcon } from "@/components/ui/icons";
 import { StatTile } from "@/components/admin/stat-tile";
 import { RevenueByMonthChart } from "@/components/admin/revenue-by-month-chart";
 import { RevenueByCourseChart } from "@/components/admin/revenue-by-course-chart";
+import { RevenueByPathChart } from "@/components/admin/revenue-by-path-chart";
 import { RevenueByClassroomChart } from "@/components/admin/revenue-by-classroom-chart";
 import { AdminOrdersTable } from "@/components/admin/admin-orders-table";
 import { AdminOrdersFilters } from "@/components/admin/admin-orders-filters";
@@ -49,6 +52,7 @@ type OrdersSearchParams = {
   dir?: string;
   page?: string;
   page_size?: string;
+  check?: string;
 };
 
 export default async function AdminOrdersPage({ searchParams }: { searchParams: Promise<OrdersSearchParams> }) {
@@ -61,11 +65,12 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
   const range = params.range || undefined;
   const { date_from, date_to } = resolveDateRange(range, params.from, params.to);
 
+  const onlyChecks = params.check === "1";
   const filterQuery = { q, status, date_from, date_to };
-  const [summary, { items: orders, total }] = await Promise.all([
+  const [summary, { items: orders, total, needs_check: needsCheck = 0 }] = await Promise.all([
     apiFetch<OrderSummary>("/api/admin/orders/summary"),
     apiFetch<AdminOrderListResponse>(
-      `/api/admin/orders${buildQuery({ ...filterQuery, sort: sort.key, dir: sort.dir, page, page_size: pageSize })}`,
+      `/api/admin/orders${buildQuery({ ...filterQuery, needs_check: onlyChecks ? "true" : undefined, sort: sort.key, dir: sort.dir, page, page_size: pageSize })}`,
     ),
   ]);
 
@@ -73,6 +78,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
   const urlState: Record<string, string | undefined> = {
     q,
     status,
+    check: onlyChecks ? "1" : undefined,
     range,
     from: range === "custom" ? params.from : undefined,
     to: range === "custom" ? params.to : undefined,
@@ -83,7 +89,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
-  const hasFilters = Boolean(q || status || date_from || date_to);
+  const hasFilters = Boolean(q || status || onlyChecks || date_from || date_to);
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-4 sm:p-8">
@@ -121,6 +127,21 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
       </div>
 
       <section aria-labelledby="orders-heading" className="flex flex-col gap-4">
+        {(needsCheck > 0 || onlyChecks) && (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm">
+            <span>
+              {needsCheck === 0
+                ? "No orders need a check."
+                : `${needsCheck} order${needsCheck === 1 ? " needs" : "s need"} a check, such as a double payment.`}
+            </span>
+            <Link
+              href={onlyChecks ? BASE_PATH : `${BASE_PATH}?check=1`}
+              className="font-semibold text-accent underline hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {onlyChecks ? "Show all orders" : "Show"}
+            </Link>
+          </p>
+        )}
         <h2 id="orders-heading" className="sr-only">
           All orders
         </h2>
@@ -163,6 +184,11 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <section className="rounded-2xl border border-border bg-surface p-4">
             <h3 className="mb-4 font-semibold">Revenue by course</h3>
             <RevenueByCourseChart data={summary.by_course} />
+          </section>
+
+          <section className="rounded-2xl border border-border bg-surface p-4">
+            <h3 className="mb-4 font-semibold">Revenue by career path</h3>
+            <RevenueByPathChart data={summary.by_learning_path ?? []} />
           </section>
 
           <section className="rounded-2xl border border-border bg-surface p-4">

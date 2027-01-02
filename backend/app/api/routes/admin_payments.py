@@ -16,6 +16,7 @@ from app.database import get_db
 from app.models.course import Course
 from app.models.enrollment import Enrollment, EnrollmentSource
 from app.models.manual_payment import ManualPayment
+from app.models.learning_path import LearningPath
 from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment
 from app.models.classroom import Classroom
@@ -27,11 +28,14 @@ from app.schemas.order import (
     AdminOrderRead,
     OrderByClassroom,
     OrderByCourse,
+    OrderByLearningPath,
     OrderByMonth,
     OrderRead,
     OrderSummary,
+    UndoOrderResult,
 )
 from app.services.enrollment import enroll_user
+from app.services.path_purchase import undo_order
 
 router = APIRouter(prefix="/api/admin", tags=["admin-payments"])
 
@@ -44,6 +48,7 @@ def _item_title_expr():
     return func.coalesce(
         Course.title,
         Classroom.title,
+        LearningPath.title + " career path",
         MockTestPack.exam_code + " mock tests",
         case((Order.premium_days.is_not(None), "Premium pass"), else_=None),
     )
@@ -66,6 +71,7 @@ def _orders_query(
         .outerjoin(Course, Course.id == Order.course_id)
         .outerjoin(Classroom, Classroom.id == Order.classroom_id)
         .outerjoin(MockTestPack, MockTestPack.id == Order.mock_test_pack_id)
+        .outerjoin(LearningPath, LearningPath.id == Order.learning_path_id)
     )
     if order_status is not None:
         query = query.where(Order.status == order_status)
@@ -91,6 +97,7 @@ def _orders_query(
             | cast(Order.id, String).ilike(term, escape=LIKE_ESCAPE)
             | Course.title.ilike(term, escape=LIKE_ESCAPE)
             | Classroom.title.ilike(term, escape=LIKE_ESCAPE)
+            | LearningPath.title.ilike(term, escape=LIKE_ESCAPE)
         )
     return query
 
@@ -101,6 +108,7 @@ def _to_admin_order(order: Order, user: User, item_title: str | None) -> AdminOr
         user_name=user.name,
         user_email=user.email,
         item_title=item_title,
+        note=order.note,
     )
 
 
@@ -112,6 +120,7 @@ async def list_orders(
     q: str | None = Query(default=None, description="Search buyer name/email, order ID, or item title"),
     date_from: date | None = Query(default=None, description="Created on/after this day (UTC)"),
     date_to: date | None = Query(default=None, description="Created on/before this day (UTC)"),
+    needs_check: bool = Query(default=False, description="Only orders with a note for the admin"),
     sort: Literal["date", "amount"] = Query(default="date"),
     direction: Literal["asc", "desc"] = Query(default="desc", alias="dir"),
     page: int = Query(default=1, ge=1),
@@ -120,6 +129,8 @@ async def list_orders(
     db: AsyncSession = Depends(get_db),
 ) -> AdminOrderListResponse:
     query = _orders_query(order_status, course_id, classroom_id, q, date_from, date_to)
+    if needs_check:
+        query = query.where(Order.note.is_not(None))
     total = await count_rows(db, query)
 
     column = ORDER_SORT_COLUMNS[sort]
@@ -132,6 +143,7 @@ async def list_orders(
     return AdminOrderListResponse(
         items=[_to_admin_order(order, user, title) for order, user, title in rows],
         total=total,
+        needs_check=await db.scalar(select(func.count(Order.id)).where(Order.note.is_not(None))) or 0,
         page=page,
         page_size=page_size,
     )
@@ -201,6 +213,33 @@ async def delete_order(
     await db.commit()
 
 
+@router.post("/orders/{order_id}/undo", response_model=UndoOrderResult)
+async def undo_purchase(
+    order_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> UndoOrderResult:
+    """Undoes a course or career path purchase after the money was refunded in
+    Razorpay (no money moves here): see services/path_purchase.undo_order."""
+    order = await db.get(Order, order_id)
+    if order is None or (order.learning_path_id is None and order.course_id is None):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course or career path order not found")
+    if order.status != OrderStatus.PAID:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Only a paid order can be undone")
+    return UndoOrderResult(**await undo_order(db, order))
+
+
+@router.delete("/orders/{order_id}/note", status_code=status.HTTP_204_NO_CONTENT)
+async def clear_order_note(
+    order_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    """The admin dealt with what the note says."""
+    await db.execute(update(Order).where(Order.id == order_id).values(note=None))
+    await db.commit()
+
+
 @router.get("/orders/summary", response_model=OrderSummary)
 async def orders_summary(
     _admin: User = Depends(require_role(Role.ADMIN)),
@@ -245,6 +284,16 @@ async def orders_summary(
         )
     ).all()
 
+    by_path_rows = (
+        await db.execute(
+            select(Order.learning_path_id, LearningPath.title, func.sum(Order.amount), func.count(Order.id))
+            .join(LearningPath, LearningPath.id == Order.learning_path_id)
+            .where(paid)
+            .group_by(Order.learning_path_id, LearningPath.title)
+            .order_by(func.sum(Order.amount).desc())
+        )
+    ).all()
+
     month_expr = func.to_char(Order.paid_at, "YYYY-MM").label("month")
     by_month_rows = (
         await db.execute(
@@ -265,6 +314,12 @@ async def orders_summary(
         by_classroom=[
             OrderByClassroom(classroom_id=row[0], classroom_title=row[1], total_revenue=row[2], order_count=row[3])
             for row in by_classroom_rows
+        ],
+        by_learning_path=[
+            OrderByLearningPath(
+                learning_path_id=row[0], learning_path_title=row[1], total_revenue=row[2], order_count=row[3]
+            )
+            for row in by_path_rows
         ],
         by_month=[
             OrderByMonth(month=row[0], total_revenue=row[1], order_count=row[2])

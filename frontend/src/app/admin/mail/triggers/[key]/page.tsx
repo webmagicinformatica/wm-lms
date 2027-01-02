@@ -8,6 +8,7 @@ import { updateTriggerAction, testTriggerAction } from "../actions";
 
 const TRIGGER_VARIABLES: Record<string, string[]> = {
   user_welcome: ["user_name", "user_email"],
+  owned_course_opened: ["user_name", "course_title", "course_url"],
   purchase_confirmation: ["user_name", "item_title", "amount", "currency", "order_id"],
   subscription_started: ["user_name", "plan_name", "amount", "currency"],
   subscription_cancelled: ["user_name", "plan_name"],

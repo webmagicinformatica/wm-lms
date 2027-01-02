@@ -8,11 +8,11 @@ import { indiaDate } from "@/lib/mock-tests";
 import { signupHref } from "@/lib/next-path";
 import type { MockPack } from "@/lib/mock-tests";
 import { getPremiumStatus, rupees } from "@/lib/premium-status";
-import { visitorFetch } from "@/lib/public-fetch";
+import { publicFetch, visitorFetch } from "@/lib/public-fetch";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { getSiteFeatures, requireStoreOpenOrMember } from "@/lib/site-features";
 import { isSubscriptionActive } from "@/lib/subscription";
-import type { CourseCatalogListResponse } from "@/lib/types";
+import type { CourseCatalogListResponse, LearningPathCatalogItem } from "@/lib/types";
 import {
   BookOpenIcon,
   CheckCircleIcon,
@@ -63,11 +63,12 @@ async function mockPacks(): Promise<MockPack[]> {
 export default async function PricingPage() {
   await requireStoreOpenOrMember();
   const features = await getSiteFeatures();
-  const [session, premium, courses, packs] = await Promise.all([
+  const [session, premium, courses, packs, paths] = await Promise.all([
     getOptionalSession(),
     getPremiumStatus(),
     lowestCoursePrice(features.all_courses_free),
     mockPacks(),
+    publicFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths?kind=CAREER_TRACK").catch(() => [] as LearningPathCatalogItem[]),
   ]);
   // Old Trial/Standard subscribers still exist: tell them where their plan lives.
   const legacy =
@@ -89,6 +90,9 @@ export default async function PricingPage() {
   const courseFrom =
     courses.min === null ? null : courses.min === 0 ? "Free" : `from ${formatMoney(courses.min, "INR")} · one-time`;
 
+  const pathPrices = paths.filter((p) => p.price).map((p) => Number(p.price));
+  const pathFrom = pathPrices.length ? Math.min(...pathPrices) : null;
+
   const faqs: { question: string; answer: string }[] = [
     ...(premiumOn && premium
       ? [
@@ -106,6 +110,14 @@ export default async function PricingPage() {
         ? "Courses are free right now: enrol in any course and keep every lesson, lab and quiz, with a certificate when you finish."
         : "That course for good: every lesson, lab and quiz, and a certificate when you finish. You pay once; there's nothing to renew.",
     },
+    ...(pathFrom !== null
+      ? [
+          {
+            question: "Can I buy a whole career path?",
+            answer: `Yes, where its page shows a price for the whole path: from ${formatMoney(pathFrom, "INR")}, paid once. Its courses are yours for good, courses marked Coming soon are included when they open, and what you already paid for courses on that path comes off the price.`,
+          },
+        ]
+      : []),
     ...(packPrice !== null
       ? [
           {

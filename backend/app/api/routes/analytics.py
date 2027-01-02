@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
 from app.database import get_db
-from app.models.course import Course, Section, SectionLesson, SectionQuiz
+from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentStatus
 from app.models.lab import CourseLabAttachment
 from app.models.lab_progress import LabProgress
@@ -146,8 +146,11 @@ async def admin_analytics_summary(
                 func.count(Enrollment.id),
                 func.count(Enrollment.id).filter(is_completed),
                 # "At risk": enrolled 14+ days ago and nothing done yet.
-                func.count(Enrollment.id).filter(Enrollment.enrolled_at <= at_risk_cutoff, done == 0),
+                func.count(Enrollment.id).filter(
+                    Enrollment.enrolled_at <= at_risk_cutoff, done == 0, Course.status != CourseStatus.COMING_SOON
+                ),
             )
+            .join(Course, Course.id == Enrollment.course_id)
             .outerjoin(lessons_per_course, lessons_per_course.c.course_id == Enrollment.course_id)
             .outerjoin(
                 progress_per_user_course,

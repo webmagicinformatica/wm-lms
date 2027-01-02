@@ -144,6 +144,7 @@ async def list_my_enrollment_summaries(
                 enrollment_id=enrollment.id,
                 course_id=course.id,
                 via_premium=enrollment.source == EnrollmentSource.PREMIUM,
+                coming_soon=course.status == CourseStatus.COMING_SOON,
                 slug=course.slug,
                 title=course.title,
                 thumbnail_url=course.thumbnail_url,

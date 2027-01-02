@@ -73,7 +73,7 @@ from app.models.course_review import CourseReview, CourseReviewStatus
 from app.models.manual_payment import ManualPayment, ManualPaymentMethod
 from app.models.milestone import Milestone, MilestoneAward, MilestoneAwardStatus, MilestoneTriggerType
 from app.models.newsletter import NewsletterSubscriber
-from app.models.order import Order, OrderStatus, PaymentMethod
+from app.models.order import Order, OrderCourse, OrderCredit, OrderStatus, PaymentMethod
 from app.models.password_reset_token import PasswordResetToken
 from app.models.points_ledger import PointsLedgerEntry, PointsLedgerSourceType
 from app.models.classroom import (

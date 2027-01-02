@@ -1,3 +1,5 @@
+from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
@@ -120,6 +122,8 @@ class LearningPathUpdate(JobFields):
     audience: str | None = None
     prerequisites: str | None = None
     faqs: list[LearningPathFaq] | None = None
+    # The whole path in one payment (INR); null = not sold as a whole. Career tracks only.
+    price: Decimal | None = Field(default=None, ge=1, le=99999999, max_digits=10, decimal_places=2)
 
     @field_validator("description")
     @classmethod
@@ -160,6 +164,7 @@ class LearningPathRead(BaseModel):
     faqs: list[LearningPathFaq] = []
     job_roles: list[JobRole] = []
     job_keywords: list[str] = []
+    price: Decimal | None = None
 
     model_config = {"from_attributes": True, "populate_by_name": True}
 
@@ -201,6 +206,8 @@ class LearningPathCatalogItem(BaseModel):
     thumbnail_url: str | None
     kind: LearningPathKind
     course_count: int
+    # Price of the whole path in INR while it is sold in one payment.
+    price: Decimal | None = None
     category: CategoryRead | None = None
     tools: list[ToolRead] = []
     certs: list[ToolRead] = []
@@ -229,6 +236,28 @@ class LearningPathMilestonePublic(BaseModel):
     points: int = 0
 
 
+class PathOfferRead(BaseModel):
+    """The whole path in one payment, for whoever is asking (services/path_purchase.py)."""
+
+    state: Literal["buy", "claim", "owned"]
+    price: Decimal
+    # Already paid for courses on this path; comes off the price.
+    credit: Decimal
+    payable: Decimal
+    currency: str
+    # Open courses bought one at a time: all of them, and the ones not owned yet.
+    courses_total: Decimal
+    remaining_total: Decimal
+    open_count: int
+    coming_soon_count: int
+    owned_count: int
+
+
+class PathOrderCreate(BaseModel):
+    # The amount the button showed: checkout refuses if it has changed since.
+    expected_amount: Decimal
+
+
 class LearningPathCatalogDetail(BaseModel):
     id: UUID
     title: str
@@ -250,6 +279,8 @@ class LearningPathCatalogDetail(BaseModel):
     # Milestones a learner earns on this path (LEARNING_PATH_COMPLETED for
     # this path or any path), shown on the visitor teaser.
     milestones: list[LearningPathMilestonePublic] = []
+    # null = not sold as a whole.
+    offer: PathOfferRead | None = None
 
     model_config = {"from_attributes": True, "populate_by_name": True}
 

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 107** · 2 Jan 2027
+**Version 108** · 2 Jan 2027
 
 ## 1. What we're building
 
@@ -3241,6 +3241,41 @@ JavaScript, so the visit beacon counts them; bots that name themselves are throw
 
 Not doing: blocking bots at Cloudflare (Bot Fight Mode can challenge Razorpay's webhooks and API clients).
 
+### Buy a whole career path once (`CP-xx`) · improved before building (v108)
+
+Owner, 2 Jan (marketing chat, "Okay, then let's build it"): sell each career path as one purchase, next to single
+courses and Premium. Prices (INR, once, for good): AI-Powered Professional 499; Forward Deployed Engineer, AI
+Solutions Architect, Generative AI Engineer, Cloud Solutions Architect, Cloud Security Engineer 799; Cloud
+Administrator, Platform Engineer / SRE, DevOps Engineer 1,299. Career tracks only; the technology paths have no price.
+
+Improved before building:
+- **One order, not a cart.** `learning_paths.price` (empty = not sold) and `orders.learning_path_id`. A path purchase
+  is one Order, so it goes through the same `settle_order` (verify, webhook, reconcile loop) as every other purchase.
+  The cart code is switched off and isn't covered by the reconcile loop, so it is not the base.
+- **What was bought is written down.** `order_courses` (order, course, amount) lists the path's courses when checkout
+  starts, with the amount paid split over the open courses the buyer didn't own, by list price. Editing the path later
+  never changes an old purchase, and a removed course stays with its buyers.
+- **Coming-soon courses** get their enrolment at purchase, so they open by themselves on publishing. My Learning
+  shows them as "Coming soon".
+- **Credit (rule 4):** what the learner really paid, in paid orders, for courses on the path they still own. Courses
+  from Premium, ₹0 enrolments or a grant take nothing off. Worked out on the server, at checkout.
+- **Credit reaches the price:** nothing left to pay, so the remaining courses are added for ₹0 with one click.
+  The same rule covers courses added to a path later: an earlier path buyer's payment counts, so they add them for ₹0
+  while the price is unchanged (and pay only the difference if it went up).
+- **Everything open already owned:** "You own this path", no buy button.
+- **The price on the page is the price charged:** the button sends the amount it showed; if it changed, checkout
+  refuses and the page reloads.
+- **Refunds:** the money goes back in Razorpay, as today. Admin → Orders gets **Undo** on
+  course and path orders: the order becomes Cancelled (out of revenue, no credit) and the courses it gave are removed,
+  except ones another paid order covers or Premium opens. `order_credits` records which payments a path's discount came
+  from, so undoing one also undoes the ₹0 path orders it covered and puts a note on partly paid ones (found in review).
+- **Payments that no longer add up** (paid twice from two tabs, a course bought while the window was open): the
+  learner always gets the courses, and the order gets a note for the admin.
+- **Reports:** a path order counts once, under "Career path"; it is not spread into the per-course revenue table.
+- **Premium's extras stay in Premium** (mock tests, jobs, CV builder, mock interviews), and the page says so.
+- **Launch:** price and FAQ wording sit together in the path's data file, so `update_learning_path` switches on both
+  at once. Forward Deployed Engineer first; the other eight in a second change after the live check.
+
 ### Lab test run: every lab guide run end to end (`LT-xx`) · improved before building (v101)
 
 Owner (30 Dec): "test-run the lab guides for every live course, then fix whatever is wrong." 63 live courses,
@@ -3323,6 +3358,8 @@ the owner chose the recommended options on 30 Dec (LM-00, v101). Per-lab detail:
 
 | Date | Decision |
 |---|---|
+| 2 Jan | **Buy a whole career path once (owner, CP-00, v108):** the 9 career tracks at ₹499 / ₹799 / ₹1,299, once, for good; no Premium extras; coming-soon courses included; what was paid for the path's courses comes off; Forward Deployed Engineer first. |
+| 2 Jan | **Career path launch (owner, CP-00b):** merge and launch; no live payment test before the other eight; refund policy page unchanged, path refunds case by case. |
 | 2 Jan | **Lab videos: Docker: Zero to Pro is the first course (owner, LV-17..LV-19, v107):** generated English videos for its 17 labs. |
 | 1 Jan | **Marketing repository (MK-00, v106):** private `webmagicinformatica/wm-marketing` for marketing rules, captions and image sources; its CI renders the images and uploads them to their own Azure Blob container `marketing` with a secret limited to that container. Finished images are not kept in git. |
 | 25 Dec | **Daily articles (SEO-28):** one article a day at **9:00 IST**; a daily cloud Claude task (Sonnet) writes the next topic into a dated queue and merges it, and a GitHub workflow publishes what is due each morning, so a missed writer day doesn't skip a post. |

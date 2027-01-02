@@ -1,9 +1,10 @@
 import enum
 import uuid
 from datetime import datetime, timezone
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import JSON, DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, DateTime, Enum, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -57,6 +58,9 @@ class LearningPath(Base):
     # against job titles on our job board (app/services/path_jobs.py).
     job_roles: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
     job_keywords: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
+    # The whole path in one payment, in INR (CP-01); null = not sold as a whole.
+    # Career tracks only (services/path_purchase.py).
+    price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

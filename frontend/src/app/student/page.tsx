@@ -45,8 +45,8 @@ export default async function StudentDashboard() {
   const { me, summaries, activity, leaderboard, recommendations, premium } = data;
 
   const active = (summaries ?? []).filter((s) => s.status === "ACTIVE");
-  const inProgress = active.filter((s) => s.percent < 100);
-  const completedCount = summaries ? (activity?.courses_completed ?? active.length - inProgress.length) : null;
+  const inProgress = active.filter((s) => !s.coming_soon && s.percent < 100);
+  const completedCount = summaries ? (activity?.courses_completed ?? active.filter((s) => s.percent >= 100).length) : null;
   const resume = inProgress[0];
   const closestToDone = [...inProgress].sort((a, b) => b.percent - a.percent)[0];
   const myRank = leaderboard

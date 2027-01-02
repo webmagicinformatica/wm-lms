@@ -164,7 +164,7 @@ export default async function HomePage() {
 
   // Logged-in students: the course they're furthest into but haven't finished.
   const resumeEnrollment = enrollments
-    .filter((e) => e.status === "ACTIVE" && e.percent < 100)
+    .filter((e) => e.status === "ACTIVE" && !e.coming_soon && e.percent < 100)
     .sort((a, b) => b.percent - a.percent)[0];
 
   // Only paths a visitor can start now (P5-04): no "Coming soon" tiles.

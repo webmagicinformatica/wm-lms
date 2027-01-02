@@ -5,6 +5,7 @@ import { CuratedListMetaForm } from "@/components/admin/curated-list-meta-form";
 import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 import { PathJobsForm } from "@/components/admin/path-jobs-form";
+import { PathPriceForm } from "@/components/admin/path-price-form";
 import { LiveLink } from "@/components/admin/live-link";
 import { LearningPathContentForm } from "@/components/admin/learning-path-content-form";
 import { ImprovePanel } from "@/components/admin/path-ai/improve-panel";
@@ -19,6 +20,7 @@ import {
   updateLearningPathAction,
   updateLearningPathContentAction,
   updateLearningPathJobsAction,
+  updateLearningPathPriceAction,
   updateLearningPathItemStageAction,
 } from "@/app/admin/learning-paths/actions";
 
@@ -105,6 +107,17 @@ export default async function EditLearningPathPage({
                 roles={path.job_roles ?? []}
                 keywords={path.job_keywords ?? []}
                 updateAction={updateLearningPathJobsAction.bind(null, path.id)}
+              />
+            ),
+          },
+          {
+            id: "price",
+            label: "Price",
+            content: (
+              <PathPriceForm
+                key={path.price ?? ""}
+                path={path}
+                updateAction={updateLearningPathPriceAction.bind(null, path.id)}
               />
             ),
           },

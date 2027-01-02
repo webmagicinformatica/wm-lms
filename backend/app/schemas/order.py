@@ -41,6 +41,7 @@ class OrderRead(BaseModel):
     course_id: UUID | None
     classroom_id: UUID | None
     classroom_batch_id: UUID | None
+    learning_path_id: UUID | None = None
     cart_checkout_id: UUID | None
     amount: Decimal
     currency: str
@@ -59,11 +60,13 @@ class AdminOrderRead(OrderRead):
     user_name: str
     user_email: str
     item_title: str | None
+    note: str | None = None
 
 
 class AdminOrderListResponse(BaseModel):
     items: list[AdminOrderRead]
     total: int
+    needs_check: int = 0  # every order with a note, whatever the filters
     page: int
     page_size: int
 
@@ -82,6 +85,20 @@ class OrderByClassroom(BaseModel):
     order_count: int
 
 
+class OrderByLearningPath(BaseModel):
+    learning_path_id: UUID
+    learning_path_title: str
+    total_revenue: Decimal
+    order_count: int
+
+
+class UndoOrderResult(BaseModel):
+    removed: int
+    kept: int
+    also_undone: int  # ₹0 path orders that only this payment had paid for
+    flagged: int  # other path orders that got a discount from it, now with a note
+
+
 class OrderByMonth(BaseModel):
     month: str  # "YYYY-MM"
     total_revenue: Decimal
@@ -93,4 +110,5 @@ class OrderSummary(BaseModel):
     total_orders: int
     by_course: list[OrderByCourse]
     by_classroom: list[OrderByClassroom]
+    by_learning_path: list[OrderByLearningPath] = []
     by_month: list[OrderByMonth]

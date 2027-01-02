@@ -126,6 +126,7 @@ export function TypedConfirmDialog({
   title,
   description,
   confirmWord = "DELETE",
+  pendingLabel = "Deleting…",
   confirmLabel,
   pending = false,
   onConfirm,
@@ -135,6 +136,7 @@ export function TypedConfirmDialog({
   title: string;
   description: React.ReactNode;
   confirmWord?: string;
+  pendingLabel?: string;
   confirmLabel: string;
   pending?: boolean;
   onConfirm: () => void;
@@ -215,7 +217,7 @@ export function TypedConfirmDialog({
             disabled={!matches || pending}
             className="min-h-11 rounded-lg bg-danger px-4 text-sm font-semibold text-danger-foreground hover:bg-danger/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {pending ? "Deleting…" : confirmLabel}
+            {pending ? pendingLabel : confirmLabel}
           </button>
         </div>
       </form>

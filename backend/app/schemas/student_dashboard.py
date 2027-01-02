@@ -17,6 +17,8 @@ class StudentEnrollmentSummary(BaseModel):
     course_id: UUID
     # In My Learning through Premium (Phase 9a): opens only while Premium is live.
     via_premium: bool = False
+    # Owned (e.g. with a career path) but not open yet.
+    coming_soon: bool = False
     slug: str
     title: str
     thumbnail_url: str | None

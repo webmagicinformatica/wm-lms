@@ -248,6 +248,26 @@ banner, skills and jobs on course pages, **Add this course's skills to my CV**, 
 a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
 Admins never see them. Learners who already have Premium see their plan instead.
 
+## Career path purchases
+
+A career path can be sold as one payment, next to single courses and Premium.
+
+- **Set or change the price**: Learning → Paths & Certifications → the path → **Price**. Empty means it isn't sold as
+  a whole. Only career tracks can have a price. A new price applies to new purchases only.
+- **What a buyer gets**: every course on the path for good, with coming-soon courses opening by themselves when you
+  publish them (the buyer gets the "Course opened" email). No Premium extras.
+- **What comes off the price**: what they really paid for courses on that path and still own. Premium, free and granted
+  courses take nothing off. One single-course payment comes off every path that has that course.
+- **If you edit a path later**: a course you remove stays with earlier buyers; a course you add costs them nothing
+  while the price is unchanged.
+- **Refund a course or a path**: refund it in the Razorpay dashboard first, then Revenue → Orders → **Undo…** on that
+  order. The order leaves revenue and its courses are taken back, except ones another purchase or Premium covers.
+  If the payment had taken money off a career path, that path order is undone too when it cost ₹0, and gets a note
+  when it was partly paid. Deleting an order is different: it only removes the record, and the courses stay.
+- **Orders that need a check**: a yellow line on Orders appears when a payment doesn't add up, for example someone paid
+  twice from two tabs. The note on the order says what to do; press **Done** when you have handled it. A partial
+  refund isn't recorded on the site: revenue keeps showing the full amount.
+
 ## Homepage, trust claims and the instructor profile
 
 **Settings → Website & SEO → Homepage** (`/admin/homepage`). Each value here is set once and used across the

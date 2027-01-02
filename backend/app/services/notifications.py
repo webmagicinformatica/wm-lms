@@ -26,6 +26,7 @@ from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.core.access import owned_enrollment_clauses
 from app.database import AsyncSessionLocal
 from app.models.course import Course, CourseStatus
 from app.models.course_waitlist import CourseWaitlistEntry
@@ -269,6 +270,23 @@ async def announce_new_course(course_id: UUID) -> None:
                     {"user_name": entry.name or "there", "course_title": course.title, "course_url": url},
                 )
 
+            # Learners who already have it (a career path bought while it was coming soon).
+            owners = (
+                await db.execute(
+                    select(User.name, User.email)
+                    .join(Enrollment, Enrollment.user_id == User.id)
+                    .where(Enrollment.course_id == course.id, *owned_enrollment_clauses())
+                )
+            ).all()
+            told = {entry.email.lower() for entry in waitlist}
+            owners = [(name, email) for name, email in owners if email and email.lower() not in told]
+            for name, email in owners:
+                trigger_email(
+                    "owned_course_opened",
+                    email,
+                    {"user_name": name or "there", "course_title": course.title, "course_url": url},
+                )
+
             settings = await get_notification_settings(db)
             sent = failed = 0
             title = render(settings.new_course_title, context)
@@ -276,7 +294,7 @@ async def announce_new_course(course_id: UUID) -> None:
             if settings.new_course_enabled:
                 subs = await _subscriptions_opted_in(db, User.notify_new_courses_push)
                 sent, failed = await send_push(db, subs, title=title, body=body, url=url, tag=f"course-{course.id}")
-            await _log(db, NotificationKind.NEW_COURSE, title, body, url, sent, failed, emails=len(waitlist))
+            await _log(db, NotificationKind.NEW_COURSE, title, body, url, sent, failed, emails=len(waitlist) + len(owners))
         except Exception as exc:
             logger.exception("new course announcement failed")
             await record_error(exc, source="notifications", method="announce_new_course", path=str(course_id))

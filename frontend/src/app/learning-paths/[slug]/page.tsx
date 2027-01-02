@@ -29,6 +29,7 @@ import { PathTabs } from "@/components/learning-path/path-tabs";
 import { CopyLinkButton } from "@/components/learning-path/copy-link-button";
 import { SectionNav, SectionNavItem } from "@/components/learning-path/section-nav";
 import { FaqAccordion } from "@/components/learning-path/faq-accordion";
+import { PathBuyCard } from "@/components/learning-path/path-buy-card";
 import { NotifyMeButton } from "@/components/learning-path/notify-me-button";
 import {
   BTN_GHOST,
@@ -240,6 +241,19 @@ export default async function LearningPathDetailPage({
         : `Course ${firstNumber}${available.length > 1 ? " · other courses priced separately" : ""}`;
     barSub = priceSub;
   }
+
+  // The whole path in one payment (CP-02) takes over the price wording.
+  const offer = path.offer ?? null;
+  const buying = offer !== null && offer.state === "buy";
+  if (buying) {
+    priceHeadline = formatMoney(offer.payable, offer.currency);
+    priceSub = null;
+    barSub = "Whole path · one payment";
+  } else if (offer) {
+    priceHeadline = offer.state === "claim" ? formatMoney(0, offer.currency) : "Yours";
+  }
+  // The hero (and the bottom bar on phones) leads to the buy card until the learner has started.
+  const barBuys = buying && canStartTrack && !hasStarted;
 
   const includes: string[] = [];
   if (path.courses.length > 0) {
@@ -517,6 +531,36 @@ export default async function LearningPathDetailPage({
     </div>
   );
 
+  const includesList = (
+    <>
+      <div className="h-px bg-border" />
+      <strong className="text-sm text-foreground">This {noun} includes</strong>
+      <ul className="flex flex-col gap-4">
+        {includes.map((item) => (
+          <li key={item} className="flex items-center gap-2.5 text-sm text-foreground">
+            <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+
+  const buyCard = (id: string, className: string, full: boolean) =>
+    offer && (
+      <PathBuyCard
+        path={path}
+        offer={offer}
+        canBuy={canStartTrack}
+        loggedIn={loggedIn}
+        premiumOn={features.premium_enabled}
+        id={id}
+        className={className}
+      >
+        {full && includesList}
+      </PathBuyCard>
+    );
+
   const priceCard = (
     <div className={`${CARD} flex flex-col gap-4 p-[22px]`}>
       <div className="flex flex-col gap-1">
@@ -534,16 +578,7 @@ export default async function LearningPathDetailPage({
           Already a learner? Log in
         </Link>
       )}
-      <div className="h-px bg-border" />
-      <strong className="text-sm text-foreground">This {noun} includes</strong>
-      <ul className="flex flex-col gap-4">
-        {includes.map((item) => (
-          <li key={item} className="flex items-center gap-2.5 text-sm text-foreground">
-            <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      {includesList}
     </div>
   );
 
@@ -660,7 +695,11 @@ export default async function LearningPathDetailPage({
                     {priceHeadline === "Free to start"
                       ? "to start"
                       : priceHeadline !== "Free" && firstAvailable && path.courses.length > 1
-                        ? `course ${firstNumber}`
+                        ? offer
+                          ? offer.state === "owned" && offer.owned_count < offer.open_count + offer.coming_soon_count
+                            ? "open courses"
+                            : "whole path"
+                          : `course ${firstNumber}`
                         : "price"}
                   </span>
                 </div>
@@ -675,11 +714,17 @@ export default async function LearningPathDetailPage({
               )}
 
               {/* Phones: the main actions sit in the bottom bar; Start track goes here. */}
+              {buyCard("buy-phone", "sm:hidden", false)}
               <div className="mt-1 sm:hidden">{startTrack}</div>
               {(primaryCta || previewHref) && (
                 <div className="mt-1 hidden flex-wrap items-center gap-2.5 sm:flex">
+                  {barBuys && (
+                    <a href="#buy" className={`${BTN_PRIMARY} min-h-12 px-[22px] text-[15px]`}>
+                      Buy the whole path · {priceHeadline}
+                    </a>
+                  )}
                   {startTrack}
-                  {primaryCta && (
+                  {primaryCta && !barBuys && (
                     <Link href={primaryCta.href} className={`${BTN_PRIMARY} min-h-12 px-[22px] text-[15px]`}>
                       {primaryCta.label}
                     </Link>
@@ -941,7 +986,8 @@ export default async function LearningPathDetailPage({
         </div>
 
         <aside className="hidden min-w-0 flex-col gap-4 sm:flex lg:sticky lg:top-32">
-          {hasProgressCard ? progressCard : priceCard}
+          {buyCard("buy", "", !hasProgressCard)}
+          {hasProgressCard ? progressCard : !offer && priceCard}
           <div className={`${CARD} flex flex-col gap-2.5 p-[18px]`}>
             <strong className="text-sm text-foreground">Share this {noun}</strong>
             <div className="flex items-center gap-2 rounded-[10px] border border-dashed border-border py-1.5 pl-3 pr-1.5">
@@ -959,15 +1005,21 @@ export default async function LearningPathDetailPage({
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur sm:hidden">
           <div className="flex min-w-0 flex-1 flex-col">
             <strong className="truncate text-[15px] text-foreground">
-              {hasProgressCard ? `${overallPercent}% complete` : priceHeadline}
+              {hasProgressCard && !barBuys ? `${overallPercent}% complete` : priceHeadline}
             </strong>
             <span className="truncate text-xs text-muted">
-              {hasProgressCard ? `${completedCourses} of ${plural(available.length, "course")} done` : barSub}
+              {hasProgressCard && !barBuys ? `${completedCourses} of ${plural(available.length, "course")} done` : barSub}
             </span>
           </div>
-          <Link href={primaryCta.href} className={`${BTN_PRIMARY} min-h-[46px] px-4 text-sm`}>
-            {primaryCta.short}
-          </Link>
+          {barBuys ? (
+            <a href="#buy-phone" className={`${BTN_PRIMARY} min-h-[46px] px-4 text-sm`}>
+              Buy the path
+            </a>
+          ) : (
+            <Link href={primaryCta.href} className={`${BTN_PRIMARY} min-h-[46px] px-4 text-sm`}>
+              {primaryCta.short}
+            </Link>
+          )}
         </div>
       )}
     </main>

@@ -43,6 +43,11 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 - Buy a course on its own, or get every course with Premium. Then work through its lessons, labs and quizzes;
   finishing a course earns a certificate.
+- **Buy a whole career path at once.** Where a career path shows **Buy the whole path**, one payment makes every
+  course on it yours for good. Courses marked **Coming soon** are included: we email you when they open. What you
+  already paid for courses on the path comes off the price, and the page shows the sum before you pay. If that
+  already covers the price, **Add the rest to My Learning** costs nothing. Mock tests, jobs, the CV builder and mock
+  interviews aren't part of it; they come with Premium.
 - **"Payment service is slow, please try again."** Our payment provider didn't answer in time. You haven't been
   charged; wait a moment and press the button again.
 - **Try before you buy.** The first lesson and the first lab of every course are **free previews**, marked
@@ -150,7 +155,7 @@ lock again (your progress is kept) until you renew, or you can buy a single cour
 single course, the site first shows how it compares with Premium; choose **Buy just this course** to carry on.
 
 **Pricing** (footer → Pricing, or `/pricing`) shows every way to pay on one page: Premium (₹499/month on auto-pay,
-cancel anytime, or ₹2,999 for a year), one course (pay once, yours for good), one mock test (₹199, pay once) and
+cancel anytime, or ₹2,999 for a year), one course (pay once, yours for good), a whole career path, one mock test (₹199, pay once) and
 what's free (readiness checks, sample questions, preview lessons).
 
 Ways to pay on the Premium page:
