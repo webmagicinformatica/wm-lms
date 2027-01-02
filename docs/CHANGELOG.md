@@ -3,10 +3,10 @@
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 
-## 2 Jan 2027 (buy a whole career path once, CP-01..05)
+## 2 Jan 2027 (buy a whole career path once, CP-01..06, #568, #570)
 
 - A career path can be bought in one payment, and its courses are yours for good, including coming-soon ones when they
-  open. What you already paid for its courses comes off the price. First: Forward Deployed Engineer, ₹799.
+  open. What you already paid for its courses comes off the price. All nine career tracks: ₹499, ₹799 or ₹1,299.
 - Learners are emailed when a coming-soon course they already own opens.
 - Admin: a **Price** tab on career paths, career path revenue, **Undo…** on course and path orders after a refund, and
   a note on orders whose payment doesn't add up.

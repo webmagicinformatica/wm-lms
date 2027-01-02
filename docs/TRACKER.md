@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 282 | 2 | 96 | 19 |
+| 284 | 1 | 95 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -250,9 +250,9 @@ Plan: BLUEPRINT v108. Request relayed by the marketing chat.
 | CP-02 | done (#568) | Path page: buy card (desktop and phone), owned and ₹0 states; My Learning "Coming soon"; price on the paths list; pricing page FAQ | Frontend | Claude |
 | CP-03 | done (#568) | Admin: Price tab on a path, path orders and revenue, "Undo purchase" | Full stack | Claude |
 | CP-04 | done (#568) | Tests, screenshots, report `testing/cp-path-purchase.md`, independent review, docs | QA + Docs | Claude |
-| CP-05 | in_progress | Launch Forward Deployed Engineer at ₹799 (data file, script run, live check); then tell the marketing chat | Ops | Claude |
+| CP-05 | done (#568) | Launched Forward Deployed Engineer at ₹799, 2 Jan: live page checked on desktop and phone, marketing chat told | Ops | Claude |
 | CP-00b | done | Decisions (owner, 2 Jan): merge and launch #568; no live payment test before the other eight; refund policy page stays as it is, path refunds case by case | Decision | You |
-| CP-06 | todo | Switch on the other eight | Ops | Claude |
+| CP-06 | done (#570) | Switch on the other eight | Ops | Claude |
 | CP-07 | todo | Record partial refunds on an order, so revenue and path credit use what was really kept (review, 2 Jan) | Payments | Claude |
 
 ## CF · Contact form CAPTCHA (owner, 31 Dec)
